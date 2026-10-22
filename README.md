@@ -9,7 +9,7 @@ NH선물 REST API Pioneer 1기 프로젝트
 **AI 기반 상대가치 자동매매 시스템**의 설계 구조입니다.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["시장 데이터 수집<br/>NH선물 API · 시세·호가·상품 정보"]
     B["Opportunity Engine<br/>상대가치 정량 분석 · 거래 후보·매매 신호 생성"]
     C["LLM Decision Agent<br/>후보의 시장 환경·거래 타당성 검토 및 의사결정"]
