@@ -1,0 +1,52 @@
+# API credentials and local configuration (all directories)
+.env
+.env.*
+!.env.example
+config.yaml
+config.yml
+config.json
+config.toml
+config.ini
+config.local.*
+credentials*
+secrets*
+access_token*
+refresh_token*
+websocket_key*
+token.json
+tokens.json
+token_cache.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Empty, reviewed configuration templates may be shared
+!config.example.*
+!credentials.example.*
+!secrets.example.*
+
+# Python virtual environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Personal editor and operating system files
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep reviewed results, logs, and screenshots available for submissions.
+# Do not ignore results/, screenshots/, or all JSON/YAML/log files.
