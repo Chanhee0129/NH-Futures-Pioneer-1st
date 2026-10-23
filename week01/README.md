@@ -1,11 +1,5 @@
 # Week 01 — NH Futures REST API Connection
 
-**NH Futures REST API Pioneer 1기**
-
-**Team:** 주식리딩방03  
-**Date:** 2026-10-23  
-**Status:** Completed
-
 ## 1. Overview
 
 NH선물 REST API Pioneer 1주차 과제로 모의투자 환경의 API 인증 및 국내선물 시세 조회 기능을 테스트했습니다.
