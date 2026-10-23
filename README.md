@@ -3,6 +3,7 @@
 NH선물 REST API Pioneer 1기 프로젝트
 
 - 팀원: 조찬희, 지현준
+- 팀 노션: [프로젝트 기록](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)
 
 ## 프로젝트 파이프라인
 
