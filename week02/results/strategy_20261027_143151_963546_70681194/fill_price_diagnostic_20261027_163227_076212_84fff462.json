@@ -1,0 +1,660 @@
+{
+  "purpose": "체결가격 응답의 조회 조건별 비교; 서버 버그 자동 판정 아님",
+  "queried_at": "2026-10-27T16:32:27.076212+09:00",
+  "date": "20261027",
+  "symbol": "A676C000",
+  "owner_verification": {
+    "status": "verified",
+    "matches": true
+  },
+  "orders_sent": 0,
+  "cancels_sent": 0,
+  "requests_attempted": 7,
+  "queries": [
+    {
+      "condition": 1,
+      "filters": {
+        "trd_div": "0",
+        "exec_div": "0",
+        "trd_tm_div_cd": "0",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:21.956223+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "0",
+            "exec_div": "0",
+            "trd_tm_div_cd": "0",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:22.067388+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:22 GMT",
+            "content-type": "application/json",
+            "content-length": "7124"
+          },
+          "raw_response_sha256": "a17d056d5f737f3167f921e7a3a27a32c16eb13753cdfa70d7047d801b508846",
+          "response_bytes": 7124,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 4,
+          "records_on_page": 4,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 2
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001429",
+          "label": "청산 2",
+          "fields": {
+            "occurs1_ord_no": "0000001429",
+            "occurs1_org_ord_no": "0000001429",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "2",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.810000000",
+            "occurs1_exch_exec_no": "00000000000000000000001047",
+            "occurs1_exch_rcv_tm": "153000147",
+            "occurs1_exch_exec_tm": "153000147",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.810000000",
+              "state": "positive"
+            }
+          }
+        },
+        {
+          "order_id": "0000001360",
+          "label": "진입 1",
+          "fields": {
+            "occurs1_ord_no": "0000001360",
+            "occurs1_org_ord_no": "0000001360",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "1",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.850000000",
+            "occurs1_exch_exec_no": "00000000000000000000000999",
+            "occurs1_exch_rcv_tm": "150000109",
+            "occurs1_exch_exec_tm": "150000109",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.850000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    },
+    {
+      "condition": 2,
+      "filters": {
+        "trd_div": "0",
+        "exec_div": "0",
+        "trd_tm_div_cd": "1",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:22.959176+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "0",
+            "exec_div": "0",
+            "trd_tm_div_cd": "1",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:23.067815+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:23 GMT",
+            "content-type": "application/json",
+            "content-length": "7124"
+          },
+          "raw_response_sha256": "a17d056d5f737f3167f921e7a3a27a32c16eb13753cdfa70d7047d801b508846",
+          "response_bytes": 7124,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 4,
+          "records_on_page": 4,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 2
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001429",
+          "label": "청산 2",
+          "fields": {
+            "occurs1_ord_no": "0000001429",
+            "occurs1_org_ord_no": "0000001429",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "2",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.810000000",
+            "occurs1_exch_exec_no": "00000000000000000000001047",
+            "occurs1_exch_rcv_tm": "153000147",
+            "occurs1_exch_exec_tm": "153000147",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.810000000",
+              "state": "positive"
+            }
+          }
+        },
+        {
+          "order_id": "0000001360",
+          "label": "진입 1",
+          "fields": {
+            "occurs1_ord_no": "0000001360",
+            "occurs1_org_ord_no": "0000001360",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "1",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.850000000",
+            "occurs1_exch_exec_no": "00000000000000000000000999",
+            "occurs1_exch_rcv_tm": "150000109",
+            "occurs1_exch_exec_tm": "150000109",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.850000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    },
+    {
+      "condition": 3,
+      "filters": {
+        "trd_div": "0",
+        "exec_div": "1",
+        "trd_tm_div_cd": "0",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:23.960340+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "0",
+            "exec_div": "1",
+            "trd_tm_div_cd": "0",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:24.075719+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:24 GMT",
+            "content-type": "application/json",
+            "content-length": "7124"
+          },
+          "raw_response_sha256": "a17d056d5f737f3167f921e7a3a27a32c16eb13753cdfa70d7047d801b508846",
+          "response_bytes": 7124,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 4,
+          "records_on_page": 4,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 2
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001429",
+          "label": "청산 2",
+          "fields": {
+            "occurs1_ord_no": "0000001429",
+            "occurs1_org_ord_no": "0000001429",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "2",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.810000000",
+            "occurs1_exch_exec_no": "00000000000000000000001047",
+            "occurs1_exch_rcv_tm": "153000147",
+            "occurs1_exch_exec_tm": "153000147",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.810000000",
+              "state": "positive"
+            }
+          }
+        },
+        {
+          "order_id": "0000001360",
+          "label": "진입 1",
+          "fields": {
+            "occurs1_ord_no": "0000001360",
+            "occurs1_org_ord_no": "0000001360",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "1",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.850000000",
+            "occurs1_exch_exec_no": "00000000000000000000000999",
+            "occurs1_exch_rcv_tm": "150000109",
+            "occurs1_exch_exec_tm": "150000109",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.850000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    },
+    {
+      "condition": 4,
+      "filters": {
+        "trd_div": "0",
+        "exec_div": "1",
+        "trd_tm_div_cd": "1",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:24.968750+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "0",
+            "exec_div": "1",
+            "trd_tm_div_cd": "1",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:25.085620+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:25 GMT",
+            "content-type": "application/json",
+            "content-length": "7124"
+          },
+          "raw_response_sha256": "a17d056d5f737f3167f921e7a3a27a32c16eb13753cdfa70d7047d801b508846",
+          "response_bytes": 7124,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 4,
+          "records_on_page": 4,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 2
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001429",
+          "label": "청산 2",
+          "fields": {
+            "occurs1_ord_no": "0000001429",
+            "occurs1_org_ord_no": "0000001429",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "2",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.810000000",
+            "occurs1_exch_exec_no": "00000000000000000000001047",
+            "occurs1_exch_rcv_tm": "153000147",
+            "occurs1_exch_exec_tm": "153000147",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.810000000",
+              "state": "positive"
+            }
+          }
+        },
+        {
+          "order_id": "0000001360",
+          "label": "진입 1",
+          "fields": {
+            "occurs1_ord_no": "0000001360",
+            "occurs1_org_ord_no": "0000001360",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "1",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.850000000",
+            "occurs1_exch_exec_no": "00000000000000000000000999",
+            "occurs1_exch_rcv_tm": "150000109",
+            "occurs1_exch_exec_tm": "150000109",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.850000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    },
+    {
+      "condition": 5,
+      "filters": {
+        "trd_div": "1",
+        "exec_div": "1",
+        "trd_tm_div_cd": "1",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:25.961742+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "1",
+            "exec_div": "1",
+            "trd_tm_div_cd": "1",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:26.073128+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:26 GMT",
+            "content-type": "application/json",
+            "content-length": "3582"
+          },
+          "raw_response_sha256": "8733164455b6cffe0526f2c4cafeb3a95751b95626775a3f2ab29136dacb6923",
+          "response_bytes": 3582,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 2,
+          "records_on_page": 2,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 1
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001360",
+          "label": "진입 1",
+          "fields": {
+            "occurs1_ord_no": "0000001360",
+            "occurs1_org_ord_no": "0000001360",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "1",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.850000000",
+            "occurs1_exch_exec_no": "00000000000000000000000999",
+            "occurs1_exch_rcv_tm": "150000109",
+            "occurs1_exch_exec_tm": "150000109",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.850000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    },
+    {
+      "condition": 6,
+      "filters": {
+        "trd_div": "2",
+        "exec_div": "1",
+        "trd_tm_div_cd": "1",
+        "ord_div_cd": "0"
+      },
+      "pages": [
+        {
+          "requested_at": "2026-10-27T16:32:26.965138+09:00",
+          "method": "POST",
+          "path": "/trade/v1/domestic/order-history",
+          "request_body": {
+            "trd_div": "2",
+            "exec_div": "1",
+            "trd_tm_div_cd": "1",
+            "ord_div_cd": "0",
+            "nxt_key": ""
+          },
+          "request_next_key_present": false,
+          "request_headers": {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          "received_at": "2026-10-27T16:32:27.076212+09:00",
+          "http_status": 200,
+          "response_headers": {
+            "date": "Tue, 27 Oct 2026 07:32:27 GMT",
+            "content-type": "application/json",
+            "content-length": "3582"
+          },
+          "raw_response_sha256": "00dbbb0ac5838829ad6325b13767a489de13f98256eb9ad31a389c669afdeb7b",
+          "response_bytes": 3582,
+          "page": 1,
+          "codes": {},
+          "msg_cd_present": false,
+          "reported_records": 2,
+          "records_on_page": 2,
+          "next_key_field_present": true,
+          "next_key_present": false,
+          "matched_records": 1
+        }
+      ],
+      "rows": [
+        {
+          "order_id": "0000001429",
+          "label": "청산 2",
+          "fields": {
+            "occurs1_ord_no": "0000001429",
+            "occurs1_org_ord_no": "0000001429",
+            "occurs1_sym": "A676C000",
+            "occurs1_trd_div": "2",
+            "occurs1_trd_dt": "20261027",
+            "occurs1_ord_qty": "00000000000010.000000000",
+            "occurs1_exec_qty": "00000000000010.000000000",
+            "occurs1_rem_ord_qty": "00000000000000.000000000",
+            "occurs1_cxl_qty": "00000000000000.000000000",
+            "occurs1_avg_exec_pric": "00000000000000.000000000",
+            "occurs1_exec_pric": "00000000000107.810000000",
+            "occurs1_exch_exec_no": "00000000000000000000001047",
+            "occurs1_exch_rcv_tm": "153000147",
+            "occurs1_exch_exec_tm": "153000147",
+            "occurs1_ord_sts": "6",
+            "occurs1_ord_div_cd": "1"
+          },
+          "missing_fields": [],
+          "prices": {
+            "occurs1_avg_exec_pric": {
+              "present": true,
+              "raw": "00000000000000.000000000",
+              "state": "zero"
+            },
+            "occurs1_exec_pric": {
+              "present": true,
+              "raw": "00000000000107.810000000",
+              "state": "positive"
+            }
+          }
+        }
+      ],
+      "status": "complete",
+      "missing_order_ids": []
+    }
+  ],
+  "note": "가격 원문·필드 누락을 구분합니다. 일반 체결가를 다계약 평균가로 간주하지 않습니다. 코드 의미의 공식 명세 확인은 별도입니다."
+}
