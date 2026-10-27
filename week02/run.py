@@ -347,6 +347,47 @@ def positive_price(value, required=True):
     return None
 
 
+def parse_average_price(row, field):
+    """평균가의 부재·0과 스키마 오류를 구분. 일반 체결가로 보완하지 않습니다."""
+    if field not in row:
+        return {"status": "missing", "value": None, "error": None}
+    raw = row[field]
+    if raw is None:
+        return {"status": "null", "value": None, "error": None}
+    reason = None
+    if type(raw) not in (str, int, float, Decimal):
+        reason = "invalid_type"
+    else:
+        text = str(raw).strip()
+        try:
+            number = Decimal(text)
+            if not number.is_finite():
+                reason = "non_finite"
+            elif not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", text):
+                reason = "invalid_format"
+            elif number < 0:
+                reason = "negative_price"
+            elif number == 0:
+                return {"status": "zero", "value": None, "error": None}
+            else:
+                return {"status": "positive", "value": str(number), "error": None}
+        except (InvalidOperation, ValueError):
+            reason = "invalid_format"
+    return {"status": "invalid", "value": None, "error": reason}
+
+
+def verified_order_average(order):
+    """기존 로그도 출처를 확인. 1계약 참고가격도 확정 평균으로 취급하지 않습니다."""
+    if order.get("avg_exec_price_status") in {"zero", "missing", "null", "invalid"}:
+        return None
+    if "raw_avg_exec_price" in order:
+        return parse_average_price(order, "raw_avg_exec_price")["value"]
+    if order.get("price_source") == "reported_average":
+        return parse_average_price(
+            {"average": order.get("reported_avg_price", order.get("avg_price"))}, "average")["value"]
+    return None
+
+
 def exchange_time(value):
     text = str(value or "").strip()
     if not text or set(text) == {"0"}:
@@ -571,9 +612,14 @@ class DemoBroker:
             closable = count(row.get("occurs1_cls_psb_qty"))
             if closable > quantity:
                 raise SchemaError("청산가능수량이 잔고수량보다 큽니다.")
+            average = parse_average_price(row, "occurs1_avg_pric")
+            if average["status"] == "invalid":
+                self.log.emit("price_validation_error", api="open-interest",
+                              field="occurs1_avg_pric", price_status="invalid", reason=average["error"])
             result.append({"symbol": symbol_text(row.get("occurs1_sym")), "side": side,
                 "quantity": quantity, "closable": closable,
-                "avg_price": positive_price(row.get("occurs1_avg_pric"), required=quantity > 0)})
+                "avg_price": average["value"], "raw_avg_price": row.get("occurs1_avg_pric"),
+                "avg_price_status": average["status"], "avg_price_error": average["error"]})
         return result
 
     def orders(self):
@@ -612,9 +658,13 @@ class DemoBroker:
             # 평균가가 없는 다계약 응답도 원본 체결가를 보존하되 VWAP로 간주하지 않습니다.
             raw_avg_exec_price = row.get("occurs1_avg_exec_pric")
             raw_execution_price = row.get("occurs1_exec_pric")
-            reported_avg_price = positive_price(raw_avg_exec_price, required=False)
+            average = parse_average_price(row, "occurs1_avg_exec_pric")
+            if average["status"] == "invalid":
+                self.log.emit("price_validation_error", api="order-history",
+                              field="occurs1_avg_exec_pric", price_status="invalid", reason=average["error"])
+            reported_avg_price = average["value"]
             execution_price = positive_price(raw_execution_price, required=False)
-            price = reported_avg_price or (execution_price if filled == 1 else None)
+            price = reported_avg_price
             fill_price = (reported_avg_price or execution_price) if filled else None
             price_source = "unavailable"
             if filled and reported_avg_price is not None:
@@ -627,6 +677,7 @@ class DemoBroker:
                 "cancelled": cancelled, "status": status, "kind": kind, "date": day,
                 "avg_price": price if filled else None, "original_id": original_id,
                 "raw_avg_exec_price": raw_avg_exec_price, "raw_execution_price": raw_execution_price,
+                "avg_exec_price_status": average["status"], "avg_exec_price_error": average["error"],
                 "reported_avg_price": reported_avg_price, "execution_price": execution_price,
                 "fill_price": fill_price, "price_source": price_source,
                 "exchange_execution_id": str(row.get("occurs1_exch_exec_no") or "").strip() or None,
@@ -989,7 +1040,9 @@ class DemoSession:
             self.log.emit("fill_progress", stage=leg["stage"], order_id=leg["id"],
                           filled=order["filled"], remaining=order["remaining"], avg_price=order.get("avg_price"),
                           execution_price=order.get("execution_price"), fill_price=order.get("fill_price"),
-                          price_source=order.get("price_source"))
+                          price_source=order.get("price_source"),
+                          avg_exec_price_status=order.get("avg_exec_price_status"),
+                          avg_exec_price_error=order.get("avg_exec_price_error"))
         leg["observation"] = order
         leg["observed_at"] = self.now().isoformat()
         self.store()
@@ -1321,7 +1374,9 @@ class DemoSession:
         def displayed_price(order):
             if not order.get("filled", 0):
                 return None
-            return order.get("avg_price") or order.get("fill_price") or order.get("execution_price")
+            return (verified_order_average(order)
+                    or positive_price(order.get("execution_price"), required=False)
+                    or positive_price(order.get("fill_price"), required=False))
 
         def weighted_exit(price_of):
             if not exit_qty or not all(price_of(order) for order in closed if order.get("filled", 0)):
@@ -1331,14 +1386,27 @@ class DemoSession:
 
         entry_price = displayed_price(opened)
         exit_amount = weighted_exit(displayed_price)
-        exit_average_amount = weighted_exit(lambda order: order.get("avg_price"))
+        entry_vwap = verified_order_average(opened) if entry_qty else None
+        exit_average_amount = weighted_exit(verified_order_average)
         exit_price = exit_amount / exit_qty if exit_amount is not None else None
         exit_vwap = exit_average_amount / exit_qty if exit_average_amount is not None else None
         price_basis = "unavailable"
         if entry_price is not None and exit_price is not None:
-            price_basis = "average" if opened.get("avg_price") and exit_vwap is not None else "reported_execution"
+            price_basis = "average" if entry_vwap is not None and exit_vwap is not None else "reported_execution"
         can_calculate = (state["phase"] == "completed" and state["flat_verified"]
-                         and entry_qty == exit_qty and entry_qty > 0)
+                         and entry_qty == exit_qty and entry_qty > 0
+                         and self.settled(opened) and all(self.settled(order) for order in closed))
+        execution_status = state["phase"]
+        if execution_status == "completed" and not can_calculate:
+            execution_status = "unverified"
+        filled_orders = [order for order in [opened, *closed] if order.get("filled", 0)]
+        invalid_average = any(order.get("avg_exec_price_status") == "invalid" or
+                              ("raw_avg_exec_price" in order and
+                               parse_average_price(order, "raw_avg_exec_price")["status"] == "invalid")
+                              for order in filled_orders)
+        price_verification_status = ("invalid" if invalid_average else
+            "not_applicable" if execution_status in {"no_trade", "entry_unfilled", "not_entered"} and not filled_orders else
+            "verified" if can_calculate and entry_vwap is not None and exit_vwap is not None else "unverified")
 
         def calculate(open_price, close_amount):
             if not can_calculate or open_price is None or close_amount is None:
@@ -1348,7 +1416,7 @@ class DemoSession:
             return (str(difference * Decimal(state["multiplier"])),
                     str(contract_ticks / entry_qty), str(contract_ticks))
 
-        gross, ticks, contract_ticks = calculate(opened.get("avg_price"), exit_average_amount)
+        gross, ticks, contract_ticks = calculate(entry_vwap, exit_average_amount)
         reference, reference_ticks, reference_contract_ticks = (None, None, None)
         if price_basis == "reported_execution":
             reference, reference_ticks, reference_contract_ticks = calculate(entry_price, exit_amount)
@@ -1370,6 +1438,7 @@ class DemoSession:
                 public["settled_observed_delay_seconds"] = delay(leg, sent, "settled_observed_at")
             public_legs.append(public)
         result = {"mode": "DEMO", "symbol": self.symbol, "date": state["day"], "status": state["phase"],
+            "execution_status": execution_status, "price_verification_status": price_verification_status,
             "purpose": state.get("purpose", "rehearsal"), "planned_quantity": self.quantity,
             "schedule": state["schedule"], "signal": state.get("signal"),
             "entry": public_legs[state["entry"]] if state["entry"] is not None else {},
@@ -1377,7 +1446,7 @@ class DemoSession:
             "legs": public_legs, "flat_verified": state["flat_verified"],
             "entry_quantity": entry_qty, "exit_quantity": exit_qty,
             "entry_price": entry_price, "exit_price": str(exit_price) if exit_price is not None else None,
-            "entry_vwap": opened.get("avg_price"), "exit_vwap": str(exit_vwap) if exit_vwap is not None else None,
+            "entry_vwap": entry_vwap, "exit_vwap": str(exit_vwap) if exit_vwap is not None else None,
             "price_basis": price_basis,
             "price_note": "표시가격은 평균체결가 우선, 없으면 일반 체결가. 여러 청산 주문은 각 체결수량으로 가중합산.",
             "entry_send_delay_seconds": entry_delay, "exit_send_delay_seconds": exit_delay,
@@ -1393,6 +1462,7 @@ class DemoSession:
             result["price_recovery"] = state["price_recovery"]
         self.log.save(f"summary{suffix}.json", result)
         fields = {"date": state["day"], "symbol": self.symbol, "status": state["phase"],
+            "execution_status": execution_status, "price_verification_status": price_verification_status,
             "planned_quantity": self.quantity, "side": entry.get("side"), "entry_sent_at": entry.get("sent_at"),
             "entry_filled_time": opened.get("exchange_filled_time"), "entry_price": entry_price,
             "entry_quantity": entry_qty, "exit_sent_at": first_exit.get("sent_at"),
@@ -1414,6 +1484,7 @@ class DemoSession:
 
         lines = ["# 국내 국채선물 모의 실행 결과", "", f"- 종목: {self.symbol}", f"- 목표 수량: {self.quantity}계약",
                  f"- 결과: {state['phase']}", f"- 잔고 0·관련 미체결 없음 확인: {state['flat_verified']}",
+                 f"- 실행 상태 / 가격 검증 상태: {execution_status} / {price_verification_status}",
                  f"- 진입 체결 수량 / 표시 체결가: {entry_qty} / {show(entry_price)}",
                  f"- 청산 체결 합계 / 표시 체결가: {exit_qty} / {show(result['exit_price'])}",
                  f"- 진입 / 청산 가중평균 체결가: {show(result['entry_vwap'])} / {show(result['exit_vwap'])}",
