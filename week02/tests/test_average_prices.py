@@ -74,7 +74,7 @@ class OfflineCase(unittest.TestCase):
         guard = Mock(state=None)
         broker = Mock()
         session = run.DemoSession(broker, log, guard, plan, SYMBOL, now=clock,
-                                  sleep=lambda _: None, quantity=10, allowed_prefixes=("A67",))
+                                  sleep=lambda _: None, quantity=10, allowed_prefixes=("A67",), recovery_policy=None)
         session.store(multiplier="1000000", tick_size="0.01")
         return session
 
@@ -247,18 +247,22 @@ class ReportTests(OfflineCase):
         self.assertIsNone(result["entry_vwap"])
         self.assertEqual(Decimal(result["reference_pnl_krw"]), Decimal("-400000"))
 
-    def test_positive_average_has_confirmed_cost_before_pnl(self):
+    def test_positive_unused_average_cannot_confirm_pnl(self):
         result = self.report(self.parsed_order(), [self.parsed_order("107.81", side="2", order_id="2")])
-        self.assertEqual(result["price_verification_status"], "verified")
-        self.assertEqual(Decimal(result["gross_pnl_krw"]), Decimal("-400000"))
+        self.assertEqual(result["price_verification_status"], "unverified")
+        self.assertIsNone(result["gross_pnl_krw"])
         self.assertIsNone(result["net_pnl_krw"])
 
     def test_quantity_weighted_multiple_exit_average(self):
         exits = [self.parsed_order("107.80", side="2", order_id="2", quantity=10, filled=4, cancelled=6),
                  self.parsed_order("107.90", side="2", order_id="3", quantity=6, filled=6)]
+        for order, price in zip(exits, ("107.80", "107.90")):
+            order.update(execution_price=price, fill_price=price)
         result = self.report(self.parsed_order(), exits)
-        self.assertEqual(Decimal(result["exit_vwap"]), Decimal("107.86"))
-        self.assertEqual(Decimal(result["gross_pnl_krw"]), Decimal("100000"))
+        self.assertIsNone(result["exit_vwap"])
+        self.assertIsNone(result["gross_pnl_krw"])
+        self.assertEqual(Decimal(result["exit_price"]), Decimal("107.86"))
+        self.assertEqual(Decimal(result["reference_pnl_krw"]), Decimal("100000"))
 
     def test_one_exit_missing_average_blocks_entire_confirmed_pnl(self):
         exits = [self.parsed_order("107.80", side="2", order_id="2", quantity=10, filled=4, cancelled=6),
@@ -301,9 +305,9 @@ class ReportTests(OfflineCase):
         order["avg_price"] = "107.85"  # historical fallback; raw average remains zero
         self.assertIsNone(run.verified_order_average(order))
 
-    def test_legacy_reported_average_remains_usable(self):
+    def test_legacy_reported_average_is_not_verified_by_its_name(self):
         order = {"avg_price": "107.85", "price_source": "reported_average"}
-        self.assertEqual(run.verified_order_average(order), "107.85")
+        self.assertIsNone(run.verified_order_average(order))
         self.assertIsNone(run.verified_order_average({"avg_price": "107.85"}))
 
 
@@ -321,6 +325,10 @@ class ExecutionSafetyTests(OfflineCase):
         session.sleep = sleep;session.wait = wait
         ledger = []
         def send(symbol, side, quantity):
+            for name in ("_pre_order_guard", "_final_order_guard"):
+                callback = session.broker.__dict__.get(name)
+                if callable(callback):
+                    callback()
             filled = 4 if partial and not ledger else quantity
             row = self.parsed_order(0, side=run.SIDE[side], quantity=quantity,
                                     filled=filled, remaining=quantity-filled, order_id=str(len(ledger)+1))
@@ -377,8 +385,8 @@ class ExecutionSafetyTests(OfflineCase):
         position = self.broker([position_row(0)]).positions()[0]
         exit_order = self.parsed_order(0, side="2", order_id="2")
         session.broker.send_order.return_value = {"id": exit_order["id"], "sent_at": session.now().isoformat(), "received_at": session.now().isoformat()}
-        session.broker.orders.return_value = [entry, exit_order]
-        session.broker.positions.return_value = []
+        session.broker.orders.side_effect = [[entry], [entry, exit_order], [entry, exit_order]]
+        session.broker.positions.side_effect = [[position], [], []]
         session.close(([entry], [position]))
         session.broker.send_order.assert_called_once_with(SYMBOL, "SELL", 10)
         session.broker.cancel_order.assert_not_called()
@@ -391,6 +399,8 @@ class ExecutionSafetyTests(OfflineCase):
                 session = self.session();entry = self.parsed_order(0)
                 self.set_observations(session, entry)
                 p = self.broker([position_row(0)]).positions()[0];p.update(changes)
+                session.broker.orders.return_value = [entry]
+                session.broker.positions.return_value = [p]
                 with self.assertRaises(run.RehearsalError):session.close(([entry], [p]))
                 session.broker.send_order.assert_not_called()
 
@@ -398,6 +408,8 @@ class ExecutionSafetyTests(OfflineCase):
         session = self.session();entry = self.parsed_order(0);self.set_observations(session, entry)
         p = self.broker([position_row(0)]).positions()[0]
         foreign = self.parsed_order(0, order_id="3")
+        session.broker.orders.return_value = [entry, foreign]
+        session.broker.positions.return_value = [p]
         with self.assertRaises(run.RehearsalError):session.close(([entry, foreign], [p]))
         session.broker.send_order.assert_not_called()
 

@@ -13,7 +13,9 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass
+import threading
+from contextlib import contextmanager
+from dataclasses import dataclass, asdict
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -58,6 +60,59 @@ PATHS = {name: "/trade/v1/domestic/" + name for name in (
 
 
 MUTATIONS = {"order", "cancel"}
+
+
+# 읽기 전용의 일시적 수신 실패에만 적용. 주문·취소·인증·업무 오류는 재전송하지 않음.
+RETRYABLE_READS = {"price", "price-bid", "order-history", "open-interest"}
+READ_RETRY_DELAYS = (1, 2)
+ORDER_ACTION_LOCK = threading.RLock()
+
+
+@dataclass(frozen=True)
+class RecoveryPolicy:
+    """Local safety limits, NOT verified exchange rate limits. Delayed close is opt-in."""
+    mode: str = "scheduled_only"
+    interval_seconds: int = 30
+    max_interval_seconds: int = 60
+    delayed_until: str | None = None
+    approval_reference: str | None = None
+
+    def __post_init__(self):
+        if self.mode not in {"scheduled_only", "bounded_delayed"}:
+            raise ValueError("Unknown recovery policy")
+        if (type(self.interval_seconds) is not int or type(self.max_interval_seconds) is not int
+                or not 30 <= self.interval_seconds <= self.max_interval_seconds <= 300):
+            raise ValueError("Recovery intervals must be integers: 30 <= base <= max <= 300 seconds")
+        if self.mode == "bounded_delayed":
+            if (not isinstance(self.delayed_until, str)
+                    or not re.fullmatch(r"15:3[0-5]", self.delayed_until)
+                    or not isinstance(self.approval_reference, str)
+                    or not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", self.approval_reference)):
+                raise ValueError("Delayed close requires explicit until (15:30..15:35) and approval reference")
+        elif self.delayed_until is not None or self.approval_reference is not None:
+            raise ValueError("Delayed settings require bounded_delayed policy")
+
+    def limit(self, plan):
+        if self.mode == "scheduled_only":
+            return plan.exit
+        hour, minute = map(int, self.delayed_until.split(":"))
+        end = plan.exit.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if end <= plan.exit:
+            raise ValueError("Delayed close limit must be after scheduled close")
+        return end
+
+
+def state_digest(state):
+    payload = {k: v for k, v in state.items() if k != "state_sha256"}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def verify_state_digest(state):
+    expected = state.get("state_sha256")
+    if (expected is not None and expected != state_digest(state)) or (
+            state.get("recovery_policy") is not None and expected is None):
+        raise ValueError("Saved state integrity check failed; orders blocked")
 
 
 SIDE = {"BUY": "1", "SELL": "2"}
@@ -313,6 +368,59 @@ class BrokerError(Exception):
     """요청·인증 실패. 메시지는 비밀정보를 포함하지 않습니다."""
 
 
+class TransientReadError(BrokerError):
+    """전송 중단/빈 응답으로 읽기 결과 미확인. 상태·수량을 추정하지 않습니다."""
+    def __init__(self, api, reason):
+        self.api, self.reason = api, reason
+        super().__init__(f"일시적 조회 수신 실패: {api} ({reason})")
+
+
+class ReadAPIError(BrokerError):
+    """Classified non-retryable response. Do not reinterpret it as a network outage."""
+    def __init__(self, api, reason):
+        self.api, self.reason = api, reason
+        super().__init__(f"조회 응답 오류: {api} ({reason})")
+
+
+class OrderNotSent(BrokerError):
+    """전송 전 안전 검사에서 차단. 응답 유실과 구분하며 자동 재전송하지 않음."""
+    def __init__(self, reason):
+        self.reason = reason
+        super().__init__("주문 미전송: " + reason)
+
+
+@contextmanager
+def order_action():
+    # 계좌별 세분화 없이 이 프로세스의 모든 주문 작업을 보수적으로 직렬화.
+    if not ORDER_ACTION_LOCK.acquire(blocking=False):
+        raise OrderNotSent("concurrent_order_action")
+    try:
+        yield
+    finally:
+        ORDER_ACTION_LOCK.release()
+
+
+def check_order_window(now, day, log, *, stage, deadline=None, monotonic=time.monotonic):
+    current = now.astimezone(KST) if now.tzinfo is not None and now.utcoffset() is not None else now
+    reason = None
+    if current.tzinfo is None or current.utcoffset() is None:
+        reason = "clock_timezone_missing"
+    elif current.strftime("%Y%m%d") != day:
+        reason = "trading_day_changed"
+    elif not "090000" <= current.strftime("%H%M%S") < "153500":
+        reason = "outside_order_window"
+    elif deadline is not None and monotonic() >= deadline:
+        reason = "close_deadline_exceeded"
+    if reason:
+        try:
+            log.emit("order_dispatch_blocked", stage=stage, reason=reason,
+                     checked_at=current.isoformat(), clock_basis="local_wall_clock_KST",
+                     trading_day=day, allowed_from="09:00:00", exclusive_until="15:35:00")
+        finally:
+            raise OrderNotSent(reason)
+    return current.isoformat()
+
+
 class SchemaError(BrokerError):
     """응답 형식을 확정할 수 없어 자동 처리를 중단합니다."""
 
@@ -377,14 +485,12 @@ def parse_average_price(row, field):
 
 
 def verified_order_average(order):
-    """기존 로그도 출처를 확인. 1계약 참고가격도 확정 평균으로 취급하지 않습니다."""
-    if order.get("avg_exec_price_status") in {"zero", "missing", "null", "invalid"}:
-        return None
-    if "raw_avg_exec_price" in order:
-        return parse_average_price(order, "raw_avg_exec_price")["value"]
-    if order.get("price_source") == "reported_average":
-        return parse_average_price(
-            {"average": order.get("reported_avg_price", order.get("avg_price"))}, "average")["value"]
+    """현재 NH API에는 이 코드가 검증한 주문별 VWAP 출처가 없습니다.
+
+    운영진 답변(사용자 제공): avg_exec_pric은 미사용이며 0이 정상입니다.
+    양수/과거 reported_average 표지도 확정 평균 근거가 아닙니다.
+    exec_pric은 참고 체결가격, 보유 평균단가는 별도 정보로 보존합니다.
+    """
     return None
 
 
@@ -469,6 +575,13 @@ class DemoBroker:
         self.requests_attempted = 0
         self.orders_sent = 0
         self.last_request = {}
+        self.order_day = self.now().strftime("%Y%m%d")
+        self._requires_owner = True
+        self._pre_order_guard = None
+        self._final_order_guard = None
+        self._mutation_active = False
+        self._read_observer = None
+        self._read_guard = None
 
     def connect(self):
         if self.settings is None:
@@ -495,9 +608,9 @@ class DemoBroker:
                 "appsecret": self.settings["NH_APP_SECRET"],
             })
         except Exception:
-            raise BrokerError("모의 토큰 발급 요청 실패") from None
+            raise ReadAPIError("authentication", "authentication_transport") from None
         if not succeeded(status, body, token=True):
-            raise BrokerError("모의 토큰 발급 응답 실패")
+            raise ReadAPIError("authentication", "authentication")
         token = body.get("access_token")
         if not isinstance(token, str) or not token or "\n" in token or "\r" in token:
             raise SchemaError("접근토큰 형식 확인 필요")
@@ -522,8 +635,10 @@ class DemoBroker:
             candidates.append(started + timedelta(seconds=ttl))
         except SchemaError:
             pass
-        if not candidates or min(candidates) <= self.now() + margin:
+        if not candidates:
             raise SchemaError("토큰 만료 시각이 없거나 유효기간이 부족합니다.")
+        if min(candidates) <= self.now() + margin:
+            raise ReadAPIError("authentication", "token_expired_or_insufficient_lifetime")
         kind = str(body.get("token_type") or "Bearer").strip()
         if kind.lower() != "bearer":
             raise SchemaError("지원하지 않는 토큰 유형")
@@ -532,6 +647,51 @@ class DemoBroker:
         self.log.emit("broker_authenticated", expires_at=self.expires_at.isoformat())
 
     def request(self, name, payload):
+        if name in MUTATIONS:
+            with order_action():
+                if self._mutation_active:
+                    raise OrderNotSent("reentrant_mutation")
+                self._mutation_active = True
+                try:
+                    return self._request_once(name, payload)
+                finally:
+                    self._mutation_active = False
+        if name not in RETRYABLE_READS:
+            return self._request_once(name, payload)
+        attempts = len(READ_RETRY_DELAYS) + 1
+        domain = "market" if name in {"price", "price-bid"} else (
+            "orders" if name == "order-history" else "positions")
+        for attempt in range(1, attempts + 1):
+            try:
+                if self._read_guard is not None:
+                    self._read_guard()
+                body = self._request_once(name, payload)
+            except TransientReadError as exc:
+                self.log.emit("read_failure", api=name, domain=domain, reason=exc.reason, attempt=attempt)
+                if self._read_observer is not None:
+                    self._read_observer(name, "DEGRADED" if attempt == attempts else "TRANSIENT_FAILURE", exc.reason)
+                if attempt == attempts:
+                    self.log.emit("read_retry_exhausted", api=name, domain=domain,
+                                  attempt=attempt, max_attempts=attempts, reason=exc.reason)
+                    raise
+                delay = READ_RETRY_DELAYS[attempt - 1]
+                self.log.emit("read_retry", api=name, domain=domain, attempt=attempt,
+                              max_attempts=attempts, delay_seconds=delay, reason=exc.reason)
+                self.sleep(delay)
+            except ReadAPIError as exc:
+                self.log.emit("read_failure", api=name, domain=domain, reason=exc.reason, attempt=attempt)
+                if self._read_observer is not None:
+                    self._read_observer(name, "UNAVAILABLE", exc.reason)
+                raise
+            else:
+                if self._read_observer is not None:
+                    self._read_observer(name, "HEALTHY", None)
+                if attempt > 1:
+                    self.log.emit("read_recovered", api=name, domain=domain, attempts=attempt,
+                                  note="응답 수신 복구. 주문·잔고 수량 검증은 별도 수행")
+                return body
+
+    def _request_once(self, name, payload):
         if name not in PATHS:
             raise BrokerError("허용하지 않은 모의 API 요청")
         if name in MUTATIONS:
@@ -547,19 +707,33 @@ class DemoBroker:
             if name == "cancel":
                 identifier(payload.get("org_ord_no"))
         self.ensure_token(10)
+        if name == "order" and self._pre_order_guard is not None:
+            self._pre_order_guard()
         self.log.emit("broker_request", api=name, sent_at=self.now().isoformat())
-        self.requests_attempted += 1
-        if name == "order":
-            self.orders_sent += 1
         started = time.perf_counter()
         self.last_request = {"api": name, "sent_at": self.now().isoformat(timespec="milliseconds"), "received_at": None, "elapsed_ms": None}
+        if name == "order":
+            if self._final_order_guard is not None:
+                self._final_order_guard()
+            self.last_request["dispatch_checked_at"] = check_order_window(
+                self.now(), self.order_day, self.log, stage="broker_transport")
+            self.last_request["sent_at"] = self.last_request["dispatch_checked_at"]
+            self.orders_sent += 1
+        self.requests_attempted += 1
         try:
             status, body = self.transport(PATHS[name], payload, self.authorization)
-        except (Exception, KeyboardInterrupt):
+        except (Exception, KeyboardInterrupt) as failure:
             if name in MUTATIONS:
                 exc = UnknownOrderOutcome("주문 응답 미확인: 주문내역 대조 필요")
                 exc.sent_at = self.last_request["sent_at"]
                 raise exc from None
+            if name in RETRYABLE_READS:
+                cause = failure.reason if isinstance(failure, error.URLError) else failure
+                if isinstance(cause, (TimeoutError, ConnectionError)):
+                    reason = "timeout" if isinstance(cause, TimeoutError) else "connection_interrupted"
+                    raise TransientReadError(name, reason) from None
+                if isinstance(failure, json.JSONDecodeError) and not failure.doc.strip():
+                    raise TransientReadError(name, "empty_response") from None
             raise BrokerError("모의 조회 요청 실패: " + name) from None
         self.last_request.update(received_at=self.now().isoformat(timespec="milliseconds"), elapsed_ms=round((time.perf_counter()-started)*1000, 3))
         codes = public_codes(body) if isinstance(body, dict) else {}
@@ -579,7 +753,12 @@ class DemoBroker:
                 exc = UnknownOrderOutcome("주문 응답 상태 미확인: 주문내역 대조 필요")
                 exc.sent_at = self.last_request["sent_at"]
                 raise exc
-            raise BrokerError("조회 응답 오류: " + name)
+            if name in RETRYABLE_READS and 200 <= status < 300 and (body is None or body == {} or body == ""):
+                raise TransientReadError(name, "empty_response")
+            reason = ("authentication" if status in {401, 403} else "rate_limit" if status == 429
+                      else "server_response" if status >= 500 else "business_response" if codes
+                      else "response_schema")
+            raise ReadAPIError(name, reason)
         return body
 
     def _rows(self, name, payload):
@@ -655,7 +834,8 @@ class DemoBroker:
             original_id = identifier(original) if original and set(original) != {"0"} else None
             if original_id == own_id:
                 original_id = None
-            # 평균가가 없는 다계약 응답도 원본 체결가를 보존하되 VWAP로 간주하지 않습니다.
+            # 운영진 확인: avg_exec_pric / per_exec_qty / ptt_exec_cnt는 미사용.
+            # 형식 파싱 결과는 감사용으로 보존하되 주문 VWAP/수량 복원에 쓰지 않음.
             raw_avg_exec_price = row.get("occurs1_avg_exec_pric")
             raw_execution_price = row.get("occurs1_exec_pric")
             average = parse_average_price(row, "occurs1_avg_exec_pric")
@@ -664,12 +844,10 @@ class DemoBroker:
                               field="occurs1_avg_exec_pric", price_status="invalid", reason=average["error"])
             reported_avg_price = average["value"]
             execution_price = positive_price(raw_execution_price, required=False)
-            price = reported_avg_price
-            fill_price = (reported_avg_price or execution_price) if filled else None
+            price = None
+            fill_price = execution_price if filled else None
             price_source = "unavailable"
-            if filled and reported_avg_price is not None:
-                price_source = "reported_average"
-            elif filled and execution_price is not None:
+            if filled and execution_price is not None:
                 price_source = "single_execution" if filled == 1 else "reported_execution"
             result.append({"id": own_id, "symbol": symbol_text(row.get("occurs1_sym")),
                 "side": side, "source": str(row.get("occurs1_med_div") or "").strip() or None,
@@ -678,6 +856,7 @@ class DemoBroker:
                 "avg_price": price if filled else None, "original_id": original_id,
                 "raw_avg_exec_price": raw_avg_exec_price, "raw_execution_price": raw_execution_price,
                 "avg_exec_price_status": average["status"], "avg_exec_price_error": average["error"],
+                "average_field_usage": "unused_provider_confirmed",
                 "reported_avg_price": reported_avg_price, "execution_price": execution_price,
                 "fill_price": fill_price, "price_source": price_source,
                 "exchange_execution_id": str(row.get("occurs1_exch_exec_no") or "").strip() or None,
@@ -920,12 +1099,14 @@ class RuntimeGuard:
                 self.state = json.loads(self.path.read_text(encoding="utf-8"))
                 if not isinstance(self.state, dict) or self.state.get("version") != 1:
                     raise RehearsalError("저장 상태 형식 확인 필요. 새 주문을 차단합니다.")
+                verify_state_digest(self.state)
         except Exception:
             self.__exit__(None, None, None)
             raise
         return self
 
     def save(self, state):
+        state["state_sha256"] = state_digest(state)
         temporary = self.path.with_suffix(".tmp")
         with temporary.open("w", encoding="utf-8") as stream:
             json.dump(state, stream, ensure_ascii=False, indent=2)
@@ -950,7 +1131,8 @@ class DemoSession:
     """모의 실행 엔진. 미확정 주문은 재전송하지 않고 실제 체결 수량을 대조합니다."""
     def __init__(self, broker, log, guard, plan, symbol, *, now=None, sleep=time.sleep,
                  wait=None, monotonic=time.monotonic, resume=False, quantity=1,
-                 allowed_prefixes=("A65",), capture_quotes=False, day_record=None):
+                 allowed_prefixes=("A65",), capture_quotes=False, day_record=None,
+                 recovery_policy=RecoveryPolicy()):
         self.broker, self.log, self.guard = broker, log, guard
         self.plan, self.symbol = plan, symbol
         self.allowed_prefixes = allowed_prefixes
@@ -961,9 +1143,18 @@ class DemoSession:
         self.quantity = quantity
         self.now = now or (lambda: datetime.now(KST))
         self.sleep, self.wait, self.monotonic = sleep, wait or wait_until, monotonic
+        self.recovery_policy = recovery_policy
+        if recovery_policy is not None:
+            recovery_policy.limit(plan)
+        self._monitor_active = False
+        self._monitor_lock = threading.Lock()
+        self._clock_wall, self._clock_mono = self.now(), self.monotonic()
         if resume:
             self.state = guard.state
             if self.state:
+                verify_state_digest(self.state)
+                if recovery_policy is not None and self.state.get("recovery_policy") != asdict(recovery_policy):
+                    raise RehearsalError("저장된 복구 정책과 설정이 다릅니다. 정책을 암묵적으로 변경하지 않습니다.")
                 self.quantity = self.state.get("quantity", 1)
                 if type(self.quantity) is not int or not 1 <= self.quantity <= 20:
                     raise RehearsalError("복구할 계약 수량을 확인해야 합니다.")
@@ -983,12 +1174,174 @@ class DemoSession:
                 "day": plan.entry.strftime("%Y%m%d"), "schedule": plan.public(),
                 "result_directory": str(log.directory), "legs": [], "entry": None,
                 "exit": None, "baseline_ids": [], "signal": None, "flat_verified": False}
+            if recovery_policy is not None:
+                self.state.update(recovery_policy=asdict(recovery_policy), execution_id=uuid4().hex,
+                                  scheduled_close=plan.exit.isoformat(), api_health="HEALTHY",
+                                  api_observations={}, operator_attention=False, close_status="SCHEDULED")
             self.store()
+        if recovery_policy is not None:
+            self.broker._read_observer = self.observe_read
+            self.broker._read_guard = self.check_read_budget
 
     def store(self, **updates):
         self.state.update(updates)
         self.state["updated_at"] = self.now().isoformat()
+        if self.state.get("recovery_policy") is not None:
+            phase = self.state["phase"]
+            self.state["strategy_status"] = ({"entry_pending": "ENTRY_PENDING", "holding": "HOLDING",
+                "exit_pending": "CLOSE_PENDING", "attention": "ATTENTION"}.get(phase,
+                "COMPLETED" if phase in TERMINAL else "WAITING"))
+            if phase == "holding" and self.now() >= self.plan.exit:
+                self.state["strategy_status"] = "CLOSE_DUE"
+            self.state["state_sha256"] = state_digest(self.state)
         self.guard.save(self.state)
+
+    def observe_read(self, api, health, reason):
+        item = self.state.setdefault("api_observations", {}).setdefault(api, {})
+        item.update(health=health, observed_at=self.now().isoformat(), reason=reason)
+        if health == "HEALTHY":
+            item["last_success_at"] = self.now().isoformat()
+        else:
+            item["failures"] = item.get("failures", 0) + 1
+            item.setdefault("first_failure_at", self.now().isoformat())
+        if health != "HEALTHY":
+            previous = self.state.get("api_health")
+            self.state["api_health"] = ("DEGRADED" if health == "TRANSIENT_FAILURE" and
+                                        previous in {"DEGRADED", "RECOVERING"} else health)
+        elif all(v.get("health") == "HEALTHY" for v in self.state["api_observations"].values()):
+            # Account validation remains a separate gate in verified_recovery_snapshot.
+            self.state["api_health"] = "HEALTHY"
+        self.store()
+
+    def manual_attention(self, reason):
+        """Never send/cancel from this path, including monitor or persistence failures."""
+        try:
+            if self.state.get("api_health") in {"TRANSIENT_FAILURE", "DEGRADED", "RECOVERING"}:
+                self.state["api_health"] = "UNAVAILABLE"
+            self.store(phase="attention", operator_attention=True, manual_reason=reason,
+                       close_status="DUE_BLOCKED" if self.now() >= self.plan.exit else "SCHEDULE_BLOCKED",
+                       scheduler_running=False, next_recovery_at=None, flat_verified=False)
+            self.log.emit("manual_attention_required", reason=reason,
+                          scheduled_close=self.state.get("scheduled_close"),
+                          possible_open_position=True, external_notification_sent=False,
+                          order_ids=[leg.get("id") for leg in self.state["legs"]])
+        finally:
+            print("[ATTENTION] 미청산 가능: 자동 주문 중지. HTS에서 잔고·미체결 확인 및 운영자 인계 필요. "
+                  "프로세스 종료 후 예약 작업은 실행되지 않습니다. 사유=" + reason, flush=True)
+
+    def check_recovery_clock(self):
+        wall, mono = self.now(), self.monotonic()
+        if wall.tzinfo is None or wall.utcoffset() is None:
+            raise OrderNotSent("clock_timezone_missing")
+        if wall.astimezone(KST).strftime("%Y%m%d") != self.state["day"]:
+            raise OrderNotSent("trading_day_changed")
+        drift = (wall-self._clock_wall).total_seconds() - (mono-self._clock_mono)
+        if abs(drift) > 5 or mono < self._clock_mono:
+            raise OrderNotSent("clock_discontinuity")
+
+    def check_read_budget(self):
+        self.check_recovery_clock()
+        self.mark_close_due()
+        limit = getattr(self, "_active_read_limit", None)
+        if limit is not None and self.now() > limit:
+            raise OrderNotSent("read_monitor_deadline_exceeded")
+
+    def mark_close_due(self):
+        if self.now() >= self.plan.exit and not self.state.get("close_due_observed_at"):
+            self.store(close_due_observed_at=self.now().isoformat(), close_status="DUE")
+            self.log.emit("scheduled_close_due", scheduled_at=self.plan.exit.isoformat(),
+                          observed_at=self.now().isoformat(), api_health=self.state.get("api_health"))
+
+    def verified_recovery_snapshot(self):
+        self._verify_owner()
+        snap = self.snapshot()
+        self._validate_exit_snapshot(snap)
+        self.store(last_verified_position=self.position(snap[1]),
+                   position_verified_at=self.now().isoformat(), last_reconciled_at=self.now().isoformat())
+        return snap
+
+    def recover_reads(self, failure):
+        """Bounded read-only supervision. A transport recovery is not position verification."""
+        policy = self.recovery_policy
+        limit = policy.limit(self.plan)
+        if self.state.get("close_operation_until"):
+            limit = min(limit, datetime.fromisoformat(self.state["close_operation_until"]))
+        self._active_read_limit = limit
+        self.store(api_health="DEGRADED", outage_started_at=self.state.get("outage_started_at") or self.now().isoformat(),
+                   recovery_limit=limit.isoformat(), scheduler_running=True)
+        self.log.emit("degraded_entered", api=failure.api, reason=failure.reason, until=limit.isoformat())
+        print("[DEGRADED] 조회 장애: 읽기 전용 복구 감시, 예정 청산 유지. 청산 완료는 보장되지 않습니다.", flush=True)
+        attempt = 0
+        while True:
+            self.check_recovery_clock()
+            self.mark_close_due()
+            if self.now() >= limit:
+                self.store(api_health="UNAVAILABLE")
+                self.manual_attention("recovery_deadline_exhausted")
+                return False
+            delay = min(policy.max_interval_seconds, policy.interval_seconds * (2 ** min(attempt, 4)))
+            target = min(self.now()+timedelta(seconds=delay), limit)
+            self.store(next_recovery_at=target.isoformat())
+            # Split at the schedule boundary even if the next poll is later.
+            while self.now() < target:
+                step = target
+                if self.now() < self.plan.exit < step:
+                    step = self.plan.exit
+                self.sleep((step-self.now()).total_seconds())
+                self.check_recovery_clock()
+                self.mark_close_due()
+            if self.now() > limit or (policy.mode == "bounded_delayed" and self.now() >= limit):
+                self.store(api_health="UNAVAILABLE")
+                self.manual_attention("recovery_deadline_exhausted")
+                return False
+            attempt += 1
+            self.store(api_health="RECOVERING", recovery_attempts=self.state.get("recovery_attempts", 0)+1)
+            self.log.emit("recovery_attempt", attempt=attempt, at=self.now().isoformat())
+            try:
+                self.verified_recovery_snapshot()
+                self.check_recovery_clock()
+                if self.now() > limit or (policy.mode == "bounded_delayed" and self.now() >= limit):
+                    self.manual_attention("recovery_completed_after_deadline")
+                    return False
+                self.store(api_health="HEALTHY", next_recovery_at=None,
+                           recovered_at=self.now().isoformat(), operator_attention=False)
+                self._active_read_limit = None
+                self.log.emit("recovery_succeeded", at=self.now().isoformat(), scheduled_close=self.plan.exit.isoformat())
+                return True
+            except TransientReadError as exc:
+                self.store(api_health="DEGRADED", last_read_error={"api": exc.api, "reason": exc.reason})
+                self.log.emit("recovery_failed", api=exc.api, reason=exc.reason, attempt=attempt)
+
+    def hold_until_scheduled_close(self):
+        quotes_done = False
+        while self.now() < self.plan.exit:
+            self.check_recovery_clock()
+            self.sleep(min(30, (self.plan.exit-self.now()).total_seconds()))
+            self.check_recovery_clock()
+            self.mark_close_due()
+            if self.now() < self.plan.exit:
+                self.verified_recovery_snapshot()
+                if not quotes_done and self.now() >= self.plan.exit-timedelta(seconds=30):
+                    quotes_done = True
+                    self.record_quotes("exit")
+        self.mark_close_due()
+        self.check_recovery_clock()
+        if self.state.get("operator_attention"):
+            raise OrderNotSent("manual_review_required")
+        policy = self.recovery_policy
+        if policy.mode == "scheduled_only" and (self.now()-self.plan.exit).total_seconds() > 2:
+            raise OrderNotSent("scheduled_close_missed")
+        if policy.mode == "bounded_delayed" and self.now() >= policy.limit(self.plan):
+            raise OrderNotSent("delayed_close_deadline_exceeded")
+        # Existing 180-second close budget is anchored once, never reset by recovery.
+        end = min(self.plan.exit.replace(hour=15, minute=35, second=0, microsecond=0),
+                  self.plan.exit+timedelta(seconds=180) if policy.mode == "scheduled_only" else
+                  min(self.now()+timedelta(seconds=180), policy.limit(self.plan)))
+        self.store(close_operation_until=self.state.get("close_operation_until") or end.isoformat())
+        self._active_read_limit = datetime.fromisoformat(self.state["close_operation_until"])
+        self.log.emit("exit_trigger", scheduled_at=self.plan.exit.isoformat(), triggered_at=self.now().isoformat(),
+                      delay_seconds=(self.now()-self.plan.exit).total_seconds())
+        self.close()
 
     def snapshot(self):
         orders, positions = self.broker.orders(), self.broker.positions()
@@ -1095,11 +1448,47 @@ class DemoSession:
                     self.store()
                     return order
             except BrokerError as exc:
+                if self.recovery_policy is not None:
+                    raise
                 self.log.emit("reconciliation_retry", stage=leg["stage"], reason=str(exc))
             self.sleep(1)
         return None
 
     def send(self, stage, side, orders, quantity=None):
+        with order_action():
+            if getattr(self, "_sending", False):
+                raise OrderNotSent("reentrant_send")
+            self._sending = True
+            try:
+                return self._send_locked(stage, side, orders, quantity)
+            finally:
+                self._sending = False
+
+    def _verify_owner(self):
+        expected = self.state.get("owner_fingerprint")
+        if expected is None:
+            if getattr(self.broker, "_requires_owner", False) is True:
+                raise OrderNotSent("account_identity_missing")
+            return  # isolated Mock sessions; execute_demo always binds the owner
+        settings = self.broker.settings
+        key = settings.get("NH_APP_KEY") if isinstance(settings, dict) else None
+        if not isinstance(key, str) or hashlib.sha256(key.encode("utf-8")).hexdigest() != expected:
+            raise OrderNotSent("account_identity_changed")
+
+    def _validate_exit_snapshot(self, snapshot, *, pending_leg=None):
+        orders, positions = snapshot
+        for leg in self.state["legs"]:
+            if leg is pending_leg or leg.get("not_sent"):
+                continue
+            order = self.resolve(leg, orders)
+            if order is None and leg.get("response_error") == "OrderRejected" and not leg.get("id"):
+                continue  # explicit rejection still requires full holding reconciliation below
+            if not self.settled(order):
+                raise OrderNotSent("existing_order_unverified")
+        return self.check_holding((orders, positions))
+
+    def _send_locked(self, stage, side, orders, quantity=None):
+        self._verify_owner()
         quantity = quantity if quantity is not None else (self.quantity if stage == "entry" else abs(self.expected_position()))
         if type(quantity) is not int or not 1 <= quantity <= self.quantity:
             raise RehearsalError("확인된 주문 수량 범위를 벗어났습니다.")
@@ -1117,14 +1506,60 @@ class DemoSession:
             self.log.emit("entry_not_sent", reason="주문 의도 저장 후 진입 허용 시각 초과")
             return leg
         # 상태를 먼저 저장한 뒤 한 번만 전송. 응답 미확정 시 내역부터 대조합니다.
+        def final_guard():
+            self._verify_owner()
+            if self.recovery_policy is not None:
+                self.check_recovery_clock()
+                if self.state.get("operator_attention"):
+                    raise OrderNotSent("manual_review_required")
+                if stage == "exit":
+                    until = self.state.get("close_operation_until")
+                    if until is None or self.now() >= datetime.fromisoformat(until):
+                        raise OrderNotSent("close_policy_deadline_exceeded")
+            check_order_window(self.now(), self.state["day"], self.log, stage=stage,
+                               deadline=getattr(self, "_close_deadline", None) if stage == "exit" else None,
+                               monotonic=self.monotonic)
+            if stage == "entry" and (self.now() - self.plan.entry).total_seconds() > 2:
+                raise OrderNotSent("entry_deadline_exceeded")
+
+        def pre_guard():
+            final_guard()
+            if stage == "exit":
+                try:
+                    current = self._validate_exit_snapshot(self.snapshot(), pending_leg=leg)
+                    if current != quantity or side != ("SELL" if self.expected_position() > 0 else "BUY"):
+                        raise OrderNotSent("exit_plan_changed")
+                except OrderNotSent:
+                    raise
+                except (BrokerError, RehearsalError) as exc:
+                    self.log.emit("exit_plan_rejected", error_type=type(exc).__name__,
+                                  reason="latest_state_not_verified")
+                    raise OrderNotSent("exit_revalidation_failed") from None
+                self.log.emit("exit_revalidated", quantity=current, side=side,
+                              checked_at=self.now().isoformat(), account_binding="app_key_fingerprint")
+            final_guard()
+
+        previous_pre = getattr(self.broker, "_pre_order_guard", None)
+        previous_final = getattr(self.broker, "_final_order_guard", None)
+        self.broker._pre_order_guard, self.broker._final_order_guard = pre_guard, final_guard
         try:
+            final_guard()
             ack = self.broker.send_order(self.symbol, side, quantity)
             leg.update(id=ack["id"], sent_at=ack["sent_at"], received_at=ack["received_at"])
             self.log.emit("order_acknowledged", stage=stage, **ack)
+            if stage == "exit" and self.recovery_policy is not None:
+                self.log.emit("close_submitted", order_id=ack["id"], at=ack["sent_at"])
         except (UnknownOrderOutcome, OrderRejected) as exc:
             leg["response_error"] = type(exc).__name__
             leg["sent_at"] = getattr(exc, "sent_at", None) or self.broker.last_request.get("sent_at")
             self.log.emit("order_response_needs_reconciliation", stage=stage, reason=str(exc))
+        except OrderNotSent as exc:
+            leg.update(not_sent=True, not_sent_reason=exc.reason, sent_at=None)
+            self.store()
+            self.log.emit("order_not_sent", stage=stage, reason=exc.reason)
+            raise
+        finally:
+            self.broker._pre_order_guard, self.broker._final_order_guard = previous_pre, previous_final
         self.store()
         return leg
 
@@ -1167,6 +1602,11 @@ class DemoSession:
             raise RehearsalError("청산 완료 조건인 잔고 0·관련 미체결 없음이 확인되지 않았습니다.")
         self.store(phase=phase, flat_verified=True, finished_at=self.now().isoformat())
         self.log.emit("flat_verified", phase=phase, checked_at=self.state["finished_at"])
+        if self.recovery_policy is not None:
+            self.store(operator_attention=False, close_status="VERIFIED", scheduler_running=False,
+                       last_verified_position=None, position_verified_at=self.now().isoformat(),
+                       last_reconciled_at=self.now().isoformat())
+            self.log.emit("close_verified", phase=phase, at=self.now().isoformat())
 
     def preflight(self, signal):
         if not self.symbol.startswith(self.allowed_prefixes):
@@ -1207,12 +1647,33 @@ class DemoSession:
         return position["quantity"]
 
     def close(self, snapshot=None):
+        with order_action():
+            if getattr(self, "_closing", False):
+                raise OrderNotSent("reentrant_close")
+            self._closing = True
+            try:
+                return self._close_locked(snapshot)
+            finally:
+                self._closing = False
+
+    def _close_locked(self, snapshot=None):
+        self._verify_owner()
+        if snapshot is not None:
+            self.log.emit("exit_plan_discarded", reason="fresh_revalidation_required")
+        snapshot = None
         entry = self.state["legs"][self.state["entry"]]
         opposite = "SELL" if entry["side"] == "BUY" else "BUY"
         deadline = self.monotonic() + 180
+        if self.recovery_policy is not None:
+            until = self.state.get("close_operation_until")
+            if until is not None:
+                deadline = min(deadline, self.monotonic()+max(0, (datetime.fromisoformat(until)-self.now()).total_seconds()))
+        self._close_deadline = deadline
         while self.monotonic() < deadline:
             if self.state["exit"] is not None:
                 leg = self.state["legs"][self.state["exit"]]
+                if leg.get("not_sent"):
+                    raise OrderNotSent("previous_exit_not_sent_requires_review")
                 order = self.poll(leg)
                 if order is None:
                     order = self.cancel_pending(leg)
@@ -1222,10 +1683,12 @@ class DemoSession:
             if self.expected_position() == 0:
                 self.finish("completed")
                 return
-            if not "090000" <= self.now().strftime("%H%M%S") < "153500":
-                raise RehearsalError("자동 주문 시간 밖입니다. HTS에서 미완료 상태를 확인하세요.")
-            snapshot = snapshot or self.snapshot()
-            remaining = self.check_holding(snapshot)
+            check_order_window(self.now(), self.state["day"], self.log, stage="close_validation",
+                               deadline=deadline, monotonic=self.monotonic)
+            snapshot = self.snapshot()
+            remaining = self._validate_exit_snapshot(snapshot)
+            check_order_window(self.now(), self.state["day"], self.log, stage="close_after_query",
+                               deadline=deadline, monotonic=self.monotonic)
             if sum(leg["stage"] == "exit" for leg in self.state["legs"]) >= 3:
                 break
             self.send("exit", opposite, snapshot[0], quantity=remaining)
@@ -1265,6 +1728,90 @@ class DemoSession:
             self.log.emit("quotes_unavailable", stage=stage, error_type=type(exc).__name__)
 
     def run(self, signal=None, *, resume=False):
+        if self.recovery_policy is None:
+            return self._run_flow(signal, resume=resume)  # historical regression fixtures only
+        if not self._monitor_lock.acquire(blocking=False):
+            raise OrderNotSent("reentrant_recovery_monitor")
+        if self._monitor_active:
+            self._monitor_lock.release()
+            raise OrderNotSent("reentrant_recovery_monitor")
+        self._monitor_active = True
+        try:
+            if self.state["phase"] in TERMINAL:
+                return
+            if resume and self.state.get("operator_attention"):
+                self.manual_attention("saved_attention_requires_operator_review")
+                return
+            if (resume and self.state["exit"] is None and self.now() > self.plan.exit
+                    and self.recovery_policy.mode == "scheduled_only"):
+                # Scheduler wake tolerance is not permission to start a new late job on restart.
+                self.manual_attention("scheduled_close_missed_on_resume")
+                return
+            self.store(scheduler_running=True)
+            while True:
+                try:
+                    self.check_recovery_clock()
+                    return self._run_flow(signal, resume=resume)
+                except TransientReadError as exc:
+                    self.store(last_read_error={"api": exc.api, "reason": exc.reason}, api_health="DEGRADED")
+                    if self.state["entry"] is None:
+                        self.manual_attention("read_failure_before_entry")
+                        return
+                    if self.state["exit"] is not None:
+                        # After an exit intent, never return to the fresh-order scheduler.
+                        self.reconcile_exit_read_only()
+                        return
+                    if not self.recover_reads(exc):
+                        return
+                    resume = True
+        except (Exception, KeyboardInterrupt) as exc:
+            if (isinstance(exc, KeyboardInterrupt) and self.state["phase"] == "holding"
+                    and self.state.get("api_health") == "HEALTHY" and not self.state.get("operator_attention")):
+                # Preserve the pre-existing explicit operator-stop cleanup; a read failure
+                # never grants this permission. Latest state/time guards still apply.
+                self._operator_stop_cleanup = True
+                raise
+            reason = (exc.reason if isinstance(exc, (OrderNotSent, ReadAPIError)) else
+                      "schema_error" if isinstance(exc, SchemaError) else
+                      "state_mismatch" if isinstance(exc, RehearsalError) else
+                      "interrupted" if isinstance(exc, KeyboardInterrupt) else type(exc).__name__)
+            if isinstance(exc, (SchemaError, ReadAPIError)):
+                self.store(api_health="UNAVAILABLE")
+            self.log.emit("close_blocked", reason=reason, at=self.now().isoformat())
+            self.manual_attention(reason)
+        finally:
+            self._monitor_active = False
+            self._monitor_lock.release()
+
+    def reconcile_exit_read_only(self):
+        """Unknown/partial exit recovery must not cancel or create another order."""
+        policy = self.recovery_policy
+        limit = policy.limit(self.plan)
+        while True:
+            self.check_recovery_clock()
+            try:
+                self._verify_owner()
+                orders, positions = self.snapshot()
+                for leg in self.state["legs"]:
+                    if leg.get("not_sent"):
+                        continue
+                    if not self.settled(self.resolve(leg, orders)):
+                        raise OrderNotSent("existing_order_unverified")
+                if self.expected_position() != 0 or not self.consistent(positions):
+                    raise OrderNotSent("exit_not_flat_requires_review")
+                self.finish("completed")
+                return
+            except TransientReadError as exc:
+                self.store(api_health="DEGRADED", last_read_error={"api": exc.api, "reason": exc.reason})
+                if self.now() >= limit:
+                    self.manual_attention("exit_outcome_unverified")
+                    return
+                delay = min(policy.interval_seconds, (limit-self.now()).total_seconds())
+                self.store(next_recovery_at=(self.now()+timedelta(seconds=delay)).isoformat())
+                self.log.emit("recovery_attempt", domain="exit_read_only", delay_seconds=delay)
+                self.sleep(delay)
+
+    def _run_flow(self, signal=None, *, resume=False):
         if not resume:
             orders = self.preflight(signal)
             if signal["direction"] == "NO_TRADE":
@@ -1295,6 +1842,9 @@ class DemoSession:
             leg = self.state["legs"][self.state["entry"]]
             # 이미 청산 요청까지 했다면 과거 진입 잔고와 비교하지 않고 청산 내역부터 복구.
             if self.state["exit"] is not None:
+                if self.recovery_policy is not None:
+                    self.reconcile_exit_read_only()
+                    return
                 self.close()
                 return
         if leg.get("not_sent"):
@@ -1310,6 +1860,9 @@ class DemoSession:
             return
         self.store(phase="holding")
         self.log.emit("entry_fill_verified", order=order, verified_at=self.now().isoformat())
+        if self.recovery_policy is not None:
+            self.hold_until_scheduled_close()
+            return
         # 청산 직전까지 보유·주문내역을 대조하고 마지막 30초는 시간 대기에 사용.
         prepare_exit = self.plan.exit - timedelta(seconds=30)
         while self.now() < prepare_exit:
@@ -1332,6 +1885,16 @@ class DemoSession:
         """오류·중단 시 확인 가능한 본 시험 포지션만 정리. 불명확하면 보류."""
         if self.state["phase"] in TERMINAL:
             return
+        if self.recovery_policy is not None:
+            if not getattr(self, "_operator_stop_cleanup", False):
+                self.manual_attention("runner_stopped_no_automatic_liquidation")
+                return
+            self._operator_stop_cleanup = False
+            limit = min(self.now()+timedelta(seconds=180),
+                        self.plan.exit.replace(hour=15, minute=35, second=0, microsecond=0))
+            self.store(close_operation_until=limit.isoformat(), emergency_reason="explicit_operator_stop_healthy")
+            self._active_read_limit = limit
+            self.log.emit("existing_operator_stop_cleanup", reason="explicit_operator_stop_healthy")
         if not self.state["legs"]:
             self.store(phase="not_entered")
             return
@@ -1448,7 +2011,7 @@ class DemoSession:
             "entry_price": entry_price, "exit_price": str(exit_price) if exit_price is not None else None,
             "entry_vwap": entry_vwap, "exit_vwap": str(exit_vwap) if exit_vwap is not None else None,
             "price_basis": price_basis,
-            "price_note": "표시가격은 평균체결가 우선, 없으면 일반 체결가. 여러 청산 주문은 각 체결수량으로 가중합산.",
+            "price_note": "exec_pric 기준 참고가격. avg_exec_pric은 미사용(0 정상). 주문별 VWAP 미검증; 여러 청산 주문 참고가는 최종 체결수량으로 가중합산.",
             "entry_send_delay_seconds": entry_delay, "exit_send_delay_seconds": exit_delay,
             "send_timing_ok": all(v is not None and 0 <= v <= 2 for v in (entry_delay, exit_delay)),
             "gross_pnl_krw": gross, "gross_pnl_ticks": ticks, "gross_pnl_contract_ticks": contract_ticks,
@@ -1460,6 +2023,15 @@ class DemoSession:
             "fee_status": "확인 불가: 비용 차감 후 손익은 계산하지 않음", "error": state.get("last_error")}
         if state.get("price_recovery"):
             result["price_recovery"] = state["price_recovery"]
+        if state.get("recovery_policy") is not None:
+            result["recovery"] = {k: state.get(k) for k in (
+                "execution_id", "strategy_status", "api_health", "recovery_policy", "scheduled_close",
+                "close_status", "close_operation_until", "operator_attention", "manual_reason",
+                "outage_started_at", "recovered_at", "next_recovery_at", "recovery_attempts",
+                "api_observations", "last_verified_position", "position_verified_at", "last_reconciled_at")}
+            result["possible_open_position"] = not state["flat_verified"]
+            result["external_notification_sent"] = False
+            result["scheduler_runs_after_process_exit"] = False
         self.log.save(f"summary{suffix}.json", result)
         fields = {"date": state["day"], "symbol": self.symbol, "status": state["phase"],
             "execution_status": execution_status, "price_verification_status": price_verification_status,
@@ -1503,6 +2075,13 @@ class DemoSession:
         if state.get("price_recovery"):
             lines += ["", "기존 실행 기록과 저장된 재조회 응답으로 가격만 보완한 보고서입니다. 신규 주문·조회는 하지 않았습니다.",
                       "원래 신호 시각과 체결 시각·수량은 변경하지 않았습니다."]
+        if state.get("recovery_policy") is not None:
+            lines += ["", f"- 전략 / API 상태: {state.get('strategy_status')} / {state.get('api_health')}",
+                      f"- 예정 청산: {state.get('scheduled_close')}; 청산 상태: {state.get('close_status')}",
+                      f"- 운영자 확인: {state.get('operator_attention')}; 사유: {state.get('manual_reason')}",
+                      "- 외부 알림은 전송하지 않았습니다. 프로세스 종료 후 예약 작업은 실행되지 않습니다."]
+            if not state["flat_verified"]:
+                lines.append("- 경고: 미청산 포지션 가능. HTS에서 잔고·미체결 확인 및 수동 대응 필요.")
         (self.log.directory / f"summary{suffix}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -1551,7 +2130,8 @@ def execute_demo(args, log, plan):
             day_record = guard.directory / "strategy_days" / owner / (args.date + "_A67.json") if strategy_run else None
             session = DemoSession(broker, log, guard, plan, args.symbol, resume=args.resume,
                                   quantity=quantity, allowed_prefixes=("A67",) if strategy_run else ("A65",),
-                                  capture_quotes=strategy_run, day_record=day_record)
+                                  capture_quotes=strategy_run, day_record=day_record,
+                                  recovery_policy=getattr(args, "recovery_policy", RecoveryPolicy()))
             if not args.resume:
                 session.store(owner_fingerprint=owner)
             if args.resume:
@@ -1639,12 +2219,21 @@ def main(argv=None):
     parser.add_argument("--exit", default="15:30", help="청산 주문 전송 목표 시각")
     parser.add_argument("--demo-orders", action="store_true", help="국내 모의계좌에 실제 시장가 주문 전송")
     parser.add_argument("--resume", action="store_true", help="미완료 전략 실행을 저장된 설정으로 복구")
+    parser.add_argument("--recovery-policy", choices=("scheduled_only", "bounded_delayed"), default="scheduled_only")
+    parser.add_argument("--recovery-interval", type=int, default=30, help="조회 소진 후 감시 간격, 최소 30초")
+    parser.add_argument("--recovery-max-interval", type=int, default=60, help="감시 백오프 상한, 최대 300초")
+    parser.add_argument("--delayed-close-until", help="승인된 지연 청산 상한 HH:MM, 최대 15:35 미만 전송")
+    parser.add_argument("--recovery-approval", help="팀 승인 참조 ID (비밀정보 입력 금지)")
     args = parser.parse_args(argv)
     args.strategy_run = True
     try:
         if args.resume and not args.demo_orders:
             raise RehearsalError("--resume은 --demo-orders와 함께 사용합니다.")
         plan = load_resume(args) if args.resume else make_schedule(args.date, args.cutoff, args.entry, args.exit)
+        args.recovery_policy = RecoveryPolicy(args.recovery_policy, args.recovery_interval,
+                                             args.recovery_max_interval, args.delayed_close_until,
+                                             args.recovery_approval)
+        args.recovery_policy.limit(plan)
         if not re.fullmatch(r"A67[A-Za-z0-9]{3,17}", args.symbol):
             raise RehearsalError("과제 실행은 10년 국채선물(A67)만 지원합니다.")
         if plan.exit.strftime("%H%M%S") > "153200":
@@ -1660,6 +2249,7 @@ def main(argv=None):
                      else "날짜·시간 또는 저장된 복구 상태를 확인하세요.")
 
     configuration = {"environment": "DEMO", "symbol": args.symbol, "quantity": args.quantity,
+                     "recovery_policy": asdict(args.recovery_policy),
                      "schedule": plan.public(), "results": str(RESULT_DIR),
                      "signal_rule": "관측 마감까지 완성된 1분봉 종가가 전 거래일 종가보다 높으면 매수, 낮으면 매도, 같으면 미거래"}
     print(json.dumps(configuration, ensure_ascii=False, indent=2))

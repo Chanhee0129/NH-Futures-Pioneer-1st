@@ -1,0 +1,1389 @@
+{
+  "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+  "run_py_sha256": "f99bf6bbad655ed216f4d5c6f61ed92c8bf5c2e5dc451464f40fe6ebc158d5bb",
+  "clock": "2026-10-28 KST synthetic clock; each timeout consumes 5 simulated seconds",
+  "warnings": [
+    "Passing tests do not eliminate external TOCTOU or verify live server behavior.",
+    "Actual incident cause remains unknown without logs.",
+    "No credentials or actual trading transport used."
+  ],
+  "scenarios": [
+    {
+      "scenario": "one_failure",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": true,
+      "runner_returned_at": "2026-10-28T15:30:00+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        },
+        {
+          "side": "BUY",
+          "received_at": "2026-10-28T15:30:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:30:00+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:30:00+09:00",
+            "open-interest": "2026-10-28T15:30:00+09:00",
+            "price-bid": "2026-10-28T15:29:30+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": false,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 0,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "one_failure",
+      "failed_api": "open-interest",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": true,
+      "runner_returned_at": "2026-10-28T15:30:00+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        },
+        {
+          "side": "BUY",
+          "received_at": "2026-10-28T15:30:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:30:00+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:30:00+09:00",
+            "open-interest": "2026-10-28T15:30:00+09:00",
+            "price-bid": "2026-10-28T15:29:30+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": false,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 0,
+      "failed_reads": [
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "three_failures",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:10:18+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:10:18+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        },
+        {
+          "side": "BUY",
+          "received_at": "2026-10-28T15:10:18+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:10:18+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:10:18+09:00",
+            "open-interest": "2026-10-28T15:10:18+09:00",
+            "price-bid": "2026-10-28T14:59:15+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:10:18+09:00",
+        "open-interest": "2026-10-28T15:10:18+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:10:18+09:00",
+      "early_exit_event": true,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 1,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "three_failures",
+      "failed_api": "open-interest",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:10:18+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:10:18+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        },
+        {
+          "side": "BUY",
+          "received_at": "2026-10-28T15:10:18+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:10:18+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:10:18+09:00",
+            "open-interest": "2026-10-28T15:10:18+09:00",
+            "price-bid": "2026-10-28T14:59:15+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:10:18+09:00",
+        "open-interest": "2026-10-28T15:10:18+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:10:18+09:00",
+      "early_exit_event": true,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 1,
+      "failed_reads": [
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "recover_1515",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:11:14+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:09:30+09:00",
+        "open-interest": "2026-10-28T15:09:30+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:09:30+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:18+09:00",
+          "failed_at": "2026-10-28T15:10:23+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:24+09:00",
+          "failed_at": "2026-10-28T15:10:29+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:31+09:00",
+          "failed_at": "2026-10-28T15:10:36+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:37+09:00",
+          "failed_at": "2026-10-28T15:10:42+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:43+09:00",
+          "failed_at": "2026-10-28T15:10:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:50+09:00",
+          "failed_at": "2026-10-28T15:10:55+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:56+09:00",
+          "failed_at": "2026-10-28T15:11:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:11:02+09:00",
+          "failed_at": "2026-10-28T15:11:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:11:09+09:00",
+          "failed_at": "2026-10-28T15:11:14+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner.",
+      "separate_post_return_probe": {
+        "at": "2026-10-28T15:15:00+09:00",
+        "order_count": 1,
+        "positions": [
+          {
+            "side": "SELL",
+            "quantity": 10
+          }
+        ],
+        "runner_phase_unchanged": "attention",
+        "automatic_orders_after_recovery": 0,
+        "note": "Explicit test-only read probe after runner returned; not automatic recovery."
+      }
+    },
+    {
+      "scenario": "recover_1515",
+      "failed_api": "open-interest",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:11:14+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:10:56+09:00",
+        "open-interest": "2026-10-28T15:09:30+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:09:30+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:18+09:00",
+          "failed_at": "2026-10-28T15:10:23+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:24+09:00",
+          "failed_at": "2026-10-28T15:10:29+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:31+09:00",
+          "failed_at": "2026-10-28T15:10:36+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:37+09:00",
+          "failed_at": "2026-10-28T15:10:42+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:43+09:00",
+          "failed_at": "2026-10-28T15:10:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:50+09:00",
+          "failed_at": "2026-10-28T15:10:55+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:56+09:00",
+          "failed_at": "2026-10-28T15:11:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:11:02+09:00",
+          "failed_at": "2026-10-28T15:11:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:11:09+09:00",
+          "failed_at": "2026-10-28T15:11:14+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner.",
+      "separate_post_return_probe": {
+        "at": "2026-10-28T15:15:00+09:00",
+        "order_count": 1,
+        "positions": [
+          {
+            "side": "SELL",
+            "quantity": 10
+          }
+        ],
+        "runner_phase_unchanged": "attention",
+        "automatic_orders_after_recovery": 0,
+        "note": "Explicit test-only read probe after runner returned; not automatic recovery."
+      }
+    },
+    {
+      "scenario": "through_1530",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:11:14+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:09:30+09:00",
+        "open-interest": "2026-10-28T15:09:30+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:09:30+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:18+09:00",
+          "failed_at": "2026-10-28T15:10:23+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:24+09:00",
+          "failed_at": "2026-10-28T15:10:29+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:31+09:00",
+          "failed_at": "2026-10-28T15:10:36+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:37+09:00",
+          "failed_at": "2026-10-28T15:10:42+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:43+09:00",
+          "failed_at": "2026-10-28T15:10:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:50+09:00",
+          "failed_at": "2026-10-28T15:10:55+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:10:56+09:00",
+          "failed_at": "2026-10-28T15:11:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:11:02+09:00",
+          "failed_at": "2026-10-28T15:11:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:11:09+09:00",
+          "failed_at": "2026-10-28T15:11:14+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner.",
+      "separate_post_return_probe": {
+        "at": "2026-10-28T15:30:01+09:00",
+        "order_count": 1,
+        "positions": [
+          {
+            "side": "SELL",
+            "quantity": 10
+          }
+        ],
+        "runner_phase_unchanged": "attention",
+        "automatic_orders_after_recovery": 0,
+        "note": "Explicit test-only read probe after runner returned; not automatic recovery."
+      }
+    },
+    {
+      "scenario": "through_1530",
+      "failed_api": "open-interest",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:11:14+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:10:56+09:00",
+        "open-interest": "2026-10-28T15:09:30+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:09:30+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:00+09:00",
+          "failed_at": "2026-10-28T15:10:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:06+09:00",
+          "failed_at": "2026-10-28T15:10:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:13+09:00",
+          "failed_at": "2026-10-28T15:10:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:18+09:00",
+          "failed_at": "2026-10-28T15:10:23+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:24+09:00",
+          "failed_at": "2026-10-28T15:10:29+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:31+09:00",
+          "failed_at": "2026-10-28T15:10:36+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:37+09:00",
+          "failed_at": "2026-10-28T15:10:42+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:43+09:00",
+          "failed_at": "2026-10-28T15:10:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:50+09:00",
+          "failed_at": "2026-10-28T15:10:55+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:10:56+09:00",
+          "failed_at": "2026-10-28T15:11:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:11:02+09:00",
+          "failed_at": "2026-10-28T15:11:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "open-interest",
+          "started_at": "2026-10-28T15:11:09+09:00",
+          "failed_at": "2026-10-28T15:11:14+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner.",
+      "separate_post_return_probe": {
+        "at": "2026-10-28T15:30:01+09:00",
+        "order_count": 1,
+        "positions": [
+          {
+            "side": "SELL",
+            "quantity": 10
+          }
+        ],
+        "runner_phase_unchanged": "attention",
+        "automatic_orders_after_recovery": 0,
+        "note": "Explicit test-only read probe after runner returned; not automatic recovery."
+      }
+    },
+    {
+      "scenario": "market_down_at_exit",
+      "failed_api": "price-bid",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": true,
+      "runner_returned_at": "2026-10-28T15:30:00+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        },
+        {
+          "side": "BUY",
+          "received_at": "2026-10-28T15:30:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:30:00+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:30:00+09:00",
+            "open-interest": "2026-10-28T15:30:00+09:00",
+            "price-bid": "2026-10-28T14:59:15+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T14:59:15+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": false,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 1,
+      "failed_reads": [
+        {
+          "api": "price-bid",
+          "started_at": "2026-10-28T15:29:30+09:00",
+          "failed_at": "2026-10-28T15:29:35+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "price-bid",
+          "started_at": "2026-10-28T15:29:36+09:00",
+          "failed_at": "2026-10-28T15:29:41+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "price-bid",
+          "started_at": "2026-10-28T15:29:43+09:00",
+          "failed_at": "2026-10-28T15:29:48+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "unknown_before_exit",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:30:44+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:29:00+09:00",
+        "open-interest": "2026-10-28T15:29:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:29:00+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:29:30+09:00",
+          "failed_at": "2026-10-28T15:29:35+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:29:36+09:00",
+          "failed_at": "2026-10-28T15:29:41+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:29:43+09:00",
+          "failed_at": "2026-10-28T15:29:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:29:48+09:00",
+          "failed_at": "2026-10-28T15:29:53+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:29:54+09:00",
+          "failed_at": "2026-10-28T15:29:59+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:01+09:00",
+          "failed_at": "2026-10-28T15:30:06+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:07+09:00",
+          "failed_at": "2026-10-28T15:30:12+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:13+09:00",
+          "failed_at": "2026-10-28T15:30:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:20+09:00",
+          "failed_at": "2026-10-28T15:30:25+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:26+09:00",
+          "failed_at": "2026-10-28T15:30:31+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:32+09:00",
+          "failed_at": "2026-10-28T15:30:37+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:39+09:00",
+          "failed_at": "2026-10-28T15:30:44+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "lost_ack_known_fill",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": true,
+      "runner_returned_at": "2026-10-28T15:30:00+09:00",
+      "dispatch_block_reason": null,
+      "phase": "completed",
+      "flat_verified": true,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:30:00+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:30:00+09:00",
+            "open-interest": "2026-10-28T15:30:00+09:00",
+            "price-bid": "2026-10-28T15:29:30+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": false,
+      "attention_event": false,
+      "uncertain_order_identified": true,
+      "read_retry_exhausted_count": 0,
+      "failed_reads": [],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "lost_ack_reads_down",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:31:52+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 1,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [
+        {
+          "sent_at": "2026-10-28T15:30:00+09:00",
+          "last_successful_reads": {
+            "order-history": "2026-10-28T15:30:00+09:00",
+            "open-interest": "2026-10-28T15:30:00+09:00",
+            "price-bid": "2026-10-28T15:29:30+09:00"
+          }
+        }
+      ],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 6,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:00+09:00",
+          "failed_at": "2026-10-28T15:30:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:06+09:00",
+          "failed_at": "2026-10-28T15:30:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:13+09:00",
+          "failed_at": "2026-10-28T15:30:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:19+09:00",
+          "failed_at": "2026-10-28T15:30:24+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:25+09:00",
+          "failed_at": "2026-10-28T15:30:30+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:32+09:00",
+          "failed_at": "2026-10-28T15:30:37+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:38+09:00",
+          "failed_at": "2026-10-28T15:30:43+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:44+09:00",
+          "failed_at": "2026-10-28T15:30:49+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:51+09:00",
+          "failed_at": "2026-10-28T15:30:56+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:56+09:00",
+          "failed_at": "2026-10-28T15:31:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:02+09:00",
+          "failed_at": "2026-10-28T15:31:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:09+09:00",
+          "failed_at": "2026-10-28T15:31:14+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:15+09:00",
+          "failed_at": "2026-10-28T15:31:20+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:21+09:00",
+          "failed_at": "2026-10-28T15:31:26+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:28+09:00",
+          "failed_at": "2026-10-28T15:31:33+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:34+09:00",
+          "failed_at": "2026-10-28T15:31:39+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:40+09:00",
+          "failed_at": "2026-10-28T15:31:45+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:47+09:00",
+          "failed_at": "2026-10-28T15:31:52+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": 0,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "unknown_after_preparation",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:31:14+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:29:30+09:00",
+        "open-interest": "2026-10-28T15:29:30+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:29:30+09:00",
+      "early_exit_event": false,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 4,
+      "failed_reads": [
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:00+09:00",
+          "failed_at": "2026-10-28T15:30:05+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:06+09:00",
+          "failed_at": "2026-10-28T15:30:11+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:13+09:00",
+          "failed_at": "2026-10-28T15:30:18+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:18+09:00",
+          "failed_at": "2026-10-28T15:30:23+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:24+09:00",
+          "failed_at": "2026-10-28T15:30:29+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:31+09:00",
+          "failed_at": "2026-10-28T15:30:36+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:37+09:00",
+          "failed_at": "2026-10-28T15:30:42+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:43+09:00",
+          "failed_at": "2026-10-28T15:30:48+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:50+09:00",
+          "failed_at": "2026-10-28T15:30:55+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:30:56+09:00",
+          "failed_at": "2026-10-28T15:31:01+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:02+09:00",
+          "failed_at": "2026-10-28T15:31:07+09:00",
+          "type": "TimeoutError"
+        },
+        {
+          "api": "order-history",
+          "started_at": "2026-10-28T15:31:09+09:00",
+          "failed_at": "2026-10-28T15:31:14+09:00",
+          "type": "TimeoutError"
+        }
+      ],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "foreign_order_after_preparation",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:30:00+09:00",
+      "dispatch_block_reason": null,
+      "phase": "attention",
+      "flat_verified": false,
+      "transmissions": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [
+        {
+          "side": "SELL",
+          "received_at": "2026-10-28T15:00:00+09:00"
+        }
+      ],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:30:00+09:00",
+        "open-interest": "2026-10-28T15:30:00+09:00",
+        "price-bid": "2026-10-28T15:29:30+09:00"
+      },
+      "last_reconciliation_at": "2026-10-28T15:30:00+09:00",
+      "early_exit_event": true,
+      "attention_event": true,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 0,
+      "failed_reads": [],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    },
+    {
+      "scenario": "validation_crosses_order_cutoff",
+      "failed_api": "order-history",
+      "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+      "timeout_seconds_per_attempt": 5,
+      "runner_success": false,
+      "runner_returned_at": "2026-10-28T15:35:01+09:00",
+      "dispatch_block_reason": "outside_order_window",
+      "phase": "holding",
+      "flat_verified": false,
+      "transmissions": [],
+      "exit_transmission_count": 0,
+      "mock_cancel_calls": 0,
+      "acknowledgements": [],
+      "read_state_at_exit_send": [],
+      "last_successful_reads_at_return": {
+        "order-history": "2026-10-28T15:35:01+09:00",
+        "open-interest": "2026-10-28T15:35:01+09:00",
+        "price-bid": null
+      },
+      "last_reconciliation_at": "2026-10-28T15:35:01+09:00",
+      "early_exit_event": false,
+      "attention_event": false,
+      "uncertain_order_identified": false,
+      "read_retry_exhausted_count": 0,
+      "failed_reads": [],
+      "mock_exchange_truth_net_quantity": -10,
+      "truth_note": "Mock ledger is an external oracle, NOT verified state available to the runner."
+    }
+  ]
+}

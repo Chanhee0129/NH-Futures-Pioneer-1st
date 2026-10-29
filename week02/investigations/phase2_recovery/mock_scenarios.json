@@ -1,0 +1,2272 @@
+{
+  "evidence_type": "OFFLINE_MOCK_NOT_ACTUAL_INCIDENT",
+  "verified_on": "2026-10-29",
+  "clock": "Synthetic 2026-10-28 KST; immediate responses except injected backoff/delay",
+  "run_py_sha256": "3f66cdd6eb9fe9831423be316c2fe4634759ef577d0a52cfef04b44f8ffd30dd",
+  "external_notification_sent": false,
+  "scenarios": [
+    {
+      "scenario": "one_timeout",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 1,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:31+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:31+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "three_timeouts",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 3,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:33+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:33+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "three_position_timeouts",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 3,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:33+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:33+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "recover_1512",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 9,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:39+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:39+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "recover_1515",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 18,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:48+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:48+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "recover_1529",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 57,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:57+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:57+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:51+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:16:51+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:16:54+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:17:54+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:17:57+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:18:57+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:19:00+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:20:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:20:03+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:21:03+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:21:06+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:22:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:22:09+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:23:09+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:23:12+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:24:12+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:24:15+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:25:15+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:25:18+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:26:18+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:26:21+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:27:21+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:27:24+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:28:24+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:28:27+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "recover_152959",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00",
+          "failures": 60,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:51+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:16:51+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:16:54+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:17:54+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:17:57+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:18:57+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:19:00+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:20:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:20:03+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:21:03+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:21:06+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:22:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:22:09+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:23:09+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:23:12+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:24:12+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:24:15+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:25:15+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:25:18+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:26:18+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:26:21+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:27:21+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:27:24+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:28:24+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:28:27+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:29:30+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "scheduled_only_outage_at_1530",
+      "success": false,
+      "returned_at": "2026-10-28T15:30:01+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "UNAVAILABLE",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "read_monitor_deadline_exceeded",
+      "close_status": "DUE_BLOCKED",
+      "close_operation_until": null,
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:09:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "TRANSIENT_FAILURE",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": "timeout",
+          "last_success_at": "2026-10-28T15:09:30+09:00",
+          "failures": 61,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:09:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:09:30+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:51+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:16:51+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:16:54+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:17:54+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:17:57+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:18:57+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:19:00+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:20:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:20:03+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:21:03+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:21:06+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:22:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:22:09+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:23:09+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:23:12+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:24:12+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:24:15+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:25:15+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:25:18+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:26:18+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:26:21+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:27:21+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:27:24+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:28:24+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:28:27+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:29:30+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:01+09:00",
+          "event": "close_blocked"
+        },
+        {
+          "at": "2026-10-28T15:30:01+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -10
+    },
+    {
+      "scenario": "approved_delayed_recover_1531",
+      "success": true,
+      "returned_at": "2026-10-28T15:31:33+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:34:33+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:31:33+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:33+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:33+09:00",
+          "failures": 63,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:33+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:33+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:51+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:16:51+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:16:54+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:17:54+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:17:57+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:18:57+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:19:00+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:20:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:20:03+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:21:03+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:21:06+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:22:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:22:09+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:23:09+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:23:12+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:24:12+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:24:15+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:25:15+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:25:18+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:26:18+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:26:21+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:27:21+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:27:24+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:28:24+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:28:27+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:29:30+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:30+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:33+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "event": "recovery_succeeded"
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "event": "close_submitted"
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "approved_delayed_outage_past_1535",
+      "success": false,
+      "returned_at": "2026-10-28T15:35:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "UNAVAILABLE",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "recovery_deadline_exhausted",
+      "close_status": "DUE_BLOCKED",
+      "close_operation_until": null,
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:09:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "DEGRADED",
+          "observed_at": "2026-10-28T15:34:45+09:00",
+          "reason": "timeout",
+          "last_success_at": "2026-10-28T15:09:30+09:00",
+          "failures": 75,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:09:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:09:30+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:10:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:10:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:11:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:11:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:12:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:12:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:13:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:13:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:14:45+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:14:48+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:15:48+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:15:51+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:16:51+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:16:54+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:17:54+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:17:57+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:18:57+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:19:00+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:20:00+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:20:03+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:21:03+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:21:06+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:22:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:22:09+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:23:09+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:23:12+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:24:12+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:24:15+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:25:15+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:25:18+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:26:18+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:26:21+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:27:21+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:27:24+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:28:24+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:28:27+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:29:27+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:29:30+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:30+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:33+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:31:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:31:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:32:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:32:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:33:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:33:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:34:42+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:34:45+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:35:00+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -10
+    },
+    {
+      "scenario": "close_budget_not_reset",
+      "success": false,
+      "returned_at": "2026-10-28T15:33:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "UNAVAILABLE",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "recovery_deadline_exhausted",
+      "close_status": "DUE_BLOCKED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:29:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "DEGRADED",
+          "observed_at": "2026-10-28T15:32:42+09:00",
+          "reason": "timeout",
+          "last_success_at": "2026-10-28T15:29:30+09:00",
+          "failures": 12,
+          "first_failure_at": "2026-10-28T15:30:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:30+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:30+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:03+09:00",
+          "event": "degraded_entered"
+        },
+        {
+          "at": "2026-10-28T15:30:33+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:36+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:31:36+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:31:39+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:32:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:32:42+09:00",
+          "event": "recovery_failed"
+        },
+        {
+          "at": "2026-10-28T15:33:00+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -10
+    },
+    {
+      "scenario": "auth_failure",
+      "success": false,
+      "returned_at": "2026-10-28T15:10:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "UNAVAILABLE",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "authentication",
+      "close_status": "SCHEDULE_BLOCKED",
+      "close_operation_until": null,
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:09:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "UNAVAILABLE",
+          "observed_at": "2026-10-28T15:10:00+09:00",
+          "reason": "authentication",
+          "last_success_at": "2026-10-28T15:09:30+09:00",
+          "failures": 1,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:09:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:09:30+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:00+09:00",
+          "event": "close_blocked"
+        },
+        {
+          "at": "2026-10-28T15:10:00+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -10
+    },
+    {
+      "scenario": "rate_limit",
+      "success": false,
+      "returned_at": "2026-10-28T15:10:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "UNAVAILABLE",
+      "policy": {
+        "mode": "scheduled_only",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": null,
+        "approval_reference": null
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "rate_limit",
+      "close_status": "SCHEDULE_BLOCKED",
+      "close_operation_until": null,
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:09:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "UNAVAILABLE",
+          "observed_at": "2026-10-28T15:10:00+09:00",
+          "reason": "rate_limit",
+          "last_success_at": "2026-10-28T15:09:30+09:00",
+          "failures": 1,
+          "first_failure_at": "2026-10-28T15:10:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:09:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:09:30+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:15+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:15+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:10:00+09:00",
+          "event": "close_blocked"
+        },
+        {
+          "at": "2026-10-28T15:10:00+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -10
+    },
+    {
+      "scenario": "lost_ack",
+      "success": true,
+      "returned_at": "2026-10-28T15:30:00+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:30:00+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:30:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:30:00+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:30+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "lost_ack_then_outage",
+      "success": true,
+      "returned_at": "2026-10-28T15:31:09+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "completed",
+      "strategy_status": "COMPLETED",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": true,
+      "operator_attention": false,
+      "manual_reason": null,
+      "close_status": "VERIFIED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": null,
+      "position_verified_at": "2026-10-28T15:31:09+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:09+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:09+09:00",
+          "failures": 9,
+          "first_failure_at": "2026-10-28T15:30:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:09+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:09+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:30+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:31:09+09:00",
+          "event": "close_verified"
+        }
+      ],
+      "mock_exchange_net_quantity": 0
+    },
+    {
+      "scenario": "partial_then_outage",
+      "success": false,
+      "returned_at": "2026-10-28T15:31:09+09:00",
+      "orders": [
+        {
+          "at": "2026-10-28T15:00:00+09:00",
+          "side": "SELL",
+          "quantity": 10
+        },
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "side": "BUY",
+          "quantity": 10
+        }
+      ],
+      "mock_cancel_calls": 0,
+      "phase": "attention",
+      "strategy_status": "ATTENTION",
+      "api_health": "HEALTHY",
+      "policy": {
+        "mode": "bounded_delayed",
+        "interval_seconds": 30,
+        "max_interval_seconds": 60,
+        "delayed_until": "15:35",
+        "approval_reference": "OFFLINE-TEST"
+      },
+      "scheduled_close": "2026-10-28T15:30:00+09:00",
+      "flat_verified": false,
+      "operator_attention": true,
+      "manual_reason": "existing_order_unverified",
+      "close_status": "DUE_BLOCKED",
+      "close_operation_until": "2026-10-28T15:33:00+09:00",
+      "last_verified_position": {
+        "symbol": "A676C000",
+        "side": "SELL",
+        "quantity": 10,
+        "closable": 10,
+        "avg_price": null,
+        "raw_avg_price": 0,
+        "avg_price_status": "zero",
+        "avg_price_error": null
+      },
+      "position_verified_at": "2026-10-28T15:29:30+09:00",
+      "api_observations": {
+        "order-history": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:09+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:09+09:00",
+          "failures": 9,
+          "first_failure_at": "2026-10-28T15:30:00+09:00"
+        },
+        "open-interest": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:31:09+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:31:09+09:00"
+        },
+        "price": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T14:59:00+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T14:59:00+09:00"
+        },
+        "price-bid": {
+          "health": "HEALTHY",
+          "observed_at": "2026-10-28T15:29:30+09:00",
+          "reason": null,
+          "last_success_at": "2026-10-28T15:29:30+09:00"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-10-28T15:30:00+09:00",
+          "event": "scheduled_close_due"
+        },
+        {
+          "at": "2026-10-28T15:30:06+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:30:39+09:00",
+          "event": "recovery_attempt"
+        },
+        {
+          "at": "2026-10-28T15:31:09+09:00",
+          "event": "close_blocked"
+        },
+        {
+          "at": "2026-10-28T15:31:09+09:00",
+          "event": "manual_attention_required"
+        }
+      ],
+      "mock_exchange_net_quantity": -6
+    }
+  ]
+}
