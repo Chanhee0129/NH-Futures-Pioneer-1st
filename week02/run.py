@@ -70,7 +70,7 @@ ORDER_ACTION_LOCK = threading.RLock()
 
 @dataclass(frozen=True)
 class RecoveryPolicy:
-    """Local safety limits, NOT verified exchange rate limits. Delayed close is opt-in."""
+    """실행 정책. 기존 두 모드는 이전 실행의 복구 호환용으로 유지합니다."""
     mode: str = "scheduled_only"
     interval_seconds: int = 30
     max_interval_seconds: int = 60
@@ -78,7 +78,7 @@ class RecoveryPolicy:
     approval_reference: str | None = None
 
     def __post_init__(self):
-        if self.mode not in {"scheduled_only", "bounded_delayed"}:
+        if self.mode not in {"scheduled_only", "bounded_delayed", "scheduled_cached_once"}:
             raise ValueError("Unknown recovery policy")
         if (type(self.interval_seconds) is not int or type(self.max_interval_seconds) is not int
                 or not 30 <= self.interval_seconds <= self.max_interval_seconds <= 300):
@@ -93,6 +93,9 @@ class RecoveryPolicy:
             raise ValueError("Delayed settings require bounded_delayed policy")
 
     def limit(self, plan):
+        if self.mode == "scheduled_cached_once":
+            return min(plan.exit + timedelta(seconds=180),
+                       plan.exit.replace(hour=15, minute=35, second=0, microsecond=0))
         if self.mode == "scheduled_only":
             return plan.exit
         hour, minute = map(int, self.delayed_until.split(":"))
@@ -113,6 +116,11 @@ def verify_state_digest(state):
     if (expected is not None and expected != state_digest(state)) or (
             state.get("recovery_policy") is not None and expected is None):
         raise ValueError("Saved state integrity check failed; orders blocked")
+
+
+def strategy_record_path(directory, owner, plan):
+    """같은 계좌·거래일·진입 시각의 중복 실행만 예약 파일로 차단합니다."""
+    return Path(directory) / "strategy_days" / owner / plan.entry.strftime("%Y%m%d_A67_%H%M%S.json")
 
 
 SIDE = {"BUY": "1", "SELL": "2"}
@@ -193,11 +201,7 @@ def post(path: str, payload: dict, authorization: str | None = None):
     except error.HTTPError as exc:
         response = exc
     with response:
-        raw = response.read(2_000_001)
-        status = response.code
-    if len(raw) > 2_000_000:
-        raise ValueError("응답 크기 제한 초과")
-    return status, json.loads(raw)
+        return decode_http_response(response)
 
 
 def response_state(http_status: int, body, *, token: bool = False) -> str:
@@ -222,9 +226,99 @@ def public_codes(body: dict) -> dict[str, str]:
     return codes
 
 
+def diagnostic_text(value, secrets=()):
+    """오류 메시지만 제한적으로 보존. 헤더·본문 전체나 식별자는 기록하지 않음."""
+    if not isinstance(value, (str, int, float)) or isinstance(value, bool):
+        return "[제외]"
+    text = str(redact(str(value), tuple(secrets)))
+    text = re.sub(r"https?://[^\s<>\"']+", "[주소 제외]", text, flags=re.IGNORECASE)
+    # 알려진 비밀값 외에도 서버가 메시지에 덧붙인 인증·계좌 필드를 제거한다.
+    label = r"(?:access[_-]?token|refresh[_-]?token|token|app[_-]?secret|secret|app[_-]?key|authorization|password|passwd|account(?:[_-]?(?:no|number))?|acnt(?:[_-]?no)?|acct(?:[_-]?no)?|계좌(?:번호)?|성명)"
+    text = re.sub(label + r"[\s\"']*[:=][\s\"']*(?:Bearer\s+)?[^\s,;\"'}]+",
+                  "[인증·식별정보 제외]", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bBearer\s+\S+", "Bearer [제외]", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<!\w)[A-Za-z0-9_+/=-]{24,}(?!\w)", "[식별값 제외]", text)
+    text = re.sub(r"(?<!\d)\d(?:[ -]?\d){7,}(?!\d)", "[숫자 식별값 제외]", text)
+    return " ".join(text.split())[:500]
+
+
+def exception_diagnostic(failure, secrets=()):
+    """원래 예외 종류/원인은 남기되 임의 예외 원문에 섞인 비밀정보는 배제."""
+    cause = failure.reason if isinstance(failure, error.URLError) else failure.__cause__
+    def describe(exc):
+        if isinstance(exc, TimeoutError):
+            return "요청 제한 시간 초과"
+        if isinstance(exc, ConnectionError):
+            return "연결 중단 또는 재설정"
+        if isinstance(exc, json.JSONDecodeError):
+            return f"JSON 응답 해석 실패: line={exc.lineno}, column={exc.colno}, position={exc.pos}"
+        if isinstance(exc, UnicodeError):
+            return "응답 문자 디코딩 실패"
+        if isinstance(exc, error.URLError):
+            return "URL 전송 실패; cause_type과 오류 번호 확인"
+        if isinstance(exc, OSError) and isinstance(exc.errno, int):
+            return diagnostic_text(os.strerror(exc.errno), secrets)
+        if isinstance(exc, BrokerError):
+            return diagnostic_text(str(exc), secrets)
+        if isinstance(exc, KeyboardInterrupt):
+            return "사용자 중단"
+        return "예외 원문 제외; 예외 종류와 오류 번호 확인"
+    info = {"exception_type": type(failure).__name__, "exception_message": describe(failure),
+            "cause_type": type(cause).__name__ if isinstance(cause, BaseException) else None,
+            "cause_message": describe(cause) if isinstance(cause, BaseException) else None,
+            "http_status": getattr(failure, "http_status", None),
+            "stage": getattr(failure, "diagnostic_stage", "transport"),
+            "response_request_id": getattr(failure, "response_request_id", None),
+            "message_policy": "normalized_exception_text"}
+    for prefix, exc in (("", failure), ("cause_", cause)):
+        for field in ("errno", "winerror"):
+            value = getattr(exc, field, None)
+            if isinstance(value, int):
+                info[prefix + field] = value
+    return info
+
+
+def response_diagnostic(body, secrets=()):
+    if not isinstance(body, dict):
+        return {}
+    return {field: diagnostic_text(body[field], secrets)
+            for field in ("msg_cntn", "errorMessage", "error_description", "message", "msg")
+            if field in body and body[field] is not None}
+
+
+def decode_http_response(response):
+    """본문 수신/JSON 오류에도 HTTP 상태를 보존하며 원문 본문은 저장하지 않음."""
+    status = response.code
+    headers = getattr(response, "headers", None) or {}
+    header_id = headers.get("x-request-id") or headers.get("x-correlation-id")
+    request_id = (header_id if isinstance(header_id, str)
+                  and re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", header_id) else None)
+    stage = "response_read"
+    try:
+        raw = response.read(2_000_001)
+        if len(raw) > 2_000_000:
+            raise SchemaError("응답 크기 제한 초과")
+        stage = "response_decode"
+        return status, json.loads(raw)
+    except (Exception, KeyboardInterrupt) as failure:
+        failure.http_status = status
+        failure.diagnostic_stage = stage
+        failure.response_request_id = request_id
+        raise
+
+
 def query_check(name: str, payload: dict, authorization: str, secrets: tuple[str, ...]):
     started = time.perf_counter()
-    status, body = post(READ_PATHS[name], payload, authorization)
+    sent_at = datetime.now(KST).isoformat(timespec="milliseconds")
+    try:
+        status, body = post(READ_PATHS[name], payload, authorization)
+    except (Exception, KeyboardInterrupt) as failure:
+        details = {"api": name, **exception_diagnostic(failure, secrets), "sent_at": sent_at,
+                   "finished_at": datetime.now(KST).isoformat(timespec="milliseconds"),
+                   "elapsed_ms": round((time.perf_counter() - started) * 1000, 3)}
+        exc = BrokerError("시세 조회 요청 실패: " + name)
+        exc.diagnostic = redact(details, secrets)
+        raise exc from None
     check = {"name": name, "http_status": status, "status": response_state(status, body),
              "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
              "request_parameters": payload}
@@ -233,6 +327,8 @@ def query_check(name: str, payload: dict, authorization: str, secrets: tuple[str
         return check
     check["response_fields"] = sorted(body.keys())
     check["codes"] = public_codes(body)
+    if check["status"] != "응답 수신":
+        check["messages"] = response_diagnostic(body, secrets)
     if name == "open-interest":
         # 잔고 원문은 저장하지 않고, 첫 페이지의 구조와 건수만 확인합니다.
         rows = body.get("Occurs1")
@@ -552,11 +648,7 @@ def demo_post(path, payload, authorization=None):
     except error.HTTPError as exc:
         response = exc
     with response:
-        raw = response.read(2_000_001)
-        status = response.code
-    if len(raw) > 2_000_000:
-        raise SchemaError("응답 크기 제한 초과")
-    return status, json.loads(raw)
+        return decode_http_response(response)
 
 
 class DemoBroker:
@@ -601,16 +693,32 @@ class DemoBroker:
         if not self.settings or settings_problem(self.settings):
             raise BrokerError("국내 모의 인증 설정이 필요합니다.")
         started = self.now()
+        started_request = time.perf_counter()
+        self.last_request = {"api": "authentication", "sent_at": started.isoformat(timespec="milliseconds"),
+                             "received_at": None, "elapsed_ms": None}
         self.requests_attempted += 1
         try:
             status, body = self.transport(TOKEN_PATH, {
                 "grant_type": "client_credentials", "appkey": self.settings["NH_APP_KEY"],
                 "appsecret": self.settings["NH_APP_SECRET"],
             })
-        except Exception:
-            raise ReadAPIError("authentication", "authentication_transport") from None
+        except (Exception, KeyboardInterrupt) as failure:
+            exc = ReadAPIError("authentication", "authentication_transport")
+            exc.diagnostic = self._request_failure("authentication", failure, started_request,
+                stage="authentication_" + getattr(failure, "diagnostic_stage", "transport"))
+            raise exc from None
         if not succeeded(status, body, token=True):
-            raise ReadAPIError("authentication", "authentication")
+            # 인증 응답 전체와 발급 토큰은 기록하지 않는다. 오류 메시지에 토큰을
+            # 재기재한 경우도 마스킹한 뒤 허용한 오류 필드만 진단에 전달한다.
+            returned_secrets = tuple(value for key, value in body.items()
+                                     if SENSITIVE_FIELD.search(str(key)) and isinstance(value, str) and value) if isinstance(body, dict) else ()
+            secrets = self._diagnostic_secrets() + returned_secrets
+            safe_body = {**public_codes(body), **response_diagnostic(body, secrets)} if isinstance(body, dict) else None
+            safe_body = redact(safe_body, secrets)
+            exc = ReadAPIError("authentication", "authentication")
+            exc.diagnostic = self._request_failure("authentication", exc, started_request,
+                status=status, body=safe_body, stage="authentication_response")
+            raise exc
         token = body.get("access_token")
         if not isinstance(token, str) or not token or "\n" in token or "\r" in token:
             raise SchemaError("접근토큰 형식 확인 필요")
@@ -691,6 +799,39 @@ class DemoBroker:
                                   note="응답 수신 복구. 주문·잔고 수량 검증은 별도 수행")
                 return body
 
+    def _diagnostic_secrets(self):
+        values = list(getattr(self.log, "secrets", ()) or ())
+        if self.authorization:
+            values.extend((self.authorization, self.authorization.removeprefix("Bearer ")))
+        if isinstance(self.settings, dict):
+            values.extend(self.settings.get(key) for key in ("NH_APP_KEY", "NH_APP_SECRET"))
+        return tuple(value for value in values if isinstance(value, str) and value)
+
+    def _request_failure(self, name, failure, started, *, status=None, body=None, stage=None):
+        secrets = self._diagnostic_secrets()
+        details = exception_diagnostic(failure, secrets)
+        if status is not None:
+            details["http_status"] = status
+        if stage is not None:
+            details["stage"] = stage
+        finished_at = self.now().isoformat(timespec="milliseconds")
+        self.last_request.update(finished_at=finished_at,
+            received_at=finished_at if details["http_status"] is not None else None,
+            elapsed_ms=round((time.perf_counter() - started) * 1000, 3))
+        details.update(api=name, sent_at=self.last_request.get("sent_at"),
+                       received_at=self.last_request["received_at"], finished_at=finished_at,
+                       elapsed_ms=self.last_request["elapsed_ms"],
+                       codes=public_codes(body) if isinstance(body, dict) else {},
+                       messages=response_diagnostic(body, secrets))
+        details = redact(details, secrets)
+        try:
+            self.log.emit("broker_failure", **details)
+        except Exception:
+            # 원래 요청 실패와 전송 여부를 로그 저장 실패로 덮어쓰지 않는다.
+            details["diagnostic_log_failed"] = True
+        self.last_request["diagnostic"] = details
+        return details
+
     def _request_once(self, name, payload):
         if name not in PATHS:
             raise BrokerError("허용하지 않은 모의 API 요청")
@@ -723,42 +864,68 @@ class DemoBroker:
         try:
             status, body = self.transport(PATHS[name], payload, self.authorization)
         except (Exception, KeyboardInterrupt) as failure:
+            diagnostic = self._request_failure(name, failure, started)
             if name in MUTATIONS:
                 exc = UnknownOrderOutcome("주문 응답 미확인: 주문내역 대조 필요")
                 exc.sent_at = self.last_request["sent_at"]
+                exc.diagnostic = diagnostic
                 raise exc from None
+            status = diagnostic["http_status"]
+            exc = None
             if name in RETRYABLE_READS:
                 cause = failure.reason if isinstance(failure, error.URLError) else failure
-                if isinstance(cause, (TimeoutError, ConnectionError)):
+                if status is not None and not 200 <= status < 300:
+                    reason = ("authentication" if status in {401, 403} else "rate_limit" if status == 429
+                              else "server_response" if status >= 500 else "response_schema")
+                    exc = ReadAPIError(name, reason)
+                elif isinstance(cause, (TimeoutError, ConnectionError)):
                     reason = "timeout" if isinstance(cause, TimeoutError) else "connection_interrupted"
-                    raise TransientReadError(name, reason) from None
-                if isinstance(failure, json.JSONDecodeError) and not failure.doc.strip():
-                    raise TransientReadError(name, "empty_response") from None
-            raise BrokerError("모의 조회 요청 실패: " + name) from None
-        self.last_request.update(received_at=self.now().isoformat(timespec="milliseconds"), elapsed_ms=round((time.perf_counter()-started)*1000, 3))
+                    exc = TransientReadError(name, reason)
+                elif isinstance(failure, json.JSONDecodeError) and not failure.doc.strip():
+                    exc = TransientReadError(name, "empty_response")
+                elif not isinstance(failure, KeyboardInterrupt):
+                    reason = ("response_decode" if isinstance(failure, (json.JSONDecodeError, UnicodeError))
+                              or diagnostic["stage"] == "response_decode" else "transport_failure")
+                    # 장애 대응 정책이 읽기 실패로 식별할 수 있게 하되 즉시 재시도는 늘리지 않는다.
+                    exc = ReadAPIError(name, reason)
+            if exc is None:
+                exc = BrokerError("모의 조회 요청 실패: " + name)
+            exc.diagnostic = diagnostic
+            raise exc from None
+        self.last_request.update(received_at=self.now().isoformat(timespec="milliseconds"),
+            finished_at=self.now().isoformat(timespec="milliseconds"),
+            elapsed_ms=round((time.perf_counter()-started)*1000, 3))
         codes = public_codes(body) if isinstance(body, dict) else {}
         try:
             self.log.emit("broker_response", api=name, http_status=status, codes=codes,
+                messages=response_diagnostic(body, self._diagnostic_secrets()) if not succeeded(status, body) else {},
                 sent_at=self.last_request["sent_at"], received_at=self.last_request["received_at"], elapsed_ms=self.last_request["elapsed_ms"])
-        except Exception:
+        except Exception as failure:
+            diagnostic = self._request_failure(name, failure, started, status=status, stage="response_logging")
             if name in MUTATIONS:
                 exc = UnknownOrderOutcome("주문 응답 후 기록 실패: 주문내역 대조 필요")
                 exc.sent_at = self.last_request["sent_at"]
+                exc.diagnostic = diagnostic
                 raise exc from None
-            raise BrokerError("조회 응답 기록 실패") from None
+            exc = BrokerError("조회 응답 기록 실패")
+            exc.diagnostic = diagnostic
+            raise exc from None
         if not succeeded(status, body):
             if name in MUTATIONS:
                 if isinstance(body, dict) and 200 <= status < 300 and codes:
-                    raise OrderRejected("주문 업무 응답 오류: " + json.dumps(codes))
-                exc = UnknownOrderOutcome("주문 응답 상태 미확인: 주문내역 대조 필요")
-                exc.sent_at = self.last_request["sent_at"]
-                raise exc
-            if name in RETRYABLE_READS and 200 <= status < 300 and (body is None or body == {} or body == ""):
-                raise TransientReadError(name, "empty_response")
-            reason = ("authentication" if status in {401, 403} else "rate_limit" if status == 429
-                      else "server_response" if status >= 500 else "business_response" if codes
-                      else "response_schema")
-            raise ReadAPIError(name, reason)
+                    exc = OrderRejected("주문 업무 응답 오류: " + json.dumps(redact(codes, self._diagnostic_secrets())))
+                else:
+                    exc = UnknownOrderOutcome("주문 응답 상태 미확인: 주문내역 대조 필요")
+                    exc.sent_at = self.last_request["sent_at"]
+            elif name in RETRYABLE_READS and 200 <= status < 300 and (body is None or body == {} or body == ""):
+                exc = TransientReadError(name, "empty_response")
+            else:
+                reason = ("authentication" if status in {401, 403} else "rate_limit" if status == 429
+                          else "server_response" if status >= 500 else "business_response" if codes
+                          else "response_schema")
+                exc = ReadAPIError(name, reason)
+            exc.diagnostic = self._request_failure(name, exc, started, status=status, body=body, stage="response_status")
+            raise exc
         return body
 
     def _rows(self, name, payload):
@@ -1168,7 +1335,7 @@ class DemoSession:
             if guard.state and guard.state.get("phase") not in TERMINAL:
                 raise RehearsalError("미완료 시험이 있습니다. --demo-orders --resume으로 대조하세요.")
             if self.day_record is not None and self.day_record.exists():
-                raise RehearsalError("이 계좌의 오늘 10년물 전략은 이미 실행됐습니다. 중복 진입을 차단합니다.")
+                raise RehearsalError("이 계좌의 같은 거래일·진입 시각 전략은 이미 실행됐습니다. 중복 진입을 차단합니다.")
             self.state = {"version": 1, "phase": "preparing", "mode": "DEMO", "symbol": symbol,
                 "quantity": quantity, "purpose": "strategy" if day_record is not None else "rehearsal",
                 "day": plan.entry.strftime("%Y%m%d"), "schedule": plan.public(),
@@ -1182,6 +1349,62 @@ class DemoSession:
         if recovery_policy is not None:
             self.broker._read_observer = self.observe_read
             self.broker._read_guard = self.check_read_budget
+
+    @property
+    def cached_exit_policy(self):
+        return self.recovery_policy is not None and self.recovery_policy.mode == "scheduled_cached_once"
+
+    def remember_position(self, snapshot):
+        orders, positions = snapshot
+        position = self.position(positions)
+        self.store(last_verified_position=dict(position) if position else None,
+                   position_verified_at=self.now().isoformat(),
+                   last_reconciled_at=self.now().isoformat(),
+                   cached_order_ids=[o["id"] for o in orders],
+                   cached_exit_ready=bool(position))
+
+    def cached_exit_quantity(self, pending_leg=None):
+        """저장된 확정 보유만 사용. 전송 여부가 불명확한 기존 청산은 다시 보내지 않습니다."""
+        self._verify_owner()
+        self.check_recovery_clock()
+        if not self.cached_exit_policy or not self.state.get("cached_exit_ready"):
+            raise OrderNotSent("confirmed_position_cache_missing")
+        if self.state.get("operator_attention") or self.state.get("cached_exit_attempted"):
+            raise OrderNotSent("cached_exit_already_attempted_or_blocked")
+        entry_index = self.state.get("entry")
+        if entry_index is None:
+            raise OrderNotSent("confirmed_entry_missing")
+        entry = self.state["legs"][entry_index]
+        if entry.get("not_sent") or not self.settled(entry.get("observation")):
+            raise OrderNotSent("entry_outcome_unverified")
+        for leg in self.state["legs"]:
+            if leg is pending_leg:
+                continue
+            if leg["stage"] == "exit" or not self.settled(leg.get("observation")):
+                raise OrderNotSent("existing_order_unverified")
+        position = self.state.get("last_verified_position")
+        if not isinstance(position, dict):
+            raise OrderNotSent("confirmed_position_cache_missing")
+        quantity = position.get("quantity")
+        stamp = datetime.fromisoformat(self.state["position_verified_at"])
+        if (type(quantity) is not int or not 1 <= quantity <= self.quantity
+                or position.get("side") != entry["side"] or position.get("symbol") != self.symbol
+                or position.get("closable") != quantity or abs(self.expected_position()) != quantity
+                or stamp.date() != self.now().date() or stamp > self.now()
+                or not isinstance(self.state.get("cached_order_ids"), list)):
+            raise OrderNotSent("confirmed_position_cache_mismatch")
+        return quantity
+
+    def enable_cached_exit(self, failure, pending_leg=None):
+        quantity = self.cached_exit_quantity(pending_leg)
+        self.store(exit_reason="scheduled_cached_fallback", exit_submission_unverified=True,
+                   last_read_error={"api": failure.api, "reason": failure.reason})
+        self._cached_exit_selected = True
+        self.log.emit("cached_exit_selected", quantity=quantity,
+                      position_verified_at=self.state["position_verified_at"],
+                      reason=failure.reason, api=failure.api,
+                      assumption="이 프로그램 외 주문이 없으며 저장한 보유 수량이 유지됨")
+        return quantity
 
     def store(self, **updates):
         self.state.update(updates)
@@ -1256,8 +1479,7 @@ class DemoSession:
         self._verify_owner()
         snap = self.snapshot()
         self._validate_exit_snapshot(snap)
-        self.store(last_verified_position=self.position(snap[1]),
-                   position_verified_at=self.now().isoformat(), last_reconciled_at=self.now().isoformat())
+        self.remember_position(snap)
         return snap
 
     def recover_reads(self, failure):
@@ -1313,6 +1535,24 @@ class DemoSession:
                 self.log.emit("recovery_failed", api=exc.api, reason=exc.reason, attempt=attempt)
 
     def hold_until_scheduled_close(self):
+        if self.cached_exit_policy:
+            self.store(exit_reason=self.state.get("exit_reason") or "scheduled")
+            self.log.emit("holding_wait", until=self.plan.exit.isoformat(), periodic_api_reads=False)
+            while self.now() < self.plan.exit:
+                self.check_recovery_clock()
+                self.sleep(min(30, (self.plan.exit-self.now()).total_seconds()))
+            self.check_recovery_clock()
+            self.mark_close_due()
+            until = self.recovery_policy.limit(self.plan)
+            if self.now() >= until:
+                raise OrderNotSent("close_policy_deadline_exceeded")
+            self.store(close_operation_until=until.isoformat())
+            self._active_read_limit = until
+            self.log.emit("exit_trigger", scheduled_at=self.plan.exit.isoformat(),
+                          triggered_at=self.now().isoformat(),
+                          delay_seconds=(self.now()-self.plan.exit).total_seconds())
+            self.close()
+            return
         quotes_done = False
         while self.now() < self.plan.exit:
             self.check_recovery_clock()
@@ -1344,7 +1584,20 @@ class DemoSession:
         self.close()
 
     def snapshot(self):
-        orders, positions = self.broker.orders(), self.broker.positions()
+        orders = self.broker.orders()
+        if self.cached_exit_policy and self.state.get("cached_exit_ready"):
+            known = set(self.state.get("cached_order_ids", []))
+            previous = {leg.get("id"): leg.get("observation") for leg in self.state["legs"]}
+            conflict = any(o["symbol"] == self.symbol and (
+                o["id"] not in known or o["remaining"] or
+                previous.get(o["id"]) is not None and any(
+                    o.get(key) != previous[o["id"]].get(key)
+                    for key in ("filled", "quantity", "cancelled", "side", "date"))) for o in orders)
+            if conflict:
+                # 주문내역만 성공한 경우에도 상충한 새 정보를 과거 캐시로 덮지 않습니다.
+                self.store(cached_exit_ready=False)
+                self.log.emit("position_cache_invalidated", reason="new_or_changed_order_observed")
+        positions = self.broker.positions()
         if len({o["id"] for o in orders}) != len(orders):
             raise SchemaError("중복 주문번호가 있어 대조할 수 없습니다.")
         self.log.emit("reconciliation", total_orders=len(orders), total_positions=len(positions),
@@ -1406,6 +1659,9 @@ class DemoSession:
         for leg in self.state["legs"]:
             filled = leg.get("observation", {}).get("filled", 0)
             total += filled * (1 if leg["side"] == "BUY" else -1)
+        if self.state.get("external_close_qty") and self.state.get("entry") is not None:
+            entry = self.state["legs"][self.state["entry"]]
+            total -= self.state["external_close_qty"] * (1 if entry["side"] == "BUY" else -1)
         return total
 
     def consistent(self, positions):
@@ -1421,19 +1677,20 @@ class DemoSession:
                 order["filled"] == 0 and order["status"] in {"8", "9"})
 
     def reserve_day(self):
-        """공유 잠금 안에서 일일 실행 의도를 저장해 중복 진입을 막습니다."""
+        """공유 잠금 안에서 예약 진입 시각별 실행 의도를 저장합니다."""
         if self.day_record is None:
             return
         self.day_record.parent.mkdir(parents=True, exist_ok=True)
         try:
             with self.day_record.open("x", encoding="utf-8") as stream:
                 json.dump({"date": self.state["day"], "symbol": self.symbol,
+                           "entry": self.plan.entry.isoformat(),
                            "result_directory": self.state["result_directory"],
                            "reserved_at": self.now().isoformat()}, stream, ensure_ascii=False)
                 stream.flush()
                 os.fsync(stream.fileno())
         except FileExistsError:
-            raise RehearsalError("같은 거래일의 중복 진입을 차단합니다.") from None
+            raise RehearsalError("같은 거래일·진입 시각의 중복 진입을 차단합니다.") from None
 
     def poll(self, leg, seconds=20):
         deadline = self.monotonic() + seconds
@@ -1445,6 +1702,9 @@ class DemoSession:
                     return {"filled": 0, "remaining": 0, "cancelled": 0, "status": "9", "source": "rejected_response_and_reconciliation"}
                 if self.settled(order) and self.consistent(positions):
                     leg.setdefault("settled_observed_at", self.now().isoformat())
+                    if self.cached_exit_policy and leg["stage"] == "entry" and order["filled"]:
+                        self.check_holding((orders, positions))
+                        self.remember_position((orders, positions))
                     self.store()
                     return order
             except BrokerError as exc:
@@ -1526,7 +1786,19 @@ class DemoSession:
             final_guard()
             if stage == "exit":
                 try:
-                    current = self._validate_exit_snapshot(self.snapshot(), pending_leg=leg)
+                    if self.cached_exit_policy and getattr(self, "_cached_exit_selected", False):
+                        current = self.cached_exit_quantity(pending_leg=leg)
+                    else:
+                        try:
+                            latest = self.snapshot()
+                        except (ReadAPIError, TransientReadError) as exc:
+                            if not self.cached_exit_policy:
+                                raise
+                            current = self.enable_cached_exit(exc, pending_leg=leg)
+                        else:
+                            current = self._validate_exit_snapshot(latest, pending_leg=leg)
+                            if self.cached_exit_policy:
+                                self.remember_position(latest)
                     if current != quantity or side != ("SELL" if self.expected_position() > 0 else "BUY"):
                         raise OrderNotSent("exit_plan_changed")
                 except OrderNotSent:
@@ -1535,8 +1807,14 @@ class DemoSession:
                     self.log.emit("exit_plan_rejected", error_type=type(exc).__name__,
                                   reason="latest_state_not_verified")
                     raise OrderNotSent("exit_revalidation_failed") from None
-                self.log.emit("exit_revalidated", quantity=current, side=side,
-                              checked_at=self.now().isoformat(), account_binding="app_key_fingerprint")
+                if self.cached_exit_policy and getattr(self, "_cached_exit_selected", False):
+                    leg["cached_fallback"] = True
+                    self.store(cached_exit_attempted=True, exit_submission_unverified=True)
+                    self.log.emit("cached_exit_dispatch", quantity=current, side=side,
+                                  position_verified_at=self.state["position_verified_at"])
+                else:
+                    self.log.emit("exit_revalidated", quantity=current, side=side,
+                                  checked_at=self.now().isoformat(), account_binding="app_key_fingerprint")
             final_guard()
 
         previous_pre = getattr(self.broker, "_pre_order_guard", None)
@@ -1548,6 +1826,7 @@ class DemoSession:
             leg.update(id=ack["id"], sent_at=ack["sent_at"], received_at=ack["received_at"])
             self.log.emit("order_acknowledged", stage=stage, **ack)
             if stage == "exit" and self.recovery_policy is not None:
+                self.state["exit_submission_unverified"] = True
                 self.log.emit("close_submitted", order_id=ack["id"], at=ack["sent_at"])
         except (UnknownOrderOutcome, OrderRejected) as exc:
             leg["response_error"] = type(exc).__name__
@@ -1560,6 +1839,8 @@ class DemoSession:
             raise
         finally:
             self.broker._pre_order_guard, self.broker._final_order_guard = previous_pre, previous_final
+            if stage == "exit":
+                self._cached_exit_selected = False
         self.store()
         return leg
 
@@ -1568,6 +1849,9 @@ class DemoSession:
             orders, positions = self.snapshot()
             order = self.resolve(leg, orders)
             if self.settled(order) and self.consistent(positions):
+                if self.cached_exit_policy and leg["stage"] == "entry" and order["filled"]:
+                    self.check_holding((orders, positions))
+                    self.remember_position((orders, positions))
                 return order
             if not order or not order["remaining"] or leg["cancel_sent"]:
                 break
@@ -1600,10 +1884,12 @@ class DemoSession:
         active = [o for o in orders if o["symbol"] == self.symbol and o["remaining"] > 0]
         if self.position(positions) or active:
             raise RehearsalError("청산 완료 조건인 잔고 0·관련 미체결 없음이 확인되지 않았습니다.")
-        self.store(phase=phase, flat_verified=True, finished_at=self.now().isoformat())
+        self.store(phase=phase, flat_verified=True, finished_at=self.now().isoformat(),
+                   exit_submission_unverified=False, cached_exit_ready=False)
         self.log.emit("flat_verified", phase=phase, checked_at=self.state["finished_at"])
         if self.recovery_policy is not None:
-            self.store(operator_attention=False, close_status="VERIFIED", scheduler_running=False,
+            self.store(operator_attention=False, manual_reason=None, next_recovery_at=None,
+                       close_status="VERIFIED", scheduler_running=False,
                        last_verified_position=None, position_verified_at=self.now().isoformat(),
                        last_reconciled_at=self.now().isoformat())
             self.log.emit("close_verified", phase=phase, at=self.now().isoformat())
@@ -1640,6 +1926,37 @@ class DemoSession:
         known = {leg.get("id") for leg in self.state["legs"]}
         unknown = [o for o in orders if o["symbol"] == self.symbol and o["kind"] == "1"
                    and o["id"] not in known and o["id"] not in self.state["baseline_ids"]]
+        if self.cached_exit_policy:
+            if any(o["symbol"] == self.symbol and o["remaining"] for o in orders):
+                raise RehearsalError("미체결 주문이 있어 청산 수량을 확정할 수 없습니다.")
+            opposite = "SELL" if entry["side"] == "BUY" else "BUY"
+            external = []
+            for order in unknown:
+                stamp = order.get("exchange_received_time")
+                try:
+                    received = datetime.fromisoformat(self.plan.entry.strftime("%Y-%m-%d")+"T"+stamp).replace(tzinfo=KST)
+                    entry_at = datetime.fromisoformat(entry.get("sent_at") or entry["intent_at"])
+                except (TypeError, ValueError, KeyError):
+                    raise RehearsalError("외부 주문 시각을 대조할 수 없습니다.") from None
+                if (order["side"] != opposite or order.get("date") != self.state["day"]
+                        or not self.settled(order) or order["filled"] <= 0
+                        or not entry_at-timedelta(seconds=2) <= received <= self.now()+timedelta(seconds=2)):
+                    raise RehearsalError("외부 주문이 완료된 청산인지 확인할 수 없습니다.")
+                external.append(order)
+            reduced = sum(o["filled"] for o in external)
+            previous = self.state.get("external_close_qty", 0)
+            own = sum(leg.get("observation", {}).get("filled", 0) * (1 if leg["side"] == entry["side"] else -1)
+                      for leg in self.state["legs"])
+            actual = 0 if position is None else position["quantity"]
+            if (reduced < previous or reduced > own or actual != own-reduced
+                    or position and (position["side"] != entry["side"] or position["closable"] != actual)):
+                raise RehearsalError("확인된 체결·외부 청산 내역과 잔고가 일치하지 않습니다.")
+            if reduced:
+                self.store(external_close_qty=reduced, external_close_orders=external,
+                           exit_reason="external_close" if actual == 0 else self.state.get("exit_reason", "scheduled"))
+                if reduced != previous:
+                    self.log.emit("external_close_reconciled", quantity=reduced, remaining=actual)
+            return actual
         if unknown or any(o["symbol"] == self.symbol and o["remaining"] for o in orders):
             raise RehearsalError("시험 외 새 주문 또는 미체결이 있어 자동 반대 주문을 차단합니다.")
         if not self.consistent(positions) or not position or position["side"] != entry["side"] or position["closable"] != position["quantity"]:
@@ -1671,6 +1988,8 @@ class DemoSession:
         self._close_deadline = deadline
         while self.monotonic() < deadline:
             if self.state["exit"] is not None:
+                if self.cached_exit_policy and self.state.get("cached_exit_attempted"):
+                    return self.reconcile_exit_read_only()
                 leg = self.state["legs"][self.state["exit"]]
                 if leg.get("not_sent"):
                     raise OrderNotSent("previous_exit_not_sent_requires_review")
@@ -1685,13 +2004,27 @@ class DemoSession:
                 return
             check_order_window(self.now(), self.state["day"], self.log, stage="close_validation",
                                deadline=deadline, monotonic=self.monotonic)
-            snapshot = self.snapshot()
-            remaining = self._validate_exit_snapshot(snapshot)
+            try:
+                snapshot = self.snapshot()
+            except (ReadAPIError, TransientReadError) as exc:
+                if not self.cached_exit_policy:
+                    raise
+                remaining = self.enable_cached_exit(exc)
+                snapshot = ([{"id": order_id} for order_id in self.state["cached_order_ids"]], [])
+            else:
+                remaining = self._validate_exit_snapshot(snapshot)
+                if self.cached_exit_policy:
+                    self.remember_position(snapshot)
+                if remaining == 0:
+                    self.finish("completed")
+                    return
             check_order_window(self.now(), self.state["day"], self.log, stage="close_after_query",
                                deadline=deadline, monotonic=self.monotonic)
             if sum(leg["stage"] == "exit" for leg in self.state["legs"]) >= 3:
                 break
             self.send("exit", opposite, snapshot[0], quantity=remaining)
+            if self.cached_exit_policy and self.state.get("cached_exit_attempted"):
+                return self.reconcile_exit_read_only()
             snapshot = None
         raise RehearsalError("청산 재시도 범위에서 잔고 0을 확인하지 못했습니다.")
 
@@ -1740,6 +2073,8 @@ class DemoSession:
             if self.state["phase"] in TERMINAL:
                 return
             if resume and self.state.get("operator_attention"):
+                if self.cached_exit_policy and self.state.get("exit") is not None:
+                    return self.reconcile_exit_read_only()
                 self.manual_attention("saved_attention_requires_operator_review")
                 return
             if (resume and self.state["exit"] is None and self.now() > self.plan.exit
@@ -1755,7 +2090,8 @@ class DemoSession:
                 except TransientReadError as exc:
                     self.store(last_read_error={"api": exc.api, "reason": exc.reason}, api_health="DEGRADED")
                     if self.state["entry"] is None:
-                        self.manual_attention("read_failure_before_entry")
+                        self.store(phase="not_entered", operator_attention=False, scheduler_running=False,
+                                   last_error="read_failure_before_entry", termination_reason="read_failure_before_entry")
                         return
                     if self.state["exit"] is not None:
                         # After an exit intent, never return to the fresh-order scheduler.
@@ -1764,7 +2100,18 @@ class DemoSession:
                     if not self.recover_reads(exc):
                         return
                     resume = True
+                except ReadAPIError:
+                    if self.cached_exit_policy and self.state.get("exit") is not None:
+                        self.reconcile_exit_read_only()
+                        return
+                    raise
         except (Exception, KeyboardInterrupt) as exc:
+            if not self.state["legs"]:
+                self.store(phase="not_entered", operator_attention=False, scheduler_running=False,
+                           last_error=str(exc) if isinstance(exc, (BrokerError, RehearsalError)) else type(exc).__name__,
+                           termination_reason="preparation_failed", last_diagnostic=getattr(exc, "diagnostic", None))
+                self.log.emit("entry_not_attempted", error_type=type(exc).__name__)
+                return
             if (isinstance(exc, KeyboardInterrupt) and self.state["phase"] == "holding"
                     and self.state.get("api_health") == "HEALTHY" and not self.state.get("operator_attention")):
                 # Preserve the pre-existing explicit operator-stop cleanup; a read failure
@@ -1787,6 +2134,35 @@ class DemoSession:
         """Unknown/partial exit recovery must not cancel or create another order."""
         policy = self.recovery_policy
         limit = policy.limit(self.plan)
+        if self.cached_exit_policy:
+            # 기한 후 재시작도 한 번은 대조합니다. 신규 주문·취소는 보내지 않습니다.
+            self._active_read_limit = None
+            while True:
+                self.check_recovery_clock()
+                try:
+                    self._verify_owner()
+                    orders, positions = self.snapshot()
+                    settled = True
+                    for leg in self.state["legs"]:
+                        if leg.get("not_sent"):
+                            continue
+                        settled = self.settled(self.resolve(leg, orders)) and settled
+                    if settled:
+                        remaining = self.check_holding((orders, positions))
+                        self.remember_position((orders, positions))
+                        if remaining == 0:
+                            self.finish("completed")
+                            return
+                    self.log.emit("exit_verification_pending", orders_settled=settled)
+                except (ReadAPIError, TransientReadError) as exc:
+                    self.store(api_health="DEGRADED", last_read_error={"api": exc.api, "reason": exc.reason})
+                if self.now() >= limit:
+                    self.manual_attention("exit_outcome_unverified")
+                    return
+                delay = min(policy.interval_seconds, (limit-self.now()).total_seconds())
+                self.store(next_recovery_at=(self.now()+timedelta(seconds=delay)).isoformat())
+                self.log.emit("recovery_attempt", domain="exit_read_only", delay_seconds=delay)
+                self.sleep(delay)
         while True:
             self.check_recovery_clock()
             try:
@@ -1847,6 +2223,9 @@ class DemoSession:
                     return
                 self.close()
                 return
+            if self.cached_exit_policy and self.state.get("phase") == "holding" and self.state.get("cached_exit_ready"):
+                self.hold_until_scheduled_close()
+                return
         if leg.get("not_sent"):
             self.finish("not_entered")
             return
@@ -1885,6 +2264,10 @@ class DemoSession:
         """오류·중단 시 확인 가능한 본 시험 포지션만 정리. 불명확하면 보류."""
         if self.state["phase"] in TERMINAL:
             return
+        if not self.state["legs"]:
+            self.store(phase="not_entered", operator_attention=False, scheduler_running=False,
+                       termination_reason="preparation_failed")
+            return
         if self.recovery_policy is not None:
             if not getattr(self, "_operator_stop_cleanup", False):
                 self.manual_attention("runner_stopped_no_automatic_liquidation")
@@ -1892,7 +2275,8 @@ class DemoSession:
             self._operator_stop_cleanup = False
             limit = min(self.now()+timedelta(seconds=180),
                         self.plan.exit.replace(hour=15, minute=35, second=0, microsecond=0))
-            self.store(close_operation_until=limit.isoformat(), emergency_reason="explicit_operator_stop_healthy")
+            self.store(close_operation_until=limit.isoformat(), emergency_reason="explicit_operator_stop_healthy",
+                       exit_reason="explicit_operator_stop")
             self._active_read_limit = limit
             self.log.emit("existing_operator_stop_cleanup", reason="explicit_operator_stop_healthy")
         if not self.state["legs"]:
@@ -1928,12 +2312,17 @@ class DemoSession:
         state = self.state
         entry = state["legs"][state["entry"]] if state["entry"] is not None else {}
         exits = [leg for leg in state["legs"] if leg["stage"] == "exit"]
-        first_exit = exits[0] if exits else {}
-        last_exit = exits[-1] if exits else {}
+        sent_exits = [leg for leg in exits if not leg.get("not_sent")]
+        first_exit = next((leg for leg in sent_exits if leg.get("sent_at")), {})
+        last_exit = next((leg for leg in reversed(sent_exits)
+                          if leg.get("observation", {}).get("filled", 0)), {})
         opened = entry.get("observation", {})
-        closed = [leg.get("observation", {}) for leg in exits]
+        closed = [leg.get("observation", {}) for leg in sent_exits]
         entry_qty = opened.get("filled", 0)
         exit_qty = sum(order.get("filled", 0) for order in closed)
+        external_qty = state.get("external_close_qty", 0)
+        if type(external_qty) is not int or external_qty < 0:
+            external_qty = 0  # An invalid historical annotation cannot verify closure.
         def displayed_price(order):
             if not order.get("filled", 0):
                 return None
@@ -1956,11 +2345,13 @@ class DemoSession:
         price_basis = "unavailable"
         if entry_price is not None and exit_price is not None:
             price_basis = "average" if entry_vwap is not None and exit_vwap is not None else "reported_execution"
-        can_calculate = (state["phase"] == "completed" and state["flat_verified"]
-                         and entry_qty == exit_qty and entry_qty > 0
-                         and self.settled(opened) and all(self.settled(order) for order in closed))
+        close_accounted = (state["phase"] == "completed" and state["flat_verified"]
+                           and entry_qty == exit_qty + external_qty and entry_qty > 0
+                           and self.settled(opened) and all(order and self.settled(order) for order in closed))
+        # External reductions can prove a flat account without proving this run's P&L.
+        can_calculate = close_accounted and external_qty == 0
         execution_status = state["phase"]
-        if execution_status == "completed" and not can_calculate:
+        if execution_status == "completed" and not close_accounted:
             execution_status = "unverified"
         filled_orders = [order for order in [opened, *closed] if order.get("filled", 0)]
         invalid_average = any(order.get("avg_exec_price_status") == "invalid" or
@@ -1992,6 +2383,91 @@ class DemoSession:
             return round((datetime.fromisoformat(value) - target).total_seconds(), 6) if value else None
 
         entry_delay, exit_delay = delay(entry, self.plan.entry), delay(first_exit, self.plan.exit)
+
+        exit_reason = state.get("exit_reason")
+        early_exit = (exit_delay is not None and exit_delay < 0) or exit_reason == "explicit_operator_stop"
+        early_exit = early_exit or state.get("emergency_reason") == "explicit_operator_stop_healthy"
+        if state["phase"] in {"no_trade", "entry_unfilled", "not_entered"} and not entry_qty:
+            exit_outcome = state["phase"]
+        elif not close_accounted:
+            exit_outcome = "unresolved"
+        elif early_exit:
+            exit_outcome = "early_close"
+        elif external_qty and exit_qty:
+            exit_outcome = "mixed_close"
+        elif external_qty:
+            exit_outcome = "external_close"
+        elif exit_reason == "scheduled_cached_fallback":
+            exit_outcome = "scheduled_close_cached_fallback"
+        else:
+            exit_outcome = "scheduled_close"
+        outcome_labels = {
+            "scheduled_close": "예약 청산 확인",
+            "scheduled_close_cached_fallback": "조회 장애 후 저장 수량으로 예약 청산 확인",
+            "early_close": "예정 시각 전 조기 청산 확인",
+            "external_close": "프로그램 외부 청산 확인",
+            "mixed_close": "외부 감소와 프로그램 청산을 함께 확인",
+            "unresolved": "거래 종료 미확인",
+            "no_trade": "신호 없음: 미거래",
+            "entry_unfilled": "진입 미체결 종료",
+            "not_entered": "주문 진입 없이 종료",
+        }
+        if not exits:
+            exit_order_status = "not_required" if state["flat_verified"] else "not_requested"
+        elif not sent_exits:
+            exit_order_status = "not_sent"
+        elif closed and all(order and self.settled(order) for order in closed) and exit_qty:
+            exit_order_status = "fills_confirmed" if close_accounted else "fills_confirmed_remainder_unverified"
+        elif any(leg.get("response_error") == "UnknownOrderOutcome" and not leg.get("id")
+                 and not leg.get("observation") for leg in sent_exits):
+            exit_order_status = "response_unknown"
+        elif exit_qty:
+            exit_order_status = "partial_fills_observed"
+        elif any(leg.get("id") for leg in sent_exits):
+            exit_order_status = "acknowledged_fills_unverified"
+        elif all(leg.get("response_error") == "OrderRejected" for leg in sent_exits):
+            exit_order_status = "rejected"
+        else:
+            exit_order_status = "submission_unverified"
+        order_status_labels = {
+            "not_required": "추가 청산 주문 불필요",
+            "not_requested": "청산 주문 요청 없음", "not_sent": "청산 주문 미전송",
+            "fills_confirmed": "청산 체결 및 종료 확인",
+            "fills_confirmed_remainder_unverified": "체결 확인, 최종 잔여 포지션 미확인",
+            "response_unknown": "전송 시도 후 응답 불명: 재전송 금지",
+            "partial_fills_observed": "일부 체결 확인, 종료 미확인",
+            "acknowledged_fills_unverified": "주문번호 확인, 체결 미확인",
+            "rejected": "청산 주문 거절", "submission_unverified": "청산 전송 결과 미확인",
+        }
+        termination_reason = (state.get("manual_reason") or state.get("last_error")
+                              or state.get("emergency_reason") or exit_reason or exit_outcome)
+        latest_position = state.get("last_verified_position")
+        position_at = state.get("position_verified_at")
+        last_quantity = latest_position.get("quantity") if isinstance(latest_position, dict) else (0 if position_at else None)
+        last_side = latest_position.get("side") if isinstance(latest_position, dict) else None
+        last_fill_time = last_exit.get("observation", {}).get("exchange_filled_time")
+        actual_exit = None
+        if last_fill_time:
+            try:
+                actual_exit = datetime.fromisoformat(
+                    datetime.strptime(state["day"], "%Y%m%d").date().isoformat() + "T" + last_fill_time
+                ).replace(tzinfo=KST).isoformat()
+            except (ValueError, TypeError):
+                pass  # Preserve the raw server field below; do not invent an actual fill time.
+        outcome_fields = {
+            "exit_outcome": exit_outcome, "exit_outcome_label": outcome_labels[exit_outcome],
+            "exit_reason": exit_reason, "termination_reason": termination_reason,
+            "scheduled_exit": self.plan.exit.isoformat(), "actual_exit": actual_exit,
+            "exit_verified_at": state.get("finished_at") if state["flat_verified"] else None,
+            "exit_order_status": exit_order_status, "exit_order_status_label": order_status_labels[exit_order_status],
+            "exit_submission_unverified": exit_order_status in {"response_unknown", "submission_unverified"},
+            "external_close_quantity": external_qty,
+            "remaining_position_quantity": 0 if state["flat_verified"] else None,
+            "remaining_position_verified": bool(state["flat_verified"]),
+            "last_verified_position_quantity": last_quantity,
+            "last_verified_position_side": last_side, "last_verified_position_at": position_at,
+            "error": state.get("last_error"),
+        }
         public_legs = []
         for leg in state["legs"]:
             public = {k: v for k, v in leg.items() if k != "baseline_ids"}
@@ -2021,6 +2497,9 @@ class DemoSession:
             "tick_metric": "gross_pnl_ticks는 계약당 평균 손익 틱, gross_pnl_contract_ticks는 수량을 반영한 합계",
             "fees_krw": None, "net_pnl_krw": None,
             "fee_status": "확인 불가: 비용 차감 후 손익은 계산하지 않음", "error": state.get("last_error")}
+        result.update(outcome_fields)
+        if state.get("external_close_orders"):
+            result["external_close_orders"] = state["external_close_orders"]
         if state.get("price_recovery"):
             result["price_recovery"] = state["price_recovery"]
         if state.get("recovery_policy") is not None:
@@ -2032,6 +2511,7 @@ class DemoSession:
             result["possible_open_position"] = not state["flat_verified"]
             result["external_notification_sent"] = False
             result["scheduler_runs_after_process_exit"] = False
+        result = redact(result, self.log.secrets)
         self.log.save(f"summary{suffix}.json", result)
         fields = {"date": state["day"], "symbol": self.symbol, "status": state["phase"],
             "execution_status": execution_status, "price_verification_status": price_verification_status,
@@ -2047,6 +2527,8 @@ class DemoSession:
             "gross_pnl_ticks": ticks, "gross_pnl_contract_ticks": contract_ticks,
             "fees_krw": None, "net_pnl_krw": None, "flat_verified": state["flat_verified"],
             "entry_send_delay_seconds": entry_delay, "exit_send_delay_seconds": exit_delay}
+        fields.update(outcome_fields)
+        fields = redact(fields, self.log.secrets)
         with (self.log.directory / f"trades{suffix}.csv").open("x", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(fields))
             writer.writeheader()
@@ -2056,6 +2538,16 @@ class DemoSession:
 
         lines = ["# 국내 국채선물 모의 실행 결과", "", f"- 종목: {self.symbol}", f"- 목표 수량: {self.quantity}계약",
                  f"- 결과: {state['phase']}", f"- 잔고 0·관련 미체결 없음 확인: {state['flat_verified']}",
+                 f"- 종료 구분: {outcome_fields['exit_outcome_label']}",
+                 f"- 종료 사유: {termination_reason}",
+                 f"- 청산 주문 상태: {outcome_fields['exit_order_status_label']}",
+                 f"- 예정 청산 시각: {outcome_fields['scheduled_exit']}",
+                 f"- 실제 마지막 자체 청산 체결 시각(서버): {actual_exit or '미확인'}",
+                 f"- 잔고 0·미체결 없음 확인 시각(PC): {outcome_fields['exit_verified_at'] or '미확인'}",
+                 f"- 최종 잔여 수량: {show(outcome_fields['remaining_position_quantity'])}",
+                 f"- 마지막 확인 잔고: {last_side or '-'} {show(last_quantity)}계약 / {position_at or '미확인'} (현재 잔고 보장 아님)",
+                 f"- 외부에서 감소한 확정 수량: {external_qty}계약",
+                 f"- 실행 오류: {state.get('last_error') or '없음'}",
                  f"- 실행 상태 / 가격 검증 상태: {execution_status} / {price_verification_status}",
                  f"- 진입 체결 수량 / 표시 체결가: {entry_qty} / {show(entry_price)}",
                  f"- 청산 체결 합계 / 표시 체결가: {exit_qty} / {show(result['exit_price'])}",
@@ -2082,7 +2574,8 @@ class DemoSession:
                       "- 외부 알림은 전송하지 않았습니다. 프로세스 종료 후 예약 작업은 실행되지 않습니다."]
             if not state["flat_verified"]:
                 lines.append("- 경고: 미청산 포지션 가능. HTS에서 잔고·미체결 확인 및 수동 대응 필요.")
-        (self.log.directory / f"summary{suffix}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (self.log.directory / f"summary{suffix}.md").write_text(
+            "\n".join(redact(lines, self.log.secrets)) + "\n", encoding="utf-8")
 
 
 def save_market_history(log, plan, symbol, authorization):
@@ -2127,7 +2620,7 @@ def execute_demo(args, log, plan):
             owner = hashlib.sha256(broker.settings["NH_APP_KEY"].encode("utf-8")).hexdigest()
             if args.resume and guard.state.get("owner_fingerprint") != owner:
                 raise RehearsalError("저장된 실행과 현재 모의 키가 다릅니다. 다른 계좌에는 주문하지 않습니다.")
-            day_record = guard.directory / "strategy_days" / owner / (args.date + "_A67.json") if strategy_run else None
+            day_record = strategy_record_path(guard.directory, owner, plan) if strategy_run else None
             session = DemoSession(broker, log, guard, plan, args.symbol, resume=args.resume,
                                   quantity=quantity, allowed_prefixes=("A67",) if strategy_run else ("A65",),
                                   capture_quotes=strategy_run, day_record=day_record,
@@ -2148,13 +2641,14 @@ def execute_demo(args, log, plan):
             reason = str(exc) if isinstance(exc, (RehearsalError, BrokerError)) else type(exc).__name__
             log.best_effort = True
             try:
-                log.emit("demo_error", reason=reason)
+                log.emit("demo_error", reason=reason, error_type=type(exc).__name__,
+                         diagnostic=getattr(exc, "diagnostic", None))
                 print("실행 오류:", reason, flush=True)
             except Exception:
                 print("오류 기록 저장 실패:", type(exc).__name__, flush=True)
             if session:
                 try:
-                    session.store(last_error=reason)
+                    session.store(last_error=reason, last_diagnostic=getattr(exc, "diagnostic", None))
                 except Exception:
                     print("상태 저장 실패. 기존 주문의 정리 가능 여부를 확인합니다.", flush=True)
                 finally:
@@ -2219,7 +2713,8 @@ def main(argv=None):
     parser.add_argument("--exit", default="15:30", help="청산 주문 전송 목표 시각")
     parser.add_argument("--demo-orders", action="store_true", help="국내 모의계좌에 실제 시장가 주문 전송")
     parser.add_argument("--resume", action="store_true", help="미완료 전략 실행을 저장된 설정으로 복구")
-    parser.add_argument("--recovery-policy", choices=("scheduled_only", "bounded_delayed"), default="scheduled_only")
+    parser.add_argument("--recovery-policy", choices=("scheduled_cached_once", "scheduled_only", "bounded_delayed"),
+                        default="scheduled_cached_once", help="기본: 조회 장애에도 저장한 확정 수량으로 청산 1회 시도")
     parser.add_argument("--recovery-interval", type=int, default=30, help="조회 소진 후 감시 간격, 최소 30초")
     parser.add_argument("--recovery-max-interval", type=int, default=60, help="감시 백오프 상한, 최대 300초")
     parser.add_argument("--delayed-close-until", help="승인된 지연 청산 상한 HH:MM, 최대 15:35 미만 전송")

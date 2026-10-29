@@ -1,5 +1,7 @@
 # Phase 2 복구 정책과 운영 절차
 
+> 과거 조사·검증 기록입니다. 현재 거래 규칙은 [README](../README.md), 현재 실행 방식과 최신 검증은 [10월 29일 수정 기록](../EXECUTION_FLOW_UPDATE_20261029.md)을 참고하세요.
+
 작성: 2026-10-29. 로컬 Mock 검증만 수행했습니다. 실서버 운영 안정성은 **NOT VERIFIED**입니다.
 이 문서가 현재 구현을 설명합니다. `OUTAGE_RECOVERY_POLICY_DESIGN.md` 등 이전 보고서는 당시의 미승인 설계/구현 기록으로 보존합니다.
 
@@ -35,7 +37,7 @@ python -B -X utf8 week02/run.py --recovery-policy bounded_delayed --delayed-clos
 python -B -X utf8 -m unittest discover -s week02/tests -v
 
 # 새 경로로만 Mock 결과 생성 (기존 출력 덮어쓰기 거절)
-python -B -X utf8 week02/tests/test_phase2_recovery.py --export week02/investigations/phase2_recovery/recheck.json
+python -B -X utf8 week02/tests/test_phase2_recovery.py --export week02/archive/investigations/phase2_recovery/recheck.json
 ```
 
 | CLI 옵션 | 기본값 / 제약 |

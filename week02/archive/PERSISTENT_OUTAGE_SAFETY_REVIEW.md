@@ -1,5 +1,7 @@
 # 지속적 API 장애 및 조기 청산 안전성 검증
 
+> 과거 조사·검증 기록입니다. 현재 거래 규칙은 [README](../README.md), 현재 실행 방식과 최신 검증은 [10월 29일 수정 기록](../EXECUTION_FLOW_UPDATE_20261029.md)을 참고하세요.
+
 검증일: 2026-10-28. **오프라인 분석·재현 완료. 운영 반영 승인 보류, 추가 수정 필요.**
 
 이번 작업은 실행 정책을 변경하지 않았습니다. 기존 run.py와 미커밋 변경·테스트·보고서 32개 파일의 SHA-256을 보존했습니다. 신규 시나리오 테스트·Mock 결과·이 보고서만 추가했습니다. 실제 2026-10-28 장애의 원본 로그는 없으므로 원인은 미확인입니다.
@@ -117,7 +119,7 @@
 ```powershell
 python -B -X utf8 -m unittest discover -s week02/tests -v
 python -B -X utf8 -m unittest discover -s week02/tests -p test_persistent_outage_safety.py -v
-python -B -X utf8 week02/tests/test_persistent_outage_safety.py --export week02/investigations/persistent_outage_safety/recheck.json
+python -B -X utf8 week02/tests/test_persistent_outage_safety.py --export week02/archive/investigations/persistent_outage_safety/recheck.json
 git diff --check
 ```
 

@@ -1,5 +1,7 @@
 # 청산 안전성 Phase 1 수정 및 검증
 
+> 과거 조사·검증 기록입니다. 현재 거래 규칙은 [README](../README.md), 현재 실행 방식과 최신 검증은 [10월 29일 수정 기록](../EXECUTION_FLOW_UPDATE_20261029.md)을 참고하세요.
+
 검증일: 2026-10-28. **로컬 회귀 통과, Phase 1 코드 리뷰 가능. 실제 서버 안전성 인증이나 Phase 2 정책 승인은 아닙니다.**
 
 ## 1. 범위와 보존
@@ -88,7 +90,7 @@ NH선물에 국내 REST 주문의 청산 전용/포지션 감소 전용 지원, 
 ```powershell
 python -B -X utf8 -m unittest discover -s week02/tests -v
 python -B -X utf8 -m unittest discover -s week02/tests -p test_exit_dispatch_guards.py -v
-python -B -X utf8 week02/tests/test_persistent_outage_safety.py --export week02/investigations/phase1_exit_safety/recheck.json
+python -B -X utf8 week02/tests/test_persistent_outage_safety.py --export week02/archive/investigations/phase1_exit_safety/recheck.json
 git diff --check
 ```
 

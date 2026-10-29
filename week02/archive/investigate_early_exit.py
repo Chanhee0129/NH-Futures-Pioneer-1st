@@ -187,7 +187,7 @@ def render(result):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-root", type=Path, default=Path(__file__).resolve().parent / "results")
+    parser.add_argument("--results-root", type=Path, default=Path(__file__).resolve().parents[1] / "results")
     parser.add_argument("--date", default="20261028")
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args(argv)

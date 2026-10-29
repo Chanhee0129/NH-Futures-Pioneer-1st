@@ -16,7 +16,7 @@ import unittest
 import test_average_prices as support
 
 run = support.run
-spec = importlib.util.spec_from_file_location("early_exit_diagnostics", support.WEEK / "investigate_early_exit.py")
+spec = importlib.util.spec_from_file_location("early_exit_diagnostics", support.WEEK / "archive" / "investigate_early_exit.py")
 diagnostic = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(diagnostic)
 

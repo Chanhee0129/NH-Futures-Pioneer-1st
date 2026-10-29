@@ -1,5 +1,7 @@
 # 2026-10-28 조기 청산 조사 및 안전한 개선안
 
+> 과거 조사·검증 기록입니다. 현재 거래 규칙은 [README](../README.md), 현재 실행 방식과 최신 검증은 [10월 29일 수정 기록](../EXECUTION_FLOW_UPDATE_20261029.md)을 참고하세요.
+
 ## 판단과 조사 범위
 
 **실제 15:10 조기 청산의 직접 원인은 미확인입니다.** 현재 작업공간에는 2026-10-28 실행 결과·이벤트 로그·복구 상태가 없습니다. 사용자의 매도 진입·매수 청산 보고는 사건 제보로 보존하되 주문 접수·체결·잔고 0의 증거로 간주하지 않습니다. 당시 실행한 코드의 HEAD와 인자도 확인되지 않았습니다.
@@ -119,7 +121,7 @@
 
 ```powershell
 python -B -X utf8 -m unittest discover -s week02/tests -v
-python -B -X utf8 week02/investigate_early_exit.py --date 20261028 --output-dir week02/investigations/20261028_recheck
+python -B -X utf8 week02/archive/investigate_early_exit.py --date 20261028 --output-dir week02/archive/investigations/20261028_recheck
 git diff --check
 ```
 

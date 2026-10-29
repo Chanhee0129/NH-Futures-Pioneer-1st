@@ -1,5 +1,7 @@
 # Week02 최종 통합 리뷰 및 공유 검증
 
+> 과거 조사·검증 기록입니다. 현재 거래 규칙은 [README](../README.md), 현재 실행 방식과 최신 검증은 [10월 29일 수정 기록](../EXECUTION_FLOW_UPDATE_20261029.md)을 참고하세요.
+
 검증일: 2026-10-29 KST. 거래 서버 인증·조회·주문·취소·정정 없이 오프라인으로 검증했습니다.
 
 ## 기준과 보존
@@ -77,7 +79,7 @@
 ```powershell
 python -B -X utf8 -m unittest discover -s week02/tests -v
 python -B -X utf8 -m unittest discover -s week02/tests -p test_release_integration.py -v
-python -B -X utf8 week02/tests/test_release_integration.py --export week02/investigations/recovery_release/recheck.json
+python -B -X utf8 week02/tests/test_release_integration.py --export week02/archive/investigations/recovery_release/recheck.json
 git diff --check
 ```
 

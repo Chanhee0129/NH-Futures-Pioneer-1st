@@ -415,7 +415,7 @@ class Phase2RecoveryTests(incident.IncidentCase):
         output=io.StringIO()
         with contextlib.redirect_stdout(output),patch.object(run,"demo_post",side_effect=AssertionError("network forbidden")):
             self.assertEqual(run.main(["--date","20261028"]),0)
-        self.assertIn("scheduled_only",output.getvalue())
+            self.assertIn("scheduled_cached_once",output.getvalue())
 
     def test_initial_entry_partial_then_read_failure_never_guesses_exit(self):
         h=self.harness2();send=h.broker.send_order.side_effect;transport=h.wire.transport.side_effect
