@@ -1,0 +1,46 @@
+{
+  "source_file": "api_check_20261026_233533_313440_c91dc858.json",
+  "type": "saved_response_validation",
+  "new_api_requests": 0,
+  "source_started_at": "2026-10-26T23:35:21+09:00",
+  "source_requests": 7,
+  "orders_sent": 0,
+  "symbol": "A656C000",
+  "symbols_match": true,
+  "all_http_200": true,
+  "last_price": "103.25",
+  "quote_time": "154500",
+  "best_bid": "103.25",
+  "best_ask": "103.26",
+  "active_quote_levels": 5,
+  "balance_records": 0,
+  "balance_has_next_page": false,
+  "bar_count": 385,
+  "bar_count_matches_nrec": true,
+  "bar_dates": [
+    "20261026"
+  ],
+  "earliest_bar": "2026-10-26T08:45:00",
+  "latest_bar": "2026-10-26T15:45:00",
+  "timezone": "Asia/Seoul",
+  "newest_first": true,
+  "duplicate_timestamps": 0,
+  "invalid_ohlc": 0,
+  "interval_minutes": {
+    "1": 359,
+    "2": 22,
+    "3": 2,
+    "11": 1
+  },
+  "bar_volume_sum": 143318,
+  "day_volume": 143318,
+  "last_close_matches_price": true,
+  "notes": [
+    "장마감 후 응답 검증이며 장중 갱신·주문·체결 검증이 아님.",
+    "req_qty=5로 요청했지만 385행 수신. 요청 건수를 반환 행수의 상한으로 가정하지 않음.",
+    "차트에 2~3분 및 11분 간격이 있음. 원인이 확인되기 전 누락 구간을 임의 보간하지 않음.",
+    "분봉 시각이 구간 시작인지 종료인지 장중 확인 필요.",
+    "08:45 분봉이 수신되었으며 상품 거래시간과 모의 주문 가능시간은 별도 확인 필요.",
+    "이번 응답에서 occurs1_cum_trd_qty의 합계가 일 거래량과 일치. 필드명만 보고 누적량을 차분하지 않음."
+  ]
+}

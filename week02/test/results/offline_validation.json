@@ -1,0 +1,55 @@
+{
+  "type": "offline_validation",
+  "checked_at": "2026-10-26T23:51:55+09:00",
+  "network_requests": 0,
+  "uses_real_credentials": false,
+  "checks": [
+    {
+      "name": "설정 파싱과 모의환경 제한",
+      "status": "통과"
+    },
+    {
+      "name": "주문 경로와 리다이렉트 차단",
+      "status": "통과"
+    },
+    {
+      "name": "기본 모드·키 누락·실전 설정의 통신 차단",
+      "status": "통과"
+    },
+    {
+      "name": "성공·오류 응답 구분",
+      "status": "통과"
+    },
+    {
+      "name": "가짜 응답 흐름과 민감정보 제외",
+      "status": "통과"
+    },
+    {
+      "name": "연결 실패 기록과 비밀값 제외",
+      "status": "통과"
+    },
+    {
+      "name": "잔고 구조 누락·정상 빈 잔고·오류 응답의 상태와 종료 코드 구분",
+      "status": "통과"
+    },
+    {
+      "name": "잔고 목록 생략·형식 오류 16개 사례와 전체 조회 흐름 검증",
+      "status": "통과",
+      "cases": 16,
+      "fake_online_flow": "통과"
+    },
+    {
+      "name": "전 거래일 선택·종가 대조·날짜 입력·실측 시간 기록 검증",
+      "status": "통과",
+      "uses_real_credentials": false,
+      "network_requests": 0,
+      "latest_date_integrity_cases_passed": 5
+    }
+  ],
+  "local_processing_benchmark": {
+    "runs": 100,
+    "median_ms": 0.496,
+    "max_ms": 0.737,
+    "scope": "저장 JSON 해석·분봉 필터·가격 비율 계산만. API 왕복·주문 지연 제외. 완성봉 시각 의미 미검증."
+  }
+}

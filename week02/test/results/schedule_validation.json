@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-10-27T00:33:45.904490+09:00",
+  "scope": "offline mocked data/clock; not broker validation",
+  "network_requests": 0,
+  "broker_orders": 0,
+  "credentials_read": false,
+  "passed": 27,
+  "cases": [
+    "future-bar-excluded",
+    "positive-long",
+    "negative-short",
+    "zero-no-trade",
+    "prior-date-excluded",
+    "identical-duplicate-ok",
+    "conflicting-duplicate-blocked",
+    "invalid-latest-no-fallback",
+    "invalid-price-NaN",
+    "invalid-price-sNaN",
+    "invalid-price-Infinity",
+    "invalid-price-0",
+    "invalid-price--1",
+    "stale-data-blocked",
+    "no-bars-blocked",
+    "time-order-invalid",
+    "prep-margin-invalid",
+    "closing-auction-blocked",
+    "weekend-blocked",
+    "preview-no-network-or-credentials",
+    "full-flow-with-fake-API",
+    "full-flow-frozen-signal",
+    "entry-exit-intents-no-orders",
+    "zero-flow-no-intents",
+    "history-failure-blocks-entry",
+    "late-entry-blocks-intent",
+    "all-fixture-secrets-redacted"
+  ],
+  "independent_review": {
+    "history_mock_cases_passed": 16,
+    "schedule_mock_cases_passed": 17
+  },
+  "limitations": [
+    "Actual daily response and minute timestamp semantics not yet confirmed.",
+    "Actual demo order/fill/position reconciliation not implemented."
+  ],
+  "wall_clock_check": {
+    "file": "week02/test/results/schedule_20261027_003410_251565_621eb995/events.jsonl",
+    "mode": "timer_only",
+    "network_requests": 0,
+    "orders_sent": 0,
+    "events": [
+      {
+        "event": "cutoff_timer",
+        "delay_seconds": 0.000488,
+        "timing_ok": true
+      },
+      {
+        "event": "entry_timer",
+        "delay_seconds": 8.9e-05,
+        "timing_ok": true
+      },
+      {
+        "event": "exit_timer",
+        "delay_seconds": 0.000169,
+        "timing_ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-10-27T12:27:55.352407+09:00",
+  "scope": "오프라인 가짜 응답·실행 경로 검증, 실제 서버 운영 아님",
+  "tests_run": 95,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success": true,
+  "network_attempts": 0,
+  "actual_orders_sent": 0,
+  "syntax_and_whitespace_check": "통과",
+  "files_sha256": {
+    "week02/run.py": "6af40e147f7ed5ded03cbc29edb62da5f49946dd4a6252773a40192a6f488a02",
+    "week02/test/test_schedule.py": "1c6aaf49c9d69410b062c89b7477ad6873312bc20f7e7b8263fa8dbe918397ad",
+    "week02/test/demo_broker.py": "7e66acf9a67f4b224eafa07157b9be4619cdbb877961f059ea9fc2fef268bfdf",
+    "week02/test/test_strategy_validation.py": "d06a20987eceb72bb865f41cec8b4de4b6d8d02554cd74778483db58c210edac",
+    "week02/README.md": "5989c99b6e4f99dfa7629a0870c1580f60ab186ea29f0c36aed724657a8f4909"
+  },
+  "command": "python -m unittest discover -s week02/test -p \"test_*validation.py\" -v"
+}

@@ -1,0 +1,263 @@
+{
+  "retrieved_on": "2026-10-27",
+  "contract_month": "2026-12",
+  "tick_size": 0.01,
+  "metric": "daily high minus low, divided by 0.01",
+  "period": [
+    "2026-10-01",
+    "2026-10-16"
+  ],
+  "n": 10,
+  "source_name": "Jipyodam public daily high/low table, read via browser UI",
+  "sources": {
+    "three_year": "https://stock.minemelon.com/?indicator=t8466&scope=q%3A%7B%22shcode%22%3A%22A656C000%22%7D",
+    "ten_year": "https://stock.minemelon.com/?indicator=t8466&scope=q%3A%7B%22shcode%22%3A%22A676C000%22%7D"
+  },
+  "NH_high_low_crosscheck": [
+    {
+      "date": "2026-10-16",
+      "NH_high_low": [
+        103.05,
+        102.9
+      ],
+      "public_high_low": [
+        103.05,
+        102.9
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-15",
+      "NH_high_low": [
+        103.08,
+        102.94
+      ],
+      "public_high_low": [
+        103.08,
+        102.94
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-14",
+      "NH_high_low": [
+        102.98,
+        102.88
+      ],
+      "public_high_low": [
+        102.98,
+        102.88
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-13",
+      "NH_high_low": [
+        103.03,
+        102.75
+      ],
+      "public_high_low": [
+        103.03,
+        102.75
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-12",
+      "NH_high_low": [
+        102.8,
+        102.56
+      ],
+      "public_high_low": [
+        102.8,
+        102.56
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-08",
+      "NH_high_low": [
+        102.67,
+        102.5
+      ],
+      "public_high_low": [
+        102.67,
+        102.5
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-07",
+      "NH_high_low": [
+        102.64,
+        102.54
+      ],
+      "public_high_low": [
+        102.64,
+        102.54
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-06",
+      "NH_high_low": [
+        102.67,
+        102.57
+      ],
+      "public_high_low": [
+        102.67,
+        102.57
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-02",
+      "NH_high_low": [
+        102.65,
+        102.5
+      ],
+      "public_high_low": [
+        102.65,
+        102.5
+      ],
+      "matches": true
+    },
+    {
+      "date": "2026-10-01",
+      "NH_high_low": [
+        102.43,
+        102.28
+      ],
+      "public_high_low": [
+        102.43,
+        102.28
+      ],
+      "matches": true
+    }
+  ],
+  "columns": [
+    "date",
+    "3y_high",
+    "3y_low",
+    "10y_high",
+    "10y_low"
+  ],
+  "rows": [
+    [
+      "2026-10-16",
+      103.05,
+      102.9,
+      106.64,
+      106.13
+    ],
+    [
+      "2026-10-15",
+      103.08,
+      102.94,
+      106.48,
+      106.0
+    ],
+    [
+      "2026-10-14",
+      102.98,
+      102.88,
+      106.03,
+      105.63
+    ],
+    [
+      "2026-10-13",
+      103.03,
+      102.75,
+      106.13,
+      105.36
+    ],
+    [
+      "2026-10-12",
+      102.8,
+      102.56,
+      105.49,
+      104.75
+    ],
+    [
+      "2026-10-08",
+      102.67,
+      102.5,
+      104.95,
+      104.4
+    ],
+    [
+      "2026-10-07",
+      102.64,
+      102.54,
+      104.81,
+      104.5
+    ],
+    [
+      "2026-10-06",
+      102.67,
+      102.57,
+      104.87,
+      104.46
+    ],
+    [
+      "2026-10-02",
+      102.65,
+      102.5,
+      104.92,
+      104.52
+    ],
+    [
+      "2026-10-01",
+      102.43,
+      102.28,
+      104.36,
+      103.94
+    ]
+  ],
+  "stats": {
+    "three_year": {
+      "ticks_by_date": {
+        "2026-10-16": 15,
+        "2026-10-15": 14,
+        "2026-10-14": 10,
+        "2026-10-13": 28,
+        "2026-10-12": 24,
+        "2026-10-08": 17,
+        "2026-10-07": 10,
+        "2026-10-06": 10,
+        "2026-10-02": 15,
+        "2026-10-01": 15
+      },
+      "mean": 15.8,
+      "median": 15.0,
+      "min": 10,
+      "max": 28
+    },
+    "ten_year": {
+      "ticks_by_date": {
+        "2026-10-16": 51,
+        "2026-10-15": 48,
+        "2026-10-14": 40,
+        "2026-10-13": 77,
+        "2026-10-12": 74,
+        "2026-10-08": 55,
+        "2026-10-07": 31,
+        "2026-10-06": 41,
+        "2026-10-02": 40,
+        "2026-10-01": 42
+      },
+      "mean": 49.9,
+      "median": 45.0,
+      "min": 31,
+      "max": 77
+    }
+  },
+  "limitations": [
+    "Public daily data ends October 16; not latest through October 26.",
+    "Ten-year high/low not independently verified against exchange raw data. October 13-16 closes agree with separately retrieved market reports.",
+    "NH API DNS failed, so 30-minute comparisons remain unavailable.",
+    "Small sample, not a long-run average.",
+    "Volume excluded: provider volume differed from stored NH demo daily data."
+  ],
+  "mean_ratio": 3.1582278481012658
+}
