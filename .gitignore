@@ -50,3 +50,13 @@ Desktop.ini
 
 # Keep reviewed results, logs, and screenshots available for submissions.
 # Do not ignore results/, screenshots/, or all JSON/YAML/log files.
+
+# 2주차 제출 파일과 결과 폴더만 포함
+/week02/*
+!/week02/README.md
+!/week02/run.py
+!/week02/results/
+!/week02/screenshots/
+
+# 실행 후 자동 생성되는 중복 요약 문서는 제외
+/week02/results/**/*.md

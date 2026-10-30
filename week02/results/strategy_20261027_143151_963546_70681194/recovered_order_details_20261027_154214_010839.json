@@ -1,0 +1,48 @@
+{
+  "queried_at": "2026-10-27T15:42:14.010839+09:00",
+  "symbol": "A676C000",
+  "date": "20261027",
+  "rows": [
+    {
+      "stage": "exit",
+      "occurs1_ord_no": "0000001429",
+      "occurs1_org_ord_no": "0000001429",
+      "occurs1_sym": "A676C000",
+      "occurs1_trd_div": "2",
+      "occurs1_trd_dt": "20261027",
+      "occurs1_ord_qty": "00000000000010.000000000",
+      "occurs1_exec_qty": "00000000000010.000000000",
+      "occurs1_rem_ord_qty": "00000000000000.000000000",
+      "occurs1_cxl_qty": "00000000000000.000000000",
+      "occurs1_avg_exec_pric": "00000000000000.000000000",
+      "occurs1_exec_pric": "00000000000107.810000000",
+      "occurs1_exch_exec_no": "00000000000000000000001047",
+      "occurs1_exch_rcv_tm": "153000147",
+      "occurs1_exch_exec_tm": "153000147",
+      "occurs1_ord_sts": "6",
+      "occurs1_ord_div_cd": "1"
+    },
+    {
+      "stage": "entry",
+      "occurs1_ord_no": "0000001360",
+      "occurs1_org_ord_no": "0000001360",
+      "occurs1_sym": "A676C000",
+      "occurs1_trd_div": "1",
+      "occurs1_trd_dt": "20261027",
+      "occurs1_ord_qty": "00000000000010.000000000",
+      "occurs1_exec_qty": "00000000000010.000000000",
+      "occurs1_rem_ord_qty": "00000000000000.000000000",
+      "occurs1_cxl_qty": "00000000000000.000000000",
+      "occurs1_avg_exec_pric": "00000000000000.000000000",
+      "occurs1_exec_pric": "00000000000107.850000000",
+      "occurs1_exch_exec_no": "00000000000000000000000999",
+      "occurs1_exch_rcv_tm": "150000109",
+      "occurs1_exch_exec_tm": "150000109",
+      "occurs1_ord_sts": "6",
+      "occurs1_ord_div_cd": "1"
+    }
+  ],
+  "missing_order_ids": [],
+  "orders_sent": 0,
+  "note": "일반 체결가와 평균체결가를 별도로 보존했습니다. 일반 체결가를 여러 계약의 가중평균가로 임의 대체하지 않습니다."
+}
