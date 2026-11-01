@@ -1,0 +1,32 @@
+# 요구사항별 실제 자동검증 위치
+
+실제 실행 횟수와 통과/실패/skip은 results/tests_report.json 참조. 아래는 테스트 매핑이며 계좌 검증이 아니다.
+
+|번호|요구사항|테스트|
+|---:|---|---|
+|1|정상 상승|test_normal_long|
+|2|정상 하락|test_normal_short|
+|3|충격 기준 미만|test_small_shock|
+|4|확률 stale|test_stale_probability|
+|5|MNQ 방향 불일치|test_mnq_mismatch|
+|6|미완료봉|test_incomplete_bar|
+|7|미래정보 차단|test_future_bar_excluded, test_future_receive_not_in_features, test_future_changes_do_not_change_past_decisions|
+|8|재개장 차단|test_reopen_and_event|
+|9|DST|test_dst_conversion|
+|10|미검증 종목 코드|test_nh_code_unverified|
+|11|중복 주문|test_duplicate_request_not_resent|
+|12|부분체결/VWAP/취소 확인|test_partial_fill_cancel_and_vwap|
+|13|접수와 체결 구분|test_ack_is_not_fill, test_unknown_submission_not_retried|
+|14|조회 장애 재동기화|test_restart_requires_reconciliation|
+|15|청산 실패|test_exit_failure_never_flat|
+|16|일일 손실/진입 제한|test_atr_and_daily_limits|
+|17|rate limit 재시도|test_rate_limit_bounded_retry, test_http_451_not_retried|
+|18|보유 중 재시작|test_restart_requires_reconciliation|
+|19|갭/슬리피지|test_large_gap_can_exceed_planned_stop, test_slippage_not_double_counted|
+|20|실제/합성 구분|test_mixed_provenance_rejected, test_artifact_provenance_and_cost_matrix|
+|21|주문/체결 시각 불일치|test_fill_clock_mismatch, test_quote_after_provider_future_blocked|
+|22|시장/outcome 변경/종료|test_identity_change, test_bad_probability_book, test_invalid_selection|
+
+추가: 5분 as-of 과거 선택, 완성봉 중복/공백, 신호 부호와 거래방향 분리, 비용 이중계상 방지,
+시장 잠금 해시, 단일 writer, 다음 호가 체결, 미래 라벨 부족, 훈련/평가 날짜 경계,
+NH read 및 실제 계좌 주문 차단을 검증한다.
