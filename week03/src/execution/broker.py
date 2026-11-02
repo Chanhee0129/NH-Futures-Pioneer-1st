@@ -20,7 +20,7 @@ class SingleWriter:
         self.path.unlink()
 
 class BrokerDemo:
-    """Autonomous EIST remains blocked; explicit connectivity checks use NHBrokerDemo."""
+    """Legacy mode cannot bypass the explicit b3-demo evidence/recovery command."""
     def __init__(self,*,environment="DEMO",enable_demo_orders=False,evidence=None):
         if environment!="DEMO":
             raise ExecutionError("real_account_orders_forbidden")
@@ -28,9 +28,8 @@ class BrokerDemo:
             raise ExecutionError("explicit_demo_flag_required")
         # Neither a boolean config nor a fabricated evidence file opens this boundary.
         raise ExecutionError(
-            "BROKER_DEMO_BLOCKED: autonomous EIST requires a frozen CLOB market, "
-            "available probability history and verified continuous strategy-to-broker integration; "
-            "the separate MES demo round-trip and read-only shadow checks do not enable it")
+            "BROKER_DEMO_BLOCKED: use b3-demo with explicit demo permission, prior bar-clock evidence "
+            "and a frozen experiment; valid real B3 observations are required before any entry")
 
 class MockSender:
     """Fault-injection transport only. Must never be used as a real broker."""

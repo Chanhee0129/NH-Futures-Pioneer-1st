@@ -244,6 +244,9 @@ class NHBrokerDemo:
     def positions(self):
         return self.rows('open-interest', {'nxt_key': ''})
 
+    def reader(self):
+        return NHReadPort(self)
+
     def order(self, side, *, cancel_id=None):
         if side not in (1, -1) or isinstance(side, bool) or not self._token:
             raise ExecutionError('invalid_order_side_or_auth')
@@ -254,3 +257,18 @@ class NHBrokerDemo:
             return order_id(body.get('ord_no'))
         except ExecutionError:
             raise UnknownOrder('ack_without_valid_order_number') from None
+
+
+class NHReadPort:
+    """Restricted method surface for feeds sharing the authenticated DEMO session."""
+    enabled = False
+
+    def __init__(self, api):
+        self.__api = api
+
+    @property
+    def last_received(self):
+        return self.__api.last_received
+
+    def read(self, name, payload):
+        return self.__api.read(name, payload)  # read() itself excludes the order endpoint

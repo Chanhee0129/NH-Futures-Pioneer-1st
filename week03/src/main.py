@@ -24,6 +24,15 @@ def parser():
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
+    f=sub.add_parser('polymarket-diagnose', help='Fixed public HTTP probes; no proxy or region changes')
+    f.add_argument('--output', type=Path, required=True)
+    f=sub.add_parser('b3-demo', help='Bounded B3 to MES DEMO execution with persistent recovery')
+    f.add_argument('--enable-demo-orders', action='store_true', default=argparse.SUPPRESS)
+    f.add_argument('--semantics', type=Path, required=True)
+    f.add_argument('--freeze-file', type=Path, default=argparse.SUPPRESS)
+    f.add_argument('--seconds', type=int, default=120)
+    f.add_argument('--interval', type=float, default=5)
+    f.add_argument('--output', type=Path, required=True)
     f=sub.add_parser('shadow-validate', help='Bounded real-data B3 validation; broker order permission disabled')
     f.add_argument('--semantics', type=Path, required=True)
     f.add_argument('--seconds', type=int, default=120)
@@ -57,6 +66,23 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command == 'polymarket-diagnose':
+            from .data.diagnostics import diagnose
+            if args.output.exists():
+                raise ValueError('diagnostic_output_exists')
+            result = diagnose()
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            write_json(args.output, result)
+            print(json.dumps(result, ensure_ascii=True))
+            return 0
+        if args.command == 'b3-demo':
+            from .execution.b3_runner import run
+            evidence = json.loads(args.semantics.read_text(encoding='utf-8'))
+            frozen = json.loads(args.freeze_file.read_text(encoding='utf-8')) if args.freeze_file else None
+            result = run(load_config(args.config), evidence, args.output,
+                enable_demo_orders=args.enable_demo_orders, frozen=frozen, seconds=args.seconds, interval=args.interval)
+            print(json.dumps(result, ensure_ascii=True))
+            return 0 if result['verification']=='BOUNDED_LOOP_COMPLETED' and result['execution']['safe_to_stop'] else 2
         if args.command == 'shadow-validate':
             if args.enable_demo_orders:
                 raise ExecutionError('shadow_cannot_enable_broker_orders')
