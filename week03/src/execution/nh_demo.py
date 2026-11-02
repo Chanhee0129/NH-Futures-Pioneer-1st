@@ -20,7 +20,8 @@ from ..instruments import SPECS
 DEMO_HOST = 'https://apidemo.futures.co.kr'
 SYMBOL = 'MESZ26'
 READ_NAMES = frozenset({'deposit', 'open-interest', 'order-history',
-                        'orderable-quantity', 'bid-price', 'market-operations', 'chart-minute'})
+                        'orderable-quantity', 'bid-price', 'market-operations', 'chart-minute',
+                        'product-detail', 'product-expiry'})
 SENSITIVE = re.compile(r'app.?key|app.?secret|token|authorization|ac_no|account|cust|password|secret', re.I)
 
 

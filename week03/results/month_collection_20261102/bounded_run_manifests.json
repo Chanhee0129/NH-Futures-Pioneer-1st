@@ -1,0 +1,60 @@
+[
+  {
+    "started_at": "2026-11-02T07:10:54.875138+00:00",
+    "mode": "READ_ONLY",
+    "data_kind": "REAL",
+    "git": {
+      "commit_sha": "e1d61cb9e1ad415d44bcd14410c3374373d66554",
+      "working_tree_dirty": true
+    },
+    "code_hash": "87eb6c424fc6ab70692e3821ba83d928851e5b4e59bfd0516fd655b4ddb19a7c",
+    "config": {
+      "revision": "oil-month-collection-v1",
+      "mode": "READ_ONLY",
+      "orders_enabled": false,
+      "llm_enabled": false,
+      "clob_enabled": false,
+      "clob_status": "HTTP_451_CLOUDFLARE_1026_NO_AUTOMATIC_RETRY",
+      "start_date_kst": "2026-11-02",
+      "end_at": "2026-12-02T00:00:00+09:00",
+      "quote_interval_seconds": 5,
+      "chart_interval_seconds": 20,
+      "gamma_interval_seconds": 60,
+      "min_free_bytes": 2147483648,
+      "panel_file": "collection_panel_20261102.json",
+      "panel_hash": "f324ffac8e64947bb671a9ac6c666479f6f531af30de57bbf8560fbce54a2dbf",
+      "contracts": {
+        "MCLZ26": {
+          "nh_symbol": "MCLZ26",
+          "expiry_date_nh": "2026-11-19",
+          "stop_collect_at": "2026-11-19T00:00:00+09:00",
+          "currency": "USD",
+          "multiplier": 100,
+          "tick": 0.01,
+          "tick_value": 1,
+          "verification": "NH_METADATA_AND_BOOK_OBSERVED_20261102"
+        },
+        "MCLF27": {
+          "nh_symbol": "MCLF27",
+          "expiry_date_nh": "2026-12-18",
+          "stop_collect_at": "2026-12-02T00:00:00+09:00",
+          "currency": "USD",
+          "multiplier": 100,
+          "tick": 0.01,
+          "tick_value": 1,
+          "verification": "NH_METADATA_AND_BOOK_OBSERVED_20261102"
+        }
+      },
+      "roll_policy": "COLLECT_SEPARATE_CONTRACTS_NO_CONTINUOUS_RETURN_STITCHING",
+      "bar_policy": "RAW_ONLY_STRICT_CALIBRATION_FAILED",
+      "experiment_status": "EXPLORATORY_COLLECTION_NOT_B3_OR_B4_OOS",
+      "assignment_cutoff": "2026-11-06T23:59:00+09:00"
+    },
+    "config_hash": "5590b978d8ba9420fa0e7cb3822f0e65efa3d4c8e4cca004fd1ed00e0065c8bd",
+    "panel_hash": "f324ffac8e64947bb671a9ac6c666479f6f531af30de57bbf8560fbce54a2dbf",
+    "orders_enabled": false,
+    "llm_enabled": false,
+    "empirical_alpha": "NOT_VERIFIED",
+    "common_pair_dataset": "BLOCKED_CLOB_451"
+  }
+]
