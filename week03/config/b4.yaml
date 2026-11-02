@@ -1,0 +1,20 @@
+schema_version: 1
+revision: EIST-OIL-B4-semantic-v1
+mode: OBSERVE_ONLY
+provider: codex_exec
+# Explicit model, independent of future desktop defaults. No claim of paper replication.
+model: gpt-6-astra
+timeout_seconds: 60
+judgment_ttl_seconds: 86400
+max_calls: 3
+max_description_chars: 12000
+primary_market_id: '562793'
+discovery_queries:
+  - Iran
+  - oil
+# One deterministic active binary candidate per query, in addition to the primary.
+# Discovery candidates NEVER replace B3's probability market.
+prompt_file: b4_prompt.txt
+schema_file: b4_schema.json
+require_immediate_horizon: true
+require_low_reverse_causality_risk: true

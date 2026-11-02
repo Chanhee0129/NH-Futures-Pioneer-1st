@@ -25,6 +25,15 @@ def parser():
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
+    f=sub.add_parser('b4-observe', help='Read-only real-data collection and bounded LLM annotations; no orders')
+    f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4.yaml')
+    f.add_argument('--semantics', type=Path)
+    f.add_argument('--cycles', type=int, default=12)
+    f.add_argument('--interval', type=float, default=5)
+    f.add_argument('--output', type=Path, required=True)
+    f=sub.add_parser('b4-audit-replay', help='Recompute saved B3-to-B4 decisions without network or LLM calls')
+    f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4.yaml')
+    f.add_argument('directory', type=Path)
     f=sub.add_parser('polymarket-diagnose', help='Fixed public HTTP probes; no proxy or region changes')
     f.add_argument('--output', type=Path, required=True)
     f=sub.add_parser('b3-demo', help='Bounded commodity B3 to MCL DEMO execution with persistent recovery')
@@ -67,6 +76,20 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command in ('b4-observe', 'b4-audit-replay'):
+            if args.enable_demo_orders or args.mode != 'REPLAY':
+                raise ValueError('b4_observation_has_no_order_mode')
+            from .llm.semantic import load_policy
+            from .research.b4_observe import run_observation, audit_replay
+            policy=load_policy(args.b4_config)
+            if args.command == 'b4-audit-replay':
+                result=audit_replay(args.directory, policy)
+            else:
+                evidence=json.loads(args.semantics.read_text(encoding='utf-8')) if args.semantics else None
+                result=run_observation(load_config(args.config), policy, args.output,
+                    evidence=evidence, cycles=args.cycles, interval=args.interval)
+            print(json.dumps(result, ensure_ascii=True))
+            return 2 if result.get('status') == 'PARTIAL' else 0
         if args.command == 'polymarket-diagnose':
             from .data.diagnostics import diagnose
             if args.output.exists():

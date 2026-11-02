@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {"type": "string", "enum": ["ALLOW", "BLOCK", "ABSTAIN"]},
+    "horizon_fit": {"type": "string", "enum": ["IMMEDIATE_1_10M", "SLOW", "UNKNOWN"]},
+    "reverse_causality_risk": {"type": "string", "enum": ["LOW", "HIGH", "UNKNOWN"]},
+    "mechanism": {"type": "string"},
+    "uncertainty": {"type": "string"},
+    "evidence_fields": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["market.question", "market.resolution_criteria", "follower.description"]}
+    }
+  },
+  "required": ["decision", "horizon_fit", "reverse_causality_risk", "mechanism", "uncertainty", "evidence_fields"]
+}
