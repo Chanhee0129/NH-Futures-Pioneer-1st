@@ -119,6 +119,7 @@ class NHBrokerDemo:
         self._secrets = [self._key, self._secret]
         self._last_call = 0.0
         self.last_received = None
+        self.last_sent = None
 
     def _http(self, path, payload, token):
         headers = {'Accept': 'application/json'}
@@ -159,6 +160,7 @@ class NHBrokerDemo:
         if wait > 0:
             self.sleep(wait)
         sent = now().isoformat()
+        self.last_sent = sent
         self._last_call = time.monotonic()
         try:
             status, body = self._wire(path, payload, self._token)
@@ -176,10 +178,12 @@ class NHBrokerDemo:
         if not isinstance(body, dict):
             raise (UnknownOrder if name == 'order' else ExecutionError)('invalid_response_shape')
         codes = [str(body.get(k) or '').strip() for k in ('errorCode', 'msg_cd', 'err_cd')]
-        failed = [c for c in codes if c not in ('', '0', 'EGW002')]
+        failed = [c for c in codes if c not in ('', 'EGW002') and not (c.isdigit() and int(c) == 0)]
         if failed:
             # Gateway/backend errors do not prove the order was never accepted.
-            cls = UnknownOrder if name == 'order' and not str(body.get('err_cd') or '').strip().isdigit() else Rejected
+            business_code = str(body.get('err_cd') or '').strip()
+            definite_business_error = business_code.isdigit() and int(business_code) != 0
+            cls = UnknownOrder if name == 'order' and not definite_business_error else Rejected
             raise cls('broker_code:' + re.sub(r'[^a-zA-Z0-9_-]', '', failed[0])[:24])
         if not 200 <= status < 300:
             raise (UnknownOrder if name == 'order' else ExecutionError)('http_status:' + str(status))

@@ -1,0 +1,63 @@
+{
+  "mode": "BROKER_DEMO",
+  "data_kind": "REAL_BROKER_DEMO_RESPONSE",
+  "strategy": "NOT_APPLICABLE_CONNECTIVITY_TEST",
+  "empirical_eist_performance": "NOT VERIFIED",
+  "status": "PASS_AFTER_RECOVERY",
+  "host": "https://apidemo.futures.co.kr",
+  "symbol": "MESZ26",
+  "quantity": 1,
+  "started_at": "2026-11-02T00:39:02.346818+00:00",
+  "completed_at": "2026-11-02T00:40:00.553832+00:00",
+  "independent_postcheck_at": "2026-11-02T00:40:52.763351+00:00",
+  "actual_order_requests": 2,
+  "actual_real_account_order_requests": 0,
+  "additional_entry_requests_on_resume": 0,
+  "entry_order_id": "32",
+  "exit_order_id": "33",
+  "remaining_position": 0,
+  "pending_order_count": 0,
+  "safe_to_stop_at_postcheck": true,
+  "gross_pnl_usd": -6.25,
+  "net_pnl_usd": -10.25,
+  "fees_verified": true,
+  "observed_fee_usd": 4.0,
+  "fee_scope": "DEMO_ACCOUNT_OBSERVATION_ONLY_NOT_REAL_FEE_SCHEDULE",
+  "initial_code_commit": "97035a52c38d345d2c1250633552ba53b90679ee",
+  "initial_code_sha256": "aa2c33ce9a92a9e2322f88a059d0ae623d6911eefb011e18542208963937a370",
+  "recovery_code": {
+    "recovery_code_sha256": "6fa290b2f22a8db492f48d342afee41ae610dd38e5cbfc07cda1ef5acfe8b423",
+    "commit_sha": "97035a52c38d345d2c1250633552ba53b90679ee",
+    "working_tree_dirty": true,
+    "note": "Captured after successful --resume, before any additional source edits; initial code metadata remains in state.json."
+  },
+  "analysis_code_sha256": "6eeffddf02a9a76d4e0fd50bf5eee31908c426425782c664c191ff9442b2fea2",
+  "generated_at": "2026-11-02T00:46:43.708116+00:00",
+  "incident": {
+    "cause": "Zero-padded success err_cd=00000 initially misclassified as rejection. Position 1 observed.",
+    "recovery": "Corrected zero handling; --resume matched existing order 32 and submitted exit order 33. No repeated buy.",
+    "elapsed_fill_to_fill_seconds": 48
+  },
+  "limitations": [
+    "No strategy signal or prediction-market signal was traded.",
+    "Cancellation, STOP/OCO, multi-contract partial fills, native execution IDs and autonomous EIST remain unverified.",
+    "Observed DEMO fees are not a verified REAL fee schedule.",
+    "Original runtime net PnL was null; published net PnL is reconciled from saved pre/post DEMO account data."
+  ],
+  "private_evidence_sha256": {
+    "state.json": "66d76e43d0061dbbe770d0d0fb85dee5b0b5e7d94b9e774df1df996b079188fe",
+    "broker_audit.jsonl": "ac9b19e8250ed84627d4d99e119c2328519f8803f35f79bf9ac36294b57b5cbb",
+    "independent_postcheck.json": "66bee55501de1c8447bda7828e3c5908c0ff074df9425b9b870cb27128fdc69b",
+    "independent_read_audit.jsonl": "2da9e0296b7b412309f63e671e04f519af37b764284e3144207377f27432ed92",
+    "recovery_code_provenance.json": "4c87d2832f0f7432694c97d92ca4eb9333d83332afa5139add73d56096ced5e8"
+  },
+  "artifact_sha256": {
+    "api_validation.json": "be135876968f7a6d3aa21ec4d7ead2151211d9623116ab2c1b5e5c22a96a35b4",
+    "fills.csv": "c83120a975f9717b0af16b923592514b63dca9010a0ab4150391a7b2beb3b6aa",
+    "orders.csv": "3fabc626bb57651f3568e8f95d20d9d785c7558e766e7edc91de2cfb152b0c44",
+    "positions.csv": "b1df6080cff5d7d06d16e7ee974bd75a6a786d1b2d46237950cae02329c3f545",
+    "postcheck.json": "882d49399d6678a2d7ce507103c1316d8b19b8417d514594d16f70a78e217030",
+    "tests_report.json": "1c2ac2e650daa69fcdbb87b789b096e3f6cfbdea7d68907fb0bd3b7698d763ed",
+    "trade_summary.csv": "9a094d1834b203074e80454372dc082e658f4058b50793b4c36518721c4f21c8"
+  }
+}

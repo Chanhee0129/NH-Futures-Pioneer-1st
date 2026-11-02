@@ -104,6 +104,28 @@ def check_book(book, at):
     return {'bid': float(bid), 'ask': float(ask), 'observed_at': iso(observed), 'received_at': iso(at)}
 
 
+def account_pnl(before, after, gross):
+    """Verify observed DEMO cash movement; do not infer a real fee schedule.
+
+fee is the aggregate; fut_fee is a component and must not be added a second time.
+Only a zero other-fee change is supported until inclusion semantics are verified.
+"""
+    result = {'net_pnl_usd': None, 'fees_verified': False, 'observed_fee_usd': None,
+              'fee_scope': 'DEMO_ACCOUNT_OBSERVATION_ONLY_NOT_REAL_FEE_SCHEDULE'}
+    if gross is None or before.get('cur_cd') != 'USD' or after.get('cur_cd') != 'USD':
+        return result
+    try:
+        delta = {k: number(after[k]) - number(before[k]) for k in
+                 ('fee', 'etc_fee', 'cls_pl_amt', 'dps_aset_amt')}
+    except (KeyError, ExecutionError):
+        return result
+    g = number(gross)
+    if delta['fee'] < 0 or delta['etc_fee'] != 0 or delta['cls_pl_amt'] != g or delta['dps_aset_amt'] != g - delta['fee']:
+        return result
+    return {**result, 'fees_verified': True, 'observed_fee_usd': float(delta['fee']),
+            'net_pnl_usd': float(delta['dps_aset_amt'])}
+
+
 class DemoRoundTrip:
     def __init__(self, api, directory=DEFAULT_RUN, *, clock=now, sleep=time.sleep, master=fetch_master):
         self.api, self.path = api, Path(directory)
@@ -199,6 +221,8 @@ class DemoRoundTrip:
             leg.update(status='REJECTED', error=str(exc))
         except (UnknownOrder, ExecutionError) as exc:
             leg.update(status='UNKNOWN', error=str(exc))
+        leg['intent_at'] = leg['submitted_at']
+        leg['sent_at'] = getattr(self.api, 'last_sent', None)
         self.save()
 
     def bind_unknown(self, leg, rows):
@@ -242,7 +266,8 @@ class DemoRoundTrip:
                 if len(matches) > 1:
                     raise ExecutionError('duplicate_broker_order_rows')
                 row = matches[0] if matches else None
-            elif leg['status'] != 'REJECTED':
+            else:
+                # Broker history wins even if an earlier response was classified as rejection.
                 row = self.bind_unknown(leg, snapshot['orders'])
             if row:
                 fill = confirmed_fill(row, leg, self.clock())
@@ -276,6 +301,10 @@ class DemoRoundTrip:
                           gross_pnl_usd=gross, net_pnl_usd=None, fees_verified=False,
                           actual_filled_quantity_each_side=1,
                           verification='PASS' if prices_ok and entry['execution_timestamp'] and exit_['execution_timestamp'] else 'PARTIAL')
+        self.state.update(account_pnl(self.state['deposit_before'], self.state['deposit_after'], gross))
+        for obj in [self.state, *self.state['legs'].values()]:
+            if 'error' in obj:
+                obj.setdefault('resolved_errors', []).append(obj.pop('error'))
         self.save()
 
     def run(self, *, resume=False):
@@ -293,6 +322,9 @@ class DemoRoundTrip:
                 'started_at': iso(self.clock()), 'stage': 'PREFLIGHT', 'safe_to_stop': False,
                 'legs': {}, **git_info(), 'code_sha256': code_hash()}
             self.save()
+        self.state.setdefault('invocations', []).append({'started_at': iso(self.clock()),
+            'resume': resume, **git_info(), 'code_sha256': code_hash()})
+        self.save()
         try:
             if not self.state['legs']:
                 self.preflight()

@@ -5,7 +5,7 @@ import json
 import pytest
 from week03.src.execution.nh_demo import (NHBrokerDemo, ExecutionError, UnknownOrder,
     Rejected, validate_order, safe_data, SYMBOL)
-from week03.src.execution.demo_roundtrip import DemoRoundTrip, confirmed_fill, check_book, position_snapshot
+from week03.src.execution.demo_roundtrip import DemoRoundTrip, confirmed_fill, check_book, position_snapshot, account_pnl
 from week03.src.common import KST
 
 
@@ -74,6 +74,21 @@ def test_gateway_failure_after_order_is_unknown_not_rejected(credentials):
         wire=lambda *a:(200,{'errorCode':'EGW032'}),sleep=lambda _:None)
     api._token='fake-token'
     with pytest.raises(UnknownOrder): api.order(1)
+
+
+@pytest.mark.parametrize('zero',['0','00','00000','000000'])
+def test_zero_padded_success_code_from_actual_demo_response(credentials,zero):
+    api=NHBrokerDemo(credentials_path=credentials,enable_demo_orders=True,
+        wire=lambda *a:(200,{'err_cd':zero,'ord_no':'0000000032'}),sleep=lambda _:None)
+    api._token='fake-token'
+    assert api.order(1)=='32'
+
+
+def test_nonzero_business_rejection_is_preserved(credentials):
+    api=NHBrokerDemo(credentials_path=credentials,enable_demo_orders=True,
+        wire=lambda *a:(200,{'err_cd':'05033','ord_no':'0000000000'}),sleep=lambda _:None)
+    api._token='fake-token'
+    with pytest.raises(Rejected,match='05033'): api.order(1)
 
 
 def test_read_rate_limit_retry_does_not_turn_http_200_into_success(credentials):
@@ -226,6 +241,29 @@ def test_resume_different_account_is_blocked(tmp_path):
     b.identity='different-account'
     with pytest.raises(ExecutionError,match='account_mismatch'): runner(tmp_path,b,c).run(resume=True)
     assert b.sent==[1]
+
+
+def test_resume_prior_misclassified_success_does_not_resend_entry(tmp_path):
+    c=Clock(); b=FakeBroker(c); b.crash_after_side=1
+    r=runner(tmp_path,b,c)
+    with pytest.raises(KeyboardInterrupt): r.run()
+    r.state['legs']['entry']['status']='REJECTED'
+    r.state['legs']['entry']['error']='broker_code:00000'
+    r.save()
+    b.crash_after_side=None
+    state=runner(tmp_path,b,c).run(resume=True)
+    assert b.sent==[1,-1] and state['safe_to_stop']
+    assert state['legs']['entry']['resolved_errors']==['broker_code:00000']
+
+
+def test_account_pnl_does_not_double_count_futures_fee():
+    before={'cur_cd':'USD','fee':'0','etc_fee':'0','fut_fee':'0','cls_pl_amt':'0','dps_aset_amt':'100000'}
+    after={'cur_cd':'USD','fee':'4','etc_fee':'0','fut_fee':'4','cls_pl_amt':'-6.25','dps_aset_amt':'99989.75'}
+    result=account_pnl(before,after,-6.25)
+    assert result['net_pnl_usd']==-10.25 and result['observed_fee_usd']==4
+    assert result['fees_verified']
+    after['dps_aset_amt']='100989.75'
+    assert account_pnl(before,after,-6.25)['net_pnl_usd'] is None
 
 
 def test_demo_roundtrip_cli_without_flag_cannot_connect(monkeypatch):

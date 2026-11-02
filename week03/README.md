@@ -2,9 +2,11 @@
 
 **Election Information Shock Trading — 현재 상태: PARTIAL / 실증 성과: NOT VERIFIED**
 
-2026-11-01 작성. 과제 기간 10/31~11/06, 제출 11/06 23:59 KST.
-기본 실행은 주문 없는 REPLAY다. 실제 NH 주문과 Polymarket 주문을 보내지 않았다.
-모의주문 실행 기능은 외부 검증 전 차단되어 있다.
+2026-11-02 갱신. 과제 기간 10/31~11/06, 제출 11/06 23:59 KST.
+기본 실행은 주문 없는 REPLAY다. **NH 해외 모의 MES 1계약의 주문·체결·청산을 실제 검증했다.**
+실계좌 주문과 Polymarket 주문은 없다. 선거 전략의 자동주문은 계속 차단되며,
+별도 `demo-roundtrip` 명령만 명시적 활성화 시 모의 연결 검증을 수행한다.
+[실제 모의 검증 보고서](DEMO_VALIDATION.md), [실행 증빙](results/demo_roundtrip_20261102/run_manifest.json).
 
 ## 1. 프로젝트 개요
 
@@ -24,7 +26,7 @@ MES 미래 수익률·변동성의 추가 예측 정보가 있는지 검사하�
 [공식 CME fact card](https://www.cmegroup.com/trading/equity-index/files/cme-micro-e-mini-futures-fact-card.pdf),
 [공식 상품 안내](https://www.cmegroup.com/ko/cme-group-futures-exchange/micro-futures.html).
 NH 코드와 틱 정보는 [실제 공개 마스터 증빙](results/nh_master_evidence.json)에 있다.
-`FCME`는 NH 마스터의 선물 시세용 거래소 코드다. 해당 코드가 현재 계좌에서 주문 가능하다는 검증은 없다.
+`FCME`는 NH 마스터의 선물 시세용 거래소 코드다. 11/2 모의 서버에서 MESZ26 1계약 매수·매도 체결을 확인했다.
 마스터 행의 `trdf=0`을 실시간 세션 허용이나 주문 가능 수량으로 대체하지 않는다.
 매매 손익은 USD, 원화 환산 손익·환전비용은 미산출이다.
 
@@ -137,15 +139,16 @@ REAL/SYNTHETIC 혼합 파일, provenance 누락, naive timestamp를 차단한다
 - 공식 SDK의 해외 요청 필드와 로컬 참조 구현 대조.
 - 최신 공개 마스터에서 월물·코드·틱 정보 실제 확인.
 - 기록 응답/Mock 어댑터의 상품 확인 및 호가 정규화 구현.
-- 토큰·시세·차트·계좌·주문 연결은 실검증 미완료.
+- 11/2 해외 DEMO 인증, MES 현재가·MES/MNQ 호가, 잔고·주문가능수량, MES 1계약 주문·체결·청산 검증.
 - 해외 봉 시작/끝 의미 미검증: live 정규화 차단.
-- 주문 누적수량과 마지막 체결가만으로 개별 체결을 복원하지 않음.
-- NH 수수료, DEMO 주문 가능 수량, STOP/OCO 서버 보호는 NOT VERIFIED.
+- 1계약 전체 체결의 누적수량·평균체결가·마지막체결가를 대조. 다계약 개별 체결 복원은 미지원.
+- 해당 모의 왕복 수수료는 4 USD로 계좌 증감과 대조. 실계좌 요율 및 STOP/OCO 서버 보호는 NOT VERIFIED.
 
 REPLAY는 완전 오프라인 실행 가능하다.
 SIMULATE 모드 선택지는 존재하지만 NH 실시간 어댑터가 BLOCKED라 종료코드 2로 중단된다.
-BROKER_DEMO는 기본 비활성, 명시적 플래그를 주어도 검증된 transport가 없어서 차단된다.
-config의 boolean만 수정하여 주문을 열 수 없다. 실제 계좌 주문 transport는 구현하지 않았다.
+전략 전체 `--mode BROKER_DEMO`는 PM 시장 잠금·분봉 시각 검증 등이 남아 차단된다.
+`demo-roundtrip --enable-demo-orders`는 별도 모의 연결 검증이며 MES 1계약 왕복만 허용한다.
+config의 boolean만 수정하여 전략 주문을 열 수 없다. 실계좌 주문 transport는 구현하지 않았다.
 
 ## 9. 시스템 구조
 
@@ -198,7 +201,10 @@ config/calendar/selection/code hash와 commit SHA를 기록한다.
 ## 12. 실행 결과
 
 실제 시세·실제 체결을 이용한 EIST 성과는 **NOT VERIFIED**다.
-확인된 실자료는 공개 NH 마스터와 Gamma 시장 메타데이터다.
+확인된 실자료에는 공개 NH 마스터, Gamma 시장 메타데이터, NH 모의 시세·계좌·체결 응답이 있다.
+11/2 09:39:07 KST MESZ26 1계약 매수 7,642.00, 09:39:55 매도 7,640.75.
+손익 -6.25 USD, 모의 수수료 4 USD, 계좌 증감 -10.25 USD. 보유·미체결 모두 0으로 종료했다.
+이는 사용자 승인 연결 검증이며 B0~B3 또는 선거 사건의 성과에 합산하지 않는다.
 분석 fixture 2,250개 관측은 전부 고정 규칙으로 만든 SYNTHETIC이다.
 
 합성 fixture의 기본 시나리오(추가 슬리피지 0틱, 수수료 0 가정)는
@@ -214,20 +220,22 @@ B0~B3 각각 완료 거래 2건, 총손익/가정 순손익 **-62.50 USD**, 승�
 추가 슬리피지는 각 체결가격에 불리한 방향으로 반영한다.
 `gross_pnl=(exit_price-entry_price)×side×5×quantity`.
 `net_pnl=gross_pnl-commission-other_fees`. 현재 기타 비용 미확인 상태는 **0 가정**의 시나리오 결과다.
-실제 수수료·기타 비용은 미확인이다. 검증된 실제 순손익이 아니다.
+합성 분석의 비용은 가정이며 실계좌 수수료·기타 비용은 미확인이다.
+별도 연결 검증의 모의 비용은 [실제 모의 보고서](DEMO_VALIDATION.md)에 분리한다.
 `reference_gross_pnl`은 추가 슬리피지 전 호가 기준, `slippage_cost`는 두 gross의 차이다.
 이미 체결가격에 반영한 spread/슬리피지를 net에서 다시 차감하지 않는다.
 
 보고 지표: 신호/차단/진입/완료 수, 승률, 평균/분포/총·순손익, PF, 완료거래 MDD,
 비용 민감도, 로컬 체결률, 신호→가상체결 시간, B3-B0 차이.
 MDD는 완료 거래 누적손익 기준으로 표시하며 장중 MDD와 구별한다.
-실제 broker 체결률·주문 지연은 N/A. 무거래 또는 분모 0인 지표도 N/A.
+합성 비교표의 실제 broker 체결률·주문 지연은 N/A. 무거래 또는 분모 0인 지표도 N/A.
 
 ## 14. 실패 사례·한계
 
 - CLOB /book HTTP 451, 접근 제한 우회 없음. 시장 선택·확률 수집·실증 검증 미완료.
-- NH 실제 시세·봉 시각·계좌 연결·수수료·주문/체결·보호주문 미검증.
-- live SIMULATE와 BROKER_DEMO는 BLOCKED. Mock 원장 테스트가 실제 모의계좌 검증을 대체하지 않는다.
+- NH 분봉 시각, 다계약 체결별 ID, 실계좌 수수료, 취소·보호주문은 미검증.
+- 최초 모의 응답의 성공 코드 `00000` 오분류로 중단: 실제 잔고 1계약을 감지하고 재시작 복구로 청산. 중복 주문 없음.
+- 자동 전략용 SIMULATE/BROKER_DEMO는 BLOCKED. 실제 모의 왕복 검증 범위는 별도 명령에 한정한다.
 - PM 확률 충격만 관측하며 실제 개표 뉴스 도착 시각은 없음.
 - REST 폴링 지연, 호가 깊이/대기열/시장 충격 모형 미지원.
 - 세션은 기본 주간 규칙과 broker session flag만 표현. 완전한 거래소 휴일/조기폐장 달력 미구현.
@@ -263,9 +271,21 @@ python -m week03.src.main polymarket-collect week03/config/market_selection.json
 그 다음 이벤트 전에 `python -m week03.src.main freeze week03/results/experiment_freeze.json`.
 freeze 파일을 사용할 때는 REPLAY에 `--freeze-file`로 전달한다.
 
-실제 모의거래 전에는 NH 공식 응답 명세, fresh master, 해외 DEMO 인증, 주문 가능 수량,
-분봉 시각, 체결별 고유 ID/수량/가격, 잔고 대조, 서버 보호주문을 검증하여 어댑터를 완성해야 한다.
+전략 자동매매 전에는 PM 시장 고정, 분봉 시각, 체결별 고유 ID, 서버 보호주문 등의 검증이 남아 있다.
 현재 `--mode BROKER_DEMO --enable-demo-orders`만 실행해도 주문은 열리지 않는다.
+
+승인된 연결 검증의 명령은 다음과 같다. **실행 시 모의 주문이 발생한다.**
+이 작업 공간의 1회 검증은 이미 완료돼 재실행하면 새 주문을 차단한다.
+
+```powershell
+python -m week03.src.main demo-roundtrip --enable-demo-orders
+# 미완료 실행 복구 전용: 기존 주문을 조회하며 같은 진입 의도를 다시 전송하지 않음
+python -m week03.src.main demo-roundtrip --enable-demo-orders --resume
+```
+
+자격 정보는 사용자 홈 `NHFutures/config/config.yaml`의 `paper.overseas`만 읽는다.
+목적지는 `https://apidemo.futures.co.kr`로 고정된다. 개인 원장·응답은 Git 제외된 `week03/runtime/mes_demo_roundtrip/`에 보관한다.
+시장가 청산이 접수되지 않거나 조회가 계속 실패하면 UNRESOLVED와 safe_to_stop=false를 유지한다.
 
 ## 16. 테스트·재현
 
@@ -282,5 +302,6 @@ python -m week03.validate
 ## 17. 결론
 
 오프라인 연구·실행 모형과 주요 안전 경계는 검증했다.
-선거 확률의 추가 예측력과 거래 가능한 수익, 실제 모의계좌 동작은 미검증이다.
-공개 CLOB 접근과 NH 해외 계좌/시각/체결 명세 검증을 완료한 뒤 한 번의 선거 사건을 탐색적으로 평가한다.
+해외 모의계좌에서 MES 1계약 주문·체결·청산 및 재시작 복구를 실제 확인했다.
+선거 확률의 추가 예측력과 거래 가능한 수익은 미검증이다.
+공개 CLOB 접근, 분봉 시각·보호주문 등의 검증을 완료한 뒤 한 번의 선거 사건을 탐색적으로 평가한다.

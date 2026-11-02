@@ -1,0 +1,17 @@
+{
+  "command": "python -m pytest week03/tests -q",
+  "network": "NONE_MOCK_RESPONSES_ONLY",
+  "execution_environment": "Windows outside restricted filesystem sandbox",
+  "counts": {
+    "tests": 115,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 115,
+  "returncode": 0,
+  "duration_seconds": 6.954,
+  "source_code_sha256": "6eeffddf02a9a76d4e0fd50bf5eee31908c426425782c664c191ff9442b2fea2",
+  "report_file_written_at_utc": "2026-11-02T00:45:55.862814+00:00",
+  "initial_sandbox_issue": "Initial new tests: 18 passed, 11 failed at os.replace with WinError 5; full suite succeeded outside sandbox."
+}

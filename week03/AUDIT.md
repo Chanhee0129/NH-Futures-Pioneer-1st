@@ -1,5 +1,9 @@
 # Phase A — 저장소·API 조사 및 구현 경계
 
+> 아래는 11/1 최초 조사 시점의 기록이다. 11/2 해외 모의 인증·호가·계좌 및 MES 1계약
+> 주문·체결·청산 검증 결과는 [DEMO_VALIDATION.md](DEMO_VALIDATION.md)에 추가했다.
+> 최초 조사와 합성 결과의 출처를 보존하기 위해 당시 미검증 표를 덮어쓰지 않았다.
+
 ## 브랜치와 원본 보호
 
 대상 remote: https://github.com/Chanhee0129/NH-Futures-Pioneer-1st
