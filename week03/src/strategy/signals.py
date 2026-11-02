@@ -1,6 +1,7 @@
 from ..common import digest, iso
 from .features import features, confirmation
 from .risk import stop_distance, entry_guard
+from ..instruments import trade_symbol
 
 VARIANTS = ("B0","B1","B2","B3")
 
@@ -18,7 +19,7 @@ def decision(store, now, variant):
     ticks, atr_reason = stop_distance(f["atr"], c)
     row["stop_ticks"] = ticks
     reason = entry_guard(now,c,variant=variant) or atr_reason
-    reason = reason or store.quote_reason(store.latest.get(("quote","MES")),now)
+    reason = reason or store.quote_reason(store.latest.get(("quote",trade_symbol(c))),now)
     if not f["side"]:
         reason = reason or "no_breakout"
     if variant in ("B2","B3"):
@@ -29,7 +30,9 @@ def decision(store, now, variant):
             reason = reason or "shock_below_threshold"
     if variant == "B3":
         ret, why = confirmation(store,now,f["side"],f["bar_end"])
-        row["mnq_return_3m"] = ret
+        field = 'signal_bar_tr_atr' if c['research'].get('confirmation_mode') == 'range_expansion' else 'mnq_return_3m'
+        row[field] = ret
+        row['confirmation_mode'] = c['research'].get('confirmation_mode','cross_market_momentum')
         reason = reason or why
     row["reason"], row["valid"] = reason, reason is None
     return row

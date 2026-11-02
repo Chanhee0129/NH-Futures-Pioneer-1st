@@ -20,6 +20,7 @@ from ..execution.paper_broker import PaperBroker
 from ..execution.nh_demo import NHBrokerDemo, now, quantity, number
 from ..execution.demo_roundtrip import position_snapshot
 from ..execution.ledger import ExecutionError
+from ..instruments import trade_symbol, trade_spec, feed_symbols
 
 
 class B3ShadowEngine:
@@ -45,7 +46,7 @@ class B3ShadowEngine:
             self.paper.clock(at)  # risk/exit processing precedes any new signal
             if reason:
                 self.errors.append({'at': iso(at), 'reason': reason})
-            elif event['kind'] == 'quote' and event['symbol'] == 'MES':
+            elif event['kind'] == 'quote' and event['symbol'] == trade_symbol(self.config):
                 self.paper.quote(event, self.store)
 
     def assess(self, at, *, account, feed_errors=(), probability_error=None):
@@ -60,7 +61,7 @@ class B3ShadowEngine:
             daily_pnl=account.get('daily_pnl', 0),
             occupied=account.get('position', 0) != 0 or account.get('pending', 0) != 0,
             emergency=account.get('status') != 'VERIFIED'),
-            self.store.quote_reason(self.store.latest.get(('quote', 'MES')), at),
+            self.store.quote_reason(self.store.latest.get(('quote', trade_symbol(self.config))), at),
             shock_error, mnq_error, probability_error, *feed_errors]
         if f:
             reasons.extend([stop_distance(f['atr'], self.config)[1], 'no_breakout' if not f['side'] else None])
@@ -70,7 +71,9 @@ class B3ShadowEngine:
         row['blocking_reasons'] = list(dict.fromkeys(r for r in reasons if r))
         row['valid'] = row['valid'] and not row['blocking_reasons']
         row['broker_orders_allowed'] = False
-        row['mnq_direction_evaluated'] = bool(f and f['side'])
+        row['confirmation_evaluated'] = bool(f)
+        if self.config['research'].get('confirmation_mode') != 'range_expansion':
+            row['mnq_direction_evaluated'] = bool(f and f['side'])
         row['execution_mode'] = 'SHADOW_READ_ONLY'
         row['new_completed_bar'] = bool(f) and f['bar_end'] != self.last_signaled_bar
         if row['valid'] and row['new_completed_bar']:
@@ -81,17 +84,18 @@ class B3ShadowEngine:
 
 
 def account_check(api, config):
-    position = position_snapshot(api.positions())
+    spec = trade_spec(config)
+    position = position_snapshot(api.positions(), spec['nh_symbol'])
     pending = api.orders(pending=True)
     deposit = api.read('deposit', {'cur_cd': 'USD', 'cvs_div': '1'})
-    available = api.read('orderable-quantity', {'sym': 'MESZ26', 'glb_ord_tp_cd': '1', 'ord_pric': '0', 'stop_pric': ''})
+    available = api.read('orderable-quantity', {'sym': spec['nh_symbol'], 'glb_ord_tp_cd': '1', 'ord_pric': '0', 'stop_pric': ''})
     sessions = api.rows('market-operations', {'nxt_key': '', 'fut_opt_div_cd': 'F',
-        'prd_grp_cd': 'FG3', 'exch_cd': 'CME', 'cur_cd': 'USD', 'prd_cd': '', 'prd_nm': ''})
+        'prd_grp_cd': spec.get('nh_product_group','FG3'), 'exch_cd': 'CME', 'cur_cd': 'USD', 'prd_cd': '', 'prd_nm': ''})
     observed = {r.get('occurs1_prd_cd'): r.get('occurs1_trd_tm_inf') for r in sessions}
-    if any(observed.get(symbol) != '08:00 ~ 07:00' for symbol in ('MES', 'MNQ')):
+    if any(observed.get(symbol) != '08:00 ~ 07:00' for symbol in feed_symbols(config)):
         raise ExecutionError('NH_session_hours_unverified')
     if quantity(available.get('new_buy_ord_psb_qty')) < 1 or quantity(available.get('new_sel_ord_psb_qty')) < 1:
-        raise ExecutionError('MES_not_orderable')
+        raise ExecutionError('trade_instrument_not_orderable')
     if deposit.get('cur_cd') != 'USD':
         raise ExecutionError('deposit_currency_mismatch')
     return {'status': 'VERIFIED', 'at': iso(now()), 'position': position['net'], 'pending': len(pending),
@@ -105,7 +109,7 @@ def run_shadow(config, evidence, output, *, seconds=120, interval=5, market_id='
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     started = now()
-    api = NHBrokerDemo(enable_demo_orders=False,
+    api = NHBrokerDemo(enable_demo_orders=False, contract=trade_spec(config),
         audit_path=ROOT/'runtime/election_shadow_audit'/('shadow_' + started.strftime('%Y%m%dT%H%M%S') + '.jsonl'))
     api.connect()
     account = account_check(api, config)

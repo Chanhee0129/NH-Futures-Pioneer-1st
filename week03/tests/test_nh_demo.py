@@ -29,12 +29,12 @@ def test_order_transport_restricts_scope(change):
 
 def test_real_environment_rejected_before_reading_credentials():
     with pytest.raises(ExecutionError,match='real_account'):
-        NHBrokerDemo(environment='REAL',credentials_path='does-not-exist')
+        NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},environment='REAL',credentials_path='does-not-exist')
 
 
 def test_changed_demo_host_is_blocked(credentials):
     credentials.write_text('paper:\n  base_url: https://api.futures.co.kr\n',encoding='utf-8')
-    with pytest.raises(ExecutionError,match='host'): NHBrokerDemo(credentials_path=credentials)
+    with pytest.raises(ExecutionError,match='host'): NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials)
 
 
 def test_explicit_flag_and_no_order_retry(credentials):
@@ -42,7 +42,7 @@ def test_explicit_flag_and_no_order_retry(credentials):
     def wire(path,body,token):
         calls.append(path)
         raise TimeoutError()
-    api=NHBrokerDemo(credentials_path=credentials,wire=wire,sleep=lambda _:None)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,wire=wire,sleep=lambda _:None)
     api._token='fake-token'
     with pytest.raises(ExecutionError,match='explicit'): api.order(1)
     assert calls==[]
@@ -56,7 +56,7 @@ def test_auth_only_uses_paper_overseas_and_logs_no_secret(credentials,tmp_path):
         assert body['appkey']=='fake-demo-key' and body['appsecret']=='fake-demo-secret'
         return 200,{'access_token':'fake-access-token','token_type':'Bearer'}
     audit=tmp_path/'audit.jsonl'
-    api=NHBrokerDemo(credentials_path=credentials,audit_path=audit,wire=wire)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,audit_path=audit,wire=wire)
     api.connect()
     text=audit.read_text(encoding='utf-8')
     for secret in ('fake-demo-key','fake-demo-secret','fake-access-token','forbidden-real-key'):
@@ -65,12 +65,12 @@ def test_auth_only_uses_paper_overseas_and_logs_no_secret(credentials,tmp_path):
 
 
 def test_read_does_not_accept_order_endpoint(credentials):
-    api=NHBrokerDemo(credentials_path=credentials)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials)
     with pytest.raises(ExecutionError,match='read_endpoint'): api.read('order',payload())
 
 
 def test_gateway_failure_after_order_is_unknown_not_rejected(credentials):
-    api=NHBrokerDemo(credentials_path=credentials,enable_demo_orders=True,
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,enable_demo_orders=True,
         wire=lambda *a:(200,{'errorCode':'EGW032'}),sleep=lambda _:None)
     api._token='fake-token'
     with pytest.raises(UnknownOrder): api.order(1)
@@ -78,14 +78,14 @@ def test_gateway_failure_after_order_is_unknown_not_rejected(credentials):
 
 @pytest.mark.parametrize('zero',['0','00','00000','000000'])
 def test_zero_padded_success_code_from_actual_demo_response(credentials,zero):
-    api=NHBrokerDemo(credentials_path=credentials,enable_demo_orders=True,
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,enable_demo_orders=True,
         wire=lambda *a:(200,{'err_cd':zero,'ord_no':'0000000032'}),sleep=lambda _:None)
     api._token='fake-token'
     assert api.order(1)=='32'
 
 
 def test_nonzero_business_rejection_is_preserved(credentials):
-    api=NHBrokerDemo(credentials_path=credentials,enable_demo_orders=True,
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,enable_demo_orders=True,
         wire=lambda *a:(200,{'err_cd':'05033','ord_no':'0000000000'}),sleep=lambda _:None)
     api._token='fake-token'
     with pytest.raises(Rejected,match='05033'): api.order(1)
@@ -93,13 +93,13 @@ def test_nonzero_business_rejection_is_preserved(credentials):
 
 def test_read_rate_limit_retry_does_not_turn_http_200_into_success(credentials):
     replies=iter([(200,{'errorCode':'EGW036'}),(200,{'nrec':'0'})])
-    api=NHBrokerDemo(credentials_path=credentials,wire=lambda *a:next(replies),sleep=lambda _:None)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,wire=lambda *a:next(replies),sleep=lambda _:None)
     api._token='fake-token'
     assert api.read('open-interest',{})['nrec']=='0'
 
 
 def test_missing_occurs_is_not_flat_without_zero_count(credentials):
-    api=NHBrokerDemo(credentials_path=credentials,wire=lambda *a:(200,{'nrec':'1'}),sleep=lambda _:None)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=credentials,wire=lambda *a:(200,{'nrec':'1'}),sleep=lambda _:None)
     api._token='fake-token'
     with pytest.raises(ExecutionError,match='incomplete'): api.positions()
 

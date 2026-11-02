@@ -61,8 +61,21 @@ CATALOG['bars'].update(verification='VERIFIED_DEMO_READ_SHADOW_CLOCK_OBSERVED',
     evidence='results/election_shadow_20261102/bar_semantics.json',
     note='Use NHReadFeed with prior calibration evidence; generic autonomous adapter remains blocked. Blank response sym is bound to the single-symbol request.')
 
+# Current assignment is crude oil. Historical MES proof is not MCL fill evidence.
+for kind in ('token','book','session','orderable','bars'):
+    CATALOG[kind].update(verification='VERIFIED_MCL_DEMO_READ_2026_11_02',
+        demo_support='OBSERVED_READ_ONLY_MCL', evidence='results/commodity_oil_20261102/read_validation.json')
+CATALOG['bars'].update(timestamp_semantics='NOT_VERIFIED_MCL_CURRENT_BAR_UPDATES_DELAYED',
+    evidence='results/commodity_oil_20261102/bar_semantics.json',
+    note='MCL minute responses observed; strict calibration failed on delayed/missing current-minute rows. Do not reuse MES/MNQ clock evidence or relax freshness limits.')
+CATALOG['order'].update(verification='NOT_VERIFIED_MCL_FILLS',demo_support='MCL_ORDER_NOT_EXECUTED',
+    response_status='MCL_FILL_RESPONSE_NOT_OBSERVED',evidence=None,
+    legacy_MES_evidence='results/demo_roundtrip_20261102/run_manifest.json',
+    note='Only MCLZ26 may use the network order transport. Index order transport is disabled. MCL fills and protection/cancel orders remain unverified.')
+
 def verify_instrument(symbol, row):
-    expected={"MES":(5,.25,1.25),"MNQ":(2,.25,.5)}[symbol]
+    from ..instruments import SPECS
+    expected=tuple(SPECS[symbol][k] for k in ('multiplier','tick','tick_value'))
     if row.get("status")!="VERIFIED" or not row.get("nh_symbol") or not row.get("evidence_sha256"):
         raise ReadError("nh_symbol_not_verified")
     if row.get("contract_month")!="2026-12" or row.get("currency")!="USD":

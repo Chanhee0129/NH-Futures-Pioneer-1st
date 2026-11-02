@@ -5,10 +5,16 @@ from ..common import stamp, iso, KST, session_reason
 from ..strategy.risk import entry_guard
 from ..strategy.signals import decision
 from .ledger import Ledger
+from ..instruments import trade_spec, trade_symbol
+from decimal import Decimal
+
+def dec(value):
+    return Decimal(str(value))
 
 class PaperBroker:
     def __init__(self,config,variant,*,slippage_ticks=0,commission=0):
         self.config,self.variant=config,variant
+        self.spec=trade_spec(config)
         self.slippage_ticks,self.commission=slippage_ticks,commission
         self.ledger=Ledger()
         self.ledger.reconcile(0,[])
@@ -62,12 +68,13 @@ class PaperBroker:
         if self.open_trade:
             t=self.open_trade
             mark=q["bid"] if t["side"]==1 else q["ask"]
-            unreal=(mark-t["entry_price"])*t["side"]*5
+            move=(dec(mark)-dec(t['entry_price']))*t['side']
+            unreal=float(move*dec(self.spec['multiplier']))
             if self.exit_signal is None:
                 reason=None
-                if (mark-t["entry_price"])*t["side"]<=-t["stop_ticks"]*.25:
+                if move<=-t["stop_ticks"]*dec(self.spec['tick']):
                     reason="stop"
-                elif (mark-t["entry_price"])*t["side"]>=t["take_ticks"]*.25:
+                elif move>=t["take_ticks"]*dec(self.spec['tick']):
                     reason="take_profit"
                 elif self.daily_pnl.get(self.day(now),0)+unreal <= -self.config["risk"]["daily_loss_usd"]:
                     reason="daily_loss_limit"
@@ -94,14 +101,14 @@ class PaperBroker:
                 return
             side=s["direction"]
             reference=q["ask"] if side==1 else q["bid"]
-            price=reference+side*.25*self.slippage_ticks
+            price=float(dec(reference)+side*dec(self.spec['tick'])*self.slippage_ticks)
             oid=s["signal_id"]+"-entry"
             self.ledger.intent(oid,s["signal_id"],"entry",side,1,now)
             self.ledger.acknowledge(oid,"LOCAL-"+oid)
             self.ledger.fill(oid+"-fill",oid,1,price,now,now)
             day=self.day(now)
             self.daily_entries[day]=self.daily_entries.get(day,0)+1
-            self.open_trade={"signal_id":s["signal_id"],"side":side,"entry_time":iso(now),
+            self.open_trade={"signal_id":s["signal_id"],"symbol":trade_symbol(self.config),"side":side,"entry_time":iso(now),
                  "entry_reference":reference,"entry_price":price,"entry_order_id":oid,
                  "stop_ticks":s["stop_ticks"],
                  "take_ticks":math.ceil(s["stop_ticks"]*self.config["risk"]["take_profit_multiple"]),
@@ -110,13 +117,13 @@ class PaperBroker:
     def _exit(self,q,now,reason):
         t=self.open_trade
         reference=q["bid"] if t["side"]==1 else q["ask"]
-        price=reference-t["side"]*.25*self.slippage_ticks
+        price=float(dec(reference)-t["side"]*dec(self.spec['tick'])*self.slippage_ticks)
         oid=t["signal_id"]+"-exit"
         self.ledger.intent(oid,t["signal_id"],"exit",-t["side"],1,self.exit_signal[0])
         self.ledger.acknowledge(oid,"LOCAL-"+oid)
         self.ledger.fill(oid+"-fill",oid,1,price,now,now)
-        gross=(price-t["entry_price"])*t["side"]*5
-        reference_gross=(reference-t["entry_reference"])*t["side"]*5
+        gross=float((dec(price)-dec(t["entry_price"]))*t["side"]*dec(self.spec['multiplier']))
+        reference_gross=float((dec(reference)-dec(t["entry_reference"]))*t["side"]*dec(self.spec['multiplier']))
         other_fees=2*(self.config['costs']['other_verified_fees_per_side_usd'] or 0)
         net=gross-2*self.commission-other_fees
         self.trades.append({**t,"strategy":self.variant,"quantity":1,"exit_time":iso(now),

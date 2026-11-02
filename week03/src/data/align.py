@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from datetime import timedelta
 from ..common import stamp, finite, digest
+from ..instruments import trade_symbol
 
 class MarketStore:
     def __init__(self, config):
@@ -110,7 +111,8 @@ class MarketStore:
                 if e.get("complete") is True and e.get("timestamp_semantics_verified") is True
                 and stamp(e["end"]) <= stamp(e["received_at"]) <= stamp(now)]
 
-    def quote_reason(self, e, now, symbol="MES"):
+    def quote_reason(self, e, now, symbol=None):
+        symbol = symbol or trade_symbol(self.config)
         if not e or e.get("symbol") != symbol:
             return "quote_missing_or_wrong_symbol"
         if ("quote", symbol) in self.invalid:

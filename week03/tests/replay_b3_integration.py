@@ -5,7 +5,7 @@ python -m week03.tests.replay_b3_integration --output NEW_DIRECTORY
 import argparse
 from itertools import groupby
 from pathlib import Path
-from week03.src.common import load_config, stamp, iso, write_json, write_csv, git_info, code_hash, digest
+from week03.src.common import load_config, stamp, iso, write_json, write_csv, ROOT, git_info, code_hash, digest
 from week03.src.synthetic import fixture
 from week03.src.execution.demo_executor import DemoExecutor
 from week03.src.execution.b3_demo import B3DemoEngine
@@ -15,7 +15,7 @@ from week03.tests.test_b3_demo import B3FakeBroker, Clock
 def replay(output):
     output=Path(output)
     output.mkdir(parents=True,exist_ok=False)
-    config=load_config()
+    config=load_config(ROOT/"config/equity_legacy.yaml")
     clock=Clock()
     broker=B3FakeBroker(clock)
     executor=DemoExecutor(broker,config,output/'mock_state',clock=clock)

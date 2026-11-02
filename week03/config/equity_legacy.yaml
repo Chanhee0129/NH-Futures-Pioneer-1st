@@ -1,0 +1,74 @@
+schema_version: 1
+mode: REPLAY
+event:
+  start: '2026-11-04T09:00:00+09:00'
+  end: '2026-11-04T14:00:00+09:00'
+  reopen_blackout_minutes: 15
+  calendar: events.csv
+research:
+  train_end: '2026-11-03'
+  test_start: '2026-11-04'
+  shock_seconds: 300
+  shock_threshold: 0.03
+  shock_asof_tolerance_seconds: 30
+  breakout_bars: 10
+  mnq_seconds: 180
+  mnq_asof_tolerance_seconds: 5
+  horizons_minutes: [1, 3, 5, 10]
+quality:
+  probability_max_age_seconds: 30
+  probability_max_spread: 0.04
+  quote_max_age_seconds: 5
+  quote_max_spread_ticks: 4
+  bar_max_age_seconds: 65
+  cross_market_skew_seconds: 5
+  clock_skew_seconds: 2
+  atr_max_points: 10
+risk:
+  quantity: 1
+  max_position: 1
+  max_daily_entries: 2
+  max_planned_loss_usd: 25
+  daily_loss_usd: 50
+  holding_seconds: 600
+  atr_period: 14
+  atr_multiple: 0.75
+  stop_min_ticks: 8
+  stop_max_ticks: 20
+  take_profit_multiple: 1.5
+  entry_timeout_seconds: 10
+costs:
+  commission_per_side_usd: null
+  other_verified_fees_per_side_usd: null
+  assumed_commission_scenarios_per_side_usd: [0, 1, 2.5]
+  slippage_ticks_per_side: [0, 1, 2]
+instruments:
+  MES:
+    cme_symbol: MESZ26
+    nh_symbol: MESZ26
+    exchange: CME
+    currency: USD
+    contract_month: '2026-12'
+    multiplier: 5
+    tick: 0.25
+    tick_value: 1.25
+    nh_status: MASTER_OBSERVED_NOT_SESSION_VERIFIED
+    mapping_evidence: results/nh_master_evidence.json
+  MNQ:
+    cme_symbol: MNQZ26
+    nh_symbol: MNQZ26
+    exchange: CME
+    currency: USD
+    contract_month: '2026-12'
+    multiplier: 2
+    tick: 0.25
+    tick_value: 0.5
+    nh_status: MASTER_OBSERVED_NOT_SESSION_VERIFIED
+    mapping_evidence: results/nh_master_evidence.json
+polymarket:
+  selection_file: null
+  selection_status: NOT VERIFIED
+nh:
+  status: BLOCKED
+  reason: Official SDK request fields and public master observed; response schema, bar semantics and DEMO connectivity not verified
+  broker_demo_enabled: false

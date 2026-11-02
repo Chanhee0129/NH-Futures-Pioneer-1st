@@ -8,8 +8,9 @@ from ..common import stamp, iso, session_reason
 from ..data.align import MarketStore
 from ..strategy.signals import decision
 from ..strategy.risk import entry_guard
-from .nh_demo import NHBrokerDemo
+from .nh_demo import NHBrokerDemo, number
 from .ledger import ExecutionError
+from ..instruments import trade_symbol, trade_spec
 
 
 class B3DemoEngine:
@@ -50,7 +51,7 @@ class B3DemoEngine:
         if state['state'] != 'OPEN':
             return
         fill = trade['legs']['entry']['fill']
-        q = self.store.latest.get(('quote', 'MES'))
+        q = self.store.latest.get(('quote', trade_symbol(self.config)))
         invalid_quote = self.store.quote_reason(q, at)
         reason = 'shutdown' if self.stopping else 'emergency_stop' if state['emergency'] else None
         reason = reason or ('data_outage' if self.current_errors or invalid_quote else None)
@@ -63,11 +64,11 @@ class B3DemoEngine:
             reason = reason or 'holding_timeout'
         if not invalid_quote and fill['price'] is not None:
             mark = q['bid'] if trade['side'] == 1 else q['ask']
-            move = (mark-fill['price'])*trade['side']
-            stop = trade['stop_ticks']*self.config['instruments']['MES']['tick']
+            move = (number(mark)-number(fill['price']))*trade['side']
+            stop = trade['stop_ticks']*number(trade_spec(self.config)['tick'])
             if move <= -stop:
                 reason = reason or 'stop_loss'
-            elif move >= stop*self.config['risk']['take_profit_multiple']:
+            elif move >= stop*number(self.config['risk']['take_profit_multiple']):
                 reason = reason or 'take_profit'
         if reason:
             self.executor.request_exit(reason)
@@ -93,7 +94,7 @@ class B3DemoEngine:
         row = self.assess(at, self.executor.account())
         if self.candidate:
             candidate, self.candidate = self.candidate, None
-            q = self.store.latest.get(('quote', 'MES'))
+            q = self.store.latest.get(('quote', trade_symbol(self.config)))
             next_quote = q and stamp(q['received_at']) > stamp(candidate['decision_timestamp'])
             if not row['valid']:
                 row['candidate_action'] = 'DISCARDED_REVALIDATION_FAILED'

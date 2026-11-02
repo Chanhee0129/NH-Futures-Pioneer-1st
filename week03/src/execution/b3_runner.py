@@ -13,8 +13,9 @@ from .broker import SingleWriter
 from .demo_executor import DemoExecutor
 from .b3_demo import B3DemoEngine
 from .ledger import ExecutionError
+from ..instruments import trade_symbol, trade_spec, feed_symbols
 
-RUN = ROOT/'runtime/b3_demo'
+RUN = ROOT/'runtime/b3_demo_mcl'
 
 
 def freeze_reason(config, frozen):
@@ -34,30 +35,33 @@ def freeze_reason(config, frozen):
     return None
 
 
-def verify_master():
-    evidence = fetch_master()
-    rows = [r for r in evidence['selected_rows'] if r.get('code') == SYMBOL]
+def verify_master(config):
+    spec = trade_spec(config)
+    evidence = fetch_master(feed_symbols(config))
+    rows = [r for r in evidence['selected_rows'] if r.get('code') == spec['nh_symbol']]
     if (len(rows) != 1 or rows[0]['ExchName'] != 'FCME' or rows[0]['yymm'] != '202612' or
-            number(rows[0]['tsiz']) != number('.25') or number(rows[0]['tval']) != number('1.25')):
-        raise ExecutionError('MES_contract_master_not_verified')
-    return {'symbol': SYMBOL, 'contract_month': '2026-12', 'tick': .25, 'tick_value': 1.25,
+            number(rows[0]['tsiz']) != number(spec['tick']) or number(rows[0]['tval']) != number(spec['tick_value'])):
+        raise ExecutionError('trade_contract_master_not_verified')
+    return {'symbol': spec['nh_symbol'], 'contract_month': '2026-12', 'tick': spec['tick'], 'tick_value': spec['tick_value'],
             'status': 'VERIFIED_CURRENT_PUBLIC_MASTER'}
 
 
 def run(config, evidence, output, *, enable_demo_orders=False, frozen=None, seconds=120, interval=5):
     if enable_demo_orders is not True:
         raise ExecutionError('explicit_demo_flag_required')
+    if trade_symbol(config) != 'MCL' or config.get('universe', {}).get('asset_class') != 'commodities':
+        raise ExecutionError('assignment_requires_MCL_no_equity_orders')
     if not 10 <= seconds <= 18000 or not 2 <= interval <= 30:
         raise ExecutionError('bounded_demo_duration_or_interval_invalid')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     started = now()
-    summary = {'mode': 'BROKER_DEMO', 'data_kind': 'REAL', 'symbol': SYMBOL, 'quantity': 1,
+    summary = {'mode': 'BROKER_DEMO', 'data_kind': 'REAL', 'symbol': trade_spec(config)['nh_symbol'], 'quantity': 1,
         'started_at': iso(started), **git_info(), 'code_sha256': code_hash(), 'config_hash': digest(config),
         'real_account_orders_sent': 0, 'preflight': {}, 'verification': 'NOT_VERIFIED',
         'empirical_alpha': 'NOT_VERIFIED', 'server_side_protective_orders': 'NOT_VERIFIED'}
     with SingleWriter(ROOT/'runtime/broker_demo.lock'):
-        api = NHBrokerDemo(enable_demo_orders=True, audit_path=RUN/'broker_audit.jsonl')
+        api = NHBrokerDemo(enable_demo_orders=True, contract=trade_spec(config), audit_path=RUN/'broker_audit.jsonl')
         try:
             api.connect()
             executor = DemoExecutor(api, config, RUN)
@@ -77,7 +81,7 @@ def run(config, evidence, output, *, enable_demo_orders=False, frozen=None, seco
                 raise ExecutionError('recovery_only_existing_trade')
             if (RUN/'STOP').exists():
                 raise ExecutionError('emergency_stop_file_present')
-            summary['preflight']['master'] = verify_master()
+            summary['preflight']['master'] = verify_master(config)
             session = account_check(api, config)
             summary['preflight']['account'] = session
             blockers = []
@@ -94,6 +98,8 @@ def run(config, evidence, output, *, enable_demo_orders=False, frozen=None, seco
                 probability = None
                 blockers.append(str(exc))
                 summary['preflight']['probability_book'] = {'status': 'BLOCKED', 'reason': str(exc)}
+            summary['preflight']['blocking_reasons'] = blockers
+            engine.entry_blockers = blockers
             feed = NHReadFeed(api.reader(), config, evidence, session_verified=lambda at:
                 session.get('status') == 'VERIFIED' and 0 <= (stamp(at)-stamp(session['at'])).total_seconds() <= 60)
             initial = feed.sample()
@@ -138,7 +144,8 @@ def run(config, evidence, output, *, enable_demo_orders=False, frozen=None, seco
                     summary['verification'] = 'BOUNDED_LOOP_COMPLETED'
         except (Exception, KeyboardInterrupt) as exc:
             summary['failure'] = str(exc) if isinstance(exc, (ExecutionError, ReadError, ValueError)) else type(exc).__name__
-            summary['verification'] = 'UNRESOLVED'
+            summary['verification'] = ('BLOCKED_PREFLIGHT_NO_ENTRY' if summary['verification']=='NOT_VERIFIED'
+                                       and not executor.state['active'] else 'UNRESOLVED')
         finally:
             # Even missing Polymarket, malformed feeds or Ctrl+C do not skip recovery exits.
             engine.stopping = True

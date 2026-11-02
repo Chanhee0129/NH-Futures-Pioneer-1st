@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import yaml
+from .instruments import SPECS, trade_symbol
 
 UTC = timezone.utc
 KST = ZoneInfo("Asia/Seoul")
@@ -42,13 +43,22 @@ def load_config(path=None):
     path = Path(path or ROOT / "config/strategy.yaml")
     c = yaml.safe_load(path.read_text(encoding="utf-8"))
     if c["risk"]["quantity"] != 1 or c["risk"]["max_position"] != 1:
-        raise ValueError("MES_only_one_contract")
+        raise ValueError("only_one_contract")
     if stamp(c["event"]["start"]) >= stamp(c["event"]["end"]):
         raise ValueError("invalid_event_window")
-    for name, mult, tickvalue in (("MES", 5, 1.25), ("MNQ", 2, .5)):
-        spec = c["instruments"][name]
-        if (spec["multiplier"], spec["tick"], spec["tick_value"]) != (mult, .25, tickvalue):
+    for name, spec in c['instruments'].items():
+        expected = SPECS.get(name)
+        if not expected or any(spec[k] != expected[k] for k in ('multiplier', 'tick', 'tick_value', 'exchange')):
             raise ValueError("contract_spec_mismatch")
+    if trade_symbol(c) not in c['instruments']:
+        raise ValueError('trade_instrument_missing')
+    if c.get('universe', {}).get('asset_class') == 'commodities':
+        if trade_symbol(c) != 'MCL' or c['universe'].get('confirmation') is not None:
+            raise ValueError('commodity_universe_must_be_MCL_only')
+        if c['research'].get('confirmation_mode') != 'range_expansion':
+            raise ValueError('commodity_confirmation_rule_missing')
+        if not finite(c['research'].get('max_signal_tr_atr')) or c['research']['max_signal_tr_atr'] <= 0:
+            raise ValueError('invalid_range_expansion_limit')
     if c["research"]["train_end"] >= c["research"]["test_start"]:
         raise ValueError("date_split_overlap")
     # Include the actual calendar contents in the experimental configuration hash.
@@ -66,7 +76,7 @@ def load_config(path=None):
                     'quote_max_spread_ticks', 'bar_max_age_seconds', 'cross_market_skew_seconds', 'atr_max_points'],
         'risk': ['max_daily_entries', 'max_planned_loss_usd', 'daily_loss_usd', 'holding_seconds',
                  'atr_period', 'stop_min_ticks', 'stop_max_ticks', 'entry_timeout_seconds'],
-        'research': ['shock_seconds', 'shock_threshold', 'shock_asof_tolerance_seconds', 'breakout_bars', 'mnq_seconds']
+        'research': ['shock_seconds', 'shock_threshold', 'shock_asof_tolerance_seconds', 'breakout_bars']
     }.items():
         if any(not finite(c[section][name]) or c[section][name] <= 0 for name in names):
             raise ValueError('invalid_positive_configuration')
@@ -124,7 +134,7 @@ def session_reason(at, config, *, event_required=True):
     if 17*60 <= minute < 17*60 + config["event"]["reopen_blackout_minutes"]:
         return "reopen_blackout"
     # Conservative legacy equity halt; actual broker session must also be open.
-    if 15*60+15 <= minute < 15*60+30:
+    if config.get('universe', {}).get('asset_class') != 'commodities' and 15*60+15 <= minute < 15*60+30:
         return "conservative_intraday_halt"
     kst = at.astimezone(KST)
     if kst.hour < 7:

@@ -1,3 +1,4 @@
+from ..instruments import trade_symbol, feed_symbols
 import json
 import hashlib
 from collections import Counter
@@ -24,6 +25,8 @@ def read_events(path):
     return sorted(records,key=lambda e:stamp(e["received_at"]))
 
 def run(events,config,*,slippage=0,commission=0):
+    if any(e['kind'] in ('bar','quote') and e.get('symbol') not in feed_symbols(config) for e in events):
+        raise ValueError('dataset_instrument_mismatch')
     store=MarketStore(config)
     brokers={v:PaperBroker(config,v,slippage_ticks=slippage,commission=commission) for v in VARIANTS}
     signals=[]
@@ -36,10 +39,10 @@ def run(events,config,*,slippage=0,commission=0):
         if error:
             rejected.append({"id":e.get("id"),"reason":error,"at":e["received_at"]})
             continue
-        if e["kind"]=="quote" and e.get("symbol")=="MES":
+        if e["kind"]=="quote" and e.get("symbol")==trade_symbol(config):
             for broker in brokers.values():
                 broker.quote(e,store)
-        if e["kind"]=="bar" and e.get("symbol")=="MES":
+        if e["kind"]=="bar" and e.get("symbol")==trade_symbol(config):
             for v,broker in brokers.items():
                 row=decision(store,now,v)
                 row['date_partition'] = date_split(now, config)
@@ -58,7 +61,7 @@ def evaluate(events,config,out,*,freeze=None,input_sha256=None):
     prefix="synthetic_" if kind=="SYNTHETIC" else ""
     now=datetime.now(timezone.utc)
     metadata={**git_info(),"code_sha256":code_hash(),"config_hash":digest(config),"execution_mode":"REPLAY",
-        "data_kind":kind,"data_sources":sorted({e.get("source","UNSPECIFIED") for e in events}),
+        "trade_symbol":trade_symbol(config),"strategy_revision":config.get("universe",{}).get("strategy_revision","LEGACY_EQUITY"),"data_kind":kind,"data_sources":sorted({e.get("source","UNSPECIFIED") for e in events}),
         "run_timestamp":now.isoformat(),"evaluation_start":events[0]["received_at"],
         "evaluation_end":events[-1]["received_at"],"input_sha256":input_sha256,
         "verification_status":"SYNTHETIC_FUNCTIONAL_ONLY" if kind=="SYNTHETIC" else "EXPLORATORY_NOT_VERIFIED",
@@ -132,14 +135,14 @@ def evaluate(events,config,out,*,freeze=None,input_sha256=None):
     for v,b in brokers.items():
         report+=f"|{v}|{len(b.trades)}|{sum(t['net_pnl'] for t in b.trades) if b.trades else 'N/A'}|{b.ledger.state}|\n"
     (out/(prefix+"validation_report.md")).write_text(report,encoding="utf-8",newline='\n')
-    plot(events,comp,es,out,prefix,brokers)
+    plot(events,comp,es,out,prefix,brokers,config)
     # Hash the artifacts after rendering; the manifest cannot hash itself.
     metadata["artifacts"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir())
                            if p.is_file() and p.name!=prefix+"run_manifest.json"}
     write_json(out/(prefix+"run_manifest.json"),metadata)
     return metadata,comp
 
-def plot(events,comparison,event_study,out,prefix,brokers):
+def plot(events,comparison,event_study,out,prefix,brokers,config):
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -147,12 +150,12 @@ def plot(events,comparison,event_study,out,prefix,brokers):
     except ImportError:
         return
     prob=[e for e in events if e["kind"]=="probability" and e.get("bid") is not None and e.get("ask") is not None]
-    quotes=[e for e in events if e["kind"]=="quote" and e.get("symbol")=="MES"]
+    quotes=[e for e in events if e["kind"]=="quote" and e.get("symbol")==trade_symbol(config)]
     fig,axes=plt.subplots(4,1,figsize=(11,11))
     if prob:
         axes[0].plot([stamp(e["received_at"]) for e in prob],[(e["bid"]+e["ask"])/2 for e in prob],label="YES midpoint")
         second=axes[0].twinx()
-        second.plot([stamp(e["received_at"]) for e in quotes],[(e["bid"]+e["ask"])/2 for e in quotes],color="orange",label="MES")
+        second.plot([stamp(e["received_at"]) for e in quotes],[(e["bid"]+e["ask"])/2 for e in quotes],color="orange",label=trade_symbol(config))
     shock_times={r["timestamp"] for r in event_study if r["group"]=="shock"}
     for at in shock_times:
         axes[0].axvline(stamp(at),color="red",alpha=.3)

@@ -1,4 +1,4 @@
-"""Persistent one-MES executor shared by B3 live orchestration and offline tests.
+"""Persistent one-contract executor shared by B3 orchestration and offline tests.
 
 Never retries an order send. Broker acknowledgement is not a fill. Entry/exit
 truth requires both order history and position/pending reconciliation. One unit
@@ -11,6 +11,7 @@ from pathlib import Path
 from ..common import KST, digest, iso, stamp
 from .nh_demo import NHBrokerDemo, SYMBOL, Rejected, ExecutionError, order_id, quantity, number, now
 from .demo_roundtrip import position_snapshot, confirmed_fill, account_pnl
+from ..instruments import trade_spec
 
 
 class DemoExecutor:
@@ -18,15 +19,21 @@ class DemoExecutor:
         if isinstance(api, NHBrokerDemo) and not api.enabled:
             raise ExecutionError('explicit_demo_flag_required')
         self.api, self.config, self.clock = api, config, clock
+        self.spec = trade_spec(config)
+        self.symbol = self.spec['nh_symbol']
+        if isinstance(api, NHBrokerDemo) and api.symbol != self.symbol:
+            raise ExecutionError('configured_broker_contract_mismatch')
         self.path = Path(directory)
         self.path.mkdir(parents=True, exist_ok=True)
         self.state_file = self.path/'execution_state.json'
         self.state = json.loads(self.state_file.read_text(encoding='utf-8')) if self.state_file.exists() else {
-            'schema': 1, 'credential_fingerprint': api.identity, 'config_hash': digest(config),
+            'schema': 2, 'symbol':self.symbol, 'credential_fingerprint': api.identity, 'config_hash': digest(config),
             'state': 'FLAT', 'active': None, 'trades': [], 'signals_consumed': [], 'bars_consumed': [],
             'entries_by_day': {}, 'safe_to_stop': False, 'emergency': False}
         if self.state['credential_fingerprint'] != api.identity:
             raise ExecutionError('resume_account_mismatch')
+        if self.state.get('symbol', 'MESZ26') != self.symbol:
+            raise ExecutionError('resume_instrument_mismatch')
         self.config_changed = self.state['config_hash'] != digest(config)
         if self.config_changed:
             self.state['emergency'] = True  # recovery exits remain possible
@@ -60,7 +67,7 @@ class DemoExecutor:
         try:
             orders = self.api.orders()
             pending = self.api.orders(pending=True)
-            position = position_snapshot(self.api.positions())
+            position = position_snapshot(self.api.positions(), self.symbol)
             deposit = self.deposit()
             snapshot = {'at': iso(self.clock()), 'orders': orders,
                 'pending_ids': [order_id(r.get('occurs1_ord_no')) for r in pending],
@@ -85,7 +92,7 @@ class DemoExecutor:
             exclude.update(v['broker_id'] for v in trade['legs'].values() if v.get('broker_id'))
             candidates = []
             for r in rows:
-                if order_id(r['occurs1_ord_no']) in exclude or r.get('occurs1_sym') != SYMBOL:
+                if order_id(r['occurs1_ord_no']) in exclude or r.get('occurs1_sym') != self.symbol:
                     continue
                 if str(r.get('occurs1_trd_tp')) != ('1' if leg['side'] == 1 else '2') or quantity(r.get('occurs1_ord_qty')) != 1:
                     continue
@@ -103,7 +110,7 @@ class DemoExecutor:
             return
         row = candidates[0]
         leg['broker_id'] = order_id(row['occurs1_ord_no'])
-        fill = confirmed_fill(row, leg, snapshot['at'])
+        fill = confirmed_fill(row, leg, snapshot['at'], symbol=self.symbol, tick=self.spec['tick'])
         if fill:
             actual = isinstance(self.api, NHBrokerDemo)
             fill.update(source='NH_BROKER_DEMO_ORDER_HISTORY' if actual else 'MOCK_OVERSEAS_ORDER_HISTORY',
@@ -139,7 +146,7 @@ class DemoExecutor:
             if not entry.get('fill'):
                 raise ExecutionError('exit_without_confirmed_entry')
             ep, xp = entry['fill']['price'], exit_['fill']['price']
-            gross = (xp-ep)*5*trade['side'] if ep is not None and xp is not None else None
+            gross = float((number(xp)-number(ep))*number(self.spec['multiplier'])*trade['side']) if ep is not None and xp is not None else None
             trade.update(completed_at=snapshot['at'], gross_pnl_usd=gross,
                 **account_pnl(trade['deposit_before'], snapshot['deposit'], gross))
             self.state['trades'].append(trade)
@@ -197,7 +204,7 @@ class DemoExecutor:
             raise ExecutionError('entry_state_blocked')
         if signal['signal_id'] in self.state['signals_consumed'] or signal['bar_end'] in self.state['bars_consumed']:
             raise ExecutionError('signal_already_consumed')
-        available = self.api.read('orderable-quantity', {'sym': SYMBOL, 'glb_ord_tp_cd': '1', 'ord_pric': '0', 'stop_pric': ''})
+        available = self.api.read('orderable-quantity', {'sym': self.symbol, 'glb_ord_tp_cd': '1', 'ord_pric': '0', 'stop_pric': ''})
         field = 'new_buy_ord_psb_qty' if signal['direction'] == 1 else 'new_sel_ord_psb_qty'
         if available.get('cur_cd') != 'USD' or quantity(available.get(field)) < 1:
             raise ExecutionError('entry_not_orderable')

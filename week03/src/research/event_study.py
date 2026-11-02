@@ -1,3 +1,4 @@
+from ..instruments import trade_symbol
 """Ex-post labels, isolated from the strategy. Midpoint returns are NOT fill PnL."""
 import math
 from datetime import timedelta
@@ -16,7 +17,7 @@ def study(events,config):
     for e in events:
         if store.ingest(e):
             continue
-        if e['kind']=='quote' and e.get('symbol')=='MES' and not store.quote_reason(e,e['received_at']):
+        if e['kind']=='quote' and e.get('symbol')==trade_symbol(config) and not store.quote_reason(e,e['received_at']):
             quotes.append(e)
         if e["kind"]!="probability":
             continue
@@ -29,7 +30,7 @@ def study(events,config):
             continue
         if not is_shock and now.second!=0:
             continue
-        q=store.latest.get(("quote","MES"))
+        q=store.latest.get(("quote",trade_symbol(config)))
         if store.quote_reason(q,now):
             continue
         anchors.append({"at":now,"shock":shock,"group":"shock" if is_shock else "normal",

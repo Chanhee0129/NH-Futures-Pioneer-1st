@@ -14,19 +14,20 @@ from .data.http import ReadError
 from .data.nh_overseas import NHOverseas, CATALOG
 from .execution.broker import BrokerDemo, SingleWriter
 from .execution.ledger import ExecutionError
+from .instruments import trade_symbol
 
 def parser():
     p=argparse.ArgumentParser(description="EIST: default offline replay, never real-account orders")
     p.add_argument("--mode",choices=["REPLAY","SIMULATE","BROKER_DEMO"],default="REPLAY")
     p.add_argument("--config",type=Path,default=ROOT/"config/strategy.yaml")
-    p.add_argument("--data",type=Path,default=ROOT/"fixtures/synthetic_events.jsonl")
+    p.add_argument("--data",type=Path)
     p.add_argument("--output",type=Path)
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
     f=sub.add_parser('polymarket-diagnose', help='Fixed public HTTP probes; no proxy or region changes')
     f.add_argument('--output', type=Path, required=True)
-    f=sub.add_parser('b3-demo', help='Bounded B3 to MES DEMO execution with persistent recovery')
+    f=sub.add_parser('b3-demo', help='Bounded commodity B3 to MCL DEMO execution with persistent recovery')
     f.add_argument('--enable-demo-orders', action='store_true', default=argparse.SUPPRESS)
     f.add_argument('--semantics', type=Path, required=True)
     f.add_argument('--freeze-file', type=Path, default=argparse.SUPPRESS)
@@ -38,7 +39,7 @@ def parser():
     f.add_argument('--seconds', type=int, default=120)
     f.add_argument('--interval', type=float, default=5)
     f.add_argument('--output', type=Path, required=True)
-    f=sub.add_parser('demo-roundtrip', help='One authorized MES 1-contract DEMO validation; no EIST signals')
+    f=sub.add_parser('demo-roundtrip', help='DISABLED legacy MES validation command; use commodity configuration')
     f.add_argument('--enable-demo-orders', action='store_true', default=argparse.SUPPRESS)
     f.add_argument('--resume', action='store_true', help='Reconcile the existing run; never repeat a send intent')
     f=sub.add_parser("make-fixture")
@@ -93,15 +94,10 @@ def main(argv=None):
             print(json.dumps(result,ensure_ascii=True))
             return 0 if result['read_only_validation']=='PASS' else 1
         if args.command == 'demo-roundtrip':
-            from .execution.demo_roundtrip import execute_roundtrip, DEFAULT_RUN
-            result = execute_roundtrip(enable_demo_orders=args.enable_demo_orders, resume=args.resume)
-            print(json.dumps({k: result[k] for k in ('mode', 'purpose', 'symbol', 'quantity',
-                'stage', 'safe_to_stop', 'verification', 'gross_pnl_usd', 'net_pnl_usd')}, ensure_ascii=True))
-            print('Private broker evidence:', DEFAULT_RUN)
-            return 0 if result['verification'] == 'PASS' else 1
+            raise ExecutionError('legacy_MES_roundtrip_disabled_assignment_is_commodities')
         if args.command=="make-fixture":
             args.path.parent.mkdir(parents=True,exist_ok=True)
-            write_fixture(args.path)
+            write_fixture(args.path, load_config(args.config))
             print("SYNTHETIC fixture:",args.path)
             return 0
         if args.command=="api-status":
@@ -171,11 +167,12 @@ def main(argv=None):
             BrokerDemo(enable_demo_orders=args.enable_demo_orders)
         if args.mode=="SIMULATE":
             NHOverseas().read("session",{})
-        events=read_events(args.data)
+        data=args.data or ROOT/('fixtures/synthetic_mcl_events.jsonl' if trade_symbol(c)=='MCL' else 'fixtures/synthetic_events.jsonl')
+        events=read_events(data)
         frozen=json.loads(args.freeze_file.read_text()) if args.freeze_file else None
         out=args.output or ROOT/"results"/datetime.now(timezone.utc).strftime("replay_%Y%m%dT%H%M%S_%fZ")
         manifest,_=evaluate(events,c,out,freeze=frozen,
-                            input_sha256=hashlib.sha256(args.data.read_bytes()).hexdigest())
+                            input_sha256=hashlib.sha256(data.read_bytes()).hexdigest())
         print(json.dumps({"output":str(out),"data_kind":manifest["data_kind"],
                           "empirical_performance":manifest["empirical_performance"],
                           "broker_orders_sent":0},ensure_ascii=True))

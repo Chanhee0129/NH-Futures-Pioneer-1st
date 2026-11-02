@@ -18,13 +18,13 @@ from .nh_demo import NHBrokerDemo, SYMBOL, DEMO_HOST, Rejected, UnknownOrder, nu
 DEFAULT_RUN = ROOT / 'runtime/mes_demo_roundtrip'
 
 
-def position_snapshot(rows):
+def position_snapshot(rows, symbol=SYMBOL):
     net = closable = gross = 0
     for row in rows:
         qty = quantity(row.get('occurs1_opint_qty'))
         if not qty:
             continue
-        if str(row.get('occurs1_sym') or '').strip() != SYMBOL:
+        if str(row.get('occurs1_sym') or '').strip() != symbol:
             raise ExecutionError('unrelated_position_detected')
         side = str(row.get('occurs1_trd_tp') or '').strip()
         if side not in ('1', '2'):
@@ -37,13 +37,13 @@ def position_snapshot(rows):
     return {'net': net, 'gross': gross, 'closable': closable}
 
 
-def confirmed_fill(row, leg, received_at):
+def confirmed_fill(row, leg, received_at, *, symbol=SYMBOL, tick=.25):
     """A single unit permits one order-level fill confirmation, not invented ticks.
 
 No native execution ID is claimed. More than one contract is unsupported, because
 last execution price is insufficient to reconstruct a multi-fill VWAP.
 """
-    if (str(row.get('occurs1_sym') or '').strip() != SYMBOL or
+    if (str(row.get('occurs1_sym') or '').strip() != symbol or
             str(row.get('occurs1_trd_tp') or '').strip() != ('1' if leg['side'] == 1 else '2') or
             quantity(row.get('occurs1_ord_qty')) != 1):
         raise ExecutionError('order_identity_mismatch')
@@ -57,7 +57,7 @@ last execution price is insufficient to reconstruct a multi-fill VWAP.
     for field, dest in (('occurs1_ord_avg_pric', 'avg'), ('occurs1_exec_pric', 'last')):
         try:
             value = number(row.get(field))
-            value = value if value > 0 and value % Decimal('.25') == 0 else None
+            value = value if value > 0 and value % Decimal(str(tick)) == 0 else None
         except ExecutionError:
             value = None
         if dest == 'avg':
@@ -154,7 +154,7 @@ class DemoRoundTrip:
         return result
 
     def preflight(self):
-        why = session_reason(self.clock(), load_config(), event_required=False)
+        why = session_reason(self.clock(), load_config(ROOT/'config/equity_legacy.yaml'), event_required=False)
         if why:
             raise ExecutionError(why)
         evidence = self.master()
@@ -192,7 +192,7 @@ class DemoRoundTrip:
         if snapshot['pending_ids'] or snapshot['position']['net'] != expected or snapshot['position']['gross'] != expected:
             raise ExecutionError('pre_send_position_or_pending_mismatch')
         if purpose == 'entry':
-            if self.state.get('emergency') or session_reason(self.clock(), load_config(), event_required=False):
+            if self.state.get('emergency') or session_reason(self.clock(), load_config(ROOT/'config/equity_legacy.yaml'), event_required=False):
                 raise ExecutionError('entry_risk_block')
             available = self.api.read('orderable-quantity', {'sym': SYMBOL, 'glb_ord_tp_cd': '1', 'ord_pric': '0', 'stop_pric': ''})
             if quantity(available.get('new_buy_ord_psb_qty')) < 1:
@@ -345,8 +345,4 @@ class DemoRoundTrip:
 def execute_roundtrip(*, enable_demo_orders=False, resume=False):
     if not enable_demo_orders:
         raise ExecutionError('explicit_demo_flag_required')
-    DEFAULT_RUN.mkdir(parents=True, exist_ok=True)
-    with SingleWriter(ROOT / 'runtime/broker_demo.lock'):
-        api = NHBrokerDemo(enable_demo_orders=True, audit_path=DEFAULT_RUN / 'broker_audit.jsonl')
-        runner = DemoRoundTrip(api)
-        return runner.run(resume=resume)
+    raise ExecutionError('legacy_MES_roundtrip_disabled_assignment_is_commodities')

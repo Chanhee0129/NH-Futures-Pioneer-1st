@@ -1,8 +1,8 @@
-"""NH overseas DEMO transport: fixed host, one MES contract, no order retries.
+"""NH overseas DEMO transport: fixed host, one MCL contract, no order retries.
 
 Request fields: official NH SDK docs/API.md. Response fields: local overseas
 reference, checked against the actual response by the round-trip verifier.
-This transport is deliberately separate from autonomous EIST signal execution.
+Historical MES fake-wire tests remain supported; network index orders are disabled.
 """
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -15,6 +15,7 @@ import time
 from urllib import request, parse, error
 import yaml
 from .ledger import ExecutionError
+from ..instruments import SPECS
 
 DEMO_HOST = 'https://apidemo.futures.co.kr'
 SYMBOL = 'MESZ26'
@@ -77,11 +78,11 @@ class NoRedirect(request.HTTPRedirectHandler):
         return None
 
 
-def validate_order(payload):
+def validate_order(payload, symbol=SYMBOL):
     expected = {'qt_div_cd', 'sym', 'trd_div_cd', 'glb_ord_tp_cd', 'ord_qty',
                 'ord_pric', 'stop_pric', 'org_ord_no'}
-    if set(payload) != expected or payload['sym'] != SYMBOL:
-        raise ExecutionError('only_verified_MESZ26_allowed')
+    if symbol not in ('MESZ26','MCLZ26') or set(payload) != expected or payload['sym'] != symbol:
+        raise ExecutionError('only_configured_contract_allowed')
     if payload['ord_qty'] != '1' or payload['trd_div_cd'] not in ('1', '2'):
         raise ExecutionError('only_one_contract_allowed')
     if payload['glb_ord_tp_cd'] != '1' or payload['ord_pric'] != '0' or payload['stop_pric'] != '':
@@ -97,9 +98,16 @@ def validate_order(payload):
 class NHBrokerDemo:
     """Only paper.overseas credentials are used. No configurable destination URL."""
     def __init__(self, *, enable_demo_orders=False, environment='DEMO',
-                 credentials_path=None, audit_path=None, wire=None, sleep=time.sleep):
+                 credentials_path=None, audit_path=None, wire=None, sleep=time.sleep, contract=None):
         if environment != 'DEMO':
             raise ExecutionError('real_account_orders_forbidden')
+        contract = contract or {'nh_symbol':'MCLZ26', **SPECS['MCL']}
+        self.symbol = contract.get('nh_symbol')
+        root = next((s for s in ('MCL','MES') if self.symbol == s+'Z26'), None)
+        if root is None or any(contract.get(k) != SPECS[root][k] for k in ('tick','tick_value','multiplier')):
+            raise ExecutionError('unsupported_or_invalid_demo_contract')
+        self.contract = dict(contract)
+        self._legacy_test_wire = wire is not None
         path = Path(credentials_path or Path.home() / 'NHFutures/config/config.yaml')
         config = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
         paper = config.get('paper') or {}
@@ -154,7 +162,9 @@ class NHBrokerDemo:
         if name == 'order':
             if not self.enabled:
                 raise ExecutionError('explicit_demo_flag_required')
-            validate_order(payload)
+            if self.symbol != 'MCLZ26' and not self._legacy_test_wire:
+                raise ExecutionError('legacy_index_orders_disabled')
+            validate_order(payload, self.symbol)
         path = '/auth-service/v1/token' if name == 'token' else '/trade/v1/overseas/' + name
         wait = .4 - (time.monotonic() - self._last_call)
         if wait > 0:
@@ -250,7 +260,7 @@ class NHBrokerDemo:
     def order(self, side, *, cancel_id=None):
         if side not in (1, -1) or isinstance(side, bool) or not self._token:
             raise ExecutionError('invalid_order_side_or_auth')
-        body = self._call('order', {'qt_div_cd': '3' if cancel_id else '1', 'sym': SYMBOL,
+        body = self._call('order', {'qt_div_cd': '3' if cancel_id else '1', 'sym': self.symbol,
             'trd_div_cd': '1' if side == 1 else '2', 'glb_ord_tp_cd': '1', 'ord_qty': '1',
             'ord_pric': '0', 'stop_pric': '', 'org_ord_no': str(cancel_id or '0')})
         try:

@@ -2,13 +2,13 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import pytest
-from week03.src.common import load_config
+from week03.src.common import load_config, ROOT
 from week03.src.synthetic import fixture
 from week03.src.data.align import MarketStore
 
 @pytest.fixture
 def config():
-    return load_config()
+    return load_config(ROOT/"config/equity_legacy.yaml")
 
 @pytest.fixture
 def records():

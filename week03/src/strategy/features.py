@@ -1,17 +1,19 @@
 import math
 from datetime import timedelta
 from ..common import stamp, finite
+from ..instruments import trade_symbol, confirmation_symbol
 
 def features(store, now):
     c = store.config
-    bars = store.bars("MES", now)
+    symbol = trade_symbol(c)
+    bars = store.bars(symbol, now)
     needed = max(c["research"]["breakout_bars"]+1, c["risk"]["atr_period"]+1)
     if len(bars) < needed:
         return {}, "incomplete_or_insufficient_bars"
     b = bars[-needed:]
-    if ("bar", "MES") in store.invalid:
-        return {}, store.invalid[("bar", "MES")]
-    latest = store.latest.get(("bar","MES"))
+    if ("bar", symbol) in store.invalid:
+        return {}, store.invalid[("bar", symbol)]
+    latest = store.latest.get(("bar",symbol))
     if latest is not bars[-1] and latest != bars[-1]:
         return {}, "latest_bar_incomplete"
     for i, row in enumerate(b):
@@ -33,11 +35,17 @@ def features(store, now):
               abs(row["low"]-prev["close"])) for prev, row in zip(b[:-1], b[1:])]
     atr = sum(tr[-c["risk"]["atr_period"]:])/c["risk"]["atr_period"]
     result = {"upper":upper, "lower":lower, "close":current["close"], "side":side,
-              "atr":atr, "bar_end":current["end"]}
+              "atr":atr, "true_range_current":tr[-1], "bar_end":current["end"], "symbol":symbol}
     return result, None
 
 def confirmation(store, now, side, bar_end):
     c = store.config
+    if c['research'].get('confirmation_mode') == 'range_expansion':
+        f, why = features(store, now)
+        if why or not finite(f.get('atr')) or f['atr'] <= 0:
+            return None, why or 'atr_missing'
+        ratio = f['true_range_current']/f['atr']
+        return ratio, None if ratio <= c['research']['max_signal_tr_atr'] else 'signal_bar_range_expansion'
     if ("bar","MNQ") in store.invalid:
         return None, store.invalid[("bar","MNQ")]
     bars = store.bars("MNQ", now)

@@ -5,8 +5,10 @@ from decimal import Decimal
 from ..common import KST, iso, stamp, digest, session_reason
 from ..execution.ledger import ExecutionError
 from ..execution.nh_demo import number, quantity
+from ..instruments import SPECS, feed_symbols
 
 SYMBOLS = {'MES': 'MESZ26', 'MNQ': 'MNQZ26'}
+ALL_SYMBOLS = {s:s+'Z26' for s in SPECS}
 OHLC = {'open': 'occurs1_open_pric', 'high': 'occurs1_high_pric',
         'low': 'occurs1_low_pric', 'close': 'occurs1_close_pric'}
 
@@ -26,7 +28,7 @@ def signature(row):
     return tuple(str(row.get(k)) for k in (*OHLC.values(), 'occurs1_cum_trd_qty'))
 
 
-def verify_bar_clock(records, *, capture_sha256, verified_at=None, clock_skew_seconds=2):
+def verify_bar_clock(records, *, capture_sha256, verified_at=None, clock_skew_seconds=2, symbols=None):
     """Observe changing current bars, minute rollovers and stable closed bars.
 
 This is empirical evidence for the captured DEMO feed, not an exchange-wide rule.
@@ -42,7 +44,7 @@ It may only be applied to subsequent observations, never to the calibration past
     if stamp(result['verified_at']) < stamp(result['capture_end']):
         raise ExecutionError('calibration_before_observations')
     result['clock_skew_seconds'] = clock_skew_seconds
-    for symbol, code in SYMBOLS.items():
+    for symbol, code in (symbols or SYMBOLS).items():
         rows = sorted((r for r in charts if r['symbol'] == code), key=lambda r: stamp(r['received_at']))
         mutable, stable = defaultdict(set), defaultdict(set)
         closed_seen = defaultdict(int)
@@ -95,8 +97,10 @@ def normalize_bars(body, symbol, received_at, evidence):
         raise ExecutionError('bar_clock_not_verified')
     if stamp(received_at) < stamp(evidence['verified_at']):
         raise ExecutionError('future_calibration_evidence_not_available')
-    if (evidence['instruments'][symbol]['nh_symbol'] != SYMBOLS[symbol]
-            or str(body.get('sym') or '').strip() not in ('', SYMBOLS[symbol]) or body.get('exch_cd') != 'FCME'):
+    if symbol not in evidence.get('instruments', {}):
+        raise ExecutionError('bar_evidence_wrong_instrument')
+    if (evidence['instruments'][symbol]['nh_symbol'] != ALL_SYMBOLS[symbol]
+            or str(body.get('sym') or '').strip() not in ('', ALL_SYMBOLS[symbol]) or body.get('exch_cd') != 'FCME'):
         raise ExecutionError('bar_symbol_mismatch')
     rows = body.get('Occurs1', [])
     if quantity(body.get('nrec')) != len(rows):
@@ -109,11 +113,11 @@ def normalize_bars(body, symbol, received_at, evidence):
             excluded += 1
             continue
         values = {k: float(number(row.get(field))) for k, field in OHLC.items()}
-        if (any(v <= 0 or number(v) % Decimal('.25') for v in values.values()) or
+        if (any(v <= 0 or number(v) % Decimal(str(SPECS[symbol]['tick'])) for v in values.values()) or
                 values['low'] > min(values['open'], values['close']) or
                 values['high'] < max(values['open'], values['close'])):
             raise ExecutionError('invalid_broker_bar_prices')
-        event = {'kind': 'bar', 'symbol': symbol, 'nh_symbol': SYMBOLS[symbol],
+        event = {'kind': 'bar', 'symbol': symbol, 'nh_symbol': ALL_SYMBOLS[symbol],
             'start': iso(start), 'end': iso(end), 'observed_at': iso(end),
             'received_at': iso(received_at), **values, 'volume': quantity(row.get('occurs1_cum_trd_qty')),
             'complete': True, 'timestamp_semantics_verified': True,
@@ -126,14 +130,14 @@ def normalize_bars(body, symbol, received_at, evidence):
 
 def normalize_quote(body, symbol, received_at, config, *, broker_session_verified=False):
     at = stamp(received_at)
-    if body.get('sym') != SYMBOLS[symbol] or str(body.get('biz_dt')) != at.astimezone(KST).strftime('%Y%m%d'):
+    if body.get('sym') != ALL_SYMBOLS[symbol] or str(body.get('biz_dt')) != at.astimezone(KST).strftime('%Y%m%d'):
         raise ExecutionError('quote_symbol_or_business_date_mismatch')
     try:
         observed = datetime.strptime(str(body['biz_dt']) + str(body['qt_rcv_tm']),
                                      '%Y%m%d%H%M%S').replace(tzinfo=KST)
     except (KeyError, ValueError):
         raise ExecutionError('quote_timestamp_missing') from None
-    event = {'kind': 'quote', 'symbol': symbol, 'nh_symbol': SYMBOLS[symbol],
+    event = {'kind': 'quote', 'symbol': symbol, 'nh_symbol': ALL_SYMBOLS[symbol],
         'bid': float(number(body.get('bid_pric_1'))), 'ask': float(number(body.get('ask_pric_1'))),
         'observed_at': iso(observed), 'received_at': iso(at),
         'session_open': broker_session_verified and session_reason(at, config, event_required=False) is None,
@@ -156,8 +160,8 @@ class NHReadFeed:
     def sample(self):
         events = []
         seen = dict(self.seen_bars)
-        for symbol in ('MNQ', 'MES'):
-            code = SYMBOLS[symbol]
+        for symbol in feed_symbols(self.config):
+            code = ALL_SYMBOLS[symbol]
             day = datetime.now(KST).strftime('%Y%m%d')
             raw = self.api.read('chart-minute', {'exch_cd': 'FCME', 'sym': code,
                 'inq_strt_dt': day, 'inq_ed_dt': day, 'strt_tm': '000000', 'ed_tm': '235959',

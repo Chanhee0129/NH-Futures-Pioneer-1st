@@ -289,7 +289,7 @@ def test_more_than_one_contract_is_blocked(config,ready,tmp_path):
 
 def test_synthetic_events_rejected_by_actual_nh_transport(config,ready,tmp_path):
     path=tmp_path/'creds.yaml'; path.write_text('paper:\n  overseas:\n    app_key: fake\n    app_secret: fake\n')
-    api=NHBrokerDemo(credentials_path=path,enable_demo_orders=True,wire=lambda *a:pytest.fail('network must not be called'))
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=path,enable_demo_orders=True,wire=lambda *a:pytest.fail('network must not be called'))
     x=DemoExecutor(api,config,tmp_path/'run')
     e=B3DemoEngine(x)
     with pytest.raises(ExecutionError,match='provenance'): e.step([ready[0].latest[('quote','MES')]])
@@ -308,7 +308,7 @@ def test_freeze_requires_locked_actual_market(config):
 
 def test_read_port_has_no_order_method_and_cannot_read_order(tmp_path):
     path=tmp_path/'creds.yaml'; path.write_text('paper:\n  overseas:\n    app_key: fake\n    app_secret: fake\n')
-    api=NHBrokerDemo(credentials_path=path,enable_demo_orders=True)
+    api=NHBrokerDemo(contract={'nh_symbol':'MESZ26','tick':.25,'tick_value':1.25,'multiplier':5},credentials_path=path,enable_demo_orders=True)
     assert not hasattr(api.reader(),'order') and not api.reader().enabled
     with pytest.raises(ExecutionError,match='read_endpoint'): api.reader().read('order',{})
 

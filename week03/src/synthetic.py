@@ -3,6 +3,7 @@ import json
 from datetime import timedelta
 from pathlib import Path
 from .common import stamp, iso
+from .instruments import trade_symbol
 
 def mes(n):
     if n<20: return 5000+.25*(n%2)
@@ -35,7 +36,31 @@ def fixture():
                         now+timedelta(milliseconds=200))
     return sorted(rows,key=lambda e:stamp(e["received_at"]))
 
-def write_fixture(path):
+def commodity_fixture():
+    """Invented MCL data; not observations of oil, war news or election results."""
+    start=stamp('2026-11-04T08:40:00+09:00')
+    rows=[]
+    for original in fixture():
+        if original.get('symbol') == 'MNQ':
+            continue
+        e=dict(original)
+        n=int((stamp(e['received_at'])-start).total_seconds()//60)
+        if n<20: price=80+.01*(n%2)
+        elif n<25: price=80.04+.01*(n-20)
+        elif n<40: price=79.98+.01*(n%2)
+        elif n<45: price=79.95-.01*(n-40)
+        else: price=80.05+.01*(n%2)
+        price=round(price,2)
+        if e['kind']=='quote':
+            e.update(symbol='MCL',bid=price,ask=round(price+.01,2))
+        elif e['kind']=='bar':
+            e.update(symbol='MCL',open=price,high=round(price+.02,2),low=round(price-.02,2),close=price)
+        e.update(id='synthetic-mcl-'+str(len(rows)),source='deterministic_MCL_fixture_v1')
+        rows.append(e)
+    return rows
+
+
+def write_fixture(path, config=None):
     with Path(path).open("x",encoding="utf-8",newline='\n') as f:
-        for e in fixture():
+        for e in commodity_fixture() if config and trade_symbol(config)=='MCL' else fixture():
             f.write(json.dumps(e,sort_keys=True)+"\n")
