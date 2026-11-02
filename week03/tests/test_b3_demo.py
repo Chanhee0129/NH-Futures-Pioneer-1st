@@ -107,6 +107,10 @@ def test_b3_to_ack_fill_takeprofit_and_verified_flat(config,ready,tmp_path):
     assert x.state['safe_to_stop'] and b.net==0
     assert x.state['trades'][0]['exit_reason']=='take_profit'
     assert x.state['trades'][0]['net_pnl_usd']==14.75
+    for leg in x.state['trades'][0]['legs'].values():
+        assert leg['data_kind']=='SYNTHETIC'
+        assert leg['fill']['source']=='MOCK_OVERSEAS_ORDER_HISTORY'
+        assert leg['fill']['execution_mode']=='MOCK_BROKER_INTEGRATION'
 
 
 def test_short_b3_direction_comes_from_price_not_probability(config,ready,tmp_path):

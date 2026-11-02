@@ -105,6 +105,10 @@ class DemoExecutor:
         leg['broker_id'] = order_id(row['occurs1_ord_no'])
         fill = confirmed_fill(row, leg, snapshot['at'])
         if fill:
+            actual = isinstance(self.api, NHBrokerDemo)
+            fill.update(source='NH_BROKER_DEMO_ORDER_HISTORY' if actual else 'MOCK_OVERSEAS_ORDER_HISTORY',
+                        data_kind='REAL' if actual else 'SYNTHETIC',
+                        execution_mode='BROKER_DEMO' if actual else 'MOCK_BROKER_INTEGRATION')
             if leg.get('fill') and leg['fill']['price'] != fill['price']:
                 raise ExecutionError('fill_price_revision')
             leg.update(status='FILLED', fill=fill)
@@ -170,7 +174,10 @@ class DemoExecutor:
         trade = self.state['active']
         if purpose in trade['legs']:
             raise ExecutionError('duplicate_order_intent')
-        leg = {'side': side, 'quantity': 1, 'submitted_at': iso(self.clock()), 'broker_id': None, 'status': 'INTENT'}
+        actual = isinstance(self.api, NHBrokerDemo)
+        leg = {'side': side, 'quantity': 1, 'submitted_at': iso(self.clock()), 'broker_id': None, 'status': 'INTENT',
+               'data_kind':'REAL' if actual else 'SYNTHETIC',
+               'execution_mode':'BROKER_DEMO' if actual else 'MOCK_BROKER_INTEGRATION'}
         trade['legs'][purpose] = leg
         self.state.update(state=purpose.upper()+'_PENDING', safe_to_stop=False)
         self.save()  # durable before network send; interruption here is UNKNOWN on restart

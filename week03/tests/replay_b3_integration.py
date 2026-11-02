@@ -39,6 +39,7 @@ def replay(output):
     summary={**engine.report(),**git_info(),'code_sha256':code_hash(),'config_hash':digest(config),
         'data_source':'DETERMINISTIC_SYNTHETIC_FIXTURE','broker':'B3FakeBroker_NO_NETWORK',
         'actual_NH_orders':0,'actual_fills':0,'mock_order_sends':len(broker.sent),
+        'unique_entry_signals':len({t['signal']['signal_id'] for t in trades}),
         'confirmed_mock_fills':sum(bool(l.get('fill')) for l in legs),
         'gross_pnl_usd':sum(t.get('gross_pnl_usd') or 0 for t in trades),
         'net_pnl_usd':sum(t.get('net_pnl_usd') or 0 for t in trades),
