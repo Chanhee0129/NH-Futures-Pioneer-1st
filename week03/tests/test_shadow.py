@@ -125,6 +125,17 @@ def test_b3_live_assessment_blocks_clob_error_no_baseline_fallback(config,ready)
     assert any('451' in x for x in r['blocking_reasons'])
 
 
+def test_no_breakout_is_not_described_as_mnq_disagreement(config,ready):
+    store,at=ready
+    store.latest[('bar','MES')]['close']=5000.5
+    store.latest[('bar','MES')]['low']=5000
+    engine=B3ShadowEngine(config);engine.store=store
+    row=engine.assess(at,account={'status':'VERIFIED'})
+    assert not row['mnq_direction_evaluated']
+    assert 'no_breakout' in row['blocking_reasons']
+    assert 'mnq_direction_mismatch' not in row['blocking_reasons']
+
+
 def test_b3_local_execution_uses_next_quote_and_same_risk_rules(config,ready):
     store,at=ready
     engine=B3ShadowEngine(config);engine.store=store

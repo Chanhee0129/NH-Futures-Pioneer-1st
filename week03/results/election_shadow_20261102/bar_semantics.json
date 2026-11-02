@@ -1,0 +1,54 @@
+{
+  "source": "NH_DEMO_chart-minute",
+  "scope": "OBSERVED_DEMO_1MIN_ONLY",
+  "capture_sha256": "eaa1de8de7ea3b4154afbd5042c7ee8d91f2c36f2a24c1010f9ced86889c47e3",
+  "instruments": {
+    "MES": {
+      "nh_symbol": "MESZ26",
+      "snapshot_count": 30,
+      "identity_basis": "single-symbol request; blank response sym is not identity confirmation",
+      "minute_transitions": 3,
+      "mutable_current_bars": [
+        "2026-11-02T00:58:00+00:00",
+        "2026-11-02T00:59:00+00:00",
+        "2026-11-02T01:00:00+00:00",
+        "2026-11-02T01:01:00+00:00"
+      ],
+      "stabilized_after_close": [
+        "2026-11-02T00:58:00+00:00",
+        "2026-11-02T00:59:00+00:00",
+        "2026-11-02T01:00:00+00:00"
+      ],
+      "closed_bar_revisions": [],
+      "current_label_mismatches": 1,
+      "outside_clock_tolerance": 0,
+      "status": "OBSERVED_START_KST"
+    },
+    "MNQ": {
+      "nh_symbol": "MNQZ26",
+      "snapshot_count": 30,
+      "identity_basis": "single-symbol request; blank response sym is not identity confirmation",
+      "minute_transitions": 3,
+      "mutable_current_bars": [
+        "2026-11-02T00:58:00+00:00",
+        "2026-11-02T00:59:00+00:00",
+        "2026-11-02T01:00:00+00:00",
+        "2026-11-02T01:01:00+00:00"
+      ],
+      "stabilized_after_close": [
+        "2026-11-02T00:58:00+00:00",
+        "2026-11-02T00:59:00+00:00",
+        "2026-11-02T01:00:00+00:00"
+      ],
+      "closed_bar_revisions": [],
+      "current_label_mismatches": 0,
+      "outside_clock_tolerance": 0,
+      "status": "OBSERVED_START_KST"
+    }
+  },
+  "status": "OBSERVED_START_KST",
+  "capture_end": "2026-11-02T01:01:10.732476+00:00",
+  "verified_at": "2026-11-02T01:10:12.935882+00:00",
+  "clock_skew_seconds": 2,
+  "evidence_hash": "eb29deaa9eaaf771b651777b3fc61092ce5011855692826d7d3870e01b2f5c77"
+}

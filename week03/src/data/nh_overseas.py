@@ -2,7 +2,8 @@
 
 Selected DEMO capabilities were observed on 2026-11-02 through execution.nh_demo.
 This recorded-response interface still blocks autonomous live strategy execution;
-bar semantics and multi-fill execution IDs remain unverified. No REAL orders exist.
+Shadow minute-bar semantics have observed evidence; multi-fill execution IDs and
+autonomous strategy execution remain unverified. No REAL orders exist.
 """
 from ..common import finite
 from .http import ReadError
@@ -53,6 +54,12 @@ CATALOG['order'].update(verification='VERIFIED_DEMO_MES_ONE_CONTRACT_ROUNDTRIP',
     response_status='ACTUAL_DEMO_ACK_AND_SINGLE_UNIT_FILL_OBSERVED',
     evidence='results/demo_roundtrip_20261102/run_manifest.json',
     note='Explicit demo-roundtrip command only; autonomous EIST, cancellation and STOP/OCO remain unverified.')
+CATALOG['bars'].update(verification='VERIFIED_DEMO_READ_SHADOW_CLOCK_OBSERVED',
+    demo_support='VERIFIED_MES_MNQ_1MIN_READ_2026_11_02',
+    response_status='ACTUAL_DEMO_RESPONSE_OBSERVED',
+    timestamp_semantics='OBSERVED_START_KST_FOR_CAPTURED_DEMO_1MIN_FEED',
+    evidence='results/election_shadow_20261102/bar_semantics.json',
+    note='Use NHReadFeed with prior calibration evidence; generic autonomous adapter remains blocked. Blank response sym is bound to the single-symbol request.')
 
 def verify_instrument(symbol, row):
     expected={"MES":(5,.25,1.25),"MNQ":(2,.25,.5)}[symbol]

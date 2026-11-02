@@ -1,0 +1,57 @@
+{
+  "judgment": "PARTIAL_FULL_AUTOTRADING_BLOCKED",
+  "read_only_live_validation": "PASS",
+  "full_strategy_to_authenticated_broker": "NOT VERIFIED",
+  "broker_orders_sent": 0,
+  "real_account_orders_sent": 0,
+  "source_live_manifest": "live/run_manifest.json",
+  "code_used_for_live_run": "27bba928d20ea0026124a0a87da0e23d3217a0b3",
+  "code_sha256_live_run": "fc7920109649a66eb40bd3828caabff2883277c4836026c14207ad98b65760d1",
+  "code_sha256_diagnostic_recheck": "bcbfdb95526800457e616516f624df70d2cb0e4042de7940c7fd3a59179e5e4d",
+  "config_hash": "6b657f00ed2c2729e41f59127a240184c170de208f2dcb93707f46302576619a",
+  "configuration_changed": false,
+  "real_observations": 312,
+  "decision_cycles": 24,
+  "valid_B3_signals": 0,
+  "remaining_broker_position": 0,
+  "pending_broker_orders": 0,
+  "corrected_blocking_reasons": {
+    "outside_event_window": 24,
+    "probability_missing": 24,
+    "public_http_451:clob.polymarket.com/book": 24,
+    "no_breakout": 24
+  },
+  "diagnostic_correction": "No MES breakout means no candidate direction; original live mnq_direction_mismatch is not interpreted as an actual disagreement. Original raw decisions preserved; validated_signals.csv is a receipt-time recheck.",
+  "calibration": {
+    "snapshots_per_instrument": 30,
+    "observed_minute_transitions_each": 3,
+    "incomplete_bar_rows_excluded_during_live_run": 51
+  },
+  "synthetic_test": "synthetic_automation_manifest.json; no NH order adapter exercised",
+  "event_start_kst": "2026-11-04T09:00:00+09:00",
+  "event_end_kst": "2026-11-04T14:00:00+09:00",
+  "tests": {
+    "tests": 132,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "generated_at": "2026-11-02T01:16:10.217513+00:00",
+  "artifact_sha256": {
+    "api_validation.json": "00ee96b026a6d7c7ed7160862ea14dc694e26c70e53743874bbf6c6eb986f2c7",
+    "bar_semantics.json": "e073f5557c6d6ce6c1ba16cb07fa271aa7ca86a9fdd2030df91b3deef43ccb3d",
+    "live/account_checks.json": "72b043802b8f267b2ddd6621c9ae8d92e2429f654559d723a0742c177613774e",
+    "live/local_simulated_trades.csv": "82fa53ee383f7a0dce445e887daa4025b57eea3dd59cbb4dd38656d68e1bfad0",
+    "live/market_events.jsonl": "8f4bfdbbec947ae6b819c716ad39e3ced5d9d3b1fb57b8fbdddb5234ac1eacc8",
+    "live/probability_status.json": "632d14ed3703bdb8b5634f27b522f59d3a8aac8ed6cd7d5c3a31264ec6d065ca",
+    "live/run_manifest.json": "86a06b0c88ababb58bef954d3d1d99802465773f35065c32c976e5ff89fd5c81",
+    "live/signals.csv": "9dcd2ae1bc84746fd13cc766898e3ee3c3b89b26df7f9108a53526be4dd00e6b",
+    "synthetic_automation_manifest.json": "452407362a542413f8b1c8db0249343252021c0fa98c042171ac5d0dc164bcf0",
+    "synthetic_automation_signals.csv": "fda12b25e6b44c4f10dc5bfbfd18744bc76c42a13c464f4650aa2e7004222883",
+    "synthetic_local_fills.csv": "bb674569ff4986f982189096e46ef8ec0fa33bf433663c526147f699aecf4ff9",
+    "synthetic_local_orders.csv": "5c36b10eb92dfc80defcda89d96674bc111d1de7eec3b14c2335795baa57b65f",
+    "synthetic_local_trades.csv": "cfb0bc2ea2c7b48c9f36c267126f50762719b88d118e6a12b140b64c63890d17",
+    "tests_report.json": "9f8e5a46f6145d779a9d646de02ae823745f31af515a4df25ec1210c4718dd42",
+    "validated_signals.csv": "164cbff781b9f23dc25bef7229ad0324353c22f0060e38b0b003dd0c87681ba7"
+  }
+}

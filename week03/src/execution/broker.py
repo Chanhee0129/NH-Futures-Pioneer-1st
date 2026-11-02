@@ -28,8 +28,9 @@ class BrokerDemo:
             raise ExecutionError("explicit_demo_flag_required")
         # Neither a boolean config nor a fabricated evidence file opens this boundary.
         raise ExecutionError(
-            "BROKER_DEMO_BLOCKED: overseas official spec, account, symbols, "
-            "order permissions and execution-feed semantics require verified integration")
+            "BROKER_DEMO_BLOCKED: autonomous EIST requires a frozen CLOB market, "
+            "available probability history and verified continuous strategy-to-broker integration; "
+            "the separate MES demo round-trip and read-only shadow checks do not enable it")
 
 class MockSender:
     """Fault-injection transport only. Must never be used as a real broker."""

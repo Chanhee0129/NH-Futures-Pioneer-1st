@@ -1,0 +1,48 @@
+{
+  "mode": "SHADOW_READ_ONLY",
+  "data_kind": "REAL_NH_DEMO_FEED",
+  "started_at": "2026-11-02T01:10:31.805541+00:00",
+  "ended_at": "2026-11-02T01:12:36.990298+00:00",
+  "commit_sha": "27bba928d20ea0026124a0a87da0e23d3217a0b3",
+  "working_tree_dirty": true,
+  "code_sha256": "fc7920109649a66eb40bd3828caabff2883277c4836026c14207ad98b65760d1",
+  "config_hash": "6b657f00ed2c2729e41f59127a240184c170de208f2dcb93707f46302576619a",
+  "bar_evidence_hash": "eb29deaa9eaaf771b651777b3fc61092ce5011855692826d7d3870e01b2f5c77",
+  "broker_orders_sent": 0,
+  "real_account_orders_sent": 0,
+  "counts": {
+    "bar_MNQ": 132,
+    "quote_MNQ": 24,
+    "bar_MES": 132,
+    "quote_MES": 24,
+    "valid_B3": 0,
+    "decision_cycles": 24
+  },
+  "blocking_reasons": {
+    "outside_event_window": 24,
+    "probability_missing": 24,
+    "mnq_direction_mismatch": 24,
+    "public_http_451:clob.polymarket.com/book": 24,
+    "no_breakout": 24
+  },
+  "data_quality": {
+    "accepted": 312
+  },
+  "excluded_incomplete_bars": 51,
+  "unchanged_closed_bars_skipped": 6024,
+  "local_simulated_trades": 0,
+  "local_execution_status": {
+    "state": "FLAT",
+    "remaining_quantity": 0,
+    "pending_entry": false,
+    "unclosed_risk": false,
+    "safe_to_stop": true
+  },
+  "final_broker_position": 0,
+  "final_broker_pending": 0,
+  "full_strategy_execution": "NOT VERIFIED",
+  "empirical_alpha": "NOT VERIFIED",
+  "event_window_modified": false,
+  "thresholds_modified": false,
+  "read_only_validation": "PASS"
+}

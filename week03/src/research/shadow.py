@@ -51,6 +51,9 @@ class B3ShadowEngine:
     def assess(self, at, *, account, feed_errors=(), probability_error=None):
         f, feature_error = features(self.store, at)
         ret, mnq_error = confirmation(self.store, at, f.get('side', 0), f['bar_end']) if f else (None, 'mes_features_missing')
+        # There is no candidate direction to disagree with when MES did not break out.
+        if f and not f['side'] and mnq_error == 'mnq_direction_mismatch':
+            mnq_error = None
         shock, shock_error = self.store.shock(at)
         reasons = [feature_error, self.paper.guard(at), entry_guard(at, self.config, variant='B3',
             entries=self.paper.daily_entries.get(self.paper.day(at), 0),
@@ -67,6 +70,7 @@ class B3ShadowEngine:
         row['blocking_reasons'] = list(dict.fromkeys(r for r in reasons if r))
         row['valid'] = row['valid'] and not row['blocking_reasons']
         row['broker_orders_allowed'] = False
+        row['mnq_direction_evaluated'] = bool(f and f['side'])
         row['execution_mode'] = 'SHADOW_READ_ONLY'
         row['new_completed_bar'] = bool(f) and f['bar_end'] != self.last_signaled_bar
         if row['valid'] and row['new_completed_bar']:

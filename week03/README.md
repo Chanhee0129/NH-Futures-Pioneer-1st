@@ -7,6 +7,8 @@
 실계좌 주문과 Polymarket 주문은 없다. 선거 전략의 자동주문은 계속 차단되며,
 별도 `demo-roundtrip` 명령만 명시적 활성화 시 모의 연결 검증을 수행한다.
 [실제 모의 검증 보고서](DEMO_VALIDATION.md), [실행 증빙](results/demo_roundtrip_20261102/run_manifest.json).
+추가로 [B3 실제 데이터 무주문 검증](AUTOTRADE_VALIDATION.md)을 수행했다.
+312개 실제 관측·24회 판단에서 유효 진입 0회, 추가 주문 0건이었다. CLOB 451로 전체 자동매매는 계속 차단된다.
 
 ## 1. 프로젝트 개요
 
@@ -140,13 +142,13 @@ REAL/SYNTHETIC 혼합 파일, provenance 누락, naive timestamp를 차단한다
 - 최신 공개 마스터에서 월물·코드·틱 정보 실제 확인.
 - 기록 응답/Mock 어댑터의 상품 확인 및 호가 정규화 구현.
 - 11/2 해외 DEMO 인증, MES 현재가·MES/MNQ 호가, 잔고·주문가능수량, MES 1계약 주문·체결·청산 검증.
-- 해외 봉 시작/끝 의미 미검증: live 정규화 차단.
+- MES/MNQ DEMO 분봉은 연속 관측에서 KST 시작 라벨 확인. 전용 shadow 수집기는 사전 증빙과 봉 끝+2초 조건을 요구한다.
 - 1계약 전체 체결의 누적수량·평균체결가·마지막체결가를 대조. 다계약 개별 체결 복원은 미지원.
 - 해당 모의 왕복 수수료는 4 USD로 계좌 증감과 대조. 실계좌 요율 및 STOP/OCO 서버 보호는 NOT VERIFIED.
 
 REPLAY는 완전 오프라인 실행 가능하다.
 SIMULATE 모드 선택지는 존재하지만 NH 실시간 어댑터가 BLOCKED라 종료코드 2로 중단된다.
-전략 전체 `--mode BROKER_DEMO`는 PM 시장 잠금·분봉 시각 검증 등이 남아 차단된다.
+전략 전체 `--mode BROKER_DEMO`는 PM 시장 잠금·확률 이력·지속적인 전략/브로커 통합 검증이 남아 차단된다.
 `demo-roundtrip --enable-demo-orders`는 별도 모의 연결 검증이며 MES 1계약 왕복만 허용한다.
 config의 boolean만 수정하여 전략 주문을 열 수 없다. 실계좌 주문 transport는 구현하지 않았다.
 
@@ -233,7 +235,7 @@ MDD는 완료 거래 누적손익 기준으로 표시하며 장중 MDD와 구별
 ## 14. 실패 사례·한계
 
 - CLOB /book HTTP 451, 접근 제한 우회 없음. 시장 선택·확률 수집·실증 검증 미완료.
-- NH 분봉 시각, 다계약 체결별 ID, 실계좌 수수료, 취소·보호주문은 미검증.
+- NH 분봉 시각 검증은 관측한 DEMO 피드에 한정. 다계약 체결별 ID, 실계좌 수수료, 취소·보호주문은 미검증.
 - 최초 모의 응답의 성공 코드 `00000` 오분류로 중단: 실제 잔고 1계약을 감지하고 재시작 복구로 청산. 중복 주문 없음.
 - 자동 전략용 SIMULATE/BROKER_DEMO는 BLOCKED. 실제 모의 왕복 검증 범위는 별도 명령에 한정한다.
 - PM 확률 충격만 관측하며 실제 개표 뉴스 도착 시각은 없음.
@@ -271,7 +273,7 @@ python -m week03.src.main polymarket-collect week03/config/market_selection.json
 그 다음 이벤트 전에 `python -m week03.src.main freeze week03/results/experiment_freeze.json`.
 freeze 파일을 사용할 때는 REPLAY에 `--freeze-file`로 전달한다.
 
-전략 자동매매 전에는 PM 시장 고정, 분봉 시각, 체결별 고유 ID, 서버 보호주문 등의 검증이 남아 있다.
+전략 자동매매 전에는 PM 시장 고정·확률 이력, 지속적인 모의주문 루프, 체결별 고유 ID, 서버 보호주문 등의 검증이 남아 있다.
 현재 `--mode BROKER_DEMO --enable-demo-orders`만 실행해도 주문은 열리지 않는다.
 
 승인된 연결 검증의 명령은 다음과 같다. **실행 시 모의 주문이 발생한다.**
@@ -286,6 +288,14 @@ python -m week03.src.main demo-roundtrip --enable-demo-orders --resume
 자격 정보는 사용자 홈 `NHFutures/config/config.yaml`의 `paper.overseas`만 읽는다.
 목적지는 `https://apidemo.futures.co.kr`로 고정된다. 개인 원장·응답은 Git 제외된 `week03/runtime/mes_demo_roundtrip/`에 보관한다.
 시장가 청산이 접수되지 않거나 조회가 계속 실패하면 UNRESOLVED와 safe_to_stop=false를 유지한다.
+
+실제 데이터 B3 검증은 주문 권한이 꺼진 별도 명령으로 실행한다.
+
+```powershell
+python -m week03.src.main shadow-validate --semantics week03/results/election_shadow_20261102/bar_semantics.json --seconds 120 --interval 5 --output week03/runtime/shadow_next
+```
+
+분봉 증빙 적용 범위·실제/합성 결과·남은 차단 조건은 [자동매매 검증 보고서](AUTOTRADE_VALIDATION.md) 참조.
 
 ## 16. 테스트·재현
 
@@ -303,5 +313,6 @@ python -m week03.validate
 
 오프라인 연구·실행 모형과 주요 안전 경계는 검증했다.
 해외 모의계좌에서 MES 1계약 주문·체결·청산 및 재시작 복구를 실제 확인했다.
+실제 분봉·호가를 사용한 B3 판단과 데이터 결측·이벤트 구간 밖 진입 차단도 확인했다.
 선거 확률의 추가 예측력과 거래 가능한 수익은 미검증이다.
-공개 CLOB 접근, 분봉 시각·보호주문 등의 검증을 완료한 뒤 한 번의 선거 사건을 탐색적으로 평가한다.
+공개 CLOB 접근과 지속적인 전략/브로커 연결·보호주문 검증을 완료한 뒤 선거 사건을 탐색적으로 평가한다.
