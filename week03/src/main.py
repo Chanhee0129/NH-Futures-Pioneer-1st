@@ -24,6 +24,9 @@ def parser():
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
+    f=sub.add_parser('demo-roundtrip', help='One authorized MES 1-contract DEMO validation; no EIST signals')
+    f.add_argument('--enable-demo-orders', action='store_true', default=argparse.SUPPRESS)
+    f.add_argument('--resume', action='store_true', help='Reconcile the existing run; never repeat a send intent')
     f=sub.add_parser("make-fixture")
     f.add_argument("path",type=Path)
     sub.add_parser("api-status")
@@ -49,6 +52,13 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command == 'demo-roundtrip':
+            from .execution.demo_roundtrip import execute_roundtrip, DEFAULT_RUN
+            result = execute_roundtrip(enable_demo_orders=args.enable_demo_orders, resume=args.resume)
+            print(json.dumps({k: result[k] for k in ('mode', 'purpose', 'symbol', 'quantity',
+                'stage', 'safe_to_stop', 'verification', 'gross_pnl_usd', 'net_pnl_usd')}, ensure_ascii=True))
+            print('Private broker evidence:', DEFAULT_RUN)
+            return 0 if result['verification'] == 'PASS' else 1
         if args.command=="make-fixture":
             args.path.parent.mkdir(parents=True,exist_ok=True)
             write_fixture(args.path)

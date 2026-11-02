@@ -20,7 +20,7 @@ class SingleWriter:
         self.path.unlink()
 
 class BrokerDemo:
-    """Deliberately non-operational until external connectivity and fill schema audit."""
+    """Autonomous EIST remains blocked; explicit connectivity checks use NHBrokerDemo."""
     def __init__(self,*,environment="DEMO",enable_demo_orders=False,evidence=None):
         if environment!="DEMO":
             raise ExecutionError("real_account_orders_forbidden")
