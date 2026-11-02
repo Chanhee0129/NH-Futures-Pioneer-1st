@@ -19,7 +19,7 @@ from .ledger import ExecutionError
 DEMO_HOST = 'https://apidemo.futures.co.kr'
 SYMBOL = 'MESZ26'
 READ_NAMES = frozenset({'deposit', 'open-interest', 'order-history',
-                        'orderable-quantity', 'bid-price', 'market-operations'})
+                        'orderable-quantity', 'bid-price', 'market-operations', 'chart-minute'})
 SENSITIVE = re.compile(r'app.?key|app.?secret|token|authorization|ac_no|account|cust|password|secret', re.I)
 
 
