@@ -43,3 +43,10 @@ NH read 및 실제 계좌 주문 차단을 검증한다.
 미완성 봉과 2초 확정 대기, 수집 실패 시 중복 제거 상태, CLOB 차단과 무강등,
 다음 호가 체결, 계정 손실/동기화 차단, 실제·합성 혼합 금지, 주문 활성화 플래그 거부를 확인한다.
 현재 전체 실행 결과는 `results/election_shadow_20261102/tests_report.json` 참조.
+
+후속 B3 모의주문 연결: `tests/test_b3_demo.py`, `tests/test_polymarket_diagnostics.py`.
+41개 추가 후 **173 PASS / 0 FAIL / 0 SKIP**.
+실제 API와 같은 필드의 Mock 응답으로 B3→다음 호가→intent→체결 대조→위험 청산까지 확인한다.
+전송 직전 조회 지연, 응답 유실/중복/모호한 주문, 취소 ACK와 실제 취소 구분, 청산 실패,
+재시작·계정/설정 변경, 손실/횟수 한도, 손절 갭, 미래 관측, 합성/실제 경계가 포함된다.
+최신 결과는 `results/b3_integration_20261102/tests_report.json`, 재생 명령은 `B3_INTEGRATION.md` 참조.

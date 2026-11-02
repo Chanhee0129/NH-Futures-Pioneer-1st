@@ -77,6 +77,7 @@ python -m week03.src.main b3-demo --enable-demo-orders --semantics week03/result
 마지막 명령은 명시적 모의 주문 권한을 주지만 현재 CLOB/시장 잠금/사전등록 조건에서 신규 진입을 차단한다.
 실제 시장이 적법하게 접근 가능해진 뒤 선택 고정, config 반영, 깨끗한 코드 커밋,
 `freeze PATH` 정식 사전등록을 완료하고 `--freeze-file PATH`를 추가해야 한다.
+freeze를 Git 관리 경로에 저장했다면 해당 증빙도 커밋해서 깨끗한 상태로 실행한다.
 `--seconds`는 확률 이력 warm-up 포함 운영 시간이며 처음부터 이력이 없다면 300초 이상이 필요하다.
 새 출력 폴더를 사용해도 동일 `runtime/b3_demo/execution_state.json`을 재사용해 주문 중복을 막는다.
 잠금 파일은 충돌 시 임의 삭제하지 않는다. 상태 파일을 삭제해 기존 보유를 잊게 하지 않는다.
@@ -85,6 +86,37 @@ python -m week03.src.main b3-demo --enable-demo-orders --semantics week03/result
 
 ## 검증 결과
 
-실행 결과와 테스트 집계는 검증 실행 후 아래 증빙에 기록한다.
-실제 NH 주문·체결과 합성 Mock 주문·체결의 구분은 각 manifest의 mode/data_kind/broker로 확인한다.
-합성 손익을 실증 성과로 보고하지 않는다. 451이 지속되는 한 실제 B3 모의체결 완료를 주장하지 않는다.
+**전체 테스트 173 PASS / 0 FAIL / 0 SKIP.** 새 실행 경로와 진단 41개를 기존 132개에 추가했다.
+전송 직전 시세 만료, 중복 신호, 응답 유실/모호한 주문, 조회 장애, 재시작, 외부 보유,
+일일 진입·손실 한도, 손절 갭, 시간/데이터 장애 청산, 취소 미확인, 청산 실패,
+실제 어댑터로의 합성 데이터 차단, HTTP 451 무재시도를 확인했다.
+
+|검증|실제 수행 결과|
+|---|---|
+|실제 실행|11/2 10:39:13~10:39:24 KST, `b3-demo --enable-demo-orders`|
+|실제 API|DEMO 호출 26건, 마스터·세션·계정·주문가능수량·분봉·호가 조회|
+|시세 입력|과거 완료봉 warm-up 318개 + 현재 호가 2개|
+|B3 판단|초기 1회 + 종료 1회, 유효 진입 0회|
+|실제 모의 주문·체결|0건, `BLOCKED_PREFLIGHT_NO_ENTRY`|
+|종료 계정|보유 0, 미체결 0, 독립 재조회 확인|
+|합성 전체 재생|1,277회 판단, 유효 판단 4회, 고유 진입 신호 2개|
+|합성 Mock 주문·체결|주문 4건·체결 4건, 완료 거래 2건, FLAT|
+|합성 손익|gross -62.50 USD, net -70.50 USD; 편도 수수료 2 USD 가정, 추가 슬리피지 0틱|
+
+실제 실행은 고정 거래 구간 밖이며 CLOB 451·시장 미고정으로 사전검사에서 종료했다.
+`--seconds 120`을 지정했지만 진입 차단 이후 120초의 정상 거래 루프를 수행했다고 표시하지 않는다.
+기존 연결 검증에서 발생한 계정 일일손익 -10.25 USD는 신규 EIST 성과가 아니다.
+실계좌 주문 0건, 별도 모의 왕복 주문도 반복하지 않았다. 백그라운드 실행은 남아 있지 않다.
+
+실제 실행 코드는 `c52667a`, 최종 합성 실행/테스트 코드는 `c374a70`이다.
+그 사이 변경은 주문·체결 행의 REAL/SYNTHETIC 출처 표기뿐이며 실제 실행의 원본 manifest는 보존했다.
+합성 체결의 `source`도 `MOCK_OVERSEAS_ORDER_HISTORY`로 기록해 실제 체결로 오인하지 않게 했다.
+
+- [전체 판정·해시](results/b3_integration_20261102/validation_summary.json)
+- [HTTP 진단·CF-Ray](results/b3_integration_20261102/polymarket_diagnostic.json)
+- [실제 B3 명령 실행](results/b3_integration_20261102/live/run_manifest.json)
+- [합성 연결 재생](results/b3_integration_20261102/synthetic/synthetic_run_manifest.json)
+- [테스트 결과](results/b3_integration_20261102/tests_report.json)
+
+신호→NH 모의주문→청산 코드 연결은 구현했다. **실제 확률 충격으로 발생한 B3의 모의계좌 체결은
+아직 미검증**이다. 합성 손익을 실증 성과로 보고하지 않으며, 451이 지속되는 동안 신규 진입을 차단한다.

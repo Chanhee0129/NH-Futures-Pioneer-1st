@@ -1,0 +1,193 @@
+[
+  {
+    "signal": {
+      "decision_timestamp": "2026-11-04T00:00:00.200000+00:00",
+      "strategy": "B3",
+      "config_hash": "6b657f00ed2c2729e41f59127a240184c170de208f2dcb93707f46302576619a",
+      "valid": true,
+      "direction": 1,
+      "reason": null,
+      "upper": 5000.75,
+      "lower": 4999.5,
+      "close": 5003.0,
+      "side": 1,
+      "atr": 1.1607142857142858,
+      "bar_end": "2026-11-04T00:00:00+00:00",
+      "signal_id": "edd0389914d7ef0783801194",
+      "stop_ticks": 8,
+      "shock_5m": 0.040000000000000036,
+      "mnq_return_3m": 0.0005498213219259149,
+      "blocking_reasons": [],
+      "execution_mode": "MOCK_BROKER_INTEGRATION",
+      "data_kind": "SYNTHETIC"
+    },
+    "side": 1,
+    "stop_ticks": 8,
+    "baseline_order_ids": [],
+    "deposit_before": {
+      "cur_cd": "USD",
+      "fee": "0",
+      "etc_fee": "0",
+      "cls_pl_amt": "0",
+      "dps_aset_amt": "100000"
+    },
+    "legs": {
+      "entry": {
+        "side": 1,
+        "quantity": 1,
+        "submitted_at": "2026-11-04T00:00:05.100000+00:00",
+        "broker_id": "1001",
+        "status": "FILLED",
+        "data_kind": "SYNTHETIC",
+        "execution_mode": "MOCK_BROKER_INTEGRATION",
+        "sent_at": null,
+        "fill": {
+          "order_id": "1001",
+          "quantity": 1,
+          "price": 5003.25,
+          "price_source": "occurs1_exec_pric_single_unit",
+          "native_execution_id": null,
+          "confirmation_id": "1001:cumqty:1",
+          "broker_execution_time_raw": "20261104090005",
+          "execution_timestamp": "2026-11-04T00:00:05+00:00",
+          "timestamp_resolution": "1 second; KST interpretation checked against send/receive window",
+          "received_at": "2026-11-04T00:05:00.200000+00:00",
+          "source": "MOCK_OVERSEAS_ORDER_HISTORY",
+          "broker_order_status": "6",
+          "data_kind": "SYNTHETIC",
+          "execution_mode": "MOCK_BROKER_INTEGRATION"
+        }
+      },
+      "exit": {
+        "side": -1,
+        "quantity": 1,
+        "submitted_at": "2026-11-04T00:05:00.100000+00:00",
+        "broker_id": "1002",
+        "status": "FILLED",
+        "data_kind": "SYNTHETIC",
+        "execution_mode": "MOCK_BROKER_INTEGRATION",
+        "sent_at": null,
+        "fill": {
+          "order_id": "1002",
+          "quantity": 1,
+          "price": 4998.25,
+          "price_source": "occurs1_exec_pric_single_unit",
+          "native_execution_id": null,
+          "confirmation_id": "1002:cumqty:1",
+          "broker_execution_time_raw": "20261104090500",
+          "execution_timestamp": "2026-11-04T00:05:00+00:00",
+          "timestamp_resolution": "1 second; KST interpretation checked against send/receive window",
+          "received_at": "2026-11-04T00:05:00.200000+00:00",
+          "source": "MOCK_OVERSEAS_ORDER_HISTORY",
+          "broker_order_status": "6",
+          "data_kind": "SYNTHETIC",
+          "execution_mode": "MOCK_BROKER_INTEGRATION"
+        }
+      }
+    },
+    "exit_reason": "stop_loss",
+    "completed_at": "2026-11-04T00:05:00.200000+00:00",
+    "gross_pnl_usd": -25.0,
+    "net_pnl_usd": -29.0,
+    "fees_verified": true,
+    "observed_fee_usd": 4.0,
+    "fee_scope": "DEMO_ACCOUNT_OBSERVATION_ONLY_NOT_REAL_FEE_SCHEDULE"
+  },
+  {
+    "signal": {
+      "decision_timestamp": "2026-11-04T00:20:00.200000+00:00",
+      "strategy": "B3",
+      "config_hash": "6b657f00ed2c2729e41f59127a240184c170de208f2dcb93707f46302576619a",
+      "valid": true,
+      "direction": -1,
+      "reason": null,
+      "upper": 4998.75,
+      "lower": 4997.5,
+      "close": 4995.0,
+      "side": -1,
+      "atr": 1.1964285714285714,
+      "bar_end": "2026-11-04T00:20:00+00:00",
+      "signal_id": "10d8715938df09d770fb7e39",
+      "stop_ticks": 8,
+      "shock_5m": -0.050000000000000044,
+      "mnq_return_3m": -0.0006504390692880646,
+      "blocking_reasons": [],
+      "execution_mode": "MOCK_BROKER_INTEGRATION",
+      "data_kind": "SYNTHETIC"
+    },
+    "side": -1,
+    "stop_ticks": 8,
+    "baseline_order_ids": [
+      "1001",
+      "1002"
+    ],
+    "deposit_before": {
+      "cur_cd": "USD",
+      "fee": "4",
+      "etc_fee": "0",
+      "cls_pl_amt": "-25.0",
+      "dps_aset_amt": "99971.0"
+    },
+    "legs": {
+      "entry": {
+        "side": -1,
+        "quantity": 1,
+        "submitted_at": "2026-11-04T00:20:05.100000+00:00",
+        "broker_id": "1003",
+        "status": "FILLED",
+        "data_kind": "SYNTHETIC",
+        "execution_mode": "MOCK_BROKER_INTEGRATION",
+        "sent_at": null,
+        "fill": {
+          "order_id": "1003",
+          "quantity": 1,
+          "price": 4995.0,
+          "price_source": "occurs1_exec_pric_single_unit",
+          "native_execution_id": null,
+          "confirmation_id": "1003:cumqty:1",
+          "broker_execution_time_raw": "20261104092005",
+          "execution_timestamp": "2026-11-04T00:20:05+00:00",
+          "timestamp_resolution": "1 second; KST interpretation checked against send/receive window",
+          "received_at": "2026-11-04T00:25:00.200000+00:00",
+          "source": "MOCK_OVERSEAS_ORDER_HISTORY",
+          "broker_order_status": "6",
+          "data_kind": "SYNTHETIC",
+          "execution_mode": "MOCK_BROKER_INTEGRATION"
+        }
+      },
+      "exit": {
+        "side": 1,
+        "quantity": 1,
+        "submitted_at": "2026-11-04T00:25:00.100000+00:00",
+        "broker_id": "1004",
+        "status": "FILLED",
+        "data_kind": "SYNTHETIC",
+        "execution_mode": "MOCK_BROKER_INTEGRATION",
+        "sent_at": null,
+        "fill": {
+          "order_id": "1004",
+          "quantity": 1,
+          "price": 5002.5,
+          "price_source": "occurs1_exec_pric_single_unit",
+          "native_execution_id": null,
+          "confirmation_id": "1004:cumqty:1",
+          "broker_execution_time_raw": "20261104092500",
+          "execution_timestamp": "2026-11-04T00:25:00+00:00",
+          "timestamp_resolution": "1 second; KST interpretation checked against send/receive window",
+          "received_at": "2026-11-04T00:25:00.200000+00:00",
+          "source": "MOCK_OVERSEAS_ORDER_HISTORY",
+          "broker_order_status": "6",
+          "data_kind": "SYNTHETIC",
+          "execution_mode": "MOCK_BROKER_INTEGRATION"
+        }
+      }
+    },
+    "exit_reason": "stop_loss",
+    "completed_at": "2026-11-04T00:25:00.200000+00:00",
+    "gross_pnl_usd": -37.5,
+    "net_pnl_usd": -41.5,
+    "fees_verified": true,
+    "observed_fee_usd": 4.0,
+    "fee_scope": "DEMO_ACCOUNT_OBSERVATION_ONLY_NOT_REAL_FEE_SCHEDULE"
+  }
+]

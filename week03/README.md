@@ -149,7 +149,8 @@ REAL/SYNTHETIC 혼합 파일, provenance 누락, naive timestamp를 차단한다
 
 REPLAY는 완전 오프라인 실행 가능하다.
 SIMULATE 모드 선택지는 존재하지만 NH 실시간 어댑터가 BLOCKED라 종료코드 2로 중단된다.
-전략 전체 `--mode BROKER_DEMO`는 PM 시장 잠금·확률 이력·지속적인 전략/브로커 통합 검증이 남아 차단된다.
+기존 `--mode BROKER_DEMO` 단독 실행은 차단되며, 전용 `b3-demo` 명령이 증빙·상태 복구를 요구하는 연결 경로다.
+이 경로는 실제 NH 사전검사에서 CLOB 451·시장 미고정으로 신규 진입 0건을 확인했다.
 `demo-roundtrip --enable-demo-orders`는 별도 모의 연결 검증이며 MES 1계약 왕복만 허용한다.
 config의 boolean만 수정하여 전략 주문을 열 수 없다. 실계좌 주문 transport는 구현하지 않았다.
 
@@ -157,8 +158,10 @@ config의 boolean만 수정하여 전략 주문을 열 수 없다. 실계좌 주
 
 `data/`는 읽기 전용 어댑터와 시점 정렬, `strategy/`는 feature/signal/risk,
 `execution/`은 원장·잠금·로컬 체결, `research/`는 재생·비용·평가를 담당한다.
-REPLAY에서 B0~B3에 같은 signal/risk 함수가 적용된다. 향후 DEMO도 이 함수를 사용하도록 경계를 분리했다.
-**현재 DEMO end-to-end 재사용이 검증되었다는 의미는 아니다.**
+REPLAY와 B3 DEMO 실행에 같은 signal/risk 함수를 적용한다.
+`B3DemoEngine → DemoExecutor → NHBrokerDemo`는 신호/위험 청산을 연결한다.
+실제 브로커 주문 의도는 fsync+원자적 JSON 교체로 저장한다. 기존 SQLite 원장의 범용 부분체결 테스트도 유지한다.
+**Mock 전체 경로는 검증했지만 실제 B3 end-to-end 모의체결은 미검증이다.**
 
 `FLAT → ENTRY_PENDING → PARTIALLY_FILLED / OPEN → EXIT_PENDING → FLAT`.
 UNKNOWN, UNRESOLVED, SYNC_REQUIRED는 별도 상태다.
@@ -238,7 +241,7 @@ MDD는 완료 거래 누적손익 기준으로 표시하며 장중 MDD와 구별
 - CLOB /book HTTP 451, 접근 제한 우회 없음. 시장 선택·확률 수집·실증 검증 미완료.
 - NH 분봉 시각 검증은 관측한 DEMO 피드에 한정. 다계약 체결별 ID, 실계좌 수수료, 취소·보호주문은 미검증.
 - 최초 모의 응답의 성공 코드 `00000` 오분류로 중단: 실제 잔고 1계약을 감지하고 재시작 복구로 청산. 중복 주문 없음.
-- 자동 전략용 SIMULATE/BROKER_DEMO는 BLOCKED. 실제 모의 왕복 검증 범위는 별도 명령에 한정한다.
+- 기존 단독 `--mode SIMULATE/BROKER_DEMO`는 BLOCKED. 실제 단일 왕복 체결은 연결 검증 목적의 별도 명령에서 수행했다.
 - `b3-demo`는 지속 신호/주문/청산을 연결한 후속 경로이며 실제 데이터 조건 충족 전에는 신규 진입하지 않는다.
 - HTTP 451 본문 1026은 Cloudflare의 legal 제한 분류. 구체 국가·법률은 확인되지 않았다.
 - PM 확률 충격만 관측하며 실제 개표 뉴스 도착 시각은 없음.
@@ -276,7 +279,8 @@ python -m week03.src.main polymarket-collect week03/config/market_selection.json
 그 다음 이벤트 전에 `python -m week03.src.main freeze week03/results/experiment_freeze.json`.
 freeze 파일을 사용할 때는 REPLAY에 `--freeze-file`로 전달한다.
 
-전략 자동매매 전에는 PM 시장 고정·확률 이력, 지속적인 모의주문 루프, 체결별 고유 ID, 서버 보호주문 등의 검증이 남아 있다.
+전략 자동매매 전에는 PM 시장 고정·확률 이력과 신규 실행 루프의 실제 B3 모의체결 검증이 남아 있다.
+단일 계약 체결을 사용하며 다계약 체결별 ID와 서버 보호주문은 미검증이다.
 현재 `--mode BROKER_DEMO --enable-demo-orders`만 실행해도 주문은 열리지 않는다.
 
 승인된 연결 검증의 명령은 다음과 같다. **실행 시 모의 주문이 발생한다.**
@@ -300,6 +304,14 @@ python -m week03.src.main shadow-validate --semantics week03/results/election_sh
 
 분봉 증빙 적용 범위·실제/합성 결과·남은 차단 조건은 [자동매매 검증 보고서](AUTOTRADE_VALIDATION.md) 참조.
 
+후속 주문 연동의 명령과 검증 결과는 [B3 연결 보고서](B3_INTEGRATION.md) 참조.
+`b3-demo`는 명시적 모의 활성화, 실제 CLOB 시장 잠금·사전등록 등 조건을 모두 요구하며
+현재 451 환경에서는 새 주문을 보내지 않는다. 합성 전체 경로 검증은 다음 명령으로 재현한다.
+
+```powershell
+python -m week03.tests.replay_b3_integration --output week03/runtime/synthetic_b3_next
+```
+
 ## 16. 테스트·재현
 
 ```powershell
@@ -309,6 +321,7 @@ python -m week03.validate
 
 `validate`는 네트워크를 사용하지 않고 실제 pytest 결과/종료코드를 results/tests_report.json에 저장한다.
 [검증 목록](TEST_MATRIX.md)과 [테스트 결과](results/tests_report.json)를 함께 확인한다.
+최신 B3 주문 연동까지 포함한 전체 결과는 [173개 통과 증빙](results/b3_integration_20261102/tests_report.json)에 있다.
 각 결과 manifest에 commit SHA, 코드 내용 해시, 설정 해시, 원본 입력 해시, 기간·출처·합성 여부를 기록한다.
 코드 커밋 이후 생성한 결과는 별도 증빙 커밋에 보존하므로 manifest의 코드 SHA와 최종 증빙 커밋 SHA가 다를 수 있다.
 
@@ -318,4 +331,5 @@ python -m week03.validate
 해외 모의계좌에서 MES 1계약 주문·체결·청산 및 재시작 복구를 실제 확인했다.
 실제 분봉·호가를 사용한 B3 판단과 데이터 결측·이벤트 구간 밖 진입 차단도 확인했다.
 선거 확률의 추가 예측력과 거래 가능한 수익은 미검증이다.
-공개 CLOB 접근과 지속적인 전략/브로커 연결·보호주문 검증을 완료한 뒤 선거 사건을 탐색적으로 평가한다.
+지속적인 전략/브로커 연결 코드는 구현했다. 공개 CLOB 접근이 정상화되고 실제 B3 모의체결을 검증한 뒤
+선거 사건을 탐색적으로 평가해야 한다. 서버 보호주문은 여전히 미검증이다.
