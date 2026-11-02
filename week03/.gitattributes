@@ -1,4 +1,5 @@
 # B4 audit manifests hash original artifact bytes. Never normalize these captures.
 results/b4_observation_*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 results/b4_local_*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-results/review_dataset_*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Literal resolution text contains whitespace inside multiline CSV fields.
+results/review_dataset_*/** -text -whitespace
