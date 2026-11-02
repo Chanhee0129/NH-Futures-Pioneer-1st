@@ -1,0 +1,31 @@
+{
+  "source": "NH_DEMO_chart-minute",
+  "scope": "OBSERVED_DEMO_1MIN_ONLY",
+  "capture_sha256": "847ee2fb35e0bd91f18ca1e4950396a6c85b8d30b5706166a01d224e78a1842d",
+  "instruments": {
+    "MCL": {
+      "nh_symbol": "MCLZ26",
+      "snapshot_count": 30,
+      "identity_basis": "single-symbol request; blank response sym is not identity confirmation",
+      "minute_transitions": 3,
+      "mutable_current_bars": [
+        "2026-11-02T03:14:00+00:00",
+        "2026-11-02T03:15:00+00:00",
+        "2026-11-02T03:16:00+00:00"
+      ],
+      "stabilized_after_close": [
+        "2026-11-02T03:14:00+00:00",
+        "2026-11-02T03:15:00+00:00"
+      ],
+      "closed_bar_revisions": [],
+      "current_label_mismatches": 7,
+      "outside_clock_tolerance": 5,
+      "status": "NOT_VERIFIED"
+    }
+  },
+  "status": "NOT_VERIFIED",
+  "capture_end": "2026-11-02T03:16:20.592175+00:00",
+  "verified_at": "2026-11-02T03:17:27.714289+00:00",
+  "clock_skew_seconds": 2,
+  "evidence_hash": "83c549d6fdf3e62e34be0c769dddcb9ff330b9320f6922fce964092658e84c6a"
+}

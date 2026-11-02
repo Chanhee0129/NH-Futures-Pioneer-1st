@@ -50,3 +50,10 @@ NH read 및 실제 계좌 주문 차단을 검증한다.
 전송 직전 조회 지연, 응답 유실/중복/모호한 주문, 취소 ACK와 실제 취소 구분, 청산 실패,
 재시작·계정/설정 변경, 손실/횟수 한도, 손절 갭, 미래 관측, 합성/실제 경계가 포함된다.
 최신 결과는 `results/b3_integration_20261102/tests_report.json`, 재생 명령은 `B3_INTEGRATION.md` 참조.
+
+최종 과제는 원자재 MCL이며 최신 결과는 `results/commodity_oil_20261102/tests_report.json`이다.
+기존 173개는 `config/equity_legacy.yaml`을 명시한 회귀 테스트로 유지했다.
+`test_commodity.py`의 22개를 더해 **195 PASS / 0 FAIL / 0 SKIP**.
+MCL 0.01 가격틱·100배 승수·비용·Decimal 손절 경계, 범위 확장 필터, 금/주가지수 비의존,
+잘못된 상품·옛 포지션/시각 증빙·미검증 원유 시각 차단, 주가지수 네트워크 주문 비활성화를 검증한다.
+원유의 Mock B3 연결 재생은 `python -m week03.tests.replay_oil_integration --output NEW_DIRECTORY`다.

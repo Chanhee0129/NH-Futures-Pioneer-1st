@@ -145,6 +145,24 @@ code/config/selection/calendar hash와 코드 commit을 저장한다. 이벤트 
 B0~B3 및 0/1/2틱 추가 슬리피지 × 편도 0/1/2.5 USD 가정 비용으로 36개 비교 행을 만든다.
 실제 MCL 체결 성과는 아직 없다. 기존 MES 왕복 -10.25 USD 등 과거 계정 손익은 원유 전략 성과에 포함하지 않는다.
 
+|실제로 실행한 검증|결과|
+|---|---|
+|전체 테스트|195 PASS / 0 FAIL / 0 SKIP|
+|MCL B0~B3 합성 REPLAY|각 2거래, 비용 0 가정 gross/net -19 USD, FLAT|
+|MCL B3 Mock 실행 연결|주문 4·체결 4·완료 거래 2, gross -19 USD / net -27 USD|
+|Mock 비용 가정|편도 2 USD, 추가 슬리피지 0틱|
+|실제 MCL 실행 사전검사|11/2 12:24:48~12:24:56 KST, 차단 정상 확인|
+|실제 원유 주문/체결|0 / 0, 종료 보유 0·미체결 0|
+
+합성 비교에서 네 전략이 같은 손실을 기록한 것은 필터 효과의 증거가 아니다.
+실제 명령은 CLOB 451·시장 미고정·분봉 시각 미검증으로 초기 검사에서 끝났으며 정상 자동매매를 완료했다고 표시하지 않는다.
+[통합 판정](results/commodity_oil_20261102/validation_summary.json),
+[실제 조회 검증](results/commodity_oil_20261102/read_validation.json),
+[원유 시각 검사](results/commodity_oil_20261102/bar_semantics.json),
+[실제 실행 manifest](results/commodity_oil_20261102/live/run_manifest.json),
+[합성 실행](results/commodity_oil_20261102/mock/synthetic_run_manifest.json),
+[합성 그래프](results/commodity_oil_20261102/replay/synthetic_diagnostics.png)를 구분해 확인한다.
+
 ## 13. 거래비용과 손익
 
 `gross = (exit-entry) * side * 100 * quantity`, 0.01 가격 변동은 1 USD다.
@@ -191,6 +209,7 @@ python -m pytest week03/tests -q
 기존 주가지수 안전성 테스트는 명시적 legacy 설정으로 유지하고 원유 전용 테스트를 추가했다.
 기본 상품·승수·틱·비용·B3 급변 필터, 원유 Mock 진입/청산, 잘못된 종목/상태/시각 증빙 차단을 확인한다.
 최신 실제 실행 테스트 개수와 결과는 `results/commodity_oil_20261102/tests_report.json`을 따른다.
+현재 **195개 통과**이며 기존 173개 + 원유 전용 22개다.
 합성 데이터의 정상 거래 경로와 실제 API 조회·차단 결과를 구분한다.
 
 ## 17. 판단
