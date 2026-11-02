@@ -1,0 +1,56 @@
+schema_version: 1
+mode: REPLAY
+political:
+  policy: P1
+  hypothesis: H+
+  window_minutes: 15
+  research_windows_minutes: [5, 15, 30, 60]
+  epsilon: 0.000001
+  positive_threshold: 0.12
+  negative_threshold: 0.12
+  upper_level: 0.75
+  lower_level: 0.50
+  hysteresis: 0.02
+  senate_weight: 1.0
+  house_weight: 0.5
+  p3_base: P1
+  minimum_observations: 3
+  history_tolerance_seconds: 30
+  maximum_gap_seconds: 90
+  exit_on_signal_decay: false
+  selection_file: null
+  experiment_version: PECO-v1
+  threshold_status: INITIAL_UNVALIDATED_NOT_OOS
+risk:
+  quantity: 1
+  max_position: 1
+  max_daily_entries: 2
+  max_planned_loss_usd: 25
+  daily_loss_usd: 50
+  holding_seconds: 3600
+  fixed_stop_ticks: 15
+  take_profit_multiple: 1000000
+costs:
+  research_commission_per_side_usd: 1.0
+  research_slippage_ticks_per_side: 1
+  cost_status: ASSUMPTIONS_NOT_BROKER_VERIFIED
+llm:
+  enabled: false
+  provider: disabled
+  prompt_version: PECO-semantic-v1
+  ttl_seconds: 3600
+  max_document_age_seconds: 604800
+  retries: 1
+  capabilities_verified: false
+  structured_output: false
+  temperature_supported: false
+  input_usd_per_million: null
+  output_usd_per_million: null
+research_peco:
+  horizons_minutes: [15, 30, 60, 1440]
+  minimum_rows: 100
+  minimum_independent_events: 5
+  granger_lags: [1, 2, 3, 4, 5]
+  placebo_delays_minutes: [15, 60]
+  threshold_sensitivity: [0.08, 0.12, 0.20]
+  evaluation_status: EXPLORATORY_NOT_OOS

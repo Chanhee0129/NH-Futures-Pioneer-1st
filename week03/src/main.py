@@ -17,7 +17,7 @@ from .execution.ledger import ExecutionError
 from .instruments import trade_symbol
 
 def parser():
-    p=argparse.ArgumentParser(description="EIST: default offline replay, never real-account orders")
+    p=argparse.ArgumentParser(description="PECO: political-only default offline replay; legacy EIST commands preserved")
     p.add_argument("--mode",choices=["REPLAY","SIMULATE","BROKER_DEMO"],default="REPLAY")
     p.add_argument("--config",type=Path,default=ROOT/"config/strategy.yaml")
     p.add_argument("--data",type=Path)
@@ -25,6 +25,9 @@ def parser():
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
+    from .political_cli import register
+    register(sub)
+    sub.add_parser("legacy-replay", help="Explicit legacy EIST B0-B3 reproduction")
     f=sub.add_parser('build-review-set', help='Capture public market definitions and blank human-review forms; no LLM or orders')
     f.add_argument('--output', type=Path, required=True)
     f.add_argument('--sampling', type=Path, default=ROOT/'config/review_dataset.yaml')
@@ -91,6 +94,11 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command and args.command.startswith("political-"):
+            from .political_cli import run
+            return run(args)
+        if args.command is None and args.data is None and args.mode == "REPLAY":
+            return main(["political-replay", "--synthetic"])
         if args.command in ('build-review-set', 'audit-review-set'):
             if args.enable_demo_orders or args.mode != 'REPLAY':
                 raise ValueError('review_dataset_has_no_order_mode')

@@ -2,6 +2,11 @@
 
 NH선물 REST API Pioneer 1기 프로젝트
 
+**3주차 현재 전략: [PECO — 정치적 기대 기반 원유 거래](week03/README.md).**
+상원 단계별 기준확률 대비 ±5%p의 S1 전략이며, LLM은 주문 권한 없는 S2 Shadow다.
+Polymarket CLOB은 BLOCKED이며 실제 MCL 전략 체결·수익성은 미검증이다.
+기존 EIST-OIL은 [Legacy 보고서](week03/LEGACY_EIST_README.md)와 코드로 보존했다.
+
 - 팀원: 조찬희, 지현준
 - 팀 노션: [프로젝트 기록](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)
 

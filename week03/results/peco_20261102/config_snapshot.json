@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "mode": "REPLAY",
+  "event": {
+    "start": "2026-11-03T08:15:00+09:00",
+    "end": "2026-11-05T23:30:00+09:00",
+    "reopen_blackout_minutes": 15,
+    "calendar": "events.csv"
+  },
+  "research": {
+    "train_end": "2026-11-03",
+    "test_start": "2026-11-04",
+    "shock_seconds": 300,
+    "shock_threshold": 0.03,
+    "shock_asof_tolerance_seconds": 30,
+    "breakout_bars": 10,
+    "horizons_minutes": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "confirmation_mode": "range_expansion",
+    "max_signal_tr_atr": 2.0
+  },
+  "quality": {
+    "probability_max_age_seconds": 30,
+    "probability_max_spread": 0.04,
+    "quote_max_age_seconds": 5,
+    "quote_max_spread_ticks": 4,
+    "bar_max_age_seconds": 65,
+    "cross_market_skew_seconds": 5,
+    "clock_skew_seconds": 2,
+    "atr_max_points": 0.5
+  },
+  "risk": {
+    "quantity": 1,
+    "max_position": 1,
+    "max_daily_entries": 2,
+    "max_planned_loss_usd": 25,
+    "daily_loss_usd": 50,
+    "holding_seconds": 14400,
+    "atr_period": 14,
+    "atr_multiple": 0.75,
+    "stop_min_ticks": 8,
+    "stop_max_ticks": 20,
+    "take_profit_multiple": 1000000,
+    "entry_timeout_seconds": 10,
+    "fixed_stop_ticks": 15
+  },
+  "costs": {
+    "commission_per_side_usd": null,
+    "other_verified_fees_per_side_usd": null,
+    "assumed_commission_scenarios_per_side_usd": [
+      0,
+      1,
+      2.5
+    ],
+    "slippage_ticks_per_side": [
+      0,
+      1,
+      2
+    ],
+    "research_commission_per_side_usd": 1.0,
+    "research_slippage_ticks_per_side": 1,
+    "cost_status": "ASSUMPTIONS_NOT_BROKER_VERIFIED"
+  },
+  "instruments": {
+    "MGC": {
+      "cme_symbol": "MGCZ26",
+      "nh_symbol": "MGCZ26",
+      "exchange": "COMEX",
+      "nh_exchange": "FCME",
+      "nh_product_group": "FG4",
+      "currency": "USD",
+      "contract_month": "2026-12",
+      "multiplier": 10,
+      "tick": 0.1,
+      "tick_value": 1,
+      "nh_status": "PUBLIC_MASTER_OBSERVED",
+      "mapping_evidence": "results/commodity_oil_20261102/master_evidence.json",
+      "role": "SPECIFICATION_COMPARISON_ONLY_NO_ORDERS_OR_SIGNAL"
+    },
+    "MCL": {
+      "cme_symbol": "MCLZ26",
+      "nh_symbol": "MCLZ26",
+      "exchange": "NYMEX",
+      "nh_exchange": "FCME",
+      "nh_product_group": "FG6",
+      "currency": "USD",
+      "contract_month": "2026-12",
+      "multiplier": 100,
+      "tick": 0.01,
+      "tick_value": 1,
+      "nh_status": "PUBLIC_MASTER_AND_DEMO_READ_OBSERVED_ORDERS_NOT_VERIFIED",
+      "mapping_evidence": "results/commodity_oil_20261102/master_evidence.json"
+    }
+  },
+  "polymarket": {
+    "selection_file": null,
+    "selection_status": "NOT VERIFIED"
+  },
+  "nh": {
+    "status": "READ_ONLY_MCL_OBSERVED_ORDERS_NOT_VERIFIED",
+    "reason": "MCL mapping and read-only DEMO observations; no MCL broker fills yet",
+    "broker_demo_enabled": false
+  },
+  "universe": {
+    "asset_class": "commodities",
+    "trade": "MCL",
+    "confirmation": null,
+    "strategy_revision": "PECO-EVENT-v2",
+    "legacy_equity_orders_disabled": true
+  },
+  "_calendar_sha256": "1093bdc5cc8e2f78af258475cf631445df44ab390308ef9809b146f5c5baa8c3",
+  "political": {
+    "policy": "S1",
+    "hypothesis": "H+",
+    "exit_on_signal_decay": false,
+    "selection_file": null,
+    "experiment_version": "PECO-EVENT-v2",
+    "threshold_status": "INITIAL_UNVALIDATED_NOT_OOS",
+    "probability_threshold": 0.05,
+    "rearm_threshold": 0.03,
+    "cooldown_seconds": 1800,
+    "reference_file": null
+  },
+  "phases": [
+    {
+      "id": "pre_election",
+      "start": "2026-11-03T08:15:00+09:00",
+      "entry_end": "2026-11-03T19:25:00+09:00",
+      "flatten_at": "2026-11-03T23:25:00+09:00",
+      "end": "2026-11-03T23:30:00+09:00",
+      "reference_at": "2026-11-02T18:00:00+09:00",
+      "reference_tolerance_seconds": 30
+    },
+    {
+      "id": "election",
+      "start": "2026-11-04T08:15:00+09:00",
+      "entry_end": "2026-11-04T19:25:00+09:00",
+      "flatten_at": "2026-11-04T23:25:00+09:00",
+      "end": "2026-11-04T23:30:00+09:00",
+      "reference_at": "2026-11-03T23:00:00+09:00",
+      "reference_tolerance_seconds": 30
+    },
+    {
+      "id": "post_election",
+      "start": "2026-11-05T08:15:00+09:00",
+      "entry_end": "2026-11-05T19:25:00+09:00",
+      "flatten_at": "2026-11-05T23:25:00+09:00",
+      "end": "2026-11-05T23:30:00+09:00",
+      "reference_at": "2026-11-04T23:00:00+09:00",
+      "reference_tolerance_seconds": 30
+    }
+  ],
+  "llm": {
+    "enabled": false,
+    "provider": "disabled",
+    "prompt_version": "PECO-event-shadow-v2",
+    "ttl_seconds": 3600,
+    "max_document_age_seconds": 604800,
+    "retries": 1,
+    "capabilities_verified": false,
+    "structured_output": false,
+    "temperature_supported": false,
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "execution_authority": "SHADOW_ONLY"
+  },
+  "legacy_entry_enabled": false,
+  "_political_selections": {
+    "senate": {
+      "role": "senate",
+      "event_id": "32224",
+      "market_id": "562793",
+      "token_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "outcome": "Yes",
+      "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+      "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+      "condition_id": "0x307a1ed89d60b61002dd5bbf00e1408c5ed2ab3fcdb056191ca7ef9bc34d38f3",
+      "active": true,
+      "closed": false,
+      "accepting_orders": true,
+      "volume": "8049799.873284999",
+      "liquidity": "2080208.6291",
+      "status": "METADATA_VERIFIED_NOT_LIVE_QUOTE",
+      "source": "https://gamma-api.polymarket.com/markets",
+      "selected_at": "2026-11-02T08:37:16.905417+00:00",
+      "selection_hash": "141970ef42d9d6e46b207ef3f6231043a8d7b4096e42439b654b3d6398d89fee"
+    },
+    "house": {
+      "role": "house",
+      "event_id": "32225",
+      "market_id": "562802",
+      "token_id": "83247781037352156539108067944461291821683755894607244160607042790356561625563",
+      "outcome": "Yes",
+      "question": "Will the Democratic Party control the House after the 2026 Midterm elections?",
+      "resolution_criteria": "This market will resolve according to the party that wins control of the United States House of Representatives in the 2026 United States midterm election.\n\nA party wins control of the United States House of Representatives if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the chamber will be deemed controlled by the party with which the first elected Speaker of the House of the Congress that convenes after the 2026 midterm election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll House elections in the 2026 United States midterm election that elect voting members and determine representation in the upcoming 120th Congress are included. Where a seat is decided by a runoff, the runoff result will determine attribution of that seat.\n\nSeats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nHouse members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the House elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+      "condition_id": "0xd5d9fc47718bd553592d126b1fa5e87183d27f3936975b0c04cc0f2dec1f1bb4",
+      "active": true,
+      "closed": false,
+      "accepting_orders": true,
+      "volume": "21083481.379708",
+      "liquidity": "8195863.1426",
+      "status": "METADATA_VERIFIED_NOT_LIVE_QUOTE",
+      "source": "https://gamma-api.polymarket.com/markets",
+      "selected_at": "2026-11-02T08:37:17.477009+00:00",
+      "selection_hash": "c9dc811c79c42225150279d2a37daa9e229b87740b198ca55c22fed7c3d22119"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+schema_version: 1
+mode: REPLAY
+political:
+  policy: S1
+  hypothesis: H+
+  exit_on_signal_decay: false
+  selection_file: null
+  experiment_version: PECO-EVENT-v2
+  threshold_status: INITIAL_UNVALIDATED_NOT_OOS
+  probability_threshold: 0.05
+  rearm_threshold: 0.03
+  cooldown_seconds: 1800
+  reference_file: null
+event:
+  start: '2026-11-03T08:15:00+09:00'
+  end: '2026-11-05T23:30:00+09:00'
+phases:
+  - id: pre_election
+    start: '2026-11-03T08:15:00+09:00'
+    entry_end: '2026-11-03T19:25:00+09:00'
+    flatten_at: '2026-11-03T23:25:00+09:00'
+    end: '2026-11-03T23:30:00+09:00'
+    reference_at: '2026-11-02T18:00:00+09:00'
+    reference_tolerance_seconds: 30
+  - id: election
+    start: '2026-11-04T08:15:00+09:00'
+    entry_end: '2026-11-04T19:25:00+09:00'
+    flatten_at: '2026-11-04T23:25:00+09:00'
+    end: '2026-11-04T23:30:00+09:00'
+    reference_at: '2026-11-03T23:00:00+09:00'
+    reference_tolerance_seconds: 30
+  - id: post_election
+    start: '2026-11-05T08:15:00+09:00'
+    entry_end: '2026-11-05T19:25:00+09:00'
+    flatten_at: '2026-11-05T23:25:00+09:00'
+    end: '2026-11-05T23:30:00+09:00'
+    reference_at: '2026-11-04T23:00:00+09:00'
+    reference_tolerance_seconds: 30
+risk:
+  quantity: 1
+  max_position: 1
+  max_daily_entries: 2
+  max_planned_loss_usd: 25
+  daily_loss_usd: 50
+  holding_seconds: 14400
+  fixed_stop_ticks: 15
+  take_profit_multiple: 1000000
+costs:
+  research_commission_per_side_usd: 1.0
+  research_slippage_ticks_per_side: 1
+  cost_status: ASSUMPTIONS_NOT_BROKER_VERIFIED
+llm:
+  enabled: false
+  provider: disabled
+  prompt_version: PECO-event-shadow-v2
+  ttl_seconds: 3600
+  max_document_age_seconds: 604800
+  retries: 1
+  capabilities_verified: false
+  structured_output: false
+  temperature_supported: false
+  input_usd_per_million: null
+  output_usd_per_million: null
+  execution_authority: SHADOW_ONLY

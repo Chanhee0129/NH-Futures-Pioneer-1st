@@ -1,0 +1,22 @@
+{
+  "data_verification": "PARTIAL",
+  "execution_verification": "BLOCKED_NO_ACTUAL_MCL_FILLS",
+  "actual_mcl_order_intents": 0,
+  "actual_mcl_fills": 0,
+  "reference_status": {
+    "pre_election": "NO_VALID_SIGNAL:reference_capture_missed",
+    "election": "AWAITING_SCHEDULED_CAPTURE",
+    "post_election": "AWAITING_SCHEDULED_CAPTURE"
+  },
+  "signal_block_reasons": {
+    "NO_VALID_SIGNAL:outside_phase": 1
+  },
+  "research_implementation": "PASS",
+  "blockers": [
+    "CLOB_HTTP_451",
+    "PRE_REFERENCE_WINDOW_MISSED",
+    "NH_BAR_CLOCK_NOT_VERIFIED"
+  ],
+  "future_event_results": "NOT_YET_OBSERVED",
+  "latest_tests": "submission_validation/test_report.json"
+}

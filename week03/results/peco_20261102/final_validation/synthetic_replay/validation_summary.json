@@ -1,0 +1,15 @@
+{
+  "research_implementation": "PASS_SYNTHETIC_E2E",
+  "data_verification": "NOT_ASSERTED_BY_REPLAY",
+  "execution_verification": "NO_BROKER_ORDERS",
+  "quality": {
+    "accepted": 3264
+  },
+  "blocking_reasons": {
+    "no_political_signal": 798,
+    "existing_position_or_pending": 695,
+    "political_episode_consumed": 492,
+    "post_exit_cooldown": 180,
+    "daily_entry_limit": 427
+  }
+}

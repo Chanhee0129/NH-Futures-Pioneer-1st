@@ -1,0 +1,26 @@
+{
+  "decisions": {
+    "ALLOW": 9,
+    "VETO": 0,
+    "ABSTAIN": 0
+  },
+  "blocked_loss_usd": 0,
+  "missed_profit_usd": 0,
+  "baseline_trades_matched": 0,
+  "not_executed_allow_signal_ids": [],
+  "allow_blocked_by_independent_risk": {
+    "e4a7948609f0df415208b87be9026a9f17cab31ed44343bed868166eff72c725": [
+      "daily_entry_limit"
+    ],
+    "04c2523621ae9b577a514f8e366c088342dfb8a349a12e21c7e55bcd19cb2254": [
+      "daily_entry_limit"
+    ],
+    "c454687a85e80cdf3d6f08af56246843c8c874f9303925fc7454bc2893caca45": [
+      "daily_entry_limit"
+    ]
+  },
+  "s2_executable_pnl_status": "ESTIMATED_FROM_NEXT_VALID_QUOTES",
+  "s2_net_pnl_usd": -41.0,
+  "s2_fill_source": "COUNTERFACTUAL_LOCAL_SIMULATION",
+  "interpretation": "Veto attribution uses matched S1 trades; delayed ALLOW uses later quotes and independent risk limits."
+}

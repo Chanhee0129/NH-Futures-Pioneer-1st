@@ -1,0 +1,29 @@
+{
+  "command": [
+    "D:\\python310\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "week02/tests",
+    "week03/tests",
+    "--basetemp=D:\\PycharmProjects\\nhrestapipionner\\data\\llm_risk\\worktrees\\peco\\week03\\runtime\\validation_a63521b3d75b4f9aacf3ca3d8d81b153\\pytest",
+    "--tb=short",
+    "--junitxml=D:\\PycharmProjects\\nhrestapipionner\\data\\llm_risk\\worktrees\\peco\\week03\\results\\peco_validation_20261102\\junit.xml"
+  ],
+  "exit_code": 0,
+  "pass": 563,
+  "fail": 0,
+  "skip": 1,
+  "subtests_passed": 105,
+  "run_at": "2026-11-02T09:05:43.512005+00:00",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "dependencies": {
+    "pytest": "9.1.1",
+    "PyYAML": "6.0.3",
+    "numpy": "1.26.4",
+    "statsmodels": "0.14.5",
+    "matplotlib": "3.10.8",
+    "jsonschema": "4.26.0"
+  },
+  "temp_policy": "All pytest and tempfile temporary files under ignored week03/runtime"
+}

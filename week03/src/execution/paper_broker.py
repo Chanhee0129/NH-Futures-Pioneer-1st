@@ -12,7 +12,7 @@ def dec(value):
     return Decimal(str(value))
 
 class PaperBroker:
-    def __init__(self,config,variant,*,slippage_ticks=0,commission=0):
+    def __init__(self,config,variant,*,slippage_ticks=0,commission=0,decision_fn=None):
         self.config,self.variant=config,variant
         self.spec=trade_spec(config)
         self.slippage_ticks,self.commission=slippage_ticks,commission
@@ -26,6 +26,7 @@ class PaperBroker:
         self.daily_entries={}
         self.daily_pnl={}
         self.exit_signal=None
+        self.decision_fn=decision_fn or (lambda store, at, variant: decision(store, at, variant))
 
     def day(self,now):
         return stamp(now).astimezone(KST).date().isoformat()
@@ -92,9 +93,11 @@ class PaperBroker:
             if now<=submitted or stamp(q["observed_at"])<submitted:
                 return
             # Re-evaluate all entry gates at the next executable quote.
-            fresh=decision(store,now,self.variant)
+            fresh=self.decision_fn(store,now,self.variant)
             self.pending_signal=None
             reason=self.guard(now)
+            if s.get("source") == "POLITICAL_PROBABILITY_ONLY" and fresh["signal_id"] != s["signal_id"]:
+                reason = reason or "political_candidate_changed"
             if reason or not fresh["valid"] or fresh["direction"]!=s["direction"]:
                 self.rejections.append({"signal_id":s["signal_id"],"at":iso(now),
                                         "reason":reason or fresh["reason"] or "direction_changed"})
@@ -113,6 +116,8 @@ class PaperBroker:
                  "stop_ticks":s["stop_ticks"],
                  "take_ticks":math.ceil(s["stop_ticks"]*self.config["risk"]["take_profit_multiple"]),
                  "decision_timestamp":s["decision_timestamp"],"shock_5m":s.get("shock_5m")}
+            if s.get("source") == "POLITICAL_PROBABILITY_ONLY":
+                self.open_trade["political_candidate"] = dict(s)
 
     def _exit(self,q,now,reason):
         t=self.open_trade

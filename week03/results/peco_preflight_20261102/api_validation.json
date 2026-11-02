@@ -1,0 +1,36 @@
+{
+  "strategy": "PECO",
+  "orders_enabled": false,
+  "actual_mcl_fills": 0,
+  "checked_at": "2026-11-02T08:37:36.980542+00:00",
+  "polymarket": {
+    "senate": {
+      "status": "BLOCKED",
+      "reason": "public_http_451:clob.polymarket.com/book"
+    },
+    "house": {
+      "status": "BLOCKED",
+      "reason": "public_http_451:clob.polymarket.com/book"
+    }
+  },
+  "nh": {
+    "status": "QUOTE_VERIFIED",
+    "master": {
+      "symbol": "MCLZ26",
+      "contract_month": "2026-12",
+      "tick": 0.01,
+      "tick_value": 1,
+      "status": "VERIFIED_CURRENT_PUBLIC_MASTER"
+    },
+    "account_status": "VERIFIED",
+    "errors": [
+      "bar_clock_not_verified"
+    ],
+    "expiry": "BLOCKED_EXPIRY_SCHEMA_NOT_VERIFIED",
+    "actual_mcl_fill": "NOT_VERIFIED"
+  },
+  "freeze": "full_experiment_freeze_missing",
+  "blocking_reasons": [],
+  "live_data_status": "BLOCKED",
+  "execution_ready": false
+}
