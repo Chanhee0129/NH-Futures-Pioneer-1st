@@ -1,0 +1,41 @@
+{
+  "judgment": "PASS_OBSERVATION_IMPLEMENTATION_PARTIAL_STRATEGY_VALIDATION",
+  "source_commit": "dda466d62ed7dc1fb23bcf821f012e052a4ce0f3",
+  "source_code_sha256": "b96e45ac6429d7467a4de628e8baec90be26e0799716b55b63aa333d0e214548",
+  "actual_data": "REAL_GAMMA_METADATA_AND_NH_DEMO_MARKET_OBSERVATIONS",
+  "actual_llm": "codex_exec/gpt-6-astra",
+  "final_run_llm_calls": 3,
+  "development_attempt_llm_calls": 3,
+  "total_llm_calls_during_implementation": 6,
+  "development_attempt_published": false,
+  "development_attempt_note": "Private exploratory run before final source commit; not OOS performance.",
+  "transport_audit_counts": {
+    "token": 1,
+    "market-operations": 2,
+    "chart-minute": 12,
+    "bid-price": 12
+  },
+  "orders": 0,
+  "fills": 0,
+  "audit_replay": {
+    "status": "PASS",
+    "assessments_replayed": 12,
+    "llm_calls": 0,
+    "broker_orders_sent": 0,
+    "scope": "SAVED_B3_TO_B4_GATE_ONLY_NOT_FULL_BACKTEST"
+  },
+  "tests": {
+    "tests": 228,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 228,
+    "command": "python -m pytest week03/tests -q --junitxml=week03/runtime/b4_validation/tests_final.xml",
+    "tested_code_sha256": "b96e45ac6429d7467a4de628e8baec90be26e0799716b55b63aa333d0e214548",
+    "code_commit": "dda466d62ed7dc1fb23bcf821f012e052a4ce0f3",
+    "elapsed_seconds": 9.608,
+    "unit_test_data": "SYNTHETIC_AND_MOCK_TRANSPORTS_ONLY_NO_NETWORK"
+  },
+  "alpha": "NOT_VERIFIED",
+  "pnl": null
+}
