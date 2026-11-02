@@ -1,0 +1,42 @@
+{
+  "mode": "LOCAL_SEMANTIC_EVALUATION",
+  "data_kind": "REAL_SAVED_METADATA",
+  "inference_kind": "REAL_LLM",
+  "started_at": "2026-11-02T05:59:39.342328+00:00",
+  "ended_at": "2026-11-02T06:00:23.051943+00:00",
+  "commit_sha": "dbee95bf51c60c4b7c5f26a3f95a46401b5314eb",
+  "working_tree_dirty": true,
+  "code_sha256": "d1e600acdfceed756ec3fa836bd995dd7b49ea87800a7a53a27f11f4e8519ee3",
+  "b4_policy_hash": "f44eb2149f82debe00e0cb374fc5013290a0ebdd5f44fc57b39262652fad1122",
+  "model": "qwen3:8b-q4_K_M",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "source_manifest_sha256": "4d4baf0c2cf55febbd8d0d68e4f8b5af71f663ced7852b97142790bfc37459a1",
+  "reference_models": [
+    "gpt-6-astra"
+  ],
+  "source_cases": 3,
+  "counts": {
+    "cache_hits": 0,
+    "inference_attempts": 3,
+    "responses_OK": 3,
+    "comparable_pairs": 3,
+    "decision_agreements": 1
+  },
+  "status": "PASS",
+  "mean_new_inference_latency_ms": 14546.333333333334,
+  "api_cost_usd": 0,
+  "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+  "cloud_calls": 0,
+  "broker_orders_sent": 0,
+  "empirical_performance": "NOT_VERIFIED",
+  "reference_is_ground_truth": false,
+  "daily_budget_timezone": "Asia/Seoul",
+  "files_sha256": {
+    "annotation_events.jsonl": "bef9c9b36d4a2ee2f971fa48322e41fd2bb45060c02b50d1cad314a47315e17d",
+    "human_review.csv": "e1586caab3b01a9d41053570b4e50e286826d2544e91b4cc90c65ec208283e63",
+    "llm_judgments.jsonl": "f5e2c38fbf8b694b6991907e5002db415b554ea2afde5366bd87998eaa9fad5b",
+    "model_comparison.csv": "d1a9ef3e4496f4e1ce8b6cb455239f71e387d46edcea5cebebbea14e342a412c",
+    "policy_snapshot.json": "881d5b8e2b618a756bfd553a286c759c33020e234b5ad277cf5fcb83e87a2b04",
+    "validation_report.md": "4a5b19d273946707e5b9f592d3985adef3f04ece0af3a0bbc8505eb43f37253e"
+  }
+}

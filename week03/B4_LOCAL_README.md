@@ -79,6 +79,18 @@ human_review.csv에는 모델 답을 넣지 않고 사람이 검토할 설명과
 
 ## 실행한 검증
 
+[검증 요약](results/b4_local_20261102/validation_summary.json),
+[실제 입력·응답](results/b4_local_20261102/inference/llm_judgments.jsonl),
+[모델 비교](results/b4_local_20261102/inference/model_comparison.csv),
+[사람 검토 양식](results/b4_local_20261102/inference/human_review.csv)을 보존했다.
+
+최초 실제 추론은 개발 중 미커밋 코드에서 실행했으며 원래 manifest의 dirty 표시와
+코드 해시를 보존했다. 최종 커밋 0f88550658da35eb21d9ac13f1da708421b08d82의 검증은
+서버를 종료한 상태에서 기존 판단을 재사용했다. 이 재사용을 새 모델 추론이라고 표시하지 않는다.
+
+    python -m week03.src.main b4-local-audit week03/results/b4_local_20261102/inference
+    python -m week03.src.main b4-local-audit week03/results/b4_local_20261102/cache_replay
+
 전체 week03 테스트 **259 PASS / 0 FAIL / 0 ERROR / 0 SKIP**다. 신규 로컬 테스트는 31개다.
 최초 기본 Windows sandbox 임시 폴더에서는 기존 주문 상태 파일의 os.replace가
 PermissionError를 일으켜 257개 중 49개가 실패했다. 49개 모두 해당 권한 오류였다.

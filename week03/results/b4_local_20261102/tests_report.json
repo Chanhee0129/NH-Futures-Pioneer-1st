@@ -1,0 +1,18 @@
+{
+  "tests": 259,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 11.28,
+  "timestamp": "2026-11-02T15:07:18.880589+09:00",
+  "command": "python -m pytest week03/tests -q --tb=short --basetemp=week03/runtime/b4_local/pytest_workspace_02 --junitxml=week03/runtime/b4_local/tests_final.xml",
+  "new_local_tests": 31,
+  "initial_sandbox_attempt": {
+    "tests": 257,
+    "passed": 208,
+    "failed": 49,
+    "failure_type": "PermissionError in existing atomic os.replace under sandbox default temporary directory",
+    "resolution": "Use a fresh workspace-local --basetemp; existing order code unchanged"
+  },
+  "code_sha256": "7f10b1001a80c5b0babfbe04a4e2f1b8bb61b75d5896eba84c8a31bfc5cecea6"
+}

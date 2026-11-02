@@ -1,0 +1,62 @@
+{
+  "overall": "PARTIAL_RESEARCH_READINESS",
+  "local_infrastructure": "VERIFIED",
+  "semantic_quality": "NOT_VERIFIED_REVIEW_REQUIRED",
+  "actual_local_inferences": 3,
+  "actual_cloud_calls": 0,
+  "cache_hits_after_server_stopped": 3,
+  "broker_orders": 0,
+  "actual_metadata_cases": 3,
+  "same_decision_as_reference": 1,
+  "reference_is_ground_truth": false,
+  "api_cost_usd": 0,
+  "electricity_hardware_cost": "NOT_MEASURED",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "runtime_version": "0.40.13",
+  "runtime_release_sha256": "7afa38624fa62ee5d8293422d0ab084c1bb4603134c7f4dafce11a033b57cc19",
+  "runtime_lifecycle": "START_STOP_RESTART_VERIFIED_FINAL_STOPPED",
+  "inference_source_state": "Initial development tree was dirty; original manifest and code hash preserved. Final committed-code validation reused original judgments without new model calls.",
+  "cache_replay_commit": "0f88550658da35eb21d9ac13f1da708421b08d82",
+  "remaining_blockers": [
+    "SEMANTIC_REVERSE_DIRECTION_ERROR_IN_OIL_PRICE_MARKET",
+    "ONLY_THREE_CASES_NO_BLIND_HUMAN_LABELS",
+    "POLYMARKET_CLOB_451_NOT_RESOLVED",
+    "MCL_BAR_CLOCK_NOT_VERIFIED",
+    "NO_B4_OOS_PNL_COMPARISON"
+  ],
+  "tests": {
+    "tests": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 11.28,
+    "timestamp": "2026-11-02T15:07:18.880589+09:00",
+    "command": "python -m pytest week03/tests -q --tb=short --basetemp=week03/runtime/b4_local/pytest_workspace_02 --junitxml=week03/runtime/b4_local/tests_final.xml",
+    "new_local_tests": 31,
+    "initial_sandbox_attempt": {
+      "tests": 257,
+      "passed": 208,
+      "failed": 49,
+      "failure_type": "PermissionError in existing atomic os.replace under sandbox default temporary directory",
+      "resolution": "Use a fresh workspace-local --basetemp; existing order code unchanged"
+    },
+    "code_sha256": "7f10b1001a80c5b0babfbe04a4e2f1b8bb61b75d5896eba84c8a31bfc5cecea6"
+  },
+  "files_sha256": {
+    "tests_report.json": "4ec02f75fd517baa32170aba68f2c56c1d2aec412d8e281121c638e555d25c27",
+    "cache_replay/annotation_events.jsonl": "f009ab8d68bab019178c1255967cbf1b89e7f96494d69d7c50edf88cb572de96",
+    "cache_replay/human_review.csv": "e1586caab3b01a9d41053570b4e50e286826d2544e91b4cc90c65ec208283e63",
+    "cache_replay/llm_judgments.jsonl": "f5e2c38fbf8b694b6991907e5002db415b554ea2afde5366bd87998eaa9fad5b",
+    "cache_replay/model_comparison.csv": "4b80327ebd063c394d115738853118e78ac52fe478fb65f4cc7f51d71a5c5f7a",
+    "cache_replay/policy_snapshot.json": "881d5b8e2b618a756bfd553a286c759c33020e234b5ad277cf5fcb83e87a2b04",
+    "cache_replay/run_manifest.json": "0f4877e613485a4c0b890c6fc9b15c6ffd015392c369d06faf413acb9fa68f38",
+    "cache_replay/validation_report.md": "fb2da3a3b78e2b270370f1fa9c3594b863e3aee69f41c56b12c057dfd4b029dc",
+    "inference/annotation_events.jsonl": "bef9c9b36d4a2ee2f971fa48322e41fd2bb45060c02b50d1cad314a47315e17d",
+    "inference/human_review.csv": "e1586caab3b01a9d41053570b4e50e286826d2544e91b4cc90c65ec208283e63",
+    "inference/llm_judgments.jsonl": "f5e2c38fbf8b694b6991907e5002db415b554ea2afde5366bd87998eaa9fad5b",
+    "inference/model_comparison.csv": "d1a9ef3e4496f4e1ce8b6cb455239f71e387d46edcea5cebebbea14e342a412c",
+    "inference/policy_snapshot.json": "881d5b8e2b618a756bfd553a286c759c33020e234b5ad277cf5fcb83e87a2b04",
+    "inference/run_manifest.json": "7da695d840b8f987bcd7dc260cc9b1cd45b7b0584bd82e69b894f344234f8dbf",
+    "inference/validation_report.md": "4a5b19d273946707e5b9f592d3985adef3f04ece0af3a0bbc8505eb43f37253e"
+  }
+}
