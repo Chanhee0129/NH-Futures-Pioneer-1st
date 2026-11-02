@@ -112,11 +112,11 @@ freeze를 Git 관리 경로에 저장했다면 해당 증빙도 커밋해서 깨
 그 사이 변경은 주문·체결 행의 REAL/SYNTHETIC 출처 표기뿐이며 실제 실행의 원본 manifest는 보존했다.
 합성 체결의 `source`도 `MOCK_OVERSEAS_ORDER_HISTORY`로 기록해 실제 체결로 오인하지 않게 했다.
 
-- [전체 판정·해시](results/b3_integration_20261102/validation_summary.json)
-- [HTTP 진단·CF-Ray](results/b3_integration_20261102/polymarket_diagnostic.json)
-- [실제 B3 명령 실행](results/b3_integration_20261102/live/run_manifest.json)
-- [합성 연결 재생](results/b3_integration_20261102/synthetic/synthetic_run_manifest.json)
-- [테스트 결과](results/b3_integration_20261102/tests_report.json)
+- [전체 판정·해시](../results/b3_integration_20261102/validation_summary.json)
+- [HTTP 진단·CF-Ray](../results/b3_integration_20261102/polymarket_diagnostic.json)
+- [실제 B3 명령 실행](../results/b3_integration_20261102/live/run_manifest.json)
+- [합성 연결 재생](../results/b3_integration_20261102/synthetic/synthetic_run_manifest.json)
+- [테스트 결과](../results/b3_integration_20261102/tests_report.json)
 
 신호→NH 모의주문→청산 코드 연결은 구현했다. **실제 확률 충격으로 발생한 B3의 모의계좌 체결은
 아직 미검증**이다. 합성 손익을 실증 성과로 보고하지 않으며, 451이 지속되는 동안 신규 진입을 차단한다.

@@ -83,7 +83,7 @@ python -m week03.src.main demo-roundtrip --enable-demo-orders
 python -m week03.src.main demo-roundtrip --enable-demo-orders --resume
 ```
 
-- 공개 가능한 요약: [results/demo_roundtrip_20261102/](results/demo_roundtrip_20261102/)
+- 공개 가능한 요약: [results/demo_roundtrip_20261102/](../results/demo_roundtrip_20261102)
 - 개인 실행 원장·API 응답: Git에서 제외된 `runtime/mes_demo_roundtrip/`
 - 최초 실행 코드: `97035a52c38d345d2c1250633552ba53b90679ee`
 - 재시작 복구는 성공 코드 수정이 적용된 작업 트리에서 실행했다. 수정 직후 내용 해시를 별도로 보존했다.

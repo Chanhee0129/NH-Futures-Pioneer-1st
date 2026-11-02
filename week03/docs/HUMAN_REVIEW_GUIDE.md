@@ -7,7 +7,7 @@
 event_id가 달라도 연결되어 있을 수 있으므로 사람이 묶음을 확인해야 한다.
 사람이 판단한 라벨은 아직 **0개**다. LLM은 이 평가셋을 판단하지 않았다.
 
-[원본 검토 양식](results/review_dataset_20261102/review_primary.csv)을 복사해 작성한다.
+[원본 검토 양식](../results/review_dataset_20261102/review_primary.csv)을 복사해 작성한다.
 이미 작업용 복사본도 week03/runtime/human_review_work/primary.csv에 준비했다.
 원본 results 파일은 감사용이므로 편집하지 않는다.
 실제 질문과 정산 조건은 영어 원문을 유지했다. 번역·요약 모델을 통과시켜 의미를 바꾸지 않았다.
@@ -93,7 +93,7 @@ related_case_ids를 이용해 같은 경제 사건 묶음이 양쪽에 걸치지
 전체 week03 테스트 273 PASS / 0 FAIL / 0 ERROR / 0 SKIP이며, 이 수집·평가셋 경로의
 신규 테스트는 14개다. 실제 60개 선택은 저장된 선택 풀에서 동일하게 재현됐다.
 이번에 LLM 판단이나 인간 라벨을 자동 생성하지 않았다.
-검증 결과는 [validation_summary.json](results/review_dataset_20261102/validation_summary.json)에 남겼다.
+검증 결과는 [validation_summary.json](../results/review_dataset_20261102/validation_summary.json)에 남겼다.
 
     python -m week03.src.main audit-review-set week03/results/review_dataset_20261102
 

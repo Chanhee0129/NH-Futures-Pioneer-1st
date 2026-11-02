@@ -1,0 +1,199 @@
+{
+  "started_at_utc": "2026-11-02T10:55:57.168978+00:00",
+  "finished_at_utc": "2026-11-02T10:56:08.375087+00:00",
+  "finished_at_kst": "2026-11-02T19:56:08.375087+09:00",
+  "execution_context": "LOCAL_PYTHON_PROCESS",
+  "python_executable": "C:\\Users\\jch16\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "python_version": "3.11.9",
+  "market_id": "562793",
+  "overall": "PARTIAL_DATA_AVAILABLE",
+  "capabilities": {
+    "metadata_received": true,
+    "gamma_display_probability_received": true,
+    "order_book_received": false,
+    "order_book_provider_time_within_limit": false,
+    "history_points_received": false,
+    "history_validation_passed": false
+  },
+  "samples_requested": 3,
+  "samples_recorded": 3,
+  "samples": [
+    {
+      "sample": 1,
+      "gamma_status": "HTTP_JSON_OK",
+      "market": {
+        "id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "outcome": "Yes",
+        "token_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773",
+        "condition_id": "0x307a1ed89d60b61002dd5bbf00e1408c5ed2ab3fcdb056191ca7ef9bc34d38f3",
+        "display_probability": 0.725,
+        "display_best_bid": 0.72,
+        "display_best_ask": 0.73,
+        "market_updated_at": "2026-11-02T10:53:14.182415Z",
+        "version": "v1",
+        "active": true,
+        "closed": false,
+        "accepting_orders": true,
+        "volume24hr_platform_units": 876509.703781,
+        "liquidity_platform_units": "1957286.1505",
+        "timestamp_note": "Gamma updatedAt is market-record time, not verified quote time."
+      },
+      "mapping_source": "THIS_RUN_GAMMA",
+      "book_status": "HTTP_451"
+    },
+    {
+      "sample": 2,
+      "gamma_status": "HTTP_JSON_OK",
+      "market": {
+        "id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "outcome": "Yes",
+        "token_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773",
+        "condition_id": "0x307a1ed89d60b61002dd5bbf00e1408c5ed2ab3fcdb056191ca7ef9bc34d38f3",
+        "display_probability": 0.725,
+        "display_best_bid": 0.72,
+        "display_best_ask": 0.73,
+        "market_updated_at": "2026-11-02T10:53:14.182415Z",
+        "version": "v1",
+        "active": true,
+        "closed": false,
+        "accepting_orders": true,
+        "volume24hr_platform_units": 876509.703781,
+        "liquidity_platform_units": "1957286.1505",
+        "timestamp_note": "Gamma updatedAt is market-record time, not verified quote time."
+      },
+      "mapping_source": "THIS_RUN_GAMMA",
+      "book_status": "SKIPPED_AFTER_HTTP_451"
+    },
+    {
+      "sample": 3,
+      "gamma_status": "HTTP_JSON_OK",
+      "market": {
+        "id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "outcome": "Yes",
+        "token_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773",
+        "condition_id": "0x307a1ed89d60b61002dd5bbf00e1408c5ed2ab3fcdb056191ca7ef9bc34d38f3",
+        "display_probability": 0.725,
+        "display_best_bid": 0.72,
+        "display_best_ask": 0.73,
+        "market_updated_at": "2026-11-02T10:53:14.182415Z",
+        "version": "v1",
+        "active": true,
+        "closed": false,
+        "accepting_orders": true,
+        "volume24hr_platform_units": 876509.703781,
+        "liquidity_platform_units": "1957286.1505",
+        "timestamp_note": "Gamma updatedAt is market-record time, not verified quote time."
+      },
+      "mapping_source": "THIS_RUN_GAMMA",
+      "book_status": "SKIPPED_AFTER_HTTP_451"
+    }
+  ],
+  "history": {
+    "valid": false,
+    "errors": [
+      "SKIPPED_AFTER_HTTP_451"
+    ],
+    "points": 0,
+    "request_status": "SKIPPED_AFTER_HTTP_451",
+    "requested_start_utc": "2026-10-26T10:55:57+00:00",
+    "requested_end_utc": "2026-11-02T10:55:57+00:00"
+  },
+  "requests": [
+    {
+      "name": "sample_01_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:55:57.168978+00:00",
+      "http_status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "date": "Mon, 02 Nov 2026 10:53:26 GMT",
+        "server": "istio-envoy"
+      },
+      "body_sha256": "030480c287791b3a7578b54c5ca6e24ce7a2c591b58f33e225c866b8807cd87f",
+      "status": "HTTP_JSON_OK",
+      "payload_file": "sample_01_gamma.json",
+      "received_at": "2026-11-02T10:55:57.563327+00:00",
+      "elapsed_seconds": 0.406
+    },
+    {
+      "name": "sample_01_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:55:57.563327+00:00",
+      "http_status": 451,
+      "status": "HTTP_451",
+      "received_at": "2026-11-02T10:55:57.613933+00:00",
+      "elapsed_seconds": 0.047
+    },
+    {
+      "name": "history",
+      "url": "https://clob.polymarket.com/prices-history?market=113287701564209339913693347405685749986285999146352375265161592243948562084773&startTs=1793012157&endTs=1793616957&fidelity=1",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:55:57.613933+00:00",
+      "status": "SKIPPED_AFTER_HTTP_451",
+      "http_status": null
+    },
+    {
+      "name": "sample_02_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:56:02.615821+00:00",
+      "http_status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "date": "Mon, 02 Nov 2026 10:53:26 GMT",
+        "server": "istio-envoy"
+      },
+      "body_sha256": "030480c287791b3a7578b54c5ca6e24ce7a2c591b58f33e225c866b8807cd87f",
+      "status": "HTTP_JSON_OK",
+      "payload_file": "sample_02_gamma.json",
+      "received_at": "2026-11-02T10:56:02.963549+00:00",
+      "elapsed_seconds": 0.344
+    },
+    {
+      "name": "sample_02_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:56:02.963549+00:00",
+      "status": "SKIPPED_AFTER_HTTP_451",
+      "http_status": null
+    },
+    {
+      "name": "sample_03_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:56:07.974828+00:00",
+      "http_status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "date": "Mon, 02 Nov 2026 10:53:26 GMT",
+        "server": "istio-envoy"
+      },
+      "body_sha256": "030480c287791b3a7578b54c5ca6e24ce7a2c591b58f33e225c866b8807cd87f",
+      "status": "HTTP_JSON_OK",
+      "payload_file": "sample_03_gamma.json",
+      "received_at": "2026-11-02T10:56:08.375087+00:00",
+      "elapsed_seconds": 0.407
+    },
+    {
+      "name": "sample_03_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:56:08.375087+00:00",
+      "status": "SKIPPED_AFTER_HTTP_451",
+      "http_status": null
+    }
+  ],
+  "interrupted": false,
+  "notes": [
+    "Gamma display prices are received public data; their quote freshness is not established.",
+    "DNS_FAILURE diagnoses this execution context, not a Polymarket legal block.",
+    "Paths skipped after a host failure were not individually tested.",
+    "Price history is not historical bid/ask or historical local availability time.",
+    "This script has no authentication, NH connection, strategy, or order methods."
+  ]
+}

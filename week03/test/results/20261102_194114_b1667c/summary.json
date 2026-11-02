@@ -1,0 +1,127 @@
+{
+  "started_at_utc": "2026-11-02T10:41:14.099357+00:00",
+  "finished_at_utc": "2026-11-02T10:41:24.133756+00:00",
+  "finished_at_kst": "2026-11-02T19:41:24.133756+09:00",
+  "execution_context": "LOCAL_PYTHON_PROCESS",
+  "python_executable": "C:\\Users\\jch16\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "python_version": "3.11.9",
+  "market_id": "562793",
+  "overall": "NO_DATA_OBSERVED",
+  "capabilities": {
+    "metadata_received": false,
+    "gamma_display_probability_received": false,
+    "order_book_received": false,
+    "order_book_provider_time_within_limit": false,
+    "history_points_received": false,
+    "history_validation_passed": false
+  },
+  "samples_requested": 3,
+  "samples_recorded": 3,
+  "samples": [
+    {
+      "sample": 1,
+      "gamma_status": "DNS_FAILURE",
+      "market": null,
+      "mapping_source": "PREVIOUSLY_RECORDED_MAPPING",
+      "book_status": "DNS_FAILURE"
+    },
+    {
+      "sample": 2,
+      "gamma_status": "SKIPPED_AFTER_DNS_FAILURE",
+      "market": null,
+      "mapping_source": "PREVIOUSLY_RECORDED_MAPPING",
+      "book_status": "SKIPPED_AFTER_DNS_FAILURE"
+    },
+    {
+      "sample": 3,
+      "gamma_status": "SKIPPED_AFTER_DNS_FAILURE",
+      "market": null,
+      "mapping_source": "PREVIOUSLY_RECORDED_MAPPING",
+      "book_status": "SKIPPED_AFTER_DNS_FAILURE"
+    }
+  ],
+  "history": {
+    "valid": false,
+    "errors": [
+      "SKIPPED_AFTER_DNS_FAILURE"
+    ],
+    "points": 0,
+    "request_status": "SKIPPED_AFTER_DNS_FAILURE",
+    "requested_start_utc": "2026-10-26T10:41:14+00:00",
+    "requested_end_utc": "2026-11-02T10:41:14+00:00"
+  },
+  "requests": [
+    {
+      "name": "sample_01_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:14.099357+00:00",
+      "status": "DNS_FAILURE",
+      "http_status": null,
+      "error_type": "gaierror",
+      "error_code": 11001,
+      "received_at": "2026-11-02T10:41:14.121289+00:00",
+      "elapsed_seconds": 0.032
+    },
+    {
+      "name": "sample_01_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:14.121289+00:00",
+      "status": "DNS_FAILURE",
+      "http_status": null,
+      "error_type": "gaierror",
+      "error_code": 11001,
+      "received_at": "2026-11-02T10:41:14.131850+00:00",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "history",
+      "url": "https://clob.polymarket.com/prices-history?market=113287701564209339913693347405685749986285999146352375265161592243948562084773&startTs=1793011274&endTs=1793616074&fidelity=1",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:14.131850+00:00",
+      "status": "SKIPPED_AFTER_DNS_FAILURE",
+      "http_status": null
+    },
+    {
+      "name": "sample_02_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:19.132606+00:00",
+      "status": "SKIPPED_AFTER_DNS_FAILURE",
+      "http_status": null
+    },
+    {
+      "name": "sample_02_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:19.132606+00:00",
+      "status": "SKIPPED_AFTER_DNS_FAILURE",
+      "http_status": null
+    },
+    {
+      "name": "sample_03_gamma",
+      "url": "https://gamma-api.polymarket.com/markets/562793",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:24.133756+00:00",
+      "status": "SKIPPED_AFTER_DNS_FAILURE",
+      "http_status": null
+    },
+    {
+      "name": "sample_03_book",
+      "url": "https://clob.polymarket.com/book?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773",
+      "method": "GET",
+      "sent_at": "2026-11-02T10:41:24.133756+00:00",
+      "status": "SKIPPED_AFTER_DNS_FAILURE",
+      "http_status": null
+    }
+  ],
+  "interrupted": false,
+  "notes": [
+    "Gamma display prices are received public data; their quote freshness is not established.",
+    "DNS_FAILURE diagnoses this execution context, not a Polymarket legal block.",
+    "Paths skipped after a host failure were not individually tested.",
+    "Price history is not historical bid/ask or historical local availability time.",
+    "This script has no authentication, NH connection, strategy, or order methods."
+  ]
+}

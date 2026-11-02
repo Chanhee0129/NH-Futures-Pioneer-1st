@@ -2,7 +2,7 @@
 
 이 문서는 S1/S2 이벤트 제출 범위로 축소하기 전의 P0~P4 연구 구현 기록이다.
 아래 설정·테스트 횟수·판정은 당시 범위의 기록이며 현재 제출 판정을 대체하지 않는다.
-현재 기본값과 실제 체결 기준의 판정은 [README](README.md), 운영은 [Runbook](PECO_RUNBOOK.md)을 따른다.
+현재 기본값과 실제 체결 기준의 판정은 [README](PECO_LEGACY_README.md), 운영은 [Runbook](PECO_RUNBOOK.md)을 따른다.
 연구 확장은 config/peco_research.yaml을 명시한 오프라인 실행으로만 사용한다.
 
 NH선물 REST API Pioneer 3주차 연구보고서 · 2026-11-02
@@ -84,7 +84,7 @@ PECO는 방향 수익률, 표본 경로의 손절 조정 레이블, 실행 규�
 | Senate | 562793 | 113287701564209339913693347405685749986285999146352375265161592243948562084773 |
 | House | 562802 | 83247781037352156539108067944461291821683755894607244160607042790356561625563 |
 
-[선정 JSON](results/peco_discovery_20261102/selections.json)에 event ID,
+[선정 JSON](../results/peco_discovery_20261102/selections.json)에 event ID,
 질문·판정 규칙, 토큰, status, volume/liquidity, selection hash를 보관했다.
 질문은 민주당의 해당 의회 장악 여부이고 배열 위치가 아닌 `Yes` 레이블로 토큰을 찾는다.
 다수 의석·무소속 caucus·동률·미확정 결과 처리도 원문에 보존한다.
@@ -155,7 +155,7 @@ DisabledProvider, MockLLMProvider, OpenAICompatibleProvider를 지원한다.
 외부 문서를 untrusted data로 구분하고 명령성 패턴을 차단하며 도구 호출을 제공하지 않는다.
 이 방어가 모든 prompt injection을 판별한다는 보장은 아니다.
 
-[엄격한 Schema](src/llm/schemas.py):
+[엄격한 Schema](../src/llm/schemas.py):
 `hypothesis_id, evaluated_at, evidence_cutoff_at, market_ids, direction_considered,
 mechanism_steps, supporting_evidence_ids, contradicting_evidence_ids, counter_hypothesis,
 assumptions, unverified_claims, semantic_assessment, decision`.
@@ -220,7 +220,7 @@ Polymarket 주문 코드는 없다.
 
 ## 9. 실제 실행한 테스트·합성 결과
 
-[테스트 보고서](results/peco_validation_20261102/test_report.json):
+[테스트 보고서](../results/peco_validation_20261102/test_report.json):
 **563 PASS / 0 FAIL / 1 SKIP**, 별도 **105 subtests PASS**.
 기존 week03 299개와 PECO 신규 65개, 기존 week02 테스트를 직접 실행했다.
 SKIP은 기존 week02 WebSocket 미구현 항목이다.
@@ -228,7 +228,7 @@ SKIP은 기존 week02 WebSocket 미구현 항목이다.
 Git CRLF로 달라지는 calendar hash는 LF checkout 속성으로 고정했다.
 week02 구현·결과는 수정하지 않았다.
 
-[합성 replay](results/peco_validation_20261102/replay/comparison.csv)는
+[합성 replay](../results/peco_validation_20261102/replay/comparison.csv)는
 2026-11-04 00:00~03:59 UTC라는 **가상의 미래 fixture 시간축**이다.
 정치 확률과 별도 위상의 결정론적 원유 경로를 생성했다.
 아직 발생하지 않은 선거 결과나 실제 가격이 아니다.
@@ -251,18 +251,18 @@ P3 Mock ALLOW는 P1과 동일 체결로 연결을 검증한다.
 
 그림:
 
-1. [상원 확률](results/peco_validation_20261102/replay/figures/1_senate.png)
-2. [하원 확률](results/peco_validation_20261102/replay/figures/2_house.png)
-3. [정치 확률·MCL 시간축](results/peco_validation_20261102/replay/figures/3_probability_oil.png)
-4. [충격·미래 수익률](results/peco_validation_20261102/replay/figures/4_shock_return.png)
-5. [P0~P4 비교](results/peco_validation_20261102/replay/figures/5_strategy_comparison.png)
-6. [LLM 추가 전후](results/peco_validation_20261102/replay/figures/6_llm_comparison.png)
-7. [손익·낙폭](results/peco_validation_20261102/replay/figures/7_pnl_drawdown.png)
-8. [차단 사유](results/peco_validation_20261102/replay/figures/8_block_reasons.png)
+1. [상원 확률](../results/peco_validation_20261102/replay/figures/1_senate.png)
+2. [하원 확률](../results/peco_validation_20261102/replay/figures/2_house.png)
+3. [정치 확률·MCL 시간축](../results/peco_validation_20261102/replay/figures/3_probability_oil.png)
+4. [충격·미래 수익률](../results/peco_validation_20261102/replay/figures/4_shock_return.png)
+5. [P0~P4 비교](../results/peco_validation_20261102/replay/figures/5_strategy_comparison.png)
+6. [LLM 추가 전후](../results/peco_validation_20261102/replay/figures/6_llm_comparison.png)
+7. [손익·낙폭](../results/peco_validation_20261102/replay/figures/7_pnl_drawdown.png)
+8. [차단 사유](../results/peco_validation_20261102/replay/figures/8_block_reasons.png)
 
-실시간 증거: [API 검사](results/peco_preflight_20261102/api_validation.json),
-[MCL 호가](results/peco_preflight_20261102/nh_quotes.json),
-[후속 만기 검증](results/peco_preflight_20261102/nh_contract_verified.json).
+실시간 증거: [API 검사](../results/peco_preflight_20261102/api_validation.json),
+[MCL 호가](../results/peco_preflight_20261102/nh_quotes.json),
+[후속 만기 검증](../results/peco_preflight_20261102/nh_contract_verified.json).
 첫 검사에서는 만기 응답 필드 검증 전 상태를 보존했고 후속 파일에 검증 완료를 기록했다.
 실제 MCL 주문/체결 CSV는 헤더만 있다. **신규 실제 주문과 체결은 0건이다.**
 

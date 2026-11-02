@@ -55,8 +55,8 @@ B4 명령에 `--enable-demo-orders` 또는 BROKER_DEMO/SIMULATE 모드를 함께
 
 ## 설정과 무효화
 
-별도 [b4.yaml](config/b4.yaml), [프롬프트](config/b4_prompt.txt),
-[JSON 스키마](config/b4_schema.json)를 사용한다.
+별도 [b4.yaml](../config/b4.yaml), [프롬프트](../config/b4_prompt.txt),
+[JSON 스키마](../config/b4_schema.json)를 사용한다.
 
 - 1회 실행 최대 3개 입력, 호출당 제한 60초, 자동 재시도 없음.
 - 의미 판단 유효기간 24시간. 최적화된 값이 아닌 초기 관측 규칙이다.
@@ -123,9 +123,9 @@ LLM 재호출·네트워크·주문은 없다. 시세에서 B3를 다시 계산�
 
 최종 검증은 **14:08:31~14:09:30 KST**, 깨끗한 코드 커밋
 `dda466d62ed7dc1fb23bcf821f012e052a4ce0f3`에서 실행했다.
-[실행 증빙](results/b4_observation_20261102/validation_summary.json),
-[전체 LLM 입력·응답](results/b4_observation_20261102/llm_judgments.jsonl),
-[관측 보고](results/b4_observation_20261102/validation_report.md)를 함께 남긴다.
+[실행 증빙](../results/b4_observation_20261102/validation_summary.json),
+[전체 LLM 입력·응답](../results/b4_observation_20261102/llm_judgments.jsonl),
+[관측 보고](../results/b4_observation_20261102/validation_report.md)를 함께 남긴다.
 
 |대상|실제 모델 응답|해석|
 |---|---|---|

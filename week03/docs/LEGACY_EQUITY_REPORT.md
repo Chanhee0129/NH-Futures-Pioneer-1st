@@ -8,7 +8,7 @@
 기본 실행은 주문 없는 REPLAY다. **NH 해외 모의 MES 1계약의 주문·체결·청산을 실제 검증했다.**
 실계좌 주문과 Polymarket 주문은 없다. `b3-demo`로 선거 전략→모의주문→청산 루프를 연결했지만,
 현재 CLOB 451·시장 미고정으로 실제 B3 진입은 차단된다. `demo-roundtrip`은 별도 연결 검증이다.
-[실제 모의 검증 보고서](DEMO_VALIDATION.md), [실행 증빙](results/demo_roundtrip_20261102/run_manifest.json).
+[실제 모의 검증 보고서](DEMO_VALIDATION.md), [실행 증빙](../results/demo_roundtrip_20261102/run_manifest.json).
 추가로 [B3 실제 데이터 무주문 검증](AUTOTRADE_VALIDATION.md)을 수행했다.
 312개 실제 관측·24회 판단에서 유효 진입 0회, 추가 주문 0건이었다. CLOB 451로 전체 자동매매는 계속 차단된다.
 [451 원인과 B3 모의주문 연동 보고서](B3_INTEGRATION.md)에 후속 구현·검증을 기록한다.
@@ -30,7 +30,7 @@ MES 미래 수익률·변동성의 추가 예측 정보가 있는지 검사하�
 
 [공식 CME fact card](https://www.cmegroup.com/trading/equity-index/files/cme-micro-e-mini-futures-fact-card.pdf),
 [공식 상품 안내](https://www.cmegroup.com/ko/cme-group-futures-exchange/micro-futures.html).
-NH 코드와 틱 정보는 [실제 공개 마스터 증빙](results/nh_master_evidence.json)에 있다.
+NH 코드와 틱 정보는 [실제 공개 마스터 증빙](../results/nh_master_evidence.json)에 있다.
 `FCME`는 NH 마스터의 선물 시세용 거래소 코드다. 11/2 모의 서버에서 MESZ26 1계약 매수·매도 체결을 확인했다.
 마스터 행의 `trdf=0`을 실시간 세션 허용이나 주문 가능 수량으로 대체하지 않는다.
 매매 손익은 USD, 원화 환산 손익·환전비용은 미산출이다.
@@ -60,7 +60,7 @@ Gamma는 검색/정의, CLOB는 YES outcome 최우선 bid/ask 관측에 사용�
 [가격 이력 문서](https://docs.polymarket.com/api-reference/markets/get-prices-history).
 
 실제 Gamma 조회에서 이벤트 32224, 시장 562793(민주당)/562794(공화당) 후보를 확인했다.
-결과 정의·YES token·상태·공급자 liquidity/volume은 [공개 API 조사](results/public_api_audit.json)에 보존했다.
+결과 정의·YES token·상태·공급자 liquidity/volume은 [공개 API 조사](../results/public_api_audit.json)에 보존했다.
 **CLOB /book HTTP 451로 현재 호가 유효성 미검증, 최종 시장은 미선택**이다.
 재고·확률을 만들어 채우지 않으며 접근 제한을 우회하지 않는다.
 
@@ -114,7 +114,7 @@ CME 기본 17:00~16:00 CT 세션, 16:00~17:00 유지보수와 주말 차단.
 11/4 08:00~08:15 KST는 진단 구간, 기본 이벤트 거래 창은 **11/4 09:00 이상~14:00 미만 KST**.
 일반 주간 관찰을 이 창으로 확대하거나 가짜 결과 발표를 만들지 않는다.
 
-[events.csv](config/events.csv)는 KY/IN의 ET·CT 지역, GA, VA 공식 투표 종료 시각을 담은 **부분 캘린더**다.
+[events.csv](../config/events.csv)는 KY/IN의 ET·CT 지역, GA, VA 공식 투표 종료 시각을 담은 **부분 캘린더**다.
 50개 주 전체를 검증했다고 주장하지 않는다. 투표 종료는 개표 결과 관측 시각이 아니다.
 법원 연장 가능성이 있어 실제 운영 전에 출처 재확인이 필요하다.
 개표 뉴스/실제 결과 발생 시각은 수집하지 않았으며 PM provider/수신, 선물 관측/수신,
@@ -139,7 +139,7 @@ REAL/SYNTHETIC 혼합 파일, provenance 누락, naive timestamp를 차단한다
 
 ## 8. NH선물 API 구현 상태
 
-[조사·지원 매트릭스](AUDIT.md), [기계 판독 목록](results/nh_api_matrix.json) 참조.
+[조사·지원 매트릭스](AUDIT.md), [기계 판독 목록](../results/nh_api_matrix.json) 참조.
 
 - 공식 SDK의 해외 요청 필드와 로컬 참조 구현 대조.
 - 최신 공개 마스터에서 월물·코드·틱 정보 실제 확인.
@@ -250,7 +250,7 @@ MDD는 완료 거래 누적손익 기준으로 표시하며 장중 MDD와 구별
 - REST 폴링 지연, 호가 깊이/대기열/시장 충격 모형 미지원.
 - 세션은 기본 주간 규칙과 broker session flag만 표현. 완전한 거래소 휴일/조기폐장 달력 미구현.
 - 기존 2주차 테스트의 날짜 의존 실패와 샌드박스 이슈는 별도로 기록; 기존 파일 수정 없음.
-- 실제 주문 화면 없음. [screenshots 안내](screenshots/README.md)는 화면 증빙을 대체하지 않는다.
+- 실제 주문 화면 없음. [screenshots 안내](../screenshots/README.md)는 화면 증빙을 대체하지 않는다.
 
 ## 15. 실행 방법
 
@@ -322,8 +322,8 @@ python -m week03.validate
 ```
 
 `validate`는 네트워크를 사용하지 않고 실제 pytest 결과/종료코드를 results/tests_report.json에 저장한다.
-[검증 목록](TEST_MATRIX.md)과 [테스트 결과](results/tests_report.json)를 함께 확인한다.
-최신 B3 주문 연동까지 포함한 전체 결과는 [173개 통과 증빙](results/b3_integration_20261102/tests_report.json)에 있다.
+[검증 목록](TEST_MATRIX.md)과 [테스트 결과](../results/tests_report.json)를 함께 확인한다.
+최신 B3 주문 연동까지 포함한 전체 결과는 [173개 통과 증빙](../results/b3_integration_20261102/tests_report.json)에 있다.
 각 결과 manifest에 commit SHA, 코드 내용 해시, 설정 해시, 원본 입력 해시, 기간·출처·합성 여부를 기록한다.
 코드 커밋 이후 생성한 결과는 별도 증빙 커밋에 보존하므로 manifest의 코드 SHA와 최종 증빙 커밋 SHA가 다를 수 있다.
 

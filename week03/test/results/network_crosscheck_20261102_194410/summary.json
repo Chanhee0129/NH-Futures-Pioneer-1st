@@ -1,0 +1,39 @@
+{
+  "execution_context": "NETWORK_TOOL_NOT_LOCAL_PYTHON",
+  "started_at": "2026-11-02T10:44:09.886Z",
+  "finished_at": "2026-11-02T10:44:10.305Z",
+  "probes": [
+    {
+      "endpoint": "Gamma /markets/562793",
+      "http_status": 200,
+      "received_at": "2026-11-02T10:44:10.279Z",
+      "market": {
+        "id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.725\", \"0.275\"]",
+        "bestBid": 0.72,
+        "bestAsk": 0.73,
+        "updatedAt": "2026-11-02T10:42:06.431769Z",
+        "active": true,
+        "closed": false
+      }
+    },
+    {
+      "endpoint": "CLOB /book",
+      "http_status": 451,
+      "received_at": "2026-11-02T10:44:10.305Z",
+      "provider_error_code": null
+    },
+    {
+      "endpoint": "CLOB /prices-history",
+      "status": "SKIPPED_AFTER_HTTP_451"
+    }
+  ],
+  "notes": [
+    "Separate from local Python DNS-failure report.",
+    "Gamma updatedAt is not verified quote time.",
+    "No host retries or route changes."
+  ],
+  "public_fields_only": true
+}

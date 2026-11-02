@@ -1,0 +1,152 @@
+{
+  "created_at_kst": "2026-11-02T23:22:13.144070+09:00",
+  "mcl": {
+    "status": "PRELIMINARY_SAVED_NH_DEMO_RESPONSE_ONLY",
+    "sources": [
+      {
+        "path": "week03\\results\\month_collection_20261102\\mcl_bar_capture.jsonl",
+        "sha256": "ffa26b666c805851ff734b87456b0339c3b42c87ec4550a55451aa556634dc8a",
+        "received_at": "2026-11-02T07:00:29.840534+00:00"
+      },
+      {
+        "path": "week03\\results\\peco_20261102\\api_readonly\\nh_market_reads.json",
+        "sha256": "134f888d5ce4ecf13d06d60febfa02c9a6efc070d476ed346bb5dc7bd4757bc3",
+        "received_at": "2026-11-02T09:42:41.763062+00:00"
+      }
+    ],
+    "first_bar_kst": "2026-11-02T08:00:00+09:00",
+    "last_bar_kst": "2026-11-02T18:41:00+09:00",
+    "closed_bars_under_assumption": 642,
+    "overlap_conflicts": [],
+    "gaps": 0,
+    "horizons": [
+      {
+        "minutes": 5,
+        "nonoverlapping_blocks": 128,
+        "mean_abs_open_close_usd_per_barrel": 0.09188,
+        "median_abs_open_close_usd_per_barrel": 0.075,
+        "mean_high_low_range_usd_per_barrel": 0.18992,
+        "median_high_low_range_usd_per_barrel": 0.17,
+        "p90_max_abs_excursion_usd_per_barrel": 0.26
+      },
+      {
+        "minutes": 15,
+        "nonoverlapping_blocks": 42,
+        "mean_abs_open_close_usd_per_barrel": 0.14048,
+        "median_abs_open_close_usd_per_barrel": 0.105,
+        "mean_high_low_range_usd_per_barrel": 0.32452,
+        "median_high_low_range_usd_per_barrel": 0.275,
+        "p90_max_abs_excursion_usd_per_barrel": 0.46
+      },
+      {
+        "minutes": 30,
+        "nonoverlapping_blocks": 21,
+        "mean_abs_open_close_usd_per_barrel": 0.20905,
+        "median_abs_open_close_usd_per_barrel": 0.2,
+        "mean_high_low_range_usd_per_barrel": 0.4581,
+        "median_high_low_range_usd_per_barrel": 0.45,
+        "p90_max_abs_excursion_usd_per_barrel": 0.58
+      },
+      {
+        "minutes": 60,
+        "nonoverlapping_blocks": 10,
+        "mean_abs_open_close_usd_per_barrel": 0.282,
+        "median_abs_open_close_usd_per_barrel": 0.24,
+        "mean_high_low_range_usd_per_barrel": 0.646,
+        "median_high_low_range_usd_per_barrel": 0.625,
+        "p90_max_abs_excursion_usd_per_barrel": 0.86
+      }
+    ],
+    "hourly_reported_quantities": [
+      {
+        "hour_kst": "2026-11-02 08:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 6589
+      },
+      {
+        "hour_kst": "2026-11-02 09:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 3206
+      },
+      {
+        "hour_kst": "2026-11-02 10:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 6195
+      },
+      {
+        "hour_kst": "2026-11-02 11:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 6268
+      },
+      {
+        "hour_kst": "2026-11-02 12:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 4053
+      },
+      {
+        "hour_kst": "2026-11-02 13:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 3125
+      },
+      {
+        "hour_kst": "2026-11-02 14:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 4483
+      },
+      {
+        "hour_kst": "2026-11-02 15:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 3057
+      },
+      {
+        "hour_kst": "2026-11-02 16:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 4688
+      },
+      {
+        "hour_kst": "2026-11-02 17:00",
+        "minutes_observed": 60,
+        "reported_quantity_sum_semantics_unverified": 7201
+      },
+      {
+        "hour_kst": "2026-11-02 18:00",
+        "minutes_observed": 42,
+        "reported_quantity_sum_semantics_unverified": 4566
+      }
+    ],
+    "limitations": [
+      "Assumes raw dates/times label KST bar starts; final bar-clock verification is incomplete.",
+      "One partial trading day, not a multi-day average or an evening-session estimate.",
+      "Reported quantity field is not independently verified as per-minute volume.",
+      "High-low range and absolute movement are not achievable or expected trading profit."
+    ]
+  },
+  "polymarket": {
+    "status": "HTTP_451",
+    "all_pages_received": false,
+    "history_data_received": false,
+    "mapping_source": "THIS_RUN_GAMMA",
+    "requests": [
+      {
+        "url": "https://data-api.polymarket.com/v2/prices-history?token_id=113287701564209339913693347405685749986285999146352375265161592243948562084773&start=1793024533&end=1793629333&bucket_seconds=300&limit=1000",
+        "sent_at": "2026-11-02T14:22:13.547477+00:00",
+        "http_status": 451,
+        "status": "HTTP_451",
+        "received_at": "2026-11-02T14:22:13.603102+00:00"
+      }
+    ],
+    "analysis": {
+      "unique_points": 0,
+      "invalid_points": 0,
+      "daily": [],
+      "window_changes": [],
+      "limitations": [
+        "Daily extrema are extrema of returned samples, not a full tick-level high/low.",
+        "First/last days and gaps may have incomplete coverage.",
+        "Official token history is not assumed identical to Gamma display-price timing.",
+        "Price history does not contain hourly trading volume."
+      ]
+    }
+  },
+  "orders": 0
+}

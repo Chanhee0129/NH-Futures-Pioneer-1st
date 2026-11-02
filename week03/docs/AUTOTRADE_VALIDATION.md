@@ -83,13 +83,13 @@ python -m week03.src.main shadow-validate --semantics week03/results/election_sh
 
 ## 산출물 및 남은 조건
 
-- [통합 판정](results/election_shadow_20261102/validation_summary.json)
-- [분봉 관측 증빙](results/election_shadow_20261102/bar_semantics.json)
-- [실제 실행 manifest](results/election_shadow_20261102/live/run_manifest.json)
-- [실제 B3 판단](results/election_shadow_20261102/live/signals.csv)
-- [진단 보정 후 재검사](results/election_shadow_20261102/validated_signals.csv)
-- [합성 자동 판단 결과](results/election_shadow_20261102/synthetic_automation_manifest.json)
-- [테스트 결과](results/election_shadow_20261102/tests_report.json)
+- [통합 판정](../results/election_shadow_20261102/validation_summary.json)
+- [분봉 관측 증빙](../results/election_shadow_20261102/bar_semantics.json)
+- [실제 실행 manifest](../results/election_shadow_20261102/live/run_manifest.json)
+- [실제 B3 판단](../results/election_shadow_20261102/live/signals.csv)
+- [진단 보정 후 재검사](../results/election_shadow_20261102/validated_signals.csv)
+- [합성 자동 판단 결과](../results/election_shadow_20261102/synthetic_automation_manifest.json)
+- [테스트 결과](../results/election_shadow_20261102/tests_report.json)
 
 전체 자동매매에는 정상 CLOB 호가 수신, 시장·토큰 고정, 5분 이상 이용 가능한 확률 이력,
 완전한 실험 사전 고정, B3 신호와 지속적인 모의 주문·위험 청산 루프의 통합 검증이 남아 있다.

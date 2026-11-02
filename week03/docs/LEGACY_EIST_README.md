@@ -61,7 +61,7 @@ B4는 공개 시장 설명을 실제 LLM으로 평가해 B3 후보를 추가로 
 ## 5. Polymarket 데이터
 
 Gamma로 미국 상원 다수당 이진 시장 후보 562793을 확인했으나 CLOB /book이 HTTP 451이다.
-[기존 원인 진단](results/b3_integration_20261102/polymarket_diagnostic.json)은 Cloudflare 1026을 기록했다.
+[기존 원인 진단](../results/b3_integration_20261102/polymarket_diagnostic.json)은 Cloudflare 1026을 기록했다.
 [Cloudflare 공식 분류](https://developers.cloudflare.com/fundamentals/reference/error-responses/)상 legal 범주다.
 구체 국가·법적 근거는 미확인. 접근 제한을 우회하지 않는다. [Polymarket 데이터 문서](https://docs.polymarket.com/market-data/overview).
 
@@ -96,7 +96,7 @@ NH 조회에서 MCL `08:00 ~ 07:00` 표기를 확인했다. 과제 모의 운영
 주가지수 전용 15:15~15:30 CT 보수적 중단 규칙은 원유에 상속하지 않는다.
 
 선거 관찰 구간은 11/4 **09:00~14:00 KST**다. 투표 종료 예정·뉴스 관측·확률 수신·선물 수신·결정·전송·체결을 구분한다.
-[events.csv](config/events.csv)는 기존 검증 출처와 함께 보존하며 투표 종료를 개표 결과 발표로 간주하지 않는다.
+[events.csv](../config/events.csv)는 기존 검증 출처와 함께 보존하며 투표 종료를 개표 결과 발표로 간주하지 않는다.
 
 ## 8. NH API 검증
 
@@ -163,12 +163,12 @@ B0~B3 및 0/1/2틱 추가 슬리피지 × 편도 0/1/2.5 USD 가정 비용으로
 
 합성 비교에서 네 전략이 같은 손실을 기록한 것은 필터 효과의 증거가 아니다.
 실제 명령은 CLOB 451·시장 미고정·분봉 시각 미검증으로 초기 검사에서 끝났으며 정상 자동매매를 완료했다고 표시하지 않는다.
-[통합 판정](results/commodity_oil_20261102/validation_summary.json),
-[실제 조회 검증](results/commodity_oil_20261102/read_validation.json),
-[원유 시각 검사](results/commodity_oil_20261102/bar_semantics.json),
-[실제 실행 manifest](results/commodity_oil_20261102/live/run_manifest.json),
-[합성 실행](results/commodity_oil_20261102/mock/synthetic_run_manifest.json),
-[합성 그래프](results/commodity_oil_20261102/replay/synthetic_diagnostics.png)를 구분해 확인한다.
+[통합 판정](../results/commodity_oil_20261102/validation_summary.json),
+[실제 조회 검증](../results/commodity_oil_20261102/read_validation.json),
+[원유 시각 검사](../results/commodity_oil_20261102/bar_semantics.json),
+[실제 실행 manifest](../results/commodity_oil_20261102/live/run_manifest.json),
+[합성 실행](../results/commodity_oil_20261102/mock/synthetic_run_manifest.json),
+[합성 그래프](../results/commodity_oil_20261102/replay/synthetic_diagnostics.png)를 구분해 확인한다.
 
 ## 13. 거래비용과 손익
 
