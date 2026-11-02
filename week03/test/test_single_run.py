@@ -28,7 +28,9 @@ def settings():
 
 
 def observation(p, minutes):
-    return {"p": p, "received_at": (AT + timedelta(minutes=minutes)).isoformat()}
+    received = AT + timedelta(minutes=minutes)
+    return {"p": p, "sent_at": (received - timedelta(seconds=1)).isoformat(),
+            "received_at": received.isoformat()}
 
 
 def order_row(oid="11", side=1, price="100.00", received=AT, executed=None):
@@ -48,25 +50,33 @@ class SignalTests(unittest.TestCase):
         self.signal = run.PoliticalSignal(self.config)
         self.signal.observe(observation(.70, 0))
 
-    def test_fixed_reference_and_two_regular_confirmations(self):
+    def test_first_threshold_observation_is_immediately_a_buy_signal(self):
+        self.signal.observe(observation(.7199, 4))
+        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=4)))
         self.signal.observe(observation(.72, 5))
-        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=5)))
+        candidate = self.signal.decision(AT + timedelta(minutes=5))
+        self.assertIsNotNone(candidate)  # 두 번째 관측을 기다리지 않는다.
+        self.assertEqual(candidate["side"], 1)
+        first_id = candidate["id"]
         self.signal.observe(observation(.725, 10))
         candidate = self.signal.decision(AT + timedelta(minutes=10))
         self.assertEqual(candidate["side"], 1)
+        self.assertEqual(candidate["id"], first_id)
         self.assertEqual(self.signal.state["reference"], .70)
         self.assertEqual(candidate["created_at"], observation(0, 5)["received_at"])
-        # 직전 관측과의 변화는 0.5pp뿐이어도 시작값 대비 누적 2pp가 기준이다.
+        # 다음 관측으로 최초 신호 시각이나 신호 ID를 새로 만들지 않는다.
 
     def test_negative_probability_move_is_sell(self):
         self.signal.observe(observation(.68, 5))
-        self.signal.observe(observation(.675, 10))
-        self.assertEqual(self.signal.decision(AT + timedelta(minutes=10))["side"], -1)
+        self.assertEqual(self.signal.decision(AT + timedelta(minutes=5))["side"], -1)
 
-    def test_duplicate_poll_does_not_confirm(self):
+    def test_duplicate_poll_does_not_create_a_second_signal(self):
         self.signal.observe(observation(.73, 5))
+        first = self.signal.decision(AT + timedelta(minutes=5))
         self.signal.observe(observation(.73, 5))
-        self.assertEqual(self.signal.state["candidate"]["count"], 1)
+        self.assertEqual(self.signal.decision(AT + timedelta(minutes=5))["id"], first["id"])
+        self.signal.consume()
+        self.signal.observe(observation(.73, 5))
         self.assertIsNone(self.signal.decision(AT + timedelta(minutes=5)))
 
     def test_ttl_is_not_extended_and_expired_episode_is_not_reissued(self):
@@ -94,7 +104,7 @@ class SignalTests(unittest.TestCase):
         self.assertIsNotNone(next_signal)
         self.assertNotEqual(next_signal["id"], first_id)
 
-    def test_failed_poll_breaks_confirmation_until_neutral(self):
+    def test_failed_poll_invalidates_signal_until_neutral(self):
         self.signal.observe(observation(.73, 5))
         self.signal.failure("TIMEOUT")
         self.signal.observe(observation(.74, 10))
@@ -105,7 +115,7 @@ class SignalTests(unittest.TestCase):
         self.signal.observe(observation(.74, 30))
         self.assertIsNotNone(self.signal.decision(AT + timedelta(minutes=30)))
 
-    def test_missing_polls_also_break_confirmation(self):
+    def test_missing_polls_also_invalidate_signal(self):
         self.signal.observe(observation(.73, 5))
         self.signal.observe(observation(.75, 20))
         self.signal.observe(observation(.76, 25))
@@ -118,8 +128,85 @@ class SignalTests(unittest.TestCase):
         self.assertEqual(restored.state["reference"], .70)
         self.assertEqual(restored.decision(AT + timedelta(minutes=10))["created_at"], observation(0, 5)["received_at"])
 
+    def test_closed_trade_reanchors_without_return_to_original_neutral(self):
+        self.signal.observe(observation(.72, 5))
+        first_id = self.signal.decision(AT + timedelta(minutes=5))["id"]
+        self.signal.consume()
+        after = AT + timedelta(minutes=10)
+        self.signal.await_reference(after, reason="trade_closed")
+        self.assertIsNone(self.signal.state["reference"])
+        self.assertIsNone(self.signal.state["candidate"])
+        self.assertIsNone(self.signal.decision(after))
+        self.signal.observe(observation(.74, 15))
+        self.assertEqual(self.signal.state["reference"], .74)
+        self.assertEqual(self.signal.state["initial_reference"], .70)
+        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=15)))
+        self.signal.observe(observation(.76, 20))
+        second = self.signal.decision(AT + timedelta(minutes=20))
+        self.assertEqual(second["side"], 1)
+        self.assertNotEqual(second["id"], first_id)
+        # 70%로 돌아오지 않고 70→72→74(새 기준)→76에서 재진입 신호가 생긴다.
+
+    def test_reanchor_rejects_pre_close_request_that_arrives_late(self):
+        after = AT + timedelta(minutes=10)
+        self.signal.await_reference(after)
+        late = observation(.90, 12)
+        late["sent_at"] = (after - timedelta(seconds=1)).isoformat()
+        self.signal.observe(late)
+        self.assertIsNone(self.signal.state["reference"])
+        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=12)))
+        fresh = observation(.74, 13)
+        self.signal.observe(fresh)
+        self.assertEqual(self.signal.state["reference"], .74)
+        self.assertEqual(self.signal.state["reference_at"], fresh["received_at"])
+        # 새 기준 설정 뒤에도 청산 전 요청의 지연 응답은 신호를 오염시키지 않는다.
+        even_later = observation(.90, 14)
+        even_later["sent_at"] = late["sent_at"]
+        self.signal.observe(even_later)
+        self.assertEqual(self.signal.state["reference"], .74)
+        self.assertEqual(self.signal.state["last_ok_at"], fresh["received_at"])
+        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=14)))
+
+    def test_reanchor_requires_provable_new_request_and_valid_time_order(self):
+        after = AT + timedelta(minutes=10)
+        rows = [observation(.74, 12) for _ in range(3)]
+        rows[0].pop("sent_at")
+        rows[1]["sent_at"] = after.isoformat()
+        rows[2]["sent_at"] = (AT + timedelta(minutes=13)).isoformat()
+        for row in rows:
+            with self.subTest(row=row):
+                signal = run.PoliticalSignal(self.config)
+                signal.await_reference(after)
+                signal.observe(row)
+                self.assertIsNone(signal.state["reference"])
+                self.assertIsNone(signal.decision(AT + timedelta(minutes=12)))
+
+    def test_restart_preserves_wait_for_post_close_reference(self):
+        after = AT + timedelta(minutes=10)
+        self.signal.await_reference(after)
+        restored = run.PoliticalSignal(self.config, json.loads(json.dumps(self.signal.state)))
+        self.assertEqual(run.as_time(restored.state["reference_required_after"]), after)
+        self.assertIsNone(restored.state["reference"])
+        restored.observe(observation(.75, 15))
+        self.assertEqual(restored.state["reference"], .75)
+        self.assertIsNone(restored.decision(AT + timedelta(minutes=15)))
+        restored.observe(observation(.73, 20))
+        self.assertEqual(restored.decision(AT + timedelta(minutes=20))["side"], -1)
+
+    def test_observations_alone_do_not_reanchor_an_open_trade(self):
+        self.signal.observe(observation(.72, 5))
+        self.signal.consume()
+        self.signal.observe(observation(.78, 10))
+        self.signal.observe(observation(.82, 15))
+        self.assertEqual(self.signal.state["reference"], .70)
+        self.assertIsNone(self.signal.decision(AT + timedelta(minutes=15)))
+
 
 class ScheduleAndStateTests(unittest.TestCase):
+    def test_signal_policy_is_recorded_for_recovery_compatibility(self):
+        config, _ = settings()
+        self.assertEqual(config["signal_policy"], "post_close_reference_immediate_v2")
+
     def test_daily_limits_are_disabled_by_default(self):
         config, _ = settings()
         self.assertEqual(config["max_entries"], 0)
@@ -229,6 +316,9 @@ class ExecutionTests(unittest.TestCase):
         self.store.data = {"version": run.VERSION, "active": None, "entries_by_day": {},
                            "trades": [], "session": self.session, "halt_reason": None,
                            "last_exit_at": None}
+        initial_signal = run.PoliticalSignal(self.config)
+        initial_signal.observe(observation(.70, 0))
+        self.store.data["signal"] = initial_signal.state
         self.journal = Mock()
         self.client = Mock()
         self.clock = AT + timedelta(minutes=20)
@@ -282,6 +372,19 @@ class ExecutionTests(unittest.TestCase):
         self.store.data["last_exit_at"] = None
         self.trade()
         self.assertIn("기존 주문 또는 보유분 있음", self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)))
+
+    def test_new_post_close_reference_does_not_bypass_ten_minute_cooldown(self):
+        closed_at = AT + timedelta(minutes=15)
+        self.store.data["last_exit_at"] = closed_at.isoformat()
+        signal = run.PoliticalSignal(self.config)
+        signal.await_reference(closed_at)
+        signal.observe(observation(.74, 16))
+        signal.observe(observation(.76, 20))
+        self.assertIsNotNone(signal.decision(self.clock))
+        self.assertIn("청산 후 대기 중", self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)))
+        self.clock = AT + timedelta(minutes=25)
+        signal.observe(observation(.765, 25))
+        self.assertEqual(self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)), [])
 
     def test_disabled_daily_loss_does_not_flatten_but_per_trade_stop_still_does(self):
         self.previous_large_loss()
@@ -443,7 +546,40 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(complete["net_pnl_usd"], 43)
         self.assertTrue(complete["fees_verified"])
         self.assertEqual(complete["completion"], "CLOSED")
+        state = self.store.data["signal"]
+        self.assertIsNone(state["reference"])
+        self.assertIsNone(state["candidate"])
+        self.assertEqual(run.as_time(state["reference_required_after"]), self.clock + timedelta(seconds=2))
         self.client.send_order.assert_not_called()
+
+    def test_exit_acknowledgement_without_fill_does_not_reset_reference(self):
+        trade = self.trade()
+        submitted = self.clock - timedelta(minutes=1)
+        trade["legs"]["exit"] = {"purpose": "exit", "side": -1, "quantity": 1,
+            "submitted_at": submitted.isoformat(), "status": "ACKNOWLEDGED", "broker_id": "12"}
+        pending = order_row("12", side=-1, price="0", received=submitted)
+        pending.update(occurs1_exec_qty="0", occurs1_ord_rem_qty="1", occurs1_exec_tm="")
+        self.client.snapshot.return_value = {"at": self.clock.isoformat(),
+            "orders": [order_row("11"), pending], "pending": [pending],
+            "position": {"net": 1, "gross": 1, "closable": 1}, "deposit": trade["deposit_before"]}
+        self.executor.refresh()
+        self.assertIs(self.store.data["active"], trade)
+        self.assertEqual(self.store.data["signal"]["reference"], .70)
+        self.assertIsNone(self.store.data["signal"].get("reference_required_after"))
+
+    def test_exit_fill_with_nonzero_position_does_not_reset_reference(self):
+        trade = self.trade()
+        submitted = self.clock - timedelta(minutes=1)
+        trade["legs"]["exit"] = {"purpose": "exit", "side": -1, "quantity": 1,
+            "submitted_at": submitted.isoformat(), "status": "ACKNOWLEDGED", "broker_id": "12"}
+        filled = order_row("12", side=-1, price="100.20", received=submitted)
+        self.client.snapshot.return_value = {"at": self.clock.isoformat(),
+            "orders": [order_row("11"), filled], "pending": [],
+            "position": {"net": 1, "gross": 1, "closable": 1}, "deposit": trade["deposit_before"]}
+        with self.assertRaisesRegex(run.BrokerError, "exit_fill_position_mismatch"):
+            self.executor.refresh()
+        self.assertIs(self.store.data["active"], trade)
+        self.assertEqual(self.store.data["signal"]["reference"], .70)
 
     def test_next_day_recovery_closes_owned_trade_without_new_entry_or_preflight(self):
         next_day = AT + timedelta(days=1)

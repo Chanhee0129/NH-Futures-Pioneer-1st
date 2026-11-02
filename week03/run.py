@@ -597,12 +597,25 @@ def probability_worker(inbox, stopped, interval):
 
 
 class PoliticalSignal:
-    """고정 기준 이탈 + 확인 + 재무장. 유효시간을 매 조회마다 재발급하지 않는다."""
+    """임계 첫 관측으로 진입. 청산 확인 뒤 새로 요청한 확률로 기준을 재설정한다."""
     def __init__(self, config, state=None):
         self.config = config
         self.state = state if state is not None else {
             "reference": None, "reference_at": None, "armed": True, "candidate": None,
             "last": None, "last_ok_at": None, "last_error": None, "sequence": 0}
+        # 기존 상태도 청산 복구에는 사용할 수 있도록 필드만 보완한다.
+        self.state.setdefault("initial_reference", self.state["reference"])
+        self.state.setdefault("initial_reference_at", self.state["reference_at"])
+        self.state.setdefault("reference_required_after", None)
+        self.state.setdefault("reference_not_before", None)
+        self.state.setdefault("reference_generation", 0)
+
+    def await_reference(self, after, reason="trade_closed"):
+        """실제 청산 체결·잔고 0 확인 뒤 호출한다. 보유 중 기준은 변경하지 않는다."""
+        after = as_time(after).isoformat()
+        self.state.update(reference=None, reference_at=None, reference_required_after=after,
+                          reference_not_before=after, reference_reset_reason=reason,
+                          candidate=None, armed=False, last=None, last_ok_at=None, last_error=None)
 
     def failure(self, status):
         self.state.update(candidate=None, armed=False, last_error=status)
@@ -614,6 +627,15 @@ class PoliticalSignal:
         if not math.isfinite(p) or not 0 <= p <= 1:
             self.failure("invalid_probability")
             return
+        # 청산 전에 요청한 응답은 뒤늦게 도착해도 새 기준·새 신호로 사용하지 않는다.
+        floor = s.get("reference_not_before") or s.get("reference_required_after")
+        if floor:
+            try:
+                sent = as_time(row["sent_at"])
+            except (KeyError, TypeError, ValueError):
+                return
+            if sent <= as_time(floor) or at < sent:
+                return
         previous = s.get("last_ok_at")
         if previous and at <= as_time(previous):
             return
@@ -621,7 +643,10 @@ class PoliticalSignal:
             self.failure("observation_gap")
         s.update(last=p, last_ok_at=at.isoformat(), last_error=None)
         if s["reference"] is None:
-            s.update(reference=p, reference_at=at.isoformat(), armed=True)
+            s.update(reference=p, reference_at=at.isoformat(), armed=True, candidate=None,
+                     reference_required_after=None, reference_generation=s["reference_generation"] + 1)
+            if s["initial_reference"] is None:
+                s.update(initial_reference=p, initial_reference_at=at.isoformat())
             return
         change = p - s["reference"]
         if abs(change) < c["rearm_pp"] / 100 - 1e-10:
@@ -634,24 +659,23 @@ class PoliticalSignal:
             if direction != candidate["side"] or age > c["signal_ttl_min"] * 60:
                 s["candidate"] = None
                 return  # armed는 False 유지: 중립을 관측하기 전 재발급 금지
-            if (at - as_time(candidate["last_confirmation"])).total_seconds() >= c["pm_interval"] * .8:
-                candidate["count"] += 1
-                candidate["last_confirmation"] = at.isoformat()
+            candidate["count"] += 1  # 관측 횟수 기록용. 진입 전 추가 확인 조건은 아니다.
+            candidate["last_observed_at"] = at.isoformat()
         elif s["armed"] and direction:
             s["sequence"] += 1
             s["candidate"] = {"id": str(s["sequence"]), "side": direction, "count": 1,
-                              "created_at": at.isoformat(), "last_confirmation": at.isoformat(), "p": p}
+                              "created_at": at.isoformat(), "last_observed_at": at.isoformat(), "p": p,
+                              "reference": s["reference"], "reference_generation": s["reference_generation"]}
             s["armed"] = False
 
     def decision(self, at):
         s, c = self.state, self.config
-        if s.get("last_error") or not s.get("last_ok_at"):
+        if s.get("last_error") or not s.get("last_ok_at") or s["reference"] is None or s.get("reference_required_after"):
             return None
         age = (at - as_time(s["last_ok_at"])).total_seconds()
         candidate = s.get("candidate")
         if (not candidate or not 0 <= age <= c["pm_interval"] * 1.5 + 15
-                or not 0 <= (at - as_time(candidate["created_at"])).total_seconds() <= c["signal_ttl_min"] * 60
-                or candidate["count"] < 2):
+                or not 0 <= (at - as_time(candidate["created_at"])).total_seconds() <= c["signal_ttl_min"] * 60):
             return None
         return dict(candidate)
 
@@ -780,6 +804,8 @@ class Executor:
                      estimated_net_pnl_usd=estimated, assumed_fee_per_side_usd=self.config["commission_per_side"])
         self.state["trades"].append(trade)
         self.state.update(active=None, last_exit_at=snap["at"])
+        PoliticalSignal(self.config, self.state["signal"]).await_reference(snap["at"], reason="trade_closed:" + trade["id"])
+        self.journal.event("political_reference_reset_pending", after=snap["at"], trade_id=trade["id"])
         if gross is None:
             self.state["halt_reason"] = "fill_price_missing_pnl_unknown"
         # 상태 파일이 원장이며 CSV는 재생성해 중복/누락 체결 행을 막는다.
@@ -853,7 +879,7 @@ class Executor:
                   (c["daily_loss_usd"] > 0 and self.realized(day) <= -c["daily_loss_usd"], "일일 손실 한도"),
                   (last_exit and (at-as_time(last_exit)).total_seconds() < c["cooldown_min"] * 60, "청산 후 대기 중"),
                   (not quote or not quote_is_fresh(quote, at), "신선한 MCL 호가 없음"),
-                  (signal.decision(at) is None, "확인된 유효 정치 신호 없음")]
+                  (signal.decision(at) is None, "유효 정치 신호 없음")]
         if quote:
             checks.extend([(quote["bid_qty"] < 1 or quote["ask_qty"] < 1, "최우선 호가 잔량 부족"),
                            (quote["spread_ticks"] > c["max_spread_ticks"], "MCL 호가 차이 초과")])
@@ -1017,7 +1043,7 @@ def configuration(args):
         raise ValueError("설정에는 유한한 숫자만 사용할 수 있습니다.")
     if not 0 < args.rearm_pp < args.threshold_pp <= 100:
         raise ValueError("0 < 재무장 범위 < 진입 임계값 <= 100 이어야 합니다.")
-    if (not 60 <= args.pm_interval <= 600 or args.signal_ttl_min * 60 < args.pm_interval * 1.5
+    if (not 60 <= args.pm_interval <= 600 or args.signal_ttl_min <= 0
             or not 2 <= args.risk_interval <= 30 or min(args.stop_ticks, args.take_ticks, args.hold_min) <= 0
             or args.max_entries < 0 or args.cooldown_min < 0 or args.daily_loss_usd < 0 or args.commission_per_side < 0 or args.max_spread_ticks < 1):
         raise ValueError("조회 간격·위험 한도·신호 유효시간 설정을 확인하세요.")
@@ -1029,6 +1055,7 @@ def configuration(args):
         "daily_loss_usd": args.daily_loss_usd, "commission_per_side": args.commission_per_side,
         "max_spread_ticks": args.max_spread_ticks, "risk_interval": args.risk_interval,
         "market_id": MARKET_ID, "symbol": NH_SYMBOL, "quantity": 1,
+        "signal_policy": "post_close_reference_immediate_v2",
         "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"}
     session = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "start_spec": args.start, "end_spec": args.end,
         "start": start.astimezone(UTC).isoformat(), "end": end.astimezone(UTC).isoformat(),
@@ -1110,7 +1137,7 @@ def run_session(args, config, session):
         atomic_json(journal.directory / "manifest.json", {"version": VERSION, "mode": args.mode,
                     "config": config, "session": session, "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     "threshold_status": "INITIAL_UNVALIDATED", "source": "GAMMA_DISPLAY_ONLY",
-                    "rules": "시작값 고정 ±임계 %포인트; 2회 확인; 첫 도달부터 TTL; 중립 복귀 후 재무장"})
+                    "rules": "첫 임계 관측에 진입; 실제 청산 후 새 요청 확률로 기준 재설정; 보유 중 기준 고정; 첫 도달부터 TTL"})
         journal.event("process_start", recovery_only=recovery, state_path=str(state_path))
         print("실행 모드:", args.mode, "종목:", NH_SYMBOL, "수량: 1계약", flush=True)
         print("운영:", as_time(session["start"]).astimezone(KST), "~", as_time(session["end"]).astimezone(KST), flush=True)
@@ -1144,8 +1171,14 @@ def run_session(args, config, session):
                         journal.event("probability_observation", observation=row)
                         if row["ok"]:
                             signal.observe(row)
-                            delta = 100 * (row["p"] - signal.state["reference"])
-                            print(f"확률 {row['p']*100:.2f}% / 시작값 대비 {delta:+.2f}%포인트", flush=True)
+                            if signal.state["reference"] is None:
+                                print(f"확률 {row['p']*100:.2f}% / 청산 후 새 기준 확률 수신 대기", flush=True)
+                            else:
+                                delta = 100 * (row["p"] - signal.state["reference"])
+                                print(f"확률 {row['p']*100:.2f}% / 현재 기준 대비 {delta:+.2f}%포인트", flush=True)
+                            # 새 유효 확률을 받으면 다음 5초 감시 시각까지 별도로 기다리지 않는다.
+                            if signal.state.get("last_ok_at") == as_time(row["received_at"]).isoformat():
+                                next_risk = 0.0
                         else:
                             signal.failure(row["status"])
                             print("폴리마켓 수신 실패:", row["status"], flush=True)
@@ -1156,6 +1189,8 @@ def run_session(args, config, session):
                         journal.event("political_signal_state", reference=signal.state["reference"],
                                       reference_at=signal.state["reference_at"], last=signal.state["last"],
                                       armed=signal.state["armed"], candidate=signal.state["candidate"],
+                                      reference_required_after=signal.state.get("reference_required_after"),
+                                      reference_generation=signal.state.get("reference_generation"),
                                       error=signal.state["last_error"])
                         journal.csv("probabilities.csv", ["received_at", "status", "p", "best_bid", "best_ask", "metadata_updated_at"], row)
                         store.save()
