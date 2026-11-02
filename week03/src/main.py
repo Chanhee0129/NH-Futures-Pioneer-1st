@@ -31,6 +31,15 @@ def parser():
     f.add_argument('--cycles', type=int, default=12)
     f.add_argument('--interval', type=float, default=5)
     f.add_argument('--output', type=Path, required=True)
+    f.add_argument('--cache', type=Path, help='Local provider persistent cache and daily attempt ledger')
+    f=sub.add_parser('b4-local-evaluate', help='Local annotations of saved public metadata; no market or broker connection')
+    f.add_argument('--source', type=Path, required=True)
+    f.add_argument('--output', type=Path, required=True)
+    f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4_local.yaml')
+    f.add_argument('--cache', type=Path)
+    f=sub.add_parser('b4-local-audit', help='Verify local evaluation artifacts without model calls')
+    f.add_argument('directory', type=Path)
+    f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4_local.yaml')
     f=sub.add_parser('b4-audit-replay', help='Recompute saved B3-to-B4 decisions without network or LLM calls')
     f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4.yaml')
     f.add_argument('directory', type=Path)
@@ -76,6 +85,18 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command in ('b4-local-evaluate', 'b4-local-audit'):
+            if args.enable_demo_orders or args.mode != 'REPLAY':
+                raise ValueError('b4_observation_has_no_order_mode')
+            from .llm.semantic import load_policy
+            from .research.b4_local_eval import evaluate_saved, audit_saved
+            policy=load_policy(args.b4_config)
+            if args.command == 'b4-local-audit':
+                result=audit_saved(args.directory, policy)
+            else:
+                result=evaluate_saved(args.source, args.output, policy, cache_path=args.cache)
+            print(json.dumps(result, ensure_ascii=True))
+            return 0 if result['status'] == 'PASS' else 2
         if args.command in ('b4-observe', 'b4-audit-replay'):
             if args.enable_demo_orders or args.mode != 'REPLAY':
                 raise ValueError('b4_observation_has_no_order_mode')
@@ -87,7 +108,7 @@ def main(argv=None):
             else:
                 evidence=json.loads(args.semantics.read_text(encoding='utf-8')) if args.semantics else None
                 result=run_observation(load_config(args.config), policy, args.output,
-                    evidence=evidence, cycles=args.cycles, interval=args.interval)
+                    evidence=evidence, cycles=args.cycles, interval=args.interval, cache_path=args.cache)
             print(json.dumps(result, ensure_ascii=True))
             return 2 if result.get('status') == 'PARTIAL' else 0
         if args.command == 'polymarket-diagnose':

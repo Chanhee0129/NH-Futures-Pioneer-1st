@@ -1,0 +1,27 @@
+schema_version: 1
+revision: EIST-OIL-B4-local-qwen3-v1
+mode: OBSERVE_ONLY
+provider: ollama_local
+model: qwen3:8b-q4_K_M
+# Exact local Ollama manifest digest is verified before and after inference.
+model_digest: '500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41'
+quantization: Q4_K_M
+base_url: http://127.0.0.1:11435
+think: false
+temperature: 0
+seed: 7
+num_ctx: 8192
+num_predict: 512
+daily_max_calls: 20
+timeout_seconds: 120
+judgment_ttl_seconds: 86400
+max_calls: 3
+max_description_chars: 12000
+primary_market_id: '562793'
+discovery_queries:
+  - Iran
+  - oil
+prompt_file: b4_prompt.txt
+schema_file: b4_schema.json
+require_immediate_horizon: true
+require_low_reverse_causality_risk: true

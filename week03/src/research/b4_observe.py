@@ -20,7 +20,8 @@ from ..execution.ledger import ExecutionError
 from ..instruments import trade_spec
 from ..strategy.signals import decision
 from ..llm.semantic import annotate, semantic_input, b4_decision
-from ..llm.codex_client import CodexClient
+from ..llm.local_client import make_client
+from ..llm.local_cache import LocalAnnotationStore
 
 
 class Journal:
@@ -46,7 +47,8 @@ def assess(store, at, candidate, judgment, policy, *, blockers=()):
 
 
 def run_observation(config, policy, output, *, evidence=None, cycles=12, interval=5,
-                    probability=None, futures=None, client=None, clock=utcnow, sleep=time.sleep):
+                    probability=None, futures=None, client=None, clock=utcnow, sleep=time.sleep,
+                    cache_path=None):
     if type(cycles) is not int or not 1 <= cycles <= 120 or not 2 <= interval <= 30:
         raise ValueError('b4_requires_bounded_cycles_and_interval')
     selected = config.get('_selection')
@@ -58,6 +60,9 @@ def run_observation(config, policy, output, *, evidence=None, cycles=12, interva
     store, counts, errors = MarketStore(config), Counter(), Counter()
     probability = probability or ProbabilityObservations()
     annotations, pending, submitted, signals = {}, {}, set(), []
+    usage_records = []
+    cache = (LocalAnnotationStore(cache_path or ROOT / 'runtime/b4_local/annotations.sqlite')
+             if policy['provider'] == 'ollama_local' else None)
     pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='eist-semantic')
     manifest = {'mode': 'B4_OBSERVE_ONLY', 'data_kind': 'REAL', 'started_at': iso(started),
         **git_info(), 'code_sha256': code_hash(), 'config_hash': digest(config),
@@ -70,6 +75,12 @@ def run_observation(config, policy, output, *, evidence=None, cycles=12, interva
     write_json(Path(output) / 'run_manifest.json', {**manifest, 'status': 'RUNNING'})
     write_json(Path(output) / 'policy_snapshot.json', policy)
 
+    def evaluate_candidate(candidate):
+        if cache:
+            return cache.evaluate(candidate, policy, client, clock=clock)
+        return {'record': annotate(candidate, policy, client, clock=clock),
+                'cache_hit': False, 'inference_attempted': True}
+
     def enqueue(candidate):
         if not client or len(submitted) >= policy['max_calls']:
             return
@@ -80,13 +91,18 @@ def run_observation(config, policy, output, *, evidence=None, cycles=12, interva
             return
         if key not in submitted:
             submitted.add(key)
-            pending[pool.submit(annotate, candidate, policy, client, clock=clock)] = key
+            pending[pool.submit(evaluate_candidate, candidate)] = key
             counts['llm_calls_submitted'] += 1
 
     def drain(wait=False):
         for future, key in list(pending.items()):
             if wait or future.done():
-                record = future.result()
+                result = future.result()
+                record = result['record']
+                counts['llm_cache_hits'] += int(result['cache_hit'])
+                counts['llm_inference_attempts'] += int(result['inference_attempted'])
+                if result['inference_attempted']:
+                    usage_records.append(record)
                 annotations[key] = record
                 journal.append('llm_judgments.jsonl', record)
                 counts['llm_calls_completed'] += 1
@@ -101,7 +117,7 @@ def run_observation(config, policy, output, *, evidence=None, cycles=12, interva
     try:
         if client is None:
             try:
-                client = CodexClient()
+                client = make_client(policy)
             except ValueError:
                 errors['llm_provider_unavailable'] += 1
         if futures is None:
@@ -205,9 +221,12 @@ def run_observation(config, policy, output, *, evidence=None, cycles=12, interva
             alpha_evaluation='NOT_VERIFIED', cost_usd=None, cost_status='NOT_REPORTED_BY_CLI',
             llm_completed_after_last_assessment=sum(stamp(r['completed_at']) > stamp(signals[-1]['decision_timestamp'])
                 for r in annotations.values()) if signals else len(annotations))
-        manifest['llm_usage'] = {key: sum((r.get('usage') or {}).get(key, 0) for r in annotations.values())
+        if policy['provider'] == 'ollama_local':
+            manifest.update(cost_usd=0, cost_status='LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE',
+                            model_digest=policy['model_digest'], daily_budget_timezone='Asia/Seoul')
+        manifest['llm_usage'] = {key: sum((r.get('usage') or {}).get(key, 0) for r in usage_records)
                                 for key in ('input_tokens', 'output_tokens', 'cached_input_tokens')}
-        manifest['llm_mean_latency_ms'] = mean(r['latency_ms'] for r in annotations.values()) if annotations else None
+        manifest['llm_mean_latency_ms'] = mean(r['latency_ms'] for r in usage_records) if usage_records else None
         manifest['full_B4_trading_validation'] = 'NOT_VERIFIED_OBSERVATION_ONLY'
         report = [
             '# B4 실제 관측 실행 보고', '',

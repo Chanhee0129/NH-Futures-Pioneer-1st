@@ -11,11 +11,14 @@ from ..common import ROOT, digest, stamp, iso
 def load_policy(path=None):
     path = Path(path or ROOT / 'config/b4.yaml')
     policy = yaml.safe_load(path.read_text(encoding='utf-8'))
-    if (policy.get('mode') != 'OBSERVE_ONLY' or policy.get('provider') != 'codex_exec'
+    if (policy.get('mode') != 'OBSERVE_ONLY' or policy.get('provider') not in ('codex_exec', 'ollama_local')
             or not isinstance(policy.get('model'), str) or not policy['model'].strip()
             or policy.get('require_immediate_horizon') is not True
             or policy.get('require_low_reverse_causality_risk') is not True):
         raise ValueError('b4_observation_policy_required')
+    if policy['provider'] == 'ollama_local':
+        from .local_client import validate_local_policy
+        validate_local_policy(policy)
     for key, lower, upper in [('timeout_seconds', 5, 120), ('judgment_ttl_seconds', 1, 86400),
                               ('max_calls', 1, 10), ('max_description_chars', 100, 20000)]:
         value = policy.get(key)
@@ -91,14 +94,24 @@ def annotate(candidate, policy, client, *, clock=lambda: datetime.now(timezone.u
               'schema_hash': policy['_schema_hash'], 'status': 'ERROR', 'response': None,
               'usage': None, 'cost_usd': None, 'cost_status': 'NOT_REPORTED_BY_CLI',
               'tool_calls': 0, 'empirical_alpha': 'NOT_VERIFIED'}
+    if client.provider == 'ollama_local':
+        record.update(cost_usd=0, cost_status='LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE')
     begin = time.monotonic()
     try:
+        if client.provider != policy['provider']:
+            raise ValueError('llm_provider_mismatch')
         payload = semantic_input(candidate, max_description_chars=policy['max_description_chars'])
         if stamp(candidate['received_at']) > stamp(started):
             raise ValueError('metadata_not_yet_available')
         record.update(input=payload, input_hash=digest(payload))
         result = client.infer(payload, policy)
         record.update({k: result.get(k) for k in ('usage', 'cli_version', 'tool_calls')})
+        if client.provider == 'ollama_local':
+            for key in ('runtime_version', 'model_digest', 'quantization', 'inference_options',
+                        'timings_ns', 'cost_usd', 'cost_status'):
+                record[key] = result.get(key)
+            if record['model_digest'] != policy['model_digest']:
+                raise ValueError('llm_model_digest_mismatch')
         record['raw_response'] = result['text']
         if result.get('tool_calls') != 0:
             raise ValueError('llm_tool_use_forbidden')
@@ -118,10 +131,10 @@ def annotate(candidate, policy, client, *, clock=lambda: datetime.now(timezone.u
     return record
 
 
-def judgment_reason(record, candidate, policy, at):
+def judgment_reason(record, candidate, policy, at, *, require_primary=True):
     if not candidate:
         return 'llm_current_metadata_missing'
-    if candidate.get('market_id') != str(policy['primary_market_id']):
+    if require_primary and candidate.get('market_id') != str(policy['primary_market_id']):
         return 'llm_not_B3_primary_market'
     if not record:
         return 'llm_judgment_missing'
@@ -132,6 +145,8 @@ def judgment_reason(record, candidate, policy, at):
             return 'llm_record_hash_mismatch'
         if record['status'] != 'OK' or record['provider'] != policy['provider']:
             return 'llm_unverified_provider_or_response'
+        if policy['provider'] == 'ollama_local' and record.get('model_digest') != policy['model_digest']:
+            return 'llm_model_digest_mismatch'
         if candidate['data_kind'] == 'REAL' and record.get('inference_kind') != 'REAL_LLM':
             return 'llm_mock_not_real_inference'
         if (record['policy_hash'] != digest(policy) or record['model'] != policy['model']
