@@ -25,6 +25,12 @@ def parser():
     p.add_argument("--freeze-file",type=Path)
     p.add_argument("--enable-demo-orders",action="store_true")
     sub=p.add_subparsers(dest="command")
+    f=sub.add_parser('build-review-set', help='Capture public market definitions and blank human-review forms; no LLM or orders')
+    f.add_argument('--output', type=Path, required=True)
+    f.add_argument('--sampling', type=Path, default=ROOT/'config/review_dataset.yaml')
+    f.add_argument('--raw-output', type=Path, help='Optional private raw search archive')
+    f=sub.add_parser('audit-review-set', help='Verify original blank review dataset and provenance')
+    f.add_argument('directory', type=Path)
     f=sub.add_parser('b4-observe', help='Read-only real-data collection and bounded LLM annotations; no orders')
     f.add_argument('--b4-config', type=Path, default=ROOT/'config/b4.yaml')
     f.add_argument('--semantics', type=Path)
@@ -85,6 +91,15 @@ def parser():
 def main(argv=None):
     args=parser().parse_args(argv)
     try:
+        if args.command in ('build-review-set', 'audit-review-set'):
+            if args.enable_demo_orders or args.mode != 'REPLAY':
+                raise ValueError('review_dataset_has_no_order_mode')
+            from .research.review_dataset import build_review_set, audit_review_set, load_sampling
+            result = (audit_review_set(args.directory) if args.command == 'audit-review-set' else
+                      build_review_set(args.output, policy=load_sampling(args.sampling),
+                                       raw_directory=args.raw_output))
+            print(json.dumps(result, ensure_ascii=True))
+            return 2 if result['status'] == 'PARTIAL' else 0
         if args.command in ('b4-local-evaluate', 'b4-local-audit'):
             if args.enable_demo_orders or args.mode != 'REPLAY':
                 raise ValueError('b4_observation_has_no_order_mode')

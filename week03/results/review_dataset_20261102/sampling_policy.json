@@ -1,0 +1,74 @@
+{
+  "revision": "EIST-human-review-v1",
+  "seed": "eist-oil-review-20261102-v1",
+  "target_cases": 60,
+  "minimum_cases": 50,
+  "reviewer_count": 1,
+  "repeat_review_cases": 20,
+  "events_per_query": 20,
+  "max_pages": 1,
+  "max_markets_per_event": 1,
+  "follower": "MCLZ26",
+  "horizon_minutes": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "exclude_previously_model_evaluated_events": true,
+  "known_judgments": "results/b4_observation_20261102/llm_judgments.jsonl",
+  "strata": [
+    {
+      "name": "oil_price_reference",
+      "target": 6,
+      "queries": [
+        "crude oil",
+        "WTI",
+        "oil price"
+      ]
+    },
+    {
+      "name": "supply_geopolitics",
+      "target": 20,
+      "queries": [
+        "Iran",
+        "Hormuz",
+        "OPEC",
+        "oil production",
+        "sanctions",
+        "Saudi Arabia"
+      ]
+    },
+    {
+      "name": "macro_policy",
+      "target": 14,
+      "queries": [
+        "Federal Reserve",
+        "recession",
+        "inflation",
+        "China GDP",
+        "tariffs",
+        "Senate"
+      ]
+    },
+    {
+      "name": "indirect_ambiguous",
+      "target": 10,
+      "queries": [
+        "hurricane",
+        "climate",
+        "shipping",
+        "renewable energy"
+      ]
+    },
+    {
+      "name": "unrelated_control",
+      "target": 10,
+      "queries": [
+        "NBA",
+        "Oscars",
+        "World Cup"
+      ]
+    }
+  ]
+}
