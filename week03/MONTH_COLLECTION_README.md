@@ -6,6 +6,11 @@
 `results/month_collection_20261102/`, 계속 증가하는 데이터는 Git에서 제외된
 `D:\PycharmProjects\nhrestapipionner\data\llm_risk\oil_month_20261102\observations.sqlite`에 저장한다.
 
+지속 수집은 **11/02 16:20 KST에 시작**했다. 16:23 확인 시 예약 작업 성공 코드 0,
+heartbeat 약 4초, SQLite 무결성 `ok`였다. 초기 90초 검증을 포함한 누적 저장량은
+호가 112건, 차트 스냅샷 24건, Gamma 관측 75건이다. 검증 종료와 지속 수집 시작 사이의
+공백 2건(월물별 1건)도 기록했다. 데이터는 계속 증가하므로 이 수치는 확인 시점의 스냅샷이다.
+
 ## 이번에 실제 확인한 내용
 
 | 항목 | 관측 결과 | 사용 제한 |

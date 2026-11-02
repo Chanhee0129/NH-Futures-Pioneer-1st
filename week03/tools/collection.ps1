@@ -7,6 +7,8 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $scriptFile = $PSCommandPath
 $config = Join-Path $repo 'week03\config\collection.yaml'
+$endLine = Select-String -LiteralPath $config -Pattern '^end_at:'
+$endText = $endLine.Line.Substring(7).Trim().Trim("'").Trim('"')
 $taskName = 'EIST-Oil-ReadOnly-20261102'
 $DataRoot = [IO.Path]::GetFullPath($DataRoot)
 New-Item -ItemType Directory -Path $DataRoot -Force | Out-Null
@@ -54,14 +56,15 @@ if ($Action -eq 'Register') {
         (New-ScheduledTaskTrigger -AtLogOn -User ([Security.Principal.WindowsIdentity]::GetCurrent().Name)),
         (New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 31))
     )
+    foreach ($trigger in $triggers) {
+        $trigger.EndBoundary = ([DateTimeOffset]::Parse($endText)).ToString('yyyy-MM-ddTHH:mm:sszzz')
+    }
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
     $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
     Register-ScheduledTask -TaskName $taskName -Action $job -Trigger $triggers -Settings $settings -Principal $principal -Description 'Read-only MCL and Gamma collection; no orders or LLM; worker ends 2026-12-02 KST.' -Force | Select-Object TaskName,State
     return
 }
 if (Test-Path -LiteralPath (Join-Path $DataRoot 'STOP')) { Write-Output 'STOP_FILE_PRESENT'; return }
-$endLine = Select-String -LiteralPath $config -Pattern '^end_at:'
-$endText = $endLine.Line.Substring(7).Trim().Trim("'").Trim('"')
 if ([DateTimeOffset]::UtcNow -ge [DateTimeOffset]::Parse($endText)) { Write-Output 'COLLECTION_PERIOD_ENDED'; return }
 $process = Owned-Process
 if ($process) { Write-Output "ALREADY_RUNNING pid=$($process.Id)"; return }
