@@ -9,7 +9,7 @@
 - 환경: NH 해외선물 **모의계좌**, 실전 서버 미지원
 - 상품: **CME Group / NYMEX 마이크로 WTI 원유 선물, MCLZ26, 2026년 12월물, USD**
 - 수량·틱: **동시 1계약**, 100배럴, 0.01달러/배럴 = 1틱 = 1계약당 1달러
-- 현재 검증(11/03 Semantic Screening): **3주차 648 PASS / 0 FAIL. 전체 847 PASS / 3 FAIL / 1 SKIP**. 신규 오프라인 테스트 44개를 포함한다. 실패 3건은 기준 커밋 사본에서도 재현된 2주차 토큰 수명 검사이며 이번에 수정하지 않았다. 실제 NH 인증·주문·체결은 이번 작업에서 수행하지 않았다.
+- 현재 검증(11/03 방향별 Risk Manager): **3주차 697 PASS / 0 FAIL / 0 SKIP. 전체 896 PASS / 3 FAIL / 1 SKIP**. 2주차 토큰 수명 실패 3건은 기준 `236c5ac` 사본에서도 동일하게 재현됐다. 이번 LLM 작업에서 NH 인증·주문·취소는 수행하지 않았다. 직전 별도 읽기 전용 감사의 계약·호가 확인과 실제 체결을 구분한다.
 
 **안전성 Gate 적용:** 원천 가격 신선도 미검증 Gamma 확률은 정치 후보·Shadow 연구에만 사용하며 자동 신규 주문을 차단한다. 차단 사유는 `POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED`다. 기본 일일 진입 한도 2회·손실 한도 50 USD를 적용했다. **RESEARCH_READY PASS / DEMO_API_READY PASS(읽기 전용 사전점검) / AUTO_DEMO_READY BLOCKED**. [최종 Gate 감사](docs/PECO_GATE_AUDIT.md)를 먼저 읽는다. 실제 체결은 미검증이며 아래 demo 명령은 설정 미리보기다.
 
@@ -28,22 +28,27 @@ Semantic Filtering을 참고해 **관계 사전 심사 → 판단 고정 → S1 
   실시간 뉴스·Bluesky·외부 검색·손익을 입력하지 않는다. 최신 정치 사실이나 모델 지식 cutoff를 검증한 것은 아니다.
 - **LLM Decision:** 경제적 개연성, 전달 방향, horizon 적합성, 반론을 JSON으로 기록한다.
   ALLOW/VETO/ABSTAIN은 경제적 의미의 판단이며 수익 성공 확률이 아니다.
-- **Comparison:** 고정된 H+ 판단을 같은 S1 후보에 재사용한다. H−는 연구 비교용이며 주문을 뒤집지 않는다.
-  같은 관계를 거래마다 다시 호출하지 않는다. S2는 NH 주문 권한이 없는 가상 전략이다.
+- **Comparison:** H+ 아래 **확률 상승→LONG**, **확률 하락→SHORT**을 별도 관계로 각각 한 번 심사한다.
+  각 심사에서 H−와 H0도 검토하며, 하락 경로가 상승 경로와 대칭이라고 가정하지 않는다.
+  두 판단을 사전에 고정하고 기존 Journal의 방향·시장 정의·보유기간·발생시각에 맞춰 연결한다.
+  거래별 추가 LLM 호출은 없고, S2는 NH 주문 권한이 없는 별도 프로세스다. `run.py` 변경은 **0바이트**다.
 
-실제 **Qwen3-8B Q4_K_M / Ollama 0.40.13**의 H+·H− 각각 3회 추론은 **6/6 유효, 모두 ABSTAIN**이었다.
-방향·horizon·판단의 조합이 관계별로 3/3 일치했다. 요청당 2.515~2.734초(평균 2.596초)였다.
-적용 시작은 **2026-11-03 18:34:23.318343 KST**로 고정했으며 이전 거래에 소급하지 않는다.
-처음 6회는 model 필드 오류로 무효였고 `technical_v1/`에 보존했다. 모델명 const만 추가한 v2 결과이며
-ABSTAIN을 피하기 위해 경제적 판단 규칙을 완화하지 않았다.
+실제 **Qwen3-8B Q4_K_M / Ollama 0.40.13**으로 방향별 한 번씩 추론해 **2/2 유효, 모두 ABSTAIN**을 받았다.
+LONG 6.953초, SHORT 2.812초이며 cold-start를 포함한 관측치다. 반복 일관성은 이번 한 번의 평가로 측정하지 않았다.
+적용 시작은 **2026-11-03 23:08:27.732684 KST**다. 60분 horizon을 경제적으로 뒷받침하지 못한다는 모델 판단을
+그대로 보존했다. 모델 응답의 정형적 설명과 내부 모호함도 결과 보고서에 기록하며 판단 품질을 입증했다고 주장하지 않는다.
+모델 종료 후 같은 심사를 재실행하면 `FROZEN_REUSED`, 추가 추론 **0회**다.
+기존 H+·H− 3회 평가와 technical_v1 결과는 [이전 실험](results/peco_semantic_20261103/REPORT.md)에 그대로 보존했다.
 
 검사한 기존 짧은 collect 기록은 후보·주문·체결 **0건**, 실제 S1/S2 수익 비교는 **NOT ESTIMABLE**이다.
 합성 5개 시나리오로 손실 차단·놓친 이익·다음 호가 체결·사후 적용 차단을 별도 검증했다.
 관계 하나를 고정 심사하면 모든 거래를 허용하거나 보류할 수 있다. 거래별 우수 선별이나 단일 선거의
 통계적 초과수익을 주장하지 않는다. Gamma 원천 시점 미검증과 실제 MCL 체결 미검증도 그대로 남는다.
 
-정확한 CLI와 설계는 [PECO_SEMANTIC_SCREENING.md](docs/PECO_SEMANTIC_SCREENING.md),
-실측·테스트·한계는 [실행 보고서](results/peco_semantic_20261103/REPORT.md)를 참고한다.
+**11월 4일 정확한 실행 순서:** [LLM_RISK_MANAGER.md](docs/LLM_RISK_MANAGER.md).
+실측·테스트·한계는 [현재 실행 보고서](results/peco_llm_screening_20261103/REPORT.md),
+계약·세션 및 451 근거는 [직전 읽기 전용 감사](results/peco_readiness_20261103_2240/REPORT.md)를 참고한다.
+기존 H+·H− 비교 설계는 [PECO_SEMANTIC_SCREENING.md](docs/PECO_SEMANTIC_SCREENING.md)에 남겨 두었다.
 아래 기존 거래별 Evidence Shadow와 B4는 재현을 위한 이전 경로로 보존하며 기본 사전 심사의 의존성이 아니다.
 
 ## 실행

@@ -1,0 +1,108 @@
+{
+  "week03": {
+    "passed": 697,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 38.138,
+    "subtests_passed": 49,
+    "failures": [],
+    "skip_reasons": []
+  },
+  "repository": {
+    "passed": 896,
+    "failed": 3,
+    "skipped": 1,
+    "seconds": 72.099,
+    "subtests_passed": 154,
+    "failures": [
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_expired_refresh_response_stops_before_cutoff_market_read",
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_preflight_still_blocks_buy_when_token_expires_before_close"
+    ],
+    "skip_reasons": [
+      "Not applicable: runner has no WebSocket client, access-key or resubscribe path"
+    ]
+  },
+  "baseline_token_tests": {
+    "passed": 0,
+    "failed": 3,
+    "skipped": 0,
+    "seconds": 0.187,
+    "subtests_passed": 0,
+    "failures": [
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_expired_refresh_response_stops_before_cutoff_market_read",
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+      "week02.tests.test_token_lifetime.TokenLifetimeTests::test_preflight_still_blocks_buy_when_token_expires_before_close"
+    ],
+    "skip_reasons": []
+  },
+  "baseline_failures_identical": true,
+  "base_week02_unchanged": true,
+  "new_risk_manager_tests": 20,
+  "preserved_prior_readiness_tests": 29,
+  "real_llm": {
+    "attempts": 2,
+    "valid": 2,
+    "decisions": {
+      "ABSTAIN": 2
+    },
+    "model": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "runtime": "0.40.13",
+    "latency_ms": [
+      6953.0,
+      2812.0
+    ],
+    "repeat_consistency": "NOT_MEASURED_SINGLE_EVALUATION",
+    "server_stopped_after_evaluation": true,
+    "frozen_reuse_calls": 0
+  },
+  "actual_journal": {
+    "E0": "Original S1",
+    "E1": "Frozen relationship H+ screening; H- never reverses S1 orders",
+    "candidate_count": 0,
+    "rejected_candidates": [],
+    "s1_order_intents": 0,
+    "s1_fill_confirmations": 0,
+    "s1_completed_trades": 0,
+    "mapping_states": {},
+    "pretrade_allow": 0,
+    "pretrade_veto": 0,
+    "pretrade_abstain": 0,
+    "comparable_trades": 0,
+    "performance_status": "NOT_ESTIMABLE",
+    "s1_comparable_net_usd": null,
+    "s2_counterfactual_net_usd": null,
+    "loss_avoided_usd": null,
+    "profit_missed_usd": null,
+    "data_kind": "REAL_OBSERVED_UNVERIFIED",
+    "new_llm_calls": 0,
+    "order_authority": false,
+    "limitations": [
+      "One relationship can allow or exclude all candidates; no trade-selection superiority claim.",
+      "S2 conditions on S1 candidate/reference path; no independent reference reset claim.",
+      "Next valid bid/ask, one contract, same risk/cost settings, zero extra slippage assumption.",
+      "Historical candidates predating freeze remain POSTHOC_ONLY. No retrospective activation."
+    ]
+  },
+  "s1_sha256_before": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+  "s1_sha256_after": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+  "s1_changed": false,
+  "AUTO_DEMO_READY": "BLOCKED",
+  "safety_evidence": "../peco_readiness_20261103_2240/REPORT.md",
+  "orders_sent": 0,
+  "nh_authenticated_in_this_llm_task": false,
+  "generated_at": "2026-11-03T14:14:33.606919+00:00",
+  "initial_focused_attempt": "63 passed, 1 context-budget test failed; prompt compressed before real inference. Subsequent 64 focused passed.",
+  "commands": [
+    "python -m pytest week03/tests week03/test -q --basetemp=week03/runtime/pytest_risk_full_2312 --junitxml=week03/runtime/risk_week03.xml",
+    "python -m pytest -q --basetemp=week03/runtime/pytest_risk_repo_2315 --junitxml=week03/runtime/risk_repository.xml",
+    "python -m pytest week02/tests/test_token_lifetime.py -q --basetemp=temporary --junitxml=baseline_token_tests.xml (in exported baseline directory)"
+  ],
+  "final_portable_hash_regression": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.85
+  }
+}

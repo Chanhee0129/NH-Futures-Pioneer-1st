@@ -1,0 +1,44 @@
+{
+  "run_identity": "3f121805d84b2bc28fccacf09783512af5d5afad179eb46a90762a90b47fe278",
+  "mode": "SHADOW_ONLY",
+  "order_authority": false,
+  "created_at": "2026-11-03T14:07:17.873865+00:00",
+  "horizon_source": "CURRENT_S1_PARSER_DEFAULT",
+  "input_document_hash": "18f7dd4c585bd8b29eb74ac58ce04893264fee04f7e4ff220157c6672376dad0",
+  "policy_hash": "404b8dc857d584197fd9f141e470b3a0fe1c712028790b403fd8595df3d6288d",
+  "prompt_version": "PECO-direction-screening-v1",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "model_knowledge_cutoff": "NOT_VERIFIED",
+  "news_retrieval": false,
+  "code_sha256": {
+    "semantic_screening.py": "5bcf5edd7a9febf131af4a32e71c03cb661b96cf67a422a055f68d4d9b50f4c6",
+    "relationship_screening.py": "b4bf8dfd3645d5bf2eae6515e76e5693645a4183ca8883a0a8b1a10709e6a131"
+  },
+  "commit_sha": "236c5ac9cf1d00b9496a405461bfc61517e32590",
+  "working_tree_dirty": true,
+  "s1_sha256_before": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+  "s1_sha256_after": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+  "s1_changed": false,
+  "base_branch": "feat/week03-semantic-screening",
+  "base_commit": "236c5ac9cf1d00b9496a405461bfc61517e32590",
+  "target_branch": "feat/week03-llm-risk-manager",
+  "canonical_frozen_file": "screening_summary.json",
+  "alias_files": {
+    "relationship_assessments.json": "Exact copy of screening_summary.json",
+    "llm_inference_log.jsonl": "Exact copy of semantic_judgments.jsonl",
+    "shadow_comparison.csv": "Actual observed_collect comparison; zero candidate rows"
+  },
+  "s1_preserved": {
+    "threshold_pp": 2,
+    "hold_min": 60,
+    "stop_ticks": 20,
+    "take_ticks": 20,
+    "symbol": "MCLZ26",
+    "quantity": 1,
+    "max_entries": 2,
+    "daily_loss_usd": 50
+  },
+  "orders_sent": 0,
+  "nh_authenticated_in_this_llm_task": false,
+  "implementation_commit_sha": "119252bec2ace817e587e75cc8d3a1c29186eb9f"
+}

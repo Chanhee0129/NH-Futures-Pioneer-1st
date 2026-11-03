@@ -1,0 +1,48 @@
+{
+  "comparison_identity": "6e135dad8eba2cd5dda2d2c1c1e30482b41c1a30f529f9a0082eb5d2163a6ba3",
+  "s1": {
+    "config": {
+      "threshold_pp": 2.0,
+      "rearm_pp": 1.0,
+      "pm_interval": 300,
+      "signal_ttl_min": 10,
+      "cooldown_min": 10,
+      "stop_ticks": 20,
+      "take_ticks": 20,
+      "hold_min": 60,
+      "max_entries": 2,
+      "daily_loss_usd": 50.0,
+      "commission_per_side": 1.0,
+      "max_spread_ticks": 5,
+      "risk_interval": 5,
+      "market_id": "562793",
+      "symbol": "MCLZ26",
+      "quantity": 1
+    },
+    "session": {
+      "id": "synthetic-local",
+      "start": "2026-11-03T06:55:00+00:00",
+      "end": "2026-11-03T09:00:00+00:00",
+      "entry_cutoff": "2026-11-03T08:45:00+00:00",
+      "flatten_at": "2026-11-03T08:58:00+00:00"
+    },
+    "mode": "REPLAY",
+    "data_kind": "SYNTHETIC"
+  },
+  "freezes_by_direction": {
+    "LONG": {
+      "freeze_id": "PECO-FROZEN-0da2ab5ebbb1d173b3edff5e",
+      "freeze_hash": "51c4bc9077b69248a5c89989a3e1a91df52476ba66e22f02858a9a33ed446b6a"
+    },
+    "SHORT": {
+      "freeze_id": "PECO-FROZEN-e88e4b5df48f5c43daf2c85e",
+      "freeze_hash": "875cb0495457f337b9a0e532f18ce8e7b9de21db71660c8981b169b00855b44d"
+    }
+  },
+  "order_authority": false,
+  "news_retrieval": false,
+  "mode": "SHADOW_ONLY",
+  "source_manifest_hash": "69f664d7333dc1c2f774ccc1a842a7f555b8545ff0587c5230dcab59213fad7b",
+  "commit_sha": "236c5ac9cf1d00b9496a405461bfc61517e32590",
+  "working_tree_dirty": true
+}
