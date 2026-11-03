@@ -625,6 +625,8 @@ class PoliticalSignal:
         self.state.setdefault("reference_required_after", None)
         self.state.setdefault("reference_not_before", None)
         self.state.setdefault("reference_generation", 0)
+        # Missing fields in legacy state fail closed for NEW entries only.
+        self.state.setdefault("source_price_freshness_verified", False)
 
     def await_reference(self, after, reason="trade_closed"):
         """실제 청산 체결·잔고 0 확인 뒤 호출한다. 보유 중 기준은 변경하지 않는다."""
@@ -632,9 +634,11 @@ class PoliticalSignal:
         self.state.update(reference=None, reference_at=None, reference_required_after=after,
                           reference_not_before=after, reference_reset_reason=reason,
                           candidate=None, armed=False, last=None, last_ok_at=None, last_error=None)
+        self.state["source_price_freshness_verified"] = False
 
     def failure(self, status):
         self.state.update(candidate=None, armed=False, last_error=status)
+        self.state["source_price_freshness_verified"] = False
 
     def observe(self, row):
         at = as_time(row["received_at"])
@@ -658,6 +662,8 @@ class PoliticalSignal:
         if previous and (at - as_time(previous)).total_seconds() > c["pm_interval"] * 1.75 + 15:
             self.failure("observation_gap")
         s.update(last=p, last_ok_at=at.isoformat(), last_error=None)
+        # A recent HTTP receipt / Gamma updatedAt is NOT a source-price timestamp.
+        s["source_price_freshness_verified"] = row.get("source_price_freshness_verified") is True
         if s["reference"] is None:
             s.update(reference=p, reference_at=at.isoformat(), armed=True, candidate=None,
                      reference_required_after=None, reference_generation=s["reference_generation"] + 1)
@@ -682,6 +688,7 @@ class PoliticalSignal:
             s["candidate"] = {"id": str(s["sequence"]), "side": direction, "count": 1,
                               "created_at": at.isoformat(), "last_observed_at": at.isoformat(), "p": p,
                               "reference": s["reference"], "reference_generation": s["reference_generation"]}
+            s["candidate"]["source_price_freshness_verified"] = s["source_price_freshness_verified"]
             s["armed"] = False
 
     def decision(self, at):
@@ -697,6 +704,15 @@ class PoliticalSignal:
 
     def consume(self):
         self.state["candidate"] = None
+
+
+def political_entry_blockers(signal):
+    """Execution eligibility only; collect/Shadow still see the original signal."""
+    candidate = signal.state.get("candidate") or {}
+    if (signal.state.get("source_price_freshness_verified") is not True
+            or candidate.get("source_price_freshness_verified") is not True):
+        return ["POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED"]
+    return []
 
 
 class Executor:
@@ -851,6 +867,11 @@ class Executor:
         print(f"{'진입' if purpose == 'entry' else '청산'} 주문: {leg['status']}, 번호={leg['broker_id']}", flush=True)
 
     def enter(self, candidate, signal):
+        blockers = political_entry_blockers(signal)
+        if blockers:
+            self.journal.event("entry_assessment", blockers=blockers, candidate=candidate,
+                               source_price_freshness_verified=False, order_submitted=False)
+            return False
         snap = self.refresh()
         if self.state.get("active") or self.state.get("halt_reason"):
             return False
@@ -901,7 +922,7 @@ class Executor:
         if quote:
             checks.extend([(quote["bid_qty"] < 1 or quote["ask_qty"] < 1, "최우선 호가 잔량 부족"),
                            (quote["spread_ticks"] > c["max_spread_ticks"], "MCL 호가 차이 초과")])
-        return [label for blocked, label in checks if blocked]
+        return political_entry_blockers(signal) + [label for blocked, label in checks if blocked]
 
     def exit(self, reason):
         snap = self.refresh()
@@ -1030,8 +1051,8 @@ def make_parser():
     parser.add_argument("--stop-ticks", type=int, default=20)
     parser.add_argument("--take-ticks", type=int, default=20)
     parser.add_argument("--hold-min", type=int, default=60)
-    parser.add_argument("--max-entries", type=int, default=0, help="계좌별 일일 진입 시도 한도. 기본 0=제한 없음")
-    parser.add_argument("--daily-loss-usd", type=float, default=0, help="전략 일일 손실 한도 USD. 기본 0=제한 없음")
+    parser.add_argument("--max-entries", type=int, default=2, help="계좌별 일일 진입 시도 한도. 기본 2회, 명시적 0=제한 없음")
+    parser.add_argument("--daily-loss-usd", type=float, default=50, help="전략 일일 손실 한도 USD. 기본 50, 명시적 0=제한 없음")
     parser.add_argument("--commission-per-side", type=float, default=1, help="실제 비용 미검증 시 사용하는 편도 비용 가정")
     parser.add_argument("--max-spread-ticks", type=int, default=5, help="신규 진입 허용 MCL 최우선 호가 차이")
     parser.add_argument("--risk-interval", type=int, default=5, help="NH 위험 감시 간격 초")
@@ -1113,6 +1134,7 @@ def configuration(args):
         "daily_loss_usd": args.daily_loss_usd, "commission_per_side": args.commission_per_side,
         "max_spread_ticks": args.max_spread_ticks, "risk_interval": args.risk_interval,
         "market_id": MARKET_ID, "symbol": NH_SYMBOL, "quantity": 1,
+        "execution_gate_policy": "source_price_verified_v1",
         "signal_policy": "post_close_reference_immediate_v2",
         "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"}
     session = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "start_spec": args.start, "end_spec": args.end,
@@ -1208,6 +1230,7 @@ def run_session(args, config, session):
         worker = None
         stopping, clean, last_heartbeat, next_risk = recovery, False, 0.0, 0.0
         last_blockers = None
+        last_source_assessment = None
         deadline = now_utc() + timedelta(seconds=120) if recovery else as_time(session["end"])
         contract_verified = recovery or client is None
         while now_utc() < as_time(session["start"]) and not stopping:
@@ -1252,6 +1275,16 @@ def run_session(args, config, session):
                                       reference_required_after=signal.state.get("reference_required_after"),
                                       reference_generation=signal.state.get("reference_generation"),
                                       error=signal.state["last_error"])
+                        # Also expose the automatic-entry blocker in collect mode,
+                        # without constructing/authenticating a broker or consuming S1.
+                        candidate = signal.state.get("candidate")
+                        if candidate and political_entry_blockers(signal):
+                            assessment = (candidate["id"], candidate["created_at"], candidate["side"])
+                            if assessment != last_source_assessment:
+                                journal.event("entry_assessment", candidate=candidate,
+                                              blockers=political_entry_blockers(signal),
+                                              source_price_freshness_verified=False, order_submitted=False)
+                                last_source_assessment = assessment
                         journal.csv("probabilities.csv", ["received_at", "status", "p", "best_bid", "best_ask", "metadata_updated_at"], row)
                         store.save()
                     if time.monotonic() >= next_risk:

@@ -1,0 +1,42 @@
+{
+  "PECO-79d081a8f03836139ea648e38730f351:E1": [
+    {
+      "evidence_id": "dallas-oil-risk-2026",
+      "included": true,
+      "reason": null,
+      "provided_to_model": false
+    },
+    {
+      "evidence_id": "fed-futures-premia-20261009",
+      "included": false,
+      "reason": "llm_sensitive_text_excluded",
+      "provided_to_model": false
+    },
+    {
+      "evidence_id": "congress-war-powers-2024",
+      "included": true,
+      "reason": null,
+      "provided_to_model": false
+    }
+  ],
+  "PECO-79d081a8f03836139ea648e38730f351:E2": [
+    {
+      "evidence_id": "dallas-oil-risk-2026",
+      "included": true,
+      "reason": null,
+      "provided_to_model": true
+    },
+    {
+      "evidence_id": "fed-futures-premia-20261009",
+      "included": false,
+      "reason": "llm_sensitive_text_excluded",
+      "provided_to_model": false
+    },
+    {
+      "evidence_id": "congress-war-powers-2024",
+      "included": true,
+      "reason": null,
+      "provided_to_model": true
+    }
+  ]
+}

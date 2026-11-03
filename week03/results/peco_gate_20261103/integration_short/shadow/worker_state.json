@@ -1,0 +1,112 @@
+{
+  "identity": "346ae3a3eaf7b147088d4a29a4c86aa10e860497504163e8934be9d78e486fd2",
+  "candidates": {
+    "PECO-c306495fd8a59ce91cf4245cf1201541": {
+      "signal_id": "PECO-c306495fd8a59ce91cf4245cf1201541",
+      "candidate_id": "1",
+      "session_id": "e1e7ee5d9482",
+      "reference_generation": 1,
+      "market_id": "562793",
+      "symbol": "MCLZ26",
+      "hypothesis": "H+",
+      "signal_created_at": "2026-11-03T07:05:00+00:00",
+      "signal_decision_at": "2026-11-03T07:05:00+00:00",
+      "probability_received_at": "2026-11-03T07:05:00+00:00",
+      "probability_requested_at": "2026-11-03T07:04:59+00:00",
+      "signal_expires_at": "2026-11-03T07:15:00+00:00",
+      "reference_probability": 0.7,
+      "current_probability": 0.6699999999999999,
+      "political_change_pp": -3.0,
+      "direction": "SHORT",
+      "market_definition": {
+        "market_id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 election?",
+        "resolution_criteria": "SYNTHETIC validation definition, not actual election evidence.",
+        "outcome_label": "Yes",
+        "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+      },
+      "definition_hash": "05e737c8b6c5a8771756866ccae43cf1be5d0c36f489d3821ff4dd56356936b3",
+      "probability_source": "GAMMA_DISPLAY_ONLY",
+      "source_price_freshness_verified": false,
+      "provider_price_timestamp": null,
+      "metadata_updated_at": null,
+      "evaluation_horizon_minutes": 60,
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "judgments": {
+    "PECO-c306495fd8a59ce91cf4245cf1201541:E2": {
+      "record": {
+        "signal_id": "PECO-c306495fd8a59ce91cf4245cf1201541",
+        "input": {
+          "signal_id": "PECO-c306495fd8a59ce91cf4245cf1201541",
+          "direction": "SHORT",
+          "reference_probability": 0.7,
+          "current_probability": 0.6699999999999999,
+          "political_change_pp": -3.0,
+          "hypothesis": "H+",
+          "market_definition": {
+            "market_id": "562793",
+            "question": "Will the Democratic Party control the Senate after the 2026 election?",
+            "resolution_criteria": "SYNTHETIC validation definition, not actual election evidence.",
+            "outcome_label": "Yes",
+            "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+          },
+          "probability_source": "GAMMA_DISPLAY_ONLY",
+          "source_price_freshness_verified": false,
+          "signal_decision_at": "2026-11-03T07:05:00+00:00",
+          "evaluation_horizon_minutes": 60,
+          "experiment": "E2",
+          "evidence": []
+        },
+        "input_hash": "f5cf4f516f717f3bf3dcc3cb161c18d204594f9ce227c65184962601e5256982",
+        "started_at": "2026-11-03T07:05:03+00:00",
+        "provider": "ollama_local",
+        "model": "qwen3:8b-q4_K_M",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "inference_kind": "REAL_LLM",
+        "policy_hash": "fd19d1275ad79519b02e159793e7227d55ca461576dfceb89a7bee270e996f5e",
+        "prompt_hash": "16f1063bcfd78679bed4161a0852733161cb6f972b5066587827811c1a9aaf92",
+        "prompt_version": "PECO-local-semantic-v1",
+        "schema_hash": "365a79cbede8254f6ed3ec79b5dfcd69182584a21f532cf661ecdc321c5fb6c0",
+        "status": "ERROR",
+        "tool_calls": 0,
+        "order_authority": false,
+        "raw_response": null,
+        "response": {
+          "signal_id": "PECO-c306495fd8a59ce91cf4245cf1201541",
+          "decision": "ABSTAIN",
+          "hypothesis_assessment": "INSUFFICIENT",
+          "mechanism": "No verified semantic conclusion: ConnectionRefusedError",
+          "supporting_evidence_ids": [],
+          "contradicting_evidence_ids": [],
+          "counter_hypothesis": "H- and H0 remain competing explanations.",
+          "unverified_assumptions": [
+            "ConnectionRefusedError"
+          ],
+          "horizon_assessment": "UNVERIFIED"
+        },
+        "error_code": "ConnectionRefusedError",
+        "completed_at": "2026-11-03T07:05:03+00:00",
+        "latency_ms": 0.0,
+        "record_hash": "2da7ee07a8962e4cb17827c767e3dbfb6c59d29f7cbb47f58b0236d27aa069b3"
+      },
+      "cache_hit": false,
+      "inference_attempted": true,
+      "evidence_audit": [],
+      "experiment": "E2",
+      "used_at": "2026-11-03T07:05:03+00:00",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "claims": {
+    "PECO-c306495fd8a59ce91cf4245cf1201541:E2": {
+      "at": "2026-11-03T07:05:03+00:00"
+    }
+  },
+  "rejected": [],
+  "state_hash": "54afac75296c5c37b61001a4c69499acf2582122c661a8a3aa203c92cbe80a41"
+}

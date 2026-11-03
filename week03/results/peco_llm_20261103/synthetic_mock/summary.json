@@ -1,0 +1,217 @@
+{
+  "data_kind": "SYNTHETIC",
+  "inference_kind": "MOCK",
+  "nh_orders": 0,
+  "actual_market_candidates": 0,
+  "cases": [
+    {
+      "case": "ALLOW",
+      "mode": "SHADOW_ONLY",
+      "order_authority": false,
+      "candidate_count": 1,
+      "source_data_kind": "SYNTHETIC",
+      "s1_order_intents": 1,
+      "s1_fill_confirmations": 1,
+      "s1_completed_trades": 1,
+      "experiments": {
+        "E2": {
+          "candidates": 1,
+          "decisions": {
+            "ALLOW": 1
+          },
+          "valid_judgments": 1,
+          "available_before_order_rate": 0.0,
+          "mean_latency_ms": 0.0,
+          "cache_hits": 0,
+          "json_or_schema_errors": 0,
+          "completed_s1_matches": 1,
+          "s1_comparison_net_usd": -22.0,
+          "s2_executable_estimate_status": "ESTIMATED_CONDITIONAL_ON_S1_CANDIDATES",
+          "s2_net_usd": -29.0,
+          "matched_loss_avoided_usd": 0,
+          "matched_profit_missed_usd": 0,
+          "timely_loss_avoided_usd": 0,
+          "timely_profit_missed_usd": 0,
+          "repeated_independent_inference_consistency": "NOT_MEASURED_CACHE_REUSE_IS_NOT_NEW_INFERENCE",
+          "json_or_schema_error_rate": 0.0,
+          "schema_and_citation_valid_rate": 1.0
+        }
+      },
+      "E0": "Original S1; no model calls or changes to original orders",
+      "cost_model": {
+        "commission_per_side_usd": 1.0,
+        "spread": "bid/ask included",
+        "extra_slippage_ticks": 0,
+        "assumption": "Immediate one-contract next-quote liquidity; not verified NH fills"
+      },
+      "scope": "Same S1 candidate/reference path, independent S2 exposure/entry/loss/cooldown limits. No independent reference-reset strategy claim.",
+      "critical_findings": [
+        "Gamma source freshness false does not block existing S1 demo entry.",
+        "S1 daily entry/loss default zero disables those limits; actual run values preserved."
+      ],
+      "limitations": [
+        "Gamma source quote time remains unverified.",
+        "Late matched loss/profit attribution is descriptive, not an actionable pretrade filter.",
+        "No quote path or no completed S1 match => NOT_ESTIMABLE; real and synthetic are separate.",
+        "Zero extra slippage is an explicit research assumption, not an observed execution guarantee."
+      ]
+    },
+    {
+      "case": "VETO",
+      "mode": "SHADOW_ONLY",
+      "order_authority": false,
+      "candidate_count": 1,
+      "source_data_kind": "SYNTHETIC",
+      "s1_order_intents": 1,
+      "s1_fill_confirmations": 1,
+      "s1_completed_trades": 1,
+      "experiments": {
+        "E2": {
+          "candidates": 1,
+          "decisions": {
+            "VETO": 1
+          },
+          "valid_judgments": 1,
+          "available_before_order_rate": 0.0,
+          "mean_latency_ms": 0.0,
+          "cache_hits": 0,
+          "json_or_schema_errors": 0,
+          "completed_s1_matches": 1,
+          "s1_comparison_net_usd": -22.0,
+          "s2_executable_estimate_status": "ESTIMATED_CONDITIONAL_ON_S1_CANDIDATES",
+          "s2_net_usd": 0.0,
+          "matched_loss_avoided_usd": 22.0,
+          "matched_profit_missed_usd": 0,
+          "timely_loss_avoided_usd": 0,
+          "timely_profit_missed_usd": 0,
+          "repeated_independent_inference_consistency": "NOT_MEASURED_CACHE_REUSE_IS_NOT_NEW_INFERENCE",
+          "json_or_schema_error_rate": 0.0,
+          "schema_and_citation_valid_rate": 1.0
+        }
+      },
+      "E0": "Original S1; no model calls or changes to original orders",
+      "cost_model": {
+        "commission_per_side_usd": 1.0,
+        "spread": "bid/ask included",
+        "extra_slippage_ticks": 0,
+        "assumption": "Immediate one-contract next-quote liquidity; not verified NH fills"
+      },
+      "scope": "Same S1 candidate/reference path, independent S2 exposure/entry/loss/cooldown limits. No independent reference-reset strategy claim.",
+      "critical_findings": [
+        "Gamma source freshness false does not block existing S1 demo entry.",
+        "S1 daily entry/loss default zero disables those limits; actual run values preserved."
+      ],
+      "limitations": [
+        "Gamma source quote time remains unverified.",
+        "Late matched loss/profit attribution is descriptive, not an actionable pretrade filter.",
+        "No quote path or no completed S1 match => NOT_ESTIMABLE; real and synthetic are separate.",
+        "Zero extra slippage is an explicit research assumption, not an observed execution guarantee."
+      ]
+    },
+    {
+      "case": "ABSTAIN",
+      "mode": "SHADOW_ONLY",
+      "order_authority": false,
+      "candidate_count": 1,
+      "source_data_kind": "SYNTHETIC",
+      "s1_order_intents": 1,
+      "s1_fill_confirmations": 1,
+      "s1_completed_trades": 1,
+      "experiments": {
+        "E2": {
+          "candidates": 1,
+          "decisions": {
+            "ABSTAIN": 1
+          },
+          "valid_judgments": 1,
+          "available_before_order_rate": 0.0,
+          "mean_latency_ms": 0.0,
+          "cache_hits": 0,
+          "json_or_schema_errors": 0,
+          "completed_s1_matches": 1,
+          "s1_comparison_net_usd": -22.0,
+          "s2_executable_estimate_status": "ESTIMATED_CONDITIONAL_ON_S1_CANDIDATES",
+          "s2_net_usd": 0.0,
+          "matched_loss_avoided_usd": 22.0,
+          "matched_profit_missed_usd": 0,
+          "timely_loss_avoided_usd": 0,
+          "timely_profit_missed_usd": 0,
+          "repeated_independent_inference_consistency": "NOT_MEASURED_CACHE_REUSE_IS_NOT_NEW_INFERENCE",
+          "json_or_schema_error_rate": 0.0,
+          "schema_and_citation_valid_rate": 1.0
+        }
+      },
+      "E0": "Original S1; no model calls or changes to original orders",
+      "cost_model": {
+        "commission_per_side_usd": 1.0,
+        "spread": "bid/ask included",
+        "extra_slippage_ticks": 0,
+        "assumption": "Immediate one-contract next-quote liquidity; not verified NH fills"
+      },
+      "scope": "Same S1 candidate/reference path, independent S2 exposure/entry/loss/cooldown limits. No independent reference-reset strategy claim.",
+      "critical_findings": [
+        "Gamma source freshness false does not block existing S1 demo entry.",
+        "S1 daily entry/loss default zero disables those limits; actual run values preserved."
+      ],
+      "limitations": [
+        "Gamma source quote time remains unverified.",
+        "Late matched loss/profit attribution is descriptive, not an actionable pretrade filter.",
+        "No quote path or no completed S1 match => NOT_ESTIMABLE; real and synthetic are separate.",
+        "Zero extra slippage is an explicit research assumption, not an observed execution guarantee."
+      ]
+    },
+    {
+      "case": "MISSED_PROFIT",
+      "mode": "SHADOW_ONLY",
+      "order_authority": false,
+      "candidate_count": 1,
+      "source_data_kind": "SYNTHETIC",
+      "s1_order_intents": 1,
+      "s1_fill_confirmations": 1,
+      "s1_completed_trades": 1,
+      "experiments": {
+        "E2": {
+          "candidates": 1,
+          "decisions": {
+            "VETO": 1
+          },
+          "valid_judgments": 1,
+          "available_before_order_rate": 0.0,
+          "mean_latency_ms": 0.0,
+          "cache_hits": 0,
+          "json_or_schema_errors": 0,
+          "completed_s1_matches": 1,
+          "s1_comparison_net_usd": 18.0,
+          "s2_executable_estimate_status": "ESTIMATED_CONDITIONAL_ON_S1_CANDIDATES",
+          "s2_net_usd": 0.0,
+          "matched_loss_avoided_usd": 0,
+          "matched_profit_missed_usd": 18.0,
+          "timely_loss_avoided_usd": 0,
+          "timely_profit_missed_usd": 0,
+          "repeated_independent_inference_consistency": "NOT_MEASURED_CACHE_REUSE_IS_NOT_NEW_INFERENCE",
+          "json_or_schema_error_rate": 0.0,
+          "schema_and_citation_valid_rate": 1.0
+        }
+      },
+      "E0": "Original S1; no model calls or changes to original orders",
+      "cost_model": {
+        "commission_per_side_usd": 1.0,
+        "spread": "bid/ask included",
+        "extra_slippage_ticks": 0,
+        "assumption": "Immediate one-contract next-quote liquidity; not verified NH fills"
+      },
+      "scope": "Same S1 candidate/reference path, independent S2 exposure/entry/loss/cooldown limits. No independent reference-reset strategy claim.",
+      "critical_findings": [
+        "Gamma source freshness false does not block existing S1 demo entry.",
+        "S1 daily entry/loss default zero disables those limits; actual run values preserved."
+      ],
+      "limitations": [
+        "Gamma source quote time remains unverified.",
+        "Late matched loss/profit attribution is descriptive, not an actionable pretrade filter.",
+        "No quote path or no completed S1 match => NOT_ESTIMABLE; real and synthetic are separate.",
+        "Zero extra slippage is an explicit research assumption, not an observed execution guarantee."
+      ]
+    }
+  ],
+  "notice": "Synthetic market scenarios; never report these as actual NH trades or observed political candidates."
+}

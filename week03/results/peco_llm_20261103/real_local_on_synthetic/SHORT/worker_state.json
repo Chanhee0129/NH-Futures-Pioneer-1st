@@ -1,0 +1,266 @@
+{
+  "identity": "ce1885ef99df7dd1b3e2af6e5600ef257a55a403194a4f6551277719a31d0cf9",
+  "candidates": {
+    "PECO-0da6754da8192621e5f5a033f9de68f2": {
+      "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+      "candidate_id": "1",
+      "session_id": "synthetic-validation-SHORT_source",
+      "reference_generation": 1,
+      "market_id": "562793",
+      "symbol": "MCLZ26",
+      "hypothesis": "H+",
+      "signal_created_at": "2026-11-03T07:40:14.460573+00:00",
+      "signal_decision_at": "2026-11-03T07:40:14.460573+00:00",
+      "probability_received_at": "2026-11-03T07:40:14.460573+00:00",
+      "probability_requested_at": "2026-11-03T07:40:13.460573+00:00",
+      "signal_expires_at": "2026-11-03T07:50:14.460573+00:00",
+      "reference_probability": 0.7,
+      "current_probability": 0.67,
+      "political_change_pp": -3.0,
+      "direction": "SHORT",
+      "market_definition": {
+        "market_id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+        "outcome_label": "Yes",
+        "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+      },
+      "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+      "probability_source": "GAMMA_DISPLAY_ONLY",
+      "source_price_freshness_verified": false,
+      "provider_price_timestamp": null,
+      "metadata_updated_at": "2026-11-03T07:40:09.460573+00:00",
+      "evaluation_horizon_minutes": 60,
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "judgments": {
+    "PECO-0da6754da8192621e5f5a033f9de68f2:E1": {
+      "record": {
+        "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+        "input": {
+          "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+          "direction": "SHORT",
+          "reference_probability": 0.7,
+          "current_probability": 0.67,
+          "political_change_pp": -3.0,
+          "hypothesis": "H+",
+          "market_definition": {
+            "market_id": "562793",
+            "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+            "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+            "outcome_label": "Yes",
+            "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+          },
+          "probability_source": "GAMMA_DISPLAY_ONLY",
+          "source_price_freshness_verified": false,
+          "signal_decision_at": "2026-11-03T07:40:14.460573+00:00",
+          "evaluation_horizon_minutes": 60,
+          "experiment": "E1",
+          "evidence": []
+        },
+        "input_hash": "764d395bb848e7df5525c7f45c6be432b05594c7b7b312dbd41fbf2e09093f3f",
+        "started_at": "2026-11-03T07:40:14.575505+00:00",
+        "provider": "ollama_local",
+        "model": "qwen3:8b-q4_K_M",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "inference_kind": "REAL_LLM",
+        "policy_hash": "b93407079b52f15a0f6cb4060f6f5df3ed7925c36c276b957d74616db5a0a68a",
+        "prompt_hash": "16f1063bcfd78679bed4161a0852733161cb6f972b5066587827811c1a9aaf92",
+        "prompt_version": "PECO-local-semantic-v1",
+        "schema_hash": "365a79cbede8254f6ed3ec79b5dfcd69182584a21f532cf661ecdc321c5fb6c0",
+        "status": "OK",
+        "tool_calls": 0,
+        "order_authority": false,
+        "raw_response": "{\"signal_id\": \"PECO-0da6754da8192621e5f5a033f9de68f2\", \"decision\": \"ABSTAIN\", \"hypothesis_assessment\": \"INSUFFICIENT\", \"mechanism\": \"None provided\", \"supporting_evidence_ids\": [], \"contradicting_evidence_ids\": [], \"counter_hypothesis\": \"H-: congressional constraints may reduce military escalation.\", \"unverified_assumptions\": [\"H+ is UNPROVEN\", \"No evidence supports causal links\"], \"horizon_assessment\": \"UNVERIFIED\"}",
+        "response": {
+          "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+          "decision": "ABSTAIN",
+          "hypothesis_assessment": "INSUFFICIENT",
+          "mechanism": "None provided",
+          "supporting_evidence_ids": [],
+          "contradicting_evidence_ids": [],
+          "counter_hypothesis": "H-: congressional constraints may reduce military escalation.",
+          "unverified_assumptions": [
+            "H+ is UNPROVEN",
+            "No evidence supports causal links"
+          ],
+          "horizon_assessment": "UNVERIFIED"
+        },
+        "error_code": null,
+        "runtime_version": "0.40.13",
+        "usage": {
+          "input_tokens": 1165,
+          "output_tokens": 136,
+          "cached_input_tokens": 0
+        },
+        "timings_ns": {
+          "total_duration": 1486256900,
+          "load_duration": 4091200,
+          "prompt_eval_duration": 114662000,
+          "eval_duration": 1322173000
+        },
+        "cost_usd": 0,
+        "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+        "quantization": "Q4_K_M",
+        "completed_at": "2026-11-03T07:40:16.089114+00:00",
+        "latency_ms": 1500.0,
+        "record_hash": "df49f3aef38577305257275d8d19c1fdf4d142e5f35e3b8a3b2d83f514b8c2e3"
+      },
+      "cache_hit": false,
+      "inference_attempted": true,
+      "evidence_audit": [
+        {
+          "evidence_id": "dallas-oil-risk-2026",
+          "included": true,
+          "reason": null,
+          "provided_to_model": false
+        },
+        {
+          "evidence_id": "fed-futures-premia-20261009",
+          "included": false,
+          "reason": "llm_sensitive_text_excluded",
+          "provided_to_model": false
+        },
+        {
+          "evidence_id": "congress-war-powers-2024",
+          "included": true,
+          "reason": null,
+          "provided_to_model": false
+        }
+      ],
+      "experiment": "E1",
+      "used_at": "2026-11-03T07:40:16.092639+00:00",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    },
+    "PECO-0da6754da8192621e5f5a033f9de68f2:E2": {
+      "record": {
+        "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+        "input": {
+          "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+          "direction": "SHORT",
+          "reference_probability": 0.7,
+          "current_probability": 0.67,
+          "political_change_pp": -3.0,
+          "hypothesis": "H+",
+          "market_definition": {
+            "market_id": "562793",
+            "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+            "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+            "outcome_label": "Yes",
+            "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+          },
+          "probability_source": "GAMMA_DISPLAY_ONLY",
+          "source_price_freshness_verified": false,
+          "signal_decision_at": "2026-11-03T07:40:14.460573+00:00",
+          "evaluation_horizon_minutes": 60,
+          "experiment": "E2",
+          "evidence": [
+            {
+              "evidence_id": "dallas-oil-risk-2026",
+              "source_url": "https://www.dallasfed.org/~/media/documents/research/papers/2024/wp2403r2.pdf",
+              "source_type": "analysis",
+              "published_at": "2026-04-01T11:59:59+00:00",
+              "received_at": "2026-11-03T07:38:11.250371+00:00",
+              "text": "Dallas Fed researchers model how changes in expected oil production shortfalls can move oil prices before a disruption occurs. This does not establish a Senate-election link or a 60-minute transmission horizon."
+            },
+            {
+              "evidence_id": "congress-war-powers-2024",
+              "source_url": "https://constitution.congress.gov/static/files/GPO-CONAN-2024-SUPP.pdf",
+              "source_type": "official",
+              "published_at": "2025-01-01T11:59:59+00:00",
+              "received_at": "2026-11-03T07:38:11.250371+00:00",
+              "text": "Congress can declare war and authorize limited uses of military force. This institutional role motivates examining congressional constraints, but it does not prove how election expectations affect a particular Iran decision."
+            }
+          ]
+        },
+        "input_hash": "f0af5e05fc25af8c943c4f8a21873d955ea772c2a6f9e871b22eeacf98c9666d",
+        "started_at": "2026-11-03T07:40:16.102794+00:00",
+        "provider": "ollama_local",
+        "model": "qwen3:8b-q4_K_M",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "inference_kind": "REAL_LLM",
+        "policy_hash": "b93407079b52f15a0f6cb4060f6f5df3ed7925c36c276b957d74616db5a0a68a",
+        "prompt_hash": "16f1063bcfd78679bed4161a0852733161cb6f972b5066587827811c1a9aaf92",
+        "prompt_version": "PECO-local-semantic-v1",
+        "schema_hash": "365a79cbede8254f6ed3ec79b5dfcd69182584a21f532cf661ecdc321c5fb6c0",
+        "status": "OK",
+        "tool_calls": 0,
+        "order_authority": false,
+        "raw_response": "{\n  \"signal_id\": \"PECO-0da6754da8192621e5f5a033f9de68f2\",\n  \"decision\": \"ABSTAIN\",\n  \"hypothesis_assessment\": \"INSUFFICIENT\",\n  \"mechanism\": \"No specific mechanism is stated to link the hypothesis to the market outcome.\",\n  \"supporting_evidence_ids\": [],\n  \"contradicting_evidence_ids\": [],\n  \"counter_hypothesis\": \"H-: congressional constraints may reduce military escalation.\",\n  \"unverified_assumptions\": [\"H+ is UNPROVEN\", \"No evidence supports transmission within 60 minutes\"],\n  \"horizon_assessment\": \"UNVERIFIED\"\n}",
+        "response": {
+          "signal_id": "PECO-0da6754da8192621e5f5a033f9de68f2",
+          "decision": "ABSTAIN",
+          "hypothesis_assessment": "INSUFFICIENT",
+          "mechanism": "No specific mechanism is stated to link the hypothesis to the market outcome.",
+          "supporting_evidence_ids": [],
+          "contradicting_evidence_ids": [],
+          "counter_hypothesis": "H-: congressional constraints may reduce military escalation.",
+          "unverified_assumptions": [
+            "H+ is UNPROVEN",
+            "No evidence supports transmission within 60 minutes"
+          ],
+          "horizon_assessment": "UNVERIFIED"
+        },
+        "error_code": null,
+        "runtime_version": "0.40.13",
+        "usage": {
+          "input_tokens": 1495,
+          "output_tokens": 162,
+          "cached_input_tokens": 0
+        },
+        "timings_ns": {
+          "total_duration": 1603684100,
+          "load_duration": 4444200,
+          "prompt_eval_duration": 49005000,
+          "eval_duration": 1541498000
+        },
+        "cost_usd": 0,
+        "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+        "quantization": "Q4_K_M",
+        "completed_at": "2026-11-03T07:40:17.834842+00:00",
+        "latency_ms": 1734.0,
+        "record_hash": "e7ca4dded7111f54d1e2379678cf5537c0578e2dc051f8dc15b71940faa117e9"
+      },
+      "cache_hit": false,
+      "inference_attempted": true,
+      "evidence_audit": [
+        {
+          "evidence_id": "dallas-oil-risk-2026",
+          "included": true,
+          "reason": null,
+          "provided_to_model": true
+        },
+        {
+          "evidence_id": "fed-futures-premia-20261009",
+          "included": false,
+          "reason": "llm_sensitive_text_excluded",
+          "provided_to_model": false
+        },
+        {
+          "evidence_id": "congress-war-powers-2024",
+          "included": true,
+          "reason": null,
+          "provided_to_model": true
+        }
+      ],
+      "experiment": "E2",
+      "used_at": "2026-11-03T07:40:17.838349+00:00",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "claims": {
+    "PECO-0da6754da8192621e5f5a033f9de68f2:E1": {
+      "at": "2026-11-03T07:40:14.570502+00:00"
+    },
+    "PECO-0da6754da8192621e5f5a033f9de68f2:E2": {
+      "at": "2026-11-03T07:40:16.094148+00:00"
+    }
+  },
+  "rejected": [],
+  "state_hash": "ad196004d5df467df62b2087cb1ecd1b4dc786f46e774c00332f87b21ae94852"
+}

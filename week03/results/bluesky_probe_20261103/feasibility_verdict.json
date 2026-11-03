@@ -1,0 +1,14 @@
+{
+  "CONNECTION": "PASS",
+  "LATENCY": "PARTIAL",
+  "latency_measurement_complete": true,
+  "EVIDENCE_QUALITY": "PARTIAL",
+  "recommendation": "PARTIAL",
+  "criteria": {
+    "connection": "DNS/TLS/WS plus parsed live event",
+    "latency": "measured window plus independently bounded clock error and adequate source sample; latter two unverified",
+    "evidence": "manual newness/primary publication verification required, keyword hits insufficient",
+    "go": "repeat verified relevant primary-news observations with known publication time and useful latency; connection alone never sufficient"
+  },
+  "note": "Article metadata does not independently prove first public release or a lead over Polymarket"
+}

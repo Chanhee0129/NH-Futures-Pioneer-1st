@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-11-03T08:44:19.974990+00:00",
+  "endpoint": "wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents",
+  "data_type": "REAL_OBSERVATION",
+  "stages": {
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "108.179.137.19"
+      ],
+      "seconds": 0.01600000000325963
+    },
+    "tls": {
+      "ok": true,
+      "version": "TLSv1.3"
+    },
+    "websocket": {
+      "ok": true,
+      "subprotocol": "xrpc.v1.json"
+    },
+    "event_json": {
+      "ok": true,
+      "operation": "create",
+      "seq": 26733746719,
+      "jetstream_time": "2026-11-03T08:44:21.162808Z",
+      "local_received_at": "2026-11-03T08:44:21.171930+00:00",
+      "post_created_at": "2026-11-03T08:44:16.516Z",
+      "collection": "app.bsky.feed.post"
+    }
+  },
+  "status": "PASS",
+  "completed_at": "2026-11-03T08:44:21.375746+00:00"
+}

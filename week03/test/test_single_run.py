@@ -30,7 +30,8 @@ def settings():
 def observation(p, minutes):
     received = AT + timedelta(minutes=minutes)
     return {"p": p, "sent_at": (received - timedelta(seconds=1)).isoformat(),
-            "received_at": received.isoformat()}
+            "received_at": received.isoformat(),
+            "source_price_freshness_verified": True}  # Offline verified-feed fixture, NOT Gamma.
 
 
 def order_row(oid="11", side=1, price="100.00", received=AT, executed=None):
@@ -207,10 +208,10 @@ class ScheduleAndStateTests(unittest.TestCase):
         config, _ = settings()
         self.assertEqual(config["signal_policy"], "post_close_reference_immediate_v2")
 
-    def test_daily_limits_are_disabled_by_default(self):
+    def test_daily_limits_are_safe_by_default(self):
         config, _ = settings()
-        self.assertEqual(config["max_entries"], 0)
-        self.assertEqual(config["daily_loss_usd"], 0)
+        self.assertEqual(config["max_entries"], 2)
+        self.assertEqual(config["daily_loss_usd"], 50)
 
     def test_stop_and_take_defaults_are_twenty_ticks(self):
         config, _ = settings()
@@ -358,6 +359,7 @@ class ExecutionTests(unittest.TestCase):
                                       "fees_verified": False, "estimated_net_pnl_usd": -10000}]
 
     def test_disabled_daily_limits_allow_fresh_signal_after_many_entries_and_large_loss(self):
+        self.config.update(max_entries=0, daily_loss_usd=0)  # Explicit legacy opt-out, never default.
         self.previous_large_loss()
         signal = self.ready_signal()
         self.assertIsNotNone(signal.decision(self.clock))
@@ -387,6 +389,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)), [])
 
     def test_disabled_daily_loss_does_not_flatten_but_per_trade_stop_still_does(self):
+        self.config.update(max_entries=0, daily_loss_usd=0)
         self.previous_large_loss()
         self.trade()
         self.executor.exit = Mock()

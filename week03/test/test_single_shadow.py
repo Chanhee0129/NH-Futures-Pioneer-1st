@@ -33,6 +33,7 @@ DEFINITION = {"market_id": "562793", "question": "Will the Democratic Party cont
 
 def observation(p=.7, timestamp=AT):
     return {"ok": True, "p": p, "market_id": "562793", "status": "SYNTHETIC",
+            "source_price_freshness_verified": True,  # Fake broker fixture only; no network path.
             "received_at": timestamp.isoformat(), "sent_at": (timestamp - timedelta(seconds=1)).isoformat(),
             "market_definition": DEFINITION, "definition_hash": shadow.digest(DEFINITION)}
 

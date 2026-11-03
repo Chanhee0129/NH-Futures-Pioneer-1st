@@ -1,0 +1,67 @@
+{
+  "overall": "PARTIAL",
+  "research_implementation": "PASS",
+  "standalone_and_b4_regression": "PASS",
+  "real_local_model_execution": "PASS",
+  "real_trade_effectiveness": "NOT_ESTIMABLE",
+  "live_data_quality": "PARTIAL",
+  "tests": {
+    "week02_pass": 199,
+    "week02_skip": 1,
+    "week02_fail": 3,
+    "week03_pass": 535
+  },
+  "pytest_command": "D:\\python310\\python.exe -m pytest week02/tests week03/tests week03/test -q --basetemp=week03/runtime/peco_local/pytest_release --junitxml=week03/results/peco_llm_20261103/release_tests.xml --tb=short",
+  "new_peco_tests": 56,
+  "b4_local_tests": 31,
+  "subtests_pass": 154,
+  "model": "qwen3:8b-q4_K_M",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "runtime": "Ollama 0.40.13",
+  "actual_model_inferences": 4,
+  "model_status_OK": 4,
+  "model_decisions": {
+    "ALLOW": 0,
+    "VETO": 0,
+    "ABSTAIN": 4
+  },
+  "actual_model_synthetic_market_candidates": 2,
+  "latencies_ms": [
+    5781.0,
+    1672.0,
+    1500.0,
+    1734.0
+  ],
+  "latency_mean_ms": 2671.75,
+  "cache_hits_retested": 4,
+  "cache_new_model_calls": 0,
+  "registered_background_documents": 3,
+  "verified_current_policy_news": 0,
+  "observed_collect_actual_candidates": 0,
+  "actual_nh_orders": 0,
+  "actual_nh_fills": 0,
+  "worker_or_future_schedule_left_running": false,
+  "owned_ollama_started_and_stopped": true,
+  "run_py_sha256": "000b32bdfb417a11d31dfd7188f72b3ceee3c1407898b97f4c4fb70e07842b5d",
+  "preserved_files": {
+    "week02/run.py": true,
+    "week02/tests/test_token_lifetime.py": true,
+    "week03/run.py": true,
+    "week03/src/llm/local_client.py": true,
+    "week03/config/b4_local.yaml": true,
+    "week03/config/b4_schema.json": true,
+    "week03/config/b4_prompt.txt": true
+  },
+  "known_failures": [
+    "week02/tests/test_token_lifetime.py::test_expired_refresh_response_stops_before_cutoff_market_read",
+    "week02/tests/test_token_lifetime.py::test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+    "week02/tests/test_token_lifetime.py::test_preflight_still_blocks_buy_when_token_expires_before_close"
+  ],
+  "critical_findings": [
+    "CF-01: Gamma source-price freshness false is not an S1 demo entry blocker; asset ID is not pinned in S1.",
+    "SF-02: S1 daily entry and daily loss caps default to disabled (0)."
+  ],
+  "no_safety_code_change": true,
+  "no_push_or_pr": true,
+  "test_duration_seconds": 45.44
+}

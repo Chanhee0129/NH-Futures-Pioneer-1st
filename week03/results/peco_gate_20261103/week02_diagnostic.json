@@ -1,0 +1,11 @@
+{
+  "purpose": "ISOLATE_EXISTING_WEEK02_FAILURE_NOT_A_PRODUCTION_FIX",
+  "base": "93c46b1",
+  "in_memory_change": "Only execute_demo.prepare_signal refresh callback min_valid_seconds changed from exit-now+180 to 30.",
+  "files_changed": false,
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "actual_orders": 0,
+  "reason": "Baseline start 14:08:53 requires 5047 seconds until 15:33, but existing token expires 14:22:07 (794 seconds). Broker returns same not-yet-expired token and ensure_token fails before history_check."
+}

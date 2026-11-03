@@ -1,0 +1,68 @@
+{
+  "base_commit": "1843fd3d40c36dccfe1d40a9463b6320fc8570e6",
+  "branch": "feat/week03-bluesky-latency-probe",
+  "protected_files": [
+    {
+      "path": "week03/run.py",
+      "git_unchanged": true,
+      "current_sha256": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+      "base_blob_sha256": "ac413ae7342f832f82ada03820550d1a430fae38fd54911b7a208cbf0541f973"
+    },
+    {
+      "path": "week03/src/llm/local_client.py",
+      "git_unchanged": true,
+      "current_sha256": "ee5747066b273d516d41db8244d29d41f6ac0be8720e9f8060907134a72720e7",
+      "base_blob_sha256": "9e99232e5144b7e8170bf4c72a9799b6b6b7a57be7b6562afdadb1fb768fe95e"
+    },
+    {
+      "path": "week03/src/llm/peco_semantic.py",
+      "git_unchanged": true,
+      "current_sha256": "6c5af8cfa08c3c639e98d929e40598849652a6173342ffac160f151ff9d262ff",
+      "base_blob_sha256": "6c5af8cfa08c3c639e98d929e40598849652a6173342ffac160f151ff9d262ff"
+    },
+    {
+      "path": "week03/src/research/peco_shadow_runner.py",
+      "git_unchanged": true,
+      "current_sha256": "9e1f49b4bcabb943ca1b4ef74f553e482940c66326b3cc85340dba43ac4d2c2c",
+      "base_blob_sha256": "9e1f49b4bcabb943ca1b4ef74f553e482940c66326b3cc85340dba43ac4d2c2c"
+    },
+    {
+      "path": "week03/src/research/peco_shadow_report.py",
+      "git_unchanged": true,
+      "current_sha256": "5ffe19e183c21f1b2b878ec336d7cebf85ba31a8a762ddbf7c9c473dd24d44ff",
+      "base_blob_sha256": "5ffe19e183c21f1b2b878ec336d7cebf85ba31a8a762ddbf7c9c473dd24d44ff"
+    }
+  ],
+  "full_pytest_summary": {
+    "passed": 803,
+    "failed": 3,
+    "skipped": 1,
+    "subtests_passed": 154,
+    "duration_seconds": 44.32
+  },
+  "xml_counts_including_subtests": {
+    "tests": 961,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 1
+  },
+  "failure_names": [
+    "week02.tests.test_token_lifetime.TokenLifetimeTests.test_expired_refresh_response_stops_before_cutoff_market_read",
+    "week02.tests.test_token_lifetime.TokenLifetimeTests.test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+    "week02.tests.test_token_lifetime.TokenLifetimeTests.test_preflight_still_blocks_buy_when_token_expires_before_close"
+  ],
+  "probe_tests": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0
+  },
+  "real_ws_connection": "PASS",
+  "real_ten_minute_measurement": "COMPLETE",
+  "nh_calls": 0,
+  "llm_calls": 0,
+  "git_push_performed": false,
+  "existing_processes_modified": false,
+  "raw_samples_git_excluded": true,
+  "public_junit_hostname": "REDACTED",
+  "measurement_version_note": "Main600s run preceded optional witnessedAt/config/control-info additions. Final30s actual smoke validated updated collector; timestamps not backfilled."
+}

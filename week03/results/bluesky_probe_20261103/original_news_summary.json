@@ -1,0 +1,25 @@
+{
+  "reviewed_samples": 20,
+  "publisher_timestamp_confirmed": 0,
+  "confirmation_fraction_in_audit_sample": 0.0,
+  "news_to_local": {
+    "n_total": 20,
+    "n_valid_nonnegative": 0,
+    "n_missing": 20,
+    "n_negative": 0,
+    "negative_policy": "retained_in_rows_excluded_from_latency_percentiles",
+    "small_sample": true,
+    "units": "seconds",
+    "mean": null,
+    "median": null,
+    "p90": null,
+    "p95": null,
+    "p99": null,
+    "maximum": null,
+    "within_5s_fraction": null,
+    "within_30s_fraction": null,
+    "within_60s_fraction": null
+  },
+  "selection": "first up to20 relevant samples; targeted first; same URI deduplicated",
+  "limit": "publication metadata inspected after stream receipt; not contemporaneously available evidence; not proof of earliest release"
+}

@@ -1,0 +1,15 @@
+......................................... [ 29%]
+..........................................F........... [ 67%]
+.............................................                            [100%]
+================================== FAILURES ===================================
+___ HTTPTests.test_minimal_openai_compatible_http_request_and_local_schema ____
+week03\test\test_single_shadow.py:394: in test_minimal_openai_compatible_http_request_and_local_schema
+    self.assertEqual(r["status"], "VALID", r.get("error"))
+E   AssertionError: 'INVALID' != 'VALID'
+E   - INVALID
+E   ? --
+E   + VALID
+E    : llm_timeout_or_connection_error
+=========================== short test summary info ===========================
+FAILED week03/test/test_single_shadow.py::HTTPTests::test_minimal_openai_compatible_http_request_and_local_schema
+1 failed, 139 passed, 49 subtests passed in 4.25s

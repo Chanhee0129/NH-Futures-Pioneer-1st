@@ -1,0 +1,52 @@
+{
+  "RESEARCH_READY": "PASS",
+  "DEMO_API_READY": "PASS",
+  "AUTO_DEMO_READY": "BLOCKED",
+  "demo_api_ready_scope": "READ_ONLY_PREFLIGHT_AND_OFFICIAL_FIELD_MAPPING_ONLY_NOT_ORDER_FILL_CERTIFICATION",
+  "auto_blocker": "POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED",
+  "tests": {
+    "week02_pass": 199,
+    "week02_skip": 1,
+    "week02_fail": 3,
+    "week03_pass": 564
+  },
+  "targeted_pass": 169,
+  "new_gate_tests": 29,
+  "subtests_pass": 154,
+  "full_duration_seconds": 42.84,
+  "test_command": "D:\\python310\\python.exe -m pytest week02/tests week03/tests week03/test -q --basetemp=week03/runtime/gate_audit/pytest_release --junitxml=week03/results/peco_gate_20261103/release_tests.xml --tb=short",
+  "actual_nh_order_calls": 0,
+  "actual_nh_cancel_calls": 0,
+  "actual_mcl_fills": 0,
+  "nh_readonly_checked_at": "2026-11-03T08:19:26.056574+00:00",
+  "nh_fields_matched_endpoints": 8,
+  "gamma_status": "GAMMA_DISPLAY_ONLY",
+  "source_price_freshness_verified": false,
+  "integrations": {
+    "data_kind": "SYNTHETIC",
+    "LONG": {
+      "candidate": 1,
+      "blocked": 1,
+      "ABSTAIN": 1,
+      "orders": 0
+    },
+    "SHORT": {
+      "candidate": 1,
+      "blocked": 1,
+      "ABSTAIN": 1,
+      "orders": 0
+    }
+  },
+  "llm_model_inferences": 0,
+  "local_server_started": false,
+  "s1_llm_independence": "PASS_FAKE_BROKER_AND_INJECTED_LOCAL_OUTAGE",
+  "week02_failure_cause": "Existing prepare_signal refresh requires token expiry through close+180s at early startup; short still-valid token is reissued unchanged and rejected before history_check.",
+  "week02_diagnostic_memory_only_pass": 3,
+  "week02_files_changed": false,
+  "push_or_pr": false,
+  "risk_defaults": {
+    "max_entries": 2,
+    "daily_loss_usd": 50
+  },
+  "legacy_explicit_zero_opt_out_preserved": true
+}

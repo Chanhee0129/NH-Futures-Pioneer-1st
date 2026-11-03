@@ -24,11 +24,17 @@ class LocalAnnotationStore:
         finally:
             connection.close()
 
-    def evaluate(self, candidate, policy, client, *, clock):
+    def evaluate(self, candidate, policy, client, *, clock, input_builder=None,
+                 annotator=None, response_validator=None):
+        # Explicit policy hooks let PECO reuse the same reservation/cache machinery
+        # without changing B4's schema, horizon, input or default annotation path.
+        build_input = input_builder or semantic_input
+        annotate_input = annotator or annotate
+        check_response = response_validator or validate_response
         if policy['provider'] != 'ollama_local' or client.provider != 'ollama_local':
             raise ValueError('llm_local_cache_requires_local_provider')
         now = clock()
-        payload = semantic_input(candidate, max_description_chars=policy['max_description_chars'])
+        payload = build_input(candidate, max_description_chars=policy['max_description_chars'])
         key = digest([digest(policy), payload])
         day = stamp(now).astimezone(KST).date().isoformat()
         blocked = None
@@ -46,7 +52,7 @@ class LocalAnnotationStore:
                             or r['provider'] != client.provider or r['model'] != policy['model']
                             or r['inference_kind'] != client.inference_kind or r['tool_calls'] != 0):
                         raise ValueError('bad_cache')
-                    validate_response(r['response'], policy)
+                    check_response(r['response'], policy)
                     age = (stamp(now) - stamp(r['completed_at'])).total_seconds()
                     if age < 0:
                         blocked = 'llm_cache_from_future'
@@ -69,9 +75,9 @@ class LocalAnnotationStore:
                 inference_kind = 'NO_INFERENCE'
                 def infer(self, payload, policy):
                     raise ValueError(blocked)
-            return {'record': annotate(candidate, policy, Denied(), clock=clock),
+            return {'record': annotate_input(candidate, policy, Denied(), clock=clock),
                     'cache_hit': False, 'inference_attempted': False}
-        r = annotate(candidate, policy, client, clock=clock)
+        r = annotate_input(candidate, policy, client, clock=clock)
         if r['status'] == 'OK':
             with self.connect() as db:
                 db.execute('INSERT OR REPLACE INTO judgments VALUES (?,?)',

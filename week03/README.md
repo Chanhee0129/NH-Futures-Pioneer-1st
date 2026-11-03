@@ -9,7 +9,9 @@
 - 환경: NH 해외선물 **모의계좌**, 실전 서버 미지원
 - 상품: **CME Group / NYMEX 마이크로 WTI 원유 선물, MCLZ26, 2026년 12월물, USD**
 - 수량·틱: **동시 1계약**, 100배럴, 0.01달러/배럴 = 1틱 = 1계약당 1달러
-- 현재 검증: **오프라인 검사 44개 통과. 본 `run.py`의 실제 MCL 모의 주문·체결 검증은 아직 수행하지 않음.**
+- 현재 검증(11/03 Gate Audit): **3주차 564 PASS. 전체 763 PASS / 3 FAIL / 1 SKIP**. 실패는 변경하지 않은 2주차 토큰 수명 검사 3건이며 원인을 별도로 재현했다. 실제 MCL 모의 주문·체결은 이번 작업에서 수행하지 않았다.
+
+**안전성 Gate 적용:** 원천 가격 신선도 미검증 Gamma 확률은 정치 후보·Shadow 연구에만 사용하며 자동 신규 주문을 차단한다. 차단 사유는 `POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED`다. 기본 일일 진입 한도 2회·손실 한도 50 USD를 적용했다. **RESEARCH_READY PASS / DEMO_API_READY PASS(읽기 전용 사전점검) / AUTO_DEMO_READY BLOCKED**. [최종 Gate 감사](docs/PECO_GATE_AUDIT.md)를 먼저 읽는다. 실제 체결은 미검증이며 아래 demo 명령은 설정 미리보기다.
 
 ## 실행
 
@@ -19,11 +21,11 @@
 # 접속·상품·잔고·미체결 확인. 주문 없음
 python week03/run.py --mode check
 
-# 11월 4일 본 실험. 시각은 한국시간
-python week03/run.py --mode demo --date 2026-11-04 --start 08:00 --end 23:50
+# 11월 4일 모의 설정 미리보기. 데이터 사전검증·별도 실행 승인 필요
+python week03/run.py --mode demo --date 2026-11-04 --start 08:15 --end 23:30 --max-entries 2 --daily-loss-usd 50 --preview
 
-# 실행하는 날 지금부터 지정 시각까지
-python week03/run.py --mode demo --end 23:30
+# 실행하는 날 지금부터 지정 시각까지의 설정 미리보기
+python week03/run.py --mode demo --end 23:30 --max-entries 2 --daily-loss-usd 50 --preview
 
 # 공개 확률 수집만 실행. 기본 모드도 collect
 python week03/run.py --mode collect --end 23:30
@@ -48,7 +50,7 @@ NH 조회·모의 주문을 사용할 때는 해외 모의 APP Key·Secret을 �
 | 최대 보유 | 60분 |
 | 정치적 청산 | 매수는 해당 거래의 기준 확률 이하, 매도는 기준 확률 이상으로 복귀할 때 |
 | 재진입 | 청산 후 새 기준에서 ±2%포인트 변화. 청산 후 10분 대기 유지. 최초 시작값 복귀는 요구하지 않음 |
-| 일일 진입·전략 손실 한도 | **둘 다 기본 해제**. `--max-entries 0`, `--daily-loss-usd 0` |
+| 일일 진입·전략 손실 한도 | **기본 2회 / 50 USD**. 명시적으로 0을 입력하는 기존 해제 옵션은 보존 |
 | 종료 | 종료 15분 전 신규 진입 중단, 2분 전 청산 시작 |
 
 개별 손절·익절, 동시 1계약, 신호 중복 방지와 자료 품질 검사는 적용한다.
@@ -84,6 +86,26 @@ python -m unittest discover -s week03/test -p test_single_run.py -v
 - 늦거나 만료된 판단은 사전 판단으로 소급하지 않는다. LLM 오류는 Shadow에서 ABSTAIN이며 S1 주문에 영향이 없다.
 - 결과는 `llm_shadow.csv`, `llm_trade_links.csv`, `shadow_orders.csv`, `shadow_fills.csv`, `shadow_summary.json`이다.
 - [Shadow 실행·검증 안내](docs/LLM_SHADOW_RUNBOOK.md)에 오늘 평가, 정확한 실행 명령과 한계를 기록했다.
+
+## PECO Local LLM Semantic Risk Manager
+
+연구 질문은 **정치적 기대 기반 원유 선물 매매에서 소형 로컬 LLM의 경제적 메커니즘 검증이 투자 의사결정 품질을 개선할 수 있는가?**다.
+
+새 `peco_shadow_runner`는 `run.py`의 기존 Journal을 별도 프로세스에서 읽는다. S1의 ±2%p, 기준확률 재설정, 재무장, 손절·청산·복구 코드는 바꾸지 않았다. 기존 Qwen3-8B Q4_K_M/Ollama 클라이언트와 SQLite 캐시를 재사용한다. B4의 1~10분 프롬프트는 보존하고, 실제 S1 manifest의 보유기간(기본 60분)을 사용하는 PECO 정책을 분리했다. 기본 비활성화이며 `--enable-local`을 명시해야 추론한다.
+
+[Kim et al. (ACL 2026)](https://aclanthology.org/2026.acl-industry.68/)은 여러 Kalshi 예측시장 관계를 Granger 검정으로 발견하고 사건 설명의 의미적 관계로 재선별한다. PECO는 하나의 사전 선언 H+ 가설을 규칙으로 거래하며, H−/H0 및 당시 근거를 검토하는 확장이다. Granger 관계 발견·논문 성과를 재현한 것으로 주장하지 않는다.
+
+- `E0`: 기존 S1. `E1`: 시장 정의만. `E2`: 후보 당시 발표·수신된 근거 추가.
+- ALLOW/VETO/ABSTAIN은 Shadow 기록이며 실제 주문에 영향을 주지 않는다. 모델 오류·근거 부족은 ABSTAIN이다.
+- 입력에 미래 수익률·실제 손익은 없다. 공식 배경자료 3건을 등록했으며 최근 정치 뉴스와 혼동하지 않는다.
+- 후보 시각·추론 시작·완료·S1 주문 제출 시각을 분리한다. 늦은 판단으로 막았을 손실은 사후 기술통계로 표시한다.
+- S2 추정은 완료·캐시 사용 시점 이후 호가와 동일 고정 수수료 모형을 사용한다. 자료 부족·TTL 초과는 NOT_ESTIMABLE/NOT_EXECUTABLE이다. 후보·기준확률 경로는 S1에 조건부이며 완전히 독립된 전략 성과가 아니다.
+- 실제 Qwen 추론 4건(합성 LONG/SHORT × E1/E2): JSON 검증 4/4, ABSTAIN 4건, 1.500~5.781초. 캐시 4건 재사용, 추가 추론 0. 실제 시장 후보·NH 주문·체결 성과로 해석하지 않는다.
+- 확인한 기존 실제 collect 기록의 후보·주문·체결은 0건이다. 의미 판단 정확도와 투자 성과 개선은 미검증이다.
+
+성공 기준은 근거 명확성, 근거 없을 때 보류, 거래 기능과 독립성, 시점이 맞는 사후 비교다. 모델의 ALLOW는 수익성 증명이 아니다.
+
+실행·재현·안전성·테스트 상세: **[PECO Local Shadow 안내](docs/PECO_LLM_SHADOW.md)**, **[이번 검증 결과](results/peco_llm_20261103/report.md)**. 기존 `llm_shadow.py`의 사전 고정 관계 평가도 보존하며, 새로운 후보별 로컬 Worker와 구분한다.
 
 ## 문서 위치
 

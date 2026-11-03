@@ -1,0 +1,189 @@
+{
+  "source": "https://apidev.futures.co.kr/#/api/info/response-overview",
+  "spec_sha256": "8762e9030deaf5ae9c55aabb889b4db6d904c4ad75933411fd1e4c398ccd318b",
+  "rows": [
+    {
+      "endpoint": "/trade/v1/overseas/order",
+      "request_method": "POST",
+      "source_api_id": "270",
+      "input_checked": [
+        "qt_div_cd",
+        "sym",
+        "trd_div_cd",
+        "glb_ord_tp_cd",
+        "ord_qty",
+        "ord_pric",
+        "stop_pric",
+        "org_ord_no"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "ord_no",
+        "err_cd"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/order-history",
+      "request_method": "POST",
+      "source_api_id": "263",
+      "input_checked": [
+        "nxt_key",
+        "inq_div",
+        "prd_cd",
+        "trd_div_cd"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "nrec",
+        "nxt_key",
+        "occurs1_ord_no",
+        "occurs1_sym",
+        "occurs1_trd_tp",
+        "occurs1_ord_qty",
+        "occurs1_exec_qty",
+        "occurs1_ord_rem_qty",
+        "occurs1_ord_avg_pric",
+        "occurs1_exec_pric",
+        "occurs1_exec_tm",
+        "occurs1_ord_rcv_tm",
+        "occurs1_med_div",
+        "occurs1_cxl_qty"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/open-interest",
+      "request_method": "POST",
+      "source_api_id": "267",
+      "input_checked": [
+        "nxt_key"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "nrec",
+        "nxt_key",
+        "occurs1_sym",
+        "occurs1_opint_qty",
+        "occurs1_cls_psb_qty",
+        "occurs1_trd_tp"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/deposit",
+      "request_method": "POST",
+      "source_api_id": "265",
+      "input_checked": [
+        "cur_cd",
+        "cvs_div"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "cur_cd",
+        "fee",
+        "etc_fee",
+        "cls_pl_amt",
+        "dps_aset_amt"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/bid-price",
+      "request_method": "POST",
+      "source_api_id": "277",
+      "input_checked": [
+        "exch_cd",
+        "sym"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "sym",
+        "biz_dt",
+        "qt_rcv_tm",
+        "bid_pric_1",
+        "ask_pric_1",
+        "bid_qty_1",
+        "ask_qty_1"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/orderable-quantity",
+      "request_method": "POST",
+      "source_api_id": "271",
+      "input_checked": [
+        "sym",
+        "glb_ord_tp_cd",
+        "ord_pric",
+        "stop_pric"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "cur_cd",
+        "new_buy_ord_psb_qty",
+        "new_sel_ord_psb_qty"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/market-operations",
+      "request_method": "POST",
+      "source_api_id": "268",
+      "input_checked": [
+        "nxt_key",
+        "fut_opt_div_cd",
+        "prd_grp_cd",
+        "exch_cd",
+        "cur_cd",
+        "prd_cd",
+        "prd_nm"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "nrec",
+        "nxt_key",
+        "occurs1_prd_cd",
+        "occurs1_trd_tm_inf"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    },
+    {
+      "endpoint": "/trade/v1/overseas/product-expiry",
+      "request_method": "POST",
+      "source_api_id": "262",
+      "input_checked": [
+        "nxt_key",
+        "rem_dy",
+        "sym",
+        "fut_opt_div_cd"
+      ],
+      "input_undocumented": [],
+      "output_checked": [
+        "nrec",
+        "nxt_key",
+        "occurs1_sym",
+        "occurs1_prd_cd",
+        "occurs1_exp_dt",
+        "occurs1_lst_sett_dt",
+        "occurs1_exch_cd",
+        "occurs1_sett_nm"
+      ],
+      "output_undocumented": [],
+      "field_names_status": "MATCH"
+    }
+  ],
+  "limitations": [
+    "Request and response field names/formats are verified; MCL order/cancel/fill behavior was not exercised.",
+    "The official datetime field descriptions do not declare a timezone; current KST quote interpretation was checked against one live receipt, not universally proved.",
+    "occurs1_ord_avg_pric is documented as order average price, not explicitly execution VWAP; one-unit last-execution-price fallback remains an unverified MCL execution behavior.",
+    "Empty order and position lists do not validate populated execution/position rows."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "identity": "c51ca102ff054d70c08cf7a80002077d35eb0ba06c6283463969a8fb62ecec5c",
+  "candidates": {
+    "PECO-cecdea66959710a3ce2792513759a252": {
+      "signal_id": "PECO-cecdea66959710a3ce2792513759a252",
+      "candidate_id": "1",
+      "session_id": "synthetic-validation-ALLOW_source",
+      "reference_generation": 1,
+      "market_id": "562793",
+      "symbol": "MCLZ26",
+      "hypothesis": "H+",
+      "signal_created_at": "2026-11-03T07:00:00+00:00",
+      "signal_decision_at": "2026-11-03T07:00:00+00:00",
+      "probability_received_at": "2026-11-03T07:00:00+00:00",
+      "probability_requested_at": "2026-11-03T06:59:59+00:00",
+      "signal_expires_at": "2026-11-03T07:10:00+00:00",
+      "reference_probability": 0.7,
+      "current_probability": 0.73,
+      "political_change_pp": 3.0,
+      "direction": "LONG",
+      "market_definition": {
+        "market_id": "562793",
+        "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+        "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+        "outcome_label": "Yes",
+        "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+      },
+      "definition_hash": "1771b8ca4100cf74857b13e4065f4defda9708d143229f67b254a36e2dffaa48",
+      "probability_source": "GAMMA_DISPLAY_ONLY",
+      "source_price_freshness_verified": false,
+      "provider_price_timestamp": null,
+      "metadata_updated_at": "2026-11-03T06:59:55+00:00",
+      "evaluation_horizon_minutes": 60,
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "judgments": {
+    "PECO-cecdea66959710a3ce2792513759a252:E2": {
+      "record": {
+        "signal_id": "PECO-cecdea66959710a3ce2792513759a252",
+        "input": {
+          "signal_id": "PECO-cecdea66959710a3ce2792513759a252",
+          "direction": "LONG",
+          "reference_probability": 0.7,
+          "current_probability": 0.73,
+          "political_change_pp": 3.0,
+          "hypothesis": "H+",
+          "market_definition": {
+            "market_id": "562793",
+            "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+            "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+            "outcome_label": "Yes",
+            "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+          },
+          "probability_source": "GAMMA_DISPLAY_ONLY",
+          "source_price_freshness_verified": false,
+          "signal_decision_at": "2026-11-03T07:00:00+00:00",
+          "evaluation_horizon_minutes": 60,
+          "experiment": "E2",
+          "evidence": [
+            {
+              "evidence_id": "synthetic-policy",
+              "source_url": "synthetic://policy",
+              "source_type": "synthetic",
+              "published_at": "2026-11-03T05:00:00+00:00",
+              "received_at": "2026-11-03T06:00:00+00:00",
+              "text": "SYNTHETIC ONLY: a hypothetical policy update supports an oil supply mechanism. Not a real event."
+            }
+          ]
+        },
+        "input_hash": "6a795e243780c5593ca1e4fb948cce79fd451156ed4baa0725199454cd8f4711",
+        "started_at": "2026-11-03T07:00:10+00:00",
+        "provider": "ollama_local",
+        "model": "qwen3:8b-q4_K_M",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "inference_kind": "MOCK",
+        "policy_hash": "5ae1f7f5fe153514fdc3ed24c2d811787af69869580f288bf0d2cbc61a758160",
+        "prompt_hash": "16f1063bcfd78679bed4161a0852733161cb6f972b5066587827811c1a9aaf92",
+        "prompt_version": "PECO-local-semantic-v1",
+        "schema_hash": "365a79cbede8254f6ed3ec79b5dfcd69182584a21f532cf661ecdc321c5fb6c0",
+        "status": "OK",
+        "tool_calls": 0,
+        "order_authority": false,
+        "raw_response": "{\"signal_id\": \"PECO-cecdea66959710a3ce2792513759a252\", \"decision\": \"ALLOW\", \"hypothesis_assessment\": \"SUPPORTS\", \"mechanism\": \"The supplied synthetic policy supports or contradicts the declared causal mechanism.\", \"supporting_evidence_ids\": [\"synthetic-policy\"], \"contradicting_evidence_ids\": [], \"counter_hypothesis\": \"H- and H0 remain competing explanations.\", \"unverified_assumptions\": [\"uncertain short-horizon transmission\"], \"horizon_assessment\": \"SUPPORTED\"}",
+        "response": {
+          "signal_id": "PECO-cecdea66959710a3ce2792513759a252",
+          "decision": "ALLOW",
+          "hypothesis_assessment": "SUPPORTS",
+          "mechanism": "The supplied synthetic policy supports or contradicts the declared causal mechanism.",
+          "supporting_evidence_ids": [
+            "synthetic-policy"
+          ],
+          "contradicting_evidence_ids": [],
+          "counter_hypothesis": "H- and H0 remain competing explanations.",
+          "unverified_assumptions": [
+            "uncertain short-horizon transmission"
+          ],
+          "horizon_assessment": "SUPPORTED"
+        },
+        "error_code": null,
+        "runtime_version": "MOCK",
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 90
+        },
+        "timings_ns": null,
+        "cost_usd": 0,
+        "cost_status": "SYNTHETIC_TEST",
+        "quantization": null,
+        "completed_at": "2026-11-03T07:00:10+00:00",
+        "latency_ms": 0.0,
+        "record_hash": "1e044f868a1c72a901030b959c3a9f531b5f646309d80dabc14fddd74b05b753"
+      },
+      "cache_hit": false,
+      "inference_attempted": true,
+      "evidence_audit": [
+        {
+          "evidence_id": "synthetic-policy",
+          "included": true,
+          "reason": null,
+          "provided_to_model": true
+        }
+      ],
+      "experiment": "E2",
+      "used_at": "2026-11-03T07:00:10+00:00",
+      "data_kind": "SYNTHETIC",
+      "order_authority": false
+    }
+  },
+  "claims": {
+    "PECO-cecdea66959710a3ce2792513759a252:E2": {
+      "at": "2026-11-03T07:00:10+00:00"
+    }
+  },
+  "rejected": [],
+  "state_hash": "ec481921100103052f5a227dbcdf632b5c5ce1f35af7eecc9c4024af183eaec3"
+}
