@@ -22,6 +22,10 @@ HYPOTHESES = {
     'H_MINUS': 'Congressional constraints may reduce military action expectations and oil supply risk premium.',
     'H_ZERO': 'No incremental tradable predictive information; not statistically tested here.'}
 DEFINITION_KEYS = ('market_id','question','resolution_criteria','outcome_label','outcome_asset_id')
+DIRECTIONAL_RELATIONSHIPS = {
+    'LONG': ('SENATE_DEM_UP_TO_MCL_LONG', 'INCREASE', 'POSITIVE'),
+    'SHORT': ('SENATE_DEM_DOWN_TO_MCL_SHORT', 'DECREASE', 'NEGATIVE'),
+}
 
 
 def now(): return datetime.now(timezone.utc)
@@ -36,8 +40,10 @@ def load_policy(path, *, enable=False):
     if set(p)!=required or p['mode']!='SHADOW_ONLY' or p['provider']!='ollama_local':
         raise ValueError('screening_policy_fields')
     validate_local_policy(p)
-    if (p['repeat_count']!=3 or p['decision_policy']!='UNANIMOUS_VALID_ELSE_ABSTAIN'
-            or p['cache_policy']!='THREE_FIXED_REPLICATE_SLOTS_NO_AUTOMATIC_RERUN'
+    cache_policies={1:'ONE_FIXED_SLOT_NO_AUTOMATIC_RERUN',3:'THREE_FIXED_REPLICATE_SLOTS_NO_AUTOMATIC_RERUN'}
+    if (type(p['repeat_count']) is not int or p['repeat_count'] not in cache_policies
+            or p['decision_policy']!='UNANIMOUS_VALID_ELSE_ABSTAIN'
+            or p['cache_policy']!=cache_policies[p['repeat_count']]
             or not 1<=p['timeout_seconds']<=120 or not 1<=p['judgment_ttl_seconds']<=86400):
         raise ValueError('screening_policy_limits')
     p['enabled']=p['enabled'] or enable
@@ -48,7 +54,7 @@ def load_policy(path, *, enable=False):
     return p
 
 
-def prepare(market, horizon_minutes, *, authored_at=None):
+def prepare(market, horizon_minutes, *, authored_at=None, trade_directions=False):
     if type(horizon_minutes) is not int or not 1<=horizon_minutes<=1440:
         raise ValueError('screening_invalid_horizon')
     definition={k:safe_text(market[k]) for k in DEFINITION_KEYS}
@@ -72,17 +78,34 @@ def prepare(market, horizon_minutes, *, authored_at=None):
             'asset_source':'https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html',
             'mechanism_source':'PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS',
             'model_knowledge_cutoff':'NOT_VERIFIED','data_kind':'REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS'})
+    if trade_directions:
+        # Each H+ shock direction is screened independently; never infer symmetry
+        # or reinterpret a competing H- assessment as the S1 SHORT assessment.
+        template=items[0];items=[]
+        for side,(relationship,change,sign) in DIRECTIONAL_RELATIONSHIPS.items():
+            item=deepcopy(template)
+            item['payload'].update(relationship_id=relationship,leader_change=change,
+                                   candidate_direction=side,proposed_direction=sign)
+            item['input_hash']=digest(item['payload']);items.append(item)
     return items
 
 
 def validate_input(payload):
     expected={'relationship_id','proposed_hypothesis','proposed_direction','horizon_minutes',
               'market_definition','asset_definition','hypotheses','general_mechanism'}
-    if set(payload)!=expected or payload['relationship_id']!='SENATE_DEM_TO_MCL':
+    directional=payload.get('relationship_id') in {v[0] for v in DIRECTIONAL_RELATIONSHIPS.values()}
+    if directional:expected|={'leader_change','candidate_direction'}
+    if set(payload)!=expected or (not directional and payload['relationship_id']!='SENATE_DEM_TO_MCL'):
         raise ValueError('screening_input_fields')
     if payload['proposed_hypothesis'] not in ('H_PLUS','H_MINUS'):
         raise ValueError('screening_input_hypothesis')
     sign='POSITIVE' if payload['proposed_hypothesis']=='H_PLUS' else 'NEGATIVE'
+    if directional:
+        expected_relation=DIRECTIONAL_RELATIONSHIPS.get(payload['candidate_direction'])
+        if (not expected_relation or payload['proposed_hypothesis']!='H_PLUS'
+                or (payload['relationship_id'],payload['leader_change'],payload['proposed_direction'])!=expected_relation):
+            raise ValueError('screening_directional_relationship_mismatch')
+        sign=expected_relation[2]
     if payload['proposed_direction']!=sign or payload['hypotheses']!=HYPOTHESES:
         raise ValueError('screening_hypothesis_changed')
     if type(payload['horizon_minutes']) is not int or not 1<=payload['horizon_minutes']<=1440:
@@ -161,7 +184,7 @@ def evaluate_repeats(item,policy,store,*,client=None,clock=now):
         raise ValueError('screening_input_hash_or_time')
     client=client or LocalClient()
     rows=[]
-    for index in range(3):
+    for index in range(policy['repeat_count']):
         # Fixed, durable slots: repeat requests differ ONLY in the store key.
         p={k:deepcopy(v) for k,v in policy.items() if k!='cache_path'}
         p['_replicate_index']=index
@@ -179,15 +202,17 @@ def evaluate_repeats(item,policy,store,*,client=None,clock=now):
 
 def freeze(item,rows,policy,*,clock=now):
     records=[r['record'] for r in rows]
-    if len(records)!=3 or {r['replicate_index'] for r in records}!={0,1,2}:
-        raise ValueError('screening_three_distinct_slots_required')
+    count=policy['repeat_count']
+    if len(records)!=count or {r['replicate_index'] for r in records}!=set(range(count)):
+        raise ValueError('screening_distinct_slots_required')
     if any(r['input_hash']!=item['input_hash'] or digest({k:v for k,v in r.items() if k!='record_hash'})!=r['record_hash'] for r in records):
         raise ValueError('screening_record_integrity')
     completed=max(stamp(r['completed_at']) for r in records);applicable=stamp(clock())
     if applicable<completed: raise ValueError('screening_cannot_backdate_freeze')
     valid=all(r['status']=='OK' for r in records)
     signatures=[(r['response']['semantic_decision'],r['response']['transmission_direction'],r['response']['horizon_assessment']) for r in records]
-    agreement=sum(signatures[i]==signatures[j] for i,j in ((0,1),(0,2),(1,2)))/3
+    pairs=[(i,j) for i in range(count) for j in range(i+1,count)]
+    agreement=sum(signatures[i]==signatures[j] for i,j in pairs)/len(pairs) if pairs else None
     decision=signatures[0][0] if valid and len(set(signatures))==1 else 'ABSTAIN'
     result={'relationship_id':item['payload']['relationship_id'],'proposed_hypothesis':item['payload']['proposed_hypothesis'],
             'proposed_direction':item['payload']['proposed_direction'],'horizon_minutes':item['payload']['horizon_minutes'],
@@ -196,8 +221,8 @@ def freeze(item,rows,policy,*,clock=now):
             'model':policy['model'],'model_digest':policy['model_digest'],'prompt_version':policy['prompt_version'],
             'prompt_hash':policy['_prompt_hash'],'schema_hash':policy['_schema_hash'],
             'started_at':min(r['started_at'] for r in records),'completed_at':iso(completed),'applicable_from':iso(applicable),
-            'semantic_decision':decision,'consistency_status':'UNANIMOUS' if valid and agreement==1 else 'DISAGREEMENT' if valid else 'INCOMPLETE',
-            'decision_pairwise_agreement':sum(signatures[i][0]==signatures[j][0] for i,j in ((0,1),(0,2),(1,2)))/3 if valid else None,
+            'semantic_decision':decision,'consistency_status':('SINGLE_EVALUATION' if count==1 else 'UNANIMOUS' if agreement==1 else 'DISAGREEMENT') if valid else 'INCOMPLETE',
+            'decision_pairwise_agreement':sum(signatures[i][0]==signatures[j][0] for i,j in pairs)/len(pairs) if valid and pairs else None,
             'direction_horizon_decision_agreement':agreement if valid else None,
             'replicate_records':records,'cache_hits_this_run':sum(r['cache_hit'] for r in rows),
             'new_attempts_this_run':sum(r['inference_attempted'] for r in rows),
@@ -221,6 +246,9 @@ def validate_frozen(frozen):
 
 def apply_frozen(frozen,candidate,*,order_submitted_at=None):
     validate_frozen(frozen)
+    direction=frozen['input'].get('candidate_direction')
+    if direction and direction!=candidate['direction']:
+        return {'status':'DIRECTION_MISMATCH','decision':'ABSTAIN','pretrade':False}
     if (candidate['market_id']!='562793' or candidate['symbol']!='MCLZ26' or candidate['hypothesis']!='H+'
             or frozen['proposed_hypothesis']!='H_PLUS'):
         return {'status':'RELATIONSHIP_MISMATCH','decision':'ABSTAIN','pretrade':False}

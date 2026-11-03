@@ -198,7 +198,7 @@ def bundle(tmp_path,decision,at=None):
 @pytest.mark.parametrize('decision,pnl,loss,profit',[('VETO',-22,22,0),('ABSTAIN',18,0,18)])
 def test_shadow_loss_avoided_profit_missed(tmp_path,decision,pnl,loss,profit):
     source=tmp_path/'source';_,events=make_source(source)
-    events[-1]['trade']['estimated_net_pnl_usd']=pnl;jsonlines(source/'events.jsonl',events)
+    events[-1]['trade'].update(estimated_net_pnl_usd=pnl,net_pnl_usd=pnl);jsonlines(source/'events.jsonl',events)
     before=(source/'events.jsonl').read_bytes()
     result=runner.compare(source,bundle(tmp_path,decision),tmp_path/'report')
     assert result['performance_status']=='COUNTERFACTUAL_ESTIMATE'

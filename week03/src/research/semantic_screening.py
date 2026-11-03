@@ -27,14 +27,14 @@ def exclusive_json(path,value):
         json.dump(value,f,ensure_ascii=False,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
 
 
-def prepare_file(market_path,out,s1_manifest=None):
+def prepare_file(market_path,out,s1_manifest=None,*,trade_directions=False):
     if s1_manifest:
         horizon=public_manifest(load(s1_manifest))['config']['hold_min'];source='S1_MANIFEST'
     else:
         # Parser construction/import does not authenticate or execute S1.
         from ...run import make_parser
         horizon=make_parser().parse_args([]).hold_min;source='CURRENT_S1_PARSER_DEFAULT'
-    candidates=prepare(load(market_path),horizon)
+    candidates=prepare(load(market_path),horizon,trade_directions=trade_directions)
     document={'relationships':candidates,'horizon_source':source,'created_at':iso(now()),
               'input_scope':'MARKET_DEFINITION_AND_GENERAL_ECONOMIC_HYPOTHESES_ONLY'}
     Path(out).parent.mkdir(parents=True,exist_ok=True);exclusive_json(out,document)
@@ -44,7 +44,8 @@ def prepare_file(market_path,out,s1_manifest=None):
 def screen(candidates_path,output,policy,*,client=None,clock=now):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     document=load(candidates_path);items=document['relationships']
-    if len(items)!=2 or {x['payload']['proposed_hypothesis'] for x in items}!={'H_PLUS','H_MINUS'}:
+    directional={x['payload'].get('candidate_direction') for x in items}=={'LONG','SHORT'}
+    if len(items)!=2 or (not directional and {x['payload']['proposed_hypothesis'] for x in items}!={'H_PLUS','H_MINUS'}):
         raise ValueError('screening_two_predeclared_variants_required')
     operational={k:v for k,v in policy.items() if k!='cache_path'}
     identity=digest([document,operational])
@@ -74,22 +75,41 @@ def screen(candidates_path,output,policy,*,client=None,clock=now):
     # Publish before a conservative future activation boundary; never backdate.
     activation=stamp(clock())+timedelta(seconds=60)
     frozen=[freeze(item,rows,policy,clock=lambda:activation) for item,rows in evaluated]
-    judgments=[{'hypothesis':item['payload']['proposed_hypothesis'],**r} for item,rows in evaluated for r in rows]
+    judgments=[{'hypothesis':item['payload']['proposed_hypothesis'],
+                'relationship_id':item['payload']['relationship_id'],**r} for item,rows in evaluated for r in rows]
     from .peco_shadow_runner import jsonlines
     jsonlines(output/'semantic_judgments.jsonl',judgments)
-    summary={'run_identity':identity,'unique_economic_pairs':1,'hypothesis_variants':2,
-             'independent_request_slots_per_variant':3,
+    summary={'run_identity':identity,'unique_economic_pairs':1,'hypothesis_variants':1 if directional else 2,
+             'trade_direction_variants':2 if directional else 0,
+             'independent_request_slots_per_variant':policy['repeat_count'],
              'new_inference_attempts':sum(r['inference_attempted'] for r in judgments),
              'cache_hits':sum(r['cache_hit'] for r in judgments),
              'valid_model_outputs':sum(r['record']['status']=='OK' for r in judgments),
              'decisions':dict(Counter(f['semantic_decision'] for f in frozen)),
              'frozen_relationships':frozen,'applicable_from':iso(activation),
              'activation_delay_seconds':60,'order_authority':False,
-             'consistency_scope':'Three separate HTTP requests with identical payload/prompt/seed; not independent random samples. Cache reuse is not new inference.',
+             'consistency_scope':('Single evaluation per direction; repeat consistency NOT_MEASURED.' if policy['repeat_count']==1 else
+                'Three separate HTTP requests with identical payload/prompt/seed; not independent random samples. Cache reuse is not new inference.'),
              'performance':'NOT_ESTIMABLE_WITHOUT_ELIGIBLE_S1_TRADES'}
     if stamp(clock())>=activation: raise ValueError('screening_publication_missed_activation_boundary')
     exclusive_json(output/'screening_summary.json',summary)
     return {'status':'FROZEN','new_inference_calls':summary['new_inference_attempts'],'summary':summary}
+
+
+def select_frozen(bundle):
+    """Legacy bundles remain readable; new direction bundles require both sides."""
+    values=bundle['frozen_relationships']
+    for value in values:validate_frozen(value)
+    directional=any('candidate_direction' in f['input'] for f in values)
+    if directional:
+        if len(values)!=2 or {f['input'].get('candidate_direction') for f in values}!={'LONG','SHORT'}:
+            raise ValueError('screening_two_direction_freezes_required')
+        from ..llm.relationship_screening import validate_input
+        for f in values:validate_input(f['input'])
+        return {f['input']['candidate_direction']:f for f in values}
+    matches=[f for f in values if f['proposed_hypothesis']=='H_PLUS']
+    if len(matches)!=1:raise ValueError('screening_unique_legacy_hplus_required')
+    return {'LONG':matches[0],'SHORT':matches[0]}
 
 
 def compare(source,frozen_path,output):
@@ -99,16 +119,19 @@ def compare(source,frozen_path,output):
         raise ValueError('screening_output_must_be_separate')
     output.mkdir(parents=True,exist_ok=True)
     bundle=load(frozen_path)
-    frozen=next(f for f in bundle['frozen_relationships'] if f['proposed_hypothesis']=='H_PLUS')
-    validate_frozen(frozen)
+    by_direction=select_frozen(bundle)
     manifest=public_manifest(load(source/'manifest.json'))
-    identity=digest([manifest,frozen['freeze_hash']])
+    # Retain the identity of historical legacy comparison folders.
+    selection=(by_direction['LONG']['freeze_hash'] if by_direction['LONG'] is by_direction['SHORT']
+               else {k:f['freeze_hash'] for k,f in by_direction.items()})
+    identity=digest([manifest,selection])
     run_path=output/'run_manifest.json'
     if run_path.exists() and load(run_path)['comparison_identity']!=identity:
         raise ValueError('screening_comparison_frozen_selection_changed')
     if not run_path.exists():
-        exclusive_json(run_path,{'comparison_identity':identity,'s1':manifest,'freeze_id':frozen['freeze_id'],
-            'freeze_hash':frozen['freeze_hash'],'order_authority':False,'news_retrieval':False,
+        exclusive_json(run_path,{'comparison_identity':identity,'s1':manifest,
+            'freezes_by_direction':{k:{'freeze_id':f['freeze_id'],'freeze_hash':f['freeze_hash']} for k,f in by_direction.items()},
+            'order_authority':False,'news_retrieval':False,
             'mode':'SHADOW_ONLY','source_manifest_hash':digest(load(source/'manifest.json')),**git_info()})
     events=[e for e in read_events(source/'events.jsonl') if e.get('session_id')==manifest['session']['id']]
     candidates,rejected=extract_candidates(events,manifest)
@@ -126,6 +149,7 @@ def compare(source,frozen_path,output):
         with (source/'quotes.csv').open(encoding='utf-8-sig') as f:quotes=sorted(csv.DictReader(f),key=lambda x:stamp(x['received_at']))
     rows=[];state={'entries':{},'pnl':{}}
     for c in sorted(candidates,key=lambda x:stamp(x['signal_created_at'])):
+        frozen=by_direction[c['direction']]
         trade=trades.get(c['signal_id'],{});entry=trade.get('legs',{}).get('entry',{})
         submitted=entry.get('submitted_at')
         if not submitted:
@@ -133,7 +157,8 @@ def compare(source,frozen_path,output):
                      and stamp(c['signal_created_at'])<=stamp(o.get('submitted_at',o['at']))<=stamp(c['signal_expires_at'])]
             if len(matches)==1:submitted=matches[0].get('submitted_at',matches[0]['at'])
         applied=apply_frozen(frozen,c,order_submitted_at=submitted)
-        pnl=trade.get('estimated_net_pnl_usd');valid=applied['pretrade']
+        pnl=trade.get('net_pnl_usd') if trade.get('fees_verified') else trade.get('estimated_net_pnl_usd')
+        valid=applied['pretrade']
         blocked=valid and applied['decision'] in ('VETO','ABSTAIN')
         synthetic=c['data_kind']=='SYNTHETIC'
         sim={'s2_status':'NOT_ESTIMABLE','s2_net_pnl_usd':None}
@@ -156,6 +181,7 @@ def compare(source,frozen_path,output):
              'mapping_status':applied['status'],'pretrade':valid,'decision':applied['decision'],
              'original_screening_decision':frozen['semantic_decision'],
              's1_trade_id':trade.get('id'),'s1_net_pnl_usd':pnl,
+             's1_pnl_basis':'VERIFIED_FEES' if trade.get('fees_verified') else 'ESTIMATED_FEES' if trade else 'NO_TRADE',
              's1_gross_pnl_usd':trade.get('gross_pnl_usd'),
              's1_verified_net_pnl_usd':trade.get('net_pnl_usd') if trade.get('fees_verified') else None,
              's1_fill_kind':('SYNTHETIC_FIXTURE' if synthetic else 'NH_DEMO_RECORDED' if c['mode']=='demo' else 'REPLAY_OR_UNVERIFIED_LOG') if trade else 'NONE',
@@ -192,6 +218,7 @@ def main(argv=None):
     prep=sub.add_parser('prepare');prep.add_argument('--market',default='week03/config/peco_screening_market.json')
     prep.add_argument('--s1-manifest',help='Optional existing S1 manifest; otherwise use current parser holding default')
     prep.add_argument('--output',required=True)
+    prep.add_argument('--trade-directions',action='store_true',help='Screen H+ probability increase/LONG and decrease/SHORT separately')
     run=sub.add_parser('screen');run.add_argument('--relationships',required=True);run.add_argument('--output',required=True)
     run.add_argument('--config',default='week03/config/peco_semantic_screening.yaml')
     run.add_argument('--enable-local',action='store_true')
@@ -200,7 +227,7 @@ def main(argv=None):
     comp.add_argument('--max-seconds',type=int,default=3600)
     a=p.parse_args(argv);scrub_environment()
     if a.command=='prepare':
-        result=prepare_file(a.market,a.output,a.s1_manifest)
+        result=prepare_file(a.market,a.output,a.s1_manifest,trade_directions=a.trade_directions)
         print(json.dumps({'relationships':len(result['relationships']),'horizon_source':result['horizon_source']}));return
     with process_lock(a.output):
         if a.command=='screen':
