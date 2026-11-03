@@ -5,6 +5,7 @@ import importlib.util
 import io
 import itertools
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -42,6 +43,103 @@ def order_row(oid="11", side=1, price="100.00", received=AT, executed=None):
             "occurs1_exec_tm": executed.astimezone(run.KST).strftime("%Y%m%d%H%M%S"),
             "occurs1_ord_rcv_tm": received.astimezone(run.KST).strftime("%Y%m%d%H%M%S"),
             "occurs1_med_div": "R", "occurs1_cxl_qty": "0"}
+
+
+class CredentialsTests(unittest.TestCase):
+    def test_dotenv_parser_accepts_bom_quotes_comments_and_equals(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            path = Path(tmp) / ".env"
+            path.write_text("\ufeff# local test only\n\nNH_ENV=DEMO\n"
+                            "NH_APP_KEY='fake=key#literal'\n"
+                            'NH_APP_SECRET="fake-secret=abc" # trailing comment\n'
+                            "UNQUOTED=fake#literal # trailing comment\n", encoding="utf-8")
+            result = run.read_env_settings(path)
+        self.assertEqual(result["NH_ENV"], "DEMO")
+        self.assertEqual(result["NH_APP_KEY"], "fake=key#literal")
+        self.assertEqual(result["NH_APP_SECRET"], "fake-secret=abc")
+        self.assertEqual(result["UNQUOTED"], "fake#literal")
+
+    def test_dotenv_values_are_not_expanded_or_executed(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            path = Path(tmp) / ".env"
+            path.write_text('KEY="${SOME_VARIABLE}-$HOME-$(echo fake)"\n', encoding="utf-8")
+            with patch.dict(run.os.environ, {"SOME_VARIABLE": "expanded-value"}, clear=True):
+                value = run.read_env_settings(path)["KEY"]
+        self.assertEqual(value, "${SOME_VARIABLE}-$HOME-$(echo fake)")
+
+    def test_root_dotenv_is_used_from_another_working_directory(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp).resolve()
+            other = root / "other"
+            other.mkdir()
+            (root / ".env").write_text("NH_ENV=DEMO\nNH_OVERSEAS_DEMO_APP_KEY=fake-file-key\n"
+                                       "NH_OVERSEAS_DEMO_APP_SECRET=fake-file-secret\n", encoding="utf-8")
+            (other / ".env").write_text("NH_ENV=DEMO\nNH_APP_KEY=wrong-key\nNH_APP_SECRET=wrong-secret\n", encoding="utf-8")
+            previous = Path.cwd()
+            try:
+                os.chdir(other)
+                with patch.object(run, "ROOT", root), patch.dict(run.os.environ, {}, clear=True), \
+                        patch.object(run.getpass, "getpass") as prompt:
+                    result = run.credentials()
+            finally:
+                os.chdir(previous)
+        self.assertEqual(result, ("fake-file-key", "fake-file-secret"))
+        prompt.assert_not_called()
+
+    def test_process_pair_overrides_file_pair_without_prompt(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp)
+            (root / ".env").write_text("NH_ENV=DEMO\nNH_OVERSEAS_DEMO_APP_KEY=fake-file-key\n"
+                                       "NH_OVERSEAS_DEMO_APP_SECRET=fake-file-secret\n", encoding="utf-8")
+            env = {"NH_OVERSEAS_DEMO_APP_KEY": "fake-process-key",
+                   "NH_OVERSEAS_DEMO_APP_SECRET": "fake-process-secret"}
+            with patch.object(run, "ROOT", root), patch.dict(run.os.environ, env, clear=True), \
+                    patch.object(run.getpass, "getpass") as prompt:
+                result = run.credentials()
+        self.assertEqual(result, ("fake-process-key", "fake-process-secret"))
+        prompt.assert_not_called()
+
+    def test_partial_process_pair_does_not_mix_with_file_secret(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp)
+            (root / ".env").write_text("NH_ENV=DEMO\nNH_OVERSEAS_DEMO_APP_KEY=fake-file-key\n"
+                                       "NH_OVERSEAS_DEMO_APP_SECRET=fake-file-secret\n", encoding="utf-8")
+            with patch.object(run, "ROOT", root), patch.dict(run.os.environ, {"NH_OVERSEAS_DEMO_APP_KEY": "fake-process-key"}, clear=True), \
+                    patch.object(run.getpass, "getpass", return_value="fake-prompt-secret") as prompt:
+                result = run.credentials()
+        self.assertEqual(result, ("fake-process-key", "fake-prompt-secret"))
+        prompt.assert_called_once()
+
+    def test_file_supports_week02_style_aliases_in_demo_profile(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp)
+            (root / ".env").write_text("NH_ENV=DEMO\nNH_APP_KEY=fake-alias-key\nNH_APP_SECRET=fake-alias-secret\n", encoding="utf-8")
+            with patch.object(run, "ROOT", root), patch.dict(run.os.environ, {}, clear=True), \
+                    patch.object(run.getpass, "getpass") as prompt:
+                result = run.credentials()
+        self.assertEqual(result, ("fake-alias-key", "fake-alias-secret"))
+        prompt.assert_not_called()
+
+    def test_missing_file_prompts_and_ignores_generic_process_keys(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            with patch.object(run, "ROOT", Path(tmp)), \
+                    patch.dict(run.os.environ, {"NH_APP_KEY": "possibly-domestic", "NH_APP_SECRET": "possibly-domestic-secret"}, clear=True), \
+                    patch.object(run.getpass, "getpass", side_effect=["fake-prompt-key", "fake-prompt-secret"]) as prompt:
+                result = run.credentials()
+        self.assertEqual(result, ("fake-prompt-key", "fake-prompt-secret"))
+        self.assertEqual(prompt.call_count, 2)
+
+    def test_real_file_profile_is_rejected_without_leaking_values(self):
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp)
+            (root / ".env").write_text("NH_ENV=REAL\nNH_APP_KEY=fake-private-key\nNH_APP_SECRET=fake-private-secret\n", encoding="utf-8")
+            with patch.object(run, "ROOT", root), patch.dict(run.os.environ, {}, clear=True), \
+                    patch.object(run.getpass, "getpass") as prompt:
+                with self.assertRaises(ValueError) as raised:
+                    run.credentials()
+        self.assertNotIn("fake-private-key", str(raised.exception))
+        self.assertNotIn("fake-private-secret", str(raised.exception))
+        prompt.assert_not_called()
 
 
 class SignalTests(unittest.TestCase):

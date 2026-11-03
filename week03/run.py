@@ -1064,9 +1064,65 @@ def configuration(args):
     return config, session
 
 
+def read_env_settings(path=None):
+    """run.py 옆 .env를 읽는다. 변수 치환·명령 실행 없이 단순 KEY=VALUE만 처리한다."""
+    path = Path(path) if path is not None else ROOT / ".env"
+    if not path.exists():
+        return {}
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError):
+        raise ValueError("week03/.env 파일을 읽을 수 없습니다.") from None
+    values = {}
+    for line_number, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].lstrip()
+        name, separator, value = line.partition("=")
+        name, value = name.strip(), value.strip()
+        if not separator or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+            raise ValueError(f"week03/.env {line_number}번째 줄의 KEY=VALUE 형식을 확인하세요.")
+        try:
+            if value.startswith('"'):
+                parsed, end = json.JSONDecoder().raw_decode(value)
+                tail = value[end:].strip()
+                if not isinstance(parsed, str) or (tail and not tail.startswith("#")):
+                    raise ValueError()
+                value = parsed
+            elif value.startswith("'"):
+                end = value.find("'", 1)
+                if end < 0:
+                    raise ValueError()
+                tail = value[end+1:].strip()
+                if tail and not tail.startswith("#"):
+                    raise ValueError()
+                value = value[1:end]
+            else:
+                value = re.split(r"\s+#", value, maxsplit=1)[0].strip()
+        except ValueError:
+            # 예외에 잘못 입력한 키·Secret 원문을 포함하지 않는다.
+            raise ValueError(f"week03/.env {line_number}번째 줄의 따옴표 형식을 확인하세요.") from None
+        values[name] = value
+    return values
+
+
 def credentials():
+    settings = read_env_settings()
+    for environment in (os.environ.get("NH_ENV"), settings.get("NH_ENV")):
+        if environment and environment.strip().upper() != "DEMO":
+            raise ValueError("NH_ENV는 DEMO여야 합니다. 해외 모의계좌만 지원합니다.")
     key = os.environ.get("NH_OVERSEAS_DEMO_APP_KEY", "").strip()
     secret = os.environ.get("NH_OVERSEAS_DEMO_APP_SECRET", "").strip()
+    if not key and not secret:
+        key = settings.get("NH_OVERSEAS_DEMO_APP_KEY", "").strip()
+        secret = settings.get("NH_OVERSEAS_DEMO_APP_SECRET", "").strip()
+        if not key and not secret:
+            # week02와 같은 파일 내 별칭도 지원하되 다른 폴더의 .env는 읽지 않는다.
+            key = settings.get("NH_APP_KEY", "").strip()
+            secret = settings.get("NH_APP_SECRET", "").strip()
+    # 환경변수와 파일의 서로 다른 키 쌍을 섞지 않는다. 선택된 출처의 누락값만 입력받는다.
     if not key:
         key = getpass.getpass("NH 해외 모의 APP Key (화면에 표시하지 않음): ").strip()
     if not secret:

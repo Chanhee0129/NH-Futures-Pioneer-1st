@@ -1,0 +1,51 @@
+{
+  "version": "week03-single-1",
+  "mode": "demo",
+  "session": {
+    "id": "0e1cb6158b83",
+    "date": "2026-11-03",
+    "start_spec": null,
+    "end_spec": "23:30",
+    "start": "2026-11-03T01:26:58.352500+00:00",
+    "end": "2026-11-03T14:30:00+00:00",
+    "entry_cutoff": "2026-11-03T14:15:00+00:00",
+    "flatten_at": "2026-11-03T14:28:00+00:00",
+    "status": "COMPLETED"
+  },
+  "political_signal": {
+    "reference": 0.765,
+    "reference_at": "2026-11-03T01:26:58.784336+00:00",
+    "armed": true,
+    "candidate": null,
+    "last": 0.755,
+    "last_ok_at": "2026-11-03T03:57:11.831592+00:00",
+    "last_error": null,
+    "sequence": 0,
+    "initial_reference": 0.765,
+    "initial_reference_at": "2026-11-03T01:26:58.784336+00:00",
+    "reference_required_after": null,
+    "reference_not_before": null,
+    "reference_generation": 1
+  },
+  "completed_trades": 0,
+  "active": null,
+  "halt_reason": null,
+  "last_broker_snapshot": {
+    "at": "2026-11-03T03:58:57.674326+00:00",
+    "position": {
+      "net": 0,
+      "gross": 0,
+      "closable": 0
+    },
+    "pending_ids": []
+  },
+  "gross_pnl_usd_known_sum": 0,
+  "gross_pnl_unknown_count": 0,
+  "fees_verified_for_all_completed": false,
+  "limitations": [
+    "H+·확률 임계값·손절/익절 폭은 검증되지 않은 실험 설정",
+    "Gamma는 표시가격이며 실제 호가 갱신 지연은 검증되지 않음",
+    "클라이언트가 켜져 있을 때만 손절·익절 감시; 거래소 보호주문 아님",
+    "모의 체결 결과이며 실계좌 성과를 의미하지 않음"
+  ]
+}

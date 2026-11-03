@@ -15,9 +15,23 @@
 python week03/run.py --mode check
 ```
 
-NH 해외 **모의** APP Key와 APP Secret을 요청하면 붙여넣고 Enter를 누른다.
-입력 내용은 화면에 표시되지 않으며 코드·결과 파일에 저장하지 않는다.
-키를 미리 환경변수에 설정하려면 `NH_OVERSEAS_DEMO_APP_KEY`, `NH_OVERSEAS_DEMO_APP_SECRET`을 사용한다.
+`run.py`와 같은 폴더의 **`week03/.env`를 자동으로 읽어** NH 해외 모의 Key와 Secret을 사용한다.
+한 번 저장하면 실행마다 다시 입력할 필요가 없다. 다른 폴더에서 명령을 실행해도 `run.py` 옆 파일을 읽는다.
+현재 PC에는 기존 NH 해외 모의 설정의 키를 넣은 `.env`를 생성했다.
+다른 PC에서 처음 설정할 때는 `.env.example`을 `.env`로 복사하고 해외 모의 전용 키를 한 번 입력한다.
+
+```dotenv
+NH_ENV=DEMO
+NH_OVERSEAS_DEMO_APP_KEY="해외 모의 APP Key"
+NH_OVERSEAS_DEMO_APP_SECRET="해외 모의 APP Secret"
+```
+
+우선순위는 전용 프로세스 환경변수 → `.env` → 누락값 비표시 입력이다.
+week02와 같은 `NH_APP_KEY`, `NH_APP_SECRET` 이름도 **week03의 `.env` 안에서만** 별칭으로 지원한다.
+다른 폴더의 `.env`는 읽지 않고 서로 다른 출처의 Key·Secret 쌍을 섞지 않는다.
+별도 `python-dotenv` 패키지는 필요 없다. 변수 치환이나 파일 안의 명령을 실행하지 않는다.
+실제 키가 든 `.env`는 Git에서 제외하고, 값이 비어 있는 `.env.example`만 공유한다.
+키를 읽은 뒤 인증 요청·로그·결과에서는 비밀값을 가린다.
 기존 국내 키나 실전 키를 사용하지 않는다. 서버는 `https://apidemo.futures.co.kr`로 고정되어 있다.
 NH 상품 마스터·세션·만기, 잔고·미체결, 거래시간 중 호가 신선도를 점검한다.
 거래시간 밖이면 호가 검사를 생략하고 ‘부분 확인’ 종료 코드 2를 반환한다.

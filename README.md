@@ -5,7 +5,7 @@ NH선물 REST API Pioneer 1기 프로젝트
 **3주차 현재 전략: [PECO — 정치적 기대 기반 원유 거래](week03/README.md).**
 현재 실행 경로는 [week03/run.py](week03/run.py) 단일 파일이다. Gamma 상원 표시 확률이 현재 기준에서 ±2%포인트에 도달한 관측부터 주문하며, 실제 청산 후 새로 요청한 확률로 기준을 재설정한다. LLM은 사용하지 않는다.
 명령과 상세 규칙은 [실행 안내](week03/RUN_GUIDE.md), 기존 버전과의 차이는 [진행 보고서](week03/docs/NOTION_REPORT_20261103.md)에 정리했다.
-오프라인 검사 44개가 통과했으며 실제 MCL 모의 체결·수익성은 아직 미검증이다. CLOB·과거 확률 요청의 HTTP 451 기록은 별도로 보존했다.
+오프라인 검사 52개가 통과했으며 실제 MCL 모의 체결·수익성은 아직 미검증이다. CLOB·과거 확률 요청의 HTTP 451 기록은 별도로 보존했다.
 기존 EIST-OIL은 [Legacy 보고서](week03/docs/LEGACY_EIST_README.md)와 코드로 보존했다.
 
 - 팀원: 조찬희, 지현준

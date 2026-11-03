@@ -1,0 +1,43 @@
+{
+  "polymarket": {
+    "ok": true,
+    "status": "GAMMA_DISPLAY_ONLY",
+    "market_id": "562793",
+    "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+    "p": 0.765,
+    "best_bid": 0.76,
+    "best_ask": 0.77,
+    "metadata_updated_at": "2026-11-03T01:21:56.395834Z",
+    "sent_at": "2026-11-03T01:26:45.611098+00:00",
+    "received_at": "2026-11-03T01:26:45.986605+00:00",
+    "source_price_freshness_verified": false
+  },
+  "contract": {
+    "symbol": "MCLZ26",
+    "contract_month": "2026-12",
+    "tick": 0.01,
+    "tick_value": 1,
+    "multiplier": 100,
+    "currency": "USD",
+    "exchange": "CME",
+    "master_source": "https://apidev.futures.co.kr/guide/master/cme_fut.mst.gz",
+    "master_sha256": "ce3f0eba607bdda1dd249116335419b449c6f30268277c90e479d61dfa3c2c9d",
+    "session": "08:00 ~ 07:00",
+    "expiry_cutoff": "2026-11-18T15:00:00+00:00"
+  },
+  "position": {
+    "net": 0,
+    "gross": 0,
+    "closable": 0
+  },
+  "pending": 0,
+  "quote": {
+    "bid": 96.63,
+    "ask": 96.65,
+    "bid_qty": 3,
+    "ask_qty": 11,
+    "spread_ticks": 2,
+    "observed_at": "2026-11-03T01:26:48+00:00",
+    "received_at": "2026-11-03T01:26:48.941372+00:00"
+  }
+}

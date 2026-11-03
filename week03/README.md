@@ -9,7 +9,7 @@
 - 환경: NH 해외선물 **모의계좌**, 실전 서버 미지원
 - 상품: **CME Group / NYMEX 마이크로 WTI 원유 선물, MCLZ26, 2026년 12월물, USD**
 - 수량·틱: **동시 1계약**, 100배럴, 0.01달러/배럴 = 1틱 = 1계약당 1달러
-- 현재 검증: **오프라인 검사 44개 통과. 본 `run.py`의 실제 MCL 모의 주문·체결 검증은 아직 수행하지 않음.**
+- 현재 검증: **오프라인 검사 52개 통과. 본 `run.py`의 실제 MCL 모의 주문·체결 검증은 아직 수행하지 않음.**
 
 ## 실행
 
@@ -29,8 +29,10 @@ python week03/run.py --mode demo --end 23:30
 python week03/run.py --mode collect --end 23:30
 ```
 
-NH 조회·모의 주문을 사용할 때는 해외 모의 APP Key·Secret을 비표시 입력하거나
-`NH_OVERSEAS_DEMO_APP_KEY`, `NH_OVERSEAS_DEMO_APP_SECRET` 환경변수로 전달한다.
+NH 조회·모의 주문의 해외 모의 APP Key·Secret은 **`week03/.env`에서 자동으로 읽는다**.
+처음 설정하는 다른 PC에서는 [.env.example](.env.example)을 참고해 `.env`를 만들고 키를 한 번 입력한다.
+전용 프로세스 환경변수가 있으면 우선 사용하며, 키가 없을 때만 비표시 입력을 요청한다.
+실제 `.env`는 Git에서 제외한다.
 지정 시각까지 프로그램이 대기하므로 PC·터미널이 켜져 있어야 한다.
 `--preview`를 추가하면 접속·키 입력·주문 없이 설정만 확인한다.
 
