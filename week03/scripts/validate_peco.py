@@ -21,7 +21,7 @@ def main():
     temp=root/"week03/runtime"/("validation_"+uuid.uuid4().hex)
     temp.mkdir(parents=True)
     env={**os.environ,"TEMP":str(temp),"TMP":str(temp),"PYTHONIOENCODING":"utf-8"}
-    command=[sys.executable,"-m","pytest","-q","week02/tests","week03/tests",
+    command=[sys.executable,"-m","pytest","-q","week02/tests","week03/tests","week03/test",
              "--basetemp="+str(temp/"pytest"),"--tb=short","--junitxml="+str(output/"junit.xml")]
     tests=subprocess.run(command,cwd=root,env=env,capture_output=True,text=True,encoding="utf-8",errors="replace")
     (output/"pytest.log").write_text(tests.stdout+tests.stderr,encoding="utf-8")

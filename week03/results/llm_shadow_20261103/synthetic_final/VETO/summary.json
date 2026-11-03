@@ -1,0 +1,52 @@
+{
+  "version": "week03-single-1",
+  "mode": "REPLAY",
+  "session": {
+    "id": "synthetic-VETO",
+    "date": "2026-11-03",
+    "start_spec": "10:00",
+    "end_spec": "18:00",
+    "start": "2026-11-03T01:00:00+00:00",
+    "end": "2026-11-03T09:00:00+00:00",
+    "entry_cutoff": "2026-11-03T08:45:00+00:00",
+    "flatten_at": "2026-11-03T08:58:00+00:00",
+    "status": "RUNNING"
+  },
+  "political_signal": {
+    "reference": null,
+    "reference_at": null,
+    "armed": false,
+    "candidate": null,
+    "last": null,
+    "last_ok_at": null,
+    "last_error": null,
+    "sequence": 1,
+    "initial_reference": 0.7,
+    "initial_reference_at": "2026-11-03T01:00:00+00:00",
+    "reference_required_after": "2026-11-03T01:06:01+00:00",
+    "reference_not_before": "2026-11-03T01:06:01+00:00",
+    "reference_generation": 1,
+    "reference_reset_reason": "trade_closed:edf55b892269"
+  },
+  "completed_trades": 1,
+  "active": null,
+  "halt_reason": null,
+  "last_broker_snapshot": {
+    "at": "2026-11-03T01:06:01+00:00",
+    "position": {
+      "net": 0,
+      "gross": 0,
+      "closable": 0
+    },
+    "pending_ids": []
+  },
+  "gross_pnl_usd_known_sum": -20.0,
+  "gross_pnl_unknown_count": 0,
+  "fees_verified_for_all_completed": true,
+  "limitations": [
+    "H+·확률 임계값·손절/익절 폭은 검증되지 않은 실험 설정",
+    "Gamma는 표시가격이며 실제 호가 갱신 지연은 검증되지 않음",
+    "클라이언트가 켜져 있을 때만 손절·익절 감시; 거래소 보호주문 아님",
+    "모의 체결 결과이며 실계좌 성과를 의미하지 않음"
+  ]
+}

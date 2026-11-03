@@ -1,0 +1,34 @@
+{
+  "version": "peco-relation-shadow-v1",
+  "session_id": "synthetic-ABSTAIN",
+  "hypothesis_review_id": "9e16f07903fa7b02660cd7f9ec9d79e23a1406c0425be2b2740b1cceece46176",
+  "candidates": {
+    "synthetic-ABSTAIN:1": {
+      "candidate_key": "synthetic-ABSTAIN:1",
+      "session_id": "synthetic-ABSTAIN",
+      "signal_id": "1",
+      "phase": "PRE_ELECTION",
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "decision_at": "2026-11-03T01:05:00+00:00",
+      "direction": "LONG",
+      "reference": 0.7,
+      "probability": 0.73,
+      "delta_p": 0.030000000000000027,
+      "reference_generation": 1,
+      "market_definition_hash": "4d8b303f9fed2ca8774bb1a290421607f75336d8223cef1d2feda21c6711d169",
+      "probability_received_at": "2026-11-03T01:05:00+00:00",
+      "source_price_freshness_verified": false,
+      "hypothesis_review_id": "9e16f07903fa7b02660cd7f9ec9d79e23a1406c0425be2b2740b1cceece46176",
+      "llm_decision": "ABSTAIN",
+      "llm_reason": "SYNTHETIC mock judgment; not a real LLM assessment.",
+      "link_reason": "PRE_SIGNAL_RELATION_REVIEW",
+      "llm_available_at": "2026-11-03T01:00:01+00:00",
+      "llm_model": "deterministic-test-only",
+      "llm_provider": "mock",
+      "filter_attribution_eligible": true,
+      "order_authority": false
+    }
+  },
+  "record_id": "335f82f3c8165ec3f7ddbe2f1ba41c88327d9ec32a2fcec6e869da5442655709"
+}

@@ -1,0 +1,136 @@
+{
+  "data_kind": "SYNTHETIC",
+  "mode": "REPLAY",
+  "real_nh_orders": 0,
+  "scenarios": {
+    "ALLOW": {
+      "session_id": "synthetic-ALLOW",
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "version": "peco-relation-shadow-v1",
+      "order_authority": false,
+      "candidate_count": 1,
+      "closed_s1_trades": 1,
+      "linked_closed_trades": 1,
+      "unlinked_trade_ids": [],
+      "unlinked_order_count": 0,
+      "unlinked_fill_count": 0,
+      "llm_decisions": {
+        "ALLOW": 1,
+        "VETO": 0,
+        "ABSTAIN": 0
+      },
+      "eligible_candidates": 1,
+      "matched_loss_avoided_usd": 0,
+      "matched_profit_missed_usd": 0,
+      "matched_pnl_basis": "SAME_S1_FILLS_ATTRIBUTION_NOT_INDEPENDENT_S2_EXECUTION",
+      "execution_verified": false,
+      "process_end_observed": true,
+      "limitations": [
+        "One unvalidated relation; not the paper's Granger-ranked multi-market experiment.",
+        "A fixed relation filter may allow or reject every candidate.",
+        "S2 matched attribution assumes S1 fills and S1 reference-reset path, not independent execution.",
+        "Late/unavailable/invalid judgments are ABSTAIN and excluded from LLM value attribution.",
+        "Gamma quote-origin timestamp is unverified. No synthetic row is a broker fill."
+      ]
+    },
+    "VETO": {
+      "session_id": "synthetic-VETO",
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "version": "peco-relation-shadow-v1",
+      "order_authority": false,
+      "candidate_count": 1,
+      "closed_s1_trades": 1,
+      "linked_closed_trades": 1,
+      "unlinked_trade_ids": [],
+      "unlinked_order_count": 0,
+      "unlinked_fill_count": 0,
+      "llm_decisions": {
+        "ALLOW": 0,
+        "VETO": 1,
+        "ABSTAIN": 0
+      },
+      "eligible_candidates": 1,
+      "matched_loss_avoided_usd": 22.0,
+      "matched_profit_missed_usd": 0,
+      "matched_pnl_basis": "SAME_S1_FILLS_ATTRIBUTION_NOT_INDEPENDENT_S2_EXECUTION",
+      "execution_verified": false,
+      "process_end_observed": true,
+      "limitations": [
+        "One unvalidated relation; not the paper's Granger-ranked multi-market experiment.",
+        "A fixed relation filter may allow or reject every candidate.",
+        "S2 matched attribution assumes S1 fills and S1 reference-reset path, not independent execution.",
+        "Late/unavailable/invalid judgments are ABSTAIN and excluded from LLM value attribution.",
+        "Gamma quote-origin timestamp is unverified. No synthetic row is a broker fill."
+      ]
+    },
+    "ABSTAIN": {
+      "session_id": "synthetic-ABSTAIN",
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "version": "peco-relation-shadow-v1",
+      "order_authority": false,
+      "candidate_count": 1,
+      "closed_s1_trades": 1,
+      "linked_closed_trades": 1,
+      "unlinked_trade_ids": [],
+      "unlinked_order_count": 0,
+      "unlinked_fill_count": 0,
+      "llm_decisions": {
+        "ALLOW": 0,
+        "VETO": 0,
+        "ABSTAIN": 1
+      },
+      "eligible_candidates": 1,
+      "matched_loss_avoided_usd": 22.0,
+      "matched_profit_missed_usd": 0,
+      "matched_pnl_basis": "SAME_S1_FILLS_ATTRIBUTION_NOT_INDEPENDENT_S2_EXECUTION",
+      "execution_verified": false,
+      "process_end_observed": true,
+      "limitations": [
+        "One unvalidated relation; not the paper's Granger-ranked multi-market experiment.",
+        "A fixed relation filter may allow or reject every candidate.",
+        "S2 matched attribution assumes S1 fills and S1 reference-reset path, not independent execution.",
+        "Late/unavailable/invalid judgments are ABSTAIN and excluded from LLM value attribution.",
+        "Gamma quote-origin timestamp is unverified. No synthetic row is a broker fill."
+      ]
+    },
+    "MISSED_PROFIT": {
+      "session_id": "synthetic-VETO",
+      "mode": "REPLAY",
+      "data_kind": "SYNTHETIC",
+      "version": "peco-relation-shadow-v1",
+      "order_authority": false,
+      "candidate_count": 1,
+      "closed_s1_trades": 1,
+      "linked_closed_trades": 1,
+      "unlinked_trade_ids": [],
+      "unlinked_order_count": 0,
+      "unlinked_fill_count": 0,
+      "llm_decisions": {
+        "ALLOW": 0,
+        "VETO": 1,
+        "ABSTAIN": 0
+      },
+      "eligible_candidates": 1,
+      "matched_loss_avoided_usd": 0,
+      "matched_profit_missed_usd": 18.0,
+      "matched_pnl_basis": "SAME_S1_FILLS_ATTRIBUTION_NOT_INDEPENDENT_S2_EXECUTION",
+      "execution_verified": false,
+      "process_end_observed": true,
+      "limitations": [
+        "One unvalidated relation; not the paper's Granger-ranked multi-market experiment.",
+        "A fixed relation filter may allow or reject every candidate.",
+        "S2 matched attribution assumes S1 fills and S1 reference-reset path, not independent execution.",
+        "Late/unavailable/invalid judgments are ABSTAIN and excluded from LLM value attribution.",
+        "Gamma quote-origin timestamp is unverified. No synthetic row is a broker fill."
+      ]
+    }
+  },
+  "source_hashes": {
+    "week03\\run.py": "000b32bdfb417a11d31dfd7188f72b3ceee3c1407898b97f4c4fb70e07842b5d",
+    "week03\\llm_shadow.py": "d7e9ba1706617172a0a070ced8658d96f6c40fbbe795305a1f48a8f29e551076",
+    "week03\\test\\test_single_shadow.py": "ca8f562f70c4807a02de0b369239c6506e0278e50b6a2a96a2e4866f2002cb3e"
+  }
+}

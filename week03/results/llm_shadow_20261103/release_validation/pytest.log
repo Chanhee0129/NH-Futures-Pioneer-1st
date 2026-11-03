@@ -1,0 +1,26 @@
+................. [  2%]
+...........................................s......................................................................................................................FFF......................................................................... [ 37%]
+........................................................................ [ 47%]
+........................................................................ [ 58%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+............................................................................................................. [ 95%]
+..............................                             [100%]
+================================== FAILURES ===================================
+_ TokenLifetimeTests.test_expired_refresh_response_stops_before_cutoff_market_read _
+week02\tests\test_token_lifetime.py:113: in test_expired_refresh_response_stops_before_cutoff_market_read
+    self.assertEqual(len(result.history_reads), 1)
+E   AssertionError: 0 != 1
+_ TokenLifetimeTests.test_live_short_token_survives_early_start_and_refreshes_at_cutoff _
+week02\tests\test_token_lifetime.py:88: in test_live_short_token_survives_early_start_and_refreshes_at_cutoff
+    self.assertTrue(result.success, result.state.get("last_error"))
+E   AssertionError: False is not true : 조회 응답 오류: authentication (token_expired_or_insufficient_lifetime)
+_ TokenLifetimeTests.test_preflight_still_blocks_buy_when_token_expires_before_close _
+week02\tests\test_token_lifetime.py:105: in test_preflight_still_blocks_buy_when_token_expires_before_close
+    self.assertEqual(len(result.history_reads), 1)
+E   AssertionError: 0 != 1
+=========================== short test summary info ===========================
+FAILED week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_expired_refresh_response_stops_before_cutoff_market_read
+FAILED week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_live_short_token_survives_early_start_and_refreshes_at_cutoff
+FAILED week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_preflight_still_blocks_buy_when_token_expires_before_close
+3 failed, 678 passed, 1 skipped, 154 subtests passed in 38.96s

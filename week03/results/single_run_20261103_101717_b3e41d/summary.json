@@ -1,0 +1,43 @@
+{
+  "version": "week03-single-1",
+  "mode": "collect",
+  "session": {
+    "id": "ff14c5a07328",
+    "date": "2026-11-03",
+    "start_spec": null,
+    "end_spec": "10:18",
+    "start": "2026-11-03T01:17:17.702070+00:00",
+    "end": "2026-11-03T01:18:00+00:00",
+    "entry_cutoff": "2026-11-03T01:03:00+00:00",
+    "flatten_at": "2026-11-03T01:16:00+00:00",
+    "status": "COMPLETED"
+  },
+  "political_signal": {
+    "reference": 0.765,
+    "reference_at": "2026-11-03T01:17:18.164991+00:00",
+    "armed": true,
+    "candidate": null,
+    "last": 0.765,
+    "last_ok_at": "2026-11-03T01:17:18.164991+00:00",
+    "last_error": null,
+    "sequence": 0,
+    "initial_reference": 0.765,
+    "initial_reference_at": "2026-11-03T01:17:18.164991+00:00",
+    "reference_required_after": null,
+    "reference_not_before": null,
+    "reference_generation": 1
+  },
+  "completed_trades": 0,
+  "active": null,
+  "halt_reason": null,
+  "last_broker_snapshot": null,
+  "gross_pnl_usd_known_sum": 0,
+  "gross_pnl_unknown_count": 0,
+  "fees_verified_for_all_completed": false,
+  "limitations": [
+    "H+·확률 임계값·손절/익절 폭은 검증되지 않은 실험 설정",
+    "Gamma는 표시가격이며 실제 호가 갱신 지연은 검증되지 않음",
+    "클라이언트가 켜져 있을 때만 손절·익절 감시; 거래소 보호주문 아님",
+    "모의 체결 결과이며 실계좌 성과를 의미하지 않음"
+  ]
+}

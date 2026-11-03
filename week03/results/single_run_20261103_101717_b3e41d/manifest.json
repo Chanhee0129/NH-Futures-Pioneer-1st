@@ -1,0 +1,39 @@
+{
+  "version": "week03-single-1",
+  "mode": "collect",
+  "config": {
+    "threshold_pp": 2.0,
+    "rearm_pp": 1.0,
+    "pm_interval": 60,
+    "signal_ttl_min": 10,
+    "cooldown_min": 10,
+    "stop_ticks": 20,
+    "take_ticks": 20,
+    "hold_min": 60,
+    "max_entries": 0,
+    "daily_loss_usd": 0,
+    "commission_per_side": 1,
+    "max_spread_ticks": 5,
+    "risk_interval": 5,
+    "market_id": "562793",
+    "symbol": "MCLZ26",
+    "quantity": 1,
+    "signal_policy": "post_close_reference_immediate_v2",
+    "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"
+  },
+  "session": {
+    "id": "ff14c5a07328",
+    "date": "2026-11-03",
+    "start_spec": null,
+    "end_spec": "10:18",
+    "start": "2026-11-03T01:17:17.702070+00:00",
+    "end": "2026-11-03T01:18:00+00:00",
+    "entry_cutoff": "2026-11-03T01:03:00+00:00",
+    "flatten_at": "2026-11-03T01:16:00+00:00",
+    "status": "RUNNING"
+  },
+  "code_sha256": "000b32bdfb417a11d31dfd7188f72b3ceee3c1407898b97f4c4fb70e07842b5d",
+  "threshold_status": "INITIAL_UNVALIDATED",
+  "source": "GAMMA_DISPLAY_ONLY",
+  "rules": "첫 임계 관측에 진입; 실제 청산 후 새 요청 확률로 기준 재설정; 보유 중 기준 고정; 첫 도달부터 TTL"
+}

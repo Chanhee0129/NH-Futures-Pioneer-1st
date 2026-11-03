@@ -1,0 +1,144 @@
+{
+  "version": "week03-single-1",
+  "mode": "REPLAY",
+  "config": {
+    "threshold_pp": 2.0,
+    "rearm_pp": 1.0,
+    "pm_interval": 300,
+    "signal_ttl_min": 10,
+    "cooldown_min": 10,
+    "stop_ticks": 20,
+    "take_ticks": 20,
+    "hold_min": 60,
+    "max_entries": 2,
+    "daily_loss_usd": 50.0,
+    "commission_per_side": 1,
+    "max_spread_ticks": 5,
+    "risk_interval": 5,
+    "market_id": "562793",
+    "symbol": "MCLZ26",
+    "quantity": 1,
+    "signal_policy": "post_close_reference_immediate_v2",
+    "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"
+  },
+  "active": null,
+  "signal": {
+    "reference": null,
+    "reference_at": null,
+    "armed": false,
+    "candidate": null,
+    "last": null,
+    "last_ok_at": null,
+    "last_error": null,
+    "sequence": 1,
+    "initial_reference": 0.7,
+    "initial_reference_at": "2026-11-03T01:00:00+00:00",
+    "reference_required_after": "2026-11-03T01:06:01+00:00",
+    "reference_not_before": "2026-11-03T01:06:01+00:00",
+    "reference_generation": 1,
+    "reference_reset_reason": "trade_closed:cafa798c88c1"
+  },
+  "trades": [
+    {
+      "id": "cafa798c88c1",
+      "side": 1,
+      "signal": {
+        "id": "1",
+        "side": 1,
+        "count": 1,
+        "created_at": "2026-11-03T01:05:00+00:00",
+        "last_observed_at": "2026-11-03T01:05:00+00:00",
+        "p": 0.73,
+        "reference": 0.7,
+        "reference_generation": 1
+      },
+      "reference": 0.7,
+      "entry_day": "2026-11-03",
+      "session_id": "synthetic-VETO",
+      "baseline_ids": [],
+      "deposit_before": {
+        "fee": "0",
+        "etc_fee": "0",
+        "cls_pl_amt": "0",
+        "dps_aset_amt": "100000"
+      },
+      "legs": {
+        "entry": {
+          "purpose": "entry",
+          "side": 1,
+          "quantity": 1,
+          "submitted_at": "2026-11-03T01:05:01+00:00",
+          "status": "FILLED",
+          "broker_id": "11",
+          "fill": {
+            "order_id": "11",
+            "quantity": 1,
+            "price": 100.0,
+            "time": "2026-11-03T01:05:01+00:00",
+            "price_source": "occurs1_ord_avg_pric",
+            "confirmation_id": "11:cumqty:1",
+            "native_execution_id": null,
+            "broker_execution_time_raw": "20261103100501",
+            "received_at": "2026-11-03T01:06:01+00:00",
+            "broker_order_status": ""
+          }
+        },
+        "exit": {
+          "purpose": "exit",
+          "side": -1,
+          "quantity": 1,
+          "submitted_at": "2026-11-03T01:06:01+00:00",
+          "status": "FILLED",
+          "broker_id": "12",
+          "fill": {
+            "order_id": "12",
+            "quantity": 1,
+            "price": 100.2,
+            "time": "2026-11-03T01:06:01+00:00",
+            "price_source": "occurs1_ord_avg_pric",
+            "confirmation_id": "12:cumqty:1",
+            "native_execution_id": null,
+            "broker_execution_time_raw": "20261103100601",
+            "received_at": "2026-11-03T01:06:01+00:00",
+            "broker_order_status": ""
+          }
+        }
+      },
+      "exit_reason": "stop_loss",
+      "completion": "CLOSED",
+      "completed_at": "2026-11-03T01:06:01+00:00",
+      "gross_pnl_usd": 20.0,
+      "net_pnl_usd": 18.0,
+      "fees_verified": true,
+      "observed_fee_usd": 2.0,
+      "estimated_net_pnl_usd": 18.0,
+      "assumed_fee_per_side_usd": 1
+    }
+  ],
+  "entries_by_day": {
+    "2026-11-03": 1
+  },
+  "last_exit_at": "2026-11-03T01:06:01+00:00",
+  "halt_reason": null,
+  "session": {
+    "id": "synthetic-VETO",
+    "date": "2026-11-03",
+    "start_spec": "10:00",
+    "end_spec": "18:00",
+    "start": "2026-11-03T01:00:00+00:00",
+    "end": "2026-11-03T09:00:00+00:00",
+    "entry_cutoff": "2026-11-03T08:45:00+00:00",
+    "flatten_at": "2026-11-03T08:58:00+00:00",
+    "status": "RUNNING"
+  },
+  "last_broker_snapshot": {
+    "at": "2026-11-03T01:06:01+00:00",
+    "position": {
+      "net": 0,
+      "gross": 0,
+      "closable": 0
+    },
+    "pending_ids": []
+  },
+  "checksum": "3761107960740c6fa3c8bb401478eb95642f6666971b94b0bf93c164635eb404"
+}

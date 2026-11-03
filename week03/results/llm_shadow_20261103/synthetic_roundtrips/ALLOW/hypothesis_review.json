@@ -1,0 +1,70 @@
+{
+  "version": "peco-relation-shadow-v1",
+  "prompt_hash": "8409d21c082cb21c0d3810fcf71e283ce141c1508f0d12c59b80a97dba7b9552",
+  "prompt_version": "peco-relation-shadow-v1",
+  "context": {
+    "hypothesis": "H+",
+    "target": "MCLZ26",
+    "scope": "RELATION_NOT_TRADE_PREDICTION",
+    "hypotheses": {
+      "H+": "Political pressure may increase Iran hard-line policy and oil supply risk.",
+      "H-": "Congressional constraints may reduce military action and oil supply risk.",
+      "H0": "No incremental tradable predictive information."
+    },
+    "market_definition": {
+      "market_id": "562793",
+      "outcome_asset_id": "synthetic-yes",
+      "outcome_label": "Yes",
+      "question": "Will the Democratic Party control the Senate after the 2026 election?",
+      "resolution_criteria": "Synthetic rules for tests only"
+    },
+    "definition_hash": "4d8b303f9fed2ca8774bb1a290421607f75336d8223cef1d2feda21c6711d169",
+    "market_received_at": "2026-11-03T01:00:00+00:00",
+    "source": "SYNTHETIC",
+    "source_price_freshness_verified": false,
+    "prior_research": "Senate probability to MCL predictability NOT empirically established; no Granger preselection.",
+    "evidence_cutoff_at": "2026-11-03T01:00:00+00:00",
+    "valid_until": "2026-11-03T09:00:00+00:00",
+    "documents": [
+      {
+        "id": "test-evidence",
+        "source": "synthetic://evidence",
+        "text": "Synthetic evidence only, not a political fact.",
+        "published_at": "2026-11-02T23:00:00+00:00",
+        "received_at": "2026-11-03T00:00:00+00:00",
+        "kind": "news"
+      }
+    ]
+  },
+  "context_hash": "103e0333d7c1a55e194710bb6a4520cda73a07f14b552ebd8389eba40845fa2d",
+  "response": {
+    "hypothesis": "H+",
+    "assessment": "SUPPORTS",
+    "decision": "ALLOW",
+    "reason": "SYNTHETIC mock judgment; not a real LLM assessment.",
+    "counter_hypothesis": "H- congressional constraint; H0 no incremental predictive information.",
+    "mechanism_steps": [
+      "Synthetic test relation only."
+    ],
+    "supporting_evidence_ids": [
+      "test-evidence"
+    ],
+    "contradicting_evidence_ids": [],
+    "uncertainties": [
+      "SYNTHETIC mock judgment; not a real LLM assessment."
+    ]
+  },
+  "status": "VALID",
+  "error": null,
+  "provider": "mock",
+  "model": "deterministic-test-only",
+  "usage": {},
+  "cost_usd": null,
+  "cost_status": "NOT_AVAILABLE",
+  "attempts": 1,
+  "started_at": "2026-11-03T01:00:01+00:00",
+  "evaluated_at": "2026-11-03T01:00:01+00:00",
+  "available_at": "2026-11-03T01:00:01+00:00",
+  "order_authority": false,
+  "record_id": "c585a5ce783a4281f78d60d187b48e5251863f9af9c8ced8daefdbff4dbb9f2f"
+}

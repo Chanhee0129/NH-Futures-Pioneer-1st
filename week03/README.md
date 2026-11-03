@@ -72,6 +72,19 @@ NH 조회·모의 주문을 사용할 때는 해외 모의 APP Key·Secret을 �
 python -m unittest discover -s week03/test -p test_single_run.py -v
 ```
 
+## LLM Shadow 연결 (2026-11-03)
+
+`run.py`에 선택적 `llm_shadow.py` 관찰자를 연결했다. 별도 프로세스가 신호·주문·체결 로그만
+읽으며, 매매 프로그램은 LLM 판단을 읽거나 기다리지 않는다. 단독 `run.py` 실행과 기존 주문
+안전성은 유지한다. Shadow를 사용할 때는 두 파일을 함께 둔다.
+
+- 거래 전 H+ 관계를 평가하고 H−/H0와 근거 부족을 함께 기록한다. 세션 중 판단은 고정한다.
+- 실행 ID + 신호 ID로 판단, 주문번호, 실제 체결, 비용 검증 여부, 청산 손익을 연결한다.
+- `file`은 Codex가 미리 작성한 평가를 사용하며 API 키가 필요 없다. `api`, `mock`, `disabled`도 지원한다.
+- 늦거나 만료된 판단은 사전 판단으로 소급하지 않는다. LLM 오류는 Shadow에서 ABSTAIN이며 S1 주문에 영향이 없다.
+- 결과는 `llm_shadow.csv`, `llm_trade_links.csv`, `shadow_orders.csv`, `shadow_fills.csv`, `shadow_summary.json`이다.
+- [Shadow 실행·검증 안내](docs/LLM_SHADOW_RUNBOOK.md)에 오늘 평가, 정확한 실행 명령과 한계를 기록했다.
+
 ## 문서 위치
 
 | 문서 | 내용 |

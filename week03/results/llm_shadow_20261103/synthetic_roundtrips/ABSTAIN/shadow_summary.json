@@ -1,0 +1,29 @@
+{
+  "session_id": "synthetic-ABSTAIN",
+  "mode": "REPLAY",
+  "data_kind": "SYNTHETIC",
+  "version": "peco-relation-shadow-v1",
+  "order_authority": false,
+  "candidate_count": 1,
+  "closed_s1_trades": 1,
+  "linked_closed_trades": 1,
+  "unlinked_trade_ids": [],
+  "llm_decisions": {
+    "ALLOW": 0,
+    "VETO": 0,
+    "ABSTAIN": 1
+  },
+  "eligible_candidates": 1,
+  "matched_loss_avoided_usd": 22.0,
+  "matched_profit_missed_usd": 0,
+  "matched_pnl_basis": "SAME_S1_FILLS_ATTRIBUTION_NOT_INDEPENDENT_S2_EXECUTION",
+  "execution_verified": false,
+  "process_end_observed": true,
+  "limitations": [
+    "One unvalidated relation; not the paper's Granger-ranked multi-market experiment.",
+    "A fixed relation filter may allow or reject every candidate.",
+    "S2 matched attribution assumes S1 fills and S1 reference-reset path, not independent execution.",
+    "Late/unavailable/invalid judgments are ABSTAIN and excluded from LLM value attribution.",
+    "Gamma quote-origin timestamp is unverified. No synthetic row is a broker fill."
+  ]
+}

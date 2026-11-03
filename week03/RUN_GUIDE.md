@@ -2,6 +2,10 @@
 
 `run.py` 하나와 파이썬 3.10 이상, 표준 라이브러리만 필요하다.
 `src/`, `config/`, SDK, YAML 패키지, LLM, 과거 확률 자료를 실행 의존성으로 사용하지 않는다.
+
+선택적 LLM Shadow를 사용하려면 `llm_shadow.py`를 함께 둔다.
+별도 읽기 전용 프로세스로 실행하며 매매 프로그램은 판단을 읽거나 기다리지 않는다.
+사전 평가 파일·모의거래 연결 명령은 [LLM Shadow 안내](docs/LLM_SHADOW_RUNBOOK.md)를 따른다.
 `results/`와 비공개 복구용 `runtime/`은 실행하면 자동 생성한다.
 
 ## 시작하기
