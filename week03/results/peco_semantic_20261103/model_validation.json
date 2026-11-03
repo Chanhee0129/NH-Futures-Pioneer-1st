@@ -1,0 +1,23 @@
+{
+  "model": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "runtime": "0.40.13",
+  "valid_outputs": 6,
+  "actual_inference_requests": 6,
+  "cache_hits": 0,
+  "latency_seconds": {
+    "mean": 2.5963333333333334,
+    "min": 2.515,
+    "max": 2.734
+  },
+  "input_tokens": 6612,
+  "output_tokens": 1716,
+  "api_cost_usd": 0,
+  "cost_scope": "Excludes electricity/hardware",
+  "frozen_reuse_new_calls": 0,
+  "reuse_verified_with_server_off": true,
+  "technical_v1_invalid_requests": 6,
+  "total_actual_requests_including_technical_v1": 12,
+  "latest_facts_verified": false,
+  "server_started_for_this_task_and_stopped": true
+}

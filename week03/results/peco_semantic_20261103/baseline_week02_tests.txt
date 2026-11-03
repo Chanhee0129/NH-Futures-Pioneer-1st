@@ -1,0 +1,44 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_ TokenLifetimeTests.test_expired_refresh_response_stops_before_cutoff_market_read _
+
+self = <test_token_lifetime.TokenLifetimeTests testMethod=test_expired_refresh_response_stops_before_cutoff_market_read>
+
+    def test_expired_refresh_response_stops_before_cutoff_market_read(self):
+        result = self.scenario(datetime(2026, 10, 30, 14, 22, 7, tzinfo=run.KST), cutoff_price="107.31")
+        self.assertFalse(result.success)
+        self.assertEqual(result.state["phase"], "not_entered")
+        self.assertIn("token_expired_or_insufficient_lifetime", result.state["last_error"])
+>       self.assertEqual(len(result.history_reads), 1)
+E       AssertionError: 0 != 1
+
+week03\runtime\semantic_baseline\week02\tests\test_token_lifetime.py:113: AssertionError
+_ TokenLifetimeTests.test_live_short_token_survives_early_start_and_refreshes_at_cutoff _
+
+self = <test_token_lifetime.TokenLifetimeTests testMethod=test_live_short_token_survives_early_start_and_refreshes_at_cutoff>
+
+    def test_live_short_token_survives_early_start_and_refreshes_at_cutoff(self):
+        result = self.scenario(datetime(2026, 10, 31, 14, 59, tzinfo=run.KST))
+>       self.assertTrue(result.success, result.state.get("last_error"))
+E       AssertionError: False is not true : ��ȸ ���� ����: authentication (token_expired_or_insufficient_lifetime)
+
+week03\runtime\semantic_baseline\week02\tests\test_token_lifetime.py:88: AssertionError
+_ TokenLifetimeTests.test_preflight_still_blocks_buy_when_token_expires_before_close _
+
+self = <test_token_lifetime.TokenLifetimeTests testMethod=test_preflight_still_blocks_buy_when_token_expires_before_close>
+
+    def test_preflight_still_blocks_buy_when_token_expires_before_close(self):
+        result = self.scenario(datetime(2026, 10, 30, 15, 10, tzinfo=run.KST), cutoff_price="107.31")
+        self.assertFalse(result.success)
+        self.assertEqual(result.state["phase"], "not_entered")
+        self.assertEqual(result.state["legs"], [])
+        self.assertIn("token_expired_or_insufficient_lifetime", result.state["last_error"])
+>       self.assertEqual(len(result.history_reads), 1)
+E       AssertionError: 0 != 1
+
+week03\runtime\semantic_baseline\week02\tests\test_token_lifetime.py:105: AssertionError
+=========================== short test summary info ===========================
+FAILED week03/runtime/semantic_baseline/week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_expired_refresh_response_stops_before_cutoff_market_read
+FAILED week03/runtime/semantic_baseline/week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_live_short_token_survives_early_start_and_refreshes_at_cutoff
+FAILED week03/runtime/semantic_baseline/week02/tests/test_token_lifetime.py::TokenLifetimeTests::test_preflight_still_blocks_buy_when_token_expires_before_close
+3 failed in 0.21s

@@ -1,0 +1,87 @@
+{
+  "research_implementation": "PASS",
+  "real_model_screening": "PASS",
+  "auto_demo_ready": "BLOCKED",
+  "performance": "NOT_ESTIMABLE",
+  "tests": {
+    "repository": {
+      "passed": 847,
+      "failed": 3,
+      "skipped": 1,
+      "failed_tests": [
+        "test_expired_refresh_response_stops_before_cutoff_market_read",
+        "test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+        "test_preflight_still_blocks_buy_when_token_expires_before_close"
+      ],
+      "seconds": 55.435
+    },
+    "week03": {
+      "passed": 648,
+      "failed": 0,
+      "skipped": 0,
+      "failed_tests": [],
+      "seconds": 34.735
+    },
+    "baseline_week02": {
+      "passed": 0,
+      "failed": 3,
+      "skipped": 0,
+      "failed_tests": [
+        "test_expired_refresh_response_stops_before_cutoff_market_read",
+        "test_live_short_token_survives_early_start_and_refreshes_at_cutoff",
+        "test_preflight_still_blocks_buy_when_token_expires_before_close"
+      ],
+      "seconds": 0.195
+    }
+  },
+  "new_mock_tests_passed": 44,
+  "baseline_files": [
+    {
+      "path": "week03/run.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "ac413ae7342f832f82ada03820550d1a430fae38fd54911b7a208cbf0541f973"
+    },
+    {
+      "path": "week03/src/llm/local_client.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "9e99232e5144b7e8170bf4c72a9799b6b6b7a57be7b6562afdadb1fb768fe95e"
+    },
+    {
+      "path": "week03/src/llm/local_cache.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "bdee108292c13d9e64bb83227205025899c06421486347b4696c534d3acc0f3f"
+    },
+    {
+      "path": "week02/run.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "ff395b42ef9ff68bd552c5ee34942348a728556127639cfd39980d9c1a3d8814"
+    },
+    {
+      "path": "week02/tests/test_token_lifetime.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "0b5cc16740ee4de0e9725ec13251cf8898c6b9fb9f0495ff07dacf7f6c1f404e"
+    },
+    {
+      "path": "week02/tests/test_average_prices.py",
+      "unchanged_from_fcc3336": true,
+      "normalized_sha256": "8ec03a37651c49da70f169ed8d99bd0edcb1f03a5cf87e93e288d66a1dd8aab0"
+    }
+  ],
+  "new_regressions": 0,
+  "actual_nh_authentication": false,
+  "actual_nh_orders": 0,
+  "source_freshness_gate": "POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED",
+  "safe_defaults": {
+    "max_entries": 2,
+    "daily_loss_usd": 50
+  },
+  "source_price_freshness_verified": false,
+  "historical_collect_sample_candidates": 0,
+  "historical_collect_sample_fills": 0,
+  "synthetic_comparison_cases": 5,
+  "limitations": [
+    "Three existing week02 tests remain failed.",
+    "No live NH API revalidation or MCL fills in this task.",
+    "One relationship, no statistical predictive validation."
+  ]
+}

@@ -1,0 +1,671 @@
+{
+  "run_identity": "3daaae2322891d8c3d41304afbdcc9ea0016b5da3c059c6671e2b5cdc446ee73",
+  "unique_economic_pairs": 1,
+  "hypothesis_variants": 2,
+  "independent_request_slots_per_variant": 3,
+  "new_inference_attempts": 6,
+  "cache_hits": 0,
+  "valid_model_outputs": 0,
+  "decisions": {
+    "ABSTAIN": 2
+  },
+  "frozen_relationships": [
+    {
+      "relationship_id": "SENATE_DEM_TO_MCL",
+      "proposed_hypothesis": "H_PLUS",
+      "proposed_direction": "POSITIVE",
+      "horizon_minutes": 60,
+      "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+      "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+      "input": {
+        "relationship_id": "SENATE_DEM_TO_MCL",
+        "proposed_hypothesis": "H_PLUS",
+        "proposed_direction": "POSITIVE",
+        "horizon_minutes": 60,
+        "market_definition": {
+          "market_id": "562793",
+          "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+          "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+          "outcome_label": "Yes",
+          "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+        },
+        "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+        "hypotheses": {
+          "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+          "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+          "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+        },
+        "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+      },
+      "source_provenance": {
+        "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+        "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+        "authored_at": "2026-11-03T09:30:53.610963+00:00",
+        "definition_received_at": "2026-11-03T09:16:38.756864+00:00",
+        "source_url": "https://gamma-api.polymarket.com/markets/562793",
+        "definition_status": {
+          "active": true,
+          "closed": false
+        },
+        "asset_source": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html",
+        "mechanism_source": "PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS",
+        "model_knowledge_cutoff": "NOT_VERIFIED",
+        "data_kind": "REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS"
+      },
+      "model": "qwen3:8b-q4_K_M",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "prompt_version": "PECO-relationship-screening-v1",
+      "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+      "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+      "started_at": "2026-11-03T09:30:59.804645+00:00",
+      "completed_at": "2026-11-03T09:31:09.042209+00:00",
+      "applicable_from": "2026-11-03T09:32:16.196406+00:00",
+      "semantic_decision": "ABSTAIN",
+      "consistency_status": "INCOMPLETE",
+      "decision_pairwise_agreement": null,
+      "direction_horizon_decision_agreement": null,
+      "replicate_records": [
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+          "policy_hash": "eb8d832b05b632dd2cc8c6f5ba3f7f2615b954624f3947bdeab6b09acc833da2",
+          "started_at": "2026-11-03T09:30:59.804645+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 0,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 4417287200,
+            "load_duration": 1858959800,
+            "prompt_eval_duration": 200627000,
+            "eval_duration": 2351345000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:04.311263+00:00",
+          "latency_ms": 4515.0,
+          "record_hash": "f225c1a0d9c29a8c79f2d7f2654b2538e4e2d1f6d04eee2d33373ba05ea36d5b"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+          "policy_hash": "3213dabb986170251d3d956a6db6382afd4351be032fd87961b48344ff4287e9",
+          "started_at": "2026-11-03T09:31:04.314268+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 1,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 2313074000,
+            "load_duration": 3081300,
+            "prompt_eval_duration": 9700000,
+            "eval_duration": 2294382000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:06.674929+00:00",
+          "latency_ms": 2360.0,
+          "record_hash": "06b772cb2b9859f3bc767362de55b7b9759781ed6cc0ee10f1f249d56f4543d1"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+          "policy_hash": "d1ed441fdbff88fec923cd0407f1a59a37e710cb47b5780884e23f97f616b9e1",
+          "started_at": "2026-11-03T09:31:06.678961+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 2,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 2284367400,
+            "load_duration": 3214600,
+            "prompt_eval_duration": 10040000,
+            "eval_duration": 2265180000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:09.042209+00:00",
+          "latency_ms": 2375.0,
+          "record_hash": "97bdb827a0244c1b31bd0256714fb70e44603757b7fb40b8e3cd0fec412856f4"
+        }
+      ],
+      "cache_hits_this_run": 0,
+      "new_attempts_this_run": 3,
+      "inference_kind": "REAL_LLM",
+      "order_authority": false,
+      "policy": "UNANIMOUS_VALID_ELSE_ABSTAIN",
+      "scope": "SEMANTIC_PLAUSIBILITY_NOT_PREDICTIVE_VALIDATION",
+      "freeze_id": "PECO-FROZEN-3548caf4f2a5f7524455a288",
+      "freeze_hash": "b497d4ed2a5c791562af585cf25c26441653137fd4dd5997952d208a052a1d6a"
+    },
+    {
+      "relationship_id": "SENATE_DEM_TO_MCL",
+      "proposed_hypothesis": "H_MINUS",
+      "proposed_direction": "NEGATIVE",
+      "horizon_minutes": 60,
+      "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+      "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+      "input": {
+        "relationship_id": "SENATE_DEM_TO_MCL",
+        "proposed_hypothesis": "H_MINUS",
+        "proposed_direction": "NEGATIVE",
+        "horizon_minutes": 60,
+        "market_definition": {
+          "market_id": "562793",
+          "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+          "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+          "outcome_label": "Yes",
+          "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+        },
+        "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+        "hypotheses": {
+          "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+          "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+          "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+        },
+        "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+      },
+      "source_provenance": {
+        "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+        "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+        "authored_at": "2026-11-03T09:30:53.610963+00:00",
+        "definition_received_at": "2026-11-03T09:16:38.756864+00:00",
+        "source_url": "https://gamma-api.polymarket.com/markets/562793",
+        "definition_status": {
+          "active": true,
+          "closed": false
+        },
+        "asset_source": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html",
+        "mechanism_source": "PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS",
+        "model_knowledge_cutoff": "NOT_VERIFIED",
+        "data_kind": "REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS"
+      },
+      "model": "qwen3:8b-q4_K_M",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "prompt_version": "PECO-relationship-screening-v1",
+      "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+      "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+      "started_at": "2026-11-03T09:31:09.046214+00:00",
+      "completed_at": "2026-11-03T09:31:16.196406+00:00",
+      "applicable_from": "2026-11-03T09:32:16.196406+00:00",
+      "semantic_decision": "ABSTAIN",
+      "consistency_status": "INCOMPLETE",
+      "decision_pairwise_agreement": null,
+      "direction_horizon_decision_agreement": null,
+      "replicate_records": [
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_MINUS",
+            "proposed_direction": "NEGATIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+          "policy_hash": "eb8d832b05b632dd2cc8c6f5ba3f7f2615b954624f3947bdeab6b09acc833da2",
+          "started_at": "2026-11-03T09:31:09.046214+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 0,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No incremental tradable predictive information; not statistically tested here.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No clear proposed direction or compatible horizon; ambiguous transmission mechanism.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 2443201300,
+            "load_duration": 4887600,
+            "prompt_eval_duration": 110362000,
+            "eval_duration": 2296425000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:11.525223+00:00",
+          "latency_ms": 2484.0,
+          "record_hash": "d3c1862f3c6af35ddcf240383959e5b213e7c3cd59de39571ec83e8258aab4b9"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_MINUS",
+            "proposed_direction": "NEGATIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+          "policy_hash": "3213dabb986170251d3d956a6db6382afd4351be032fd87961b48344ff4287e9",
+          "started_at": "2026-11-03T09:31:11.528747+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 1,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No incremental tradable predictive information; not statistically tested here.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No clear proposed direction or compatible horizon; ambiguous transmission mechanism.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 2279295300,
+            "load_duration": 3296800,
+            "prompt_eval_duration": 9285000,
+            "eval_duration": 2260531000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:13.868782+00:00",
+          "latency_ms": 2344.0,
+          "record_hash": "5dd513bc6d366eeed197b2d87e62dcd08c54d9c8d110ed007bec82b24e2d8388"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_MINUS",
+            "proposed_direction": "NEGATIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+          "policy_hash": "d1ed441fdbff88fec923cd0407f1a59a37e710cb47b5780884e23f97f616b9e1",
+          "started_at": "2026-11-03T09:31:13.871786+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "REAL_LLM",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v1",
+          "schema_hash": "c09d6545b9e7192771f17304eae72732d1cf6b25828da0a59503b4daa1dbae97",
+          "replicate_index": 2,
+          "status": "ERROR",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\n  \"relationship_id\": \"SENATE_DEM_TO_MCL\",\n  \"model\": \"ABSTAIN\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"UNCERTAIN\",\n  \"transmission_direction\": \"AMBIGUOUS\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No direct link between Senate control and oil supply risk premium.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No incremental tradable predictive information; not statistically tested here.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already_priced\",\n    \"congressional-policy_link\",\n    \"policy-supply_link\",\n    \"horizon\",\n    \"other_oil_drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"No clear proposed direction or compatible horizon; ambiguous transmission mechanism.\"\n}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "UNCERTAIN",
+            "transmission_direction": "AMBIGUOUS",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: screening_response_identity"
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "ABSTAIN",
+            "reason": "screening_response_identity"
+          },
+          "error_code": "screening_response_identity",
+          "runtime_version": "0.40.13",
+          "usage": {
+            "input_tokens": 1102,
+            "output_tokens": 274,
+            "cached_input_tokens": 0
+          },
+          "timings_ns": {
+            "total_duration": 2281441500,
+            "load_duration": 3817100,
+            "prompt_eval_duration": 9260000,
+            "eval_duration": 2262595000
+          },
+          "cost_usd": 0,
+          "cost_status": "LOCAL_NO_API_FEE_EXCLUDES_ELECTRICITY_HARDWARE",
+          "quantization": "Q4_K_M",
+          "completed_at": "2026-11-03T09:31:16.196406+00:00",
+          "latency_ms": 2312.0,
+          "record_hash": "b9d368004b153f2d805e619695d26245ddbdf75d8c4628856ffcbfb3ad9ce4df"
+        }
+      ],
+      "cache_hits_this_run": 0,
+      "new_attempts_this_run": 3,
+      "inference_kind": "REAL_LLM",
+      "order_authority": false,
+      "policy": "UNANIMOUS_VALID_ELSE_ABSTAIN",
+      "scope": "SEMANTIC_PLAUSIBILITY_NOT_PREDICTIVE_VALIDATION",
+      "freeze_id": "PECO-FROZEN-010e183e52cf04ffc65bca95",
+      "freeze_hash": "27d72271ef701a45490a2f471d402334b6236583b7bd8786385e92e1fa0b0d88"
+    }
+  ],
+  "applicable_from": "2026-11-03T09:32:16.196406+00:00",
+  "activation_delay_seconds": 60,
+  "order_authority": false,
+  "consistency_scope": "Three separate HTTP requests with identical payload/prompt/seed; not independent random samples. Cache reuse is not new inference.",
+  "performance": "NOT_ESTIMABLE_WITHOUT_ELIGIBLE_S1_TRADES"
+}

@@ -1,0 +1,314 @@
+{
+  "data_kind": "SYNTHETIC",
+  "inference_kind": "MOCK",
+  "frozen_relationships": [
+    {
+      "relationship_id": "SENATE_DEM_TO_MCL",
+      "proposed_hypothesis": "H_PLUS",
+      "proposed_direction": "POSITIVE",
+      "horizon_minutes": 60,
+      "definition_hash": "1771b8ca4100cf74857b13e4065f4defda9708d143229f67b254a36e2dffaa48",
+      "input_hash": "44f4528512edeab876576d5d3b09a4863521b6f45b12c9bc1dc913e7023cc3d5",
+      "input": {
+        "relationship_id": "SENATE_DEM_TO_MCL",
+        "proposed_hypothesis": "H_PLUS",
+        "proposed_direction": "POSITIVE",
+        "horizon_minutes": 60,
+        "market_definition": {
+          "market_id": "562793",
+          "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+          "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+          "outcome_label": "Yes",
+          "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+        },
+        "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+        "hypotheses": {
+          "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+          "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+          "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+        },
+        "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+      },
+      "source_provenance": {
+        "input_hash": "44f4528512edeab876576d5d3b09a4863521b6f45b12c9bc1dc913e7023cc3d5",
+        "definition_hash": "1771b8ca4100cf74857b13e4065f4defda9708d143229f67b254a36e2dffaa48",
+        "authored_at": "2026-11-03T05:00:00+00:00",
+        "definition_received_at": "2026-11-03T04:00:00+00:00",
+        "source_url": "synthetic://market-definition",
+        "definition_status": {
+          "active": true,
+          "closed": false
+        },
+        "asset_source": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html",
+        "mechanism_source": "PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS",
+        "model_knowledge_cutoff": "NOT_VERIFIED",
+        "data_kind": "REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS"
+      },
+      "model": "qwen3:8b-q4_K_M",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "prompt_version": "PECO-relationship-screening-v2",
+      "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+      "schema_hash": "f611eeb23f0d87260392b852db6be844106f685a837972af23947171eea6b520",
+      "started_at": "2026-11-03T07:05:00+00:00",
+      "completed_at": "2026-11-03T07:05:00+00:00",
+      "applicable_from": "2026-11-03T07:05:00+00:00",
+      "semantic_decision": "VETO",
+      "consistency_status": "UNANIMOUS",
+      "decision_pairwise_agreement": 1.0,
+      "direction_horizon_decision_agreement": 1.0,
+      "replicate_records": [
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "44f4528512edeab876576d5d3b09a4863521b6f45b12c9bc1dc913e7023cc3d5",
+          "policy_hash": "1957daa576e6dc8a605005df4d5557d32b53f0f92a7fa57e57dca06d108ee0e0",
+          "started_at": "2026-11-03T07:05:00+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "MOCK",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v2",
+          "schema_hash": "f611eeb23f0d87260392b852db6be844106f685a837972af23947171eea6b520",
+          "replicate_index": 0,
+          "status": "OK",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\"relationship_id\": \"SENATE_DEM_TO_MCL\", \"model\": \"qwen3:8b-q4_K_M\", \"horizon_minutes\": 60, \"economic_plausibility\": \"IMPLAUSIBLE\", \"transmission_direction\": \"NEGATIVE\", \"hypotheses\": {\"H_PLUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_MINUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_ZERO\": {\"assessment\": \"NOT_REJECTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}}, \"horizon_assessment\": \"NOT_ESTABLISHED\", \"main_uncertainties\": [\"Already priced information\", \"Unverified congressional-policy link\", \"Unverified policy-supply link\", \"Transmission horizon not established\", \"Other oil drivers may dominate\"], \"semantic_decision\": \"VETO\", \"reason\": \"No proven directional transmission within this horizon.\"}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "IMPLAUSIBLE",
+            "transmission_direction": "NEGATIVE",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "VETO",
+            "reason": "No proven directional transmission within this horizon."
+          },
+          "error_code": null,
+          "runtime_version": "MOCK",
+          "usage": {
+            "input_tokens": 200,
+            "output_tokens": 100
+          },
+          "timings_ns": null,
+          "cost_usd": 0,
+          "cost_status": "SYNTHETIC_TEST",
+          "quantization": null,
+          "completed_at": "2026-11-03T07:05:00+00:00",
+          "latency_ms": 0.0,
+          "record_hash": "68ba3bb93c5f45ae49adc43cda6a371f943b35d0536757fef3c8af3a66c8c57d"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "44f4528512edeab876576d5d3b09a4863521b6f45b12c9bc1dc913e7023cc3d5",
+          "policy_hash": "faf52641cfaeb1970431105070f6686d8e9b53509aa5b7aaf654cb034c3dea94",
+          "started_at": "2026-11-03T07:05:00+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "MOCK",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v2",
+          "schema_hash": "f611eeb23f0d87260392b852db6be844106f685a837972af23947171eea6b520",
+          "replicate_index": 1,
+          "status": "OK",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\"relationship_id\": \"SENATE_DEM_TO_MCL\", \"model\": \"qwen3:8b-q4_K_M\", \"horizon_minutes\": 60, \"economic_plausibility\": \"IMPLAUSIBLE\", \"transmission_direction\": \"NEGATIVE\", \"hypotheses\": {\"H_PLUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_MINUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_ZERO\": {\"assessment\": \"NOT_REJECTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}}, \"horizon_assessment\": \"NOT_ESTABLISHED\", \"main_uncertainties\": [\"Already priced information\", \"Unverified congressional-policy link\", \"Unverified policy-supply link\", \"Transmission horizon not established\", \"Other oil drivers may dominate\"], \"semantic_decision\": \"VETO\", \"reason\": \"No proven directional transmission within this horizon.\"}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "IMPLAUSIBLE",
+            "transmission_direction": "NEGATIVE",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "VETO",
+            "reason": "No proven directional transmission within this horizon."
+          },
+          "error_code": null,
+          "runtime_version": "MOCK",
+          "usage": {
+            "input_tokens": 200,
+            "output_tokens": 100
+          },
+          "timings_ns": null,
+          "cost_usd": 0,
+          "cost_status": "SYNTHETIC_TEST",
+          "quantization": null,
+          "completed_at": "2026-11-03T07:05:00+00:00",
+          "latency_ms": 0.0,
+          "record_hash": "f9be1de0a18afb26e60f72a3a21d5f63ad615d64862c6b4d0377221e4f9946df"
+        },
+        {
+          "input": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "proposed_hypothesis": "H_PLUS",
+            "proposed_direction": "POSITIVE",
+            "horizon_minutes": 60,
+            "market_definition": {
+              "market_id": "562793",
+              "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+              "resolution_criteria": "SYNTHETIC TEST SUMMARY: Democratic voting-seat majority or tie and Vice Presidency.",
+              "outcome_label": "Yes",
+              "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+            },
+            "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+            "hypotheses": {
+              "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+              "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+              "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+            },
+            "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+          },
+          "input_hash": "44f4528512edeab876576d5d3b09a4863521b6f45b12c9bc1dc913e7023cc3d5",
+          "policy_hash": "e397aaf0623602d1c68d0afd522035d16b2d607a9a140e61a7e3f172dd94bfa3",
+          "started_at": "2026-11-03T07:05:00+00:00",
+          "model": "qwen3:8b-q4_K_M",
+          "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+          "provider": "ollama_local",
+          "inference_kind": "MOCK",
+          "prompt_hash": "1f4675b6a95dec54532fd1370d5a8e170dccd4178e15c38fb5563f5ba390a164",
+          "prompt_version": "PECO-relationship-screening-v2",
+          "schema_hash": "f611eeb23f0d87260392b852db6be844106f685a837972af23947171eea6b520",
+          "replicate_index": 2,
+          "status": "OK",
+          "tool_calls": 0,
+          "order_authority": false,
+          "raw_response": "{\"relationship_id\": \"SENATE_DEM_TO_MCL\", \"model\": \"qwen3:8b-q4_K_M\", \"horizon_minutes\": 60, \"economic_plausibility\": \"IMPLAUSIBLE\", \"transmission_direction\": \"NEGATIVE\", \"hypotheses\": {\"H_PLUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_MINUS\": {\"assessment\": \"UNSUPPORTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}, \"H_ZERO\": {\"assessment\": \"NOT_REJECTED\", \"reason\": \"No validated model conclusion: No proven directional transmission within this horizon.\"}}, \"horizon_assessment\": \"NOT_ESTABLISHED\", \"main_uncertainties\": [\"Already priced information\", \"Unverified congressional-policy link\", \"Unverified policy-supply link\", \"Transmission horizon not established\", \"Other oil drivers may dominate\"], \"semantic_decision\": \"VETO\", \"reason\": \"No proven directional transmission within this horizon.\"}",
+          "response": {
+            "relationship_id": "SENATE_DEM_TO_MCL",
+            "model": "qwen3:8b-q4_K_M",
+            "horizon_minutes": 60,
+            "economic_plausibility": "IMPLAUSIBLE",
+            "transmission_direction": "NEGATIVE",
+            "hypotheses": {
+              "H_PLUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_MINUS": {
+                "assessment": "UNSUPPORTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              },
+              "H_ZERO": {
+                "assessment": "NOT_REJECTED",
+                "reason": "No validated model conclusion: No proven directional transmission within this horizon."
+              }
+            },
+            "horizon_assessment": "NOT_ESTABLISHED",
+            "main_uncertainties": [
+              "Already priced information",
+              "Unverified congressional-policy link",
+              "Unverified policy-supply link",
+              "Transmission horizon not established",
+              "Other oil drivers may dominate"
+            ],
+            "semantic_decision": "VETO",
+            "reason": "No proven directional transmission within this horizon."
+          },
+          "error_code": null,
+          "runtime_version": "MOCK",
+          "usage": {
+            "input_tokens": 200,
+            "output_tokens": 100
+          },
+          "timings_ns": null,
+          "cost_usd": 0,
+          "cost_status": "SYNTHETIC_TEST",
+          "quantization": null,
+          "completed_at": "2026-11-03T07:05:00+00:00",
+          "latency_ms": 0.0,
+          "record_hash": "5f512beb628865835b87a10c594cc0c509ba8e216343edab57e5fc38b97d10af"
+        }
+      ],
+      "cache_hits_this_run": 0,
+      "new_attempts_this_run": 3,
+      "inference_kind": "MOCK",
+      "order_authority": false,
+      "policy": "UNANIMOUS_VALID_ELSE_ABSTAIN",
+      "scope": "SEMANTIC_PLAUSIBILITY_NOT_PREDICTIVE_VALIDATION",
+      "freeze_id": "PECO-FROZEN-9960ab3b5214cfe016cff787",
+      "freeze_hash": "4e58ffa36cb70c4a082ae6668c9744ca5937c72b00bb23e979b49b3643147220"
+    }
+  ]
+}

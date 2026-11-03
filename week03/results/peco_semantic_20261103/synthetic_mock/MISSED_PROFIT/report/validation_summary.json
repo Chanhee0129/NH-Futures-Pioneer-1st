@@ -1,0 +1,30 @@
+{
+  "E0": "Original S1",
+  "E1": "Frozen relationship H+ screening; H- never reverses S1 orders",
+  "candidate_count": 1,
+  "rejected_candidates": [],
+  "s1_order_intents": 1,
+  "s1_fill_confirmations": 1,
+  "s1_completed_trades": 1,
+  "mapping_states": {
+    "PRECOMMITTED_SHADOW": 1
+  },
+  "pretrade_allow": 0,
+  "pretrade_veto": 1,
+  "pretrade_abstain": 0,
+  "comparable_trades": 1,
+  "performance_status": "COUNTERFACTUAL_ESTIMATE",
+  "s1_comparable_net_usd": 18,
+  "s2_counterfactual_net_usd": 0.0,
+  "loss_avoided_usd": 0,
+  "profit_missed_usd": 18,
+  "data_kind": "SYNTHETIC",
+  "new_llm_calls": 0,
+  "order_authority": false,
+  "limitations": [
+    "One relationship can allow or exclude all candidates; no trade-selection superiority claim.",
+    "S2 conditions on S1 candidate/reference path; no independent reference reset claim.",
+    "Next valid bid/ask, one contract, same risk/cost settings, zero extra slippage assumption.",
+    "Historical candidates predating freeze remain POSTHOC_ONLY. No retrospective activation."
+  ]
+}

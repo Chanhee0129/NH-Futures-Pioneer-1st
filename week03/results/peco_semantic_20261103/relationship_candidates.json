@@ -1,0 +1,77 @@
+{
+  "relationships": [
+    {
+      "payload": {
+        "relationship_id": "SENATE_DEM_TO_MCL",
+        "proposed_hypothesis": "H_PLUS",
+        "proposed_direction": "POSITIVE",
+        "horizon_minutes": 60,
+        "market_definition": {
+          "market_id": "562793",
+          "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+          "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+          "outcome_label": "Yes",
+          "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+        },
+        "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+        "hypotheses": {
+          "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+          "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+          "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+        },
+        "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+      },
+      "input_hash": "1c1bd9521cae41129272600f87978680066b9426303b4d857f21fb38a85365b0",
+      "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+      "authored_at": "2026-11-03T09:30:53.610963+00:00",
+      "definition_received_at": "2026-11-03T09:16:38.756864+00:00",
+      "source_url": "https://gamma-api.polymarket.com/markets/562793",
+      "definition_status": {
+        "active": true,
+        "closed": false
+      },
+      "asset_source": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html",
+      "mechanism_source": "PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS",
+      "model_knowledge_cutoff": "NOT_VERIFIED",
+      "data_kind": "REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS"
+    },
+    {
+      "payload": {
+        "relationship_id": "SENATE_DEM_TO_MCL",
+        "proposed_hypothesis": "H_MINUS",
+        "proposed_direction": "NEGATIVE",
+        "horizon_minutes": 60,
+        "market_definition": {
+          "market_id": "562793",
+          "question": "Will the Democratic Party control the Senate after the 2026 Midterm elections?",
+          "resolution_criteria": "This market will resolve according to the party that wins control of the United States Senate in the 2026 United States midterm election.\n\nA party wins control of the United States Senate if it wins a majority of the chamber’s voting seats. If no party wins a majority of voting seats, the party that wins control of the chamber is the party that wins half of the voting seats and holds the Vice Presidency. If the outcome remains ambiguous after applying the above criteria, the chamber will be deemed controlled by the party with which the first selected President Pro Tempore of the Congress that convenes after the specified election is affiliated.\n\nThe following rules govern the counting of seats for determining which party wins control of the chamber.\n\nAll regular and special Senate elections that determine representation in the upcoming 120th Congress and are scheduled to take place in November 2026 as of October 31, 2026 are included. Runoffs for qualifying elections will determine attribution of the relevant seat, even if they take place after November 2026. Vacant seats for which no election or special election to fill the seat is scheduled to take place in November 2026 as of October 31, 2026 will be treated as held by the party affiliation of the most recent member to hold that seat.\n\nFor seats contested in the specified election, seats are attributed to the party under which the member was elected. If a member-elect changes party affiliation, or vacates their seat, between election day and the formal organization of Congress, the seat is attributed to the party under which the member was elected.\n\nFor seats not contested in the specified election, seats are attributed to the party that holds the seat as of the date of the election. If a current sitting member of the U.S. Senate who is not up for election changes party affiliation or vacates their seat after the date of the election, the seat is attributed to the party under which the member was affiliated at the time of the election.\n\nSenate members elected as independents who formally caucus with, or, for newly elected members, who announce their intent to caucus with, a party are included in that party’s count. If the caucus decisions of members of the Senate elected as independents cannot be determined on the date of the election, this market may remain open until the earlier of (i) an announcement from the relevant members of their intents to caucus, or (ii) January 4th, 11:59 PM ET of the following calendar year. If no such announcement is made by January 4th, 11:59 PM ET of the following calendar year, the member will not count towards the seat count of any party.\n\nThe resolution sources for this market will be official information from relevant state electoral authorities, the United States Congress, and a consensus of credible reporting.",
+          "outcome_label": "Yes",
+          "outcome_asset_id": "113287701564209339913693347405685749986285999146352375265161592243948562084773"
+        },
+        "asset_definition": "NYMEX MCLZ26: Dec2026 Micro WTI futures, 100 barrels, USD0.01 tick/USD1 tick value. Supply-risk premiums can affect futures; no price forecast.",
+        "hypotheses": {
+          "H_PLUS": "Political pressure may increase Iran hard-line policy expectations and oil supply risk premium.",
+          "H_MINUS": "Congressional constraints may reduce military action expectations and oil supply risk premium.",
+          "H_ZERO": "No incremental tradable predictive information; not statistically tested here."
+        },
+        "general_mechanism": "Supply disruptions or shipping constraints can raise risk premiums; demand, inventories and prior pricing can dominate. Political motives and timing are hypotheses, not current facts."
+      },
+      "input_hash": "5b9d811a224a1643e950952c29d5f85a0f1de6d17fd2e281287228fa59bf6d26",
+      "definition_hash": "98c1f5d739403b5e152ff4abf788297178544527a44919de065173397f81d7a3",
+      "authored_at": "2026-11-03T09:30:53.610963+00:00",
+      "definition_received_at": "2026-11-03T09:16:38.756864+00:00",
+      "source_url": "https://gamma-api.polymarket.com/markets/562793",
+      "definition_status": {
+        "active": true,
+        "closed": false
+      },
+      "asset_source": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html",
+      "mechanism_source": "PREDECLARED_RESEARCH_HYPOTHESES_NOT_CURRENT_NEWS",
+      "model_knowledge_cutoff": "NOT_VERIFIED",
+      "data_kind": "REAL_MARKET_DEFINITION_GENERAL_HYPOTHESIS"
+    }
+  ],
+  "horizon_source": "CURRENT_S1_PARSER_DEFAULT",
+  "created_at": "2026-11-03T09:30:53.610963+00:00",
+  "input_scope": "MARKET_DEFINITION_AND_GENERAL_ECONOMIC_HYPOTHESES_ONLY"
+}

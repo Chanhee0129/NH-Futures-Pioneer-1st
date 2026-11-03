@@ -9,9 +9,42 @@
 - 환경: NH 해외선물 **모의계좌**, 실전 서버 미지원
 - 상품: **CME Group / NYMEX 마이크로 WTI 원유 선물, MCLZ26, 2026년 12월물, USD**
 - 수량·틱: **동시 1계약**, 100배럴, 0.01달러/배럴 = 1틱 = 1계약당 1달러
-- 현재 검증(11/03 Gate Audit): **3주차 564 PASS. 전체 763 PASS / 3 FAIL / 1 SKIP**. 실패는 변경하지 않은 2주차 토큰 수명 검사 3건이며 원인을 별도로 재현했다. 실제 MCL 모의 주문·체결은 이번 작업에서 수행하지 않았다.
+- 현재 검증(11/03 Semantic Screening): **3주차 648 PASS / 0 FAIL. 전체 847 PASS / 3 FAIL / 1 SKIP**. 신규 오프라인 테스트 44개를 포함한다. 실패 3건은 기준 커밋 사본에서도 재현된 2주차 토큰 수명 검사이며 이번에 수정하지 않았다. 실제 NH 인증·주문·체결은 이번 작업에서 수행하지 않았다.
 
 **안전성 Gate 적용:** 원천 가격 신선도 미검증 Gamma 확률은 정치 후보·Shadow 연구에만 사용하며 자동 신규 주문을 차단한다. 차단 사유는 `POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED`다. 기본 일일 진입 한도 2회·손실 한도 50 USD를 적용했다. **RESEARCH_READY PASS / DEMO_API_READY PASS(읽기 전용 사전점검) / AUTO_DEMO_READY BLOCKED**. [최종 Gate 감사](docs/PECO_GATE_AUDIT.md)를 먼저 읽는다. 실제 체결은 미검증이며 아래 demo 명령은 설정 미리보기다.
+
+## 기본 LLM 연구 경로: 사전 경제적 관계 심사
+
+현재 기본 연구 질문은 **정치적 기대 기반 원유 거래에서 소형 로컬 LLM의 경제적 관계 심사가
+의사결정에 도움이 되는가**이다. [Kim et al., ACL 2026](https://aclanthology.org/2026.acl-industry.68/)의
+Semantic Filtering을 참고해 **관계 사전 심사 → 판단 고정 → S1 후보와 연결 → S2 Shadow 비교**를 구현했다.
+원 논문의 Granger 기반 다수 관계 발견이나 성과를 재현한 것은 아니다.
+
+- **Baseline S1:** 상원 민주당 확률이 기준보다 +2%p이면 LONG, −2%p이면 SHORT. 기존 실행기·주문·청산은 그대로다.
+- **H+:** 정치적 압박 → 대이란 강경 정책 기대 → 원유 공급 위험 증가 가능성.
+- **H−:** 의회 견제 → 군사행동 제약·외교적 타협 → 공급 위험 완화 가능성.
+- **H0:** 미래 원유 수익률에 추가적인 거래 가능 정보가 없을 가능성.
+- **Semantic Screening:** 실제 시장 질문·판정 규칙, MCL 정의, 세 가설, 실제 S1 보유기간(기본 60분)을 입력한다.
+  실시간 뉴스·Bluesky·외부 검색·손익을 입력하지 않는다. 최신 정치 사실이나 모델 지식 cutoff를 검증한 것은 아니다.
+- **LLM Decision:** 경제적 개연성, 전달 방향, horizon 적합성, 반론을 JSON으로 기록한다.
+  ALLOW/VETO/ABSTAIN은 경제적 의미의 판단이며 수익 성공 확률이 아니다.
+- **Comparison:** 고정된 H+ 판단을 같은 S1 후보에 재사용한다. H−는 연구 비교용이며 주문을 뒤집지 않는다.
+  같은 관계를 거래마다 다시 호출하지 않는다. S2는 NH 주문 권한이 없는 가상 전략이다.
+
+실제 **Qwen3-8B Q4_K_M / Ollama 0.40.13**의 H+·H− 각각 3회 추론은 **6/6 유효, 모두 ABSTAIN**이었다.
+방향·horizon·판단의 조합이 관계별로 3/3 일치했다. 요청당 2.515~2.734초(평균 2.596초)였다.
+적용 시작은 **2026-11-03 18:34:23.318343 KST**로 고정했으며 이전 거래에 소급하지 않는다.
+처음 6회는 model 필드 오류로 무효였고 `technical_v1/`에 보존했다. 모델명 const만 추가한 v2 결과이며
+ABSTAIN을 피하기 위해 경제적 판단 규칙을 완화하지 않았다.
+
+검사한 기존 짧은 collect 기록은 후보·주문·체결 **0건**, 실제 S1/S2 수익 비교는 **NOT ESTIMABLE**이다.
+합성 5개 시나리오로 손실 차단·놓친 이익·다음 호가 체결·사후 적용 차단을 별도 검증했다.
+관계 하나를 고정 심사하면 모든 거래를 허용하거나 보류할 수 있다. 거래별 우수 선별이나 단일 선거의
+통계적 초과수익을 주장하지 않는다. Gamma 원천 시점 미검증과 실제 MCL 체결 미검증도 그대로 남는다.
+
+정확한 CLI와 설계는 [PECO_SEMANTIC_SCREENING.md](docs/PECO_SEMANTIC_SCREENING.md),
+실측·테스트·한계는 [실행 보고서](results/peco_semantic_20261103/REPORT.md)를 참고한다.
+아래 기존 거래별 Evidence Shadow와 B4는 재현을 위한 이전 경로로 보존하며 기본 사전 심사의 의존성이 아니다.
 
 ## 실행
 
@@ -74,7 +107,7 @@ NH 조회·모의 주문을 사용할 때는 해외 모의 APP Key·Secret을 �
 python -m unittest discover -s week03/test -p test_single_run.py -v
 ```
 
-## LLM Shadow 연결 (2026-11-03)
+## 이전 실험 보존: LLM Shadow 연결 (2026-11-03)
 
 `run.py`에 선택적 `llm_shadow.py` 관찰자를 연결했다. 별도 프로세스가 신호·주문·체결 로그만
 읽으며, 매매 프로그램은 LLM 판단을 읽거나 기다리지 않는다. 단독 `run.py` 실행과 기존 주문
@@ -87,7 +120,7 @@ python -m unittest discover -s week03/test -p test_single_run.py -v
 - 결과는 `llm_shadow.csv`, `llm_trade_links.csv`, `shadow_orders.csv`, `shadow_fills.csv`, `shadow_summary.json`이다.
 - [Shadow 실행·검증 안내](docs/LLM_SHADOW_RUNBOOK.md)에 오늘 평가, 정확한 실행 명령과 한계를 기록했다.
 
-## PECO Local LLM Semantic Risk Manager
+## 이전 실험 보존: 거래별 PECO Local LLM Semantic Risk Manager
 
 연구 질문은 **정치적 기대 기반 원유 선물 매매에서 소형 로컬 LLM의 경제적 메커니즘 검증이 투자 의사결정 품질을 개선할 수 있는가?**다.
 
