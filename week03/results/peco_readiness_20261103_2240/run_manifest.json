@@ -1,0 +1,25 @@
+{
+  "git_head": "236c5ac9cf1d00b9496a405461bfc61517e32590",
+  "branch": "feat/week03-semantic-screening",
+  "generated_at": "2026-11-03T13:51:43.716788+00:00",
+  "data_provenance": {
+    "nh": "REAL_READ_ONLY_VERIFIED_AT_RECEIPT",
+    "polymarket_gamma": "GAMMA_DISPLAY_ONLY_SOURCE_TIME_UNVERIFIED",
+    "polymarket_book": "NO_DATA_HTTP_451",
+    "test_fixtures": "SYNTHETIC"
+  },
+  "run_py_unchanged_from_head": true,
+  "run_py_sha256": "69b7022984f57f43286a0086926f3bdd4ce493f917dce8fae0eb3b8f167a0ce5",
+  "scripts": {
+    "week03/scripts/audit_nh_readonly.py": "4b95b7d5f6fb33ee0b23b83bcbd7eb70fdb9bd272f90de26104584fc5a95931d",
+    "week03/scripts/audit_political_freshness.py": "40bf150920203abfa1873cfc5f7c1f38c24abf62c70efc600adc4cf08e25c493"
+  },
+  "orders_sent": 0,
+  "cancels_sent": 0,
+  "existing_collectors_modified": false,
+  "note": "Audit script condition ID pin added after live response; recorded response matches that exact condition.",
+  "official_specs_public_artifact_redaction": {
+    "jwt_example_replacements": 8,
+    "raw_spec_hash_still_refers_to_original_official_response": true
+  }
+}

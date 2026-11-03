@@ -1,0 +1,21 @@
+{
+  "command": "python -m pytest week03/tests/test_readiness_freshness.py week03/tests/test_peco_gate.py week03/test/test_single_run.py -v --basetemp=week03/runtime/pytest_readiness_verified_2251 --junitxml=week03/runtime/readiness_tests.xml",
+  "passed": 102,
+  "junit_tests_including_subtests": 117,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pytest_reported_subtests_passed": 15,
+  "seconds": 1.651,
+  "test_cases_by_class": {
+    "week03.tests.test_readiness_freshness": 29,
+    "week03.tests.test_peco_gate": 29,
+    "week03.test.test_single_run.SignalTests": 13,
+    "week03.test.test_single_run.ScheduleAndStateTests": 10,
+    "week03.test.test_single_run.PublicAccessTests": 1,
+    "week03.test.test_single_run.ExecutionTests": 20
+  },
+  "live_orders_in_tests": 0,
+  "initial_sandbox_attempt": "Interrupted after 27 completed cases when no further output appeared; not counted as pass. Same suite completed under Windows permission escalation.",
+  "scope": "Focused freshness, gate, standalone regression; full repository suite not rerun in this audit."
+}

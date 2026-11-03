@@ -1,0 +1,39 @@
+{
+  "preview_only": true,
+  "orders_sent": 0,
+  "captured_at": "2026-11-03T13:51:24.790102+00:00",
+  "output": {
+    "config": {
+      "threshold_pp": 2.0,
+      "rearm_pp": 1.0,
+      "pm_interval": 300,
+      "signal_ttl_min": 10,
+      "cooldown_min": 10,
+      "stop_ticks": 20,
+      "take_ticks": 20,
+      "hold_min": 60,
+      "max_entries": 2,
+      "daily_loss_usd": 50.0,
+      "commission_per_side": 1,
+      "max_spread_ticks": 5,
+      "risk_interval": 5,
+      "market_id": "562793",
+      "symbol": "MCLZ26",
+      "quantity": 1,
+      "execution_gate_policy": "source_price_verified_v1",
+      "signal_policy": "post_close_reference_immediate_v2",
+      "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"
+    },
+    "session": {
+      "id": "976105372402",
+      "date": "2026-11-03",
+      "start_spec": null,
+      "end_spec": "23:30",
+      "start": "2026-11-03T13:51:24.779099+00:00",
+      "end": "2026-11-03T14:30:00+00:00",
+      "entry_cutoff": "2026-11-03T14:15:00+00:00",
+      "flatten_at": "2026-11-03T14:28:00+00:00",
+      "status": "RUNNING"
+    }
+  }
+}

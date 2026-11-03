@@ -1,0 +1,4 @@
+python -m pytest week03/tests/test_readiness_freshness.py week03/tests/test_peco_gate.py week03/test/test_single_run.py -v --basetemp=week03/runtime/pytest_readiness_verified_2251 --junitxml=week03/runtime/readiness_tests.xml
+102 passed, 15 subtests passed in 1.68s
+FAIL 0 / SKIP 0
+Focused freshness, gate, standalone regression; full repository suite not rerun in this audit.

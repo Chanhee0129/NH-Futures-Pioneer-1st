@@ -1,0 +1,54 @@
+{
+  "date_kst": "2026-11-03",
+  "mode": "READ_ONLY_AUDIT",
+  "orders_sent": 0,
+  "cancels_sent": 0,
+  "RESEARCH_READY": "PASS",
+  "DEMO_API_READY": "PASS_READ_ONLY",
+  "AUTO_DEMO_READY": "BLOCKED",
+  "actual_order_fill_verification": "NOT_PERFORMED",
+  "blockers": [
+    "POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED",
+    "PUBLIC_MARKET_STREAM_HTTP_451"
+  ],
+  "gamma_probability": 0.775,
+  "gamma_received_at": "2026-11-03T13:42:48.629398+00:00",
+  "source_price_timestamp": null,
+  "mcl_contract": {
+    "symbol": "MCLZ26",
+    "contract_month": "2026-12",
+    "tick": 0.01,
+    "tick_value": 1,
+    "multiplier": 100,
+    "currency": "USD",
+    "exchange": "CME",
+    "master_source": "https://apidev.futures.co.kr/guide/master/cme_fut.mst.gz",
+    "master_sha256": "ce3f0eba607bdda1dd249116335419b449c6f30268277c90e479d61dfa3c2c9d",
+    "session": "08:00 ~ 07:00",
+    "expiry_cutoff": "2026-11-18T15:00:00+00:00"
+  },
+  "mcl_quote": {
+    "bid": 94.73,
+    "ask": 94.75,
+    "bid_qty": 6,
+    "ask_qty": 4,
+    "spread_ticks": 2,
+    "observed_at": "2026-11-03T13:39:37+00:00",
+    "received_at": "2026-11-03T13:39:37.800868+00:00"
+  },
+  "mcl_quote_age_at_receipt_seconds": 0.800868,
+  "buy_one_contract_orderable": true,
+  "sell_one_contract_orderable": true,
+  "pending_count": 0,
+  "position": {
+    "net": 0,
+    "gross": 0,
+    "closable": 0
+  },
+  "entry_cutoff_kst": "2026-11-03T23:15:00+09:00",
+  "flatten_target_kst": "2026-11-03T23:28:00+09:00",
+  "configured_end_kst": "2026-11-03T23:30:00+09:00",
+  "automatic_entry_policy_changed": false,
+  "trading_process_started": false,
+  "warning": "Read snapshots are not guarantees of later quote freshness, order acceptance, execution or flatness."
+}
