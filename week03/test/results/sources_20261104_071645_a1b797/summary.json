@@ -1,0 +1,26 @@
+{
+  "created_at_utc": "2026-11-03T22:16:45.535451+00:00",
+  "created_at_kst": "2026-11-04T07:16:45.535451+09:00",
+  "python_executable": "C:\\Users\\jch16\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "requests_per_source": 1,
+  "sources": {
+    "news": {
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22midterm+elections%22+sourcelang%3Aenglish&mode=artlist&format=json&maxrecords=5&timespan=6h&sort=datedesc",
+      "requested_at_utc": "2026-11-03T22:16:45.535451+00:00",
+      "http_status": 429,
+      "status": "HTTP_429",
+      "received_at_utc": "2026-11-03T22:16:57.537652+00:00",
+      "elapsed_seconds": 12.0,
+      "bytes_received": 444,
+      "body_sha256": "44c03f8dd984184218c90dc7e64aed9e6e2d8b17426feb5aa7933b3c44df64c6",
+      "raw_body_file": "news.response"
+    }
+  },
+  "notes": [
+    "접속과 내용 형식만 진단합니다. 매매 적합성은 검증하지 않습니다.",
+    "빈 자료와 표본의 0표는 접속 실패가 아닙니다.",
+    "DNS_FAILURE는 이 실행 환경의 결과이며 다른 터미널의 접속 여부를 뜻하지 않습니다.",
+    "개표 표본은 NC 한 주의 일부 행이며 전국 장악·당선·개표율을 제공하지 않습니다.",
+    "뉴스 관측 시각을 기사 원문 발행 시각으로 대체하지 않습니다."
+  ]
+}

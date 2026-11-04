@@ -1,0 +1,36 @@
+{
+  "session": {
+    "id": "query_fixture_session",
+    "status": "RUNNING"
+  },
+  "config": {
+    "threshold_pp": 2.0,
+    "rearm_pp": 1.0,
+    "pm_interval": 300,
+    "signal_ttl_min": 10,
+    "cooldown_min": 10,
+    "stop_ticks": 20,
+    "take_ticks": 20,
+    "hold_min": 60,
+    "max_entries": 0,
+    "daily_loss_usd": 0,
+    "commission_per_side": 1,
+    "max_spread_ticks": 5,
+    "risk_interval": 5,
+    "market_id": "562793",
+    "symbol": "MCLZ26",
+    "quantity": 1,
+    "execution_gate_policy": "gamma_display_demo_v1",
+    "signal_policy": "post_close_reference_immediate_v2",
+    "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증",
+    "llm_policy": "shadow",
+    "election_interval": 60,
+    "election_max_age": 300,
+    "llm_timeout": 120,
+    "llm_max_calls": 20,
+    "llm_prompt_version": "PECO-live-candidate-relative-v1",
+    "llm_prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+    "llm_schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+    "llm_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  }
+}

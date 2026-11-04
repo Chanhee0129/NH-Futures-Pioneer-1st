@@ -1,0 +1,147 @@
+{
+  "input": {
+    "election": {
+      "usable": true,
+      "source_chain": "civicAPI -> sitmap.live",
+      "independent_source_count": 1,
+      "original_authority_published_at": null,
+      "original_authority_freshness_verified": false,
+      "vote_share_is_win_probability": false,
+      "changes": [
+        {
+          "before": {
+            "id": "senate:AK",
+            "state": "AK",
+            "total_votes": 0,
+            "state_status": "UNREPORTED",
+            "leaders": [],
+            "called": null,
+            "updated_at": "2026-11-04T00:00:00+00:00"
+          },
+          "after": {
+            "id": "senate:AK",
+            "state": "AK",
+            "total_votes": 10,
+            "state_status": "LEADING",
+            "leaders": [
+              {
+                "id": "AKdem",
+                "name": "AKdem",
+                "group": "dem",
+                "votes": 7,
+                "pct": 70.0,
+                "winner_flag": false
+              }
+            ],
+            "called": null,
+            "updated_at": "2026-11-04T00:09:59+00:00"
+          }
+        }
+      ],
+      "changed_race_count": 1,
+      "omitted_changed_races": 0,
+      "received_at": "2026-11-04T00:09:59+00:00",
+      "relay_data_as_of": "2026-11-04T00:09:59+00:00",
+      "relay_generated_at": "2026-11-04T00:09:59+00:00",
+      "relay_last_successful_fetch": null,
+      "relay_fetched_at": null,
+      "max_age_seconds": 300,
+      "counts": {
+        "race_count": 35,
+        "senate_total": 100,
+        "holdover_total": 65,
+        "holdover_by_group_as_reported": {
+          "dem": 32,
+          "rep": 31,
+          "ind": 2
+        },
+        "holdover_caucus_as_reported": null,
+        "state_counts": {
+          "LEADING": 1,
+          "UNREPORTED": 34
+        },
+        "leading_not_called_by_group": {
+          "dem": 1
+        },
+        "provider_called_by_group": {}
+      },
+      "local_age_seconds": 1.0,
+      "relay_age_seconds": 1.0,
+      "freshness_scope": "recent relay fetch only; each race/official source freshness unverified",
+      "content_sha256": "4152ee417e28079af28a27f50ad8c5d66dac1865ee54cb4a602e6fd4aceae3ad",
+      "previous_received_at": "2026-11-04T00:00:00+00:00",
+      "previous_relay_data_as_of": "2026-11-04T00:00:00+00:00",
+      "has_comparable_previous_snapshot": true,
+      "unchanged_payload_does_not_imply_fetch_failure": true
+    },
+    "horizon_minutes": 50,
+    "input_captured_at": "2026-11-04T00:10:00+00:00",
+    "leader_change": "INCREASE",
+    "oil": {
+      "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+      "symbol": "MCLZ26"
+    },
+    "political": {
+      "current": 0.71,
+      "delta_pp": 1.0,
+      "market_id": "562793",
+      "metric": "Polymarket Democratic Senate control display probability",
+      "observed_at": "2026-11-04T00:00:00+00:00",
+      "reference": 0.7,
+      "source_price_freshness_verified": false
+    },
+    "proposed_side": "LONG",
+    "relationship_id": "be1de11ff098d51a0373ca25",
+    "synthetic_test": false,
+    "reassessment": {
+      "original_input_captured_at": "2026-11-04T00:00:00+00:00",
+      "original_horizon_minutes": 60,
+      "original_window_end": "2026-11-04T01:00:00+00:00",
+      "original_input_sha256": "18f28d61e3510b5ac3e98d05a2e733c9f3ae0671ee7a158298ada157b6b0c8cc",
+      "read_only": true,
+      "political_signal_unchanged": true
+    }
+  },
+  "input_sha256": "3eef462fe8dcee8c8be6ee710f965db950797726cc02a4ac17815aedf031a8c5",
+  "response": {
+    "status": "OK",
+    "decision": {
+      "relationship_id": "be1de11ff098d51a0373ca25",
+      "model": "qwen3:8b-q4_K_M",
+      "horizon_minutes": 50,
+      "economic_plausibility": "POSSIBLE",
+      "transmission_direction": "POSITIVE",
+      "hypotheses": {
+        "H_PLUS": {
+          "assessment": "POSSIBLE",
+          "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+        },
+        "H_MINUS": {
+          "assessment": "POSSIBLE",
+          "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+        },
+        "H_ZERO": {
+          "assessment": "NOT_REJECTED",
+          "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+        }
+      },
+      "horizon_assessment": "COMPATIBLE",
+      "main_uncertainties": [
+        "모의 시험의 확인되지 않은 변수입니다.",
+        "모의 시험의 확인되지 않은 변수입니다.",
+        "모의 시험의 확인되지 않은 변수입니다.",
+        "모의 시험의 확인되지 않은 변수입니다.",
+        "모의 시험의 확인되지 않은 변수입니다."
+      ],
+      "semantic_decision": "ALLOW",
+      "reason": "새 개표 자료를 반영해도 기존 상승 경로가 상대적으로 우세하다는 모의 판단입니다."
+    },
+    "error": null,
+    "completed_at": "2026-11-04T00:10:02+00:00",
+    "raw_text": "{\"relationship_id\": \"be1de11ff098d51a0373ca25\", \"model\": \"qwen3:8b-q4_K_M\", \"horizon_minutes\": 50, \"economic_plausibility\": \"POSSIBLE\", \"transmission_direction\": \"POSITIVE\", \"hypotheses\": {\"H_PLUS\": {\"assessment\": \"POSSIBLE\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}, \"H_MINUS\": {\"assessment\": \"POSSIBLE\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}, \"H_ZERO\": {\"assessment\": \"NOT_REJECTED\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}}, \"horizon_assessment\": \"COMPATIBLE\", \"main_uncertainties\": [\"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\"], \"semantic_decision\": \"ALLOW\", \"reason\": \"새 개표 자료를 반영해도 기존 상승 경로가 상대적으로 우세하다는 모의 판단입니다.\"}"
+  },
+  "original_case_key": "be1de11ff098d51a0373ca25",
+  "prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+  "schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+  "order_authority": false
+}

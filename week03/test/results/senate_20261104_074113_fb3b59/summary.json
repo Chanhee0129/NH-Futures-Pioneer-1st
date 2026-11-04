@@ -1,0 +1,26 @@
+{
+  "created_at_utc": "2026-11-03T22:41:13.577645+00:00",
+  "created_at_kst": "2026-11-04T07:41:13.577645+09:00",
+  "python_executable": "C:\\Users\\jch16\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "requests": 1,
+  "senate": {
+    "url": "https://sitmap.live/api/elections/us-2026.json",
+    "requested_at_utc": "2026-11-03T22:41:13.555744+00:00",
+    "http_status": null,
+    "status": "DNS_FAILURE",
+    "error_type": "gaierror",
+    "received_at_utc": "2026-11-03T22:41:13.577645+00:00",
+    "elapsed_seconds": 0.016,
+    "bytes_received": 0,
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "notes": [
+    "sitmap.live가 civicAPI 자료를 재제공하는 비정부 공개 피드입니다.",
+    "전국 35경선의 구성 확인과 35경선 모두의 실제 개표 갱신 확인은 다릅니다.",
+    "0표인 경선도 누락하지 않으며 선두를 당선자로 취급하지 않습니다.",
+    "비선거 65석과 이번 선거 35석을 구분합니다.",
+    "당선 판정은 제공처의 판정이며 선관위의 법적 인증과 구분합니다.",
+    "전국 통합 시각은 모든 경선의 최신성을 보장하지 않습니다.",
+    "이 스크립트는 자료원 1회 조회만 하며 주문·뉴스·LLM을 호출하지 않습니다."
+  ]
+}

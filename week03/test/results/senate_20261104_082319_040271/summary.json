@@ -1,0 +1,1850 @@
+{
+  "created_at_utc": "2026-11-03T23:23:20.340627+00:00",
+  "created_at_kst": "2026-11-04T08:23:20.340627+09:00",
+  "python_executable": "C:\\Users\\jch16\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "requests": 1,
+  "senate": {
+    "url": "https://sitmap.live/api/elections/us-2026.json",
+    "requested_at_utc": "2026-11-03T23:23:19.121425+00:00",
+    "http_status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Date": "Tue, 03 Nov 2026 23:23:19 GMT",
+      "Last-Modified": null,
+      "ETag": null,
+      "Retry-After": null
+    },
+    "status": "HTTP_OK_CONTENT_UNCHECKED",
+    "received_at_utc": "2026-11-03T23:23:20.336605+00:00",
+    "elapsed_seconds": 1.219,
+    "bytes_received": 358217,
+    "body_sha256": "0aa2cdabd08600a1c99dce0cdc2819c32bdb3b634fbdb33ffacaa8455f80810d",
+    "raw_body_file": "response.body",
+    "content_status": "NATIONAL_SENATE_SCOPE_OK",
+    "coverage_complete": true,
+    "expected_contests": 35,
+    "received_senate_contests": 35,
+    "states": [
+      "AK",
+      "AL",
+      "AR",
+      "CO",
+      "DE",
+      "FL",
+      "GA",
+      "IA",
+      "ID",
+      "IL",
+      "KS",
+      "KY",
+      "LA",
+      "MA",
+      "ME",
+      "MI",
+      "MN",
+      "MS",
+      "MT",
+      "NC",
+      "NE",
+      "NH",
+      "NJ",
+      "NM",
+      "OH",
+      "OK",
+      "OR",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "VA",
+      "WV",
+      "WY"
+    ],
+    "missing_states": [],
+    "unexpected_states": [],
+    "duplicate_states": [],
+    "issues": [],
+    "senate_seats_as_reported": 100,
+    "holdover_seats_as_reported": {
+      "rep": 31,
+      "dem": 32,
+      "ind": 2
+    },
+    "holdover_total": 65,
+    "holdover_caucus_as_reported": {
+      "ind": "dem"
+    },
+    "races_with_nonzero_votes": 2,
+    "races_with_vote_fields": 35,
+    "provider_called_races": 0,
+    "provider_calls_by_group": {},
+    "generated_at_as_reported": "2026-11-03T23:23:19.613Z",
+    "data_as_of_as_reported": "2026-11-03T23:21:25.227Z",
+    "last_successful_fetch_as_reported": "2026-11-03T23:21:25.227Z",
+    "refresh_as_reported": {
+      "mode": "live",
+      "everySeconds": 60,
+      "nextCheckAt": "2026-11-03T23:22:25.227Z"
+    },
+    "attribution_as_reported": {
+      "text": "Results from civicAPI, aggregated from each state's Secretary of State (or equivalent); race calls are civicAPI's own",
+      "url": "https://civicapi.org"
+    },
+    "source_test_flag": false,
+    "live_update_and_per_race_freshness_verified": false,
+    "races": [
+      {
+        "id": "senate:AK",
+        "state": "AK",
+        "special": false,
+        "source_id": "86916",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "219760",
+            "name": "Dan Sullivan",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219761",
+            "name": "Daniel J. Jr. Sullivan",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219758",
+            "name": "Gerald L. Heikes",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219759",
+            "name": "Mary Peltola",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T06:43:49.096Z"
+      },
+      {
+        "id": "senate:AL",
+        "state": "AL",
+        "special": false,
+        "source_id": "86907",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "219738",
+            "name": "Barry Moore",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219739",
+            "name": "Everett Wess",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:AR",
+        "state": "AR",
+        "special": false,
+        "source_id": "86949",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "219850",
+            "name": "Hallie Shoffner",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219852",
+            "name": "Jeff Wadlin",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "219851",
+            "name": "Tom Cotton",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:CO",
+        "state": "CO",
+        "special": false,
+        "source_id": "87022",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220033",
+            "name": "Adam Withrow",
+            "party": "Unity",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220032",
+            "name": "Blake Huber",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220030",
+            "name": "Bob Chew",
+            "party": "Forward",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220031",
+            "name": "Christopher Baum",
+            "party": "Approval Voting",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220034",
+            "name": "Donald Willoughby",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220027",
+            "name": "John Hickenlooper",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220026",
+            "name": "Mark Baisley",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220029",
+            "name": "Ryan Apelbaum",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220028",
+            "name": "Will Powers",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:DE",
+        "state": "DE",
+        "special": false,
+        "source_id": "87036",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220068",
+            "name": "Chris Coons",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220069",
+            "name": "Michael \"Dr. Mike\" Katz",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:FL",
+        "state": "FL",
+        "special": true,
+        "source_id": "87068",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220152",
+            "name": "Angie Nixon",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220151",
+            "name": "Ashley Moody",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220153",
+            "name": "Neil J. Gillespie",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:GA",
+        "state": "GA",
+        "special": false,
+        "source_id": "87087",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220200",
+            "name": "Jon Ossoff",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220201",
+            "name": "Mike Collins",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:IA",
+        "state": "IA",
+        "special": false,
+        "source_id": "87151",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220354",
+            "name": "Ashley Hinson",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220355",
+            "name": "Josh Turek",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220356",
+            "name": "Thomas Laehn",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "33039730",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:11:06.100Z"
+      },
+      {
+        "id": "senate:ID",
+        "state": "ID",
+        "special": false,
+        "source_id": "87103",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220234",
+            "name": "Jim Risch",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220235",
+            "name": "Matt Loesby",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220236",
+            "name": "Natalie M Fleming",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220237",
+            "name": "Todd Achilles",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-02T16:07:06.693Z"
+      },
+      {
+        "id": "senate:IL",
+        "state": "IL",
+        "special": false,
+        "source_id": "87129",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220300",
+            "name": "Don Tracy",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220299",
+            "name": "Juliana Stratton",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220301",
+            "name": "Whitfield Harrington Jr.",
+            "party": "American Center Party",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:KS",
+        "state": "KS",
+        "special": false,
+        "source_id": "87162",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220381",
+            "name": "Adam Hamilton",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220383",
+            "name": "David C Graham",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220382",
+            "name": "Roger Marshall",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:KY",
+        "state": "KY",
+        "special": false,
+        "source_id": "87174",
+        "total_votes": 8056,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220415",
+            "name": "Andy Barr",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 5588,
+            "pct": 69.36,
+            "winner": false
+          },
+          {
+            "id": "220416",
+            "name": "Charles Booker",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 2332,
+            "pct": 28.95,
+            "winner": false
+          },
+          {
+            "id": "220417",
+            "name": "Christopher Campbell",
+            "party": "Kentucky Party",
+            "group": "other",
+            "votes": 133,
+            "pct": 1.65,
+            "winner": false
+          },
+          {
+            "id": "37742336",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 3,
+            "pct": 0.04,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 1,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T23:20:20.499Z"
+      },
+      {
+        "id": "senate:LA",
+        "state": "LA",
+        "special": false,
+        "source_id": "87183",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220460",
+            "name": "Jamie Davis",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220461",
+            "name": "Julia Letlow",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:MA",
+        "state": "MA",
+        "special": false,
+        "source_id": "87275",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220758",
+            "name": "Edward J. Markey",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220760",
+            "name": "Joe Tache",
+            "party": "Socialism and Liberation",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220759",
+            "name": "John Deaton",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220761",
+            "name": "Shiva Ayyadurai",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:ME",
+        "state": "ME",
+        "special": false,
+        "source_id": "87188",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220470",
+            "name": "Susan Collins",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220471",
+            "name": "Troy Jackson",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "22495317",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T23:16:09.723Z"
+      },
+      {
+        "id": "senate:MI",
+        "state": "MI",
+        "special": false,
+        "source_id": "87214",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220564",
+            "name": "Abdul El-Sayed",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "39287799",
+            "name": "Craig Henley Johnson II",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "39287800",
+            "name": "Daniel Varney Tamba Pawa",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220568",
+            "name": "Douglas P. Marsh",
+            "party": "Green",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "39287798",
+            "name": "George Earnest Huffman",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220566",
+            "name": "Lydia Christensen",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220565",
+            "name": "Mike Rogers",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "39287797",
+            "name": "Robert Trevor-Blair Davis",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220567",
+            "name": "Tim Long",
+            "party": "U.S. Taxpayers",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220569",
+            "name": "Walter P. Kristy",
+            "party": "Natural Law",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "32855802",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T03:42:00.008Z"
+      },
+      {
+        "id": "senate:MN",
+        "state": "MN",
+        "special": false,
+        "source_id": "87229",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220624",
+            "name": "Marisa Simonetti",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220622",
+            "name": "Michele Tafoya",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220621",
+            "name": "Peggy Flanagan",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220623",
+            "name": "Rebecca Whiting",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "999747",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:MS",
+        "state": "MS",
+        "special": false,
+        "source_id": "81004",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "205793",
+            "name": "Cindy Hyde-Smith",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "205792",
+            "name": "Scott Colom",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "205794",
+            "name": "Ty Pinkins",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:MT",
+        "state": "MT",
+        "special": false,
+        "source_id": "87247",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220681",
+            "name": "Alani Bankhead",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220680",
+            "name": "Kurt Alme",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220682",
+            "name": "Kyle Austin",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220683",
+            "name": "Seth Bodnar",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-02T16:07:06.693Z"
+      },
+      {
+        "id": "senate:NC",
+        "state": "NC",
+        "special": false,
+        "source_id": "87346",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220937",
+            "name": "Michael Dublin",
+            "party": "Green",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220935",
+            "name": "Michael Whatley",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220936",
+            "name": "Roy Cooper",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220938",
+            "name": "Shannon Bray",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:NE",
+        "state": "NE",
+        "special": false,
+        "source_id": "87254",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220705",
+            "name": "Chuck Conboy",
+            "party": "America First",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220706",
+            "name": "Dan Osborn",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220703",
+            "name": "Mike Marvin",
+            "party": "Legal Marijuana Now",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220702",
+            "name": "Pete Ricketts",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220704",
+            "name": "Robin Richards",
+            "party": "Nebraska Working People",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:NH",
+        "state": "NH",
+        "special": false,
+        "source_id": "87283",
+        "total_votes": 7,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220780",
+            "name": "John E. Sununu",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 5,
+            "pct": 71.43,
+            "winner": false
+          },
+          {
+            "id": "220778",
+            "name": "Chris Pappas",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 2,
+            "pct": 28.57,
+            "winner": false
+          },
+          {
+            "id": "220779",
+            "name": "Edmond Laplante",
+            "party": "Constitution",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T21:53:58.907Z"
+      },
+      {
+        "id": "senate:NJ",
+        "state": "NJ",
+        "special": false,
+        "source_id": "87302",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220829",
+            "name": "Cory Booker",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "22778838",
+            "name": "Joanne Kuniansky",
+            "party": "Socialist Workers",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220830",
+            "name": "Justin Murphy",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "22778839",
+            "name": "Veronica Fernandez",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "22778840",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:NM",
+        "state": "NM",
+        "special": false,
+        "source_id": "87288",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "220790",
+            "name": "Ben Ray Luján",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "220791",
+            "name": "Larry Marker",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:OH",
+        "state": "OH",
+        "special": true,
+        "source_id": "87527",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221405",
+            "name": "Anthony Holliman",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221407",
+            "name": "Greg Levy",
+            "party": "Other Party",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221406",
+            "name": "Jon Husted",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221403",
+            "name": "Sherrod Brown",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221404",
+            "name": "Stephen Faris",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221409",
+            "name": "Timothy Telymonde",
+            "party": "Write-In",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221408",
+            "name": "William B. Redpath",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:OK",
+        "state": "OK",
+        "special": false,
+        "source_id": "87526",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221402",
+            "name": "Curtis Stinnett",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221398",
+            "name": "Kevin Hern",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221399",
+            "name": "N'Kiyla Jasmine Thomas",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221401",
+            "name": "Ron Meinhardt",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221400",
+            "name": "Sevier White",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:OR",
+        "state": "OR",
+        "special": false,
+        "source_id": "87374",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "2670895",
+            "name": "Chris Henry",
+            "party": "Progressive",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221012",
+            "name": "David Brock Smith",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "2670894",
+            "name": "Gary Lyndon Dye",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221011",
+            "name": "Jeff Merkley",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "39442240",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T04:42:35.365Z"
+      },
+      {
+        "id": "senate:RI",
+        "state": "RI",
+        "special": false,
+        "source_id": "87396",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221057",
+            "name": "John F. Reed",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221059",
+            "name": "Michael Bahry",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221058",
+            "name": "Raymond T. McKay",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "22607972",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:SC",
+        "state": "SC",
+        "special": false,
+        "source_id": "87409",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221090",
+            "name": "Annie Andrews",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221091",
+            "name": "Darline Graham",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221093",
+            "name": "Kasie Whitener",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221092",
+            "name": "Mark Hackett",
+            "party": "Constitution",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "21769697",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:SD",
+        "state": "SD",
+        "special": false,
+        "source_id": "87446",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221169",
+            "name": "Brian Bengs",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221168",
+            "name": "Mike Rounds",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:TN",
+        "state": "TN",
+        "special": false,
+        "source_id": "87475",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "23160933",
+            "name": "Andrew Gerena",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221252",
+            "name": "Bill Hagerty",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160939",
+            "name": "Catherine Barcel \"Barcy\" Whitson",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160938",
+            "name": "David Sutman, Jr.",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160936",
+            "name": "James William Macon III",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160934",
+            "name": "Jeremy Dean Hearn",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221253",
+            "name": "Marquita Bradshaw",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160935",
+            "name": "Robert Jones",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160932",
+            "name": "Tharon Chandler",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "23160937",
+            "name": "Yoshi D. Matthews",
+            "party": "Independent",
+            "group": "ind",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:TX",
+        "state": "TX",
+        "special": false,
+        "source_id": "87438",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221153",
+            "name": "James Talarico",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221152",
+            "name": "Ken Paxton",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "1175698",
+            "name": "Ted Brown",
+            "party": "Libertarian",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      },
+      {
+        "id": "senate:VA",
+        "state": "VA",
+        "special": false,
+        "source_id": "87472",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221246",
+            "name": "Bert Mizusawa",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221245",
+            "name": "Mark Warner",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "999764",
+            "name": "Write-in",
+            "party": "Nonpartisan",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:WV",
+        "state": "WV",
+        "special": false,
+        "source_id": "87477",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221257",
+            "name": "Rachel Fetty Anderson",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "16122653",
+            "name": "S. Marshall Wilson",
+            "party": "Constitution",
+            "group": "other",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221256",
+            "name": "Shelley Moore Capito",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-11-03T01:41:09.947Z"
+      },
+      {
+        "id": "senate:WY",
+        "state": "WY",
+        "special": false,
+        "source_id": "87496",
+        "total_votes": 0,
+        "candidate_votes_available": true,
+        "candidates": [
+          {
+            "id": "221290",
+            "name": "Harriet Hageman",
+            "party": "Republican",
+            "group": "rep",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          },
+          {
+            "id": "221291",
+            "name": "James W. Byrd",
+            "party": "Democratic",
+            "group": "dem",
+            "votes": 0,
+            "pct": 0,
+            "winner": false
+          }
+        ],
+        "reporting_pct_as_reported": 0,
+        "call": null,
+        "updated_at_as_reported": "2026-10-31T12:11:16.408Z"
+      }
+    ]
+  },
+  "notes": [
+    "sitmap.live가 civicAPI 자료를 재제공하는 비정부 공개 피드입니다.",
+    "전국 35경선의 구성 확인과 35경선 모두의 실제 개표 갱신 확인은 다릅니다.",
+    "0표인 경선도 누락하지 않으며 선두를 당선자로 취급하지 않습니다.",
+    "비선거 65석과 이번 선거 35석을 구분합니다.",
+    "당선 판정은 제공처의 판정이며 선관위의 법적 인증과 구분합니다.",
+    "전국 통합 시각은 모든 경선의 최신성을 보장하지 않습니다.",
+    "이 스크립트는 자료원 1회 조회만 하며 주문·뉴스·LLM을 호출하지 않습니다."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "model",
+    "horizon_minutes",
+    "economic_plausibility",
+    "transmission_direction",
+    "hypotheses",
+    "horizon_assessment",
+    "main_uncertainties",
+    "semantic_decision",
+    "reason"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string",
+      "const": "qwen3:8b-q4_K_M"
+    },
+    "horizon_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+    },
+    "economic_plausibility": {
+      "enum": [
+        "POSSIBLE",
+        "IMPLAUSIBLE",
+        "UNCERTAIN"
+      ]
+    },
+    "transmission_direction": {
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "AMBIGUOUS",
+        "NONE_IDENTIFIED"
+      ]
+    },
+    "hypotheses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "H_PLUS",
+        "H_MINUS",
+        "H_ZERO"
+      ],
+      "properties": {
+        "H_PLUS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment",
+            "reason"
+          ],
+          "properties": {
+            "assessment": {
+              "enum": [
+                "POSSIBLE",
+                "UNSUPPORTED",
+                "CONTRADICTED"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 240
+            }
+          }
+        },
+        "H_MINUS": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment",
+            "reason"
+          ],
+          "properties": {
+            "assessment": {
+              "enum": [
+                "POSSIBLE",
+                "UNSUPPORTED",
+                "CONTRADICTED"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 240
+            }
+          }
+        },
+        "H_ZERO": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment",
+            "reason"
+          ],
+          "properties": {
+            "assessment": {
+              "enum": [
+                "NOT_REJECTED"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 240
+            }
+          }
+        }
+      }
+    },
+    "horizon_assessment": {
+      "enum": [
+        "COMPATIBLE",
+        "INCOMPATIBLE",
+        "NOT_ESTABLISHED"
+      ]
+    },
+    "main_uncertainties": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 180
+      }
+    },
+    "semantic_decision": {
+      "enum": [
+        "ALLOW",
+        "VETO",
+        "ABSTAIN"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 350
+    }
+  }
+}

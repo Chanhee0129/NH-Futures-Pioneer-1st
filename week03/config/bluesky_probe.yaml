@@ -1,0 +1,12 @@
+# Fixed feasibility settings. No NH/LLM connection and no automatic evidence export.
+endpoint: wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents
+duration_seconds: 600
+max_reconnects: 2
+max_events_per_stream: 100000
+max_private_samples_per_stream: 20
+ping_interval_seconds: 20
+ping_timeout_seconds: 10
+rules_version: peco-news-diagnostic-v1
+public_output_policy: anonymized_metadata_no_text_no_general_user_identifiers
+private_output_root: week03/runtime
+data_type: REAL_OBSERVATION

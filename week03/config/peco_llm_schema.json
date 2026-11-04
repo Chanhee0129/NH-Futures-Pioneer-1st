@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["signal_id", "decision", "hypothesis_assessment", "mechanism", "supporting_evidence_ids", "contradicting_evidence_ids", "counter_hypothesis", "unverified_assumptions", "horizon_assessment"],
+  "properties": {
+    "signal_id": {"type": "string"},
+    "decision": {"enum": ["ALLOW", "VETO", "ABSTAIN"]},
+    "hypothesis_assessment": {"enum": ["SUPPORTS", "CONTRADICTS", "INSUFFICIENT"]},
+    "mechanism": {"type": "string", "minLength": 10, "maxLength": 1500},
+    "supporting_evidence_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "contradicting_evidence_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "counter_hypothesis": {"type": "string", "minLength": 10, "maxLength": 1000},
+    "unverified_assumptions": {"type": "array", "items": {"type": "string"}},
+    "horizon_assessment": {"enum": ["SUPPORTED", "UNVERIFIED"]}
+  }
+}

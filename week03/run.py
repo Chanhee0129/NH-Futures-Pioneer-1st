@@ -1,7 +1,8 @@
 """정치 기대 기반 MCL 실험. 이 파일 하나와 파이썬 표준 라이브러리만 필요하다.
 
 기본 모드는 공개 확률 수집이다. --mode demo에서만 NH 해외 모의 주문을 낸다.
-실전 서버, LLM, CLOB/과거 자료, VPN/프록시 설정은 사용하지 않는다.
+실전 서버, CLOB/과거 자료, VPN/프록시 설정은 사용하지 않는다.
+선택적 llm_shadow.py는 기록을 읽는 별도 프로세스이며 주문 권한이 없다.
 모든 명령어 시각은 한국시간이며 프로그램·컴퓨터가 켜져 있어야 동작한다.
 """
 from __future__ import annotations
@@ -480,9 +481,11 @@ class Journal:
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
         self.secrets = secrets
+        self.session_id = None
 
     def event(self, event, **fields):
-        row = safe({"at": now_utc().isoformat(), "event": event, **fields}, self.secrets)
+        row = safe({"at": now_utc().isoformat(), "event": event,
+                    "session_id": self.session_id, **fields}, self.secrets)
         with (self.directory / "events.jsonl").open("a", encoding="utf-8", newline="\n") as stream:
             stream.write(serial(row) + "\n")
 
@@ -577,7 +580,20 @@ def fetch_probability():
         if market.get("active") is not True or market.get("closed") is not False or market.get("acceptingOrders") is not True:
             return {"ok": False, "status": "MARKET_NOT_ACTIVE", "permanent": True,
                     "received_at": received.isoformat(), "display_probability": p}
+        # Public outcome identifiers are not API credentials. Extra metadata is
+        # for the read-only semantic observer, never a new trading condition.
+        assets = market.get("clobTokenIds", [])
+        if isinstance(assets, str):
+            try:
+                assets = json.loads(assets)
+            except ValueError:
+                assets = []
+        definition = {"market_id": MARKET_ID, "question": question,
+                      "resolution_criteria": str(market.get("description") or ""),
+                      "outcome_label": "Yes",
+                      "outcome_asset_id": str(assets[labels.index("Yes")]) if isinstance(assets, list) and len(assets) == 2 else None}
         return {"ok": True, "status": "GAMMA_DISPLAY_ONLY", "market_id": MARKET_ID,
+                "market_definition": definition, "definition_hash": digest(definition),
                 "question": question, "p": p, "best_bid": market.get("bestBid"), "best_ask": market.get("bestAsk"),
                 "metadata_updated_at": market.get("updatedAt"), "sent_at": sent.isoformat(),
                 "received_at": received.isoformat(), "source_price_freshness_verified": False}
@@ -609,6 +625,8 @@ class PoliticalSignal:
         self.state.setdefault("reference_required_after", None)
         self.state.setdefault("reference_not_before", None)
         self.state.setdefault("reference_generation", 0)
+        # 원천 가격 시각은 수신 시각과 다르다. 누락값도 미검증으로 보존한다.
+        self.state.setdefault("source_price_freshness_verified", False)
 
     def await_reference(self, after, reason="trade_closed"):
         """실제 청산 체결·잔고 0 확인 뒤 호출한다. 보유 중 기준은 변경하지 않는다."""
@@ -616,9 +634,11 @@ class PoliticalSignal:
         self.state.update(reference=None, reference_at=None, reference_required_after=after,
                           reference_not_before=after, reference_reset_reason=reason,
                           candidate=None, armed=False, last=None, last_ok_at=None, last_error=None)
+        self.state["source_price_freshness_verified"] = False
 
     def failure(self, status):
         self.state.update(candidate=None, armed=False, last_error=status)
+        self.state["source_price_freshness_verified"] = False
 
     def observe(self, row):
         at = as_time(row["received_at"])
@@ -642,6 +662,8 @@ class PoliticalSignal:
         if previous and (at - as_time(previous)).total_seconds() > c["pm_interval"] * 1.75 + 15:
             self.failure("observation_gap")
         s.update(last=p, last_ok_at=at.isoformat(), last_error=None)
+        # A recent HTTP receipt / Gamma updatedAt is NOT a source-price timestamp.
+        s["source_price_freshness_verified"] = row.get("source_price_freshness_verified") is True
         if s["reference"] is None:
             s.update(reference=p, reference_at=at.isoformat(), armed=True, candidate=None,
                      reference_required_after=None, reference_generation=s["reference_generation"] + 1)
@@ -666,6 +688,7 @@ class PoliticalSignal:
             s["candidate"] = {"id": str(s["sequence"]), "side": direction, "count": 1,
                               "created_at": at.isoformat(), "last_observed_at": at.isoformat(), "p": p,
                               "reference": s["reference"], "reference_generation": s["reference_generation"]}
+            s["candidate"]["source_price_freshness_verified"] = s["source_price_freshness_verified"]
             s["armed"] = False
 
     def decision(self, at):
@@ -681,6 +704,22 @@ class PoliticalSignal:
 
     def consume(self):
         self.state["candidate"] = None
+
+
+def political_entry_blockers(signal):
+    """Gamma 모의 실험 허용과 원천 가격 검증 필수 정책을 구분한다."""
+    policy = signal.config.get("execution_gate_policy", "source_price_verified_v1")
+    if policy == "gamma_display_demo_v1":
+        # 이 실행기의 자료원은 검증된 시장의 Gamma 표시 확률이다.
+        # 사용을 허용해도 원천 가격 신선도 상태를 True로 바꾸지 않는다.
+        return []
+    if policy != "source_price_verified_v1":
+        return ["POLITICAL_ENTRY_POLICY_INVALID"]
+    candidate = signal.state.get("candidate") or {}
+    if (signal.state.get("source_price_freshness_verified") is not True
+            or candidate.get("source_price_freshness_verified") is not True):
+        return ["POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED"]
+    return []
 
 
 class Executor:
@@ -738,7 +777,8 @@ class Executor:
                 fill["price_source"] = "NOT_VERIFIED_REVISION"
                 self.state["halt_reason"] = "broker_fill_price_changed_flatten_only"
             if leg.get("status") != "FILLED":
-                self.journal.event("fill_confirmed", purpose=leg["purpose"], **fill)
+                self.journal.event("fill_confirmed", purpose=leg["purpose"],
+                                   trade_id=trade["id"], signal_id=trade["signal"]["id"], **fill)
             leg.update(status="FILLED", fill=fill)
         elif (nh_quantity(row.get("occurs1_exec_qty")) == 0
               and nh_quantity(row.get("occurs1_ord_rem_qty")) == 0
@@ -779,7 +819,7 @@ class Executor:
                 self.state["trades"].append(trade)
                 self.state["active"] = None
                 self.state["last_exit_at"] = snap["at"]
-                self.journal.event("entry_not_filled", completion=trade["completion"])
+                self.journal.event("entry_not_filled", completion=trade["completion"], trade=trade)
             elif pos["gross"] and not entry.get("fill"):
                 raise BrokerError("position_seen_fill_not_yet_confirmed")
         self.snapshot = snap
@@ -820,7 +860,8 @@ class Executor:
                "status": "INTENT", "broker_id": None}
         trade["legs"][purpose] = leg
         self.store.save()  # 반드시 주문 전 영속 기록. 중단되면 UNKNOWN으로 복구한다.
-        self.journal.event("order_intent", purpose=purpose, side=side, signal_id=trade["signal"]["id"])
+        self.journal.event("order_intent", trade_id=trade["id"], purpose=purpose, side=side,
+                           signal_id=trade["signal"]["id"], submitted_at=leg["submitted_at"], quantity=1)
         try:
             leg["broker_id"] = self.client.send_order(side)
             leg["status"] = "ACKNOWLEDGED"
@@ -829,10 +870,15 @@ class Executor:
         except Exception:
             leg.update(status="UNKNOWN", error="주문 결과 불명: 자동 재전송하지 않음")
         self.store.save()
-        self.journal.event("order_result", **leg)
+        self.journal.event("order_result", trade_id=trade["id"], signal_id=trade["signal"]["id"], **leg)
         print(f"{'진입' if purpose == 'entry' else '청산'} 주문: {leg['status']}, 번호={leg['broker_id']}", flush=True)
 
     def enter(self, candidate, signal):
+        blockers = political_entry_blockers(signal)
+        if blockers:
+            self.journal.event("entry_assessment", blockers=blockers, candidate=candidate,
+                               source_price_freshness_verified=False, order_submitted=False)
+            return False
         snap = self.refresh()
         if self.state.get("active") or self.state.get("halt_reason"):
             return False
@@ -883,7 +929,7 @@ class Executor:
         if quote:
             checks.extend([(quote["bid_qty"] < 1 or quote["ask_qty"] < 1, "최우선 호가 잔량 부족"),
                            (quote["spread_ticks"] > c["max_spread_ticks"], "MCL 호가 차이 초과")])
-        return [label for blocked, label in checks if blocked]
+        return political_entry_blockers(signal) + [label for blocked, label in checks if blocked]
 
     def exit(self, reason):
         snap = self.refresh()
@@ -970,7 +1016,7 @@ def write_report(store, journal):
     data = store.data
     trades = [t for t in data["trades"] if t.get("session_id") == data["session"].get("id")]
     completed = [t for t in trades if t.get("completion") == "CLOSED"]
-    fields = ["id", "entry_day", "side", "completion", "entry_price", "exit_price", "exit_reason",
+    fields = ["id", "session_id", "signal_id", "entry_day", "side", "completion", "entry_price", "exit_price", "exit_reason",
               "completed_at", "gross_pnl_usd", "net_pnl_usd", "estimated_net_pnl_usd", "fees_verified"]
     path = journal.directory / "trades.csv"
     temporary = path.with_suffix(".pending")
@@ -979,11 +1025,13 @@ def write_report(store, journal):
         writer.writeheader()
         for t in trades:
             writer.writerow({**{k: t.get(k) for k in fields},
+                "signal_id": t.get("signal", {}).get("id"),
                 "entry_price": t["legs"].get("entry", {}).get("fill", {}).get("price"),
                 "exit_price": t["legs"].get("exit", {}).get("fill", {}).get("price")})
     os.replace(temporary, path)
     atomic_json(journal.directory / "summary.json", {
         "version": VERSION, "mode": data["mode"], "session": data["session"],
+        "execution_gate_policy": data.get("config", {}).get("execution_gate_policy", "source_price_verified_v1"),
         "political_signal": data["signal"], "completed_trades": len(completed),
         "active": data["active"], "halt_reason": data.get("halt_reason"),
         "last_broker_snapshot": data.get("last_broker_snapshot"),
@@ -1018,7 +1066,48 @@ def make_parser():
     parser.add_argument("--risk-interval", type=int, default=5, help="NH 위험 감시 간격 초")
     parser.add_argument("--recover-only", action="store_true", help="demo 기존 주문·잔고 복구와 청산만 수행")
     parser.add_argument("--preview", action="store_true", help="설정만 표시. 접속·키 입력·주문 없음")
+    parser.add_argument("--require-verified-political-price", action="store_true",
+                        help="원천 가격 신선도가 검증된 정치 확률만 진입에 사용. 기본은 Gamma 표시 확률을 모의 실험에 허용")
+    parser.add_argument("--llm-shadow", choices=("disabled", "file", "api", "mock"), default="disabled",
+                        help="별도 읽기 전용 LLM 관찰자. 기본 disabled; 주문에는 영향 없음")
+    parser.add_argument("--shadow-review", help="file 제공자의 사전 평가 JSON 경로")
+    parser.add_argument("--shadow-context", help="api/mock 제공자의 prepare로 만든 가설 문맥 JSON")
+    parser.add_argument("--shadow-timeout", type=float, default=20, help="LLM HTTP 제한 초, 별도 프로세스에서 적용")
     return parser
+
+
+def start_shadow(args, journal, session):
+    """Best-effort observer launch. Never wait for or read an LLM decision."""
+    if args.llm_shadow == "disabled":
+        return
+    try:
+        import subprocess
+        import sys
+        script = Path(__file__).with_name("llm_shadow.py")
+        if not script.is_file():
+            raise FileNotFoundError("llm_shadow.py")
+        command = [sys.executable, str(script), "watch", "--directory", str(journal.directory),
+                   "--provider", args.llm_shadow, "--timeout", str(args.shadow_timeout),
+                   "--until", (max(now_utc(), as_time(session["end"])) + timedelta(minutes=3)).isoformat()]
+        for flag, value in (("--review", args.shadow_review), ("--context", args.shadow_context)):
+            if value:
+                command.extend([flag, str(Path(value).resolve())])
+        # Do not give the observer NH credentials, even through its environment.
+        env = {k: v for k, v in os.environ.items() if not re.search(r"NH_|APP_KEY|APP_SECRET", k, re.I)}
+        env["PYTHONIOENCODING"] = "utf-8"
+        with (journal.directory / "shadow_process.log").open("ab") as log:
+            child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                     env=env, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+        journal.event("shadow_observer_started", pid=child.pid, provider=args.llm_shadow,
+                      shadow_code_sha256=hashlib.sha256(script.read_bytes()).hexdigest(),
+                      order_authority=False)
+    except Exception as exc:
+        # Optional observer failure must not prevent broker recovery/flattening.
+        print("LLM Shadow 시작 실패 (주문 경로와 독립):", type(exc).__name__, flush=True)
+        try:
+            journal.event("shadow_observer_unavailable", reason=type(exc).__name__, order_authority=False)
+        except Exception:
+            pass
 
 
 def configuration(args):
@@ -1055,6 +1144,7 @@ def configuration(args):
         "daily_loss_usd": args.daily_loss_usd, "commission_per_side": args.commission_per_side,
         "max_spread_ticks": args.max_spread_ticks, "risk_interval": args.risk_interval,
         "market_id": MARKET_ID, "symbol": NH_SYMBOL, "quantity": 1,
+        "execution_gate_policy": "source_price_verified_v1" if args.require_verified_political_price else "gamma_display_demo_v1",
         "signal_policy": "post_close_reference_immediate_v2",
         "hypothesis": "H+: 민주당 상원 장악 기대 상승=매수, 하락=매도; 인과·수익성 미검증"}
     session = {"id": uuid.uuid4().hex[:12], "date": day.isoformat(), "start_spec": args.start, "end_spec": args.end,
@@ -1186,6 +1276,7 @@ def run_session(args, config, session):
         recovery = recovery or bool(store.data.get("active"))
         config, session = store.data["config"], store.data["session"]
         journal = Journal(store.data["result_directory"], [key, secret])
+        journal.session_id = session["id"]
         if client:
             client.audit = journal.event
         signal = PoliticalSignal(config, store.data["signal"])
@@ -1195,7 +1286,11 @@ def run_session(args, config, session):
                     "threshold_status": "INITIAL_UNVALIDATED", "source": "GAMMA_DISPLAY_ONLY",
                     "rules": "첫 임계 관측에 진입; 실제 청산 후 새 요청 확률로 기준 재설정; 보유 중 기준 고정; 첫 도달부터 TTL"})
         journal.event("process_start", recovery_only=recovery, state_path=str(state_path))
+        start_shadow(args, journal, session)
         print("실행 모드:", args.mode, "종목:", NH_SYMBOL, "수량: 1계약", flush=True)
+        print("정치 확률 정책:", "Gamma 표시 확률 사용, 원천 가격 시각은 미검증"
+              if config.get("execution_gate_policy") == "gamma_display_demo_v1"
+              else "원천 가격 신선도 검증 필수", flush=True)
         print("운영:", as_time(session["start"]).astimezone(KST), "~", as_time(session["end"]).astimezone(KST), flush=True)
         print("결과:", journal.directory, "\nCtrl+C: 신규 진입 중단 후 보유분 청산 시도", flush=True)
         if recovery:
@@ -1204,6 +1299,7 @@ def run_session(args, config, session):
         worker = None
         stopping, clean, last_heartbeat, next_risk = recovery, False, 0.0, 0.0
         last_blockers = None
+        last_source_assessment = None
         deadline = now_utc() + timedelta(seconds=120) if recovery else as_time(session["end"])
         contract_verified = recovery or client is None
         while now_utc() < as_time(session["start"]) and not stopping:
@@ -1248,6 +1344,16 @@ def run_session(args, config, session):
                                       reference_required_after=signal.state.get("reference_required_after"),
                                       reference_generation=signal.state.get("reference_generation"),
                                       error=signal.state["last_error"])
+                        # Also expose the automatic-entry blocker in collect mode,
+                        # without constructing/authenticating a broker or consuming S1.
+                        candidate = signal.state.get("candidate")
+                        if candidate and political_entry_blockers(signal):
+                            assessment = (candidate["id"], candidate["created_at"], candidate["side"])
+                            if assessment != last_source_assessment:
+                                journal.event("entry_assessment", candidate=candidate,
+                                              blockers=political_entry_blockers(signal),
+                                              source_price_freshness_verified=False, order_submitted=False)
+                                last_source_assessment = assessment
                         journal.csv("probabilities.csv", ["received_at", "status", "p", "best_bid", "best_ask", "metadata_updated_at"], row)
                         store.save()
                     if time.monotonic() >= next_risk:
@@ -1302,6 +1408,11 @@ def run_session(args, config, session):
                         active = store.data.get("active")
                         print(f"[{now_utc().astimezone(KST):%m-%d %H:%M:%S}] 대기/감시 중, 보유거래={'있음' if active else '없음'}", flush=True)
                         write_report(store, journal)
+                    # A read-only collector can reach its deadline between risk
+                    # ticks. It has no broker exposure to reconcile at that time.
+                    if stopping and executor is None and not store.data.get("active"):
+                        clean = True
+                        break
                     if at >= deadline:
                         break
                     if stopping and not nh_session_open(at) and store.data.get("active"):

@@ -59,3 +59,11 @@ Desktop.ini
 
 # PECO private execution state, caches and test temporary directories
 /week03/runtime/
+/week03/results/**/shadow_writer.lock
+/week03/results/peco_llm_*/**/collector.lock
+/week03/results/peco_llm_*/**/*.sqlite
+/week03/results/peco_gate_*/**/*.sqlite
+/week03/results/peco_gate_*/**/collector.lock
+/week03/results/peco_gate_*/**/runtime/
+/week03/results/peco_semantic_*/**/collector.lock
+/week03/results/peco_semantic_*/**/*.sqlite

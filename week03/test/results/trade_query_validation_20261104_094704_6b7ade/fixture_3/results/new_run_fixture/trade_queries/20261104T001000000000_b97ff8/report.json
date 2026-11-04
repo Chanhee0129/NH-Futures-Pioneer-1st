@@ -1,0 +1,215 @@
+{
+  "queried_at": "2026-11-04T00:10:00+00:00",
+  "candidate_key": "be1de11ff098d51a0373ca25",
+  "trade_id": "trade_fixture_001",
+  "link": {
+    "trade_id": "trade_fixture_001",
+    "session_id": "query_fixture_session",
+    "candidate_key": "be1de11ff098d51a0373ca25",
+    "s1_signal": {
+      "id": "1",
+      "side": 1,
+      "reference": 0.7,
+      "p": 0.71,
+      "created_at": "2026-11-04T00:00:00+00:00",
+      "reference_generation": 1,
+      "source_price_freshness_verified": false
+    },
+    "llm_policy": "shadow",
+    "original_llm": {
+      "candidate": {
+        "created_at": "2026-11-04T00:00:00+00:00",
+        "id": "1",
+        "p": 0.71,
+        "reference": 0.7,
+        "reference_generation": 1,
+        "side": 1,
+        "source_price_freshness_verified": false
+      },
+      "captured_at": "2026-11-04T00:00:00+00:00",
+      "completed_at": "2026-11-04T00:00:05+00:00",
+      "decision": {
+        "economic_plausibility": "POSSIBLE",
+        "horizon_assessment": "COMPATIBLE",
+        "horizon_minutes": 60,
+        "hypotheses": {
+          "H_MINUS": {
+            "assessment": "POSSIBLE",
+            "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+          },
+          "H_PLUS": {
+            "assessment": "POSSIBLE",
+            "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+          },
+          "H_ZERO": {
+            "assessment": "NOT_REJECTED",
+            "reason": "모의 검증을 위한 조건부 경제 경로 설명입니다."
+          }
+        },
+        "main_uncertainties": [
+          "모의 시험의 확인되지 않은 변수입니다.",
+          "모의 시험의 확인되지 않은 변수입니다.",
+          "모의 시험의 확인되지 않은 변수입니다.",
+          "모의 시험의 확인되지 않은 변수입니다.",
+          "모의 시험의 확인되지 않은 변수입니다."
+        ],
+        "model": "qwen3:8b-q4_K_M",
+        "reason": "새 개표 자료를 반영해도 기존 상승 경로가 상대적으로 우세하다는 모의 판단입니다.",
+        "relationship_id": "be1de11ff098d51a0373ca25",
+        "semantic_decision": "ALLOW",
+        "transmission_direction": "POSITIVE"
+      },
+      "input_sha256": "18f28d61e3510b5ac3e98d05a2e733c9f3ae0671ee7a158298ada157b6b0c8cc",
+      "key": "be1de11ff098d51a0373ca25",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "payload": {
+        "election": {
+          "changed_race_count": 0,
+          "changes": [],
+          "content_sha256": "79e39b69a7c7753a2f5fcd51c81bf5779d583e30539cbb43ced35f8eb88569fa",
+          "counts": {
+            "holdover_by_group_as_reported": {
+              "dem": 32,
+              "ind": 2,
+              "rep": 31
+            },
+            "holdover_caucus_as_reported": null,
+            "holdover_total": 65,
+            "leading_not_called_by_group": {},
+            "provider_called_by_group": {},
+            "race_count": 35,
+            "senate_total": 100,
+            "state_counts": {
+              "UNREPORTED": 35
+            }
+          },
+          "freshness_scope": "recent relay fetch only; each race/official source freshness unverified",
+          "has_comparable_previous_snapshot": false,
+          "independent_source_count": 1,
+          "initial_active_sample": [],
+          "initial_active_sample_omitted": 0,
+          "local_age_seconds": 0.0,
+          "max_age_seconds": 300,
+          "omitted_changed_races": 0,
+          "original_authority_freshness_verified": false,
+          "original_authority_published_at": null,
+          "received_at": "2026-11-04T00:00:00+00:00",
+          "relay_age_seconds": 0.0,
+          "relay_data_as_of": "2026-11-04T00:00:00+00:00",
+          "relay_fetched_at": null,
+          "relay_generated_at": "2026-11-04T00:00:00+00:00",
+          "relay_last_successful_fetch": null,
+          "source_chain": "civicAPI -> sitmap.live",
+          "unchanged_payload_does_not_imply_fetch_failure": true,
+          "usable": true,
+          "vote_share_is_win_probability": false
+        },
+        "horizon_minutes": 60,
+        "input_captured_at": "2026-11-04T00:00:00+00:00",
+        "leader_change": "INCREASE",
+        "oil": {
+          "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+          "symbol": "MCLZ26"
+        },
+        "political": {
+          "current": 0.71,
+          "delta_pp": 1.0,
+          "market_id": "562793",
+          "metric": "Polymarket Democratic Senate control display probability",
+          "observed_at": "2026-11-04T00:00:00+00:00",
+          "reference": 0.7,
+          "source_price_freshness_verified": false
+        },
+        "proposed_side": "LONG",
+        "relationship_id": "be1de11ff098d51a0373ca25",
+        "synthetic_test": false
+      },
+      "policy": "shadow",
+      "prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+      "raw_text": "{\"relationship_id\": \"be1de11ff098d51a0373ca25\", \"model\": \"qwen3:8b-q4_K_M\", \"horizon_minutes\": 60, \"economic_plausibility\": \"POSSIBLE\", \"transmission_direction\": \"POSITIVE\", \"hypotheses\": {\"H_PLUS\": {\"assessment\": \"POSSIBLE\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}, \"H_MINUS\": {\"assessment\": \"POSSIBLE\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}, \"H_ZERO\": {\"assessment\": \"NOT_REJECTED\", \"reason\": \"모의 검증을 위한 조건부 경제 경로 설명입니다.\"}}, \"horizon_assessment\": \"COMPATIBLE\", \"main_uncertainties\": [\"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\", \"모의 시험의 확인되지 않은 변수입니다.\"], \"semantic_decision\": \"ALLOW\", \"reason\": \"새 개표 자료를 반영해도 기존 상승 경로가 상대적으로 우세하다는 모의 판단입니다.\"}",
+      "runtime": {
+        "options": {
+          "num_ctx": 16384,
+          "num_predict": 1536,
+          "seed": 7,
+          "temperature": 0
+        },
+        "think": false
+      },
+      "schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+      "started_at": "2026-11-04T00:00:00+00:00",
+      "status": "OK",
+      "link_integrity": "VERIFIED"
+    },
+    "order_submitted_at": "2026-11-04T00:00:06+00:00",
+    "decision_timing": "BEFORE_ORDER",
+    "entry_route": "S1_RULE",
+    "llm_approved_entry": false,
+    "llm_allowed_order": false,
+    "actual_entry_confirmed": true,
+    "execution": {
+      "state": "OPEN",
+      "state_label": "보유",
+      "entered": true,
+      "entry": {
+        "status": "FILLED",
+        "order_id": "1001",
+        "order_quantity": 1,
+        "submitted_at": "2026-11-04T00:00:06+00:00",
+        "transmission": "ACKNOWLEDGED",
+        "filled_quantity": 1,
+        "remaining_order_quantity": null,
+        "average_fill_price": 100.0,
+        "fill_time": "2026-11-04T00:00:08+00:00",
+        "evidence_at": "2026-11-04T00:00:09+00:00",
+        "evidence_source": "confirmed_fill_record",
+        "issues": []
+      },
+      "exit": null,
+      "position_quantity": 1,
+      "evidence_at": "2026-11-04T00:00:09+00:00",
+      "issues": [],
+      "pnl": {
+        "kind": "EVALUATION",
+        "gross_usd": 10.0,
+        "net_usd": null,
+        "fees_usd": null,
+        "valuation_at": "2026-11-04T00:09:59+00:00",
+        "reason": "확인된 잔여 수량의 호가 기준 평가손익, 수수료 미포함",
+        "quote_received_at": "2026-11-04T00:09:59+00:00"
+      }
+    },
+    "entry_leg": {
+      "purpose": "entry",
+      "side": 1,
+      "quantity": 1,
+      "submitted_at": "2026-11-04T00:00:06+00:00",
+      "status": "FILLED",
+      "broker_id": "1001",
+      "fill": {
+        "quantity": 1,
+        "price": 100.0,
+        "time": "2026-11-04T00:00:08+00:00",
+        "received_at": "2026-11-04T00:00:09+00:00"
+      }
+    },
+    "exit_leg": null,
+    "linked_at": "2026-11-04T00:10:00+00:00"
+  },
+  "progress": {
+    "status": "NO_NEW_OBSERVATION",
+    "label": "새 관측 없음",
+    "reason": "직전 확인과 개표 내용이 같거나 더 늦게 수신한 자료가 없음",
+    "orders_generated": 0,
+    "reevaluation": null,
+    "observed_content_sha256": "79e39b69a7c7753a2f5fcd51c81bf5779d583e30539cbb43ced35f8eb88569fa",
+    "original_window_start": "2026-11-04T00:00:00+00:00",
+    "original_window_end": "2026-11-04T01:00:00+00:00",
+    "original_horizon_minutes": 60
+  },
+  "orders_generated": 0,
+  "state_status": "RUNNING",
+  "last_event_at": "2026-11-04T00:09:59+00:00",
+  "warnings": [],
+  "authority": "READ_ONLY_NO_BROKER_CLIENT"
+}

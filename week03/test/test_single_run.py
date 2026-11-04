@@ -31,7 +31,8 @@ def settings():
 def observation(p, minutes):
     received = AT + timedelta(minutes=minutes)
     return {"p": p, "sent_at": (received - timedelta(seconds=1)).isoformat(),
-            "received_at": received.isoformat()}
+            "received_at": received.isoformat(),
+            "source_price_freshness_verified": True}  # Offline verified-feed fixture, NOT Gamma.
 
 
 def order_row(oid="11", side=1, price="100.00", received=AT, executed=None):
@@ -310,6 +311,16 @@ class ScheduleAndStateTests(unittest.TestCase):
         self.assertEqual(config["max_entries"], 0)
         self.assertEqual(config["daily_loss_usd"], 0)
 
+    def test_gamma_display_policy_is_default_and_verified_source_is_opt_in(self):
+        config, _ = settings()
+        self.assertEqual(config["execution_gate_policy"], "gamma_display_demo_v1")
+        args = run.make_parser().parse_args([
+            "--mode", "demo", "--date", "2026-11-04", "--start", "09:00", "--end", "23:30",
+            "--require-verified-political-price"])
+        with patch.object(run, "now_utc", return_value=AT):
+            strict, _ = run.configuration(args)
+        self.assertEqual(strict["execution_gate_policy"], "source_price_verified_v1")
+
     def test_stop_and_take_defaults_are_twenty_ticks(self):
         config, _ = settings()
         self.assertEqual(config["stop_ticks"], 20)
@@ -450,12 +461,71 @@ class ExecutionTests(unittest.TestCase):
         signal.observe(observation(.735, 20))
         return signal
 
+    def gamma_signal(self):
+        signal = run.PoliticalSignal(self.config)
+        for probability, minutes in ((.70, 15), (.73, 20)):
+            row = observation(probability, minutes)
+            row.update(status="GAMMA_DISPLAY_ONLY", source_price_freshness_verified=False)
+            signal.observe(row)
+        return signal
+
+    def test_default_gamma_policy_submits_fake_order_without_claiming_verified_price(self):
+        signal = self.gamma_signal()
+        self.store.data["signal"] = signal.state
+        self.client.snapshot.return_value = {
+            "at": self.clock.isoformat(), "orders": [], "pending": [],
+            "position": {"net": 0, "gross": 0, "closable": 0},
+            "deposit": {"cur_cd": "USD", "fee": "0", "etc_fee": "0",
+                        "cls_pl_amt": "0", "dps_aset_amt": "100000"}}
+        self.client.orderable.return_value = True
+        self.client.quote.return_value = self.quote(100, 100.02)
+        self.client.send_order.return_value = "11"
+        candidate = signal.decision(self.clock)
+        self.assertIsNotNone(candidate)
+        self.assertFalse(candidate["source_price_freshness_verified"])
+        with patch("sys.stdout", new=io.StringIO()):
+            self.assertTrue(self.executor.enter(candidate, signal))
+        self.client.send_order.assert_called_once_with(1)
+        self.assertFalse(signal.state["source_price_freshness_verified"])
+        saved = run.Store(self.store.path).data
+        self.assertFalse(saved["active"]["signal"]["source_price_freshness_verified"])
+        self.assertEqual(saved["active"]["legs"]["entry"]["status"], "ACKNOWLEDGED")
+
+    def test_explicit_verified_source_policy_blocks_gamma_before_broker_calls(self):
+        self.config["execution_gate_policy"] = "source_price_verified_v1"
+        signal = self.gamma_signal()
+        candidate = signal.decision(self.clock)
+        self.assertIsNotNone(candidate)
+        self.assertEqual(run.political_entry_blockers(signal), ["POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED"])
+        self.assertFalse(self.executor.enter(candidate, signal))
+        self.assertFalse(self.client.mock_calls)
+        self.assertIsNotNone(signal.decision(self.clock))
+
+    def test_explicit_verified_source_policy_accepts_verified_fixture(self):
+        self.config["execution_gate_policy"] = "source_price_verified_v1"
+        signal = self.ready_signal()
+        self.assertEqual(self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)), [])
+
+    def test_legacy_policy_does_not_implicitly_accept_unverified_price(self):
+        self.config.pop("execution_gate_policy", None)
+        signal = self.gamma_signal()
+        self.assertEqual(run.political_entry_blockers(signal), ["POLITICAL_SOURCE_PRICE_FRESHNESS_UNVERIFIED"])
+        self.assertFalse(self.executor.enter(signal.decision(self.clock), signal))
+        self.assertFalse(self.client.mock_calls)
+
+    def test_unknown_policy_blocks_even_verified_fixture(self):
+        self.config["execution_gate_policy"] = "unknown-policy"
+        signal = self.ready_signal()
+        self.assertTrue(run.political_entry_blockers(signal))
+        self.assertFalse(self.executor.enter(signal.decision(self.clock), signal))
+        self.assertFalse(self.client.mock_calls)
+
     def previous_large_loss(self):
         self.store.data["entries_by_day"]["2026-11-04"] = 100
         self.store.data["trades"] = [{"entry_day": "2026-11-04", "completion": "CLOSED",
                                       "fees_verified": False, "estimated_net_pnl_usd": -10000}]
 
-    def test_disabled_daily_limits_allow_fresh_signal_after_many_entries_and_large_loss(self):
+    def test_default_daily_limits_allow_fresh_signal_after_many_entries_and_large_loss(self):
         self.previous_large_loss()
         signal = self.ready_signal()
         self.assertIsNotNone(signal.decision(self.clock))
@@ -485,6 +555,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(self.executor.entry_blockers(self.clock, signal, self.quote(100, 100.02)), [])
 
     def test_disabled_daily_loss_does_not_flatten_but_per_trade_stop_still_does(self):
+        self.config.update(max_entries=0, daily_loss_usd=0)
         self.previous_large_loss()
         self.trade()
         self.executor.exit = Mock()

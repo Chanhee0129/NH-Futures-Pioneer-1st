@@ -1,0 +1,264 @@
+{
+  "key": "d617064e40390558391fd269",
+  "candidate": {
+    "count": 1,
+    "created_at": "2026-11-04T00:37:24.678700+00:00",
+    "id": "2",
+    "last_observed_at": "2026-11-04T00:37:24.678700+00:00",
+    "p": 0.83,
+    "reference": 0.81,
+    "reference_generation": 2,
+    "side": 1,
+    "source_price_freshness_verified": false
+  },
+  "payload": {
+    "election": {
+      "changed_race_count": 2,
+      "changes": [
+        {
+          "after": {
+            "called": {
+              "called_at": "2026-11-04T00:04:29.230Z",
+              "caller": "civicAPI",
+              "candidate": {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 60.31,
+                "votes": 105369,
+                "winner_flag": true
+              },
+              "is_government_certification": false
+            },
+            "id": "senate:VA",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 60.31,
+                "votes": 105369,
+                "winner_flag": true
+              }
+            ],
+            "state": "VA",
+            "state_status": "PROVIDER_CALLED",
+            "total_votes": 174723,
+            "updated_at": "2026-11-04T00:34:20.702Z"
+          },
+          "before": {
+            "called": {
+              "called_at": "2026-11-04T00:04:29.230Z",
+              "caller": "civicAPI",
+              "candidate": {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 51.55,
+                "votes": 50177,
+                "winner_flag": true
+              },
+              "is_government_certification": false
+            },
+            "id": "senate:VA",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 51.55,
+                "votes": 50177,
+                "winner_flag": true
+              }
+            ],
+            "state": "VA",
+            "state_status": "PROVIDER_CALLED",
+            "total_votes": 97341,
+            "updated_at": "2026-11-04T00:31:24.862Z"
+          }
+        },
+        {
+          "after": {
+            "called": null,
+            "id": "senate:FL",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "220152",
+                "name": "Angie Nixon",
+                "pct": 49.9,
+                "votes": 2650488,
+                "winner_flag": false
+              }
+            ],
+            "state": "FL",
+            "state_status": "LEADING",
+            "total_votes": 5311357,
+            "updated_at": "2026-11-04T00:34:20.702Z"
+          },
+          "before": {
+            "called": null,
+            "id": "senate:FL",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "220152",
+                "name": "Angie Nixon",
+                "pct": 50.23,
+                "votes": 2608476,
+                "winner_flag": false
+              }
+            ],
+            "state": "FL",
+            "state_status": "LEADING",
+            "total_votes": 5192877,
+            "updated_at": "2026-11-04T00:31:24.862Z"
+          }
+        }
+      ],
+      "content_sha256": "3047a1f04733f1938ab38ac10cff5f76313ffa076ea10fd9f8cc64c211723a54",
+      "counts": {
+        "holdover_by_group_as_reported": {
+          "dem": 32,
+          "ind": 2,
+          "rep": 31
+        },
+        "holdover_caucus_as_reported": {
+          "ind": "dem"
+        },
+        "holdover_total": 65,
+        "leading_not_called_by_group": {
+          "dem": 3,
+          "rep": 2
+        },
+        "provider_called_by_group": {
+          "dem": 1
+        },
+        "race_count": 35,
+        "senate_total": 100,
+        "state_counts": {
+          "LEADING": 5,
+          "PROVIDER_CALLED": 1,
+          "UNREPORTED": 29
+        }
+      },
+      "freshness_scope": "recent relay fetch only; each race/official source freshness unverified",
+      "has_comparable_previous_snapshot": true,
+      "independent_source_count": 1,
+      "local_age_seconds": 48.409,
+      "max_age_seconds": 300,
+      "omitted_changed_races": 0,
+      "original_authority_freshness_verified": false,
+      "original_authority_published_at": null,
+      "previous_received_at": "2026-11-04T00:35:34.901358+00:00",
+      "previous_relay_data_as_of": "2026-11-04T00:31:24.862Z",
+      "received_at": "2026-11-04T00:36:36.547290+00:00",
+      "relay_age_seconds": 184.254,
+      "relay_data_as_of": "2026-11-04T00:34:20.702Z",
+      "relay_fetched_at": "2026-11-04T00:34:20.702Z",
+      "relay_generated_at": "2026-11-04T00:36:35.564Z",
+      "relay_last_successful_fetch": "2026-11-04T00:34:20.702Z",
+      "source_chain": "civicAPI -> sitmap.live",
+      "unchanged_payload_does_not_imply_fetch_failure": true,
+      "usable": true,
+      "vote_share_is_win_probability": false
+    },
+    "horizon_minutes": 60,
+    "input_captured_at": "2026-11-04T00:37:24.956202+00:00",
+    "leader_change": "INCREASE",
+    "oil": {
+      "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+      "symbol": "MCLZ26"
+    },
+    "political": {
+      "current": 0.83,
+      "delta_pp": 2.0,
+      "market_id": "562793",
+      "metric": "Polymarket Democratic Senate control display probability",
+      "observed_at": "2026-11-04T00:37:24.678700+00:00",
+      "reference": 0.81,
+      "source_price_freshness_verified": false
+    },
+    "proposed_side": "LONG",
+    "relationship_id": "d617064e40390558391fd269",
+    "synthetic_test": false
+  },
+  "input_sha256": "e28ef025253a763e597b6bd0a67088fb55f0e0cc818926d6e848856d8a5aff19",
+  "prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+  "schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+  "captured_at": "2026-11-04T00:37:24.956202+00:00",
+  "status": "OK",
+  "decision": {
+    "relationship_id": "d617064e40390558391fd269",
+    "model": "qwen3:8b-q4_K_M",
+    "horizon_minutes": 60,
+    "economic_plausibility": "POSSIBLE",
+    "transmission_direction": "POSITIVE",
+    "hypotheses": {
+      "H_PLUS": {
+        "assessment": "POSSIBLE",
+        "reason": "Political pressure may increase Iran escalation/supply-risk expectations."
+      },
+      "H_MINUS": {
+        "assessment": "POSSIBLE",
+        "reason": "Restraint or negotiation may reduce risk."
+      },
+      "H_ZERO": {
+        "assessment": "NOT_REJECTED",
+        "reason": "No statistical test is supplied."
+      }
+    },
+    "horizon_assessment": "COMPATIBLE",
+    "main_uncertainties": [
+      "already priced",
+      "Congress to policy",
+      "policy to supply",
+      "expectations versus physical timing",
+      "other oil drivers"
+    ],
+    "semantic_decision": "ALLOW",
+    "reason": "H_PLUS is unverified but plausible; economic transmission is possible within the horizon."
+  },
+  "inference_requested": true,
+  "policy": "shadow",
+  "eligibility_at_capture": {
+    "active_trade": false,
+    "entry_window": true,
+    "last_exit_at": "2026-11-04T00:24:00.804989+00:00",
+    "broker_eligibility_checked_separately": true
+  },
+  "scope": "signal_candidate_not_necessarily_executable",
+  "error": null,
+  "started_at": "2026-11-04T00:37:24.958206+00:00",
+  "completed_at": "2026-11-04T00:37:29.542866+00:00",
+  "raw_text": "{\n  \"relationship_id\": \"d617064e40390558391fd269\",\n  \"model\": \"qwen3:8b-q4_K_M\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"POSSIBLE\",\n  \"transmission_direction\": \"POSITIVE\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"POSSIBLE\",\n      \"reason\": \"Political pressure may increase Iran escalation/supply-risk expectations.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"POSSIBLE\",\n      \"reason\": \"Restraint or negotiation may reduce risk.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No statistical test is supplied.\"\n    }\n  },\n  \"horizon_assessment\": \"COMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already priced\",\n    \"Congress to policy\",\n    \"policy to supply\",\n    \"expectations versus physical timing\",\n    \"other oil drivers\"\n  ],\n  \"semantic_decision\": \"ALLOW\",\n  \"reason\": \"H_PLUS is unverified but plausible; economic transmission is possible within the horizon.\"\n}",
+  "usage": {
+    "input_tokens": 1964,
+    "output_tokens": 278
+  },
+  "model": "qwen3:8b-q4_K_M",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "PECO-live-candidate-relative-v1",
+  "context_byte_bound": 10275,
+  "runtime": {
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "runtime_version": "0.40.13",
+    "base_url": "http://127.0.0.1:11435",
+    "prompt_version": "PECO-live-candidate-relative-v1",
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 16384,
+      "num_predict": 1536
+    },
+    "think": false
+  },
+  "timings_ns": {
+    "total_duration": 4553533600,
+    "load_duration": 1780452100,
+    "prompt_eval_duration": 328276000,
+    "eval_duration": 2437194000
+  }
+}
