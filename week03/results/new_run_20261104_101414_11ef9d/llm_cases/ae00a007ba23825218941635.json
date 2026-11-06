@@ -1,0 +1,165 @@
+{
+  "key": "ae00a007ba23825218941635",
+  "candidate": {
+    "count": 1,
+    "created_at": "2026-11-04T02:14:20.395193+00:00",
+    "id": "2",
+    "last_observed_at": "2026-11-04T02:14:20.395193+00:00",
+    "p": 0.992,
+    "reference": 0.9805,
+    "reference_generation": 2,
+    "side": 1,
+    "source_price_freshness_verified": false
+  },
+  "payload": {
+    "election": {
+      "age_filter_enabled": false,
+      "changed_race_count": 0,
+      "changes": [],
+      "content_sha256": "fc92c9415e96ffb30a6fbaa291a0293a3bb5028634cc99a2ee5e1ed9240d35a7",
+      "counts": {
+        "holdover_by_group_as_reported": {
+          "dem": 32,
+          "ind": 2,
+          "rep": 31
+        },
+        "holdover_caucus_as_reported": {
+          "ind": "dem"
+        },
+        "holdover_total": 65,
+        "leading_not_called_by_group": {
+          "dem": 6,
+          "ind": 1,
+          "rep": 9
+        },
+        "provider_called_by_group": {
+          "dem": 7
+        },
+        "race_count": 35,
+        "senate_total": 100,
+        "state_counts": {
+          "LEADING": 16,
+          "PROVIDER_CALLED": 7,
+          "UNREPORTED": 12
+        }
+      },
+      "freshness_scope": "age filter disabled; timestamps and ages are observations, not a guarantee of current election results",
+      "has_comparable_previous_snapshot": true,
+      "independent_source_count": 1,
+      "local_age_seconds": 15.827,
+      "max_age_seconds": 0,
+      "omitted_changed_races": 0,
+      "original_authority_freshness_verified": false,
+      "original_authority_published_at": null,
+      "previous_received_at": "2026-11-04T02:13:33.402538+00:00",
+      "previous_relay_data_as_of": "2026-11-04T02:12:11.641Z",
+      "received_at": "2026-11-04T02:14:04.628500+00:00",
+      "relay_age_seconds": 128.814,
+      "relay_data_as_of": "2026-11-04T02:12:11.641Z",
+      "relay_fetched_at": "2026-11-04T02:12:11.641Z",
+      "relay_generated_at": "2026-11-04T02:14:04.019Z",
+      "relay_last_successful_fetch": "2026-11-04T02:12:11.641Z",
+      "source_chain": "civicAPI -> sitmap.live",
+      "unchanged_payload_does_not_imply_fetch_failure": true,
+      "usable": true,
+      "vote_share_is_win_probability": false
+    },
+    "horizon_minutes": 60,
+    "input_captured_at": "2026-11-04T02:14:20.455217+00:00",
+    "leader_change": "INCREASE",
+    "oil": {
+      "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+      "symbol": "MCLZ26"
+    },
+    "political": {
+      "current": 0.992,
+      "delta_pp": 1.15,
+      "market_id": "562793",
+      "metric": "Polymarket Democratic Senate control display probability",
+      "observed_at": "2026-11-04T02:14:20.395193+00:00",
+      "reference": 0.9805,
+      "source_price_freshness_verified": false
+    },
+    "proposed_side": "LONG",
+    "relationship_id": "ae00a007ba23825218941635",
+    "synthetic_test": false
+  },
+  "input_sha256": "cff2cd331a718fa18ed788609f34a91f051f1e41c03c5178bb5c60d4a903824f",
+  "prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+  "schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+  "captured_at": "2026-11-04T02:14:20.455217+00:00",
+  "status": "OK",
+  "decision": {
+    "relationship_id": "ae00a007ba23825218941635",
+    "model": "qwen3:8b-q4_K_M",
+    "horizon_minutes": 60,
+    "economic_plausibility": "POSSIBLE",
+    "transmission_direction": "POSITIVE",
+    "hypotheses": {
+      "H_PLUS": {
+        "assessment": "POSSIBLE",
+        "reason": "Political pressure may increase Iran escalation/supply-risk expectations."
+      },
+      "H_MINUS": {
+        "assessment": "POSSIBLE",
+        "reason": "Restraint or negotiation may reduce risk."
+      },
+      "H_ZERO": {
+        "assessment": "NOT_REJECTED",
+        "reason": "No statistical test is supplied."
+      }
+    },
+    "horizon_assessment": "COMPATIBLE",
+    "main_uncertainties": [
+      "already priced",
+      "Congress to policy",
+      "policy to supply",
+      "expectations versus physical timing",
+      "other oil drivers"
+    ],
+    "semantic_decision": "ALLOW",
+    "reason": "Political pressure may increase Iran escalation/supply-risk expectations, plausibly transmitting within 60 minutes."
+  },
+  "inference_requested": true,
+  "policy": "shadow",
+  "eligibility_at_capture": {
+    "active_trade": false,
+    "entry_window": true,
+    "last_exit_at": "2026-11-04T01:30:16.307145+00:00",
+    "broker_eligibility_checked_separately": true
+  },
+  "scope": "signal_candidate_not_necessarily_executable",
+  "error": null,
+  "started_at": "2026-11-04T02:14:20.458258+00:00",
+  "completed_at": "2026-11-04T02:14:24.736761+00:00",
+  "raw_text": "{\n  \"relationship_id\": \"ae00a007ba23825218941635\",\n  \"model\": \"qwen3:8b-q4_K_M\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"POSSIBLE\",\n  \"transmission_direction\": \"POSITIVE\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"POSSIBLE\",\n      \"reason\": \"Political pressure may increase Iran escalation/supply-risk expectations.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"POSSIBLE\",\n      \"reason\": \"Restraint or negotiation may reduce risk.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No statistical test is supplied.\"\n    }\n  },\n  \"horizon_assessment\": \"COMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already priced\",\n    \"Congress to policy\",\n    \"policy to supply\",\n    \"expectations versus physical timing\",\n    \"other oil drivers\"\n  ],\n  \"semantic_decision\": \"ALLOW\",\n  \"reason\": \"Political pressure may increase Iran escalation/supply-risk expectations, plausibly transmitting within 60 minutes.\"\n}",
+  "usage": {
+    "input_tokens": 1386,
+    "output_tokens": 281
+  },
+  "model": "qwen3:8b-q4_K_M",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "PECO-live-candidate-relative-v1",
+  "context_byte_bound": 8923,
+  "runtime": {
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "runtime_version": "0.40.13",
+    "base_url": "http://127.0.0.1:11435",
+    "prompt_version": "PECO-live-candidate-relative-v1",
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 16384,
+      "num_predict": 1536
+    },
+    "think": false
+  },
+  "timings_ns": {
+    "total_duration": 4266105800,
+    "load_duration": 1752322500,
+    "prompt_eval_duration": 243938000,
+    "eval_duration": 2263259000
+  }
+}

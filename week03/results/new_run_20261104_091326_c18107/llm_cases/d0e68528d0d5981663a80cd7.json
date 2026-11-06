@@ -1,0 +1,226 @@
+{
+  "key": "d0e68528d0d5981663a80cd7",
+  "candidate": {
+    "count": 1,
+    "created_at": "2026-11-04T00:18:27.705700+00:00",
+    "id": "1",
+    "last_observed_at": "2026-11-04T00:18:27.705700+00:00",
+    "p": 0.815,
+    "reference": 0.83,
+    "reference_generation": 1,
+    "side": -1,
+    "source_price_freshness_verified": false
+  },
+  "payload": {
+    "election": {
+      "changed_race_count": 1,
+      "changes": [
+        {
+          "after": {
+            "called": {
+              "called_at": "2026-11-04T00:04:29.230Z",
+              "caller": "civicAPI",
+              "candidate": {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 54.1,
+                "votes": 10031,
+                "winner_flag": true
+              },
+              "is_government_certification": false
+            },
+            "id": "senate:VA",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 54.1,
+                "votes": 10031,
+                "winner_flag": true
+              }
+            ],
+            "state": "VA",
+            "state_status": "PROVIDER_CALLED",
+            "total_votes": 18540,
+            "updated_at": "2026-11-04T00:15:42.842Z"
+          },
+          "before": {
+            "called": {
+              "called_at": "2026-11-04T00:04:29.230Z",
+              "caller": "civicAPI",
+              "candidate": {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 54.85,
+                "votes": 9936,
+                "winner_flag": true
+              },
+              "is_government_certification": false
+            },
+            "id": "senate:VA",
+            "leaders": [
+              {
+                "group": "dem",
+                "id": "221245",
+                "name": "Mark Warner",
+                "pct": 54.85,
+                "votes": 9936,
+                "winner_flag": true
+              }
+            ],
+            "state": "VA",
+            "state_status": "PROVIDER_CALLED",
+            "total_votes": 18114,
+            "updated_at": "2026-11-04T00:14:42.269Z"
+          }
+        }
+      ],
+      "content_sha256": "ed31b338cdf8a137e1779aa00d254e4078d1b339a965231ce26c861bc40fef03",
+      "counts": {
+        "holdover_by_group_as_reported": {
+          "dem": 32,
+          "ind": 2,
+          "rep": 31
+        },
+        "holdover_caucus_as_reported": {
+          "ind": "dem"
+        },
+        "holdover_total": 65,
+        "leading_not_called_by_group": {
+          "dem": 1,
+          "rep": 3
+        },
+        "provider_called_by_group": {
+          "dem": 1
+        },
+        "race_count": 35,
+        "senate_total": 100,
+        "state_counts": {
+          "LEADING": 4,
+          "PROVIDER_CALLED": 1,
+          "UNREPORTED": 30
+        }
+      },
+      "freshness_scope": "recent relay fetch only; each race/official source freshness unverified",
+      "has_comparable_previous_snapshot": true,
+      "independent_source_count": 1,
+      "local_age_seconds": 44.262,
+      "max_age_seconds": 300,
+      "omitted_changed_races": 0,
+      "original_authority_freshness_verified": false,
+      "original_authority_published_at": null,
+      "previous_received_at": "2026-11-04T00:16:43.263212+00:00",
+      "previous_relay_data_as_of": "2026-11-04T00:14:42.269Z",
+      "received_at": "2026-11-04T00:17:45.201808+00:00",
+      "relay_age_seconds": 166.622,
+      "relay_data_as_of": "2026-11-04T00:15:42.842Z",
+      "relay_fetched_at": "2026-11-04T00:15:42.842Z",
+      "relay_generated_at": "2026-11-04T00:17:44.344Z",
+      "relay_last_successful_fetch": "2026-11-04T00:15:42.842Z",
+      "source_chain": "civicAPI -> sitmap.live",
+      "unchanged_payload_does_not_imply_fetch_failure": true,
+      "usable": true,
+      "vote_share_is_win_probability": false
+    },
+    "horizon_minutes": 60,
+    "input_captured_at": "2026-11-04T00:18:29.463711+00:00",
+    "leader_change": "DECREASE",
+    "oil": {
+      "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+      "symbol": "MCLZ26"
+    },
+    "political": {
+      "current": 0.815,
+      "delta_pp": -1.5,
+      "market_id": "562793",
+      "metric": "Polymarket Democratic Senate control display probability",
+      "observed_at": "2026-11-04T00:18:27.705700+00:00",
+      "reference": 0.83,
+      "source_price_freshness_verified": false
+    },
+    "proposed_side": "SHORT",
+    "relationship_id": "d0e68528d0d5981663a80cd7",
+    "synthetic_test": false
+  },
+  "input_sha256": "7f9705f683485f5b0d75b2eccdc860d7817d318cb30d7efd054eee264731208d",
+  "prompt_sha256": "2e17cbf2a4e0f233b97aa8d41c29b2c25122b09c7b86e1f8983ba80f6da4bd3f",
+  "schema_sha256": "d7d8e6c6cdba39f7e06c3a61969df1fdf8c20303d371562d61017a475f8722e3",
+  "captured_at": "2026-11-04T00:18:29.463711+00:00",
+  "status": "OK",
+  "decision": {
+    "relationship_id": "d0e68528d0d5981663a80cd7",
+    "model": "qwen3:8b-q4_K_M",
+    "horizon_minutes": 60,
+    "economic_plausibility": "POSSIBLE",
+    "transmission_direction": "NONE_IDENTIFIED",
+    "hypotheses": {
+      "H_PLUS": {
+        "assessment": "UNSUPPORTED",
+        "reason": "No verified oil sensitivity to political pressure or Iran escalation."
+      },
+      "H_MINUS": {
+        "assessment": "UNSUPPORTED",
+        "reason": "No verified oil sensitivity to restraint or negotiation."
+      },
+      "H_ZERO": {
+        "assessment": "NOT_REJECTED",
+        "reason": "No statistical test provided to confirm or reject oil sensitivity."
+      }
+    },
+    "horizon_assessment": "INCOMPATIBLE",
+    "main_uncertainties": [
+      "already priced",
+      "Congress to policy",
+      "policy to supply",
+      "expectations versus physical timing",
+      "other oil drivers"
+    ],
+    "semantic_decision": "ABSTAIN",
+    "reason": "Unclear oil sensitivity to political shock; no verified mechanism or timing."
+  },
+  "inference_requested": true,
+  "policy": "shadow",
+  "eligibility_at_capture": {
+    "active_trade": false,
+    "entry_window": true,
+    "last_exit_at": null,
+    "broker_eligibility_checked_separately": true
+  },
+  "scope": "signal_candidate_not_necessarily_executable",
+  "error": null,
+  "started_at": "2026-11-04T00:18:29.465717+00:00",
+  "completed_at": "2026-11-04T00:18:34.062212+00:00",
+  "raw_text": "{\n  \"relationship_id\": \"d0e68528d0d5981663a80cd7\",\n  \"model\": \"qwen3:8b-q4_K_M\",\n  \"horizon_minutes\": 60,\n  \"economic_plausibility\": \"POSSIBLE\",\n  \"transmission_direction\": \"NONE_IDENTIFIED\",\n  \"hypotheses\": {\n    \"H_PLUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No verified oil sensitivity to political pressure or Iran escalation.\"\n    },\n    \"H_MINUS\": {\n      \"assessment\": \"UNSUPPORTED\",\n      \"reason\": \"No verified oil sensitivity to restraint or negotiation.\"\n    },\n    \"H_ZERO\": {\n      \"assessment\": \"NOT_REJECTED\",\n      \"reason\": \"No statistical test provided to confirm or reject oil sensitivity.\"\n    }\n  },\n  \"horizon_assessment\": \"INCOMPATIBLE\",\n  \"main_uncertainties\": [\n    \"already priced\",\n    \"Congress to policy\",\n    \"policy to supply\",\n    \"expectations versus physical timing\",\n    \"other oil drivers\"\n  ],\n  \"semantic_decision\": \"ABSTAIN\",\n  \"reason\": \"Unclear oil sensitivity to political shock; no verified mechanism or timing.\"\n}",
+  "usage": {
+    "input_tokens": 1743,
+    "output_tokens": 292
+  },
+  "model": "qwen3:8b-q4_K_M",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "PECO-live-candidate-relative-v1",
+  "context_byte_bound": 9765,
+  "runtime": {
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "runtime_version": "0.40.13",
+    "base_url": "http://127.0.0.1:11435",
+    "prompt_version": "PECO-live-candidate-relative-v1",
+    "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 16384,
+      "num_predict": 1536
+    },
+    "think": false
+  },
+  "timings_ns": {
+    "total_duration": 4525595500,
+    "load_duration": 1772745200,
+    "prompt_eval_duration": 283837000,
+    "eval_duration": 2461357000
+  }
+}
