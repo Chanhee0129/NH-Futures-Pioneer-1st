@@ -1,0 +1,67 @@
+{
+  "election": {
+    "changed_race_count": 0,
+    "changes": [],
+    "counts": {
+      "holdover_by_group_as_reported": {
+        "dem": 32,
+        "ind": 2,
+        "rep": 31
+      },
+      "holdover_caucus_as_reported": {
+        "ind": "dem"
+      },
+      "holdover_total": 65,
+      "leading_not_called_by_group": {
+        "dem": 4,
+        "rep": 1
+      },
+      "provider_called_by_group": {
+        "dem": 2
+      },
+      "race_count": 35,
+      "senate_total": 100,
+      "state_counts": {
+        "LEADING": 5,
+        "PROVIDER_CALLED": 2,
+        "UNREPORTED": 28
+      }
+    },
+    "independent_source_count": 1,
+    "local_age_seconds": 2.836,
+    "max_age_seconds": 0,
+    "omitted_changed_races": 0,
+    "original_authority_freshness_verified": false,
+    "original_authority_published_at": null,
+    "received_at": "2026-11-04T01:00:02.040495+00:00",
+    "relay_age_seconds": 827.666,
+    "relay_data_as_of": "2026-11-04T00:46:17.211Z",
+    "relay_fetched_at": "2026-11-04T00:46:17.211Z",
+    "relay_generated_at": "2026-11-04T00:59:53.779Z",
+    "relay_last_successful_fetch": "2026-11-04T00:46:17.211Z",
+    "source_chain": "civicAPI -> sitmap.live",
+    "usable": true,
+    "vote_share_is_win_probability": false,
+    "age_filter_enabled": false,
+    "freshness_scope": "age filter disabled; timestamps and ages are observations, not a guarantee of current election results"
+  },
+  "horizon_minutes": 60,
+  "input_captured_at": "2026-11-04T01:00:04.876504+00:00",
+  "leader_change": "INCREASE",
+  "oil": {
+    "hypothesis": "H_PLUS is unverified: political pressure may increase Iran escalation/supply-risk expectations. H_MINUS: restraint or negotiation may reduce risk. No attack probability supplied.",
+    "symbol": "MCLZ26"
+  },
+  "political": {
+    "current": 0.915,
+    "delta_pp": 1.0,
+    "market_id": "562793",
+    "metric": "Polymarket Democratic Senate control display probability",
+    "observed_at": "2026-11-04T01:00:04.769375+00:00",
+    "reference": 0.905,
+    "source_price_freshness_verified": false
+  },
+  "proposed_side": "LONG",
+  "relationship_id": "fa5051ed19d96b02a79bb6ea",
+  "synthetic_test": false
+}

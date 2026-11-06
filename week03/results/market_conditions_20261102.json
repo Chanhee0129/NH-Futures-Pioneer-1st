@@ -1,0 +1,71 @@
+{
+  "kind": "PRELIMINARY_MARKET_CONDITIONS",
+  "created_at_kst": "2026-11-02T23:22:13.144070+09:00",
+  "source_summary_sha256": "3211d52a2db0674e3022135fda8f8fc2d4073502410b5a0aee19985797e8cee8",
+  "mcl": {
+    "status": "PRELIMINARY_SAVED_NH_DEMO_RESPONSE_ONLY",
+    "first_bar_kst": "2026-11-02T08:00:00+09:00",
+    "last_bar_kst": "2026-11-02T18:41:00+09:00",
+    "closed_bars_under_assumption": 642,
+    "horizons": [
+      {
+        "minutes": 5,
+        "nonoverlapping_blocks": 128,
+        "mean_abs_open_close_usd_per_barrel": 0.09188,
+        "median_abs_open_close_usd_per_barrel": 0.075,
+        "mean_high_low_range_usd_per_barrel": 0.18992,
+        "median_high_low_range_usd_per_barrel": 0.17,
+        "p90_max_abs_excursion_usd_per_barrel": 0.26
+      },
+      {
+        "minutes": 15,
+        "nonoverlapping_blocks": 42,
+        "mean_abs_open_close_usd_per_barrel": 0.14048,
+        "median_abs_open_close_usd_per_barrel": 0.105,
+        "mean_high_low_range_usd_per_barrel": 0.32452,
+        "median_high_low_range_usd_per_barrel": 0.275,
+        "p90_max_abs_excursion_usd_per_barrel": 0.46
+      },
+      {
+        "minutes": 30,
+        "nonoverlapping_blocks": 21,
+        "mean_abs_open_close_usd_per_barrel": 0.20905,
+        "median_abs_open_close_usd_per_barrel": 0.2,
+        "mean_high_low_range_usd_per_barrel": 0.4581,
+        "median_high_low_range_usd_per_barrel": 0.45,
+        "p90_max_abs_excursion_usd_per_barrel": 0.58
+      },
+      {
+        "minutes": 60,
+        "nonoverlapping_blocks": 10,
+        "mean_abs_open_close_usd_per_barrel": 0.282,
+        "median_abs_open_close_usd_per_barrel": 0.24,
+        "mean_high_low_range_usd_per_barrel": 0.646,
+        "median_high_low_range_usd_per_barrel": 0.625,
+        "p90_max_abs_excursion_usd_per_barrel": 0.86
+      }
+    ],
+    "limitations": [
+      "Assumes raw dates/times label KST bar starts; final bar-clock verification is incomplete.",
+      "One partial trading day, not a multi-day average or an evening-session estimate.",
+      "Reported quantity field is not independently verified as per-minute volume.",
+      "High-low range and absolute movement are not achievable or expected trading profit."
+    ]
+  },
+  "source_capture_hashes": [
+    {
+      "sha256": "ffa26b666c805851ff734b87456b0339c3b42c87ec4550a55451aa556634dc8a",
+      "received_at": "2026-11-02T07:00:29.840534+00:00"
+    },
+    {
+      "sha256": "134f888d5ce4ecf13d06d60febfa02c9a6efc070d476ed346bb5dc7bd4757bc3",
+      "received_at": "2026-11-02T09:42:41.763062+00:00"
+    }
+  ],
+  "polymarket": {
+    "status": "HTTP_451",
+    "history_data_received": false,
+    "unique_points": 0
+  },
+  "orders": 0
+}
