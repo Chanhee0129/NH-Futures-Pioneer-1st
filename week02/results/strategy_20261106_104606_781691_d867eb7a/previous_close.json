@@ -1,0 +1,255 @@
+{
+  "requests_attempted": 2,
+  "checks": [
+    {
+      "name": "chart-daily",
+      "http_status": 200,
+      "status": "응답 수신",
+      "elapsed_ms": 64.56,
+      "request_parameters": {
+        "sym": "A676C000",
+        "nght_tp": "1",
+        "req_qty": "9999",
+        "cidx_yn": "0",
+        "fut_cidx_exp_mod": "0",
+        "nxt_key": "99999999",
+        "inq_strt_dt": "20261007",
+        "inq_ed_dt": "20261106"
+      },
+      "response_fields": [
+        "Occurs1",
+        "nght_tp",
+        "nrec",
+        "nxt_key",
+        "sym"
+      ],
+      "codes": {},
+      "market_response": {
+        "nxt_key": "20261007",
+        "nrec": "21",
+        "Occurs1": [
+          {
+            "occurs1_ref_dt": "20261105",
+            "occurs1_open_pric": "108.80",
+            "occurs1_high_pric": "109.19",
+            "occurs1_low_pric": "108.69",
+            "occurs1_close_pric": "109.19",
+            "occurs1_opint": "242730",
+            "occurs1_diff_rt": "0.69",
+            "occurs1_cum_trd_qty": "81547"
+          },
+          {
+            "occurs1_ref_dt": "20261104",
+            "occurs1_open_pric": "107.95",
+            "occurs1_high_pric": "108.74",
+            "occurs1_low_pric": "107.88",
+            "occurs1_close_pric": "108.50",
+            "occurs1_opint": "238788",
+            "occurs1_diff_rt": "0.39",
+            "occurs1_cum_trd_qty": "110186"
+          },
+          {
+            "occurs1_ref_dt": "20261103",
+            "occurs1_open_pric": "107.77",
+            "occurs1_high_pric": "108.18",
+            "occurs1_low_pric": "107.77",
+            "occurs1_close_pric": "108.11",
+            "occurs1_opint": "234027",
+            "occurs1_diff_rt": "0.43",
+            "occurs1_cum_trd_qty": "86220"
+          },
+          {
+            "occurs1_ref_dt": "20261102",
+            "occurs1_open_pric": "107.80",
+            "occurs1_high_pric": "108.00",
+            "occurs1_low_pric": "107.62",
+            "occurs1_close_pric": "107.68",
+            "occurs1_opint": "233612",
+            "occurs1_diff_rt": "-0.36",
+            "occurs1_cum_trd_qty": "74882"
+          },
+          {
+            "occurs1_ref_dt": "20261030",
+            "occurs1_open_pric": "107.70",
+            "occurs1_high_pric": "108.13",
+            "occurs1_low_pric": "107.63",
+            "occurs1_close_pric": "108.04",
+            "occurs1_opint": "234479",
+            "occurs1_diff_rt": "0.59",
+            "occurs1_cum_trd_qty": "121531"
+          },
+          {
+            "occurs1_ref_dt": "20261029",
+            "occurs1_open_pric": "107.31",
+            "occurs1_high_pric": "107.48",
+            "occurs1_low_pric": "107.08",
+            "occurs1_close_pric": "107.45",
+            "occurs1_opint": "228386",
+            "occurs1_diff_rt": "0.40",
+            "occurs1_cum_trd_qty": "95414"
+          },
+          {
+            "occurs1_ref_dt": "20261028",
+            "occurs1_open_pric": "107.72",
+            "occurs1_high_pric": "107.72",
+            "occurs1_low_pric": "107.05",
+            "occurs1_close_pric": "107.05",
+            "occurs1_opint": "233160",
+            "occurs1_diff_rt": "-0.69",
+            "occurs1_cum_trd_qty": "100755"
+          },
+          {
+            "occurs1_ref_dt": "20261027",
+            "occurs1_open_pric": "107.41",
+            "occurs1_high_pric": "107.89",
+            "occurs1_low_pric": "107.26",
+            "occurs1_close_pric": "107.74",
+            "occurs1_opint": "241016",
+            "occurs1_diff_rt": "0.24",
+            "occurs1_cum_trd_qty": "84165"
+          },
+          {
+            "occurs1_ref_dt": "20261026",
+            "occurs1_open_pric": "106.95",
+            "occurs1_high_pric": "107.50",
+            "occurs1_low_pric": "106.95",
+            "occurs1_close_pric": "107.50",
+            "occurs1_opint": "242756",
+            "occurs1_diff_rt": "0.37",
+            "occurs1_cum_trd_qty": "74236"
+          },
+          {
+            "occurs1_ref_dt": "20261023",
+            "occurs1_open_pric": "107.68",
+            "occurs1_high_pric": "107.77",
+            "occurs1_low_pric": "107.13",
+            "occurs1_close_pric": "107.13",
+            "occurs1_opint": "243165",
+            "occurs1_diff_rt": "0.34",
+            "occurs1_cum_trd_qty": "101274"
+          },
+          {
+            "occurs1_ref_dt": "20261022",
+            "occurs1_open_pric": "106.78",
+            "occurs1_high_pric": "107.05",
+            "occurs1_low_pric": "106.68",
+            "occurs1_close_pric": "106.79",
+            "occurs1_opint": "245928",
+            "occurs1_diff_rt": "0.03",
+            "occurs1_cum_trd_qty": "104123"
+          },
+          {
+            "occurs1_ref_dt": "20261021",
+            "occurs1_open_pric": "106.50",
+            "occurs1_high_pric": "106.76",
+            "occurs1_low_pric": "106.46",
+            "occurs1_close_pric": "106.76",
+            "occurs1_opint": "246598",
+            "occurs1_diff_rt": "0.19",
+            "occurs1_cum_trd_qty": "82785"
+          },
+          {
+            "occurs1_ref_dt": "20261020",
+            "occurs1_open_pric": "106.05",
+            "occurs1_high_pric": "106.57",
+            "occurs1_low_pric": "105.96",
+            "occurs1_close_pric": "106.57",
+            "occurs1_opint": "249842",
+            "occurs1_diff_rt": "0.34",
+            "occurs1_cum_trd_qty": "92385"
+          },
+          {
+            "occurs1_ref_dt": "20261019",
+            "occurs1_open_pric": "106.63",
+            "occurs1_high_pric": "106.72",
+            "occurs1_low_pric": "106.23",
+            "occurs1_close_pric": "106.23",
+            "occurs1_opint": "253688",
+            "occurs1_diff_rt": "-0.41",
+            "occurs1_cum_trd_qty": "99307"
+          },
+          {
+            "occurs1_ref_dt": "20261016",
+            "occurs1_open_pric": "106.20",
+            "occurs1_high_pric": "106.64",
+            "occurs1_low_pric": "106.13",
+            "occurs1_close_pric": "106.64",
+            "occurs1_opint": "254587",
+            "occurs1_diff_rt": "0.34",
+            "occurs1_cum_trd_qty": "115229"
+          },
+          {
+            "occurs1_ref_dt": "20261015",
+            "occurs1_open_pric": "106.15",
+            "occurs1_high_pric": "106.48",
+            "occurs1_low_pric": "106.00",
+            "occurs1_close_pric": "106.30",
+            "occurs1_opint": "258581",
+            "occurs1_diff_rt": "0.56",
+            "occurs1_cum_trd_qty": "117865"
+          },
+          {
+            "occurs1_ref_dt": "20261014",
+            "occurs1_open_pric": "105.95",
+            "occurs1_high_pric": "106.03",
+            "occurs1_low_pric": "105.63",
+            "occurs1_close_pric": "105.74",
+            "occurs1_opint": "255004",
+            "occurs1_diff_rt": "-0.30",
+            "occurs1_cum_trd_qty": "95204"
+          },
+          {
+            "occurs1_ref_dt": "20261013",
+            "occurs1_open_pric": "105.42",
+            "occurs1_high_pric": "106.13",
+            "occurs1_low_pric": "105.36",
+            "occurs1_close_pric": "106.04",
+            "occurs1_opint": "260952",
+            "occurs1_diff_rt": "0.63",
+            "occurs1_cum_trd_qty": "121682"
+          },
+          {
+            "occurs1_ref_dt": "20261012",
+            "occurs1_open_pric": "104.75",
+            "occurs1_high_pric": "105.49",
+            "occurs1_low_pric": "104.75",
+            "occurs1_close_pric": "105.41",
+            "occurs1_opint": "262159",
+            "occurs1_diff_rt": "1.01",
+            "occurs1_cum_trd_qty": "85411"
+          },
+          {
+            "occurs1_ref_dt": "20261008",
+            "occurs1_open_pric": "104.79",
+            "occurs1_high_pric": "104.95",
+            "occurs1_low_pric": "104.40",
+            "occurs1_close_pric": "104.40",
+            "occurs1_opint": "265627",
+            "occurs1_diff_rt": "-0.24",
+            "occurs1_cum_trd_qty": "75347"
+          },
+          {
+            "occurs1_ref_dt": "20261007",
+            "occurs1_open_pric": "104.80",
+            "occurs1_high_pric": "104.81",
+            "occurs1_low_pric": "104.50",
+            "occurs1_close_pric": "104.64",
+            "occurs1_opint": "267331",
+            "occurs1_diff_rt": "-0.04",
+            "occurs1_cum_trd_qty": "99426"
+          }
+        ],
+        "sym": "A676C000",
+        "nght_tp": "1"
+      },
+      "validation": "연결 응답 기록; 가격 필드·시각·최신성은 별도 확인 필요"
+    },
+    {
+      "name": "previous-close-check",
+      "status": "확인 필요",
+      "reference_date": "20261106",
+      "previous_trading_date": "20261105",
+      "daily_close": "109.19"
+    }
+  ]
+}

@@ -2632,7 +2632,9 @@ def execute_demo(args, log, plan):
                 session.run(resume=True)
             else:
                 def refresh():
-                    broker.ensure_token(max(30, (plan.exit-datetime.now(KST)).total_seconds()+180))
+                    # 신호 조회에는 단기 유효성만 필요하며, 관측 시점에 다시 갱신한다.
+                    # 청산까지의 유효성은 대기 이후 preflight에서 진입 전에 확인한다.
+                    broker.ensure_token(30)
                     return broker.authorization
                 signal = prepare_signal(log, plan, args.symbol, refresh, quantity=quantity)
                 session.run(signal)
