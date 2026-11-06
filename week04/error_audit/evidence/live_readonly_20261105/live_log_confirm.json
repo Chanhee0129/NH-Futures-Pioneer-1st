@@ -1,0 +1,150 @@
+[
+ {
+  "test_id": "AUTH",
+  "note": "overseas",
+  "method": "POST",
+  "path": "/auth-service/v1/token",
+  "request": "<form: grant_type/appkey/appsecret>",
+  "request_headers": {
+   "Accept": "application/json, text/plain, */*",
+   "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "sent_at": "2026-11-05T14:16:05.944+00:00",
+  "elapsed_ms": 375.0,
+  "http_status": 200,
+  "response_headers": {
+   "Date": "Thu, 05 Nov 2026 14:16:06 GMT",
+   "Content-Type": "application/json",
+   "Content-Length": "993"
+  },
+  "response": {
+   "access_token": "***MASKED***",
+   "token_type": "Bearer",
+   "scopes": "S",
+   "expires_in": "86400",
+   "expires_at": "2026-11-06 08:00:02"
+  }
+ },
+ {
+  "test_id": "T-02r",
+  "note": "repeat 2 valid, 10 min later",
+  "method": "POST",
+  "path": "/trade/v1/overseas/price",
+  "request": {
+   "Iccurs1": [
+    {
+     "iccurs1_exch_cd": "FCME",
+     "iccurs1_sym": "MESZ26"
+    },
+    {
+     "iccurs1_exch_cd": "FCME",
+     "iccurs1_sym": "MNQZ26"
+    }
+   ]
+  },
+  "request_headers": {
+   "Accept": "application/json, text/plain, */*",
+   "Authorization": "Bearer ***",
+   "Content-Type": "application/json"
+  },
+  "sent_at": "2026-11-05T14:16:06.651+00:00",
+  "elapsed_ms": 313.0,
+  "http_status": 200,
+  "response_headers": {
+   "Date": "Thu, 05 Nov 2026 14:16:07 GMT",
+   "Content-Length": "0"
+  },
+  "response": ""
+ },
+ {
+  "test_id": "T-02s",
+  "note": "2 valid different pair",
+  "method": "POST",
+  "path": "/trade/v1/overseas/price",
+  "request": {
+   "Iccurs1": [
+    {
+     "iccurs1_exch_cd": "FCME",
+     "iccurs1_sym": "MCLZ26"
+    },
+    {
+     "iccurs1_exch_cd": "FCME",
+     "iccurs1_sym": "MGCZ26"
+    }
+   ]
+  },
+  "request_headers": {
+   "Accept": "application/json, text/plain, */*",
+   "Authorization": "Bearer ***",
+   "Content-Type": "application/json"
+  },
+  "sent_at": "2026-11-05T14:16:07.359+00:00",
+  "elapsed_ms": 297.0,
+  "http_status": 200,
+  "response_headers": {
+   "Date": "Thu, 05 Nov 2026 14:16:07 GMT",
+   "Content-Length": "0"
+  },
+  "response": ""
+ },
+ {
+  "test_id": "T-01s",
+  "note": "single MNQZ26 control",
+  "method": "POST",
+  "path": "/trade/v1/overseas/price",
+  "request": {
+   "Iccurs1": [
+    {
+     "iccurs1_exch_cd": "FCME",
+     "iccurs1_sym": "MNQZ26"
+    }
+   ]
+  },
+  "request_headers": {
+   "Accept": "application/json, text/plain, */*",
+   "Authorization": "Bearer ***",
+   "Content-Type": "application/json"
+  },
+  "sent_at": "2026-11-05T14:16:08.084+00:00",
+  "elapsed_ms": 297.0,
+  "http_status": 200,
+  "response_headers": {
+   "Date": "Thu, 05 Nov 2026 14:16:08 GMT",
+   "Content-Type": "application/json",
+   "Content-Length": "824"
+  },
+  "response": {
+   "Occurs1": [
+    {
+     "occurs1_sym": "MNQZ26",
+     "occurs1_high_pric": "28668.75",
+     "occurs1_last_pric": "28247.75",
+     "occurs1_rt": "-1.11",
+     "occurs1_life_high_dt": "20261006",
+     "occurs1_sett_pric": "28566.75",
+     "occurs1_life_low_dt": "20260330",
+     "occurs1_ris_trd_qty": "49249",
+     "occurs1_fal_trd_qty": "1321960",
+     "occurs1_life_high_pric": "31616.50",
+     "occurs1_pre_close_pric": "28566.75",
+     "occurs1_biz_dt": "20261105",
+     "occurs1_cum_trd_qty": "1371209",
+     "occurs1_open_pric": "28663.75",
+     "occurs1_low_pric": "28167.00",
+     "occurs1_ask_pric": "28247.25",
+     "occurs1_diff_rt": "-319.00",
+     "occurs1_sym_nm": "Micro E-mini NASDAQ",
+     "occurs1_life_low_pric": "23468.00",
+     "occurs1_exch_cd": "CME",
+     "occurs1_bid_pric": "28246.75",
+     "occurs1_trd_tm": "231608",
+     "occurs1_real_sym": "MNQZ26",
+     "occurs1_ask_qty": "000000000003",
+     "occurs1_bid_qty": "000000000006",
+     "occurs1_pre_sett_dy": "20261104"
+    }
+   ],
+   "nrec": "1"
+  }
+ }
+]

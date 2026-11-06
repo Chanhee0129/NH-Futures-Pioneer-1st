@@ -1,0 +1,87 @@
+CommonInputHeader | toString: ['CommonInputHeader(contentType=\x01, Authorization=\x01)'] | nonnull: [] | jsonprop: True
+GetTokenInputBody | toString: ['GetTokenInputBody(grantType=\x01, appkey=\x01, appsecret=\x01)'] | nonnull: ['grantType', 'appkey', 'appsecret'] | jsonprop: True
+GetTokenInputHeader | toString: ['GetTokenInputHeader(contentType=\x01)'] | nonnull: ['contentType'] | jsonprop: True
+RevokeInputBody | toString: ['RevokeInputBody(appkey=\x01, appsecret=\x01)'] | nonnull: ['appkey', 'appsecret'] | jsonprop: False
+RevokeInputHeader | toString: [] | nonnull: [] | jsonprop: False
+TokenInputBody | toString: ['TokenInputBody(grant_type=\x01, appkey=\x01, appsecret=\x01)'] | nonnull: ['grant_type', 'appkey', 'appsecret'] | jsonprop: False
+TokenInputHeader | toString: [] | nonnull: [] | jsonprop: False
+SocketConnectInputBody | toString: [] | nonnull: [] | jsonprop: True
+SocketSubscribeInputBody | toString: ['SocketSubscribeInputBody(header=\x01, body=\x01)'] | nonnull: [] | jsonprop: False
+WebSocketKeyInputBody | toString: [] | nonnull: [] | jsonprop: False
+WebSocketKeyInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticCancelInputBody | toString: ['DomesticCancelInputBody(sym=\x01, trd_div=\x01, ord_qty=\x01, org_ord_no=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_qty', 'org_ord_no'] | jsonprop: False
+DomesticCancelInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticCancelNightInputBody | toString: ['DomesticCancelNightInputBody(sym=\x01, trd_div=\x01, ord_qty=\x01, org_ord_no=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_qty', 'org_ord_no'] | jsonprop: False
+DomesticCancelNightInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticChartDailyInputBody | toString: ['DomesticChartDailyInputBody(nght_tp=\x01, sym=\x01, inq_strt_dt=\x01, inq_ed_dt=\x01, req_qty=\x01, cidx_yn=\x01, nxt_key=\x01, fut_cidx_exp_mod=\x01)'] | nonnull: ['nght_tp', 'sym'] | jsonprop: False
+DomesticChartDailyInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticChartMinuteInputBody | toString: ['DomesticChartMinuteInputBody(nght_tp=\x01, sym=\x01, inq_strt_dt=\x01, strt_tm=\x01, inq_ed_dt=\x01, ed_tm=\x01, req_qty=\x01, dcnt=\x01, cidx_yn=\x01, nxt_key=\x01, fut_cidx_exp_mod=\x01)'] | nonnull: ['nght_tp', 'sym'] | jsonprop: False
+DomesticChartMinuteInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticDepositInputBody | toString: ['DomesticDepositInputBody(biz_dt=\x01)'] | nonnull: ['biz_dt'] | jsonprop: False
+DomesticDepositInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticModifyInputBody | toString: ['DomesticModifyInputBody(sym=\x01, trd_div=\x01, ord_tp_cd=\x01, ord_qty=\x01, ord_pric=\x01, exec_cnd_cd=\x01, org_ord_no=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_tp_cd', 'ord_qty', 'ord_pric', 'exec_cnd_cd', 'org_ord_no'] | jsonprop: False
+DomesticModifyInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticModifyNightInputBody | toString: ['DomesticModifyNightInputBody(sym=\x01, trd_div=\x01, ord_tp_cd=\x01, ord_qty=\x01, ord_pric=\x01, exec_cnd_cd=\x01, org_ord_no=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_tp_cd', 'ord_qty', 'ord_pric', 'exec_cnd_cd', 'org_ord_no'] | jsonprop: False
+DomesticModifyNightInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOpenInterestInputBody | toString: ['DomesticOpenInterestInputBody(nxt_key=\x01)'] | nonnull: [] | jsonprop: False
+DomesticOpenInterestInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOrderInputBody | toString: ['DomesticOrderInputBody(sym=\x01, trd_div=\x01, ord_tp_cd=\x01, ord_qty=\x01, ord_pric=\x01, exec_cnd_cd=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_tp_cd', 'ord_qty', 'ord_pric', 'exec_cnd_cd'] | jsonprop: False
+DomesticOrderInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOrderableQuantityInputBody | toString: ['DomesticOrderableQuantityInputBody(ord_sts=\x01, sym=\x01, trd_div=\x01, ord_pric=\x01)'] | nonnull: ['ord_sts', 'sym', 'trd_div', 'ord_pric'] | jsonprop: False
+DomesticOrderableQuantityInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOrderErrorInputBody | toString: ['DomesticOrderErrorInputBody(inq_dt=\x01, trd_div_cd=\x01, nxt_key=\x01)'] | nonnull: ['inq_dt', 'trd_div_cd'] | jsonprop: False
+DomesticOrderErrorInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOrderHistoryInputBody | toString: ['DomesticOrderHistoryInputBody(trd_div=\x01, exec_div=\x01, trd_tm_div_cd=\x01, ord_div_cd=\x01, nxt_key=\x01)'] | nonnull: ['trd_div', 'exec_div', 'trd_tm_div_cd', 'ord_div_cd'] | jsonprop: False
+DomesticOrderHistoryInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticOrderNightInputBody | toString: ['DomesticOrderNightInputBody(sym=\x01, trd_div=\x01, ord_tp_cd=\x01, ord_qty=\x01, ord_pric=\x01, exec_cnd_cd=\x01)'] | nonnull: ['sym', 'trd_div', 'ord_tp_cd', 'ord_qty', 'ord_pric', 'exec_cnd_cd'] | jsonprop: False
+DomesticOrderNightInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceInputBody | toString: ['DomesticPriceInputBody(sym=\x01)'] | nonnull: ['sym'] | jsonprop: False
+DomesticPriceInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceAllFuturesInputBody | toString: ['DomesticPriceAllFuturesInputBody(prd=\x01)'] | nonnull: ['prd'] | jsonprop: False
+DomesticPriceAllFuturesInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceAllOptionInputBody | toString: ['DomesticPriceAllOptionInputBody(prd=\x01, exp_mon=\x01, nxt_stkr_pric=\x01)'] | nonnull: ['prd', 'exp_mon'] | jsonprop: False
+DomesticPriceAllOptionInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceAllOptionNightInputBody | toString: ['DomesticPriceAllOptionNightInputBody(prd=\x01, exp_mon=\x01, nxt_stkr_pric=\x01)'] | nonnull: ['prd', 'exp_mon'] | jsonprop: False
+DomesticPriceAllOptionNightInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceBidInputBody | toString: ['DomesticPriceBidInputBody(exch_cd=\x01, sym=\x01)'] | nonnull: [] | jsonprop: False
+DomesticPriceBidInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceExpectFillInputBody | toString: ['DomesticPriceExpectFillInputBody(sym=\x01)'] | nonnull: ['sym'] | jsonprop: False
+DomesticPriceExpectFillInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticPriceNightInputBody | toString: ['DomesticPriceNightInputBody(sym=\x01)'] | nonnull: ['sym'] | jsonprop: False
+DomesticPriceNightInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticProductDetailInputBody | toString: [] | nonnull: [] | jsonprop: False
+DomesticProductDetailInputHeader | toString: [] | nonnull: [] | jsonprop: False
+DomesticTrendInvestorInputBody | toString: ['DomesticTrendInvestorInputBody(opt_prd=\x01, ref_dt=\x01, inq_tp=\x01)'] | nonnull: ['opt_prd', 'ref_dt'] | jsonprop: False
+DomesticTrendInvestorInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasBidPriceInputBody | toString: ['OverseasBidPriceInputBody(exch_cd=\x01, sym=\x01)'] | nonnull: ['exch_cd', 'sym'] | jsonprop: False
+OverseasBidPriceInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasChartDailyInputBody | toString: ['OverseasChartDailyInputBody(exch_cd=\x01, sym=\x01, inq_strt_dt=\x01, inq_ed_dt=\x01, req_qty=\x01, cidx_yn=\x01, nxt_key=\x01)'] | nonnull: ['exch_cd', 'sym'] | jsonprop: False
+OverseasChartDailyInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasChartMinuteInputBody | toString: ['OverseasChartMinuteInputBody(exch_cd=\x01, sym=\x01, inq_strt_dt=\x01, strt_tm=\x01, inq_ed_dt=\x01, ed_tm=\x01, req_qty=\x01, dcnt=\x01, cidx_yn=\x01, nxt_key=\x01)'] | nonnull: ['exch_cd', 'sym'] | jsonprop: False
+OverseasChartMinuteInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasCumulativePlInputBody | toString: ['OverseasCumulativePlInputBody(nxt_key=\x01, inq_strt_dt=\x01, inq_ed_dt=\x01, prd_cd=\x01, cvs_cur_cd=\x01, cur_cd=\x01)'] | nonnull: ['inq_strt_dt', 'inq_ed_dt'] | jsonprop: False
+OverseasCumulativePlInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasDepositInputBody | toString: ['OverseasDepositInputBody(biz_dt=\x01, cur_cd=\x01, cvs_div=\x01)'] | nonnull: ['cur_cd', 'cvs_div'] | jsonprop: False
+OverseasDepositInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasMarketOperationsInputBody | toString: ['OverseasMarketOperationsInputBody(nxt_key=\x01, fut_opt_div_cd=\x01, prd_grp_cd=\x01, exch_cd=\x01, cur_cd=\x01, prd_cd=\x01, prd_nm=\x01)'] | nonnull: [] | jsonprop: False
+OverseasMarketOperationsInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOpenInterestInputBody | toString: ['OverseasOpenInterestInputBody(nxt_key=\x01)'] | nonnull: [] | jsonprop: False
+OverseasOpenInterestInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOpenInterestExpiryInputBody | toString: ['OverseasOpenInterestExpiryInputBody(nxt_key=\x01, und_sym=\x01, inq_dy_cnt=\x01)'] | nonnull: [] | jsonprop: False
+OverseasOpenInterestExpiryInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOrderInputBody | toString: ['OverseasOrderInputBody(qt_div_cd=\x01, sym=\x01, trd_div_cd=\x01, glb_ord_tp_cd=\x01, ord_qty=\x01, ord_pric=\x01, stop_pric=\x01, org_ord_no=\x01)'] | nonnull: ['qt_div_cd', 'trd_div_cd', 'glb_ord_tp_cd', 'ord_qty', 'org_ord_no'] | jsonprop: False
+OverseasOrderInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOrderableQuantityInputBody | toString: ['OverseasOrderableQuantityInputBody(sym=\x01, glb_ord_tp_cd=\x01, ord_pric=\x01, stop_pric=\x01)'] | nonnull: ['sym', 'glb_ord_tp_cd', 'ord_pric'] | jsonprop: False
+OverseasOrderableQuantityInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOrderErrorInputBody | toString: ['OverseasOrderErrorInputBody(nxt_key=\x01, inq_dt=\x01)'] | nonnull: ['inq_dt'] | jsonprop: False
+OverseasOrderErrorInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasOrderHistoryInputBody | toString: ['OverseasOrderHistoryInputBody(nxt_key=\x01, inq_div=\x01, prd_cd=\x01, trd_div_cd=\x01)'] | nonnull: ['inq_div', 'trd_div_cd'] | jsonprop: False
+OverseasOrderHistoryInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasPriceInputBody | toString: ['OverseasPriceInputBody(iccurs1=\x01)'] | nonnull: [] | jsonprop: True
+OverseasPriceInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasPriceAllOptionInputBody | toString: ['OverseasPriceAllOptionInputBody(exch_cd=\x01, sym=\x01)'] | nonnull: ['exch_cd'] | jsonprop: False
+OverseasPriceAllOptionInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasProductDetailInputBody | toString: ['OverseasProductDetailInputBody(nxt_key=\x01, fut_opt_div_cd=\x01, prd_grp_cd=\x01, exch_cd=\x01, cur_cd=\x01, sett_cd=\x01, prd_cd=\x01, prd_nm=\x01)'] | nonnull: [] | jsonprop: False
+OverseasProductDetailInputHeader | toString: [] | nonnull: [] | jsonprop: False
+OverseasProductExpiryInputBody | toString: ['OverseasProductExpiryInputBody(nxt_key=\x01, rem_dy=\x01, sym=\x01, fut_opt_div_cd=\x01)'] | nonnull: ['sym'] | jsonprop: False
+OverseasProductExpiryInputHeader | toString: [] | nonnull: [] | jsonprop: False

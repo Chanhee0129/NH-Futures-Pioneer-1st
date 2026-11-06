@@ -1,0 +1,1670 @@
+[
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  8,
+  "접근토큰 발급",
+  "/auth-service/v1/token",
+  "appkey arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  8,
+  "접근토큰 발급",
+  "/auth-service/v1/token",
+  "appsecret arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  8,
+  "접근토큰 발급",
+  "/auth-service/v1/token",
+  "access_token arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  8,
+  "접근토큰 발급",
+  "/auth-service/v1/token",
+  "expires_at arr=1 meta=None"
+ ],
+ [
+  "DATATYPE_MIX",
+  8,
+  "접근토큰 발급",
+  "/auth-service/v1/token",
+  {
+   "S": 8,
+   "N": 1
+  }
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  79,
+  "접근토큰 폐기",
+  "/auth-service/v1/revoke",
+  "appkey arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  79,
+  "접근토큰 폐기",
+  "/auth-service/v1/revoke",
+  "appsecret arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  79,
+  "접근토큰 폐기",
+  "/auth-service/v1/revoke",
+  "timestamp arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  79,
+  "접근토큰 폐기",
+  "/auth-service/v1/revoke",
+  "message arr=1 meta=None"
+ ],
+ [
+  "DATATYPE_MIX",
+  79,
+  "접근토큰 폐기",
+  "/auth-service/v1/revoke",
+  {
+   "S": 6,
+   "N": 1
+  }
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  80,
+  "웹소켓 키 발급",
+  "/permission/v1/web-socket-key",
+  "access_key arr=1 meta=None"
+ ],
+ [
+  "DATATYPE_MIX",
+  80,
+  "웹소켓 키 발급",
+  "/permission/v1/web-socket-key",
+  {
+   "S": 2
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  219,
+  "국내0x18선물전체시세",
+  "/trade/v1/domestic/price-all-futures",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}], 조회 조건에 해당하는 선물 종목별 시세가 '"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  219,
+  "국내0x18선물전체시세",
+  "/trade/v1/domestic/price-all-futures",
+  "occurs1_high_pric_dt arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  219,
+  "국내0x18선물전체시세",
+  "/trade/v1/domestic/price-all-futures",
+  {
+   "S": 2,
+   "N": 34,
+   "null": 1
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  225,
+  "국내0x18옵션전체시세",
+  "/trade/v1/domestic/price-all-option",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  225,
+  "국내0x18옵션전체시세",
+  "/trade/v1/domestic/price-all-option",
+  {
+   "S": 2,
+   "N": 69,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  225,
+  "국내0x18옵션전체시세",
+  "/trade/v1/domestic/price-all-option",
+  "nxt_stkr_pric req=N default='99999999' len=16"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  232,
+  "국내0x18종목예상체결가",
+  "/trade/v1/domestic/price-expect-fill",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  232,
+  "국내0x18종목예상체결가",
+  "/trade/v1/domestic/price-expect-fill",
+  {
+   "S": 2,
+   "N": 10,
+   "null": 1
+  }
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "inq_ed_dt: desc='기본:99999999\n조회 종료일 \n(조건 적용 시 시작일 필수)'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  {
+   "S": 2,
+   "N": 25,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "inq_strt_dt req=N default='00000000' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "inq_ed_dt req=N default='99999999' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "req_qty req=N default='300건' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "dcnt req=N default='5' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "cidx_yn req=N default='0' len=1"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "nxt_key req=N default='99999999' len=24"
+ ],
+ [
+  "DEFAULT_INFO",
+  236,
+  "국내0x18차트(분)",
+  "/trade/v1/domestic/chart-minute",
+  "fut_cidx_exp_mod req=N default='0' len=1"
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "inq_ed_dt: desc='기본:99999999\n조회 종료일 \n(조건 적용 시 시작일 필수)'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  {
+   "S": 2,
+   "N": 20,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "inq_strt_dt req=N default='00000000' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "inq_ed_dt req=N default='99999999' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "req_qty req=N default='300건' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "cidx_yn req=N default='0' len=1"
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "nxt_key req=N default='99999999' len=24"
+ ],
+ [
+  "DEFAULT_INFO",
+  237,
+  "국내0x18차트(일)",
+  "/trade/v1/domestic/chart-daily",
+  "fut_cidx_exp_mod req=N default='0' len=1"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "ins_buy arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "ins_buy_rt arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "ins_sel arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "ins_sel_rt arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "ins_buy_net arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "occurs1_ins_buy_net arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  {
+   "S": 2,
+   "N": 83
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  240,
+  "국내0x18투자자직전매매동향",
+  "/trade/v1/domestic/trend-investor",
+  "inq_tp req=N default='1' len=1"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  241,
+  "국내0x18품목별세부정보",
+  "/trade/v1/domestic/product-detail",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  241,
+  "국내0x18품목별세부정보",
+  "/trade/v1/domestic/product-detail",
+  {
+   "S": 2,
+   "N": 14,
+   "": 1
+  }
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  242,
+  "국내0x18현재가",
+  "/trade/v1/domestic/price",
+  "life_high_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  242,
+  "국내0x18현재가",
+  "/trade/v1/domestic/price",
+  "high_pric_dt arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  242,
+  "국내0x18현재가",
+  "/trade/v1/domestic/price",
+  "life_low_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  242,
+  "국내0x18현재가",
+  "/trade/v1/domestic/price",
+  "pd_sett_pric arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  242,
+  "국내0x18현재가",
+  "/trade/v1/domestic/price",
+  {
+   "S": 2,
+   "N": 52
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  244,
+  "국내0x18호가",
+  "/trade/v1/domestic/price-bid",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}], 호가 데이터 배열의 각 항목에 대한 매도/'"
+ ],
+ [
+  "DATATYPE_MIX",
+  244,
+  "국내0x18호가",
+  "/trade/v1/domestic/price-bid",
+  {
+   "S": 2,
+   "N": 43,
+   "": 1
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  226,
+  "국내0x18옵션전체시세(야간)",
+  "/trade/v1/domestic/price-all-option-night",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  226,
+  "국내0x18옵션전체시세(야간)",
+  "/trade/v1/domestic/price-all-option-night",
+  {
+   "S": 2,
+   "N": 26,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  226,
+  "국내0x18옵션전체시세(야간)",
+  "/trade/v1/domestic/price-all-option-night",
+  "nxt_stkr_pric req=N default='99999999' len=16"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  243,
+  "국내0x18현재가(야간)",
+  "/trade/v1/domestic/price-night",
+  "life_high_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  243,
+  "국내0x18현재가(야간)",
+  "/trade/v1/domestic/price-night",
+  "high_pric_dt arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  243,
+  "국내0x18현재가(야간)",
+  "/trade/v1/domestic/price-night",
+  "life_low_pric arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  243,
+  "국내0x18현재가(야간)",
+  "/trade/v1/domestic/price-night",
+  {
+   "S": 2,
+   "N": 49
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  216,
+  "국내0x18주문내역",
+  "/trade/v1/domestic/order-history",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  216,
+  "국내0x18주문내역",
+  "/trade/v1/domestic/order-history",
+  {
+   "S": 2,
+   "N": 58,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  216,
+  "국내0x18주문내역",
+  "/trade/v1/domestic/order-history",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DATATYPE_MIX",
+  221,
+  "국내0x18신규주문",
+  "/trade/v1/domestic/order",
+  {
+   "S": 2,
+   "N": 9
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  223,
+  "국내0x18예수금조회",
+  "/trade/v1/domestic/deposit",
+  {
+   "S": 2,
+   "N": 65
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  227,
+  "국내0x18잔고내역",
+  "/trade/v1/domestic/open-interest",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  227,
+  "국내0x18잔고내역",
+  "/trade/v1/domestic/open-interest",
+  {
+   "S": 2,
+   "N": 18,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  227,
+  "국내0x18잔고내역",
+  "/trade/v1/domestic/open-interest",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DATATYPE_MIX",
+  230,
+  "국내0x18정정주문",
+  "/trade/v1/domestic/modify",
+  {
+   "S": 2,
+   "N": 10
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  234,
+  "국내0x18주문가능수량",
+  "/trade/v1/domestic/orderable-quantity",
+  {
+   "S": 2,
+   "N": 8
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  235,
+  "국내0x18주문오류내역",
+  "/trade/v1/domestic/order-error",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  235,
+  "국내0x18주문오류내역",
+  "/trade/v1/domestic/order-error",
+  {
+   "S": 2,
+   "N": 30,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  235,
+  "국내0x18주문오류내역",
+  "/trade/v1/domestic/order-error",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DATATYPE_MIX",
+  238,
+  "국내0x18취소주문",
+  "/trade/v1/domestic/cancel",
+  {
+   "S": 2,
+   "N": 7
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  222,
+  "국내0x18신규주문(야간)",
+  "/trade/v1/domestic/order-night",
+  {
+   "S": 2,
+   "N": 9
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  231,
+  "국내0x18정정주문(야간)",
+  "/trade/v1/domestic/modify-night",
+  {
+   "S": 2,
+   "N": 10
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  239,
+  "국내0x18취소주문(야간)",
+  "/trade/v1/domestic/cancel-night",
+  {
+   "S": 2,
+   "N": 7
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "header(N) -> action(Y)"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "body(N) -> action_code(Y)"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "body(N) -> action_sym(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "action_sym arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "ask_best_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  "bid_best_pric arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  191,
+  "국내0x18시세체결",
+  "/trade/v1/KA",
+  {
+   "O": 2,
+   "null": 1,
+   "N": 49
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  "action_sym arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  192,
+  "국내0x18시세호가",
+  "/trade/v1/KB",
+  {
+   "O": 2,
+   "N": 180
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "action_sym arr=1 meta=None"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "ask_best_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  "bid_best_pric arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  193,
+  "국내0x18시세체결(야간)",
+  "/trade/v1/KC",
+  {
+   "O": 2,
+   "N": 48
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  "action_sym arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  194,
+  "국내0x18시세호가(야간)",
+  "/trade/v1/KD",
+  {
+   "O": 2,
+   "N": 114
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  207,
+  "국내0x18주문/체결",
+  "/trade/v1/O1_K",
+  {
+   "O": 2,
+   "N": 47
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  266,
+  "해외0x18옵션전체시세",
+  "/trade/v1/overseas/price-all-option",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  266,
+  "해외0x18옵션전체시세",
+  "/trade/v1/overseas/price-all-option",
+  {
+   "S": 2,
+   "N": 28,
+   "": 1
+  }
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  268,
+  "해외0x18장운영정보",
+  "/trade/v1/overseas/market-operations",
+  "prd_nm: desc='검색구분코드 공백이 아닐경우 필수'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  268,
+  "해외0x18장운영정보",
+  "/trade/v1/overseas/market-operations",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  268,
+  "해외0x18장운영정보",
+  "/trade/v1/overseas/market-operations",
+  {
+   "S": 2,
+   "N": 22,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  268,
+  "해외0x18장운영정보",
+  "/trade/v1/overseas/market-operations",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "inq_ed_dt: desc='기본:99999999\n조회 종료일 \n(조건 적용 시 시작일 필수)'"
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "ed_tm: desc='기본:235959\n조회 종료시간 \n(조건 적용 시 시작시간 필수)'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  {
+   "S": 2,
+   "N": 25,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "inq_strt_dt req=N default='00000000' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "strt_tm req=N default='000000' len=6"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "inq_ed_dt req=N default='99999999' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "ed_tm req=N default='235959' len=6"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "req_qty req=N default='300건' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "dcnt req=N default='5' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "cidx_yn req=N default='0' len=1"
+ ],
+ [
+  "DEFAULT_INFO",
+  273,
+  "해외0x18차트(분)",
+  "/trade/v1/overseas/chart-minute",
+  "nxt_key req=N default='99999999' len=32"
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "inq_ed_dt: desc='기본:99999999\n조회 종료일 \n(조건 적용 시 시작일 필수)'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  {
+   "S": 2,
+   "N": 19,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "inq_strt_dt req=N default='00000000' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "inq_ed_dt req=N default='99999999' len=8"
+ ],
+ [
+  "DEFAULT_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "req_qty req=N default='300건' len=4"
+ ],
+ [
+  "DEFAULT_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "cidx_yn req=N default='0' len=1"
+ ],
+ [
+  "DEFAULT_INFO",
+  274,
+  "해외0x18차트(일)",
+  "/trade/v1/overseas/chart-daily",
+  "nxt_key req=N default='99999999' len=32"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  275,
+  "해외0x18품목별세부정보",
+  "/trade/v1/overseas/product-detail",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  275,
+  "해외0x18품목별세부정보",
+  "/trade/v1/overseas/product-detail",
+  {
+   "S": 2,
+   "N": 21,
+   "null": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  275,
+  "해외0x18품목별세부정보",
+  "/trade/v1/overseas/product-detail",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "Iccurs1(N) -> iccurs1_exch_cd(Y)"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "Iccurs1(N) -> iccurs1_sym(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "Iccurs1 type=B arr=1 req=N desc='객체'"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "occurs1_pre_sett_dy arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  "occurs1_fal_trd_qty arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  276,
+  "해외0x18현재가",
+  "/trade/v1/overseas/price",
+  {
+   "S": 2,
+   "null": 2,
+   "N": 29
+  }
+ ],
+ [
+  "DATATYPE_MIX",
+  277,
+  "해외0x18호가",
+  "/trade/v1/overseas/bid-price",
+  {
+   "S": 2,
+   "N": 62
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  261,
+  "해외0x18누적손익현황",
+  "/trade/v1/overseas/cumulative-pl",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  261,
+  "해외0x18누적손익현황",
+  "/trade/v1/overseas/cumulative-pl",
+  {
+   "S": 2,
+   "N": 15,
+   "null": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  261,
+  "해외0x18누적손익현황",
+  "/trade/v1/overseas/cumulative-pl",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DEFAULT_INFO",
+  261,
+  "해외0x18누적손익현황",
+  "/trade/v1/overseas/cumulative-pl",
+  "cvs_cur_cd req=N default='USD' len=3"
+ ],
+ [
+  "DEFAULT_INFO",
+  261,
+  "해외0x18누적손익현황",
+  "/trade/v1/overseas/cumulative-pl",
+  "cur_cd req=N default='전체' len=3"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  262,
+  "해외0x18만기일조회",
+  "/trade/v1/overseas/product-expiry",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  262,
+  "해외0x18만기일조회",
+  "/trade/v1/overseas/product-expiry",
+  {
+   "S": 2,
+   "N": 15,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  262,
+  "해외0x18만기일조회",
+  "/trade/v1/overseas/product-expiry",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DEFAULT_INFO",
+  262,
+  "해외0x18만기일조회",
+  "/trade/v1/overseas/product-expiry",
+  "rem_dy req=N default='30' len=5"
+ ],
+ [
+  "DEFAULT_INFO",
+  262,
+  "해외0x18만기일조회",
+  "/trade/v1/overseas/product-expiry",
+  "fut_opt_div_cd req=N default='공백' len=1"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  263,
+  "해외0x18주문내역",
+  "/trade/v1/overseas/order-history",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  263,
+  "해외0x18주문내역",
+  "/trade/v1/overseas/order-history",
+  {
+   "S": 2,
+   "N": 58,
+   "null": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  263,
+  "해외0x18주문내역",
+  "/trade/v1/overseas/order-history",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  264,
+  "해외0x18보유포지션만기조회",
+  "/trade/v1/overseas/open-interest-expiry",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  264,
+  "해외0x18보유포지션만기조회",
+  "/trade/v1/overseas/open-interest-expiry",
+  {
+   "S": 2,
+   "N": 16,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  264,
+  "해외0x18보유포지션만기조회",
+  "/trade/v1/overseas/open-interest-expiry",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "DATATYPE_MIX",
+  265,
+  "해외0x18예수금조회",
+  "/trade/v1/overseas/deposit",
+  {
+   "S": 2,
+   "N": 61
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  267,
+  "해외0x18잔고내역",
+  "/trade/v1/overseas/open-interest",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  267,
+  "해외0x18잔고내역",
+  "/trade/v1/overseas/open-interest",
+  {
+   "S": 2,
+   "N": 24,
+   "null": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  267,
+  "해외0x18잔고내역",
+  "/trade/v1/overseas/open-interest",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  270,
+  "해외0x18주문",
+  "/trade/v1/overseas/order",
+  "sym: desc='필수입력'"
+ ],
+ [
+  "DATATYPE_MIX",
+  270,
+  "해외0x18주문",
+  "/trade/v1/overseas/order",
+  {
+   "S": 2,
+   "N": 19
+  }
+ ],
+ [
+  "REQ_N_BUT_DESC_REQUIRED",
+  271,
+  "해외0x18주문가능수량",
+  "/trade/v1/overseas/orderable-quantity",
+  "stop_pric: desc='해외주문유형이 STOP 주문의 유형일때 필수'"
+ ],
+ [
+  "DATATYPE_MIX",
+  271,
+  "해외0x18주문가능수량",
+  "/trade/v1/overseas/orderable-quantity",
+  {
+   "S": 2,
+   "N": 13
+  }
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  272,
+  "해외0x18주문오류내역",
+  "/trade/v1/overseas/order-error",
+  "Occurs1 type=Y arr=1 req=N desc='Array[{Object}]'"
+ ],
+ [
+  "DATATYPE_MIX",
+  272,
+  "해외0x18주문오류내역",
+  "/trade/v1/overseas/order-error",
+  {
+   "S": 2,
+   "N": 27,
+   "": 1
+  }
+ ],
+ [
+  "DEFAULT_INFO",
+  272,
+  "해외0x18주문오류내역",
+  "/trade/v1/overseas/order-error",
+  "nxt_key req=N default='공백' len=100"
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "action_sym arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "ask_best_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "bid_best_pric arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  "fal_trd_qty arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  180,
+  "해외0x18시세체결",
+  "/trade/v1/FA",
+  {
+   "O": 2,
+   "N": 38
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  "action_sym arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  189,
+  "해외0x18시세호가",
+  "/trade/v1/FB",
+  {
+   "O": 2,
+   "N": 55
+  }
+ ],
+ [
+  "PARENT_OPTIONAL_CHILD_REQUIRED",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "header(N) -> api_ver(Y)"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "header type=B arr=0 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "api_ver arr=1 meta=N"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "action arr=1 meta=N"
+ ],
+ [
+  "OBJECT_FIELD_INFO",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "body type=B arr=1 req=N desc=''"
+ ],
+ [
+  "ARRAYSIZE_ON_SCALAR",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  "action_code arr=1 meta=N"
+ ],
+ [
+  "DATATYPE_MIX",
+  190,
+  "해외0x18주문/체결",
+  "/trade/v1/O1",
+  {
+   "O": 2,
+   "N": 47
+  }
+ ]
+]

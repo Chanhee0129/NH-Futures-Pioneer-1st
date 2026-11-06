@@ -1,0 +1,778 @@
+{
+ "generated_for": "week04 error audit section 5 (offline)",
+ "scenarios": [
+  {
+   "id": "A",
+   "title": "동일 종목 1계약 vs 2계약 (국내 10KTB)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000001001",
+     "occurs1_org_ord_no": "0000001001",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000001.000000000",
+     "occurs1_exec_qty": "00000000000001.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.330000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    },
+    {
+     "occurs1_ord_no": "0000001002",
+     "occurs1_org_ord_no": "0000001002",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000002.000000000",
+     "occurs1_exec_qty": "00000000000002.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.340000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "A676C000": 3
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000001001] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000001002] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[A676C000]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "국내 주문내역 occurs1_avg_exec_pric 는 DEMO 에서 항상 0 → 2계약 주문의 평균체결가는 occurs1_exec_pric 로 대체 불가(개별 체결가 1개만 노출). 기존 제보(국내 평균체결가격 0)와 동일 원인."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "B",
+   "title": "동일 종목 2개 주문(1+1) vs 한 주문 2계약",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000001101",
+     "occurs1_org_ord_no": "0000001101",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000001.000000000",
+     "occurs1_exec_qty": "00000000000001.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.330000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    },
+    {
+     "occurs1_ord_no": "0000001102",
+     "occurs1_org_ord_no": "0000001102",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000001.000000000",
+     "occurs1_exec_qty": "00000000000001.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.350000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    },
+    {
+     "occurs1_ord_no": "0000001103",
+     "occurs1_org_ord_no": "0000001103",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000002.000000000",
+     "occurs1_exec_qty": "00000000000002.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.340000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "A676C000": 4
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000001101] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000001102] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000001103] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[A676C000]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "VWAP(1+1)=107.340000000 vs 2계약 exec_pric=00000000000107.340000000 — 서로 다른 주문의 가격 동일성은 가정하지 않음(명세상 보장 없음)."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "C",
+   "title": "두 종목 순차 신규주문 (해외 MESZ26, MCLZ26)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000032",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007642.00",
+     "occurs1_exec_pric": "000000007642.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000034",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MCLZ26",
+     "occurs1_trd_tp": "2",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000000100.90",
+     "occurs1_exec_pric": "000000000100.90",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "MESZ26": 1,
+    "MCLZ26": -1
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000032] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000034] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MESZ26]",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MCLZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "D",
+   "title": "두 종목 주문내역·잔고 혼합",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000041",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000002",
+     "occurs1_exec_qty": "0000002",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007640.00",
+     "occurs1_exec_pric": "000000007640.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000042",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MCLZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000003",
+     "occurs1_exec_qty": "0000003",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000000101.00",
+     "occurs1_exec_pric": "000000000101.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000043",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "2",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007645.00",
+     "occurs1_exec_pric": "000000007645.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "MESZ26": 1,
+    "MCLZ26": 3
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000041] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000042] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000043] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MESZ26]",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MCLZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "E",
+   "title": "부분체결 후 잔량 조회 (ord_sts 4, rem=3)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000051",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MCLZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000005",
+     "occurs1_exec_qty": "0000002",
+     "occurs1_ord_rem_qty": "0000003",
+     "occurs1_ord_avg_pric": "000000000100.95",
+     "occurs1_exec_pric": "000000000100.95",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "4",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": [
+    {
+     "header": {
+      "action_code": "O1"
+     },
+     "body": {
+      "ord_no": "0000000051",
+      "sym": "MCLZ26",
+      "trd_div": "1",
+      "ord_sts": "4",
+      "exec_qty": "0000002",
+      "per_exec_qty": "0000002",
+      "exec_pric": "000000000100.95",
+      "rem_ord_qty": "0000003",
+      "exec_no": "0000009001"
+     }
+    }
+   ],
+   "expected_positions": {
+    "MCLZ26": 2
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000051] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "ws_fill_matches_history[0000000051]",
+     "pass": true
+    },
+    {
+     "check": "duplicate_ws_notices_ignored_by_exec_no",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MCLZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "F",
+   "title": "부분체결 후 남은 수량 취소 (국내)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000061",
+     "occurs1_org_ord_no": "0000000061",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000010.000000000",
+     "occurs1_exec_qty": "00000000000004.000000000",
+     "occurs1_rem_ord_qty": "00000000000006.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.300000000",
+     "occurs1_ord_sts": "4",
+     "occurs1_ord_div_cd": "1"
+    },
+    {
+     "occurs1_ord_no": "0000000062",
+     "occurs1_org_ord_no": "0000000061",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000006.000000000",
+     "occurs1_exec_qty": "00000000000000.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000006.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000000.000000000",
+     "occurs1_ord_sts": "8",
+     "occurs1_ord_div_cd": "1"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "A676C000": 4
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000061] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000062] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[A676C000]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "취소주문 행은 원주문번호(occurs1_org_ord_no)=61 로 연결. 취소 후 원주문 61의 occurs1_rem_ord_qty 가 0 으로 갱신되는지(6 잔량 → 0)는 서버 동작으로, 명세에 정의 없음 → NEEDS_POLICY_CLARIFICATION."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "G",
+   "title": "정정·취소 후 주문번호 연결 (해외 org_ord_no 체인)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000071",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000000",
+     "occurs1_ord_rem_qty": "0000001",
+     "occurs1_ord_avg_pric": "000000007600.00",
+     "occurs1_exec_pric": "000000007600.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "3",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000072",
+     "occurs1_org_ord_no": "0000000071",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000000",
+     "occurs1_ord_rem_qty": "0000001",
+     "occurs1_ord_avg_pric": "000000007610.00",
+     "occurs1_exec_pric": "000000007610.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "3",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000073",
+     "occurs1_org_ord_no": "0000000072",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000000",
+     "occurs1_ord_rem_qty": "0000001",
+     "occurs1_ord_avg_pric": "000000000000.00",
+     "occurs1_exec_pric": "000000000000.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "8",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "MESZ26": 0
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000071] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000072] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000073] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MESZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "해외 주문 API 요청 org_ord_no 는 '필수 Y, 기본 0, 정정·취소 필수입력' 으로 3중 기술 → 신규주문 시 0 전송 여부가 모호(정적 발견 F-DOC-ORG_ORD_NO)."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "H",
+   "title": "포지션 청산 전후 주문가능수량 비교",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000081",
+     "occurs1_org_ord_no": "0000000081",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "1",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000010.000000000",
+     "occurs1_exec_qty": "00000000000010.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000107.980000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    },
+    {
+     "occurs1_ord_no": "0000000082",
+     "occurs1_org_ord_no": "0000000082",
+     "occurs1_sym": "A676C000",
+     "occurs1_trd_div": "2",
+     "occurs1_trd_dt": "20261105",
+     "occurs1_ord_qty": "00000000000010.000000000",
+     "occurs1_exec_qty": "00000000000010.000000000",
+     "occurs1_rem_ord_qty": "00000000000000.000000000",
+     "occurs1_cxl_qty": "00000000000000.000000000",
+     "occurs1_avg_exec_pric": "00000000000000.000000000",
+     "occurs1_exec_pric": "00000000000108.000000000",
+     "occurs1_ord_sts": "6",
+     "occurs1_ord_div_cd": "1"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "A676C000": 0
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000081] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000082] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[A676C000]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "관측값(2026-10-30 DEMO): 보유 0 상태에서 ord_psb_qty=30, cls_psb_qty=0, ord_psb_amt=100,000,000 (주문가능수량 API). 보유 10계약 상태의 스냅샷은 저장돼 있지 않아 청산 전/후 비교는 모의서버 조회 승인 항목."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "I",
+   "title": "동일 종목 반대 방향 거래 (매수 2 → 매도 1 → 잔고 1)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000091",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000002",
+     "occurs1_exec_qty": "0000002",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007640.00",
+     "occurs1_exec_pric": "000000007640.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000092",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "2",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007641.00",
+     "occurs1_exec_pric": "000000007641.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "MESZ26": 1
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000091] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000092] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MESZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "해외 잔고내역 명세는 occurs1_trd_tp(1:매수,2:매도)+occurs1_opint_qty 로 순포지션을 표현. 매수·매도 양건(헤지) 보유를 허용하는지는 hdg_tp(헤지구분, 백엔드 기본 9:전체) 정책 미확인."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "J",
+   "title": "서로 다른 통화 상품 보유 (USD MES + HKD HSI 가정)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000101",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MESZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000007640.00",
+     "occurs1_exec_pric": "000000007640.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    },
+    {
+     "occurs1_ord_no": "0000000102",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "HSIZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000026000.00",
+     "occurs1_exec_pric": "000000026000.00",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "HKD"
+    }
+   ],
+   "ws": null,
+   "expected_positions": {
+    "MESZ26": 1,
+    "HSIZ26": 1
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000101] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000102] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MESZ26]",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[HSIZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "해외 예수금조회는 cur_cd 필수(통화별) + cvs_div(1:개별,2:환산). 통화별 증거금 합산 규칙·환산환율(ref_exrt) 적용 시점은 명세에 없음 → 단순 합산을 정답으로 쓰지 않음."
+   ],
+   "expectation_source": "spec field semantics only"
+  },
+  {
+   "id": "K",
+   "title": "중복 체결통보 처리 (같은 exec_no 2회 수신)",
+   "orders": [
+    {
+     "occurs1_ord_no": "0000000111",
+     "occurs1_org_ord_no": "0000000000",
+     "occurs1_sym": "MCLZ26",
+     "occurs1_trd_tp": "1",
+     "occurs1_ord_qty": "0000001",
+     "occurs1_exec_qty": "0000001",
+     "occurs1_ord_rem_qty": "0000000",
+     "occurs1_ord_avg_pric": "000000000100.90",
+     "occurs1_exec_pric": "000000000100.90",
+     "occurs1_exec_tm": "20261105093907",
+     "occurs1_ord_sts": "6",
+     "occurs1_cur_cd": "USD"
+    }
+   ],
+   "ws": [
+    {
+     "header": {
+      "action_code": "O1"
+     },
+     "body": {
+      "ord_no": "0000000111",
+      "sym": "MCLZ26",
+      "trd_div": "1",
+      "ord_sts": "6",
+      "exec_qty": "0000001",
+      "per_exec_qty": "0000001",
+      "exec_pric": "000000000100.90",
+      "rem_ord_qty": "0000000",
+      "exec_no": "0000009100"
+     }
+    },
+    {
+     "header": {
+      "action_code": "O1"
+     },
+     "body": {
+      "ord_no": "0000000111",
+      "sym": "MCLZ26",
+      "trd_div": "1",
+      "ord_sts": "6",
+      "exec_qty": "0000001",
+      "per_exec_qty": "0000001",
+      "exec_pric": "000000000100.90",
+      "rem_ord_qty": "0000000",
+      "exec_no": "0000009100"
+     }
+    }
+   ],
+   "expected_positions": {
+    "MCLZ26": 1
+   },
+   "checks": [
+    {
+     "check": "order_number_unique",
+     "pass": true
+    },
+    {
+     "check": "qty_conservation[0000000111] ord=exec+rem+cxl",
+     "pass": true
+    },
+    {
+     "check": "ws_fill_matches_history[0000000111]",
+     "pass": true
+    },
+    {
+     "check": "duplicate_ws_notices_ignored_by_exec_no",
+     "pass": true
+    },
+    {
+     "check": "position_matches_fills[MCLZ26]",
+     "pass": true
+    }
+   ],
+   "all_pass": true,
+   "notes": [
+    "O1 명세에 exec_no(체결번호)가 있으므로 exec_no 기준 멱등 처리 가능. 국내 O1_K 명세도 exec_no 존재. 서버가 실제로 중복 전송하는지는 미관측."
+   ],
+   "expectation_source": "spec field semantics only"
+  }
+ ]
+}

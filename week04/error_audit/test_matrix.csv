@@ -1,0 +1,56 @@
+﻿test_id,api,dimension,input,record,status,finding,approval,note
+T-01,해외_현재가,유효 종목 1개(배열),[FCME/MESZ26],"200, nrec 1, 1행 MESZ26 7715.25, 순서 n/a","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-01b,해외_현재가,"유효 종목 1개(객체, SDK 직렬화 형태)",{FCME/MESZ26},"200, nrec 1, 1행 — 객체 수용","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-02,해외_현재가,유효 종목 2개 같은 거래소,"[FCME/MESZ26, FCME/MNQZ26]","200, Content-Length 0, 본문 빈 문자열, nrec/행 없음 (재시도 T-02r 동일)","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-03,해외_현재가,유효 종목 3개,"[FCME/MESZ26, FCME/MNQZ26, FCME/MCLZ26]","200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-04,해외_현재가,서로 다른 거래소,"[FCME/MESZ26, FSGX/FCHX26]","200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-05x,해외_현재가,순서 변경,"[FCME/MNQZ26, FCME/MESZ26]","200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-06x,해외_현재가,동일 종목 중복,"[FCME/MESZ26, FCME/MESZ26]","200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-07x,해외_현재가,유효+잘못된 종목 혼합,"[FCME/MESZ26, FCME/XXXX99]","200, 빈 본문 (부분 성공/전체 실패 구분 불가)","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-08,해외_현재가,"2종목 + nrec=""2"" 명시",[2 valid] + nrec,"200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-02s,해외_현재가,유효 2종목 다른 조합,"[FCME/MCLZ26, FCME/MGCZ26]","200, 빈 본문","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-01s,해외_현재가,1종목 대조군,[FCME/MNQZ26],"200, nrec 1, 1행 MNQZ26","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F24/F01/F02,승인됨(읽기 전용),evidence/live_readonly_20261105/
+T-05,국내_주문/체결 WebSocket,action_code O1_K vs O1 구독,"session_init 후 action A/D, action_code O1_K 그리고 O1",O1_K: RT_FAIL '허용된 action_code가 아닙니다' / O1: RT_INIT,"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F14,승인됨,주문 없음
+T-06,국내_차트(분),nxt_key 재요청 순환 여부,11/05 분봉 req_qty 9999 → 응답 nxt_key 20261105084500 로 재요청,"두 응답 동일(nrec 411, 411행, 동일 nxt_key) → 순환","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F16,승인됨,
+T-07,국내/해외 주문내역,과거일 주문 조회,전체 조건으로 11/05 조회,"국내 nrec 0000(10/30 주문 미포함), 해외 nrec 0000(11/02 주문 미포함)","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F20,승인됨,
+T-09,국내_현재가,장 마감 후 월물최고가 갱신,23:14 KST A676C000/A656C000,high 109.19 > life_high 108.74(dt 20261104); 103.69 > 103.63 — 마감 후에도 전일 값,"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F05,승인됨,
+T-10,공통 게이트웨이,Authorization 헤더 누락 호출,국내_현재가 헤더 없이 1회,401 EGW023 '접근토큰이 누락되었습니다: Authorization.' (SDK 문서 EGW021 아님),"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F07,승인됨,
+T-11,국내_호가,ETR023 재현,정상 요청 3회(장마감 후),"3/3 200, cum_trd_amt '8885687.7'","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F10,승인됨,장중 재시도 필요
+T-12,해외_보유포지션만기조회,exec_pric 콤마 포맷,보유 포지션 1계약 상태에서 조회,occurs1_exec_pric 형식,NOT_TESTED,F12,모의주문 P-01 승인 필요,보유 포지션 필요 → 모의주문 승인 별도
+T-13,해외_장운영정보,모의 운영시간,CME 에너지 선물 7개,MCL 08:00 ~ 07:00 (FAQ 07~23:59 와 상이),"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",F19,승인됨,
+T-14,해외_주문가능수량,비공개 증거금 필드 노출 여부,MCLZ26 시장가,키 9개 = 명세(비공개 필드 없음); prd_cd='USD' 오류 발견,"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)","F18,F25",승인됨,
+T-15,국내 품목별세부정보·주문가능수량·예수금,증거금 정합,10KTB,"init 3.03%/mtn 2.02%/계약당 3,305,124원 ↔ 1억/3,305,124=30.25→ord_psb_qty 30 정합; 예수금 증거금 0(무포지션)","EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)",증거금 감사,승인됨,
+T-16,해외 예수금·품목별세부정보,"cvs_div 1 vs 2, 비공개 필드",USD,fx_psb_amt 만 상이(F26); product-detail 키 11개 = 명세,"EXECUTED 2026-11-05 (DEMO 읽기 전용, 승인)","F18,F26",승인됨,
+R-01,국내_선물전체시세,미탐색 API,prd 67 / 01,"200, nrec '2'/'7'(미패딩, 명세 len 5), 필드 명세 일치",EXECUTED 2026-11-06 (DEMO 읽기 전용),F15,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-02,국내_옵션전체시세,nxt_stkr_pric 페이징,"01/261210, 2페이지","261행 + 261행(942.5→292.5), 페이징 정상",EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-03,국내_종목예상체결가,미탐색 API,A676C000,"200, 100행 예상체결(08:42~08:44)",EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-04,국내_차트(일),req_qty=5 + nxt_key 2페이지,A676C000 10/01~11/06,"24행 전부 ×2, 동일 nxt_key → req_qty 무시·순환",EXECUTED 2026-11-06 (DEMO 읽기 전용),"F27,F16","승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-05,국내_차트(분),req_qty=5 + nxt_key 2페이지,A676C000 11/06,32행 전부 ×2 → req_qty 무시·순환,EXECUTED 2026-11-06 (DEMO 읽기 전용),"F27,F16","승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-06,국내_투자자직전매매동향,미탐색 API,"011/20261105, 671/20261106","1회 20초 무응답, 1회 200 정상",EXECUTED 2026-11-06 (DEMO 읽기 전용),F10,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-07,국내_현재가(야간)·옵션전체시세(야간),모의 지원 여부,주간 시간대 호출,400 EGW053 '모의투자에서 호출 불가' (명세에 '모의 환경 미지원' 기재됨 → 정상),EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-08,국내_잔고내역,무포지션,-,"nrec 0000, Occurs1 생략",EXECUTED 2026-11-06 (DEMO 읽기 전용),F15,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-09,국내_주문오류내역,당일/과거일,"20261106, 20261027",둘 다 nrec 0000 (오류 주문 없음),EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-10,국내_호가,장중 ETR023 재현,3회,"2회 200, 1회 20초 무응답",EXECUTED 2026-11-06 (DEMO 읽기 전용),F10,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-11,오류 경로 9종,입력 검증·오류코드,"미존재 종목, exch_cd XXX, nght_tp 누락, text/plain, GET, 미존재 경로, 잘못된 토큰, 해외 토큰, req_qty 20000",200 공백/200 무시/ETR023/415 ERC000/400 ERC002/400 ESTAT003/401 EG047/403 EGW016/400 ETR015,EXECUTED 2026-11-06 (DEMO 읽기 전용),"F28,F30","승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-12,접근토큰 발급 오류,"grant_type 오류, appsecret 누락",-,"400 EAU023 / 400 EAU030(errorStatus 'BAD_REQUEST' 문자열, errorPath /v1/oauth2/token)",EXECUTED 2026-11-06 (DEMO 읽기 전용),F30,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-20,해외_호가,정상 / exch_cd 접두어 누락,FCME·CME MESZ26,200 정상 / 400 EMG_001 '[]종목을 찾을 수 없습니다',EXECUTED 2026-11-06 (DEMO 읽기 전용),F30,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-21,해외_차트(일),"req_qty=5, sym 공백, 2페이지",MESZ26,"27행 전부, sym '', nxt_key 32자리 9 → 재요청 동일",EXECUTED 2026-11-06 (DEMO 읽기 전용),"F27,F06","승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-22,해외_차트(분),req_qty=5 페이징,MCLZ26 dcnt 1,"495행 + 4행(정상 분할), sym '', 종료 표식 32자리 9",EXECUTED 2026-11-06 (DEMO 읽기 전용),"F27,F06","승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-23,해외_옵션전체시세,미탐색 API,OCME O_ESZ26,"211행, rem_dy 44",EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-24,해외_만기일조회,rem_dy 기본값,MCL 999 / MES 생략 / MES 공백,1행 / 0행 / 0행 (MES 42일 > 기본 30 → 문서와 정합),EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-25,해외_잔고·보유포지션만기,무포지션,-,nrec 0000,EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-26,해외_주문오류내역,"11/02, 11/06",-,nrec 0000,EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-27,해외_누적손익현황,USD / KRW 환산,11/01~11/06,MES −6.25/수수료 4/순 −10.25 USD (예수금과 정합); KRW 합계행 cur_cd 'USD',EXECUTED 2026-11-06 (DEMO 읽기 전용),F31,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-28,해외_장운영정보,"prd_cd=2 검색, prd_nm 공백",MCL / '',1행 / 100행(조건부 필수 미검증),EXECUTED 2026-11-06 (DEMO 읽기 전용),F13,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-31,해외_주문가능수량,prd_cd 값 재현,"MESZ26 지정가, MCLZ26 시장가",prd_cd 'USD' ×2,EXECUTED 2026-11-06 (DEMO 읽기 전용),F25,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-40,WebSocket KA/KB,실시간 시세 필드 vs 명세,A676C000 12초,"KA 12건·KB 20건, 필드 집합 명세와 100% 일치, KB est_exec_pric/seq_no 공백",EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+R-41,WebSocket FA/FB,실시간 시세 필드 vs 명세,MESZ26 12초,"FA 29건·FB 9건, 필드 집합 명세와 100% 일치, FA opint/exec_div 공백",EXECUTED 2026-11-06 (DEMO 읽기 전용),-,"승인됨(읽기 전용, '계속 진행')",evidence/live_readonly_round2_20261106/
+P-01,해외_주문 + 보유 중 계좌 조회,MCLZ26 1계약 시장가 왕복,매수 1971 @91.17 → 예수금/잔고/만기/주문가능/누적손익 조회 → 매도 1972 @91.15,"체결 2/2, 잔고 0, 미체결 0, 순손익 −6 USD(틱 2 + 수수료 4) 예수금 정합. 보유 중 init_mrgn 938/mtn 853/pstn 938, rsk_rt 0, per_exec_qty 0, ord_div DAY, err_cd '00000' vs 주문내역 '0'",EXECUTED 2026-11-06 (DEMO 모의주문 승인),"F08,F12,F17,F34,F35,F25",승인됨(모의주문),evidence/paper_orders_20261106/
+P-02,국내 신규·정정·취소 + 대기 중 예수금,A676C000 1계약 지정가 @bid−0.20,주문 76 미체결 → 정정 77 @109.12 → 취소 78,"체결 0, 잔고 0. 대기 중 init_mrgn 3,305,124(=product-detail 계약당 개시증거금), ord_psb 96,694,876, 인출가능 90,000,000, 주문가능 29계약; 취소 후 전액 복원. ord_sts 세 행 모두 '3'(미체결/정정완료/취소완료), 정정 행 org_ord_no 공백, ord_div_cd 1/2/3 명세 일치",EXECUTED 2026-11-06 (DEMO 모의주문 승인),"F32,F33,F11,증거금 감사",승인됨(모의주문),evidence/paper_orders_20261106/p02/
+P-03,해외 지정가·정정·취소·STOP-M,MCLZ26 1계약 지정가 @bid−0.30,1973 지정가 → 1974 정정(org 1973) → 1975 취소 → 1976 STOP-M 매도 @last−0.50 → 1977 취소; inq_div 0/1/2/3/4·주문오류 조회,"체결 0, 잔고 0, 수수료 0. 대기 중 ord_mrgn 938 차감·복원 정합. 정정 행 org/mo_ord_no 체인 유지(국내와 다름), 미체결 ord_sts 3 명세 일치, 모든 주문 DAY. 정정·취소된 주문과 취소 주문 자체가 모든 조회에서 소멸(F36)",EXECUTED 2026-11-06 (DEMO 모의주문 승인),"F36,F17,F33,F32,F25,F35",승인됨(모의주문),evidence/paper_orders_20261106/p03_overseas/
+S-01,전 API(49),명세 정적 검사,spec_contracts.json,모순 유형별 건수,EXECUTED,"F02,F13,F15",불필요(오프라인),tools/static_checks.py
+S-02,전 API,SDK 문서/jar vs 웹 명세,"API.md, jar 상수풀",필수/기본값/필드 차이,EXECUTED,"F01,F09",불필요(오프라인),tools/sdk_vs_web.py
+S-03,응답 코퍼스 233건,실제 응답 vs 명세,fixtures+journal+week02/03,누락/비공개/길이/형식,EXECUTED,"F03,F04,F05,F06,F11,F12,F15",불필요(오프라인),tools/corpus_vs_spec.py
+S-04,오류코드,3문서 비교,web/SDK/정의서 전사,코드 집합·메시지,EXECUTED,"F07,F08",불필요(오프라인),tools/errcodes.py
+S-05,거래정합성 시나리오 A~K,오프라인 합성,offline_trade_scenarios.py,불변식 검사 11/11 통과,EXECUTED,-,불필요(오프라인),서버 미호출
+S-06,증거금 감사,오프라인,offline_margin_scenarios.py,정의·미정의 항목,EXECUTED,F18,불필요(오프라인),강제청산 가정 없음
