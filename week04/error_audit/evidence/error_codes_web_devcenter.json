@@ -1,0 +1,566 @@
+[
+ {
+  "code": "EG047",
+  "message": "잘못된 JWT 형식 입니다. (JWT 토큰 문자열이 깨진 케이스)"
+ },
+ {
+  "code": "EAU023",
+  "message": "잘못된 파라미터 : grant_type"
+ },
+ {
+  "code": "EAU025",
+  "message": "잘못된 appkey 또는 appsecret"
+ },
+ {
+  "code": "EAU030",
+  "message": "필수 파라미터 누락 : [%s] (grant_type, appkey, appsecret 인증)"
+ },
+ {
+  "code": "EGW016",
+  "message": "호출 권한이 없는 API 입니다. 필요한 권한은[..] 중 하나가 있어야 합니다."
+ },
+ {
+  "code": "EGW023",
+  "message": "접근 토큰이 누락되었습니다.(Authorization 헤더가 누락)"
+ },
+ {
+  "code": "EGW036",
+  "message": "허용된 요청 속도를 초과했습니다. 잠시 후 다시 시도해 주세요."
+ },
+ {
+  "code": "EGW050",
+  "message": "요청 서버 정보를 확인할 수 없습니다. (다른 환경 실서버 토큰을 Demo에서 사용하거나 그 반대의 경우)"
+ },
+ {
+  "code": "EGW053",
+  "message": "해당 API는 모의투자에서 호출할 수 없습니다."
+ },
+ {
+  "code": "ERC000",
+  "message": "지원하지 않는 Content-Type 입니다."
+ },
+ {
+  "code": "ERC002",
+  "message": "허용되지 않는 HTTP Method 전송"
+ },
+ {
+  "code": "ERC008",
+  "message": "오류가 발생하였습니다. 잘못된 데이터 요청입니다. 입력값을 확인해 주세요."
+ },
+ {
+  "code": "EST01",
+  "message": "400 BAD_REQUEST 토큰을 찾을 수 없습니다. 소켓 접근에 거부되었습니다. (access_key: …) "
+ },
+ {
+  "code": "ETR001",
+  "message": "입렵 맵에 키 '%s' 가 존재하지 않습니다."
+ },
+ {
+  "code": "ETR018",
+  "message": "필드 [%s] 입력값이 허용된 형식과 일치하지 않습니다. [%s]"
+ },
+ {
+  "code": "ETR023",
+  "message": "필수 필드 값이 비어져있습니다.: %s"
+ },
+ {
+  "code": "ETR029",
+  "message": "해당 종목에 대한 종목 정보를 찾을 수 없습니다. [종목: %s] "
+ },
+ {
+  "code": "EMG_001",
+  "message": "[%s] 거래소를 찾을 수 없습니다."
+ },
+ {
+  "code": "ESTAT003",
+  "message": "API 경로가 올바르지 않습니다. URL 정보를 확인하세요."
+ },
+ {
+  "code": "EG047",
+  "message": "잘못된 JWT 형식 입니다. (JWT 토큰 문자열이 깨진 케이스)"
+ },
+ {
+  "code": "EAU023",
+  "message": "잘못된 파라미터 : grant_type"
+ },
+ {
+  "code": "EAU025",
+  "message": "잘못된 appkey 또는 appsecret"
+ },
+ {
+  "code": "EAU030",
+  "message": "필수 파라미터 누락 : [%s] (grant_type, appkey, appsecret 인증)"
+ },
+ {
+  "code": "EGW016",
+  "message": "호출 권한이 없는 API 입니다. 필요한 권한은[..] 중 하나가 있어야 합니다."
+ },
+ {
+  "code": "EGW023",
+  "message": "접근 토큰이 누락되었습니다.(Authorization 헤더가 누락)"
+ },
+ {
+  "code": "EGW036",
+  "message": "허용된 요청 속도를 초과했습니다. 잠시 후 다시 시도해 주세요."
+ },
+ {
+  "code": "EGW050",
+  "message": "요청 서버 정보를 확인할 수 없습니다. (다른 환경 실서버 토큰을 Demo에서 사용하거나 그 반대의 경우)"
+ },
+ {
+  "code": "EGW053",
+  "message": "해당 API는 모의투자에서 호출할 수 없습니다."
+ },
+ {
+  "code": "ERC000",
+  "message": "지원하지 않는 Content-Type 입니다."
+ },
+ {
+  "code": "ERC002",
+  "message": "허용되지 않는 HTTP Method 전송"
+ },
+ {
+  "code": "ERC008",
+  "message": "오류가 발생하였습니다. 잘못된 데이터 요청입니다. 입력값을 확인해 주세요."
+ },
+ {
+  "code": "EST01",
+  "message": "400 BAD_REQUEST 토큰을 찾을 수 없습니다. 소켓 접근에 거부되었습니다. (access_key: …) "
+ },
+ {
+  "code": "ETR001",
+  "message": "입렵 맵에 키 '%s' 가 존재하지 않습니다."
+ },
+ {
+  "code": "ETR018",
+  "message": "필드 [%s] 입력값이 허용된 형식과 일치하지 않습니다. [%s]"
+ },
+ {
+  "code": "ETR023",
+  "message": "필수 필드 값이 비어져있습니다.: %s"
+ },
+ {
+  "code": "ETR029",
+  "message": "해당 종목에 대한 종목 정보를 찾을 수 없습니다. [종목: %s] "
+ },
+ {
+  "code": "EMG_001",
+  "message": "[%s] 거래소를 찾을 수 없습니다."
+ },
+ {
+  "code": "ESTAT003",
+  "message": "API 경로가 올바르지 않습니다. URL 정보를 확인하세요."
+ },
+ {
+  "code": "5039",
+  "message": "거래소 (야간)개장전입니다."
+ },
+ {
+  "code": "7019",
+  "message": "Fix용 계좌가 아닙니다."
+ },
+ {
+  "code": "7022",
+  "message": "거래대상 종목이 아닙니다."
+ },
+ {
+  "code": "7096",
+  "message": "원주문내역이 존재하지 않습니다."
+ },
+ {
+  "code": "00000",
+  "message": "정상처리 되었습니다."
+ },
+ {
+  "code": "00028",
+  "message": "자기계좌 한도 미설정"
+ },
+ {
+  "code": "00040",
+  "message": "주문가능금액(0)이 기본예탁금(10000000)보다 부족함"
+ },
+ {
+  "code": "00050",
+  "message": "매도.추가증거금발생으로 인하여 신규주문 불가"
+ },
+ {
+  "code": "00051",
+  "message": "사후증거금계좌이나 주문한도(가능)금액(0) 초과(105911520)로 주문불가"
+ },
+ {
+  "code": "00052",
+  "message": "주문증거금총액 부족"
+ },
+ {
+  "code": "00053",
+  "message": "주문증거금현금 부족"
+ },
+ {
+  "code": "00062",
+  "message": "옵션매도 주문불가입니다."
+ },
+ {
+  "code": "00063",
+  "message": "EUREX(야간시장)미등록 계좌의 주문 거부"
+ },
+ {
+  "code": "00102",
+  "message": "수량정정은 불가합니다."
+ },
+ {
+  "code": "00850",
+  "message": "[20220324102722]사후증거금계좌가 추가증거금이 발생. 청산주문만 가능. 신규수량[200]불가"
+ },
+ {
+  "code": "00901",
+  "message": "주문 수량 오류"
+ },
+ {
+  "code": "00976",
+  "message": "최종거래일이 지난 종목  주문 불가"
+ },
+ {
+  "code": "03998",
+  "message": "원주문의 잔량 오류"
+ },
+ {
+  "code": "06004",
+  "message": "협의매매호가상한(10000) 초과(10100)오류"
+ },
+ {
+  "code": "09009",
+  "message": "주문증거금기준가격조회 에러"
+ },
+ {
+  "code": "09023",
+  "message": "zpfmNumCalcExpr 오류14"
+ },
+ {
+  "code": "09062",
+  "message": "변동성지수선물 거래불가"
+ },
+ {
+  "code": "20010",
+  "message": "SCBS1010U01:계좌번호를 확인하세요."
+ },
+ {
+  "code": "20118",
+  "message": "new order restricted due to insufficient available balance"
+ },
+ {
+  "code": "40098",
+  "message": "zpfmNumCalcExpr(ZPFM_CALC_DIV)  오류"
+ },
+ {
+  "code": "44444",
+  "message": "SCBS1010U01:비밀번호 [1]회 오류입니다."
+ },
+ {
+  "code": "50013",
+  "message": "주문가격을 확인하십시요."
+ },
+ {
+  "code": "50014",
+  "message": "Please check the order quantity"
+ },
+ {
+  "code": "50015",
+  "message": "매수매도구분을 확인하십시요."
+ },
+ {
+  "code": "50021",
+  "message": "만기또는 폐쇄된 종목입니다."
+ },
+ {
+  "code": "50022",
+  "message": "1회주문 한도 수량(100)을 초과(101). 오류"
+ },
+ {
+  "code": "50029",
+  "message": "Insufficient margin to process your order."
+ },
+ {
+  "code": "50032",
+  "message": "원주문내역조회 에러"
+ },
+ {
+  "code": "50036",
+  "message": "거래소접수전이거나 정정/취소중 혹은 취소/체결완료주문입니다."
+ },
+ {
+  "code": "50037",
+  "message": "정정할 원주문 수량이 없습니다."
+ },
+ {
+  "code": "50039",
+  "message": "The price for original order is the same to price for rectification order."
+ },
+ {
+  "code": "50302",
+  "message": "해당 자기계좌 미결제약정한도수량을 넘었습니다."
+ },
+ {
+  "code": "5039 ",
+  "message": "처리불가 [(시장가)호가유형별 호가입력제한오류]"
+ },
+ {
+  "code": "50409",
+  "message": "가격유형조건이 유효하지 않은 값입니다."
+ },
+ {
+  "code": "50410",
+  "message": "체결유형조건이 유효하지 않은 값입니다."
+ },
+ {
+  "code": "50419",
+  "message": "원주문 접수확인 전이거나 잔량이 없는 경우.에러"
+ },
+ {
+  "code": "50620",
+  "message": "It is over the modification of contract size."
+ },
+ {
+  "code": "50621",
+  "message": "already proceding modify order"
+ },
+ {
+  "code": "50663",
+  "message": "STOP주문이 이미 전송처리되었거나 취소된 주문입니다."
+ },
+ {
+  "code": "50668",
+  "message": "원주문계좌와 정정/취소입력 계좌는 동일하여야합니다."
+ },
+ {
+  "code": "50669",
+  "message": "Only client registered risk notice can place an order."
+ },
+ {
+  "code": "50670",
+  "message": "투자자정보확인이 미확인된 계좌는 주문이 불가합니다."
+ },
+ {
+  "code": "50703",
+  "message": "복수계좌 비밀번호를 확인하세요."
+ },
+ {
+  "code": "50704",
+  "message": "전략명 임의생성시 오류가 발생하였습니다."
+ },
+ {
+  "code": "50706",
+  "message": "반복주문은 스프레드 종목 주문 불가입니다."
+ },
+ {
+  "code": "50800",
+  "message": "주문수량.호가접수 최소단위수량 오류"
+ },
+ {
+  "code": "50801",
+  "message": "일회주문 한도 수량을 초과하였습니다."
+ },
+ {
+  "code": "50802",
+  "message": "호가단위(0.01). 오류"
+ },
+ {
+  "code": "50803",
+  "message": ""
+ },
+ {
+  "code": "50808",
+  "message": "(시장가)호가유형별 호가입력제한오류"
+ },
+ {
+  "code": "50809",
+  "message": "조건부지정가호가 호가범위위반"
+ },
+ {
+  "code": "50811",
+  "message": "Please Check your Order limt."
+ },
+ {
+  "code": "55001",
+  "message": "주문권한이 없습니다."
+ },
+ {
+  "code": "55555",
+  "message": "SCBS1010U01:비밀번호 5회 오류로 거래정지 되었습니다."
+ },
+ {
+  "code": "70009",
+  "message": "[mdbs_oder_u015]-[NODE ID:9] 평균가잔고내역 수정 - ERROR DBIO:[tdd_td_pm_pos_avg_eu002], ERR_NO:[-60"
+ },
+ {
+  "code": "70043",
+  "message": "[mdbs_oder_c011]-[NODE ID:7] 주문수량 에러"
+ },
+ {
+  "code": "70047",
+  "message": "[mdbs_oder_c011]-[NODE ID:47]포지션한도수량 초과(환산수량[10]/한도수량[3])"
+ },
+ {
+  "code": "70056",
+  "message": "[mdbs_oder_c011]-[NODE ID:8]포지션한도수량 초과(환산수량[1600]/한도수량[1500])"
+ },
+ {
+  "code": "70059",
+  "message": "[mdbs_oder_c011]-[NODE ID:30]포지션한도수량 초과(환산수량[10762]/한도수량[10000])"
+ },
+ {
+  "code": "70103",
+  "message": "최종전환매출금일자 조회 오류:[mdbs_oder_q014]-[NODE ID:8] 일별평균가잔고내역 조회 - ERROR DBIO:[tdd"
+ },
+ {
+  "code": "88888",
+  "message": "SCBS1010U01:[직원-오류횟수 미증가] 비밀번호 오류입니다."
+ },
+ {
+  "code": "90016",
+  "message": "주문불가로 사고처리된 계좌입니다."
+ },
+ {
+  "code": "90017",
+  "message": "주문과 출금고불가로 사고처리된 계좌입니다."
+ },
+ {
+  "code": "90018",
+  "message": "폐쇄(해지)처리된 계좌입니다."
+ },
+ {
+  "code": "90024",
+  "message": "입력일자가 당일영업일이 아닙니다."
+ },
+ {
+  "code": "90025",
+  "message": "ERROR - Please contact WR service center."
+ },
+ {
+  "code": "90043",
+  "message": "해당종목이 존재하지 않습니다."
+ },
+ {
+  "code": "90060",
+  "message": "해당종목의 거래일을 확인하십시오."
+ },
+ {
+  "code": "90085",
+  "message": "장중에는 해당업무를 행할 수 없습니다."
+ },
+ {
+  "code": "90207",
+  "message": "거래일이 아닙니다."
+ },
+ {
+  "code": "90208",
+  "message": "영업일자와 시스템일자 상이"
+ },
+ {
+  "code": "90229",
+  "message": "해당주문수량으로 주문가능한 횟수가 없습니다."
+ },
+ {
+  "code": "90230",
+  "message": "Shortage of available funds."
+ },
+ {
+  "code": "90231",
+  "message": "Please check the order limit amt."
+ },
+ {
+  "code": "95000",
+  "message": "교육미이수 고객은 신규주문이 불가합니다."
+ },
+ {
+  "code": "95100",
+  "message": "해당 계좌는 선물 주문만 가능 합니다."
+ },
+ {
+  "code": "97004",
+  "message": "Password's [1] time error. Account will be locked up after 5 time error"
+ },
+ {
+  "code": "97009",
+  "message": "통합처리된 계좌입니다."
+ },
+ {
+  "code": "97996",
+  "message": "원호가수량을 초과한 취소 주문입니다."
+ },
+ {
+  "code": "98006",
+  "message": "원주문의 종목코드와 상이함.에러"
+ },
+ {
+  "code": "98008",
+  "message": "원계좌번호와 정정계좌번호가 틀립니다."
+ },
+ {
+  "code": "98010",
+  "message": "원호가수량을 초과한 정정 주문입니다."
+ },
+ {
+  "code": "98013",
+  "message": "Fix용 계좌입니다."
+ },
+ {
+  "code": "98030",
+  "message": "시간예약주문은 사후증거금 계좌만 가능합니다."
+ },
+ {
+  "code": "99900",
+  "message": "SMP 적출 매도 주문입니다."
+ },
+ {
+  "code": "99901",
+  "message": "ERROR - There is an order of the same price"
+ },
+ {
+  "code": "99902",
+  "message": "SMP 적출 시장가 주문입니다."
+ },
+ {
+  "code": "99903",
+  "message": "미국 국적 투자자 (미니)코스피200 상품 주문 접수 불가"
+ },
+ {
+  "code": "99982",
+  "message": "옵션매수전용계좌는 옵션매수 및 옵션매수청산주문만 가능합니다."
+ },
+ {
+  "code": "99986",
+  "message": "통화선물 미결제한도 제한입니다."
+ },
+ {
+  "code": "99988",
+  "message": "CME market is not open at the moment."
+ },
+ {
+  "code": "99989",
+  "message": "CME야간거래 가능 계좌가 아닙니다."
+ },
+ {
+  "code": "99992",
+  "message": "Eurex 야간거래 가능 계좌가 아닙니다."
+ },
+ {
+  "code": "99993",
+  "message": "Eurex 야간거래 준비중입니다."
+ },
+ {
+  "code": "99995",
+  "message": "Eurex 고객정보 미등록! 1463화면에서 정보를 등록해 주세요."
+ },
+ {
+  "code": "99997",
+  "message": "The trouble of Exchange."
+ },
+ {
+  "code": "99998",
+  "message": "WEA_push_queue_attach err :Q_EUREX_SND_ORD"
+ },
+ {
+  "code": "99999",
+  "message": "ERROR - Please contact WR service center."
+ }
+]

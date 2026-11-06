@@ -1,0 +1,2010 @@
+[
+ {
+  "apiId": 180,
+  "name": "해외0x18시세체결",
+  "trCode": "FA",
+  "hidden_in": [],
+  "hidden_out": [
+   "nght_tp",
+   "open_pric_clr",
+   "high_pric_clr",
+   "low_pric_clr",
+   "last_pric_clr",
+   "chg_clr",
+   "rt_clr",
+   "exec_qty_clr",
+   "ask_clr",
+   "bid_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 189,
+  "name": "해외0x18시세호가",
+  "trCode": "FB",
+  "hidden_in": [],
+  "hidden_out": [
+   "nght_tp",
+   "pre_ask_qty_clr",
+   "pre_bid_qty_clr",
+   "ask_clr_1",
+   "ask_pre_clr_1",
+   "bid_clr_1",
+   "bid_pre_clr_1",
+   "ask_clr_2",
+   "ask_pre_clr_2",
+   "bid_clr_2",
+   "bid_pre_clr_2",
+   "ask_clr_3",
+   "ask_pre_clr_3",
+   "bid_clr_3",
+   "bid_pre_clr_3",
+   "ask_clr_4",
+   "ask_pre_clr_4",
+   "bid_clr_4",
+   "bid_pre_clr_4",
+   "ask_clr_5",
+   "ask_pre_clr_5",
+   "bid_clr_5",
+   "bid_pre_clr_5"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 190,
+  "name": "해외0x18주문/체결",
+  "trCode": "O1",
+  "hidden_in": [],
+  "hidden_out": [
+   "header",
+   "count",
+   "opr_tp",
+   "mo_ord_no",
+   "grp_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 191,
+  "name": "국내0x18시세체결",
+  "trCode": "KA",
+  "hidden_in": [],
+  "hidden_out": [
+   "nght_tp",
+   "open_pric_clr",
+   "high_pric_clr",
+   "low_pric_clr",
+   "last_pric_clr",
+   "chg_clr",
+   "rt_clr",
+   "exec_qty_clr",
+   "ask_clr",
+   "bid_clr",
+   "mkt_bas_clr",
+   "theo_bas",
+   "exec_stre_qty_clr",
+   "exec_stre_qty",
+   "exec_stre_cnt_clr",
+   "exec_stre_cnt",
+   "opint_diff_clr",
+   "theo_chg_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 192,
+  "name": "국내0x18시세호가",
+  "trCode": "KB",
+  "hidden_in": [],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 193,
+  "name": "국내0x18시세체결(야간)",
+  "trCode": "KC",
+  "hidden_in": [],
+  "hidden_out": [
+   "nght_tp",
+   "open_pric_clr",
+   "high_pric_clr",
+   "low_pric_clr",
+   "last_pric_clr",
+   "chg_clr",
+   "rt_clr",
+   "exec_qty_clr",
+   "ask_clr",
+   "bid_clr",
+   "mkt_bas_clr",
+   "theo_bas_clr",
+   "exec_stre_qty_clr",
+   "exec_stre_qty",
+   "exec_stre_cnt_clr",
+   "exec_stre_cnt",
+   "dev_rt_clr",
+   "opint_diff_clr",
+   "theo_chg_clr",
+   "dev_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 194,
+  "name": "국내0x18시세호가(야간)",
+  "trCode": "KD",
+  "hidden_in": [],
+  "hidden_out": [
+   "nght_tp",
+   "seq_no",
+   "pre_ask_qty_clr",
+   "pre_bid_qty_clr",
+   "ask_clr_1",
+   "ask_pre_clr_1",
+   "ask_rt_clr_1",
+   "bid_clr_1",
+   "bid_pre_clr_1",
+   "bid_rt_clr_1",
+   "ask_clr_2",
+   "ask_pre_clr_2",
+   "ask_rt_clr_2",
+   "bid_clr_2",
+   "bid_pre_clr_2",
+   "bid_rt_clr_2",
+   "ask_clr_3",
+   "ask_pre_clr_3",
+   "ask_rt_clr_3",
+   "bid_clr_3",
+   "bid_pre_clr_3",
+   "bid_rt_clr_3",
+   "ask_clr_4",
+   "ask_pre_clr_4",
+   "ask_rt_clr_4",
+   "bid_clr_4",
+   "bid_pre_clr_4",
+   "bid_rt_clr_4",
+   "ask_clr_5",
+   "ask_pre_clr_5",
+   "ask_rt_clr_5",
+   "bid_clr_5",
+   "bid_pre_clr_5",
+   "bid_rt_clr_5",
+   "ask_clr_6",
+   "ask_pre_clr_6",
+   "ask_rt_clr_6",
+   "bid_clr_6",
+   "bid_pre_clr_6",
+   "bid_rt_clr_6",
+   "ask_clr_7",
+   "ask_pre_clr_7",
+   "ask_rt_clr_7",
+   "bid_clr_7",
+   "bid_pre_clr_7",
+   "bid_rt_clr_7",
+   "ask_clr_8",
+   "ask_pre_clr_8",
+   "ask_rt_clr_8",
+   "bid_clr_8",
+   "bid_pre_clr_8",
+   "bid_rt_clr_8",
+   "ask_clr_9",
+   "ask_pre_clr_9",
+   "ask_rt_clr_9",
+   "bid_clr_9",
+   "bid_pre_clr_9",
+   "bid_rt_clr_9",
+   "ask_clr_10",
+   "ask_pre_clr_10",
+   "ask_rt_clr_10",
+   "bid_clr_10",
+   "bid_pre_clr_10",
+   "bid_rt_clr_10",
+   "est_exec_pric_clr",
+   "net_bid_ask_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 207,
+  "name": "국내0x18주문/체결",
+  "trCode": "O1_K",
+  "hidden_in": [],
+  "hidden_out": [
+   "header",
+   "count",
+   "opr_tp",
+   "mo_ord_no",
+   "grp_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 216,
+  "name": "국내0x18주문내역",
+  "trCode": "SDBS3066Q01",
+  "hidden_in": [
+   "ord_sts",
+   "inq_div",
+   "inq_dt",
+   "ac_no",
+   "pwd",
+   "inte_grp_nm",
+   "und_sym",
+   "sym",
+   "ord_form_cd",
+   "med_div",
+   "mltple_ac_yn",
+   "fund_mgr_no",
+   "orcp_cd_yn"
+  ],
+  "hidden_out": [
+   "occurs1_mo_ord_no",
+   "occurs1_trd_div_nm_v2",
+   "occurs1_mac_addr",
+   "occurs1_cust_nm",
+   "occurs1_med_div_nm",
+   "occurs1_fund_mgr_no",
+   "occurs1_div_cd",
+   "occurs1_avg_exec_pric",
+   "occurs1_ord_ed_dt",
+   "occurs1_ref_ord_no",
+   "occurs1_cls_pstn_no",
+   "occurs1_grp_ord_no",
+   "occurs1_grp_id",
+   "occurs1_lmt_prc_cv_yn",
+   "occurs1_aut_cxl_tp_cd",
+   "occurs1_orcp_sym"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_sts",
+    "2"
+   ],
+   [
+    "inq_div",
+    "1"
+   ],
+   [
+    "und_sym",
+    "00"
+   ],
+   [
+    "med_div",
+    "0"
+   ],
+   [
+    "orcp_cd_yn",
+    "0"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 219,
+  "name": "국내0x18선물전체시세",
+  "trCode": "SDIF7023Q01",
+  "hidden_in": [],
+  "hidden_out": [
+   "occurs1_sym_orcp",
+   "occurs1_sym_eng",
+   "occurs1_eng_sym_nm",
+   "occurs1_spt_chg_sign"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 221,
+  "name": "국내0x18신규주문",
+  "trCode": "SDBS1231U01",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "mo_ord_no",
+   "org_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "1"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 222,
+  "name": "국내0x18신규주문(야간)",
+  "trCode": "SDBS1234U01",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "mo_ord_no",
+   "org_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq",
+   "dma_use_yn",
+   "ord_no",
+   "exch_trans_yn"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "m"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ],
+   [
+    "dma_use_yn",
+    "N"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 223,
+  "name": "국내0x18예수금조회",
+  "trCode": "SDBS5001Q01",
+  "hidden_in": [
+   "ac_no",
+   "pwd"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": [
+   [
+    "biz_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ],
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 225,
+  "name": "국내0x18옵션전체시세",
+  "trCode": "SDIF7057Q03",
+  "hidden_in": [
+   "Part1",
+   "Part2",
+   "Part3",
+   "Part4",
+   "Part5",
+   "Part6"
+  ],
+  "hidden_out": [
+   "occurs1_c_sym_orcp",
+   "occurs1_c_sym_eng",
+   "occurs1_c_eng_sym_nm",
+   "occurs1_p_sym_orcp",
+   "occurs1_p_sym_eng",
+   "occurs1_p_eng_sym_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "nxt_stkr_pric",
+    "99999999"
+   ]
+  ],
+  "validators": [
+   [
+    "exp_mon",
+    "E",
+    "^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 226,
+  "name": "국내0x18옵션전체시세(야간)",
+  "trCode": "SDIF7224Q02",
+  "hidden_in": [
+   "Part1",
+   "Part2",
+   "Part3",
+   "Part4",
+   "Part5",
+   "Part6"
+  ],
+  "hidden_out": [
+   "occurs1_c_sym_orcp",
+   "occurs1_c_sym_eng",
+   "occurs1_CallPart1",
+   "occurs1_CallPart2",
+   "occurs1_CallPart3",
+   "occurs1_CallPart4",
+   "occurs1_CallPart5",
+   "occurs1_CallPart6",
+   "occurs1_p_sym_orcp",
+   "occurs1_p_sym_eng",
+   "occurs1_p_eng_sym_nm",
+   "occurs1_PutPart6",
+   "occurs1_PutPart5",
+   "occurs1_PutPart4",
+   "occurs1_PutPart3",
+   "occurs1_PutPart2",
+   "occurs1_PutPart1"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "Part1",
+    "01"
+   ],
+   [
+    "Part2",
+    "03"
+   ],
+   [
+    "Part3",
+    "02"
+   ],
+   [
+    "Part4",
+    "04"
+   ],
+   [
+    "Part5",
+    "06"
+   ],
+   [
+    "Part6",
+    "08"
+   ],
+   [
+    "nxt_stkr_pric",
+    "99999999"
+   ]
+  ],
+  "validators": [
+   [
+    "exp_mon",
+    "E",
+    "^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 227,
+  "name": "국내0x18잔고내역",
+  "trCode": "SDBS3085Q01",
+  "hidden_in": [
+   "inq_div",
+   "ac_no",
+   "pwd",
+   "trd_tm_div_cd",
+   "grp_nm",
+   "exp_ym"
+  ],
+  "hidden_out": [
+   "pl_amt",
+   "trd_pl_amt",
+   "fee",
+   "net_pl_amt",
+   "occurs1_nxt_key"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_div",
+    "1"
+   ],
+   [
+    "trd_tm_div_cd",
+    "0"
+   ],
+   [
+    "exp_ym",
+    "000"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 230,
+  "name": "국내0x18정정주문",
+  "trCode": "SDBS1231U02",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "trd_obj_cd",
+   "dvtv_div_cd",
+   "spd_yn",
+   "mo_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "1"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "org_ord_no",
+    "1",
+    "0",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 231,
+  "name": "국내0x18정정주문(야간)",
+  "trCode": "SDBS1234U02",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "trd_obj_cd",
+   "dvtv_div_cd",
+   "spd_yn",
+   "mo_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq",
+   "dma_use_yn",
+   "ord_no",
+   "exch_trans_yn"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "m"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ],
+   [
+    "dma_use_yn",
+    "N"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "org_ord_no",
+    "1",
+    "0",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 232,
+  "name": "국내0x18종목예상체결가",
+  "trCode": "SDIF7021Q06",
+  "hidden_in": [
+   "nxt_key"
+  ],
+  "hidden_out": [
+   "sym_orcp",
+   "sym_eng",
+   "eng_sym_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 234,
+  "name": "국내0x18주문가능수량",
+  "trCode": "SDBS1261Q01",
+  "hidden_in": [
+   "rt_tp",
+   "ac_no",
+   "pwd",
+   "ord_qty"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "rt_tp",
+    "2"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 235,
+  "name": "국내0x18주문오류내역",
+  "trCode": "SDBS3068Q01",
+  "hidden_in": [
+   "inq_div",
+   "ac_no",
+   "prd_cd",
+   "orcp_cd_yn"
+  ],
+  "hidden_out": [
+   "occurs1_mo_ord_no",
+   "occurs1_opr_tml_no",
+   "occurs1_orcp_sym"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_div",
+    "0"
+   ],
+   [
+    "prd_cd",
+    "00"
+   ],
+   [
+    "orcp_cd_yn",
+    "0"
+   ]
+  ],
+  "validators": [
+   [
+    "inq_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ],
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 236,
+  "name": "국내0x18차트(분)",
+  "trCode": "SDIF7201Q02",
+  "hidden_in": [
+   "inq_dy"
+  ],
+  "hidden_out": [
+   "nght_tp",
+   "real"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_dy",
+    "0000"
+   ],
+   [
+    "inq_strt_dt",
+    "00000000"
+   ],
+   [
+    "strt_tm",
+    "000000"
+   ],
+   [
+    "inq_ed_dt",
+    "99999999"
+   ],
+   [
+    "ed_tm",
+    "235959"
+   ],
+   [
+    "req_qty",
+    "300"
+   ],
+   [
+    "dcnt",
+    "5"
+   ],
+   [
+    "cidx_yn",
+    "0"
+   ],
+   [
+    "nxt_key",
+    "99999999"
+   ],
+   [
+    "fut_cidx_exp_mod",
+    "0"
+   ]
+  ],
+  "validators": [
+   [
+    "req_qty",
+    "<",
+    "10000",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 237,
+  "name": "국내0x18차트(일)",
+  "trCode": "SDIF7201Q03",
+  "hidden_in": [
+   "inq_dy"
+  ],
+  "hidden_out": [
+   "real",
+   "occurs1_rt",
+   "occurs1_cum_trd_amt"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_dy",
+    "0000"
+   ],
+   [
+    "inq_strt_dt",
+    "00000000"
+   ],
+   [
+    "inq_ed_dt",
+    "99999999"
+   ],
+   [
+    "req_qty",
+    "300"
+   ],
+   [
+    "cidx_yn",
+    "0"
+   ],
+   [
+    "nxt_key",
+    "99999999"
+   ],
+   [
+    "fut_cidx_exp_mod",
+    "0"
+   ]
+  ],
+  "validators": [
+   [
+    "req_qty",
+    "<",
+    "10000",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 238,
+  "name": "국내0x18취소주문",
+  "trCode": "SDBS1231U03",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "trd_obj_cd",
+   "dvtv_div_cd",
+   "spd_yn",
+   "ord_tp_cd",
+   "ord_pric",
+   "exec_cnd_cd",
+   "mo_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "1"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "org_ord_no",
+    "1",
+    "0",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 239,
+  "name": "국내0x18취소주문(야간)",
+  "trCode": "SDBS1234U03",
+  "hidden_in": [
+   "ord_form_div_cd",
+   "trad_div",
+   "ac_no",
+   "delr_id",
+   "pwd",
+   "trd_obj_cd",
+   "dvtv_div_cd",
+   "spd_yn",
+   "ord_tp_cd",
+   "ord_pric",
+   "exec_cnd_cd",
+   "mo_ord_no",
+   "grp_id",
+   "fund_mgr_no",
+   "grp_ord_no",
+   "last_pric",
+   "rlov_ord_yn",
+   "apv_req_seq",
+   "dma_use_yn",
+   "ord_no",
+   "exch_trans_yn"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "ord_form_div_cd",
+    "m"
+   ],
+   [
+    "rlov_ord_yn",
+    "N"
+   ],
+   [
+    "apv_req_seq",
+    "-1"
+   ],
+   [
+    "dma_use_yn",
+    "N"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "D",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "org_ord_no",
+    "1",
+    "0",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 240,
+  "name": "국내0x18투자자직전매매동향",
+  "trCode": "SDIF7172Q01",
+  "hidden_in": [
+   "req_cnt"
+  ],
+  "hidden_out": [
+   "nrec",
+   "Occurs1",
+   "occurs1_tm",
+   "occurs1_last_pric",
+   "occurs1_ind_net_buy",
+   "occurs1_frgn_net_buy",
+   "occurs1_scrt_net_buy",
+   "occurs1_invt_net_buy",
+   "occurs1_bank_net_buy",
+   "occurs1_mb_net_buy",
+   "occurs1_penfnd_net_buy",
+   "occurs1_cntry_net_buy",
+   "occurs1_etc_net_buy"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [
+   "occurs1_ins_buy_net"
+  ],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_tp",
+    "1"
+   ],
+   [
+    "req_cnt",
+    "1"
+   ]
+  ],
+  "validators": [
+   [
+    "ref_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 241,
+  "name": "국내0x18품목별세부정보",
+  "trCode": "SDBS9003Q01",
+  "hidden_in": [
+   "dummy"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 242,
+  "name": "국내0x18현재가",
+  "trCode": "SDIF7021Q01",
+  "hidden_in": [],
+  "hidden_out": [
+   "sym_orcp",
+   "sym_eng",
+   "eng_sym_nm",
+   "pd_trd_amt",
+   "net_opoint",
+   "net_opoint_chg_sign",
+   "net_opoint_chg",
+   "pd_net_opint",
+   "up_pric_cb",
+   "lo_pric_cb",
+   "act_pric_yn"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 243,
+  "name": "국내0x18현재가(야간)",
+  "trCode": "SDIF7223Q01",
+  "hidden_in": [],
+  "hidden_out": [
+   "sym_orcp",
+   "sym_eng",
+   "eng_sym_nm",
+   "net_opoint",
+   "net_opoint_chg_sign",
+   "net_opoint_chg",
+   "delta",
+   "gamma",
+   "theta",
+   "vega",
+   "rho",
+   "pd_net_opint",
+   "up_pric_cb",
+   "lo_pric_cb"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 244,
+  "name": "국내0x18호가",
+  "trCode": "SDIFPIBOQ01",
+  "hidden_in": [],
+  "hidden_out": [
+   "exch_cd",
+   "pre_ask_qty_clr",
+   "pre_bid_qty_clr",
+   "net_bid_ask_clr",
+   "last_pric_clr",
+   "chg_clr",
+   "rt_clr",
+   "open_pric_clr",
+   "high_pric_clr",
+   "low_pric_clr",
+   "est_exec_pric_clr",
+   "occurs1_ask_clr",
+   "occurs1_ask_rt_clr",
+   "occurs1_pre_ask_qty_clr",
+   "occurs1_bid_clr",
+   "occurs1_bid_rt_clr",
+   "occurs1_pre_bid_qty_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 261,
+  "name": "해외0x18누적손익현황",
+  "trCode": "SGBS5502Q01",
+  "hidden_in": [
+   "ac_no",
+   "pwd",
+   "dummy"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "cvs_cur_cd",
+    "USD"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "inq_strt_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ],
+   [
+    "inq_ed_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 262,
+  "name": "해외0x18만기일조회",
+  "trCode": "SGBS3577Q01",
+  "hidden_in": [
+   "prd_cd"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "rem_dy",
+    "30"
+   ]
+  ],
+  "validators": []
+ },
+ {
+  "apiId": 263,
+  "name": "해외0x18주문내역",
+  "trCode": "SGBS9001Q01",
+  "hidden_in": [
+   "tab_div_cd",
+   "ac_no",
+   "grp_nm",
+   "hdg_tp"
+  ],
+  "hidden_out": [
+   "occurs1_opr_tp",
+   "occurs1_mkt_tp",
+   "occurs1_exec_cnd",
+   "occurs1_grp_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "tab_div_cd",
+    "2"
+   ],
+   [
+    "hdg_tp",
+    "9"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 264,
+  "name": "해외0x18보유포지션만기조회",
+  "trCode": "SGBS3554Q01",
+  "hidden_in": [
+   "ac_no",
+   "pwd"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "nxt_key",
+    "000"
+   ],
+   [
+    "inq_dy_cnt",
+    "2000"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 265,
+  "name": "해외0x18예수금조회",
+  "trCode": "SGBS3205Q01",
+  "hidden_in": [
+   "ac_no",
+   "pwd"
+  ],
+  "hidden_out": [
+   "pd_tot_acc_aset_wth_amt"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": [
+   [
+    "biz_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ],
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 266,
+  "name": "해외0x18옵션전체시세",
+  "trCode": "PIBO7051",
+  "hidden_in": [
+   "isym"
+  ],
+  "hidden_out": [
+   "und_sym",
+   "occurs1_c_real_sym",
+   "occurs1_c_last_pric_clr",
+   "occurs1_c_diff_clr",
+   "occurs1_c_rt_clr",
+   "occurs1_p_real_sym",
+   "occurs1_p_last_pric_clr",
+   "occurs1_p_diff_clr",
+   "occurs1_p_rt_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 267,
+  "name": "해외0x18잔고내역",
+  "trCode": "SGBS9001Q03",
+  "hidden_in": [
+   "tab_div_cd",
+   "ac_no",
+   "grp_nm",
+   "hdg_tp"
+  ],
+  "hidden_out": [
+   "occurs1_opr_tp",
+   "occurs1_mkt_tp",
+   "occurs1_pstn_no",
+   "occurs1_td_exec_amt",
+   "occurs1_strk_req_qty",
+   "occurs1_strk_alloc_qty",
+   "occurs1_strk_rejt_qty",
+   "occurs1_exp_qty",
+   "occurs1_sl_pric_1",
+   "occurs1_tpf_pric_1",
+   "occurs1_pric_diff_tick",
+   "occurs1_ref_ord_no",
+   "occurs1_ref_opint_cnt",
+   "occurs1_ref_opint_qty",
+   "occurs1_str_div",
+   "occurs1_opt_mkt_val",
+   "occurs1_sl_pric_2",
+   "occurs1_tpf_pric_2",
+   "occurs1_ord_no",
+   "occurs1_tpf_ord_tp_cd",
+   "occurs1_tpf_ord_pric",
+   "occurs1_sl_ord_tp_cd",
+   "occurs1_sl_ord_pric"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "tab_div_cd",
+    "2"
+   ],
+   [
+    "hdg_tp",
+    "9"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 268,
+  "name": "해외0x18장운영정보",
+  "trCode": "SGBS7108Q02",
+  "hidden_in": [],
+  "hidden_out": [
+   "occurs1_exp_dt_ed_tm_inf"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 270,
+  "name": "해외0x18주문",
+  "trCode": "SGBS3500U03",
+  "hidden_in": [
+   "ac_no",
+   "pwd",
+   "glb_ord_div_cd",
+   "ord_ed_dt"
+  ],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "glb_ord_div_cd",
+    "0"
+   ],
+   [
+    "org_ord_no",
+    "0"
+   ]
+  ],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "org_ord_no",
+    "1",
+    "0",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 271,
+  "name": "해외0x18주문가능수량",
+  "trCode": "SGBS3500Q07",
+  "hidden_in": [
+   "ac_no",
+   "acnt_pwd"
+  ],
+  "hidden_out": [
+   "wdw_psb_amt",
+   "init_mrgn",
+   "buy_ctr_mrgn",
+   "sel_ctr_mrgn",
+   "last_pric"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": [
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "acnt_pwd",
+    "O",
+    "",
+    ""
+   ],
+   [
+    "sym",
+    "M",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 272,
+  "name": "해외0x18주문오류내역",
+  "trCode": "SGBS3534Q01",
+  "hidden_in": [
+   "conn_id",
+   "tab_div_cd",
+   "grp_nm",
+   "ac_no",
+   "pwd"
+  ],
+  "hidden_out": [
+   "occurs1_ac_no",
+   "occurs1_ac_nm",
+   "occurs1_mo_ord_no",
+   "occurs1_fcm_ord_no",
+   "occurs1_fcm_exec_no",
+   "occurs1_grp_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "tab_div_cd",
+    "1"
+   ]
+  ],
+  "validators": [
+   [
+    "inq_dt",
+    "E",
+    "^(19|[2-9][0-9])\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])$",
+    ""
+   ],
+   [
+    "ac_no",
+    "G",
+    "",
+    ""
+   ],
+   [
+    "pwd",
+    "O",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 273,
+  "name": "해외0x18차트(분)",
+  "trCode": "PIBO7502",
+  "hidden_in": [
+   "isym",
+   "inq_dy"
+  ],
+  "hidden_out": [
+   "real",
+   "pric_ind",
+   "occurs1_opint"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_dy",
+    "0000"
+   ],
+   [
+    "inq_strt_dt",
+    "00000000"
+   ],
+   [
+    "strt_tm",
+    "000000"
+   ],
+   [
+    "inq_ed_dt",
+    "99999999"
+   ],
+   [
+    "ed_tm",
+    "235959"
+   ],
+   [
+    "req_qty",
+    "300"
+   ],
+   [
+    "dcnt",
+    "5"
+   ],
+   [
+    "cidx_yn",
+    "0"
+   ],
+   [
+    "nxt_key",
+    "99999999"
+   ]
+  ],
+  "validators": [
+   [
+    "sym",
+    "M",
+    "",
+    ""
+   ],
+   [
+    "req_qty",
+    "<",
+    "10000",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 274,
+  "name": "해외0x18차트(일)",
+  "trCode": "PIBO7503",
+  "hidden_in": [
+   "isym",
+   "inq_dy"
+  ],
+  "hidden_out": [
+   "real",
+   "pric_ind",
+   "occurs1_cum_trd_amt",
+   "occurs1_opint"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "inq_dy",
+    "0000"
+   ],
+   [
+    "inq_strt_dt",
+    "00000000"
+   ],
+   [
+    "inq_ed_dt",
+    "99999999"
+   ],
+   [
+    "req_qty",
+    "300"
+   ],
+   [
+    "cidx_yn",
+    "0"
+   ],
+   [
+    "nxt_key",
+    "99999999"
+   ]
+  ],
+  "validators": [
+   [
+    "sym",
+    "M",
+    "",
+    ""
+   ],
+   [
+    "req_qty",
+    "<",
+    "10000",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 275,
+  "name": "해외0x18품목별세부정보",
+  "trCode": "SGBS7108Q01",
+  "hidden_in": [],
+  "hidden_out": [
+   "occurs1_prd_nm",
+   "occurs1_fut_opt_div_nm",
+   "occurs1_prd_div_cd_nm",
+   "occurs1_prd_grp_cd",
+   "occurs1_mrgn_rt",
+   "occurs1_pric_aj_unt",
+   "occurs1_ctr_val_unt",
+   "occurs1_ctr_mrgn_amt",
+   "occurs1_mtn_mrgn",
+   "occurs1_dlv_div_nm"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 276,
+  "name": "해외0x18현재가",
+  "trCode": "PIBO7011D",
+  "hidden_in": [
+   "nrec",
+   "iccurs1_isym"
+  ],
+  "hidden_out": [
+   "occurs1_pric_ind",
+   "occurs1_last_pric_clr",
+   "occurs1_chg_clr",
+   "occurs1_rt_clr",
+   "occurs1_open_pric_clr",
+   "occurs1_high_pric_clr",
+   "occurs1_low_pric_clr",
+   "occurs1_bid_no",
+   "occurs1_ask_no",
+   "occurs1_bid_pric_clr",
+   "occurs1_ask_pric_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "nrec",
+    "1"
+   ]
+  ],
+  "validators": [
+   [
+    "iccurs1_sym",
+    "M",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 277,
+  "name": "해외0x18호가",
+  "trCode": "PIBO7012",
+  "hidden_in": [
+   "isym"
+  ],
+  "hidden_out": [
+   "pric_ind",
+   "last_pric_clr",
+   "chg_clr",
+   "rt_clr",
+   "open_pric_clr",
+   "high_pric_clr",
+   "low_pric_clr",
+   "ask_clr_1",
+   "ask_rt_clr_1",
+   "bid_clr_1",
+   "bid_rt_clr_1",
+   "ask_clr_2",
+   "ask_rt_clr_2",
+   "bid_clr_2",
+   "bid_rt_clr_2",
+   "ask_clr_3",
+   "ask_rt_clr_3",
+   "bid_clr_3",
+   "bid_rt_clr_3",
+   "ask_clr_4",
+   "ask_rt_clr_4",
+   "bid_clr_4",
+   "bid_rt_clr_4",
+   "ask_clr_5",
+   "ask_rt_clr_5",
+   "bid_clr_5",
+   "bid_rt_clr_5",
+   "pre_ask_qty_clr",
+   "pre_bid_qty_clr"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": [
+   [
+    "sym",
+    "M",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "apiId": 79,
+  "name": "접근토큰 폐기",
+  "trCode": "",
+  "hidden_in": [],
+  "hidden_out": [
+   "path"
+  ],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 80,
+  "name": "웹소켓 키 발급",
+  "trCode": "/oauth2/token/web-socket-key",
+  "hidden_in": [],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [],
+  "validators": []
+ },
+ {
+  "apiId": 8,
+  "name": "접근토큰 발급",
+  "trCode": "",
+  "hidden_in": [],
+  "hidden_out": [],
+  "pub_not_backend_in": [],
+  "pub_not_backend_out": [],
+  "req_diff": [],
+  "len_diff": [],
+  "defaults": [
+   [
+    "grant_type",
+    "client_credentials"
+   ]
+  ],
+  "validators": []
+ }
+]

@@ -1,0 +1,294 @@
+{
+  "reviewed_at_kst": "2026-11-07",
+  "scope": "사용자가 이번 메시지에 첨부한 스크린샷 20장. 이미지 번호는 첨부 순서이며 전체 Discord 서버의 제보 목록을 뜻하지 않는다.",
+  "counting_rule": "질문과 이어지는 답변을 한 제보로 센다. 번호는 작성자 이름 앞 팀 번호를 사용한다. 답변 미포함은 실제 미답변을 뜻하지 않는다.",
+  "limitations": [
+    "운영진 답변은 캡처 당시의 설명이다. 현재 수정 배포 여부나 가점 인정 여부는 확인하지 않았다.",
+    "스크린샷 안 JSON 첨부파일과 GitHub 링크의 원본은 이번 대조에서 열지 않았다.",
+    "응답 시각이 '어제'인 경우 표시 문구를 보존했다. 절대 날짜로 확정하지 않았다.",
+    "동일 API의 유사 증상만으로 같은 내부 원인이라고 판단하지 않았다."
+  ],
+  "reports": [
+    {
+      "id": "DC01",
+      "team": "04",
+      "author": "박세진",
+      "reported_at_kst": "2026-10-24 18:42",
+      "title": "국내 분봉 req_qty 최대 9999 명세와 실제 2000 상한 불일치",
+      "endpoint": "/trade/v1/domestic/chart-minute",
+      "question_images": [
+        1
+      ],
+      "reply_images": [
+        1
+      ],
+      "reported_observation": "1000/2000 요청은 해당 건수, 2001/3000/9999 요청은 모두 2000건 반환. nxt_key 연속조회는 정상이라고 제보.",
+      "reply_at_display": "2026-10-26 07:34",
+      "operator_reply": "모의·실전 모두 2000건까지 반환함을 확인. 최대 9999 명세와 실제 차이를 담당 부서에 전달. 초과분은 nxt_key로 조회 안내.",
+      "status": "운영진 불일치 확인·담당 부서 전달",
+      "our_overlap": "F23 및 F09의 국내 최대건수 부분과 중복. F27의 req_qty=5 초과 반환은 별도 조건.",
+      "duplicate_group": "차트 최대건수 명세"
+    },
+    {
+      "id": "DC02",
+      "team": "06",
+      "author": "윤은석",
+      "reported_at_kst": "2026-10-24 21:01",
+      "title": "국내 예수금 휴장일 조회 시 모든 금액 0·문자열 공백",
+      "endpoint": "/trade/v1/domestic/deposit",
+      "question_images": [
+        2
+      ],
+      "reply_images": [
+        2
+      ],
+      "reported_observation": "같은 계좌의 biz_dt=20261023은 정상, 20261024 토요일은 정상 응답 형식이지만 금액 0과 빈 문자열 반환.",
+      "reply_at_display": "2026-10-26 08:23",
+      "operator_reply": "영업일 정산값을 해당 영업일 날짜로 조회하는 것이 정상. 휴일에는 빈 값을 반환하며 직전 영업일 날짜로 조회 안내.",
+      "status": "운영진 정상 설계 설명",
+      "our_overlap": "휴일 예수금 0을 신규 서버 오류로 재제보하지 않음. F20의 주문내역 날짜 범위와는 다른 API.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC03",
+      "team": "07",
+      "author": "이한용",
+      "reported_at_kst": "2026-10-25 13:21",
+      "title": "토큰 expires_in의 명세 String과 실제 Number 불일치",
+      "endpoint": "/auth-service/v1/token",
+      "question_images": [
+        3
+      ],
+      "reply_images": [
+        3
+      ],
+      "reported_observation": "명세는 문자열이지만 expires_in이 JSON 숫자 86400으로 반환됨.",
+      "reply_at_display": "2026-10-26 08:39",
+      "operator_reply": "모의·실전 모두 숫자로 반환됨을 확인. 서버 응답은 유지하고 명세 타입과 예시를 수정하도록 담당 부서에 전달.",
+      "status": "운영진 문서 불일치 확인·수정 전달",
+      "our_overlap": "F22와 중복. N01은 타입이 아닌 만료시각·잔여시간 값의 정합성 문제로 별도 주장.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC04",
+      "team": "10",
+      "author": "지현준",
+      "reported_at_kst": "2026-10-28 10:28",
+      "title": "국내 주문내역 평균체결가 0",
+      "endpoint": "/trade/v1/domestic/order-history",
+      "question_images": [
+        4
+      ],
+      "reply_images": [
+        4
+      ],
+      "reported_observation": "10년 국채선물 10계약 진입·청산 후 일반 체결가는 107.85/107.81이나 평균체결가는 모두 0. 전량 체결·잔량 0 확인.",
+      "reply_at_display": "2026-10-28 15:34",
+      "operator_reply": "occurs1_avg_exec_pric, occurs1_per_exec_qty, occurs1_ptt_exec_cnt는 현재 미사용 필드이며 문서에서 제거 예정. 체결가격은 occurs1_exec_pric, 보유 포지션 평균단가는 open-interest의 occurs1_avg_pric 사용 안내.",
+      "status": "미사용 필드 설명·문서 제거 예정",
+      "our_overlap": "우리 10팀의 기존 제보. F21 및 F34 국내 부분은 이미 설명됨. F34 해외 부분까지 미사용이라고 일반화하지 않음.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC05",
+      "team": "07",
+      "author": "이한용",
+      "reported_at_kst": "2026-10-30 10:31",
+      "title": "국내 예수금 조회 5012 비밀번호 오류",
+      "endpoint": "/trade/v1/domestic/deposit",
+      "question_images": [
+        5
+      ],
+      "reply_images": [
+        5
+      ],
+      "reported_observation": "토큰 발급과 시세 조회는 성공하지만 계좌 조회가 5012로 거부됨.",
+      "reply_at_display": "2026-10-30 13:19, 14:02; 제보자 확인 14:11",
+      "operator_reply": "운영진 계좌에서는 정상. 토큰 입력·재발급·APP Key 재발급 및 직접 프로그램 요청을 안내. 홈페이지 계좌 API 시험은 mock 데이터라는 설명도 있음. 제보자가 APP Key 재발급 후 정상 응답 확인.",
+      "status": "제보자 정상화 확인·원인 미확정",
+      "our_overlap": "서버 공통 결함으로 인정됐다는 증거 없음. F07의 EGW023 문서 설명 문제와 별개.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC06",
+      "team": "08",
+      "author": "황지영",
+      "reported_at_kst": "2026-10-30 15:19",
+      "title": "국내 시장가 FAK 주문이 5039로 거부",
+      "endpoint": "/trade/v1/domestic/order",
+      "question_images": [
+        6
+      ],
+      "reply_images": [
+        7
+      ],
+      "reported_observation": "ord_tp_cd=2 시장가에서 exec_cnd_cd=3 FAK는 5039 거부, 1 FAS는 접수·체결. 명세에 조합 제한 누락 주장.",
+      "reply_at_display": "2026-10-30 15:37",
+      "operator_reply": "해당 시장가 주문은 exec_cnd_cd=1 FAS만 받으며 FOK/FAK는 5039로 거부한다고 설명.",
+      "status": "운영진 주문 조합 제한 설명",
+      "our_overlap": "이 조합 거부 자체를 신규 오류로 재제보하지 않음. 문서 보완 요구와 서버 오작동을 구분.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC07",
+      "team": "03",
+      "author": "이건준",
+      "reported_at_kst": "2026-10-30 17:50",
+      "title": "NH FUTURES API 앱 국내 주간 일봉 전략이 장 마감 판정 누락",
+      "endpoint": "NH FUTURES API 앱 전략 검증 / backend/strategy/engine.py",
+      "question_images": [
+        8
+      ],
+      "reply_images": [
+        9
+      ],
+      "reported_observation": "15:35~15:45 동시호가 무체결 구간을 시세 공백으로 판정한 뒤 15:45 일봉 종료 시 전략 판정을 건너뜀.",
+      "reply_at_display": "2026-11-02 13:56",
+      "operator_reply": "동시호가 중 무체결로 공백 상태가 되어 일봉 판정을 건너뛰는 동작을 확인. 앱 프로그램 수정 예정.",
+      "status": "운영진 앱 결함 확인·수정 예정",
+      "our_overlap": "REST 서버 오류와 구분. 우리 검토의 차트 조회·주문내역 후보와 직접 중복 없음.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC08",
+      "team": "02",
+      "author": "남혜원",
+      "reported_at_kst": "2026-11-03 20:44",
+      "title": "해외 현재가에 잘못된 거래소 코드 입력 시 HTTP 200·빈 행",
+      "endpoint": "/trade/v1/overseas/price",
+      "question_images": [
+        10
+      ],
+      "reply_images": [
+        11
+      ],
+      "reported_observation": "FHKEX+MHIX26은 HTTP 200·전 필드 빈 한 행, FHKE+MHIX26은 정상 시세, FHKE+없는 월물은 HTTP 400 ETR029.",
+      "reply_at_display": "2026-11-04 11:25",
+      "operator_reply": "거래소 코드는 종목 마스터 세 번째 열 ExchName의 값 사용 안내. 잘못된 거래소 코드에 빈 행이 나오는 동작은 내부 확인 예정.",
+      "status": "운영진 현상 인정·내부 확인 예정",
+      "our_overlap": "F28은 국내 현재가의 없는 종목코드 및 국내 호가의 잘못된 exch_cd 사례여서 직접 중복으로 확정하지 않음. F24의 복수 입력·0바이트 본문도 재현 조건과 응답 구조가 다름.",
+      "duplicate_group": "해외 현재가 입력 검증"
+    },
+    {
+      "id": "DC09",
+      "team": "03",
+      "author": "이건준",
+      "reported_at_kst": "2026-11-05 09:55",
+      "title": "해외 현재가 Iccurs1 빈 배열 시 검증 없이 HTTP 200·빈 행",
+      "endpoint": "/trade/v1/overseas/price",
+      "question_images": [
+        12
+      ],
+      "reply_images": [],
+      "reported_observation": "Iccurs1=[]는 HTTP 200 nrec=1·빈 한 행. 빈 객체/빈 필드 원소는 ETR023, 키 자체 누락은 ETR001. 3회 동일 제보.",
+      "reply_at_display": null,
+      "operator_reply": null,
+      "status": "답변 캡처 미포함",
+      "our_overlap": "02팀의 잘못된 거래소 코드와 같은 API이나 입력 조건이 다름. F24의 원소 2개 이상·빈 본문과도 별개 조건. 공통 검증 원인일 가능성은 미확정.",
+      "duplicate_group": "해외 현재가 입력 검증"
+    },
+    {
+      "id": "DC10",
+      "team": "04",
+      "author": "박세진",
+      "reported_at_kst": "2026-11-05 21:06",
+      "title": "해외 분봉 마지막 페이지 nxt_key로 재요청하면 첫 페이지 반환",
+      "endpoint": "/trade/v1/overseas/chart-minute",
+      "question_images": [
+        13
+      ],
+      "reply_images": [
+        14
+      ],
+      "reported_observation": "마지막 페이지 nxt_key가 9로만 된 32자리 문자열. 이를 재요청하면 최근 첫 페이지부터 다시 반환.",
+      "reply_at_display": "어제 오후 1:05",
+      "operator_reply": "해외 차트 종료 키는 9로만 된 값이고 이를 보내면 첫 요청으로 처리됨. 전부 9인 응답 키를 받으면 중단하도록 안내. 같은 답변에 최대 9999 요청건수 명세를 실제 한도로 수정했다는 언급이 있음.",
+      "status": "종료 규칙 설명·요청건수 문서 수정 언급",
+      "our_overlap": "F16/F27 중 해외 all-9 종료 키 재요청 부분은 기존 제보·설명과 겹침. 국내 날짜 키 반복은 이 설명으로 해소되지 않음.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC11",
+      "team": "04",
+      "author": "박세진",
+      "reported_at_kst": "2026-11-05 21:07",
+      "title": "해외 연결 일봉의 공휴일 가격·OHLC 범위 이상 및 2022년 하반기 누락",
+      "endpoint": "/trade/v1/overseas/chart-daily",
+      "question_images": [
+        15
+      ],
+      "reply_images": [
+        16
+      ],
+      "reported_observation": "ZN/ZF 연결 일봉에서 과거 공휴일 급변, 시가·종가가 고가·저가 범위 밖, 2022년 하반기 장기간 데이터 공백 제보.",
+      "reply_at_display": "어제 오후 1:30",
+      "operator_reply": "모의 서버 과거 데이터의 구조 변경·과거 연결 일봉 형태 차이와 누락을 설명. 정확한 과거 데이터는 실전 서버의 2022년 이후 구간 조회 권장. 연결은 거래량이 많은 월물 기준이라고 설명.",
+      "status": "운영진 모의 과거 데이터 한계 설명",
+      "our_overlap": "같은 과거 이상 구간 재제보는 중복. 최근 데이터 또는 다른 필드에서 발견한 새 정합성 오류까지 모두 같은 문제로 묶지는 않음.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC12",
+      "team": "04",
+      "author": "박세진",
+      "reported_at_kst": "2026-11-05",
+      "title": "해외 차트 req_qty=9999에도 분봉 495·일봉 554건 상한",
+      "endpoint": "/trade/v1/overseas/chart-minute; /trade/v1/overseas/chart-daily",
+      "question_images": [
+        17
+      ],
+      "reply_images": [],
+      "related_reply_images": [
+        14
+      ],
+      "reported_observation": "분봉 req_qty=100은 100건, 600/9999는 495건. 연결 일봉은 554건 상한 관측. 11/01~11/05 기록과 11/05 20:16 재현을 제시.",
+      "reply_at_display": null,
+      "operator_reply": null,
+      "related_reply_note": "이미지 14에 요청건수 최대 9999 표기를 실제 한도에 맞게 수정했다는 관련 답변은 있으나, 이 질문의 직접 답변 및 495/554 각각을 확정하는 답변은 캡처되지 않음.",
+      "status": "직접 답변 미포함·관련 문서 수정 답변 있음",
+      "our_overlap": "F09/F23의 최대건수 주장과 같은 계열. F27의 작은 req_qty보다 더 많이 반환되는 현상은 별도 조건.",
+      "duplicate_group": "차트 최대건수 명세",
+      "author_source": "2026-11-07 사용자 확인",
+      "reported_at_precision": "date",
+      "reported_at_source": "2026-11-07 사용자 확인. 게시 시각은 미확인."
+    },
+    {
+      "id": "DC13",
+      "team": "08",
+      "author": "황지영",
+      "reported_at_kst": "2026-11-05 21:57",
+      "title": "해외 분봉 exch_tm이 거래소 현지시간 명세와 달리 한국시간으로 반환",
+      "endpoint": "/trade/v1/overseas/chart-minute; WebSocket FA",
+      "question_images": [
+        18
+      ],
+      "reply_images": [
+        19
+      ],
+      "reported_observation": "해외 분봉 occurs1_exch_tm이 여러 거래소에서 KST와 일치하고, FA의 exch_tm 대신 ko_exec_tm과 같은 시간 기준으로 보임.",
+      "reply_at_display": "어제 오후 2:35",
+      "operator_reply": "해외 분봉 occurs1_ref_dt·occurs1_exch_tm은 거래소와 관계없이 한국시간 기준. 실시간 FA와 맞출 때는 ko_exec_tm 사용 안내.",
+      "status": "운영진 KST 제공 규칙 설명",
+      "our_overlap": "해외 분봉 시간대 문제는 이미 제보됨. F11의 6자리 HHMMSS 설명과 9자리 값 차이는 별도 형식 문제.",
+      "duplicate_group": null
+    },
+    {
+      "id": "DC14",
+      "team": "08",
+      "author": "황지영",
+      "reported_at_kst": "2026-11-05 20:33",
+      "title": "해외 실시간 구독 응답 결과 키가 rt_cd 대신 code",
+      "endpoint": "WebSocket FA 구독 응답 실측; 해외 시세체결·호가·주문체결 명세 샘플 대조",
+      "question_images": [
+        20
+      ],
+      "reply_images": [],
+      "reported_observation": "정상 구독·잘못된 action_code·없는 종목 모두 명세 샘플의 rt_cd가 없고 code에 RT_INIT 또는 RT_FAIL이 들어옴.",
+      "reply_at_display": null,
+      "operator_reply": null,
+      "status": "답변 캡처 미포함",
+      "our_overlap": "F14의 국내 구독 요청 action_code=O1_K/O1 문제와 다름. 방향·시장·필드가 서로 다름.",
+      "duplicate_group": null
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "reviewed_at": "2026-11-06T09:45+09:00",
+ "P-01": {
+  "verdict": "FLAT_VERIFIED",
+  "orders": [
+   "0000001971 BUY 1 MCLZ26 market @91.17 (ord_sts 6)",
+   "0000001972 SELL 1 MCLZ26 market @91.15 (ord_sts 6)"
+  ],
+  "position_after": 0,
+  "pending_after": 0,
+  "pnl_usd": {
+   "gross": -2.0,
+   "fee": 4.0,
+   "net": -6.0,
+   "deposit_before": 99989.75,
+   "deposit_after": 99983.75,
+   "identity": "99989.75 - 2.00 - 4.00 = 99983.75 OK"
+  }
+ },
+ "P-02": {
+  "verdict": "FLAT_VERIFIED (script reported UNRESOLVED because occurs1_ord_sts '3' is reused for 미체결/정정완료/취소완료; manual review of rows_final: 76 정정완료 rem 0, 77 정정완료 cxl 1 rem 0, 78 취소완료; open-interest 0; deposit margin released 3,305,124 -> 0)",
+  "orders": [
+   "0000000076 limit BUY 1 A676C000 @109.11 (rested, 미체결)",
+   "0000000077 MODIFY -> @109.12 (new ord_no, org_ord_no blank)",
+   "0000000078 CANCEL of 77 (org_ord_no 77)"
+  ],
+  "fills": 0,
+  "position_after": 0,
+  "pending_after": 0
+ },
+ "safety": "order calls P-01 2/2, P-02 3/3, P-03 5/7; no retries; no real-account calls; host apidemo only",
+ "P-03": {
+  "verdict": "FLAT_VERIFIED",
+  "orders": [
+   "0000001973 limit BUY 1 MCLZ26 @90.77 (rested, ord_sts 3)",
+   "0000001974 MODIFY -> @90.78 (org_ord_no 1973, mo_ord_no 1973)",
+   "0000001975 CANCEL of 1974",
+   "0000001976 STOP-M SELL 1 stop 90.57 (rested, DAY)",
+   "0000001977 CANCEL of 1976"
+  ],
+  "fills": 0,
+  "position_after": 0,
+  "pending_after": 0,
+  "fee": 0,
+  "post_cancel_views": "inq_div 0/1/2/3/4 and order-error: only filled 1971/1972 remain; 1973-1977 absent everywhere (F36)",
+  "margin": "while resting: init_mrgn=ord_mrgn=fut_ord_mrgn=938 USD, pstn_mrgn 0, ord_psb_amt 99983.75-938=99045.75 OK; after cancel restored"
+ }
+}

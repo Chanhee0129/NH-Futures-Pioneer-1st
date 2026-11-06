@@ -1,0 +1,302 @@
+{
+ "known_reports": [
+  {
+   "id": "D01",
+   "title": "국내 분봉 req_qty 2000 상한"
+  },
+  {
+   "id": "D02",
+   "title": "국내 휴장일 예수금 0 응답"
+  },
+  {
+   "id": "D03",
+   "title": "expires_in 타입 불일치"
+  },
+  {
+   "id": "D04",
+   "title": "국내 평균체결가격 0"
+  },
+  {
+   "id": "D05",
+   "title": "국내 예수금 5012 오류"
+  },
+  {
+   "id": "D06",
+   "title": "시장가 FAK/FOK 주문 제한 문서 누락"
+  },
+  {
+   "id": "D07",
+   "title": "국내 일봉 전략 GAP 판정"
+  },
+  {
+   "id": "D08",
+   "title": "해외 현재가 잘못된 거래소 코드 빈 줄"
+  },
+  {
+   "id": "D09",
+   "title": "해외 현재가 Iccurs1 빈 배열 검증 누락"
+  },
+  {
+   "id": "D10",
+   "title": "해외 현재가 ETR029 일시 장애"
+  },
+  {
+   "id": "D11",
+   "title": "해외 분봉 nxt_key 마지막 페이지 순환"
+  },
+  {
+   "id": "D12",
+   "title": "해외 차트 req_qty 실제 상한"
+  },
+  {
+   "id": "D13",
+   "title": "해외 연결 일봉 데이터 이상 및 누락"
+  },
+  {
+   "id": "D14",
+   "title": "WebSocket 구독 응답 code/rt_cd 불일치"
+  },
+  {
+   "id": "D15",
+   "title": "해외 분봉 거래소시간/한국시간 불일치"
+  }
+ ],
+ "mapping": [
+  {
+   "finding": "F01",
+   "duplicate_of": null,
+   "related_known": [
+    "D09"
+   ],
+   "status": "CONFIRMED_SDK_BUG"
+  },
+  {
+   "finding": "F02",
+   "duplicate_of": null,
+   "related_known": [
+    "D08",
+    "D09"
+   ],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F03",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F04",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F05",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F06",
+   "duplicate_of": null,
+   "related_known": [
+    "D13"
+   ],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F07",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F08",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F09",
+   "duplicate_of": null,
+   "related_known": [
+    "D01"
+   ],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F10",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NOT_REPRODUCED"
+  },
+  {
+   "finding": "F11",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F12",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "SUSPECTED_SERVER_BUG"
+  },
+  {
+   "finding": "F13",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F14",
+   "duplicate_of": null,
+   "related_known": [
+    "D14"
+   ],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F15",
+   "duplicate_of": null,
+   "related_known": [
+    "D04"
+   ],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F16",
+   "duplicate_of": null,
+   "related_known": [
+    "D11"
+   ],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F17",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F18",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NEEDS_POLICY_CLARIFICATION"
+  },
+  {
+   "finding": "F19",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NEEDS_POLICY_CLARIFICATION"
+  },
+  {
+   "finding": "F20",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F21",
+   "duplicate_of": "D04",
+   "related_known": [],
+   "status": "DUPLICATE"
+  },
+  {
+   "finding": "F22",
+   "duplicate_of": "D03",
+   "related_known": [],
+   "status": "DUPLICATE"
+  },
+  {
+   "finding": "F23",
+   "duplicate_of": "D01",
+   "related_known": [],
+   "status": "DUPLICATE"
+  },
+  {
+   "finding": "F24",
+   "duplicate_of": null,
+   "related_known": [
+    "D08",
+    "D09"
+   ],
+   "status": "SUSPECTED_SERVER_BUG"
+  },
+  {
+   "finding": "F25",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F26",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NEEDS_POLICY_CLARIFICATION"
+  },
+  {
+   "finding": "F27",
+   "duplicate_of": null,
+   "related_known": [
+    "D01",
+    "D12"
+   ],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F28",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F30",
+   "duplicate_of": null,
+   "related_known": [
+    "D10"
+   ],
+   "status": "CONFIRMED_DOCUMENTATION_ERROR"
+  },
+  {
+   "finding": "F31",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NEEDS_POLICY_CLARIFICATION"
+  },
+  {
+   "finding": "F32",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F33",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F34",
+   "duplicate_of": null,
+   "related_known": [
+    "D04"
+   ],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F36",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "CONFIRMED_SPEC_MISMATCH"
+  },
+  {
+   "finding": "F35",
+   "duplicate_of": null,
+   "related_known": [],
+   "status": "NEEDS_POLICY_CLARIFICATION"
+  }
+ ],
+ "manual_check_required": "최신 오류-문의 채널(팀 Slack/Notion)에 직접 접근하지 못함. 제출 전 F01~F09, F11, F13, F14 를 채널 최신 글과 대조할 것."
+}

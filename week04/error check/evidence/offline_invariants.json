@@ -1,0 +1,46 @@
+{
+  "scope": "기존 완전한 로그의 오프라인 재검사; 신규 실측 아님",
+  "sources": [
+    {
+      "file": "live_readonly_20261105/live_log.json",
+      "sha256": "b019b3306a05cd616fafb94e09f666955c3a268b678db80abb4eff3ba74a6a55"
+    },
+    {
+      "file": "live_readonly_20261105/live_log_confirm.json",
+      "sha256": "94aa2b3b2a7a047d97ca2f9b6dae07180689f0006c899cf32185e250023f15a1"
+    },
+    {
+      "file": "live_readonly_round2_20261106/live_log_r2.json",
+      "sha256": "0a080758c7e6114e7ede1ea124056394dcd849d0238cc6dae239361e2901037e"
+    },
+    {
+      "file": "paper_orders_20261106/p02/paper_orders_log.json",
+      "sha256": "36fe1777a00fefdd490842b7b85252251b9340e7ca31901993eb30ee5b47ccdf"
+    },
+    {
+      "file": "paper_orders_20261106/p03_overseas/paper_orders_ovs_log.json",
+      "sha256": "bd3135ddd5981bedb56cd651dcb753de659d3ddfa20ffb9fbec2889f5551cf35"
+    },
+    {
+      "file": "paper_orders_20261106/p03_overseas/post_cancel_views.json",
+      "sha256": "812731a6dcb1a967f2d118a455fd929e688c1e92e841828fe7dd6162ac7c3cad"
+    },
+    {
+      "file": "paper_orders_20261106/paper_orders_log.json",
+      "sha256": "0b5531009e963de879252f5343cefb44e9bdb51ee204e5c71f0f1c84627f2be2"
+    }
+  ],
+  "checks": {
+    "nrec_equals_array_length": 82,
+    "bid_ask_non_crossing_including_empty_sides": 1480,
+    "bid_ask_non_crossing_positive_sides": 370,
+    "ohlc_bounds": 1487,
+    "calendar_date_validity": 1487,
+    "requested_date_range": 1487
+  },
+  "violations": [],
+  "excluded": [
+    "response_corpus_sanitised.json: 생략된 행·부분 응답 포함",
+    "제3자 익명화 원본과 처리 규칙이 없는 날짜/연속키 값"
+  ]
+}

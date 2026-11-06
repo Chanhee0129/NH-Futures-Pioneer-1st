@@ -1,0 +1,567 @@
+{
+  "method": "저장된 마스킹 로그의 오프라인 독립 재계산. 새 서버 호출 및 주문 없음.",
+  "F24_quotes": [
+    {
+      "test_id": "T-01",
+      "sent_at": "2026-11-05T14:14:03.165+00:00",
+      "input_shape": "array",
+      "input_count": 1,
+      "http_status": 200,
+      "content_length": "811",
+      "empty_body": false,
+      "output_count": 1
+    },
+    {
+      "test_id": "T-01b",
+      "sent_at": "2026-11-05T14:14:03.875+00:00",
+      "input_shape": "object",
+      "input_count": 1,
+      "http_status": 200,
+      "content_length": "811",
+      "empty_body": false,
+      "output_count": 1
+    },
+    {
+      "test_id": "T-02",
+      "sent_at": "2026-11-05T14:14:04.582+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-03",
+      "sent_at": "2026-11-05T14:14:05.291+00:00",
+      "input_shape": "array",
+      "input_count": 3,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-04",
+      "sent_at": "2026-11-05T14:14:05.987+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-05x",
+      "sent_at": "2026-11-05T14:14:06.695+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-06x",
+      "sent_at": "2026-11-05T14:14:07.389+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-07x",
+      "sent_at": "2026-11-05T14:14:08.096+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-08",
+      "sent_at": "2026-11-05T14:14:08.803+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-02r",
+      "sent_at": "2026-11-05T14:16:06.651+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-02s",
+      "sent_at": "2026-11-05T14:16:07.359+00:00",
+      "input_shape": "array",
+      "input_count": 2,
+      "http_status": 200,
+      "content_length": "0",
+      "empty_body": true,
+      "output_count": null
+    },
+    {
+      "test_id": "T-01s",
+      "sent_at": "2026-11-05T14:16:08.084+00:00",
+      "input_shape": "array",
+      "input_count": 1,
+      "http_status": 200,
+      "content_length": "824",
+      "empty_body": false,
+      "output_count": 1
+    }
+  ],
+  "F24_repeat_gap_seconds": 122.069,
+  "F16_F27_chart_pairs": [
+    {
+      "test_id": "R-04",
+      "path": "/trade/v1/domestic/chart-daily",
+      "request": {
+        "nght_tp": "1",
+        "sym": "A676C000",
+        "inq_strt_dt": "20261001",
+        "inq_ed_dt": "20261106",
+        "req_qty": "5",
+        "cidx_yn": "0",
+        "nxt_key": "99999999",
+        "fut_cidx_exp_mod": "0"
+      },
+      "first_count": 24,
+      "second_count": 24,
+      "first_next_key": "20261001",
+      "second_input_key": "20261001",
+      "second_next_key": "20261001",
+      "same_rows": true
+    },
+    {
+      "test_id": "R-05",
+      "path": "/trade/v1/domestic/chart-minute",
+      "request": {
+        "nght_tp": "1",
+        "sym": "A676C000",
+        "inq_strt_dt": "20261106",
+        "inq_ed_dt": "20261106",
+        "strt_tm": "084500",
+        "ed_tm": "235959",
+        "req_qty": "5",
+        "dcnt": "1",
+        "cidx_yn": "0",
+        "nxt_key": "99999999",
+        "fut_cidx_exp_mod": "0"
+      },
+      "first_count": 32,
+      "second_count": 32,
+      "first_next_key": "20261106084500",
+      "second_input_key": "20261106084500",
+      "second_next_key": "20261106084500",
+      "same_rows": true
+    },
+    {
+      "test_id": "R-21",
+      "path": "/trade/v1/overseas/chart-daily",
+      "request": {
+        "exch_cd": "FCME",
+        "sym": "MESZ26",
+        "inq_strt_dt": "20261001",
+        "inq_ed_dt": "20261106",
+        "req_qty": "5",
+        "cidx_yn": "0",
+        "nxt_key": "99999999"
+      },
+      "first_count": 27,
+      "second_count": 27,
+      "first_next_key": "99999999999999999999999999999999",
+      "second_input_key": "99999999999999999999999999999999",
+      "second_next_key": "99999999999999999999999999999999",
+      "same_rows": false
+    },
+    {
+      "test_id": "R-22",
+      "path": "/trade/v1/overseas/chart-minute",
+      "request": {
+        "exch_cd": "FCME",
+        "sym": "MCLZ26",
+        "inq_strt_dt": "20261106",
+        "strt_tm": "000000",
+        "inq_ed_dt": "20261106",
+        "ed_tm": "235959",
+        "req_qty": "5",
+        "dcnt": "1",
+        "cidx_yn": "0",
+        "nxt_key": "99999999"
+      },
+      "first_count": 495,
+      "second_count": 4,
+      "first_next_key": "20261106000300999999999999999999",
+      "second_input_key": "20261106000300999999999999999999",
+      "second_next_key": "99999999999999999999999999999999",
+      "same_rows": false
+    }
+  ],
+  "F32_F33_domestic": {
+    "entry": {
+      "ord_no": "0000000076",
+      "org_ord_no": "0000000076",
+      "ord_div_cd": "1",
+      "ord_sts": "3",
+      "ord_sts_nm": "미체결",
+      "ord_qty": "00000000000001.000000000",
+      "exec_qty": "00000000000000.000000000",
+      "rem_ord_qty": "00000000000001.000000000",
+      "mod_qty": "00000000000000.000000000",
+      "cxl_qty": "00000000000000.000000000"
+    },
+    "after_modify": [
+      {
+        "ord_no": "0000000076",
+        "org_ord_no": "0000000076",
+        "ord_div_cd": "1",
+        "ord_sts": "3",
+        "ord_sts_nm": "정정완료",
+        "ord_qty": "00000000000001.000000000",
+        "exec_qty": "00000000000000.000000000",
+        "rem_ord_qty": "00000000000000.000000000",
+        "mod_qty": "00000000000001.000000000",
+        "cxl_qty": "00000000000000.000000000"
+      },
+      {
+        "ord_no": "0000000077",
+        "org_ord_no": "",
+        "ord_div_cd": "2",
+        "ord_sts": "3",
+        "ord_sts_nm": "미체결",
+        "ord_qty": "00000000000001.000000000",
+        "exec_qty": "00000000000000.000000000",
+        "rem_ord_qty": "00000000000001.000000000",
+        "mod_qty": "00000000000000.000000000",
+        "cxl_qty": "00000000000000.000000000"
+      }
+    ],
+    "after_cancel": [
+      {
+        "ord_no": "0000000076",
+        "org_ord_no": "0000000076",
+        "ord_div_cd": "1",
+        "ord_sts": "3",
+        "ord_sts_nm": "정정완료",
+        "ord_qty": "00000000000001.000000000",
+        "exec_qty": "00000000000000.000000000",
+        "rem_ord_qty": "00000000000000.000000000",
+        "mod_qty": "00000000000001.000000000",
+        "cxl_qty": "00000000000000.000000000"
+      },
+      {
+        "ord_no": "0000000077",
+        "org_ord_no": "",
+        "ord_div_cd": "2",
+        "ord_sts": "3",
+        "ord_sts_nm": "정정완료",
+        "ord_qty": "00000000000001.000000000",
+        "exec_qty": "00000000000000.000000000",
+        "rem_ord_qty": "00000000000000.000000000",
+        "mod_qty": "00000000000000.000000000",
+        "cxl_qty": "00000000000001.000000000"
+      },
+      {
+        "ord_no": "0000000078",
+        "org_ord_no": "0000000077",
+        "ord_div_cd": "3",
+        "ord_sts": "3",
+        "ord_sts_nm": "취소완료",
+        "ord_qty": "00000000000001.000000000",
+        "exec_qty": "00000000000000.000000000",
+        "rem_ord_qty": "00000000000000.000000000",
+        "mod_qty": "00000000000000.000000000",
+        "cxl_qty": "00000000000000.000000000"
+      }
+    ]
+  },
+  "F36_overseas": {
+    "unfilled_view": [
+      {
+        "ord_no": "0000001973",
+        "org_ord_no": "0000000000",
+        "ord_sts": "3",
+        "ord_qty": "0000001",
+        "exec_qty": "0000000",
+        "ord_rem_qty": "0000001",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      }
+    ],
+    "rows_after_modify": [
+      {
+        "ord_no": "0000001974",
+        "org_ord_no": "0000001973",
+        "ord_sts": "3",
+        "ord_qty": "0000001",
+        "exec_qty": "0000000",
+        "ord_rem_qty": "0000001",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      },
+      {
+        "ord_no": "0000001972",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      },
+      {
+        "ord_no": "0000001971",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      }
+    ],
+    "rows_after_cancel": [
+      {
+        "ord_no": "0000001972",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      },
+      {
+        "ord_no": "0000001971",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      }
+    ],
+    "rows_after_stop_cancel": [
+      {
+        "ord_no": "0000001972",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      },
+      {
+        "ord_no": "0000001971",
+        "org_ord_no": "0000000000",
+        "ord_sts": "6",
+        "ord_qty": "0000001",
+        "exec_qty": "0000001",
+        "ord_rem_qty": "0000000",
+        "mod_qty": "0000000",
+        "cxl_qty": "0000000"
+      }
+    ]
+  },
+  "F36_other_views": [
+    {
+      "inq_div": "1",
+      "nrec": "0002",
+      "nxt_key": "",
+      "orders": [
+        {
+          "ord_no": "0000001972",
+          "org_ord_no": "0000000000",
+          "ord_sts": "6",
+          "ord_qty": "0000001",
+          "exec_qty": "0000001",
+          "ord_rem_qty": "0000000",
+          "mod_qty": "0000000",
+          "cxl_qty": "0000000"
+        },
+        {
+          "ord_no": "0000001971",
+          "org_ord_no": "0000000000",
+          "ord_sts": "6",
+          "ord_qty": "0000001",
+          "exec_qty": "0000001",
+          "ord_rem_qty": "0000000",
+          "mod_qty": "0000000",
+          "cxl_qty": "0000000"
+        }
+      ]
+    },
+    {
+      "inq_div": "2",
+      "nrec": "0002",
+      "nxt_key": "",
+      "orders": [
+        {
+          "ord_no": "0000001972",
+          "org_ord_no": "0000000000",
+          "ord_sts": "6",
+          "ord_qty": "0000001",
+          "exec_qty": "0000001",
+          "ord_rem_qty": "0000000",
+          "mod_qty": "0000000",
+          "cxl_qty": "0000000"
+        },
+        {
+          "ord_no": "0000001971",
+          "org_ord_no": "0000000000",
+          "ord_sts": "6",
+          "ord_qty": "0000001",
+          "exec_qty": "0000001",
+          "ord_rem_qty": "0000000",
+          "mod_qty": "0000000",
+          "cxl_qty": "0000000"
+        }
+      ]
+    },
+    {
+      "inq_div": "4",
+      "nrec": "0000",
+      "nxt_key": "",
+      "orders": []
+    }
+  ],
+  "new_token_expiry_candidate": [
+    {
+      "source": "live_readonly_20261105/live_log.json",
+      "market": "domestic",
+      "server_time_kst": "2026-11-05T23:14:02+09:00",
+      "expires_at": "2026-11-06 23:14:02",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 86400,
+      "overstatement_seconds": 0,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "live_readonly_20261105/live_log.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-05T23:14:02+09:00",
+      "expires_at": "2026-11-06 08:00:02",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 31560,
+      "overstatement_seconds": 54840,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "live_readonly_20261105/live_log_confirm.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-05T23:16:06+09:00",
+      "expires_at": "2026-11-06 08:00:02",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 31436,
+      "overstatement_seconds": 54964,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "live_readonly_round2_20261106/live_log_r2.json",
+      "market": "domestic",
+      "server_time_kst": "2026-11-06T09:16:31+09:00",
+      "expires_at": "2026-11-07 09:16:31",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 86400,
+      "overstatement_seconds": 0,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "live_readonly_round2_20261106/live_log_r2.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-06T09:16:32+09:00",
+      "expires_at": "2026-11-07 08:00:03",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 81811,
+      "overstatement_seconds": 4589,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/p02/paper_orders_log.json",
+      "market": "domestic",
+      "server_time_kst": "2026-11-06T09:36:31+09:00",
+      "expires_at": "2026-11-07 09:16:31",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 85200,
+      "overstatement_seconds": 1200,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/p02/paper_orders_log.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-06T09:36:32+09:00",
+      "expires_at": "2026-11-07 08:00:03",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 80611,
+      "overstatement_seconds": 5789,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/p03_overseas/paper_orders_ovs_log.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-06T09:52:53+09:00",
+      "expires_at": "2026-11-07 08:00:03",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 79630,
+      "overstatement_seconds": 6770,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/p03_overseas/post_cancel_views.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-06T09:54:09+09:00",
+      "expires_at": "2026-11-07 08:00:03",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 79554,
+      "overstatement_seconds": 6846,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/paper_orders_log.json",
+      "market": "domestic",
+      "server_time_kst": "2026-11-06T09:36:10+09:00",
+      "expires_at": "2026-11-07 09:16:31",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 85221,
+      "overstatement_seconds": 1179,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    },
+    {
+      "source": "paper_orders_20261106/paper_orders_log.json",
+      "market": "overseas",
+      "server_time_kst": "2026-11-06T09:36:10+09:00",
+      "expires_at": "2026-11-07 08:00:03",
+      "expires_in_seconds": 86400,
+      "remaining_seconds_if_expires_at_kst": 80633,
+      "overstatement_seconds": 5767,
+      "timezone_assumption": "expires_at은 한국시간으로 해석. 최초 국내 발급 2건이 이 해석에서 정확히 24시간 일치."
+    }
+  ],
+  "token_response_count": 11,
+  "token_mismatch_count": 9,
+  "source_sha256": {
+    "live_readonly_20261105/live_log.json": "b019b3306a05cd616fafb94e09f666955c3a268b678db80abb4eff3ba74a6a55",
+    "live_readonly_20261105/live_log_confirm.json": "94aa2b3b2a7a047d97ca2f9b6dae07180689f0006c899cf32185e250023f15a1",
+    "live_readonly_round2_20261106/live_log_r2.json": "0a080758c7e6114e7ede1ea124056394dcd849d0238cc6dae239361e2901037e",
+    "paper_orders_20261106/p02/paper_orders_log.json": "36fe1777a00fefdd490842b7b85252251b9340e7ca31901993eb30ee5b47ccdf",
+    "paper_orders_20261106/p02/paper_orders_state.json": "13b5ca91eaef576e8b4231962098496a395e6488760fc99ce26e8764aa3a74f2",
+    "paper_orders_20261106/p03_overseas/paper_orders_ovs_log.json": "bd3135ddd5981bedb56cd651dcb753de659d3ddfa20ffb9fbec2889f5551cf35",
+    "paper_orders_20261106/p03_overseas/paper_orders_ovs_state.json": "bdf071bebabd9f9e860347d8fce2831df3c2f33220a22892166f150cee8271cd",
+    "paper_orders_20261106/p03_overseas/post_cancel_views.json": "812731a6dcb1a967f2d118a455fd929e688c1e92e841828fe7dd6162ac7c3cad",
+    "paper_orders_20261106/paper_orders_log.json": "0b5531009e963de879252f5343cefb44e9bdb51ee204e5c71f0f1c84627f2be2"
+  }
+}

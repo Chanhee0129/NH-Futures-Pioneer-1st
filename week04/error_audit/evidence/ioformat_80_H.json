@@ -1,0 +1,36 @@
+{
+ "apiId": 80,
+ "ver": 1,
+ "trCode": "/oauth2/token/web-socket-key",
+ "apiUrl": "web-socket-key",
+ "backendFormat": "J",
+ "apiName": "웹소켓 키 발급",
+ "fieldList": [
+  {
+   "apiId": 80,
+   "ver": 1,
+   "ioType": "O",
+   "parmKey": "access_key",
+   "ioSeq": 1,
+   "parmHnglNm": "웹소켓 접근키",
+   "parmParent": "",
+   "parmBackendType": "S",
+   "parmBackendLength": 36,
+   "parmMeta": null,
+   "parmArraySize": 1,
+   "parmSample": null,
+   "parmDescription": "",
+   "policyPrecondF": "Y",
+   "policyRequiredF": "N",
+   "policyDefaultF": "N",
+   "policyDefault": null,
+   "policyValidateOperator": null,
+   "policyValidate1": null,
+   "policyValidate2": null,
+   "policyPostcondF": "Y",
+   "policyPrivateF": "N",
+   "policyMaskF": "N",
+   "policyMaskType": null
+  }
+ ]
+}
