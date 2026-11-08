@@ -466,7 +466,8 @@ class ExecutionSafetyTests(OfflineCase):
 
     def test_preview_and_schedule_unchanged(self):
         with contextlib.redirect_stdout(io.StringIO()) as output:
-            self.assertEqual(run.main([]), 0)
+            # Preview invariants must not depend on the weekday the tests run.
+            self.assertEqual(run.main(["--date", "20261030"]), 0)
         self.assertIn("14:59", output.getvalue())
         self.assertIn("15:00", output.getvalue())
         self.assertIn("15:30", output.getvalue())

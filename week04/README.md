@@ -1,5 +1,9 @@
 # 4주차 · NH선물 REST API 오류 감사
 
+NAVER–미니코스피200 스프레드용 **[LLM Decision Engine 실행 안내](llm_decision/README.md)** 및
+**[구현 검증 결과](llm_decision/VALIDATION.md)**가 추가되었습니다. 기본 MOCK, SHADOW 조회 가능,
+실전 주문 경로 없음, 두 레그 모의 실행기는 아직 연결하지 않았습니다.
+
 4주차 과제(복수상품·스프레드 전략)에 앞서 수행한 **API·공식 문서·공개 SDK 오류 제보용 감사**입니다. 결과 전체는 [error_audit/](error_audit/README.md) 에 있고, 팀원이 바로 읽을 문서는 [error_audit/reports/NOTION_ERROR_REPORT.md](error_audit/reports/NOTION_ERROR_REPORT.md) 입니다.
 
 ## 결과 한눈에 (2026-11-06)

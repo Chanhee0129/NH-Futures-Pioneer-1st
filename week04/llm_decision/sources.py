@@ -1,0 +1,77 @@
+"""Discovery adapters. Failed polls are not equivalent to a successful empty feed."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import urljoin, urlsplit
+import xml.etree.ElementTree as ET
+from .evidence_builder import download
+
+NAVER_EARNINGS_URL = 'https://www.navercorp.com/en/investment/earnings'
+
+
+def discover_naver_earnings(logger, *, fetch=download):
+    """Discover actual official links. This never asserts that a scheduled release exists."""
+    try:
+        raw, _ = fetch(NAVER_EARNINGS_URL)
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(raw, 'html.parser')
+        links = []
+        for anchor in soup.find_all('a', href=True):
+            href = urljoin(NAVER_EARNINGS_URL, anchor['href'])
+            path = urlsplit(href).path.lower()
+            if ('.pdf' in path or path.startswith('/api/article/download/')) and urlsplit(href).scheme == 'https':
+                parent = anchor.find_parent('li') or anchor.find_parent(class_='ir-reference__latest') or anchor.parent
+                context = parent.get_text(' ', strip=True)
+                links.append({'url': href, 'context': context})
+        if not links:
+            raise ValueError('No parseable official document links; site format may have changed')
+        result = {'status': 'OK', 'source': NAVER_EARNINGS_URL, 'first_seen_at': logger.store.clock(),
+                  'documents': links, 'publication_timestamp_status': 'VERIFY_PER_DOCUMENT'}
+    except Exception as exc:
+        result = {'status': 'FAILED', 'source': NAVER_EARNINGS_URL, 'error_type': type(exc).__name__}
+    logger.write('source_discovery', result)
+    return result
+
+
+def poll_rss(builder, *, url, source, document_type='NEWS', required=True, fetch=download):
+    """Ingest RSS items, including official disclosures or licensed consensus feeds.
+
+    Published times must be present and aware. Feed snippets are unverified until
+    their underlying document is fetched and checked via EvidenceBuilder.collect.
+    A successful empty NAVER filter is not a required-collection failure.
+    """
+    try:
+        raw, _ = fetch(url)
+        root = ET.fromstring(raw)
+        if root.tag != 'rss' or root.find('channel') is None:
+            raise ValueError('Expected RSS 2.0 channel')
+        ids = []
+        for item in root.findall('./channel/item'):
+            title, description = item.findtext('title', ''), item.findtext('description', '')
+            text = title+'\n'+description
+            if not ('NAVER' in text.upper() or '네이버' in text):
+                continue
+            published = parsedate_to_datetime(item.findtext('pubDate', ''))
+            if published.tzinfo is None:
+                raise ValueError('RSS publication time is not timezone-aware')
+            link = item.findtext('link', '')
+            if urlsplit(link).scheme != 'https':
+                raise ValueError('RSS item needs an HTTPS source reference')
+            eid = builder.ingest(event_id=item.findtext('guid') or link, source=source,
+                document_type=document_type, published_at=published, source_reference=link,
+                text=text, relevant_facts=[title] if title else [], verified=False)
+            ids.append(eid.evidence_id)
+        result = {'source': source, 'status': 'OK' if ids else 'NO_RELEVANT_ITEMS', 'evidence_ids': ids,
+                  'required': required, 'checked_at': builder.store.clock()}
+    except Exception as exc:
+        result = {'source': source, 'status': 'FAILED', 'evidence_ids': [], 'required': required,
+                  'checked_at': builder.store.clock(), 'error_type': type(exc).__name__}
+    builder.log.write('source_poll', result)
+    return result
+
+
+def snapshot_after_polls(builder, asof, knowledge_cutoff, poll_results):
+    missing = [p['source'] for p in poll_results if p['required'] and p['status'] == 'FAILED']
+    return builder.snapshot(asof, knowledge_cutoff, coverage='INCOMPLETE' if missing else 'COMPLETE',
+                            missing_sources=missing)
