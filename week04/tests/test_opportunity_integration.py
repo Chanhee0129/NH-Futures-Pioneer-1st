@@ -43,7 +43,8 @@ def policy(**updates):
 
 def reviewer(native, provider=None, **kwargs):
     return OpportunityReviewer(provider or MockProvider(), native[3], mode='MOCK',
-        risk_policy=kwargs.pop('risk_policy', policy()), **kwargs)
+        risk_policy=kwargs.pop('risk_policy', policy()),
+        skip_unneeded_trade_call=kwargs.pop('skip_unneeded_trade_call', False), **kwargs)
 
 
 def review(native, provider=None, external=None, **kwargs):
@@ -175,7 +176,7 @@ def test_verified_new_earnings_directional_veto(native):
         'horizon_start': clock.isoformat(), 'horizon_end': (clock+timedelta(hours=1)).isoformat(),
         'horizon_rationale': 'Synthetic immediate repricing within the intraday horizon.',
         'priced_in_assessment': 'NOT_ESTABLISHED', 'market_evidence_ids': []}
-    result = review(native, MockProvider(action='VETO', contradiction=conflict), ext)
+    result = review(native, MockProvider(action='VETO', contradiction=conflict), ext, skip_unneeded_trade_call=True)
     assert result['decision']['action'] == 'VETO'
     events = []
     bridge = AsyncOpportunityBridge(native[0], reviewer(native), events.append)
@@ -293,7 +294,7 @@ def test_feed_does_not_wait_for_model_and_expired_response_is_not_applied(native
     assert not any(e['status'] == 'reviewed_candidate' for e in events)
 
 
-def test_external_parse_failure_pending_then_recovery_revision(native):
+def test_external_parse_failure_waits_for_new_candidate_after_recovery(native):
     available = [False]
     def loader():
         if not available[0]:
@@ -310,9 +311,21 @@ def test_external_parse_failure_pending_then_recovery_revision(native):
         available[0] = True
         native[2][0] += timedelta(seconds=1)
         bridge.poll(native[2][0])
+        assert not bridge.jobs and not p.calls  # evidence update/price poll is not a candidate event
+        assert not bridge.submit(native[1])  # duplicate event cannot resubmit
+        native[2][0] = instant(native[1]['expires_at'])
+        native[0].advance_time(native[2][0])
+        for row in demo_snapshots():
+            if row.observed_at <= native[2][0]:
+                continue
+            native[2][0] = row.observed_at
+            event = native[0].update(row)
+            if event['status'] == 'candidate':
+                assert bridge.submit(event['candidate'])
+                break
         follow = next(iter(bridge.jobs.values())).result(timeout=5)
         assert follow['decision']['action'] == 'FOLLOW_QUANT'
-        assert follow['revision_of'] == pending['decision']['decision_id']
+        assert follow['candidate_id'] != pending['candidate_id']
         bridge.poll(native[2][0])
     finally:
         bridge.close()

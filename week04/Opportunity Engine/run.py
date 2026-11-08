@@ -194,7 +194,7 @@ def execute_live(args):
     stream = StreamOpportunity(config, _stream_emit(recorder))
     bridge = llm_log = None
     if getattr(args, 'llm_shadow', False):
-        from opportunity.llm_shadow import attach_shadow
+        from llm_bridge.runtime import attach_shadow
         try:
             bridge, llm_log = attach_shadow(stream, recorder, args)
         except Exception as exc:

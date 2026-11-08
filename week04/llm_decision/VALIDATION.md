@@ -1,5 +1,35 @@
 # 구현 검증 기록 — 2026-11-09 KST
 
+## 별도 llm_bridge 패키지 검증 · 최신
+
+작업 브랜치 `feat/week04-llm-bridge`. 원본 `0f8b83c6`의 계산·후보·웹소켓·비용 검증 코드는 보존했다.
+변경 파일/라인, 신규 구성요소, API 점검 항목은 [패키지 보고서](../Opportunity%20Engine/llm_bridge/README.md)에 있다.
+
+| 실제 실행 | 결과 |
+|---|---|
+| 작업 시작 전 원본 Opportunity Engine unittest | **66개 통과** / 0.224초 |
+| 통합 후 같은 원본 unittest | **66개 통과** / 0.266초 |
+| `pytest week04/tests/test_llm_bridge.py week04/tests/test_opportunity_integration.py -q` | **44 passed**: 기존 연결 29개 + 신규 15개 |
+| `pytest week04/tests week02/tests -q -rs` | **292 passed, 1 skipped, 105 subtests passed** / 16.97초 |
+| 커밋 파일만 추출한 새 체크아웃에서 같은 검사 | **292 passed, 1 skipped, 105 subtests passed** / 16.69초; 원본 unittest 66개와 양방향 MOCK도 통과 |
+| `python -m llm_bridge --limit 1` / 이전 호환 demo 명령 | FOLLOW_QUANT → ENTER 검토 완료, execution_allowed=false, 주문 0 |
+| 실제 설정된 `codex_cli:gpt-6-astra`, reasoning=low | Stage A **26.86675초**, 이후 정책 기본값 FOLLOW_QUANT. 원래 호가 노후로 ENTER 적용 차단 |
+
+실제 모델은 H1/H2 모두 UNRESOLVED, 기준 유효성과 당일 수렴은 NOT_ESTABLISHED로 기록했다.
+제공된 합성 입력에서 검증된 새 기업 정보가 없으므로 두 번째 모델 호출을 생략하고
+`decision_basis=POLICY_AFTER_LLM_ANALYSIS`로 FOLLOW_QUANT를 적용했다. 모델이 미래 수익을 예측한 것은 아니다.
+전체 후보·실제 모델 분석·정책 결정·최신 호가 가드 기록은
+[configured_review.synthetic.json](../Opportunity%20Engine/llm_bridge/examples/configured_review.synthetic.json)에 있다.
+
+새 검사는 증거 읽기와 모델 호출을 각각 지연시키면서 원본 StreamOpportunity의 KB 메시지 6개 처리,
+실제 응답 처리 시각으로 accept_decision 호출, 후보 이벤트 외 호출 없음, PENDING 중복 응답·만료,
+5초 이상 호가 차단, 같은 사건/시장 맥락 캐시와 모델 변경 시 분리, 신규성과 수집 시각 구별,
+공개 실적 다운로드 실패, 잘못된 인과·ID 차단, 새 기업 정보가 있을 때 두 단계 유지 등을 포함한다.
+초기 실제 호출의 EXPIRED와 잘못 복사된 ID에 대한 ERROR도 실패로 보존했다.
+검증된 새 기업 정보가 있는 두 단계 경로의 30초 내 처리와 실제 장중 WebSocket 통합은 남은 검증이다.
+
+---
+
 ## Opportunity Engine 연결 추가 검증 · 11월 9일
 
 찬희의 `feat/week04-opportunity-engine@0f8b83c6`을 가져와 현금 스프레드 후보와 연결했다.

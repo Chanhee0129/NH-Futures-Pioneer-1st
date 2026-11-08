@@ -1,5 +1,8 @@
 # Opportunity Engine 연결 · 2026-11-10 09:00 KST 테스트 안내
 
+최신 구현은 **[별도 llm_bridge 패키지](../Opportunity%20Engine/llm_bridge/README.md)**에 있다.
+원본 대비 수정 라인·신규 파일·실제 모델 판단 기록과 API 점검 항목도 해당 문서에 정리했다.
+
 첫 테스트 범위는 **실시간 시세 수신 → 1분봉 → 정량 후보 생성**이다. LLM은 선택형 SHADOW다.
 실전·모의 주문은 전송하지 않는다. 이 연결의 `ENTER`도 검토 완료 후보를 기록하는 동작이다.
 
@@ -7,21 +10,22 @@
 
 찬희의 `origin/feat/week04-opportunity-engine` 커밋
 `0f8b83c6b00084cbdd9664ccb8f057d0fccc837a`의 `week04/Opportunity Engine/`을 가져왔다.
-작업 브랜치는 `feat/week04-llm-opportunity-integration`이다. 원격 팀원 브랜치는 수정하지 않았다.
+현재 작업 브랜치는 `feat/week04-llm-bridge`다. 원격 팀원 브랜치는 수정하지 않았다.
 `opportunity/engine.py`, `statistics.py`, `sizing.py`, `streaming.py`, `nh_websocket.py`의 계산·시세 로직은 원본 그대로다.
 
 | 파일 | 역할 / 이번 변경 |
 |---|---|
 | `Opportunity Engine/run.py` | `live --llm-shadow` 선택 연결, 피드 스레드에서 응답 적용 |
-| `Opportunity Engine/opportunity/llm_shadow.py` | 기존 수집기·기록기에 비동기 LLM 부착 |
+| `Opportunity Engine/llm_bridge/runtime.py` | 기존 수집기·기록기에 비동기 LLM 부착 |
 | `Opportunity Engine/opportunity/models.py` | Python 3.10의 `YYYYMMDD` 만기 파싱 호환성 수정 |
 | `Opportunity Engine/preflight.py` | 설정·인증 존재 여부·패키지·비동기 루프 오프라인 점검 |
-| `llm_decision/opportunity_adapter.py` | 원본 현금 스프레드 후보 입력, 시장 맥락, 비용 가드, 캐시, revision, 비동기 전달 |
-| `llm_decision/opportunity_demo.py` | 원본 엔진의 합성 시세 → 후보 → LLM → 재검증 실행 |
+| `Opportunity Engine/llm_bridge/` | MarketContextBuilder, EventEvidenceBuilder, SpreadReversionValidator, DecisionAdapter, AsyncBridge 및 비용 가드 |
+| `llm_decision/opportunity_adapter.py`, `opportunity_demo.py` | 새 패키지로 연결하는 이전 import/명령 호환 진입점 |
 | `llm_decision/decision_schema.py`, `earnings_analyzer.py`, `thesis_validator.py` | 일시성·기준 수준 유효성·당일 수렴 가정의 구조화 판단 |
 | `llm_decision/sources.py` | 수집기의 검증된 PIT 스냅샷을 원자적으로 파일 교체하여 전달 |
 | `llm_decision/mock_candidate.py` | 새 구조의 결정적 합성 응답 |
 | `tests/test_opportunity_integration.py` | 연결 경계·지연·중복·자료 복구·비용·기본 실행 검증 29개 |
+| `tests/test_llm_bridge.py` | 별도 패키지·실제 StreamOpportunity 콜백·정책 기본값 등 추가 15개 |
 | `llm_decision/examples/opportunity_review.synthetic.json` | 실제 오프라인 실행에서 추출한 합성 판단 예시 |
 
 ## 장 시작 전 준비
@@ -140,8 +144,10 @@ $env:CODEX_REASONING_EFFORT = 'low'
 `--llm-shadow`를 생략하면 모델 설정이나 증거 파일을 읽지 않는다.
 활성화하면 별도 worker 한 개가 분석하고 시세 콜백은 계속 진행한다. 응답 적용은 피드 스레드에서만 한다.
 후보 교체·연결 끊김·TTL 만료 시 적용하지 않는다. 원본 TTL은 30초 그대로이며 분석을 위해 연장하지 않는다.
-2026-11-09 실제 설정된 Codex 모델 호출은 이 제한에서 Stage A 시간초과 → EXPIRED였으므로,
-장중 운용 전 충분히 빠른 모델 설정 또는 사건 사전 분석 흐름을 별도로 검증해야 한다.
+초기 실제 모델의 두 단계 호출은 이 제한에서 EXPIRED였다. 최신 패키지는 검증된 새 기업 정보가 없을 때
+실제 Stage A 분석 뒤 QUANT-FIRST 기본값을 적용하여 두 번째 호출을 생략한다. 실제 모델 약 26.87초에
+FOLLOW_QUANT를 기록했지만, 합성 재생의 오래된 호가 때문에 ENTER 적용은 차단됐다.
+새 기업 정보가 있는 두 단계 경로의 장중 응답시간은 여전히 검증해야 한다.
 
 `--llm-evidence`는 `EvidenceSnapshot` JSON이다. 누락/읽기·파싱 실패는 PENDING,
 기본 120초 이상 갱신되지 않은 수집 상태도 PENDING이다. 오래된 기업 문서 자체가 부적격이라는 뜻은 아니다.
@@ -160,8 +166,10 @@ publish_snapshot(snapshot, "data/week04_decision/current_evidence.json")
 ```
 
 증거는 내용·버전·사건·모델·프롬프트·후보 ID로 중복을 제거한다. 동일 파일을 가격 tick마다 다시 LLM에 보내지 않는다.
-증거 상태는 최대 초당 한 번 확인하고, 자료 복구 또는 새로운 내용이 있을 때 유효한 pending 후보를 다시 검토한다.
-최초 결정을 지우지 않고 `revision_of`를 기록한다. 원자적 파일 교체로 부분 JSON 읽기를 방지한다.
+실시간 LLM 호출은 후보 생성 이벤트에서만 수행한다. 증거가 복구되어도 가격/idle 콜백에서 재호출하지 않고
+다음 원본 후보 이벤트까지 기다린다. 같은 candidate_id의 중복 제출·응답을 차단한다.
+최초 기록을 지우지 않으며, 같은 사건 분석도 시장 맥락이 달라지면 다시 검토한다.
+원자적 파일 교체로 부분 JSON 읽기를 방지한다.
 
 `--llm-risk-config`는 `CashSpreadRiskPolicy` 스키마의 JSON이다.
 `max_position_loss_krw`, `min_reward_risk`, 당일 확인한 `instruments: list[Instrument]`,

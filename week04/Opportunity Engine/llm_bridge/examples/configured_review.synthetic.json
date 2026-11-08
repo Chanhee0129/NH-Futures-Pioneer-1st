@@ -1,0 +1,368 @@
+{
+  "run_id": "20261108T225420338225",
+  "mode": "MOCK",
+  "data_kind": "synthetic",
+  "provider": "codex_cli:gpt-6-astra",
+  "model_identity_basis": "CLI requested model; no server snapshot attestation",
+  "prompt_version": "spread-reversion-bridge-3.1",
+  "model_call_seconds": 26.86675,
+  "notice": "Real configured LLM analysis of synthetic Opportunity Engine observations. No actual NAVER earnings/news. Times inside review use a synthetic clock advanced by elapsed wall time.",
+  "candidate": {
+    "schema_version": "1.0",
+    "created_at": "2026-11-09T10:23:01+09:00",
+    "expires_at": "2026-11-09T10:23:31+09:00",
+    "data_kind": "synthetic",
+    "source": "deterministic_fixture_v1",
+    "execution_mode": "none",
+    "direction": "SHORT_SPREAD",
+    "model": {
+      "ready": true,
+      "beta": 1.1841664387940039,
+      "intercept": 3.285781583145704e-06,
+      "r_squared": 0.9752228218352371,
+      "samples": 60,
+      "first_return_end": "2026-11-09T09:01:00+09:00",
+      "last_return_end": "2026-11-09T10:00:00+09:00",
+      "fitted_at": "2026-11-09T10:01:01+09:00",
+      "session_day": "2026-11-09",
+      "reference_time": "2026-11-09T09:00:00+09:00",
+      "reference_naver": 251000,
+      "reference_index": 300.9,
+      "data_kind": "synthetic",
+      "source": "deterministic_fixture_v1",
+      "model_id": "de18e5420ca28239129b"
+    },
+    "signal": {
+      "beta": 1.1841664387940039,
+      "r_squared": 0.9752228218352371,
+      "spread": 0.004806071417537187,
+      "z_score": 2.72599086212571,
+      "baseline": {
+        "mean": -5.3412707251938556e-05,
+        "std": 0.0017826487213532815,
+        "samples": 60,
+        "first_bar_end": "2026-11-09T09:23:00+09:00",
+        "last_bar_end": "2026-11-09T10:22:00+09:00"
+      },
+      "model_id": "de18e5420ca28239129b",
+      "return_unit": "decimal"
+    },
+    "sizing": {
+      "ready": true,
+      "naver_quantity": 5,
+      "index_quantity": 1,
+      "effective_beta": 1.198804780876494,
+      "hedge_error": 0.012361726867887057,
+      "gross_notional": 27550000.0,
+      "ideal_quantity_ratio": 0.19755784389318382
+    },
+    "frozen_spread": {
+      "mean": -2.7888446215228322e-05,
+      "std": 0.001778089335672927,
+      "samples": 60,
+      "first_bar_end": "2026-11-09T09:23:00+09:00",
+      "last_bar_end": "2026-11-09T10:22:00+09:00",
+      "beta": 1.198804780876494,
+      "reference_naver": 251000,
+      "reference_index": 300.9,
+      "cash_scale": 12550000.0,
+      "cash_offset": -0.1988047808764939,
+      "target_cash_spread": -2484192.489418652,
+      "stop_cash_spread": -2417247.425930566
+    },
+    "legs": [
+      {
+        "symbol": "SYN_NAVER",
+        "name": "가상 NAVER",
+        "side": "SELL",
+        "quantity": 5,
+        "multiplier": 10.0,
+        "contract_month": null,
+        "expiry_date": null
+      },
+      {
+        "symbol": "SYN_MINI_K200",
+        "name": "가상 지수",
+        "side": "BUY",
+        "quantity": 1,
+        "multiplier": 50000.0,
+        "contract_month": null,
+        "expiry_date": null
+      }
+    ],
+    "risk_plan": {
+      "max_holding_seconds": 1800,
+      "flatten_at": "2026-11-09T15:30:00+09:00",
+      "requires_account_margin_and_loss_checks": true,
+      "requires_two_leg_fill_management": true
+    },
+    "snapshot": {
+      "observed_at": "2026-11-09T10:23:01+09:00",
+      "data_kind": "synthetic",
+      "source": "deterministic_fixture_v1",
+      "naver": {
+        "symbol": "SYN_NAVER",
+        "bar_end": "2026-11-09T10:23:00+09:00",
+        "close": 251100,
+        "volume": 115,
+        "bid": 251000.0,
+        "ask": 251200.0,
+        "bid_qty": 50,
+        "ask_qty": 50,
+        "quote_time": "2026-11-09T10:23:01+09:00"
+      },
+      "index": {
+        "symbol": "SYN_MINI_K200",
+        "bar_end": "2026-11-09T10:23:00+09:00",
+        "close": 299.78,
+        "volume": 115,
+        "bid": 299.76,
+        "ask": 299.8,
+        "bid_qty": 50,
+        "ask_qty": 50,
+        "quote_time": "2026-11-09T10:23:01+09:00"
+      }
+    },
+    "limitations": [
+      "가상·관찰 신호이며 주문 지시가 아님",
+      "평균회귀와 수익성 미검증",
+      "비용 추정이며 체결·증거금 확인은 별도 필요"
+    ],
+    "trade_estimate": {
+      "ready": true,
+      "z_score": 2.7492691829735842,
+      "spread": 0.004860557768924323,
+      "cash_spread": -2433999.999999998,
+      "gross_notional": 27550000.0,
+      "round_trip_cost": 27000.000000001022,
+      "cost_components": {
+        "bid_ask": 12000.000000001022,
+        "slippage": 12000.0,
+        "fees": 3000.0
+      },
+      "gross_profit_if_target_reached": 50192.48941865377,
+      "net_profit_if_target_reached": 23192.48941865275,
+      "profit_is_conditional_not_prediction": true,
+      "checked_at": "2026-11-09T10:23:01+09:00"
+    },
+    "candidate_id": "d979e7ff129c13e61a6e"
+  },
+  "review": {
+    "candidate_id": "d979e7ff129c13e61a6e",
+    "candidate_fingerprint": "3322f9a26aaf90dff4b6cdc52ad65575ff9c5b09c18a0415aef2e8790ffcb1e2",
+    "status": "EVALUATED",
+    "decision": {
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "decision_id": "decision_d6a2da38b72e43e08288be597988cabc",
+      "evidence_asof": "2026-11-09T01:23:01.003080Z",
+      "action": "FOLLOW_QUANT",
+      "thesis_status": "NOT_CONTRADICTED",
+      "reason_code": "NO_VERIFIED_CONTRADICTION",
+      "supporting_evidence_ids": [
+        "ev_576f37cd06990d364fd3498ec3adc218"
+      ],
+      "contradicting_evidence_ids": [],
+      "material_event_status": "NO_NEW_EVENT",
+      "market_conflict": "NOT_ESTABLISHED",
+      "explanation": "Quant-first policy follows the candidate after evidence-linked LLM thesis review; no verified new company evidence establishes a directional contradiction.",
+      "valid_until": "2026-11-09T10:23:31+09:00",
+      "requires_quant_recheck": true,
+      "contradiction": null
+    },
+    "analysis": {
+      "evidence_asof": "2026-11-09T01:23:01.003080Z",
+      "findings": [
+        {
+          "topic": "NEW_INFORMATION",
+          "classification": "UNKNOWN",
+          "statement": "No company disclosures supplied; publication novelty and collection lag remain unknown.",
+          "evidence_ids": []
+        },
+        {
+          "topic": "ALREADY_KNOWN",
+          "classification": "UNKNOWN",
+          "statement": "Previously public company information and market expectations are unavailable.",
+          "evidence_ids": []
+        },
+        {
+          "topic": "RELATIVE_VALUE",
+          "classification": "VERIFIED_FACT",
+          "statement": "Synthetic residual is positive and widened over five and fifteen minutes.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        },
+        {
+          "topic": "RELATIVE_VALUE",
+          "classification": "VERIFIED_FACT",
+          "statement": "Earlier residuals crossed the frozen execution mean before the current widening.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        },
+        {
+          "topic": "TEMPORARY_FLOW",
+          "classification": "UNKNOWN",
+          "statement": "Temporary flow, overreaction, and dislocation duration remain unestablished.",
+          "evidence_ids": []
+        },
+        {
+          "topic": "BETA",
+          "classification": "UNKNOWN",
+          "statement": "High regression fit establishes neither beta stability nor residual stationarity.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        },
+        {
+          "topic": "PRICE_CONFLICT",
+          "classification": "UNKNOWN",
+          "statement": "Earnings-price conflict and consensus surprise cannot be assessed without earnings evidence.",
+          "evidence_ids": []
+        },
+        {
+          "topic": "LIMITATIONS",
+          "classification": "VERIFIED_FACT",
+          "statement": "Holding cap is thirty minutes despite over five remaining session hours.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        },
+        {
+          "topic": "LIMITATIONS",
+          "classification": "VERIFIED_FACT",
+          "statement": "Synthetic quotes are fresh, with fifty units displayed per side.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        },
+        {
+          "topic": "LIMITATIONS",
+          "classification": "UNKNOWN",
+          "statement": "Displayed synthetic depth cannot establish executable liquidity or market impact.",
+          "evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ]
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "H1",
+          "assessment": "UNRESOLVED",
+          "supporting_evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ],
+          "opposing_evidence_ids": [
+            "ev_576f37cd06990d364fd3498ec3adc218"
+          ],
+          "explanation": "Earlier baseline crossings weakly favor H1; current widening challenges immediate convergence. Neither establishes temporary duration."
+        },
+        {
+          "hypothesis": "H2",
+          "assessment": "UNRESOLVED",
+          "supporting_evidence_ids": [],
+          "opposing_evidence_ids": [],
+          "explanation": "No new company evidence establishes an economic change invalidating the baseline; widening alone cannot establish structural repricing."
+        }
+      ],
+      "market_conflict": "NOT_ESTABLISHED",
+      "causal_attribution": "NOT_ESTABLISHED",
+      "causal_evidence_ids": [],
+      "unknowns": [
+        "Company news and consensus",
+        "Comparable excursion outcomes",
+        "Real executable liquidity"
+      ],
+      "convergence": {
+        "dislocation": "UNRESOLVED",
+        "baseline_validity": "NOT_ESTABLISHED",
+        "intraday_reversion": "NOT_ESTABLISHED",
+        "temporary_evidence_ids": [],
+        "structural_evidence_ids": [],
+        "baseline_evidence_ids": [
+          "ev_576f37cd06990d364fd3498ec3adc218"
+        ],
+        "horizon_evidence_ids": [
+          "ev_576f37cd06990d364fd3498ec3adc218"
+        ],
+        "market_evidence_ids": [
+          "ev_576f37cd06990d364fd3498ec3adc218"
+        ],
+        "explanation": "과거 기준선 통과만으로 현재 괴리의 일시성을 입증할 수 없습니다. 새 기업정보가 없어 기준선 폐기도 근거가 없으며, 30분 내 회귀는 확인되지 않습니다.",
+        "unknowns": [
+          "Baseline economic validity",
+          "Conditional reversion timing",
+          "External catalysts"
+        ]
+      }
+    },
+    "guard": {
+      "allowed": true,
+      "reasons": [],
+      "round_trip_cost_krw": 27000.000000001022,
+      "target_net_pnl_krw": 23192.48941865275,
+      "stop_loss_krw": 43752.574069433,
+      "reward_risk": 0.5300828559674571,
+      "expected_utility_status": "NOT_ESTIMATED"
+    },
+    "suitability": "QUANT_ELIGIBLE_UNCONTRADICTED",
+    "cache_hit": false,
+    "revision_of": null,
+    "execution_allowed": false,
+    "orders_sent": 0,
+    "analysis_cache_hit": false,
+    "analysis_memo_id": "spread-event-analysis:1ddf930f580fd5ddef88ecb2fca85f96111ea8efed23657270907bd46674f610",
+    "decision_basis": "POLICY_AFTER_LLM_ANALYSIS",
+    "evidence_snapshot": {
+      "asof": "2026-11-09T01:23:01.003080Z",
+      "knowledge_cutoff": "2026-11-09T10:01:01+09:00",
+      "evidence": [
+        {
+          "evidence_id": "ev_576f37cd06990d364fd3498ec3adc218",
+          "event_id": "native-market:de18e5420ca28239129b",
+          "source": "OPPORTUNITY_ENGINE",
+          "document_type": "MARKET",
+          "published_at": "2026-11-09T01:23:01Z",
+          "first_seen_at": "2026-11-09T01:23:01Z",
+          "content_hash": "571a4493555bf5805ab67525657d95a3de614bde3eef4bc5b1392379e6887a5e",
+          "content_version": 1,
+          "relevant_facts": [],
+          "source_reference": "quant://de18e5420ca28239129b/2026-11-09T10:23:01+09:00",
+          "text": "{\"availability\": {\"beta\": \"OBSERVED\", \"residual\": \"OBSERVED\", \"residual_change_15m\": \"OBSERVED\", \"residual_change_5m\": \"OBSERVED\", \"z_score\": \"OBSERVED\"}, \"beta\": 1.1841664387940039, \"beta_stability\": \"NOT_MEASURED_BY_R_SQUARED\", \"distance_to_baseline_change_5m\": 0.004617523025891003, \"expected_time_to_reversion_seconds\": null, \"flatten_at\": \"2026-11-09T15:30:00+09:00\", \"frozen_execution_baseline\": {\"beta\": 1.198804780876494, \"mean\": -2.7888446215228322e-05, \"reference_index\": 300.9, \"reference_naver\": 251000, \"std\": 0.001778089335672927}, \"frozen_statistical_baseline\": {\"first_bar_end\": \"2026-11-09T09:23:00+09:00\", \"last_bar_end\": \"2026-11-09T10:22:00+09:00\", \"mean\": -5.3412707251938556e-05, \"samples\": 60, \"std\": 0.0017826487213532815}, \"holding_horizon_upper_bound_seconds\": 1800, \"observed_at\": \"2026-11-09T10:23:01+09:00\", \"quote_status\": {\"index\": {\"age_at_snapshot_seconds\": 0.0, \"status\": \"OBSERVED\"}, \"naver\": {\"age_at_snapshot_seconds\": 0.0, \"status\": \"OBSERVED\"}}, \"r_squared\": 0.9752228218352371, \"recent_completed_bars\": [{\"bar_end\": \"2026-11-09T10:08:00+09:00\", \"index_close\": 300.48, \"naver_close\": 251000, \"residual\": 0.0016528743911380177}, {\"bar_end\": \"2026-11-09T10:09:00+09:00\", \"index_close\": 301.02, \"naver_close\": 251500, \"residual\": 0.0015197820464703745}, {\"bar_end\": \"2026-11-09T10:10:00+09:00\", \"index_close\": 301.38, \"naver_close\": 251800, \"residual\": 0.0012982516918579495}, {\"bar_end\": \"2026-11-09T10:11:00+09:00\", \"index_close\": 301.28, \"naver_close\": 251700, \"residual\": 0.0012933868390554773}, {\"bar_end\": \"2026-11-09T10:12:00+09:00\", \"index_close\": 300.66, \"naver_close\": 251000, \"residual\": 0.0009444996520787735}, {\"bar_end\": \"2026-11-09T10:13:00+09:00\", \"index_close\": 299.7, \"naver_close\": 249900, \"residual\": 0.0003400281408729236}, {\"bar_end\": \"2026-11-09T10:14:00+09:00\", \"index_close\": 298.88, \"naver_close\": 249000, \"residual\": -1.8588751708634513e-05}, {\"bar_end\": \"2026-11-09T10:15:00+09:00\", \"index_close\": 298.58, \"naver_close\": 248700, \"residual\": -3.318331011575859e-05}, {\"bar_end\": \"2026-11-09T10:16:00+09:00\", \"index_close\": 299.04, \"naver_close\": 249000, \"residual\": -0.0006482551864279923}, {\"bar_end\": \"2026-11-09T10:17:00+09:00\", \"index_close\": 300.12, \"naver_close\": 250000, \"residual\": -0.0009144398757634101}, {\"bar_end\": \"2026-11-09T10:18:00+09:00\", \"index_close\": 301.38, \"naver_close\": 251400, \"residual\": -0.00029537380615006167}, {\"bar_end\": \"2026-11-09T10:19:00+09:00\", \"index_close\": 302.32, \"naver_close\": 252600, \"residual\": 0.0007862123838977544}, {\"bar_end\": \"2026-11-09T10:20:00+09:00\", \"index_close\": 302.52, \"naver_close\": 253000, \"residual\": 0.0015927548385068968}, {\"bar_end\": \"2026-11-09T10:21:00+09:00\", \"index_close\": 301.96, \"naver_close\": 252700, \"residual\": 0.002601368236518453}, {\"bar_end\": \"2026-11-09T10:22:00+09:00\", \"index_close\": 300.88, \"naver_close\": 251900, \"residual\": 0.0036643656748578564}, {\"bar_end\": \"2026-11-09T10:23:00+09:00\", \"index_close\": 299.78, \"naver_close\": 251100, \"residual\": 0.004806071417537187}], \"remaining_intraday_seconds\": 18419.0, \"residual\": 0.004806071417537187, \"residual_change_15m\": 0.0031531970263991697, \"residual_change_5m\": 0.005101445223687249, \"residual_state\": \"WIDENING\", \"reversion_probability\": null, \"snapshot\": {\"data_kind\": \"synthetic\", \"index\": {\"ask\": 299.8, \"ask_qty\": 50, \"bar_end\": \"2026-11-09T10:23:00+09:00\", \"bid\": 299.76, \"bid_qty\": 50, \"close\": 299.78, \"quote_time\": \"2026-11-09T10:23:01+09:00\", \"symbol\": \"SYN_MINI_K200\", \"volume\": 115}, \"naver\": {\"ask\": 251200.0, \"ask_qty\": 50, \"bar_end\": \"2026-11-09T10:23:00+09:00\", \"bid\": 251000.0, \"bid_qty\": 50, \"close\": 251100, \"quote_time\": \"2026-11-09T10:23:01+09:00\", \"symbol\": \"SYN_NAVER\", \"volume\": 115}, \"observed_at\": \"2026-11-09T10:23:01+09:00\", \"source\": \"deterministic_fixture_v1\"}, \"source_reference\": \"quant://de18e5420ca28239129b/2026-11-09T10:23:01+09:00\", \"status\": \"OBSERVED\", \"z_score\": 2.72599086212571}",
+          "verified": true,
+          "verification_reference": "quant://de18e5420ca28239129b/2026-11-09T10:23:01+09:00",
+          "synthetic": true
+        }
+      ],
+      "events": [],
+      "coverage": "COMPLETE",
+      "missing_sources": []
+    },
+    "reviewed_at": "2026-11-09T01:23:27.880595+00:00"
+  },
+  "application_events": [
+    {
+      "status": "llm_latest_guard",
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "guard": {
+        "allowed": false,
+        "reasons": [
+          "STALE_OR_FUTURE_QUOTE"
+        ],
+        "round_trip_cost_krw": 27000.000000001022,
+        "target_net_pnl_krw": 23192.48941865275,
+        "stop_loss_krw": 43752.574069433,
+        "reward_risk": 0.5300828559674571,
+        "expected_utility_status": "NOT_ESTIMATED"
+      },
+      "orders_sent": 0
+    },
+    {
+      "status": "decision_blocked",
+      "reason": "independent_cash_spread_guard",
+      "orders_sent": 0
+    }
+  ],
+  "orders_sent": 0,
+  "execution_allowed": false
+}

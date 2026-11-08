@@ -1,5 +1,8 @@
 # Week04 NAVER LLM Decision Engine
 
+최신 원본 보존형 구현은 [Opportunity Engine/llm_bridge](../Opportunity%20Engine/llm_bridge/README.md)에 있다.
+기존 `opportunity_adapter`/`opportunity_demo` 명령은 해당 패키지의 호환 진입점으로 유지한다.
+
 **새로 올라온 Opportunity Engine 연결과 11월 10일 09시 실행은
 [OPPORTUNITY_INTEGRATION.md](OPPORTUNITY_INTEGRATION.md)를 먼저 읽는다.**
 원본 현금 스프레드 후보를 직접 받으며 일시성·기존 기준 수준·당일 수렴 가정을 평가한다.

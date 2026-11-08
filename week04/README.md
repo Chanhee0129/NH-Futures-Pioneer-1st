@@ -1,5 +1,8 @@
 # 4주차 · NAVER 스프레드 Opportunity / LLM Engine
 
+[LLM Spread Reversion Validator 별도 패키지](Opportunity%20Engine/llm_bridge/README.md):
+원본 계산·시세·후보 생성 로직을 보존한 `llm_bridge/` 통합, 변경 라인과 실제 모델 검증 기록.
+
 **2026-11-10 09:00 테스트는 Opportunity Engine 시세 수신·후보 생성부터 진행합니다.**
 [최신 엔진 연결 및 실행 순서](llm_decision/OPPORTUNITY_INTEGRATION.md)를 먼저 확인하세요.
 찬희의 Opportunity Engine `0f8b83c6`을 가져와 일시적 괴리·당일 기준 수준 회귀를 검토하는
