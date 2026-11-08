@@ -1,4 +1,49 @@
-# 구현 검증 기록 — 2026-11-08 KST
+# 구현 검증 기록 — 2026-11-09 KST
+
+## Opportunity Engine 연결 추가 검증 · 11월 9일
+
+찬희의 `feat/week04-opportunity-engine@0f8b83c6`을 가져와 현금 스프레드 후보와 연결했다.
+내일 09시 우선 범위는 엔진 단독 시세·후보 생성이다. 실행·환경 변수·입출력 계약·변경 파일은
+[OPPORTUNITY_INTEGRATION.md](OPPORTUNITY_INTEGRATION.md)에 있다.
+
+| 실제 실행 | 결과 |
+|---|---|
+| 새 `week04/.venv`: `python -m pytest week04/tests week02/tests -q -rs` | **277 passed, 1 skipped, 105 subtests passed** / 12.56초 |
+| 커밋 대상만 추출한 새 체크아웃에서 같은 회귀 검사 | **277 passed, 1 skipped, 105 subtests passed** / 14.95초; 원본 엔진 66개와 연결 demo도 통과 |
+| `python -m unittest discover -s "week04/Opportunity Engine/tests" -q` | **66 tests OK** |
+| 새 연결 테스트 `week04/tests/test_opportunity_integration.py` | **29 passed**, 위 277개에 포함 |
+| `Opportunity Engine/run.py demo` | 200개 합성 봉, 양방향 후보 2개·검토 완료 2개, 주문 0 |
+| `python -m week04.llm_decision.opportunity_demo` | 원본 양방향 후보 각각 FOLLOW_QUANT, native 재검증 2건, 주문 0 |
+| `opportunity_demo --provider configured --limit 1`, `CODEX_REASONING_EFFORT=low` | 실제 `codex_cli:gpt-6-astra` 호출, Stage A timeout → **EXPIRED**, 검토 적용 0·주문 0 |
+| `Opportunity Engine/preflight.py --config ...config.example.json --trade-date 2026-11-10` | 미입력 계약 필드·인증을 보고하며 차단, 네트워크 0. 별도 환경 websockets 15.0.1 및 asyncio 검사 통과 |
+
+새 환경에는 Python 3.10.11, Pydantic 2.14.3, pytest 9.2.0, websockets 15.0.1을 설치했다.
+기존 전역 websockets 16.1.1은 변경하지 않았다. Windows 기본 인코딩에서 기존 pip가 한국어 주석을
+읽지 못하는 문제가 있어 설치 명령에 `-X utf8`을 사용했다. 원본 테스트 1개는 Python 3.10의
+basic ISO 만기 날짜 파싱 차이 때문에 실패했으며 명시적 `strptime` 호환 처리 후 통과했다.
+
+추가 테스트는 방향 비공개, 정확한 5/15분 잔차 변화·누락 null, 현금 스프레드 비용 산술,
+두 방향의 계약/수량/목표 보존, 당일 수렴 근거와 순위, 가짜 ID·가격만의 구조적 단정 거부,
+필수 자료 PENDING 및 복구 revision, 후보 내용 불변성·중복 재사용, worker 지연 중 시세 처리,
+응답 만료·연결 끊김·최신 시세/손실 한도 우선, SHADOW/MOCK_TRADE 경계와 기본 live opt-in을 검사한다.
+기존 필수 T1~T15도 계속 통과한다.
+
+합성 후보 `d979e7ff129c13e61a6e`의 결과는 FOLLOW_QUANT /
+`QUANT_ELIGIBLE_UNCONTRADICTED`였고, 실제 저장된 MARKET 근거 ID는
+`ev_ac807cb975ce2b8328862d40aab55316`이다. 기업 반대 근거 ID는 빈 배열이다.
+수렴 가능성과 소요시간은 NOT_ESTABLISHED이며 확률을 만들지 않았다.
+원본 엔진의 검토 완료에는 이 MARKET 출처를 전달했다. 이는 실제 NAVER 뉴스나 수익 보장이 아니다.
+전체 구조화 예시는 [opportunity_review.synthetic.json](examples/opportunity_review.synthetic.json)에 있다.
+
+현재 MOCK 연결은 검증 완료다. 선택형 SHADOW는 코드·오프라인 검증 완료이며 **장중 WebSocket+LLM
+실데이터 통합 성공을 주장하지 않는다.** 기존 REST read-only 검증은 아래 기록과 같다.
+MOCK_TRADE·실전 주문은 연결하지 않았다. 현금 스프레드 실제 포지션/주문/복구 연결, 장중 유동성·세션·수수료,
+실시간 증거 수집 설정, 그리고 30초 안의 모델 처리시간은 남은 검증이다. 이번 실제 모델 지연을
+TTL 연장이나 가짜 최신 호가로 숨기지 않았다.
+
+---
+
+## 최초 LLM 구현 검증 · 11월 8일
 
 구현 대상은 LLM Decision Engine과 Quant/실행 경계다. 전략 성과나 기대수익 검증 보고서가 아니다.
 
@@ -98,7 +143,7 @@ VETO 사례는 그대로 차단했다. 실제 NH 시세로 가상 호가를 대�
 이 파일은 검토한 합성 입력 판단만 내보낸 것이며 비밀정보/계좌/원문 HTTP 로그는 포함하지 않는다.
 `python -m week04.llm_decision.export_examples`로 로컬 런타임의 예시를 다시 내보낼 수 있다.
 
-## 현재 운영 상태와 완료 경계
+## 최초 구현 당시 운영 상태와 완료 경계 (11월 8일)
 
 | 모드 | 상태 |
 |---|---|

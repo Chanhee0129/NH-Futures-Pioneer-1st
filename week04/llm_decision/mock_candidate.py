@@ -61,6 +61,11 @@ class MockProvider:
                     'opposing_evidence_ids': [], 'explanation': 'Both remain possible in this synthetic fixture.'}
                     for h in ('H1', 'H2')], 'market_conflict': 'NOT_ESTABLISHED',
                 'causal_attribution': 'NOT_ESTABLISHED', 'causal_evidence_ids': [],
+                'convergence': {'dislocation': 'UNRESOLVED', 'baseline_validity': 'NOT_ESTABLISHED',
+                    'intraday_reversion': 'NOT_ESTABLISHED', 'temporary_evidence_ids': [],
+                    'structural_evidence_ids': [], 'baseline_evidence_ids': [], 'horizon_evidence_ids': [],
+                    'market_evidence_ids': [], 'explanation': 'SYNTHETIC: no verified change to the convergence thesis.',
+                    'unknowns': ['Probability and time to baseline reversion are not estimated.']},
                 'unknowns': ['Future prices', 'No verified consensus']}
             return self.stage_a_hook(result, payload) if self.stage_a_hook else result
         env = payload['envelope']

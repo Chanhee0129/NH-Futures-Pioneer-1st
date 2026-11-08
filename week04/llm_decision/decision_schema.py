@@ -204,6 +204,19 @@ class Hypothesis(Contract):
     explanation: Text
 
 
+class ConvergenceAnalysis(Contract):
+    dislocation: Literal['TEMPORARY_SUPPORTED', 'STRUCTURAL_SUPPORTED', 'UNRESOLVED']
+    baseline_validity: Literal['SUPPORTED', 'CONTRADICTED', 'NOT_ESTABLISHED']
+    intraday_reversion: Literal['SUPPORTED', 'CONTRADICTED', 'NOT_ESTABLISHED']
+    temporary_evidence_ids: list[str]
+    structural_evidence_ids: list[str]
+    baseline_evidence_ids: list[str]
+    horizon_evidence_ids: list[str]
+    market_evidence_ids: list[str]
+    explanation: Text
+    unknowns: list[str]
+
+
 class ThesisAnalysis(Contract):
     evidence_asof: AwareDatetime
     findings: list[Finding]
@@ -212,6 +225,7 @@ class ThesisAnalysis(Contract):
     causal_attribution: Literal['NOT_ESTABLISHED', 'SUPPORTED_BY_EXTERNAL_EVIDENCE']
     causal_evidence_ids: list[str]
     unknowns: list[str]
+    convergence: ConvergenceAnalysis | None = None
 
 
 class Citation(Contract):

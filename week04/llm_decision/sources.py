@@ -75,3 +75,29 @@ def snapshot_after_polls(builder, asof, knowledge_cutoff, poll_results):
     missing = [p['source'] for p in poll_results if p['required'] and p['status'] == 'FAILED']
     return builder.snapshot(asof, knowledge_cutoff, coverage='INCOMPLETE' if missing else 'COMPLETE',
                             missing_sources=missing)
+
+
+def publish_snapshot(snapshot, destination):
+    """Atomically publish the collector's PIT snapshot for the optional live reader.
+
+    The collector must account for every required source in coverage/missing_sources;
+    this writer neither refreshes timestamps nor grants verification to documents.
+    """
+    import os
+    from pathlib import Path
+    from tempfile import NamedTemporaryFile
+    from .decision_schema import EvidenceSnapshot
+    snapshot = EvidenceSnapshot.model_validate(snapshot)
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode='w', encoding='utf-8', dir=destination.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(snapshot.model_dump_json(indent=2)+'\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, destination)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()

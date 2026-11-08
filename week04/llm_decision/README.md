@@ -1,5 +1,10 @@
 # Week04 NAVER LLM Decision Engine
 
+**새로 올라온 Opportunity Engine 연결과 11월 10일 09시 실행은
+[OPPORTUNITY_INTEGRATION.md](OPPORTUNITY_INTEGRATION.md)를 먼저 읽는다.**
+원본 현금 스프레드 후보를 직접 받으며 일시성·기존 기준 수준·당일 수렴 가정을 평가한다.
+선택형 `live --llm-shadow`와 비동기 재검증을 구현했고 기본 live는 시세·후보 생성만 수행한다.
+
 정량 엔진이 통과시킨 NAVER 주식선물–미니코스피200선물 평균회귀 후보를 검토하는 실행 모듈이다.
 기본은 MOCK이며 실전 주문 구현은 없다. 기존 `week02/run.py`, `riskcollector/`, NH backend의
 신호·주문·복구 코드는 변경하지 않았다. week03은 제공된 ZIP의 프롬프트/Mock 코드만 참고했다.
@@ -53,10 +58,11 @@ VETO/PENDING/위험 차단 같은 정상 업무 결과는 JSON 상태로 반환�
 | `WEEK04_LLM_PROVIDER` | `codex_cli` 또는 `openai`; 없으면 기존 `RISK_LLM_PROVIDER` |
 | `CODEX_MODEL`, `CODEX_REASONING_EFFORT`, `CODEX_EXECUTABLE` | 기존 `week02/.env` 또는 프로세스 환경; 모델 미지정 시 기존 Codex 설정 사용 |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI 사용 시 기존 환경 설정; 모델 이름은 명시해야 함 |
-| `NH_APP_KEY`, `NH_APP_SECRET` 등 | 기존 `week02.run.read_settings()`의 국내 모의 인증 설정 사용 |
+| `NH_APP_KEY`, `NH_APP_SECRET` 등 | 기존 REST `shadow-probe`는 week02 설정, Opportunity live는 week04/.env 또는 명시적 --env-file 사용 |
 | `WEEK04_ENABLE_MOCK_TRADE` | 정확히 `YES`일 때만 모의 실행 어댑터 진입 가능; 기본 미설정/NO |
 
-`week04/.env.example`은 설명용이다. 새 `.env`를 자동으로 읽거나 기존 설정을 덮어쓰지 않는다.
+기존 LLM/REST 명령은 week02 설정을 재사용한다. 새 Opportunity live는 `week04/.env.example`을
+복사해 만든 `week04/.env`를 읽으며, 존재하는 파일이나 프로세스의 인증값을 자동으로 덮어쓰지 않는다.
 키와 계좌 원문은 모델 입력에 넣지 않는다. 모델에 도구/검색/주문 권한을 부여하지 않는다.
 Codex CLI는 기존 frozen-input wrapper의 도구 차단과 예상 밖 도구 이벤트 거부를 적용한다.
 기존 CLI wrapper는 호출당 최대 40초, 새 Provider 기본은 35초다. 실패는 기술 오류로 차단하며
@@ -75,7 +81,9 @@ FOLLOW_QUANT 또는 PENDING을 만들어 대체하지 않는다. 재시도는 �
    미래 불확실성은 코드가 FOLLOW_QUANT로 정규화하며 원래 응답도 감사 로그에 남긴다.
 5. 거래비용, 두 레그 목표 순손익, 손절 손실, 손익비, 최대손실, 호가 잔량·스프레드,
    실제 거래승수·호가단위, 당일 청산·계약 만기·계좌·주문가능수량은 코드로 검사한다.
-   목표/손절 가격은 정량 엔진의 **체결 가능한 레그 가격**이어야 한다. midpoint이면 안 된다.
+   기존 `QuantCandidate` 계약의 목표/손절은 **체결 가능한 레그 가격**이다.
+   새 Opportunity Engine의 현금 스프레드 후보는 별도 어댑터에서 midpoint 기준과 전체 호가 비용을
+   그대로 사용한다. 두 가격 계약을 혼용하거나 임의의 레그별 목표 가격을 만들지 않는다.
    비용은 양 레그 `2 × 수량 × (편도 수수료 + 편도 슬리피지 틱 × 틱 크기 × 승수)` 합계다.
    현재 매수 ask/매도 bid로 손익을 계산하므로 스프레드를 비용에 이중 가산하지 않는다.
    슬리피지 예산은 추정이며 실제 체결을 보장하지 않는다.
@@ -115,6 +123,11 @@ HTML/PDF/text를 수집한다. 날짜만 알고 시각을 모르면 공개 시�
 공식 발표시각이 바뀌면 확인한 일정으로 event revision을 기록해야 한다.
 
 ## 팀원 Quant Engine 연결
+
+현재 팀의 `OpportunityEngine`은 `OpportunityReviewer.review(candidate, config, history, external)`와
+`AsyncOpportunityBridge.submit()/poll()`로 직접 연결한다. 현금 스프레드용 비용 가드와
+입출력 대응, 적합성 순위는 [연결 안내](OPPORTUNITY_INTEGRATION.md)에 있다.
+아래 `QuantCandidate`는 기존 레그별 가격형 인터페이스로 계속 지원한다.
 
 `QuantCandidate`와 `Recheck`는 `decision_schema.py`의 검증 계약이다.
 최소 후보는 두 `Leg`(실제 계약·방향·수량·승수·검증된 세션·비용), beta/residual/z-score,
