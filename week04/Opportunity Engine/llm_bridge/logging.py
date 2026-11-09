@@ -36,7 +36,7 @@ class AuditLogger(DecisionLogger):
 
     def write(self, kind, value, **kwargs):
         data = wire(value) if hasattr(value, 'model_dump') else value
-        if kind == 'model_response':
+        if kind == 'model_response' or (kind == 'provider_status' and 'usage' in data):
             self.local.usage = data.get('usage')
             self.local.returned_model = data.get('model_returned')
         safe = private_safe(data, self.store.secrets)

@@ -1,5 +1,8 @@
 # Market-Grounded Spread Reversion Validator — final v1
 
+2026-11-10 추가: [Claude Sonnet API 설정·검증 안내](../../llm_decision/SONNET.md).
+아래의 11월 9일 실제 모델 기록은 당시 Codex 설정으로 실행한 기록이며 Sonnet 성능 기록이 아니다.
+
 찬희의 Opportunity Engine 후보에 현준의 사건·시장 검토를 연결한다. `ENTER`도 검토된 후보일 뿐이다.
 `execution_allowed=False`, `orders_sent=0`을 유지하며 주문·체결·청산 코드는 없다.
 정본은 사용자가 제공한 `NH_Week04_LLM_Final_Design_v1.md` 전체다.
@@ -135,7 +138,8 @@ $env:CODEX_REASONING_EFFORT = 'low'
 
 | 설정 | 용도 |
 |---|---|
-| `WEEK04_LLM_PROVIDER` / `RISK_LLM_PROVIDER` | `openai` 또는 `codex_cli`, 기존 설정 재사용 |
+| `WEEK04_LLM_PROVIDER` / `RISK_LLM_PROVIDER` | `openai`, `codex_cli`, `anthropic`; 기존 설정 재사용 |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Sonnet API 키와 계정에서 사용할 명시 모델 ID |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI 전송기 인증/명시 모델 |
 | `CODEX_MODEL`, `CODEX_REASONING_EFFORT`, `CODEX_EXECUTABLE` | 기존 CLI 설정·인증. 모델에 도구 권한 부여하지 않음 |
 | `NH_ENV=DEMO`, `NH_APP_KEY`, `NH_APP_SECRET` 또는 기존 token | `--env-file` 또는 기존 week04 환경 로더. REAL 거부 |

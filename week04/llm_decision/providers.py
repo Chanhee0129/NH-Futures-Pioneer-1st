@@ -1,4 +1,4 @@
-"""Reuse existing Responses/Codex transports; no NH secrets/account state in prompts."""
+"""Responses, Codex and Anthropic transports; no NH secrets/account state in prompts."""
 import json
 import os
 from riskcollector.llm import settings, call_openai
@@ -9,12 +9,19 @@ from .decision_schema import strict_json_schema
 class ConfiguredProvider:
     def __init__(self, logger, config=None, *, timeout=35):
         self.config = dict(settings() if config is None else config)
-        self.name = os.getenv('WEEK04_LLM_PROVIDER', self.config.get('RISK_LLM_PROVIDER', 'openai'))
-        if self.name not in {'openai', 'codex_cli'}:
-            raise ValueError('Use openai or codex_cli; mock must be selected explicitly')
+        if config is None:
+            for name in ('ANTHROPIC_API_KEY', 'ANTHROPIC_MODEL'):
+                if name in os.environ:
+                    self.config[name] = os.environ[name]
+        self.name = os.getenv('WEEK04_LLM_PROVIDER', self.config.get('WEEK04_LLM_PROVIDER',
+                              self.config.get('RISK_LLM_PROVIDER', 'openai')))
+        if self.name not in {'openai', 'codex_cli', 'anthropic'}:
+            raise ValueError('Use openai, codex_cli or anthropic; mock must be selected explicitly')
         if self.name == 'codex_cli':
             from riskcollector.codex_provider import model_settings
             self.model_version = model_settings(self.config)['model']
+        elif self.name == 'anthropic':
+            self.model_version = self.config.get('ANTHROPIC_MODEL')
         else:
             self.model_version = self.config.get('OPENAI_MODEL')
         if not self.model_version:
@@ -51,6 +58,19 @@ class ConfiguredProvider:
                 if response.get('status') != 'completed':
                     raise RuntimeError('Codex response ' + str(response.get('status')))
                 text = response['final_text']
+            elif self.name == 'anthropic':
+                from .anthropic_provider import call_anthropic, wire_schema, response_text
+                if not self.config.get('ANTHROPIC_API_KEY'):
+                    raise RuntimeError('ANTHROPIC_API_KEY missing')
+                req = {'model': self.config['ANTHROPIC_MODEL'], 'max_tokens': 6000,
+                    'system': system, 'messages': [{'role': 'user', 'content': canonical(safe)}],
+                    'output_config': {'format': {'type': 'json_schema', 'schema': wire_schema(schema)}}}
+                status, response = call_anthropic(req, self.config['ANTHROPIC_API_KEY'], timeout=deadline)
+                if isinstance(response, dict):
+                    self.log.write('provider_status', {'request_id': request_id, 'http_status': status,
+                        'stop_reason': response.get('stop_reason'), 'model_returned': response.get('model'),
+                        'usage': response.get('usage')})
+                text = response_text(status, response)
             else:
                 if not self.config.get('OPENAI_API_KEY'):
                     raise RuntimeError('OPENAI_API_KEY missing')
@@ -65,6 +85,10 @@ class ConfiguredProvider:
                     raise RuntimeError('Model refused')
                 text = ''.join(part.get('text', '') for part in contents if part.get('type') == 'output_text')
             result = json.loads(text)
+            if self.name == 'anthropic':
+                # The API schema omits unsupported length/numeric bounds. Enforce
+                # the original contract before exposing the response to the bridge.
+                result = output_model.model_validate(result).model_dump(mode='json')
             self.log.write('model_response', {'request_id': request_id, 'result': result,
                 'usage': response.get('usage'), 'model_returned': response.get('model'),
                 'model_identity_basis': response.get('model_identity_basis', 'server_response')})
