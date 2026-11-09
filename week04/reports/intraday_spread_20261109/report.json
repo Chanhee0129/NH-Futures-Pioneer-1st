@@ -1,0 +1,4846 @@
+{
+  "mode": "offline_intraday_spread_study",
+  "execution_mode": "none",
+  "created_at": "2026-11-09T12:41:30.472122+09:00",
+  "market_api_requests": 0,
+  "orders_sent": 0,
+  "fills_generated": 0,
+  "operational_config_changed": false,
+  "daily_source": {
+    "path": "D:\\Projects\\NH-Futures-Pioneer-1st\\week04\\Opportunity Engine\\results\\domestic_demo_daily_history_check_20261109_120704_020937_37e6d3\\daily_history_report.json",
+    "sha256": "ff89af516abf2b9249e0828ee02f1c38641e6f9d9ecb29a887c8abd7edd35b83"
+  },
+  "config_source": {
+    "path": "D:\\Projects\\NH-Futures-Pioneer-1st\\week04\\Opportunity Engine\\config.local.json",
+    "sha256": "f2aafad802077f193ea8f06b8d4a4c52d688f8bff418ada88a97459eaa5bf4cf"
+  },
+  "rules": {
+    "naver": {
+      "symbol": "A566B000",
+      "name": "NAVER 주식선물 2026-11 (시세 수신 시험)",
+      "multiplier": null,
+      "tick_size": null,
+      "fee_per_contract": null,
+      "max_contracts": 30,
+      "contract_month": "2026-11",
+      "expiry_date": "2026-11-12"
+    },
+    "index": {
+      "symbol": "A056B000",
+      "name": "미니코스피 F 202611",
+      "multiplier": 50000.0,
+      "tick_size": 0.02,
+      "fee_per_contract": null,
+      "max_contracts": 5,
+      "contract_month": "2026-11",
+      "expiry_date": "2026-11-12"
+    },
+    "beta_window": 60,
+    "baseline_window": 60,
+    "bar_seconds": 60,
+    "min_r_squared": 0.05,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "stop_z": 3.5,
+    "rearm_z": 1.0,
+    "max_gross_notional": 100000000.0,
+    "max_hedge_error": 0.05,
+    "slippage_ticks": 1.0,
+    "cost_buffer": 1.5,
+    "candidate_ttl_seconds": 30,
+    "cooldown_seconds": 60,
+    "max_holding_seconds": 1800,
+    "max_quote_age_seconds": 5.0,
+    "max_quote_skew_seconds": 2.0,
+    "max_bar_age_seconds": 90.0,
+    "entry_start": "09:00",
+    "entry_cutoff": "15:00",
+    "flatten_time": "15:30"
+  },
+  "sessions": [
+    {
+      "date": "2026-11-06",
+      "bars": 362,
+      "first_bar_end": "2026-11-06T09:01:00+09:00",
+      "last_bar_end": "2026-11-06T15:35:00+09:00",
+      "calibration": {
+        "ready": true,
+        "samples": 35,
+        "required_samples": 60,
+        "operational_sample_requirement_met": false,
+        "evaluation_day": "2026-11-06",
+        "calendar_continuity_verified": false,
+        "excluded_nonpositive_or_unpaired_intervals": 81,
+        "first_price_date": "2026-09-11",
+        "last_price_date": "2026-11-05",
+        "beta": 0.17792584432724903,
+        "intercept": -0.0022685845164285706,
+        "r_squared": 0.07323306744878641
+      },
+      "quality": {
+        "minute_semantics_verified": false,
+        "validation_scope": "provisional_raw_range_rows",
+        "assumed_label_shift_seconds": 60,
+        "volume_semantics": "positive_reported_volume_only",
+        "sources": [
+          {
+            "path": "D:\\Projects\\NH-Futures-Pioneer-1st\\week04\\Opportunity Engine\\results\\domestic_demo_history_range_check_20261109_112904_672225_c6664b\\history_range_report.json",
+            "sha256": "b3b207022a344141056e603d1b9b43cf97be2effbb1e5a1801dd4c34751f3855"
+          }
+        ],
+        "historical_data_downloaded_after_evaluation_window": true
+      },
+      "operational_eligibility": {
+        "allowed": false,
+        "reasons": [
+          "insufficient_daily_beta_samples",
+          "daily_calendar_not_fully_verified",
+          "intraday_quotes_and_fills_not_evaluated",
+          "minute_semantics_unverified",
+          "contract_metadata_or_costs_unverified"
+        ]
+      },
+      "reference": {
+        "time": "2026-11-06T09:01:00+09:00",
+        "naver": 176700.0,
+        "index": 770.78
+      },
+      "observations": [
+        {
+          "timestamp": "2026-11-06T09:01:00+09:00",
+          "spread": 0.0,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:02:00+09:00",
+          "spread": 0.004527447651386574,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:03:00+09:00",
+          "spread": -0.005659309564233217,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:04:00+09:00",
+          "spread": -0.005659309564233217,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:34:00+09:00",
+          "spread": 0.014179411448833898,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:35:00+09:00",
+          "spread": 0.005975507198092806,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:36:00+09:00",
+          "spread": 0.008902866568545623,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:37:00+09:00",
+          "spread": 0.015949892820286162,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:38:00+09:00",
+          "spread": 0.0132337251651196,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:39:00+09:00",
+          "spread": 0.009907391033131704,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:40:00+09:00",
+          "spread": 0.0013741911663840488,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:41:00+09:00",
+          "spread": -0.0030524398012230017,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:42:00+09:00",
+          "spread": 0.0034340246070279482,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:43:00+09:00",
+          "spread": -0.0025999959717497257,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:44:00+09:00",
+          "spread": 0.0038818516627310753,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:45:00+09:00",
+          "spread": 0.007443641256995887,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:46:00+09:00",
+          "spread": 0.010626103062946132,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:47:00+09:00",
+          "spread": 0.008948709506060042,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:48:00+09:00",
+          "spread": 0.007063561129517848,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:49:00+09:00",
+          "spread": 0.009571973965028308,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:50:00+09:00",
+          "spread": 0.010017868803428007,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:51:00+09:00",
+          "spread": 0.008715186261086352,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:52:00+09:00",
+          "spread": 0.015415954480066722,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:53:00+09:00",
+          "spread": 0.01983990089120709,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:54:00+09:00",
+          "spread": 0.016452796361043947,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:55:00+09:00",
+          "spread": 0.017466554373170323,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:56:00+09:00",
+          "spread": 0.016140787961977984,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:57:00+09:00",
+          "spread": 0.019062778219497402,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:58:00+09:00",
+          "spread": 0.018351042719733094,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T09:59:00+09:00",
+          "spread": 0.01946905431126931,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:00:00+09:00",
+          "spread": 0.021938600739315268,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:01:00+09:00",
+          "spread": 0.020709786577295778,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:02:00+09:00",
+          "spread": 0.01721456403311632,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:03:00+09:00",
+          "spread": 0.012354708670279983,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:04:00+09:00",
+          "spread": 0.01747578792071058,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:05:00+09:00",
+          "spread": 0.016932940833138056,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:06:00+09:00",
+          "spread": 0.01731688539522275,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:07:00+09:00",
+          "spread": 0.019063530558660877,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:08:00+09:00",
+          "spread": 0.02135109059236832,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:09:00+09:00",
+          "spread": 0.022790344130510592,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:10:00+09:00",
+          "spread": 0.022339832518340746,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:11:00+09:00",
+          "spread": 0.024457751800692915,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:12:00+09:00",
+          "spread": 0.021703897616201825,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:13:00+09:00",
+          "spread": 0.021350338253204846,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:14:00+09:00",
+          "spread": 0.020842493138489945,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:15:00+09:00",
+          "spread": 0.02278379513943698,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:16:00+09:00",
+          "spread": 0.028216882788933577,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:17:00+09:00",
+          "spread": 0.030644125913885024,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:18:00+09:00",
+          "spread": 0.03078262912698909,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:19:00+09:00",
+          "spread": 0.031840622659513595,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:20:00+09:00",
+          "spread": 0.030948832982713975,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:21:00+09:00",
+          "spread": 0.034742213604648804,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:22:00+09:00",
+          "spread": 0.033332592926430774,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:23:00+09:00",
+          "spread": 0.028455450346653692,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:24:00+09:00",
+          "spread": 0.028069573567265752,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:25:00+09:00",
+          "spread": 0.029607711571884302,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:26:00+09:00",
+          "spread": 0.030000889681509296,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:27:00+09:00",
+          "spread": 0.030629523253411162,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:28:00+09:00",
+          "spread": 0.03308328714284349,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:29:00+09:00",
+          "spread": 0.0254761265865894,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:30:00+09:00",
+          "spread": 0.02275995893142306,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:31:00+09:00",
+          "spread": 0.02452968796371163,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:32:00+09:00",
+          "spread": 0.024231529885956296,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:33:00+09:00",
+          "spread": 0.022607605397008585,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:34:00+09:00",
+          "spread": 0.024151112514560535,
+          "z_score": 0.5996833804563629,
+          "baseline_mean": 0.018605965524142766,
+          "baseline_std": 0.009246791175366368,
+          "baseline_last_bar_end": "2026-11-06T10:33:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:35:00+09:00",
+          "spread": 0.02537337768550667,
+          "z_score": 0.7132217129788548,
+          "baseline_mean": 0.018772160541904875,
+          "baseline_std": 0.009255490997366068,
+          "baseline_last_bar_end": "2026-11-06T10:34:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:36:00+09:00",
+          "spread": 0.02324547251645055,
+          "z_score": 0.4541005114347807,
+          "baseline_mean": 0.019095458383361772,
+          "baseline_std": 0.009138977007483099,
+          "baseline_last_bar_end": "2026-11-06T10:35:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:37:00+09:00",
+          "spread": 0.02068359061300189,
+          "z_score": 0.1489875036872737,
+          "baseline_mean": 0.019334501815826854,
+          "baseline_std": 0.009055046656844371,
+          "baseline_last_bar_end": "2026-11-06T10:36:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:38:00+09:00",
+          "spread": 0.022182862210156123,
+          "z_score": 0.3061646152860665,
+          "baseline_mean": 0.019413396779038784,
+          "baseline_std": 0.009045674427561377,
+          "baseline_last_bar_end": "2026-11-06T10:37:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:39:00+09:00",
+          "spread": 0.02162616480127299,
+          "z_score": 0.22888924463595234,
+          "baseline_mean": 0.019562549063122724,
+          "baseline_std": 0.009015782901605705,
+          "baseline_last_bar_end": "2026-11-06T10:38:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:40:00+09:00",
+          "spread": 0.02092173063174571,
+          "z_score": 0.1303383299490588,
+          "baseline_mean": 0.019757861959258414,
+          "baseline_std": 0.008929596327819922,
+          "baseline_last_bar_end": "2026-11-06T10:39:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:41:00+09:00",
+          "spread": 0.02073899189824352,
+          "z_score": 0.07622029879522844,
+          "baseline_mean": 0.02008365428368111,
+          "baseline_std": 0.008597940770647253,
+          "baseline_last_bar_end": "2026-11-06T10:40:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:42:00+09:00",
+          "spread": 0.020331963467308138,
+          "z_score": -0.018426418694910775,
+          "baseline_mean": 0.020480178145338885,
+          "baseline_std": 0.008043596560175987,
+          "baseline_last_bar_end": "2026-11-06T10:41:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:43:00+09:00",
+          "spread": 0.02072707379423654,
+          "z_score": -0.004495955351302099,
+          "baseline_mean": 0.020761810459676885,
+          "baseline_std": 0.00772620338195427,
+          "baseline_last_bar_end": "2026-11-06T10:42:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:44:00+09:00",
+          "spread": 0.02073630734177684,
+          "z_score": -0.0584198753571298,
+          "baseline_mean": 0.021150594955776657,
+          "baseline_std": 0.0070915525147428726,
+          "baseline_last_bar_end": "2026-11-06T10:43:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:45:00+09:00",
+          "spread": 0.0213926415562995,
+          "z_score": -0.00578288722275324,
+          "baseline_mean": 0.02143150255042742,
+          "baseline_std": 0.006719998615054916,
+          "baseline_last_bar_end": "2026-11-06T10:44:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:46:00+09:00",
+          "spread": 0.020791708627018464,
+          "z_score": -0.13493763323391894,
+          "baseline_mean": 0.021663985888749147,
+          "baseline_std": 0.006464299401328326,
+          "baseline_last_bar_end": "2026-11-06T10:45:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:47:00+09:00",
+          "spread": 0.018324846755439224,
+          "z_score": -0.5568038905596255,
+          "baseline_mean": 0.021833412648150353,
+          "baseline_std": 0.006301259657479734,
+          "baseline_last_bar_end": "2026-11-06T10:46:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:48:00+09:00",
+          "spread": 0.017006381674483716,
+          "z_score": -0.8184109012725441,
+          "baseline_mean": 0.021989681602306674,
+          "baseline_std": 0.006088995051354329,
+          "baseline_last_bar_end": "2026-11-06T10:47:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:49:00+09:00",
+          "spread": 0.01808745907585884,
+          "z_score": -0.7008190442589564,
+          "baseline_mean": 0.022155395278056104,
+          "baseline_std": 0.0058045457461828615,
+          "baseline_last_bar_end": "2026-11-06T10:48:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:50:00+09:00",
+          "spread": 0.018861144851938377,
+          "z_score": -0.6144951937112424,
+          "baseline_mean": 0.02229732002990328,
+          "baseline_std": 0.0055918666462013,
+          "baseline_last_bar_end": "2026-11-06T10:49:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:51:00+09:00",
+          "spread": 0.0210536848537762,
+          "z_score": -0.2587918474540425,
+          "baseline_mean": 0.02244470796404512,
+          "baseline_std": 0.005375065420157586,
+          "baseline_last_bar_end": "2026-11-06T10:50:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:52:00+09:00",
+          "spread": 0.020975199699683866,
+          "z_score": -0.33052452142297745,
+          "baseline_mean": 0.022650349607256617,
+          "baseline_std": 0.005068156215341841,
+          "baseline_last_bar_end": "2026-11-06T10:51:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:53:00+09:00",
+          "spread": 0.022109746168997232,
+          "z_score": -0.127063912847302,
+          "baseline_mean": 0.022743003694250235,
+          "baseline_std": 0.004983771639505659,
+          "baseline_last_bar_end": "2026-11-06T10:52:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:54:00+09:00",
+          "spread": 0.022223233295947387,
+          "z_score": -0.11219435922394877,
+          "baseline_mean": 0.022780834448880072,
+          "baseline_std": 0.004969957106485803,
+          "baseline_last_bar_end": "2026-11-06T10:53:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:55:00+09:00",
+          "spread": 0.023882159757752923,
+          "z_score": 0.20510036881737753,
+          "baseline_mean": 0.022877008397795127,
+          "baseline_std": 0.004900777925235169,
+          "baseline_last_bar_end": "2026-11-06T10:54:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:56:00+09:00",
+          "spread": 0.018945751458127724,
+          "z_score": -0.8325361194450773,
+          "baseline_mean": 0.022983935154204837,
+          "baseline_std": 0.004850460660816427,
+          "baseline_last_bar_end": "2026-11-06T10:55:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:57:00+09:00",
+          "spread": 0.01896421855320828,
+          "z_score": -0.8477798772545925,
+          "baseline_mean": 0.023030684545807333,
+          "baseline_std": 0.004796605937106801,
+          "baseline_last_bar_end": "2026-11-06T10:56:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:58:00+09:00",
+          "spread": 0.016513139220242654,
+          "z_score": -1.3580442994615578,
+          "baseline_mean": 0.023029041884702516,
+          "baseline_std": 0.004798004503272324,
+          "baseline_last_bar_end": "2026-11-06T10:57:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T10:59:00+09:00",
+          "spread": 0.017952392758385147,
+          "z_score": -1.0438364538672862,
+          "baseline_mean": 0.02299841015971101,
+          "baseline_std": 0.004834107280533253,
+          "baseline_last_bar_end": "2026-11-06T10:58:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:00:00+09:00",
+          "spread": 0.017264493466634997,
+          "z_score": -1.1753940675083954,
+          "baseline_mean": 0.022973132467162937,
+          "baseline_std": 0.0048567873178304655,
+          "baseline_last_bar_end": "2026-11-06T10:59:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:01:00+09:00",
+          "spread": 0.01975712376353162,
+          "z_score": -0.6390153878044781,
+          "baseline_mean": 0.022895230679284933,
+          "baseline_std": 0.004910847180903083,
+          "baseline_last_bar_end": "2026-11-06T11:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:02:00+09:00",
+          "spread": 0.020588895381319423,
+          "z_score": -0.46558130122787067,
+          "baseline_mean": 0.0228793529657222,
+          "baseline_std": 0.0049195652367528195,
+          "baseline_last_bar_end": "2026-11-06T11:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:03:00+09:00",
+          "spread": 0.022621780518505944,
+          "z_score": -0.06440095263454575,
+          "baseline_mean": 0.022935591821525582,
+          "baseline_std": 0.004872774239853467,
+          "baseline_last_bar_end": "2026-11-06T11:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:04:00+09:00",
+          "spread": 0.026359007516035895,
+          "z_score": 0.6962738579866423,
+          "baseline_mean": 0.023106709685662682,
+          "baseline_std": 0.004671003791205969,
+          "baseline_last_bar_end": "2026-11-06T11:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:05:00+09:00",
+          "spread": 0.02522714560318925,
+          "z_score": 0.4259910272372345,
+          "baseline_mean": 0.02325476334558477,
+          "baseline_std": 0.00463010282257908,
+          "baseline_last_bar_end": "2026-11-06T11:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:06:00+09:00",
+          "spread": 0.02580231010715272,
+          "z_score": 0.528187606075258,
+          "baseline_mean": 0.02339300009175229,
+          "baseline_std": 0.0045614663950617985,
+          "baseline_last_bar_end": "2026-11-06T11:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:07:00+09:00",
+          "spread": 0.02680951912820574,
+          "z_score": 0.7276323650821381,
+          "baseline_mean": 0.023534423836951125,
+          "baseline_std": 0.004501030257065201,
+          "baseline_last_bar_end": "2026-11-06T11:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:08:00+09:00",
+          "spread": 0.027689390700998382,
+          "z_score": 0.8982969817623572,
+          "baseline_mean": 0.02366352364644354,
+          "baseline_std": 0.00448166601501493,
+          "baseline_last_bar_end": "2026-11-06T11:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:09:00+09:00",
+          "spread": 0.028472310024617954,
+          "z_score": 1.0449362335841716,
+          "baseline_mean": 0.023769161981587374,
+          "baseline_std": 0.004500894783692782,
+          "baseline_last_bar_end": "2026-11-06T11:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:10:00+09:00",
+          "spread": 0.03142006870745476,
+          "z_score": 1.6645242137901974,
+          "baseline_mean": 0.02386386141315583,
+          "baseline_std": 0.0045395598524175865,
+          "baseline_last_bar_end": "2026-11-06T11:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:11:00+09:00",
+          "spread": 0.03244381260628482,
+          "z_score": 1.8172258917202506,
+          "baseline_mean": 0.024015198682974397,
+          "baseline_std": 0.0046381762232826215,
+          "baseline_last_bar_end": "2026-11-06T11:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:12:00+09:00",
+          "spread": 0.0336568442296907,
+          "z_score": 1.995927548242125,
+          "baseline_mean": 0.024148299696400928,
+          "baseline_std": 0.0047639727913291454,
+          "baseline_last_bar_end": "2026-11-06T11:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:13:00+09:00",
+          "spread": 0.03421354163857362,
+          "z_score": 2.0102864954494097,
+          "baseline_mean": 0.02434751547329241,
+          "baseline_std": 0.0049077711995849675,
+          "baseline_last_bar_end": "2026-11-06T11:12:00+09:00",
+          "active_frozen_z": null,
+          "event": "start"
+        },
+        {
+          "timestamp": "2026-11-06T11:14:00+09:00",
+          "spread": 0.03305397908310616,
+          "z_score": 1.6804622187748186,
+          "baseline_mean": 0.02456190219638189,
+          "baseline_std": 0.005053417322833727,
+          "baseline_last_bar_end": "2026-11-06T11:13:00+09:00",
+          "active_frozen_z": 1.7740157916387838,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:15:00+09:00",
+          "spread": 0.030901057827896126,
+          "z_score": 1.1922790496677098,
+          "baseline_mean": 0.02476542696212549,
+          "baseline_std": 0.0051461366091106325,
+          "baseline_last_bar_end": "2026-11-06T11:14:00+09:00",
+          "active_frozen_z": 1.3353398290364324,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:16:00+09:00",
+          "spread": 0.029727644951118487,
+          "z_score": 0.9283310257407966,
+          "baseline_mean": 0.024900714673599812,
+          "baseline_std": 0.005199578753351311,
+          "baseline_last_bar_end": "2026-11-06T11:15:00+09:00",
+          "active_frozen_z": 1.0962470048076114,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:17:00+09:00",
+          "spread": 0.030122755278046705,
+          "z_score": 0.9956570369480636,
+          "baseline_mean": 0.02492589404296956,
+          "baseline_std": 0.00521952945866462,
+          "baseline_last_bar_end": "2026-11-06T11:16:00+09:00",
+          "active_frozen_z": 1.1767540844696849,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:18:00+09:00",
+          "spread": 0.03215564041523322,
+          "z_score": 1.3892620025891722,
+          "baseline_mean": 0.024917204532372256,
+          "baseline_std": 0.005210274137902476,
+          "baseline_last_bar_end": "2026-11-06T11:17:00+09:00",
+          "active_frozen_z": 1.5909716701139447,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:19:00+09:00",
+          "spread": 0.032772355883127914,
+          "z_score": 1.4948772295570996,
+          "baseline_mean": 0.024940088053842988,
+          "baseline_std": 0.005239405400271875,
+          "baseline_last_bar_end": "2026-11-06T11:18:00+09:00",
+          "active_frozen_z": 1.7166326764678768,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:20:00+09:00",
+          "spread": 0.03480524102031443,
+          "z_score": 1.8720046288002927,
+          "baseline_mean": 0.024955616940903227,
+          "baseline_std": 0.00526153831453051,
+          "baseline_last_bar_end": "2026-11-06T11:19:00+09:00",
+          "active_frozen_z": 2.1308502621121366,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:21:00+09:00",
+          "spread": 0.03508493200298947,
+          "z_score": 1.8782797450920372,
+          "baseline_mean": 0.02501989040819657,
+          "baseline_std": 0.005358648849348958,
+          "baseline_last_bar_end": "2026-11-06T11:20:00+09:00",
+          "active_frozen_z": 2.1878396716222395,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:22:00+09:00",
+          "spread": 0.03475714106530986,
+          "z_score": 1.8124206624882362,
+          "baseline_mean": 0.025025602381502247,
+          "baseline_std": 0.005369359820941004,
+          "baseline_last_bar_end": "2026-11-06T11:21:00+09:00",
+          "active_frozen_z": 2.1210494883905255,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:23:00+09:00",
+          "spread": 0.03314706689767237,
+          "z_score": 1.496885828965193,
+          "baseline_mean": 0.025049344850483567,
+          "baseline_std": 0.0054097125448684434,
+          "baseline_last_bar_end": "2026-11-06T11:22:00+09:00",
+          "active_frozen_z": 1.792983223244822,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:24:00+09:00",
+          "spread": 0.03333173784847777,
+          "z_score": 1.4935612782000558,
+          "baseline_mean": 0.02512753845966721,
+          "baseline_std": 0.005493045051822536,
+          "baseline_last_bar_end": "2026-11-06T11:23:00+09:00",
+          "active_frozen_z": 1.8306114954880377,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:25:00+09:00",
+          "spread": 0.03512455074961723,
+          "z_score": 1.7751936890683297,
+          "baseline_mean": 0.02521524119768741,
+          "baseline_std": 0.005582100484556416,
+          "baseline_last_bar_end": "2026-11-06T11:24:00+09:00",
+          "active_frozen_z": 2.1959123272161083,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:26:00+09:00",
+          "spread": 0.03379148300818806,
+          "z_score": 1.4885060054082062,
+          "baseline_mean": 0.025307188517316292,
+          "baseline_std": 0.005699872529936514,
+          "baseline_last_bar_end": "2026-11-06T11:25:00+09:00",
+          "active_frozen_z": 1.9242884704352745,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:27:00+09:00",
+          "spread": 0.03426969526297872,
+          "z_score": 1.5414599386020333,
+          "baseline_mean": 0.02537036507276094,
+          "baseline_std": 0.00577331266765757,
+          "baseline_last_bar_end": "2026-11-06T11:26:00+09:00",
+          "active_frozen_z": 2.021728272606798,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:28:00+09:00",
+          "spread": 0.03386803594497692,
+          "z_score": 1.442676877892127,
+          "baseline_mean": 0.02543103460625373,
+          "baseline_std": 0.005848157316453538,
+          "baseline_last_bar_end": "2026-11-06T11:27:00+09:00",
+          "active_frozen_z": 1.9398867804777917,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:29:00+09:00",
+          "spread": 0.03365104757778056,
+          "z_score": 1.3989702956715657,
+          "baseline_mean": 0.025444113752955955,
+          "baseline_std": 0.0058664103521118205,
+          "baseline_last_bar_end": "2026-11-06T11:28:00+09:00",
+          "active_frozen_z": 1.8956735605920096,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:30:00+09:00",
+          "spread": 0.03324015471223854,
+          "z_score": 1.2849131579617892,
+          "baseline_mean": 0.025580362436142475,
+          "baseline_std": 0.005961330716113542,
+          "baseline_last_bar_end": "2026-11-06T11:29:00+09:00",
+          "active_frozen_z": 1.8119506548508515,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:31:00+09:00",
+          "spread": 0.03369989987194883,
+          "z_score": 1.3174633234623052,
+          "baseline_mean": 0.02575503236582273,
+          "baseline_std": 0.006030427841624402,
+          "baseline_last_bar_end": "2026-11-06T11:30:00+09:00",
+          "active_frozen_z": 1.9056276297980883,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:32:00+09:00",
+          "spread": 0.03276655923121803,
+          "z_score": 1.1217151706237616,
+          "baseline_mean": 0.02590786923096002,
+          "baseline_std": 0.006114466648823197,
+          "baseline_last_bar_end": "2026-11-06T11:31:00+09:00",
+          "active_frozen_z": 1.7154515594854118,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:33:00+09:00",
+          "spread": 0.03348022694828557,
+          "z_score": 1.2034900371556796,
+          "baseline_mean": 0.026050119720047712,
+          "baseline_std": 0.00617380036298275,
+          "baseline_last_bar_end": "2026-11-06T11:32:00+09:00",
+          "active_frozen_z": 1.860867408767035,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:34:00+09:00",
+          "spread": 0.03284966115908047,
+          "z_score": 1.0622728058535775,
+          "baseline_mean": 0.026231330079235664,
+          "baseline_std": 0.006230349721253311,
+          "baseline_last_bar_end": "2026-11-06T11:33:00+09:00",
+          "active_frozen_z": 1.7323842819948616,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:35:00+09:00",
+          "spread": 0.03302971533611572,
+          "z_score": 1.0591036509681597,
+          "baseline_mean": 0.026376305889977664,
+          "baseline_std": 0.006282113596772107,
+          "baseline_last_bar_end": "2026-11-06T11:34:00+09:00",
+          "active_frozen_z": 1.7690718474319937,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:36:00+09:00",
+          "spread": 0.03186285145041121,
+          "z_score": 0.8454054177551688,
+          "baseline_mean": 0.026503911517487815,
+          "baseline_std": 0.006338899444426507,
+          "baseline_last_bar_end": "2026-11-06T11:35:00+09:00",
+          "active_frozen_z": 1.5313134356700142,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:37:00+09:00",
+          "spread": 0.0324895528050099,
+          "z_score": 0.9183535886442185,
+          "baseline_mean": 0.02664753449972049,
+          "baseline_std": 0.006361404123126562,
+          "baseline_last_bar_end": "2026-11-06T11:36:00+09:00",
+          "active_frozen_z": 1.6590091511205802,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:38:00+09:00",
+          "spread": 0.033161669558146215,
+          "z_score": 0.9938611655038032,
+          "baseline_mean": 0.02684430053625396,
+          "baseline_std": 0.006356389847157259,
+          "baseline_last_bar_end": "2026-11-06T11:37:00+09:00",
+          "active_frozen_z": 1.7959586391474784,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:39:00+09:00",
+          "spread": 0.03517147082648207,
+          "z_score": 1.2769364397713916,
+          "baseline_mean": 0.02702728065872046,
+          "baseline_std": 0.00637791350775427,
+          "baseline_last_bar_end": "2026-11-06T11:38:00+09:00",
+          "active_frozen_z": 2.205472690761338,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:40:00+09:00",
+          "spread": 0.03612521077959689,
+          "z_score": 1.3813001689389697,
+          "baseline_mean": 0.02725303575914061,
+          "baseline_std": 0.006423060837870848,
+          "baseline_last_bar_end": "2026-11-06T11:39:00+09:00",
+          "active_frozen_z": 2.3998052939591967,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:41:00+09:00",
+          "spread": 0.036381065554257526,
+          "z_score": 1.3719176484680153,
+          "baseline_mean": 0.02750642709493813,
+          "baseline_std": 0.006468783654200726,
+          "baseline_last_bar_end": "2026-11-06T11:40:00+09:00",
+          "active_frozen_z": 2.4519378739544235,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:42:00+09:00",
+          "spread": 0.036755024229638514,
+          "z_score": 1.3813691667722328,
+          "baseline_mean": 0.027767128322538363,
+          "baseline_std": 0.0065065126132079956,
+          "baseline_last_bar_end": "2026-11-06T11:41:00+09:00",
+          "active_frozen_z": 2.5281351252469477,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:43:00+09:00",
+          "spread": 0.03831893065957463,
+          "z_score": 1.5730604304464986,
+          "baseline_mean": 0.028040846001910535,
+          "baseline_std": 0.00653381425070031,
+          "baseline_last_bar_end": "2026-11-06T11:42:00+09:00",
+          "active_frozen_z": 2.846794322331843,
+          "event": "timeout"
+        },
+        {
+          "timestamp": "2026-11-06T11:44:00+09:00",
+          "spread": 0.04155292931615964,
+          "z_score": 2.0045379770418807,
+          "baseline_mean": 0.02833404361633284,
+          "baseline_std": 0.006594480050377525,
+          "baseline_last_bar_end": "2026-11-06T11:43:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:45:00+09:00",
+          "spread": 0.04277250993063884,
+          "z_score": 2.092563713214188,
+          "baseline_mean": 0.028680987315905886,
+          "baseline_std": 0.006734094893143447,
+          "baseline_last_bar_end": "2026-11-06T11:44:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:46:00+09:00",
+          "spread": 0.04251665515597816,
+          "z_score": 1.9520069273893652,
+          "baseline_mean": 0.029037318455478207,
+          "baseline_std": 0.0069053733935910576,
+          "baseline_last_bar_end": "2026-11-06T11:45:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:47:00+09:00",
+          "spread": 0.04593532476336876,
+          "z_score": 2.350835965372126,
+          "baseline_mean": 0.029399400897627537,
+          "baseline_std": 0.007034061120944125,
+          "baseline_last_bar_end": "2026-11-06T11:46:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:48:00+09:00",
+          "spread": 0.04774005576851523,
+          "z_score": 2.483916463806104,
+          "baseline_mean": 0.029859575531093027,
+          "baseline_std": 0.00719850304869913,
+          "baseline_last_bar_end": "2026-11-06T11:47:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:49:00+09:00",
+          "spread": 0.04739841450952521,
+          "z_score": 2.3133815025453774,
+          "baseline_mean": 0.03037180343266022,
+          "baseline_std": 0.007360053263212692,
+          "baseline_last_bar_end": "2026-11-06T11:48:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:50:00+09:00",
+          "spread": 0.04849141001490753,
+          "z_score": 2.350109670807143,
+          "baseline_mean": 0.030860319356554658,
+          "baseline_std": 0.007502241651683213,
+          "baseline_last_bar_end": "2026-11-06T11:49:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:51:00+09:00",
+          "spread": 0.05046159253661538,
+          "z_score": 2.4904479320423647,
+          "baseline_mean": 0.031354157109270815,
+          "baseline_std": 0.007672288660006215,
+          "baseline_last_bar_end": "2026-11-06T11:50:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:52:00+09:00",
+          "spread": 0.053166594426938205,
+          "z_score": 2.6861565926368587,
+          "baseline_mean": 0.031844288903984795,
+          "baseline_std": 0.007937849037320055,
+          "baseline_last_bar_end": "2026-11-06T11:51:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:53:00+09:00",
+          "spread": 0.05233943958292048,
+          "z_score": 2.412896099381686,
+          "baseline_mean": 0.03238081214943904,
+          "baseline_std": 0.008271648098977786,
+          "baseline_last_bar_end": "2026-11-06T11:52:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:54:00+09:00",
+          "spread": 0.05290537053934391,
+          "z_score": 2.3412358209768627,
+          "baseline_mean": 0.032884640373004426,
+          "baseline_std": 0.008551351379027674,
+          "baseline_last_bar_end": "2026-11-06T11:53:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:55:00+09:00",
+          "spread": 0.052431775058323214,
+          "z_score": 2.1591597210881313,
+          "baseline_mean": 0.033396009327061035,
+          "baseline_std": 0.008816284198590416,
+          "baseline_last_bar_end": "2026-11-06T11:54:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:56:00+09:00",
+          "spread": 0.05336243114258733,
+          "z_score": 2.1510099549624813,
+          "baseline_mean": 0.03387183624873721,
+          "baseline_std": 0.009061136536762373,
+          "baseline_last_bar_end": "2026-11-06T11:55:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:57:00+09:00",
+          "spread": 0.0528980692091069,
+          "z_score": 2.008186166928672,
+          "baseline_mean": 0.03444544757681153,
+          "baseline_std": 0.009188700697264974,
+          "baseline_last_bar_end": "2026-11-06T11:56:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:58:00+09:00",
+          "spread": 0.05457277820952627,
+          "z_score": 2.111660547389102,
+          "baseline_mean": 0.03501101175440984,
+          "baseline_std": 0.009263688938689967,
+          "baseline_last_bar_end": "2026-11-06T11:57:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T11:59:00+09:00",
+          "spread": 0.05417305110882772,
+          "z_score": 1.9968147596203567,
+          "baseline_mean": 0.035645339070897904,
+          "baseline_std": 0.009278633357784467,
+          "baseline_last_bar_end": "2026-11-06T11:58:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:00:00+09:00",
+          "spread": 0.05447120918658327,
+          "z_score": 1.9622714591763482,
+          "baseline_mean": 0.03624901671007195,
+          "baseline_std": 0.00928627504176205,
+          "baseline_last_bar_end": "2026-11-06T11:59:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:01:00+09:00",
+          "spread": 0.05462356272099779,
+          "z_score": 1.9216386807253028,
+          "baseline_mean": 0.03686912863873775,
+          "baseline_std": 0.009239215602986723,
+          "baseline_last_bar_end": "2026-11-06T12:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:02:00+09:00",
+          "spread": 0.05543418268723817,
+          "z_score": 1.946066790008067,
+          "baseline_mean": 0.03745023595469552,
+          "baseline_std": 0.009241176523272408,
+          "baseline_last_bar_end": "2026-11-06T12:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:03:00+09:00",
+          "spread": 0.0554922685289467,
+          "z_score": 1.8859777366571746,
+          "baseline_mean": 0.0380309907431275,
+          "baseline_std": 0.009258475032037585,
+          "baseline_last_bar_end": "2026-11-06T12:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:04:00+09:00",
+          "spread": 0.055732340764993726,
+          "z_score": 1.8437449770747676,
+          "baseline_mean": 0.038578832209968175,
+          "baseline_std": 0.009303623206198946,
+          "baseline_last_bar_end": "2026-11-06T12:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:05:00+09:00",
+          "spread": 0.05580620914531591,
+          "z_score": 1.7765032057039225,
+          "baseline_mean": 0.039068387764117474,
+          "baseline_std": 0.009421779441465309,
+          "baseline_last_bar_end": "2026-11-06T12:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:06:00+09:00",
+          "spread": 0.056841118808989705,
+          "z_score": 1.8196171699423427,
+          "baseline_mean": 0.03957803882315292,
+          "baseline_std": 0.009487204380679588,
+          "baseline_last_bar_end": "2026-11-06T12:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:07:00+09:00",
+          "spread": 0.05856854453818384,
+          "z_score": 1.930485125390292,
+          "baseline_mean": 0.04009535230151687,
+          "baseline_std": 0.009569196878910004,
+          "baseline_last_bar_end": "2026-11-06T12:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:08:00+09:00",
+          "spread": 0.05627712006986974,
+          "z_score": 1.61376705716741,
+          "baseline_mean": 0.04062466939168317,
+          "baseline_std": 0.009699324700344784,
+          "baseline_last_bar_end": "2026-11-06T12:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:09:00+09:00",
+          "spread": 0.056023197512512266,
+          "z_score": 1.5296630887625944,
+          "baseline_mean": 0.04110113154783103,
+          "baseline_std": 0.009755132404189926,
+          "baseline_last_bar_end": "2026-11-06T12:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:10:00+09:00",
+          "spread": 0.057896427785047264,
+          "z_score": 1.6671323305484587,
+          "baseline_mean": 0.0415603130059626,
+          "baseline_std": 0.009798931062485217,
+          "baseline_last_bar_end": "2026-11-06T12:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:11:00+09:00",
+          "spread": 0.06027557095499395,
+          "z_score": 1.840312815130538,
+          "baseline_mean": 0.042001585657255806,
+          "baseline_std": 0.00992982559676515,
+          "baseline_last_bar_end": "2026-11-06T12:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:12:00+09:00",
+          "spread": 0.06056642770251246,
+          "z_score": 1.7879372524760864,
+          "baseline_mean": 0.04246544829640096,
+          "baseline_std": 0.010123945558516515,
+          "baseline_last_bar_end": "2026-11-06T12:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:13:00+09:00",
+          "spread": 0.06276089992165375,
+          "z_score": 1.9229245206683918,
+          "baseline_mean": 0.042913941354281324,
+          "baseline_std": 0.010321236405302999,
+          "baseline_last_bar_end": "2026-11-06T12:12:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:14:00+09:00",
+          "spread": 0.06159865280971957,
+          "z_score": 1.722959738722738,
+          "baseline_mean": 0.04338973065899932,
+          "baseline_std": 0.010568396777639658,
+          "baseline_last_bar_end": "2026-11-06T12:13:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:15:00+09:00",
+          "spread": 0.06433865667290009,
+          "z_score": 1.9068972543836484,
+          "baseline_mean": 0.04386547522110955,
+          "baseline_std": 0.010736384146930837,
+          "baseline_last_bar_end": "2026-11-06T12:14:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:16:00+09:00",
+          "spread": 0.06487227021293256,
+          "z_score": 1.8729539033169864,
+          "baseline_mean": 0.04442276853519295,
+          "baseline_std": 0.01091831552368892,
+          "baseline_last_bar_end": "2026-11-06T12:15:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:17:00+09:00",
+          "spread": 0.06347456763872128,
+          "z_score": 1.669865381692227,
+          "baseline_mean": 0.04500851228955651,
+          "baseline_std": 0.01105840958895227,
+          "baseline_last_bar_end": "2026-11-06T12:16:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:18:00+09:00",
+          "spread": 0.06234463794317807,
+          "z_score": 1.506923627578865,
+          "baseline_mean": 0.04556437582890109,
+          "baseline_std": 0.01113544296948704,
+          "baseline_last_bar_end": "2026-11-06T12:17:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:19:00+09:00",
+          "spread": 0.060734563775540804,
+          "z_score": 1.3094224412354072,
+          "baseline_mean": 0.046067525787700174,
+          "baseline_std": 0.011201150618743518,
+          "baseline_last_bar_end": "2026-11-06T12:18:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:20:00+09:00",
+          "spread": 0.060034746379783455,
+          "z_score": 1.2032821345034785,
+          "baseline_mean": 0.04653356258590705,
+          "baseline_std": 0.011220297722983746,
+          "baseline_last_bar_end": "2026-11-06T12:19:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:21:00+09:00",
+          "spread": 0.06072533022800051,
+          "z_score": 1.224544624760249,
+          "baseline_mean": 0.046954054341898206,
+          "baseline_std": 0.011246038411053049,
+          "baseline_last_bar_end": "2026-11-06T12:20:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:22:00+09:00",
+          "spread": 0.05726704187398194,
+          "z_score": 0.8768148627656045,
+          "baseline_mean": 0.047381394312315056,
+          "baseline_std": 0.011274498165423521,
+          "baseline_last_bar_end": "2026-11-06T12:21:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:23:00+09:00",
+          "spread": 0.05574468640797722,
+          "z_score": 0.7118470501652109,
+          "baseline_mean": 0.047756559325792924,
+          "baseline_std": 0.011221690221699105,
+          "baseline_last_bar_end": "2026-11-06T12:22:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:24:00+09:00",
+          "spread": 0.056319850911940694,
+          "z_score": 0.7374295456744396,
+          "baseline_mean": 0.04813318631763134,
+          "baseline_std": 0.011101622714102106,
+          "baseline_last_bar_end": "2026-11-06T12:23:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:25:00+09:00",
+          "spread": 0.056174046368599795,
+          "z_score": 0.6975433684367314,
+          "baseline_mean": 0.04851632153535572,
+          "baseline_std": 0.010978134378090138,
+          "baseline_last_bar_end": "2026-11-06T12:24:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:26:00+09:00",
+          "spread": 0.05552963025808407,
+          "z_score": 0.6124275722651406,
+          "baseline_mean": 0.04886714646233876,
+          "baseline_std": 0.010878810976950757,
+          "baseline_last_bar_end": "2026-11-06T12:25:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:27:00+09:00",
+          "spread": 0.054275047670747194,
+          "z_score": 0.4702688991790463,
+          "baseline_mean": 0.049229448916503694,
+          "baseline_std": 0.010729178057599934,
+          "baseline_last_bar_end": "2026-11-06T12:26:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:28:00+09:00",
+          "spread": 0.05407190962486124,
+          "z_score": 0.4267493567710453,
+          "baseline_mean": 0.04956287145663317,
+          "baseline_std": 0.010566010461844019,
+          "baseline_last_bar_end": "2026-11-06T12:27:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:29:00+09:00",
+          "spread": 0.055746618625280436,
+          "z_score": 0.5634259841951256,
+          "baseline_mean": 0.04989960268463124,
+          "baseline_std": 0.010377611442613652,
+          "baseline_last_bar_end": "2026-11-06T12:28:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:30:00+09:00",
+          "spread": 0.05769178506083436,
+          "z_score": 0.7291630806993579,
+          "baseline_mean": 0.05026786220208957,
+          "baseline_std": 0.010181429991798717,
+          "baseline_last_bar_end": "2026-11-06T12:29:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:31:00+09:00",
+          "spread": 0.05685808122574331,
+          "z_score": 0.619781796931281,
+          "baseline_mean": 0.05067538937456617,
+          "baseline_std": 0.009975594445963782,
+          "baseline_last_bar_end": "2026-11-06T12:30:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:32:00+09:00",
+          "spread": 0.0557816205981383,
+          "z_score": 0.4839711086354176,
+          "baseline_mean": 0.05106135906379608,
+          "baseline_std": 0.009753188672049556,
+          "baseline_last_bar_end": "2026-11-06T12:31:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:33:00+09:00",
+          "spread": 0.0542500315845931,
+          "z_score": 0.2962096084751664,
+          "baseline_mean": 0.05144494341991142,
+          "baseline_std": 0.009469943190302872,
+          "baseline_last_bar_end": "2026-11-06T12:32:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:34:00+09:00",
+          "spread": 0.05373488513964137,
+          "z_score": 0.21180476808390888,
+          "baseline_mean": 0.05179110683051654,
+          "baseline_std": 0.009177216956488817,
+          "baseline_last_bar_end": "2026-11-06T12:33:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:35:00+09:00",
+          "spread": 0.05554809735316463,
+          "z_score": 0.3857817004296882,
+          "baseline_mean": 0.05213919389685922,
+          "baseline_std": 0.008836353441618748,
+          "baseline_last_bar_end": "2026-11-06T12:34:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:36:00+09:00",
+          "spread": 0.05543461022621465,
+          "z_score": 0.3442685782528207,
+          "baseline_mean": 0.052514500263810035,
+          "baseline_std": 0.008482069369282304,
+          "baseline_last_bar_end": "2026-11-06T12:35:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:37:00+09:00",
+          "spread": 0.05790877342803076,
+          "z_score": 0.6217639575321002,
+          "baseline_mean": 0.052907362910073426,
+          "baseline_std": 0.008043905500423162,
+          "baseline_last_bar_end": "2026-11-06T12:36:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:38:00+09:00",
+          "spread": 0.06039217017738731,
+          "z_score": 0.9281357014108169,
+          "baseline_mean": 0.053331016587123775,
+          "baseline_std": 0.007607889212245789,
+          "baseline_last_bar_end": "2026-11-06T12:37:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:39:00+09:00",
+          "spread": 0.05776565344115654,
+          "z_score": 0.5540617170527912,
+          "baseline_mean": 0.05378485826411113,
+          "baseline_std": 0.007184750461050396,
+          "baseline_last_bar_end": "2026-11-06T12:38:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:40:00+09:00",
+          "spread": 0.05938957793010444,
+          "z_score": 0.7719162596601314,
+          "baseline_mean": 0.054161427974355705,
+          "baseline_std": 0.006772949643593003,
+          "baseline_last_bar_end": "2026-11-06T12:39:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:41:00+09:00",
+          "spread": 0.05817192953292845,
+          "z_score": 0.5680740011345708,
+          "baseline_mean": 0.054549167426864165,
+          "baseline_std": 0.006377271444968116,
+          "baseline_last_bar_end": "2026-11-06T12:40:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:42:00+09:00",
+          "spread": 0.05880711209590396,
+          "z_score": 0.6568045002974137,
+          "baseline_mean": 0.05491234849317534,
+          "baseline_std": 0.005929867412548172,
+          "baseline_last_bar_end": "2026-11-06T12:41:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:43:00+09:00",
+          "spread": 0.05970351854647365,
+          "z_score": 0.8117770268804572,
+          "baseline_mean": 0.055279883290946435,
+          "baseline_std": 0.005449323039513214,
+          "baseline_last_bar_end": "2026-11-06T12:42:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:44:00+09:00",
+          "spread": 0.06022983075626911,
+          "z_score": 0.9183075709592888,
+          "baseline_mean": 0.055636293089061414,
+          "baseline_std": 0.005002177715260651,
+          "baseline_last_bar_end": "2026-11-06T12:43:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:45:00+09:00",
+          "spread": 0.060317549457901694,
+          "z_score": 0.9333980845875993,
+          "baseline_mean": 0.055947574779729906,
+          "baseline_std": 0.004681790921075826,
+          "baseline_last_bar_end": "2026-11-06T12:44:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:46:00+09:00",
+          "spread": 0.05906103465326135,
+          "z_score": 0.6435805518287574,
+          "baseline_mean": 0.05623999210518429,
+          "baseline_std": 0.004383355805362625,
+          "baseline_last_bar_end": "2026-11-06T12:45:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:47:00+09:00",
+          "spread": 0.06082346235531313,
+          "z_score": 1.0742724281175027,
+          "baseline_mean": 0.05651573176347234,
+          "baseline_std": 0.004009905196384332,
+          "baseline_last_bar_end": "2026-11-06T12:46:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:48:00+09:00",
+          "spread": 0.06061109076188688,
+          "z_score": 1.0126421880220635,
+          "baseline_mean": 0.056763867390004746,
+          "baseline_std": 0.003799193256402536,
+          "baseline_last_bar_end": "2026-11-06T12:47:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:49:00+09:00",
+          "spread": 0.0568896463029708,
+          "z_score": -0.024371139455793105,
+          "baseline_mean": 0.056978384639894276,
+          "baseline_std": 0.003641123841765213,
+          "baseline_last_bar_end": "2026-11-06T12:48:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:50:00+09:00",
+          "spread": 0.05796610693057582,
+          "z_score": 0.24275608172991384,
+          "baseline_mean": 0.057136571836451704,
+          "baseline_std": 0.0034171547349616713,
+          "baseline_last_bar_end": "2026-11-06T12:49:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:51:00+09:00",
+          "spread": 0.058721325611574574,
+          "z_score": 0.4425196265379933,
+          "baseline_mean": 0.05729448345171284,
+          "baseline_std": 0.0032243590437434043,
+          "baseline_last_bar_end": "2026-11-06T12:50:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:52:00+09:00",
+          "spread": 0.0582246462617034,
+          "z_score": 0.25550717664846445,
+          "baseline_mean": 0.05743214566962883,
+          "baseline_std": 0.003101676447878883,
+          "baseline_last_bar_end": "2026-11-06T12:51:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:53:00+09:00",
+          "spread": 0.06104045072250949,
+          "z_score": 1.1546093037009595,
+          "baseline_mean": 0.05751644653354158,
+          "baseline_std": 0.0030521183032841924,
+          "baseline_last_bar_end": "2026-11-06T12:52:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:54:00+09:00",
+          "spread": 0.06241968620164021,
+          "z_score": 1.581663746881803,
+          "baseline_mean": 0.05766146338586806,
+          "baseline_std": 0.0030083656056180213,
+          "baseline_last_bar_end": "2026-11-06T12:53:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:55:00+09:00",
+          "spread": 0.06282134551964201,
+          "z_score": 1.6647894866420334,
+          "baseline_mean": 0.057820035313573,
+          "baseline_std": 0.003004169744101948,
+          "baseline_last_bar_end": "2026-11-06T12:54:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:56:00+09:00",
+          "spread": 0.06283519584095242,
+          "z_score": 1.6206402278361736,
+          "baseline_mean": 0.05799319482126165,
+          "baseline_std": 0.0029877087687473066,
+          "baseline_last_bar_end": "2026-11-06T12:55:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:57:00+09:00",
+          "spread": 0.06143749326674114,
+          "z_score": 1.099452253117188,
+          "baseline_mean": 0.05815107423290107,
+          "baseline_std": 0.002989142115560135,
+          "baseline_last_bar_end": "2026-11-06T12:56:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:58:00+09:00",
+          "spread": 0.06132669069625789,
+          "z_score": 1.0325606810326624,
+          "baseline_mean": 0.058293397967194974,
+          "baseline_std": 0.002937641133138367,
+          "baseline_last_bar_end": "2026-11-06T12:57:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T12:59:00+09:00",
+          "spread": 0.06056685524148898,
+          "z_score": 0.7395213119306422,
+          "baseline_mean": 0.05840596317530716,
+          "baseline_std": 0.002922014594198036,
+          "baseline_last_bar_end": "2026-11-06T12:58:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:00:00+09:00",
+          "spread": 0.06261165848268248,
+          "z_score": 1.4226514501532552,
+          "baseline_mean": 0.05851252657751819,
+          "baseline_std": 0.0028813325320989273,
+          "baseline_last_bar_end": "2026-11-06T12:59:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:01:00+09:00",
+          "spread": 0.06199687523209099,
+          "z_score": 1.162949121028019,
+          "baseline_mean": 0.05864820073245317,
+          "baseline_std": 0.0028794677592409827,
+          "baseline_last_bar_end": "2026-11-06T13:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:02:00+09:00",
+          "spread": 0.06111893587660178,
+          "z_score": 0.8203288331514497,
+          "baseline_mean": 0.05877108927430472,
+          "baseline_std": 0.0028620798238644858,
+          "baseline_last_bar_end": "2026-11-06T13:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:03:00+09:00",
+          "spread": 0.06386087195708595,
+          "z_score": 1.7564790511949737,
+          "baseline_mean": 0.05886583516079412,
+          "baseline_std": 0.0028437781782217056,
+          "baseline_last_bar_end": "2026-11-06T13:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:04:00+09:00",
+          "spread": 0.0633153403130465,
+          "z_score": 1.4962777775499025,
+          "baseline_mean": 0.05900531188459644,
+          "baseline_std": 0.002880500193959685,
+          "baseline_last_bar_end": "2026-11-06T13:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:05:00+09:00",
+          "spread": 0.06278365899031746,
+          "z_score": 1.2589740874451276,
+          "baseline_mean": 0.05913169521039732,
+          "baseline_std": 0.002900745786858228,
+          "baseline_last_bar_end": "2026-11-06T13:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:06:00+09:00",
+          "spread": 0.06266823964606406,
+          "z_score": 1.1773568139219852,
+          "baseline_mean": 0.059247986041147345,
+          "baseline_std": 0.0029050272308895424,
+          "baseline_last_bar_end": "2026-11-06T13:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:07:00+09:00",
+          "spread": 0.061732966788029794,
+          "z_score": 0.8176038233906013,
+          "baseline_mean": 0.059345104721765254,
+          "baseline_std": 0.0029205612766854258,
+          "baseline_last_bar_end": "2026-11-06T13:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:08:00+09:00",
+          "spread": 0.061949955155226194,
+          "z_score": 0.8695916420840814,
+          "baseline_mean": 0.05939784509259602,
+          "baseline_std": 0.0029348373870219536,
+          "baseline_last_bar_end": "2026-11-06T13:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:09:00+09:00",
+          "spread": 0.061619479661079855,
+          "z_score": 0.7274694610577733,
+          "baseline_mean": 0.059492392344018624,
+          "baseline_std": 0.002923954105191372,
+          "baseline_last_bar_end": "2026-11-06T13:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:10:00+09:00",
+          "spread": 0.06048761774823321,
+          "z_score": 0.31095654552249163,
+          "baseline_mean": 0.059585663713161416,
+          "baseline_std": 0.0029005790296398742,
+          "baseline_last_bar_end": "2026-11-06T13:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:11:00+09:00",
+          "spread": 0.06073037454074696,
+          "z_score": 0.38058598890425577,
+          "baseline_mean": 0.05962885021254785,
+          "baseline_std": 0.0028942850244448107,
+          "baseline_last_bar_end": "2026-11-06T13:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:12:00+09:00",
+          "spread": 0.06262475646482941,
+          "z_score": 1.0316660968950198,
+          "baseline_mean": 0.0596364302723104,
+          "baseline_std": 0.002896602109454703,
+          "baseline_last_bar_end": "2026-11-06T13:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:13:00+09:00",
+          "spread": 0.06409171064559271,
+          "z_score": 1.5140853062101804,
+          "baseline_mean": 0.05967073575168235,
+          "baseline_std": 0.0029198981561853014,
+          "baseline_last_bar_end": "2026-11-06T13:12:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:14:00+09:00",
+          "spread": 0.0663739015663663,
+          "z_score": 2.265752988526488,
+          "baseline_mean": 0.05969291593041467,
+          "baseline_std": 0.002948682256973012,
+          "baseline_last_bar_end": "2026-11-06T13:13:00+09:00",
+          "active_frozen_z": null,
+          "event": "start"
+        },
+        {
+          "timestamp": "2026-11-06T13:15:00+09:00",
+          "spread": 0.06643853639914822,
+          "z_score": 2.1761583224389325,
+          "baseline_mean": 0.05977250340969211,
+          "baseline_std": 0.00306321140365612,
+          "baseline_last_bar_end": "2026-11-06T13:14:00+09:00",
+          "active_frozen_z": 2.287672892791884,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:16:00+09:00",
+          "spread": 0.06490694738560321,
+          "z_score": 1.6304742078459074,
+          "baseline_mean": 0.05980750140512958,
+          "baseline_std": 0.0031275845738220746,
+          "baseline_last_bar_end": "2026-11-06T13:15:00+09:00",
+          "active_frozen_z": 1.7682581576426064,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:17:00+09:00",
+          "spread": 0.06380740288914757,
+          "z_score": 1.2783356667406536,
+          "baseline_mean": 0.05980807935800742,
+          "baseline_std": 0.003128539424498063,
+          "baseline_last_bar_end": "2026-11-06T13:16:00+09:00",
+          "active_frozen_z": 1.39536464093512,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:18:00+09:00",
+          "spread": 0.061880703548674115,
+          "z_score": 0.6592625389290332,
+          "baseline_mean": 0.059813626612181196,
+          "baseline_std": 0.003135438181958388,
+          "baseline_last_bar_end": "2026-11-06T13:17:00+09:00",
+          "active_frozen_z": 0.7419543469242204,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:19:00+09:00",
+          "spread": 0.06250203579033918,
+          "z_score": 0.8614813195940838,
+          "baseline_mean": 0.0598058943722728,
+          "baseline_std": 0.0031296574362596253,
+          "baseline_last_bar_end": "2026-11-06T13:18:00+09:00",
+          "active_frozen_z": 0.9526695707146933,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:20:00+09:00",
+          "spread": 0.061199353247997544,
+          "z_score": 0.4334540795344742,
+          "baseline_mean": 0.0598353522391861,
+          "baseline_std": 0.00314681779042515,
+          "baseline_last_bar_end": "2026-11-06T13:19:00+09:00",
+          "active_frozen_z": 0.5108849263159736,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:21:00+09:00",
+          "spread": 0.059603129401670465,
+          "z_score": -0.07984148878298622,
+          "baseline_mean": 0.05985476235365634,
+          "baseline_std": 0.003151656561287661,
+          "baseline_last_bar_end": "2026-11-06T13:20:00+09:00",
+          "active_frozen_z": -0.030449713098749925,
+          "event": "target"
+        },
+        {
+          "timestamp": "2026-11-06T13:22:00+09:00",
+          "spread": 0.06000478871967222,
+          "z_score": 0.05356954783585774,
+          "baseline_mean": 0.05983605900655084,
+          "baseline_std": 0.0031497318894380985,
+          "baseline_last_bar_end": "2026-11-06T13:21:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:23:00+09:00",
+          "spread": 0.060386048725290256,
+          "z_score": 0.16105199486787855,
+          "baseline_mean": 0.059881688120645676,
+          "baseline_std": 0.003131663193978688,
+          "baseline_last_bar_end": "2026-11-06T13:22:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:24:00+09:00",
+          "spread": 0.06065188938665467,
+          "z_score": 0.22460599750372678,
+          "baseline_mean": 0.05995904415926756,
+          "baseline_std": 0.0030847138326108615,
+          "baseline_last_bar_end": "2026-11-06T13:23:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:25:00+09:00",
+          "spread": 0.061531760959447304,
+          "z_score": 0.492202081831735,
+          "baseline_mean": 0.06003124480051279,
+          "baseline_std": 0.0030485774325665705,
+          "baseline_last_bar_end": "2026-11-06T13:24:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:26:00+09:00",
+          "spread": 0.06272364093130568,
+          "z_score": 0.8642640778721203,
+          "baseline_mean": 0.060120540043693584,
+          "baseline_std": 0.0030119276668551568,
+          "baseline_last_bar_end": "2026-11-06T13:25:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:27:00+09:00",
+          "spread": 0.06226389577159536,
+          "z_score": 0.6815373280747753,
+          "baseline_mean": 0.060240440221580614,
+          "baseline_std": 0.002968957776283,
+          "baseline_last_bar_end": "2026-11-06T13:26:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:28:00+09:00",
+          "spread": 0.06289446156080071,
+          "z_score": 0.8769688482192118,
+          "baseline_mean": 0.06037358768992808,
+          "baseline_std": 0.0028745306928422386,
+          "baseline_last_bar_end": "2026-11-06T13:27:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:29:00+09:00",
+          "spread": 0.06376316736874962,
+          "z_score": 1.1703868761224854,
+          "baseline_mean": 0.06052063022219374,
+          "baseline_std": 0.00277048317330631,
+          "baseline_last_bar_end": "2026-11-06T13:28:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:30:00+09:00",
+          "spread": 0.06308643384184294,
+          "z_score": 0.8911268260667489,
+          "baseline_mean": 0.06065423936791822,
+          "baseline_std": 0.0027293471622439258,
+          "baseline_last_bar_end": "2026-11-06T13:29:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:31:00+09:00",
+          "spread": 0.06397822351864252,
+          "z_score": 1.1894614063019202,
+          "baseline_mean": 0.060744150180935035,
+          "baseline_std": 0.0027189392783767054,
+          "baseline_last_bar_end": "2026-11-06T13:30:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:32:00+09:00",
+          "spread": 0.06626041443941637,
+          "z_score": 1.9977907000939226,
+          "baseline_mean": 0.06086281921915002,
+          "baseline_std": 0.002701782133640219,
+          "baseline_last_bar_end": "2026-11-06T13:31:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:33:00+09:00",
+          "spread": 0.06747076150635534,
+          "z_score": 2.3770348947897553,
+          "baseline_mean": 0.061037465783171325,
+          "baseline_std": 0.0027064372244956147,
+          "baseline_last_bar_end": "2026-11-06T13:32:00+09:00",
+          "active_frozen_z": null,
+          "event": "start"
+        },
+        {
+          "timestamp": "2026-11-06T13:34:00+09:00",
+          "spread": 0.06924510731241428,
+          "z_score": 2.977501790428476,
+          "baseline_mean": 0.06125781128186736,
+          "baseline_std": 0.002682549530691469,
+          "baseline_last_bar_end": "2026-11-06T13:33:00+09:00",
+          "active_frozen_z": 3.032636949771694,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:35:00+09:00",
+          "spread": 0.06890346605342422,
+          "z_score": 2.7434828668433626,
+          "baseline_mean": 0.06151631498474691,
+          "baseline_std": 0.00269261789747458,
+          "baseline_last_bar_end": "2026-11-06T13:34:00+09:00",
+          "active_frozen_z": 2.906404109084349,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:36:00+09:00",
+          "spread": 0.07191779178634615,
+          "z_score": 3.711611959249293,
+          "baseline_mean": 0.06173890446308457,
+          "baseline_std": 0.002742443831687716,
+          "baseline_last_bar_end": "2026-11-06T13:35:00+09:00",
+          "active_frozen_z": 4.020165664549096,
+          "event": "stop"
+        },
+        {
+          "timestamp": "2026-11-06T13:37:00+09:00",
+          "spread": 0.07386489043920355,
+          "z_score": 4.058577569708174,
+          "baseline_mean": 0.06201362415575343,
+          "baseline_std": 0.002920054151953112,
+          "baseline_last_bar_end": "2026-11-06T13:36:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:38:00+09:00",
+          "spread": 0.07650987427051462,
+          "z_score": 4.381201980914505,
+          "baseline_mean": 0.06227955943927297,
+          "baseline_std": 0.0032480389841034667,
+          "baseline_last_bar_end": "2026-11-06T13:37:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:39:00+09:00",
+          "spread": 0.07775715552761465,
+          "z_score": 4.086980713495634,
+          "baseline_mean": 0.0625481878408251,
+          "baseline_std": 0.003721321129940245,
+          "baseline_last_bar_end": "2026-11-06T13:38:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:40:00+09:00",
+          "spread": 0.07926297611584228,
+          "z_score": 3.942144165431384,
+          "baseline_mean": 0.06288137954226607,
+          "baseline_std": 0.004155504184049442,
+          "baseline_last_bar_end": "2026-11-06T13:39:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:41:00+09:00",
+          "spread": 0.08025633481558486,
+          "z_score": 3.6758817049845494,
+          "baseline_mean": 0.06321260284536169,
+          "baseline_std": 0.00463663777512525,
+          "baseline_last_bar_end": "2026-11-06T13:40:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:42:00+09:00",
+          "spread": 0.08191719349469365,
+          "z_score": 3.6062595223690384,
+          "baseline_mean": 0.0635806762667393,
+          "baseline_std": 0.0050846360652127024,
+          "baseline_last_bar_end": "2026-11-06T13:41:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:43:00+09:00",
+          "spread": 0.08096807031534915,
+          "z_score": 3.052940905178473,
+          "baseline_mean": 0.06396584429005246,
+          "baseline_std": 0.005569130406833981,
+          "baseline_last_bar_end": "2026-11-06T13:42:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:44:00+09:00",
+          "spread": 0.07989815867881749,
+          "z_score": 2.6153058674413137,
+          "baseline_mean": 0.0643202534862004,
+          "baseline_std": 0.00595643721315769,
+          "baseline_last_bar_end": "2026-11-06T13:43:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:45:00+09:00",
+          "spread": 0.07960730193129899,
+          "z_score": 2.3892972265313017,
+          "baseline_mean": 0.06464805895157619,
+          "baseline_std": 0.006260938494219954,
+          "baseline_last_bar_end": "2026-11-06T13:44:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:46:00+09:00",
+          "spread": 0.08314407543940988,
+          "z_score": 2.785575692542995,
+          "baseline_mean": 0.06496955482613281,
+          "baseline_std": 0.0065245114903645885,
+          "baseline_last_bar_end": "2026-11-06T13:45:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:47:00+09:00",
+          "spread": 0.08231498837808872,
+          "z_score": 2.460775550879919,
+          "baseline_mean": 0.0653709388392353,
+          "baseline_std": 0.006885654212873907,
+          "baseline_last_bar_end": "2026-11-06T13:46:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:48:00+09:00",
+          "spread": 0.08128007871441494,
+          "z_score": 2.1607424175960297,
+          "baseline_mean": 0.06572913093961488,
+          "baseline_std": 0.0071970391510624955,
+          "baseline_last_bar_end": "2026-11-06T13:47:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:49:00+09:00",
+          "spread": 0.07886400135430717,
+          "z_score": 1.7194803080660432,
+          "baseline_mean": 0.06607361407215702,
+          "baseline_std": 0.0074385191980104294,
+          "baseline_last_bar_end": "2026-11-06T13:48:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:50:00+09:00",
+          "spread": 0.08054794390226684,
+          "z_score": 1.8762755840147614,
+          "baseline_mean": 0.06643985332301262,
+          "baseline_std": 0.007519199577850086,
+          "baseline_last_bar_end": "2026-11-06T13:49:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:51:00+09:00",
+          "spread": 0.0837265412736104,
+          "z_score": 2.2099652635523244,
+          "baseline_mean": 0.0668162172725408,
+          "baseline_std": 0.007651850587862969,
+          "baseline_last_bar_end": "2026-11-06T13:50:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:52:00+09:00",
+          "spread": 0.08641500828615616,
+          "z_score": 2.4339566742573266,
+          "baseline_mean": 0.06723297086690808,
+          "baseline_std": 0.00788101021769465,
+          "baseline_last_bar_end": "2026-11-06T13:51:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:53:00+09:00",
+          "spread": 0.08659967923696156,
+          "z_score": 2.3129936175980044,
+          "baseline_mean": 0.06770281023398228,
+          "baseline_std": 0.008169875117339617,
+          "baseline_last_bar_end": "2026-11-06T13:52:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:54:00+09:00",
+          "spread": 0.08572442443793907,
+          "z_score": 2.07564892432798,
+          "baseline_mean": 0.06812879737588982,
+          "baseline_std": 0.008477169166623912,
+          "baseline_last_bar_end": "2026-11-06T13:53:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:55:00+09:00",
+          "spread": 0.08786349537183868,
+          "z_score": 2.2132948487877506,
+          "baseline_mean": 0.06851720967982813,
+          "baseline_std": 0.008740943712315038,
+          "baseline_last_bar_end": "2026-11-06T13:54:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:56:00+09:00",
+          "spread": 0.0872375463564037,
+          "z_score": 2.0209686242577742,
+          "baseline_mean": 0.06893457884403141,
+          "baseline_std": 0.009056532245320869,
+          "baseline_last_bar_end": "2026-11-06T13:55:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:57:00+09:00",
+          "spread": 0.08965362371651124,
+          "z_score": 2.178964525596626,
+          "baseline_mean": 0.0693412846859556,
+          "baseline_std": 0.009322014558724348,
+          "baseline_last_bar_end": "2026-11-06T13:56:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:58:00+09:00",
+          "spread": 0.09131448239562025,
+          "z_score": 2.2344481924308632,
+          "baseline_mean": 0.0698115535267851,
+          "baseline_std": 0.009623373207611514,
+          "baseline_last_bar_end": "2026-11-06T13:57:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T13:59:00+09:00",
+          "spread": 0.088595630183987,
+          "z_score": 1.8378997443444145,
+          "baseline_mean": 0.0703113500551078,
+          "baseline_std": 0.009948464373611014,
+          "baseline_last_bar_end": "2026-11-06T13:58:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:00:00+09:00",
+          "spread": 0.08693938827864815,
+          "z_score": 1.5938742755653348,
+          "baseline_mean": 0.07077849630414944,
+          "baseline_std": 0.010139376876991488,
+          "baseline_last_bar_end": "2026-11-06T13:59:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:01:00+09:00",
+          "spread": 0.08816820244066764,
+          "z_score": 1.6501538324529483,
+          "baseline_mean": 0.07118395846741554,
+          "baseline_std": 0.010292521605700891,
+          "baseline_last_bar_end": "2026-11-06T14:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:02:00+09:00",
+          "spread": 0.08534316443232125,
+          "z_score": 1.3132152362332132,
+          "baseline_mean": 0.07162014725422515,
+          "baseline_std": 0.010449937526965332,
+          "baseline_last_bar_end": "2026-11-06T14:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:03:00+09:00",
+          "spread": 0.08611030121732721,
+          "z_score": 1.340905454758103,
+          "baseline_mean": 0.07202388439682048,
+          "baseline_std": 0.010505152895397761,
+          "baseline_last_bar_end": "2026-11-06T14:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:04:00+09:00",
+          "spread": 0.08784309605945492,
+          "z_score": 1.4567977197148183,
+          "baseline_mean": 0.0723947082178245,
+          "baseline_std": 0.010604346528394204,
+          "baseline_last_bar_end": "2026-11-06T14:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:05:00+09:00",
+          "spread": 0.08737873412597445,
+          "z_score": 1.3595611793312083,
+          "baseline_mean": 0.0728035041469313,
+          "baseline_std": 0.010720539980564136,
+          "baseline_last_bar_end": "2026-11-06T14:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:06:00+09:00",
+          "spread": 0.0879723657250187,
+          "z_score": 1.3664629537853872,
+          "baseline_mean": 0.07321342206585892,
+          "baseline_std": 0.010800837021065539,
+          "baseline_last_bar_end": "2026-11-06T14:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:07:00+09:00",
+          "spread": 0.08666699862621016,
+          "z_score": 1.1982350213502075,
+          "baseline_mean": 0.07363515750050816,
+          "baseline_std": 0.010875863994542016,
+          "baseline_last_bar_end": "2026-11-06T14:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:08:00+09:00",
+          "spread": 0.0861841695976494,
+          "z_score": 1.114209999477074,
+          "baseline_mean": 0.07405072469781117,
+          "baseline_std": 0.0108897289609075,
+          "baseline_last_bar_end": "2026-11-06T14:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:09:00+09:00",
+          "spread": 0.0862118702402702,
+          "z_score": 1.080358218199077,
+          "baseline_mean": 0.07445462827185155,
+          "baseline_std": 0.010882725535255893,
+          "baseline_last_bar_end": "2026-11-06T14:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:10:00+09:00",
+          "spread": 0.08873413339709108,
+          "z_score": 1.2778128845724328,
+          "baseline_mean": 0.07486450144817139,
+          "baseline_std": 0.010854196350947412,
+          "baseline_last_bar_end": "2026-11-06T14:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:11:00+09:00",
+          "spread": 0.08711944245568344,
+          "z_score": 1.0878422243665329,
+          "baseline_mean": 0.07533527670898568,
+          "baseline_std": 0.01083260557711837,
+          "baseline_last_bar_end": "2026-11-06T14:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:12:00+09:00",
+          "spread": 0.08641962505992626,
+          "z_score": 0.9888016339382204,
+          "baseline_mean": 0.07577509450756796,
+          "baseline_std": 0.010765081879934838,
+          "baseline_last_bar_end": "2026-11-06T14:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:13:00+09:00",
+          "spread": 0.08530161346839008,
+          "z_score": 0.8524226427422221,
+          "baseline_mean": 0.07617167565081957,
+          "baseline_std": 0.01071057637347563,
+          "baseline_last_bar_end": "2026-11-06T14:12:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:14:00+09:00",
+          "spread": 0.08094036967272834,
+          "z_score": 0.41437811415226644,
+          "baseline_mean": 0.07652517403119953,
+          "baseline_std": 0.01065499236261888,
+          "baseline_last_bar_end": "2026-11-06T14:13:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:15:00+09:00",
+          "spread": 0.07952420000343655,
+          "z_score": 0.26037997927977263,
+          "baseline_mean": 0.0767679484996389,
+          "baseline_std": 0.010585497054810468,
+          "baseline_last_bar_end": "2026-11-06T14:14:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:16:00+09:00",
+          "spread": 0.07829076906764691,
+          "z_score": 0.12421755059052356,
+          "baseline_mean": 0.07698604289304371,
+          "baseline_std": 0.010503557415201,
+          "baseline_last_bar_end": "2026-11-06T14:15:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:17:00+09:00",
+          "spread": 0.08169365613642389,
+          "z_score": 0.4318659861163065,
+          "baseline_mean": 0.07720910658774444,
+          "baseline_std": 0.010384123067917908,
+          "baseline_last_bar_end": "2026-11-06T14:16:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:18:00+09:00",
+          "spread": 0.08311444257948565,
+          "z_score": 0.5471151119772357,
+          "baseline_mean": 0.07750721080853237,
+          "baseline_std": 0.010248723985504868,
+          "baseline_last_bar_end": "2026-11-06T14:17:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:19:00+09:00",
+          "spread": 0.0835049361326439,
+          "z_score": 0.5607412759046214,
+          "baseline_mean": 0.0778611064590459,
+          "baseline_std": 0.010064944237416865,
+          "baseline_last_bar_end": "2026-11-06T14:18:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:20:00+09:00",
+          "spread": 0.08273318257386783,
+          "z_score": 0.4574476404226089,
+          "baseline_mean": 0.07821115479808431,
+          "baseline_std": 0.009885345067264713,
+          "baseline_last_bar_end": "2026-11-06T14:19:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:21:00+09:00",
+          "spread": 0.0830563567377773,
+          "z_score": 0.46513177666448846,
+          "baseline_mean": 0.07857005195351548,
+          "baseline_std": 0.009645233908621783,
+          "baseline_last_bar_end": "2026-11-06T14:20:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:22:00+09:00",
+          "spread": 0.08252735997151493,
+          "z_score": 0.3820993753820471,
+          "baseline_mean": 0.07896093907578393,
+          "baseline_std": 0.009333752226538112,
+          "baseline_last_bar_end": "2026-11-06T14:21:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:23:00+09:00",
+          "spread": 0.0831625425344904,
+          "z_score": 0.4248721255741916,
+          "baseline_mean": 0.07933631526331464,
+          "baseline_std": 0.009005597310025518,
+          "baseline_last_bar_end": "2026-11-06T14:22:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:24:00+09:00",
+          "spread": 0.08415128446046287,
+          "z_score": 0.5117567196984464,
+          "baseline_mean": 0.07971592349346798,
+          "baseline_std": 0.00866693254093162,
+          "baseline_last_bar_end": "2026-11-06T14:23:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:25:00+09:00",
+          "spread": 0.08506154123234301,
+          "z_score": 0.595812028993997,
+          "baseline_mean": 0.08010758007803145,
+          "baseline_std": 0.008314637693159883,
+          "baseline_last_bar_end": "2026-11-06T14:24:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:26:00+09:00",
+          "spread": 0.08593948058783217,
+          "z_score": 0.6824011403521405,
+          "baseline_mean": 0.0804997430825797,
+          "baseline_std": 0.007971466024287985,
+          "baseline_last_bar_end": "2026-11-06T14:25:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:27:00+09:00",
+          "spread": 0.08517964513306309,
+          "z_score": 0.5610994069767772,
+          "baseline_mean": 0.08088667374352182,
+          "baseline_std": 0.007650999691252471,
+          "baseline_last_bar_end": "2026-11-06T14:26:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:28:00+09:00",
+          "spread": 0.0829944064614621,
+          "z_score": 0.23745256557161598,
+          "baseline_mean": 0.08126860289954628,
+          "baseline_std": 0.007267992905283278,
+          "baseline_last_bar_end": "2026-11-06T14:27:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:29:00+09:00",
+          "spread": 0.08317446063849739,
+          "z_score": 0.22904098497028968,
+          "baseline_mean": 0.08160360198122397,
+          "baseline_std": 0.006858417315473806,
+          "baseline_last_bar_end": "2026-11-06T14:28:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:30:00+09:00",
+          "spread": 0.08367575676213888,
+          "z_score": 0.2711835837315386,
+          "baseline_mean": 0.08192712353571976,
+          "baseline_std": 0.006448152953647072,
+          "baseline_last_bar_end": "2026-11-06T14:29:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:31:00+09:00",
+          "spread": 0.08389274512933528,
+          "z_score": 0.2723306084273063,
+          "baseline_mean": 0.0822702789177247,
+          "baseline_std": 0.005957707879331776,
+          "baseline_last_bar_end": "2026-11-06T14:30:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:32:00+09:00",
+          "spread": 0.08423438638832531,
+          "z_score": 0.29921819461737553,
+          "baseline_mean": 0.08260218761123625,
+          "baseline_std": 0.005454878100498638,
+          "baseline_last_bar_end": "2026-11-06T14:31:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:33:00+09:00",
+          "spread": 0.08300557222630582,
+          "z_score": 0.020687997396075287,
+          "baseline_mean": 0.08290175381038473,
+          "baseline_std": 0.005018292197812733,
+          "baseline_last_bar_end": "2026-11-06T14:32:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:34:00+09:00",
+          "spread": 0.08449099350214942,
+          "z_score": 0.2897536442596255,
+          "baseline_mean": 0.0831606673223839,
+          "baseline_std": 0.00459123191759933,
+          "baseline_last_bar_end": "2026-11-06T14:33:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:35:00+09:00",
+          "spread": 0.08536431608386849,
+          "z_score": 0.4625862173374662,
+          "baseline_mean": 0.08341476542554616,
+          "baseline_std": 0.004214459024619184,
+          "baseline_last_bar_end": "2026-11-06T14:34:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:36:00+09:00",
+          "spread": 0.08638805998269881,
+          "z_score": 0.716720318281882,
+          "baseline_mean": 0.08368911292605356,
+          "baseline_std": 0.0037656907273330162,
+          "baseline_last_bar_end": "2026-11-06T14:35:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:37:00+09:00",
+          "spread": 0.08772112772412795,
+          "z_score": 1.09908627372401,
+          "baseline_mean": 0.08393028406265944,
+          "baseline_std": 0.0034490865295078925,
+          "baseline_last_bar_end": "2026-11-06T14:36:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:38:00+09:00",
+          "spread": 0.08795658318640485,
+          "z_score": 1.1786852445996885,
+          "baseline_mean": 0.08416122135074151,
+          "baseline_std": 0.003219996053274038,
+          "baseline_last_bar_end": "2026-11-06T14:37:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:39:00+09:00",
+          "spread": 0.0886702509034724,
+          "z_score": 1.3949267236667826,
+          "baseline_mean": 0.08435199983267301,
+          "baseline_std": 0.0030956830903978902,
+          "baseline_last_bar_end": "2026-11-06T14:38:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:40:00+09:00",
+          "spread": 0.08918808190489103,
+          "z_score": 1.54043974786091,
+          "baseline_mean": 0.08453388475560397,
+          "baseline_std": 0.003021343194857169,
+          "baseline_last_bar_end": "2026-11-06T14:39:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:41:00+09:00",
+          "spread": 0.08854366579437553,
+          "z_score": 1.2816718822231494,
+          "baseline_mean": 0.08469930318542146,
+          "baseline_std": 0.0029994904797987425,
+          "baseline_last_bar_end": "2026-11-06T14:40:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:42:00+09:00",
+          "spread": 0.08800736769787634,
+          "z_score": 1.0629577053355193,
+          "baseline_mean": 0.0848374253684013,
+          "baseline_std": 0.0029821904611665217,
+          "baseline_last_bar_end": "2026-11-06T14:41:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:43:00+09:00",
+          "spread": 0.08833515863555595,
+          "z_score": 1.137859263049378,
+          "baseline_mean": 0.08493892827178767,
+          "baseline_std": 0.002984754331275236,
+          "baseline_last_bar_end": "2026-11-06T14:42:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:44:00+09:00",
+          "spread": 0.08529044770354634,
+          "z_score": 0.0770116410060664,
+          "baseline_mean": 0.08506171307712446,
+          "baseline_std": 0.002970130533952171,
+          "baseline_last_bar_end": "2026-11-06T14:43:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:45:00+09:00",
+          "spread": 0.08453522902254758,
+          "z_score": -0.21313985359829726,
+          "baseline_mean": 0.08515158456086994,
+          "baseline_std": 0.0028917892544113198,
+          "baseline_last_bar_end": "2026-11-06T14:44:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:46:00+09:00",
+          "spread": 0.08591446450167808,
+          "z_score": 0.24310836544094536,
+          "baseline_mean": 0.08523371667905741,
+          "baseline_std": 0.0028001826320782825,
+          "baseline_last_bar_end": "2026-11-06T14:45:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:47:00+09:00",
+          "spread": 0.0842628393701096,
+          "z_score": -0.36480146576052636,
+          "baseline_mean": 0.08527988983009521,
+          "baseline_std": 0.0027879560677348063,
+          "baseline_last_bar_end": "2026-11-06T14:46:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:48:00+09:00",
+          "spread": 0.08441057613075392,
+          "z_score": -0.3262482561742311,
+          "baseline_mean": 0.08531235401329557,
+          "baseline_std": 0.002764084912257903,
+          "baseline_last_bar_end": "2026-11-06T14:47:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:49:00+09:00",
+          "spread": 0.08416320256446985,
+          "z_score": -0.44234625332033406,
+          "baseline_mean": 0.08536452897023455,
+          "baseline_std": 0.0027158055409022244,
+          "baseline_last_bar_end": "2026-11-06T14:48:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:50:00+09:00",
+          "spread": 0.08483993609137654,
+          "z_score": -0.23721575379544918,
+          "baseline_mean": 0.08545284899040392,
+          "baseline_std": 0.0025837782239197375,
+          "baseline_last_bar_end": "2026-11-06T14:49:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:51:00+09:00",
+          "spread": 0.0847568341635141,
+          "z_score": -0.3065460485186247,
+          "baseline_mean": 0.08552438219355575,
+          "baseline_std": 0.002503858828880069,
+          "baseline_last_bar_end": "2026-11-06T14:50:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:52:00+09:00",
+          "spread": 0.08421398707594129,
+          "z_score": -0.5321256471881071,
+          "baseline_mean": 0.08554155374172082,
+          "baseline_std": 0.0024948368356134403,
+          "baseline_last_bar_end": "2026-11-06T14:51:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:53:00+09:00",
+          "spread": 0.08374039159492082,
+          "z_score": -0.7063689671532944,
+          "baseline_mean": 0.0855048700548839,
+          "baseline_std": 0.002497955802155389,
+          "baseline_last_bar_end": "2026-11-06T14:52:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:54:00+09:00",
+          "spread": 0.08530891479862686,
+          "z_score": -0.05922584187140991,
+          "baseline_mean": 0.08545721526084989,
+          "baseline_std": 0.0025039823417793714,
+          "baseline_last_bar_end": "2026-11-06T14:53:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:55:00+09:00",
+          "spread": 0.08319292773357789,
+          "z_score": -0.9015726162733185,
+          "baseline_mean": 0.08545029010019468,
+          "baseline_std": 0.0025038053794797766,
+          "baseline_last_bar_end": "2026-11-06T14:54:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:56:00+09:00",
+          "spread": 0.08189679418230984,
+          "z_score": -1.3902009369691741,
+          "baseline_mean": 0.08537244730622368,
+          "baseline_std": 0.002500108460213835,
+          "baseline_last_bar_end": "2026-11-06T14:55:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:57:00+09:00",
+          "spread": 0.08368230575321228,
+          "z_score": -0.633482404781764,
+          "baseline_mean": 0.08528343476998877,
+          "baseline_std": 0.0025275035339427966,
+          "baseline_last_bar_end": "2026-11-06T14:56:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:58:00+09:00",
+          "spread": 0.08318562640334111,
+          "z_score": -0.8092186040449432,
+          "baseline_mean": 0.0851839128039338,
+          "baseline_std": 0.002469402446513332,
+          "baseline_last_bar_end": "2026-11-06T14:57:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T14:59:00+09:00",
+          "spread": 0.08271664769609052,
+          "z_score": -0.9933781647880562,
+          "baseline_mean": 0.08504843187072914,
+          "baseline_std": 0.0023473277924687566,
+          "baseline_last_bar_end": "2026-11-06T14:58:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:00:00+09:00",
+          "spread": 0.08321332704596192,
+          "z_score": -0.7489907073017947,
+          "baseline_mean": 0.0849504488292642,
+          "baseline_std": 0.002319283492261448,
+          "baseline_last_bar_end": "2026-11-06T14:59:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:01:00+09:00",
+          "spread": 0.07947803226573517,
+          "z_score": -2.3370637173466116,
+          "baseline_mean": 0.08488834780871943,
+          "baseline_std": 0.0023150055785072315,
+          "baseline_last_bar_end": "2026-11-06T15:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:02:00+09:00",
+          "spread": 0.0795334335509768,
+          "z_score": -2.1915636361180897,
+          "baseline_mean": 0.08474351163913722,
+          "baseline_std": 0.002377333700147084,
+          "baseline_last_bar_end": "2026-11-06T15:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:03:00+09:00",
+          "spread": 0.07749593164002036,
+          "z_score": -2.8961639959406313,
+          "baseline_mean": 0.08464668279111481,
+          "baseline_std": 0.0024690422093214355,
+          "baseline_last_bar_end": "2026-11-06T15:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:04:00+09:00",
+          "spread": 0.0733193587951641,
+          "z_score": -4.255865767102006,
+          "baseline_mean": 0.08450310996482636,
+          "baseline_std": 0.002627843964467361,
+          "baseline_last_bar_end": "2026-11-06T15:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:05:00+09:00",
+          "spread": 0.06932552468380977,
+          "z_score": -5.0414029297501175,
+          "baseline_mean": 0.08426104767708818,
+          "baseline_std": 0.002962572760280977,
+          "baseline_last_bar_end": "2026-11-06T15:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:06:00+09:00",
+          "spread": 0.06722338794007122,
+          "z_score": -4.772037142771193,
+          "baseline_mean": 0.08396016085305211,
+          "baseline_std": 0.0035072595648871223,
+          "baseline_last_bar_end": "2026-11-06T15:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:07:00+09:00",
+          "spread": 0.06892579758311144,
+          "z_score": -3.599290984521795,
+          "baseline_mean": 0.08361434455663631,
+          "baseline_std": 0.004080955676184764,
+          "baseline_last_bar_end": "2026-11-06T15:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:08:00+09:00",
+          "spread": 0.07134187494321921,
+          "z_score": -2.673803382134442,
+          "baseline_mean": 0.08331865787258468,
+          "baseline_std": 0.004479305774459993,
+          "baseline_last_bar_end": "2026-11-06T15:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:09:00+09:00",
+          "spread": 0.069981106559169,
+          "z_score": -2.7723713751805534,
+          "baseline_mean": 0.08307128629501083,
+          "baseline_std": 0.0047216544843272715,
+          "baseline_last_bar_end": "2026-11-06T15:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:10:00+09:00",
+          "spread": 0.07012422654604322,
+          "z_score": -2.537507103372316,
+          "baseline_mean": 0.08280077356699247,
+          "baseline_std": 0.004995669570383577,
+          "baseline_last_bar_end": "2026-11-06T15:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:11:00+09:00",
+          "spread": 0.06926475428563457,
+          "z_score": -2.5459848946457972,
+          "baseline_mean": 0.08249060845280835,
+          "baseline_std": 0.0051947889380599774,
+          "baseline_last_bar_end": "2026-11-06T15:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:12:00+09:00",
+          "spread": 0.06950020974791149,
+          "z_score": -2.3370397100170193,
+          "baseline_mean": 0.08219303031664087,
+          "baseline_std": 0.005431153144007528,
+          "baseline_last_bar_end": "2026-11-06T15:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:13:00+09:00",
+          "spread": 0.06994610458631137,
+          "z_score": -2.120282450763641,
+          "baseline_mean": 0.08191104006144062,
+          "baseline_std": 0.005643085651546076,
+          "baseline_last_bar_end": "2026-11-06T15:12:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:14:00+09:00",
+          "spread": 0.07000150587155299,
+          "z_score": -1.998301367019448,
+          "baseline_mean": 0.08165511491340598,
+          "baseline_std": 0.005831757528762964,
+          "baseline_last_bar_end": "2026-11-06T15:13:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:15:00+09:00",
+          "spread": 0.07180086776376585,
+          "z_score": -1.6060054743423253,
+          "baseline_mean": 0.08147280051671972,
+          "baseline_std": 0.006022353539557282,
+          "baseline_last_bar_end": "2026-11-06T15:14:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:16:00+09:00",
+          "spread": 0.07712583739924608,
+          "z_score": -0.6863415071362534,
+          "baseline_mean": 0.08134407831272521,
+          "baseline_std": 0.0061459796174642735,
+          "baseline_last_bar_end": "2026-11-06T15:15:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:17:00+09:00",
+          "spread": 0.07517605418992197,
+          "z_score": -0.9985369138422693,
+          "baseline_mean": 0.08132466278491852,
+          "baseline_std": 0.006157617720247643,
+          "baseline_last_bar_end": "2026-11-06T15:16:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:18:00+09:00",
+          "spread": 0.07688308060673212,
+          "z_score": -0.697931916597062,
+          "baseline_mean": 0.08121603608581017,
+          "baseline_std": 0.006208278165876753,
+          "baseline_last_bar_end": "2026-11-06T15:17:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:19:00+09:00",
+          "spread": 0.07505601807189846,
+          "z_score": -0.9723976029131187,
+          "baseline_mean": 0.08111218005293094,
+          "baseline_std": 0.006228071688874355,
+          "baseline_last_bar_end": "2026-11-06T15:18:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:20:00+09:00",
+          "spread": 0.07260493873893287,
+          "z_score": -1.3346906493312694,
+          "baseline_mean": 0.08097136475191852,
+          "baseline_std": 0.006268438321027833,
+          "baseline_last_bar_end": "2026-11-06T15:19:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:21:00+09:00",
+          "spread": 0.0749517644924886,
+          "z_score": -0.9205224415625862,
+          "baseline_mean": 0.08080256068800293,
+          "baseline_std": 0.00635595171974581,
+          "baseline_last_bar_end": "2026-11-06T15:20:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:22:00+09:00",
+          "spread": 0.07468399161382072,
+          "z_score": -0.9359074877569907,
+          "baseline_mean": 0.08066748415058145,
+          "baseline_std": 0.006393252126981963,
+          "baseline_last_bar_end": "2026-11-06T15:21:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:23:00+09:00",
+          "spread": 0.07562194902832167,
+          "z_score": -0.7638063432071642,
+          "baseline_mean": 0.08053676134461989,
+          "baseline_std": 0.0064346314481512346,
+          "baseline_last_bar_end": "2026-11-06T15:22:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:24:00+09:00",
+          "spread": 0.07634485029292973,
+          "z_score": -0.629830221391466,
+          "baseline_mean": 0.08041108478618374,
+          "baseline_std": 0.006456080313628953,
+          "baseline_last_bar_end": "2026-11-06T15:23:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:25:00+09:00",
+          "spread": 0.07449470388924517,
+          "z_score": -0.8959732252480902,
+          "baseline_mean": 0.08028097755005818,
+          "baseline_std": 0.00645808769476434,
+          "baseline_last_bar_end": "2026-11-06T15:24:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:27:00+09:00",
+          "spread": 0.07279691101997532,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:31:00+09:00",
+          "spread": 0.07353366260589352,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:32:00+09:00",
+          "spread": 0.07462859032857909,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:33:00+09:00",
+          "spread": 0.07143152586215501,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:34:00+09:00",
+          "spread": 0.0708655949057318,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-06T15:35:00+09:00",
+          "spread": 0.07253107035861069,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        }
+      ],
+      "excursions": [
+        {
+          "entry_time": "2026-11-06T11:13:00+09:00",
+          "entry_spread": 0.03421354163857362,
+          "entry_mean": 0.02434751547329241,
+          "entry_std": 0.0049077711995849675,
+          "entry_z": 2.0102864954494097,
+          "baseline_last_bar_end": "2026-11-06T11:12:00+09:00",
+          "target_spread": 0.02680140107308489,
+          "stop_spread": 0.041524714671839796,
+          "sign": 1,
+          "direction": "SHORT_SPREAD",
+          "max_favorable_bps": 44.85896687455131,
+          "max_adverse_bps": 41.053890210010145,
+          "outcome": "timeout",
+          "last_observed_time": "2026-11-06T11:43:00+09:00",
+          "last_spread": 0.03831893065957463,
+          "hold_seconds": 1800.0,
+          "spread_change_bps": -41.053890210010145,
+          "censored": false
+        },
+        {
+          "entry_time": "2026-11-06T13:14:00+09:00",
+          "entry_spread": 0.0663739015663663,
+          "entry_mean": 0.05969291593041467,
+          "entry_std": 0.002948682256973012,
+          "entry_z": 2.265752988526488,
+          "baseline_last_bar_end": "2026-11-06T13:13:00+09:00",
+          "target_spread": 0.06116725705890117,
+          "stop_spread": 0.07001330382982021,
+          "sign": 1,
+          "direction": "SHORT_SPREAD",
+          "max_favorable_bps": 67.70772164695835,
+          "max_adverse_bps": 0.6463483278192073,
+          "outcome": "target",
+          "last_observed_time": "2026-11-06T13:21:00+09:00",
+          "last_spread": 0.059603129401670465,
+          "hold_seconds": 420.0,
+          "spread_change_bps": 67.70772164695835,
+          "censored": false
+        },
+        {
+          "entry_time": "2026-11-06T13:33:00+09:00",
+          "entry_spread": 0.06747076150635534,
+          "entry_mean": 0.061037465783171325,
+          "entry_std": 0.0027064372244956147,
+          "entry_z": 2.3770348947897553,
+          "baseline_last_bar_end": "2026-11-06T13:32:00+09:00",
+          "target_spread": 0.06239068439541913,
+          "stop_spread": 0.07050999606890598,
+          "sign": 1,
+          "direction": "SHORT_SPREAD",
+          "max_favorable_bps": 0.0,
+          "max_adverse_bps": 44.470302799908126,
+          "outcome": "stop",
+          "last_observed_time": "2026-11-06T13:36:00+09:00",
+          "last_spread": 0.07191779178634615,
+          "hold_seconds": 180.0,
+          "spread_change_bps": -44.470302799908126,
+          "censored": false
+        }
+      ],
+      "orders_sent": 0,
+      "fills_generated": 0,
+      "analysis_status": "exploratory",
+      "summary": {
+        "total_excursions": 3,
+        "completed_excursions": 3,
+        "censored_excursions": 0,
+        "outcome_counts": {
+          "timeout": 1,
+          "target": 1,
+          "stop": 1
+        },
+        "target_rate_among_completed": 0.3333333333333333,
+        "target_fraction_of_all_started": 0.3333333333333333,
+        "median_target_seconds": 420.0,
+        "median_max_adverse_bps": 41.053890210010145,
+        "max_adverse_bps": 44.470302799908126,
+        "evaluated_bars": 292,
+        "gap_resets": 3
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "bars": 94,
+      "first_bar_end": "2026-11-09T09:01:00+09:00",
+      "last_bar_end": "2026-11-09T10:34:00+09:00",
+      "calibration": {
+        "ready": true,
+        "samples": 36,
+        "required_samples": 60,
+        "operational_sample_requirement_met": false,
+        "evaluation_day": "2026-11-09",
+        "calendar_continuity_verified": false,
+        "excluded_nonpositive_or_unpaired_intervals": 81,
+        "first_price_date": "2026-09-11",
+        "last_price_date": "2026-11-06",
+        "beta": 0.11625768634848518,
+        "intercept": -0.0015943678931458882,
+        "r_squared": 0.031945621076435934
+      },
+      "quality": {
+        "minute_semantics_verified": true,
+        "validation_scope": "minute_label_and_volume_matched_to_saved_websocket_samples",
+        "sources": [
+          {
+            "path": "D:\\Projects\\NH-Futures-Pioneer-1st\\week04\\Opportunity Engine\\results\\domestic_demo_history_check_20261109_110626_038246_86a9af\\warmup_report.json",
+            "sha256": "5728867e6abdc48ac29f916ad64ad171b776b4a5b39ebece11c8be9ba9f746c2"
+          },
+          {
+            "path": "D:\\Projects\\NH-Futures-Pioneer-1st\\week04\\Opportunity Engine\\results\\domestic_demo_history_check_20261109_110626_038246_86a9af\\warmup_history.jsonl",
+            "sha256": "f35a562a276dcc60a881456ee0a803a605540b05c798ce5f3351b842f0a35a7a"
+          }
+        ],
+        "historical_data_downloaded_after_evaluation_window": true
+      },
+      "operational_eligibility": {
+        "allowed": false,
+        "reasons": [
+          "insufficient_daily_beta_samples",
+          "weak_market_relationship",
+          "daily_calendar_not_fully_verified",
+          "intraday_quotes_and_fills_not_evaluated",
+          "contract_metadata_or_costs_unverified"
+        ]
+      },
+      "reference": {
+        "time": "2026-11-09T09:01:00+09:00",
+        "naver": 188000.0,
+        "index": 776.78
+      },
+      "observations": [
+        {
+          "timestamp": "2026-11-09T09:01:00+09:00",
+          "spread": 0.0,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:02:00+09:00",
+          "spread": 0.005873217084431099,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:03:00+09:00",
+          "spread": 0.0052913123596885,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:04:00+09:00",
+          "spread": 0.005300292329797015,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:05:00+09:00",
+          "spread": -0.003866187110899579,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:06:00+09:00",
+          "spread": -0.006421891927207878,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:07:00+09:00",
+          "spread": 0.0055457448460970215,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:08:00+09:00",
+          "spread": 0.002268345772835203,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:09:00+09:00",
+          "spread": 0.00791376695628219,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:10:00+09:00",
+          "spread": 0.008209209303707858,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:11:00+09:00",
+          "spread": 0.009364935449240582,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:12:00+09:00",
+          "spread": 0.00611357962014811,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:13:00+09:00",
+          "spread": 0.0052703590961019125,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:14:00+09:00",
+          "spread": 0.009985753377786823,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:15:00+09:00",
+          "spread": 0.012964716780253469,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:16:00+09:00",
+          "spread": 0.014843930515052076,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:17:00+09:00",
+          "spread": 0.011808093968564509,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:18:00+09:00",
+          "spread": 0.01379506734466558,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:19:00+09:00",
+          "spread": 0.015441698522798291,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:20:00+09:00",
+          "spread": 0.015669191098881215,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:21:00+09:00",
+          "spread": 0.014441625192480217,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:22:00+09:00",
+          "spread": 0.012541458194094999,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:23:00+09:00",
+          "spread": 0.011280069064473326,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:24:00+09:00",
+          "spread": 0.012444775180114564,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:25:00+09:00",
+          "spread": 0.01357056809195216,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:26:00+09:00",
+          "spread": 0.012803077318299784,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:27:00+09:00",
+          "spread": 0.012453755150223131,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:28:00+09:00",
+          "spread": 0.010532634888251326,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:29:00+09:00",
+          "spread": 0.008520818259038122,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:30:00+09:00",
+          "spread": 0.006231519222616319,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:31:00+09:00",
+          "spread": 0.0021917193562851324,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:32:00+09:00",
+          "spread": -0.0006525444945536729,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:33:00+09:00",
+          "spread": 0.0004343352134802542,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:34:00+09:00",
+          "spread": 0.0015691080954265873,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:35:00+09:00",
+          "spread": -0.0005645381257805666,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:36:00+09:00",
+          "spread": -0.0013649554564975756,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:37:00+09:00",
+          "spread": 0.000491208357500979,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:38:00+09:00",
+          "spread": 0.003521954923405576,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:39:00+09:00",
+          "spread": 0.0012335525531400094,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:40:00+09:00",
+          "spread": -0.00024934250582577433,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:41:00+09:00",
+          "spread": 0.0028613271248996244,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:42:00+09:00",
+          "spread": 0.0022575724704143978,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:43:00+09:00",
+          "spread": 0.0005750214118473266,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:44:00+09:00",
+          "spread": 0.0028882670352252215,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:45:00+09:00",
+          "spread": 0.003644681181555566,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:46:00+09:00",
+          "spread": 0.0059510434920384105,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:47:00+09:00",
+          "spread": 0.007549781496258913,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:48:00+09:00",
+          "spread": 0.008607624636753974,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:49:00+09:00",
+          "spread": 0.010629621227132947,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:50:00+09:00",
+          "spread": 0.009060816456607546,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:51:00+09:00",
+          "spread": 0.010061786453081858,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:52:00+09:00",
+          "spread": 0.007563851446950253,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:53:00+09:00",
+          "spread": 0.005226659236616462,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:54:00+09:00",
+          "spread": 0.006663757778883304,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:55:00+09:00",
+          "spread": 0.006915196941922322,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:56:00+09:00",
+          "spread": 0.007423165248583155,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:57:00+09:00",
+          "spread": 0.00817568940538798,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:58:00+09:00",
+          "spread": 0.007060973120872192,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T09:59:00+09:00",
+          "spread": 0.006905320305657544,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:00:00+09:00",
+          "spread": 0.010359325457720586,
+          "z_score": null,
+          "baseline_mean": null,
+          "baseline_std": null,
+          "baseline_last_bar_end": null,
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:01:00+09:00",
+          "spread": 0.009593931341281725,
+          "z_score": 0.582610863027968,
+          "baseline_mean": 0.006619723596579308,
+          "baseline_std": 0.005104964451305882,
+          "baseline_last_bar_end": "2026-11-09T10:00:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:02:00+09:00",
+          "spread": 0.007382458712467208,
+          "z_score": 0.11951567675556005,
+          "baseline_mean": 0.006779622452267336,
+          "baseline_std": 0.005043993194573339,
+          "baseline_last_bar_end": "2026-11-09T10:01:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:03:00+09:00",
+          "spread": 0.00808199971477705,
+          "z_score": 0.2532585409285697,
+          "baseline_mean": 0.0068047764794012715,
+          "baseline_std": 0.005043159573978642,
+          "baseline_last_bar_end": "2026-11-09T10:02:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:04:00+09:00",
+          "spread": 0.009441271849436581,
+          "z_score": 0.5136988257679214,
+          "baseline_mean": 0.006851287935319414,
+          "baseline_std": 0.005041833432742299,
+          "baseline_last_bar_end": "2026-11-09T10:03:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:05:00+09:00",
+          "spread": 0.007487225030400143,
+          "z_score": 0.11229310768503542,
+          "baseline_mean": 0.006920304260646741,
+          "baseline_std": 0.0050485802863656235,
+          "baseline_last_bar_end": "2026-11-09T10:04:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:06:00+09:00",
+          "spread": 0.009079976387881857,
+          "z_score": 0.406600640510662,
+          "baseline_mean": 0.007109527796335069,
+          "baseline_std": 0.004846152207414238,
+          "baseline_last_bar_end": "2026-11-09T10:05:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:07:00+09:00",
+          "spread": 0.012623781241030255,
+          "z_score": 1.1642517307796938,
+          "baseline_mean": 0.007367892268253231,
+          "baseline_std": 0.0045143922347937425,
+          "baseline_last_bar_end": "2026-11-09T10:06:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:08:00+09:00",
+          "spread": 0.011423155244954658,
+          "z_score": 0.8637760942386409,
+          "baseline_mean": 0.007485859541502118,
+          "baseline_std": 0.004558236480164451,
+          "baseline_last_bar_end": "2026-11-09T10:07:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:09:00+09:00",
+          "spread": 0.008862360448063487,
+          "z_score": 0.26995567800305487,
+          "baseline_mean": 0.007638439699370776,
+          "baseline_std": 0.004533784055762149,
+          "baseline_last_bar_end": "2026-11-09T10:08:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:10:00+09:00",
+          "spread": 0.008925220238823247,
+          "z_score": 0.2801708043913896,
+          "baseline_mean": 0.007654249590900464,
+          "baseline_std": 0.004536413601994296,
+          "baseline_last_bar_end": "2026-11-09T10:09:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:11:00+09:00",
+          "spread": 0.008970120089365926,
+          "z_score": 0.2872842334203675,
+          "baseline_mean": 0.007666183106485721,
+          "baseline_std": 0.004538839348598098,
+          "baseline_last_bar_end": "2026-11-09T10:10:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:12:00+09:00",
+          "spread": 0.008040989853759917,
+          "z_score": 0.08406852770686424,
+          "baseline_mean": 0.00765960285048781,
+          "baseline_std": 0.0045366204651751795,
+          "baseline_last_bar_end": "2026-11-09T10:11:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:13:00+09:00",
+          "spread": 0.0067026709826869734,
+          "z_score": -0.21822326312005844,
+          "baseline_mean": 0.00769172635438134,
+          "baseline_std": 0.004532309514362932,
+          "baseline_last_bar_end": "2026-11-09T10:12:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:14:00+09:00",
+          "spread": 0.006404235311892009,
+          "z_score": -0.2899255285861148,
+          "baseline_mean": 0.007715598219157758,
+          "baseline_std": 0.004523102583138837,
+          "baseline_last_bar_end": "2026-11-09T10:13:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:15:00+09:00",
+          "spread": 0.008185566041652758,
+          "z_score": 0.11727833248152099,
+          "baseline_mean": 0.0076559062513928446,
+          "baseline_std": 0.004516262970769722,
+          "baseline_last_bar_end": "2026-11-09T10:14:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:16:00+09:00",
+          "spread": 0.007654547814191847,
+          "z_score": 0.0175434187962861,
+          "baseline_mean": 0.007576253739082832,
+          "baseline_std": 0.004462874427052361,
+          "baseline_last_bar_end": "2026-11-09T10:15:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:17:00+09:00",
+          "spread": 0.007961963455095351,
+          "z_score": 0.11595425016259758,
+          "baseline_mean": 0.007456430694068495,
+          "baseline_std": 0.004359760511736043,
+          "baseline_last_bar_end": "2026-11-09T10:16:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:18:00+09:00",
+          "spread": 0.0089689200983087,
+          "z_score": 0.36471439803051053,
+          "baseline_mean": 0.0073923285188440095,
+          "baseline_std": 0.004322811460086089,
+          "baseline_last_bar_end": "2026-11-09T10:17:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:19:00+09:00",
+          "spread": 0.007415081944630876,
+          "z_score": 0.024303428592857824,
+          "baseline_mean": 0.007311892731404728,
+          "baseline_std": 0.0042458706117075385,
+          "baseline_last_bar_end": "2026-11-09T10:18:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:20:00+09:00",
+          "spread": 0.007770390759446591,
+          "z_score": 0.1441183522811125,
+          "baseline_mean": 0.007178115788435271,
+          "baseline_std": 0.004109642954119044,
+          "baseline_last_bar_end": "2026-11-09T10:19:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:21:00+09:00",
+          "spread": 0.007244462512568676,
+          "z_score": 0.050040024127320795,
+          "baseline_mean": 0.007046469116111361,
+          "baseline_std": 0.003956700659327124,
+          "baseline_last_bar_end": "2026-11-09T10:20:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:22:00+09:00",
+          "spread": 0.007388142034305279,
+          "z_score": 0.12034160899075351,
+          "baseline_mean": 0.006926516404779501,
+          "baseline_std": 0.003835960258444336,
+          "baseline_last_bar_end": "2026-11-09T10:21:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:23:00+09:00",
+          "spread": 0.008513934946142849,
+          "z_score": 0.4444200815988667,
+          "baseline_mean": 0.00684062780211634,
+          "baseline_std": 0.0037651474658987965,
+          "baseline_last_bar_end": "2026-11-09T10:22:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:24:00+09:00",
+          "spread": 0.006514988276563953,
+          "z_score": -0.07501124393763534,
+          "baseline_mean": 0.006794525566810832,
+          "baseline_std": 0.0037266051804085124,
+          "baseline_last_bar_end": "2026-11-09T10:23:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:25:00+09:00",
+          "spread": 0.0070289432299637964,
+          "z_score": 0.09124804711647988,
+          "baseline_mean": 0.006695695785084988,
+          "baseline_std": 0.0036521049535823114,
+          "baseline_last_bar_end": "2026-11-09T10:24:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:26:00+09:00",
+          "spread": 0.006984043379421118,
+          "z_score": 0.11227521466601194,
+          "baseline_mean": 0.0065866687040518485,
+          "baseline_std": 0.0035392911654753977,
+          "baseline_last_bar_end": "2026-11-09T10:25:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:27:00+09:00",
+          "spread": 0.00707084975713697,
+          "z_score": 0.16872163304619014,
+          "baseline_mean": 0.006489684805070538,
+          "baseline_std": 0.0034445194820235604,
+          "baseline_last_bar_end": "2026-11-09T10:26:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:28:00+09:00",
+          "spread": 0.0040020866535847455,
+          "z_score": -0.7146130619961729,
+          "baseline_mean": 0.006399969715185768,
+          "baseline_std": 0.0033554985055868802,
+          "baseline_last_bar_end": "2026-11-09T10:27:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:29:00+09:00",
+          "spread": 0.003586911371378827,
+          "z_score": -0.8133097969755564,
+          "baseline_mean": 0.006291127244607992,
+          "baseline_std": 0.0033249517997757986,
+          "baseline_last_bar_end": "2026-11-09T10:28:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:30:00+09:00",
+          "spread": 0.00010596630899016232,
+          "z_score": -1.8327767287646732,
+          "baseline_mean": 0.006208895463147004,
+          "baseline_std": 0.00332988140801544,
+          "baseline_last_bar_end": "2026-11-09T10:29:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:31:00+09:00",
+          "spread": 0.00012392624920724415,
+          "z_score": -1.748453634330489,
+          "baseline_mean": 0.006106802914586568,
+          "baseline_std": 0.0034218103059222744,
+          "baseline_last_bar_end": "2026-11-09T10:30:00+09:00",
+          "active_frozen_z": null,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:32:00+09:00",
+          "spread": -0.0010117432988951292,
+          "z_score": -2.040372625953517,
+          "baseline_mean": 0.00607233969613527,
+          "baseline_std": 0.0034719555168114596,
+          "baseline_last_bar_end": "2026-11-09T10:31:00+09:00",
+          "active_frozen_z": null,
+          "event": "start"
+        },
+        {
+          "timestamp": "2026-11-09T10:33:00+09:00",
+          "spread": 0.0006229145857595363,
+          "z_score": -1.5623942823124979,
+          "baseline_mean": 0.006066353049396246,
+          "baseline_std": 0.0034840363442574067,
+          "baseline_last_bar_end": "2026-11-09T10:32:00+09:00",
+          "active_frozen_z": -1.5695549911250946,
+          "event": null
+        },
+        {
+          "timestamp": "2026-11-09T10:34:00+09:00",
+          "spread": 0.0019133402829204925,
+          "z_score": -1.1946577893467982,
+          "baseline_mean": 0.006069496038934233,
+          "baseline_std": 0.003478950870346058,
+          "baseline_last_bar_end": "2026-11-09T10:33:00+09:00",
+          "active_frozen_z": -1.1978838418512567,
+          "event": null
+        }
+      ],
+      "excursions": [
+        {
+          "entry_time": "2026-11-09T10:32:00+09:00",
+          "entry_spread": -0.0010117432988951292,
+          "entry_mean": 0.00607233969613527,
+          "entry_std": 0.0034719555168114596,
+          "entry_z": -2.040372625953517,
+          "baseline_last_bar_end": "2026-11-09T10:31:00+09:00",
+          "target_spread": 0.00433636193772954,
+          "stop_spread": -0.006079504612704839,
+          "sign": -1,
+          "direction": "LONG_SPREAD",
+          "max_favorable_bps": 29.25083581815622,
+          "max_adverse_bps": 0.0,
+          "outcome": "censored_end",
+          "last_observed_time": "2026-11-09T10:34:00+09:00",
+          "last_spread": 0.0019133402829204925,
+          "hold_seconds": 120.0,
+          "spread_change_bps": 29.25083581815622,
+          "censored": true
+        }
+      ],
+      "orders_sent": 0,
+      "fills_generated": 0,
+      "analysis_status": "exploratory",
+      "summary": {
+        "total_excursions": 1,
+        "completed_excursions": 0,
+        "censored_excursions": 1,
+        "outcome_counts": {
+          "censored_end": 1
+        },
+        "target_rate_among_completed": null,
+        "target_fraction_of_all_started": 0.0,
+        "median_target_seconds": null,
+        "median_max_adverse_bps": 0.0,
+        "max_adverse_bps": 0.0,
+        "evaluated_bars": 34,
+        "gap_resets": 0
+      }
+    }
+  ]
+}

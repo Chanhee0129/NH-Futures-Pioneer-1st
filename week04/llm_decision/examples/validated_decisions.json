@@ -1,0 +1,155 @@
+{
+  "configured_model_follow_quant": {
+    "input_classification": "SYNTHETIC_TEST_ONLY",
+    "model_requested": "codex_cli:gpt-6-astra",
+    "decision": {
+      "action": "FOLLOW_QUANT",
+      "candidate_id": "mock_20261108T141345937264",
+      "contradicting_evidence_ids": [],
+      "contradiction": null,
+      "decision_id": "decision_0c7ecb2a68da473cbd1d19442cb37859",
+      "evidence_asof": "2026-11-12T01:00:00.001538Z",
+      "explanation": "수집은 COMPLETE이며 누락이나 신규 이벤트가 없어 NAVER 매도 방향을 반박할 검증된 기업 증거가 없다. 잔차 0.025, z=2.5, 5분·15분 변화 +0.002·+0.004는 확대를 나타내지만 단독으로 논지를 무효화하지 않는다. 베타는 1.1로 안정적이며, 11월 12일 10시 호가는 NAVER 200000/200100, 지수 400.00/400.02다. 이벤트 후 수익률이 없어 가격 반응과 선반영 여부는 확인되지 않는다. 예상 보유 600초, 최대 1200초 및 기존 손절 조건을 유지한다.",
+      "market_conflict": "NOT_ESTABLISHED",
+      "material_event_status": "NO_NEW_EVENT",
+      "reason_code": "NO_VERIFIED_CONTRADICTION",
+      "requires_quant_recheck": true,
+      "supporting_evidence_ids": [],
+      "thesis_status": "NOT_CONTRADICTED",
+      "valid_until": "2026-11-12T10:03:00.001538+09:00"
+    },
+    "guard_at_response": {
+      "allowed": false,
+      "expected_utility_status": "NOT_ESTIMATED",
+      "reasons": [
+        "STALE_MARKET",
+        "STALE_OR_FUTURE_QUOTE"
+      ],
+      "reward_risk": 1.4666666666666666,
+      "round_trip_cost_krw": 2800.0,
+      "stop_loss_krw": 15000.0,
+      "target_net_pnl_krw": 22000.0
+    },
+    "orders_sent": 0,
+    "disclaimer": "Synthetic fixture, not actual NAVER Q3 earnings or a verified trading opportunity."
+  },
+  "configured_model_veto": {
+    "input_classification": "SYNTHETIC_TEST_ONLY",
+    "model_requested": "codex_cli:gpt-6-astra",
+    "decision": {
+      "action": "VETO",
+      "candidate_id": "mock_20261108T142453116568",
+      "contradicting_evidence_ids": [
+        "ev_6fa74e7c52db451fd742c691c9dfe9a3"
+      ],
+      "contradiction": {
+        "citations": [
+          {
+            "evidence_id": "ev_6fa74e7c52db451fd742c691c9dfe9a3",
+            "quote": "SYNTHETIC TEST ONLY: NAVER has just officially raised recurring operating profit guidance by 50% after signing a binding major new contract. This is new firm-specific information relative to the pre-event spread baseline, effective immediately, not a real 2026 earnings fact."
+          }
+        ],
+        "direct_conflict": true,
+        "economic_mechanism": "합성 시나리오에서 구속력 있는 신규 대형 계약에 따른 경상 영업이익 가이던스 50% 상향은 NAVER의 이익 전망과 지수 대비 적정가치를 높여, 사건 전 기준으로 회귀를 기대하는 NAVER 매도 방향과 직접 충돌한다.",
+        "horizon_end": "2026-11-12T10:20:00+09:00",
+        "horizon_rationale": "09:59 발표된 즉시 유효한 경상 이익 전망 상향은 예상 보유 구간 10:00~10:10 및 최대 보유 한도 10:20과 겹친다. 기존 손절 및 최대 보유 조건은 변경하지 않는다.",
+        "horizon_start": "2026-11-12T10:00:00+09:00",
+        "market_evidence_ids": [
+          "ev_e10722ba5849155298878b8280cfcfdd"
+        ],
+        "material": true,
+        "naver_relative_value_effect": "UP",
+        "priced_in_assessment": "NOT_ESTABLISHED",
+        "reason_code": "MATERIAL_GUIDANCE_CHANGE"
+      },
+      "decision_id": "decision_cb89b037d220477da25228139975636a",
+      "evidence_asof": "2026-11-12T01:00:00.016981Z",
+      "explanation": "합성 자료에서 검증된 신규 경상 영업이익 가이던스 50% 상향은 보유기간 내 NAVER 매도 논리를 직접 훼손한다. 잔차 0.025·z 2.5, 5분/15분 변화 +0.002/+0.004와 안정적 베타 1.1을 검토했다. 10:00 매수/매도 호가는 NAVER 200000/200100, 지수 400.00/400.02다. 사건 후 수익률이 없어 가격 반응·선반영·시장 충돌은 확인되지 않으며, 잔차 확대 자체는 거부 근거가 아니다.",
+      "market_conflict": "NOT_ESTABLISHED",
+      "material_event_status": "REVIEWED",
+      "reason_code": "MATERIAL_GUIDANCE_CHANGE",
+      "requires_quant_recheck": true,
+      "supporting_evidence_ids": [
+        "ev_e10722ba5849155298878b8280cfcfdd"
+      ],
+      "thesis_status": "CONTRADICTED",
+      "valid_until": "2026-11-12T10:03:00+09:00"
+    },
+    "guard_at_response": {
+      "allowed": false,
+      "expected_utility_status": "NOT_ESTIMATED",
+      "reasons": [
+        "STALE_MARKET",
+        "STALE_OR_FUTURE_QUOTE"
+      ],
+      "reward_risk": 1.4666666666666666,
+      "round_trip_cost_krw": 2800.0,
+      "stop_loss_krw": 15000.0,
+      "target_net_pnl_krw": 22000.0
+    },
+    "orders_sent": 0,
+    "disclaimer": "Synthetic fixture, not actual NAVER Q3 earnings or a verified trading opportunity."
+  },
+  "mock_pending": {
+    "input_classification": "SYNTHETIC_TEST_ONLY",
+    "model_requested": "mock:deterministic-v1",
+    "decision": {
+      "action": "PENDING",
+      "candidate_id": "mock_20261108T142641986249",
+      "contradicting_evidence_ids": [],
+      "contradiction": null,
+      "decision_id": "decision_d9c019cbf7f245faa9dd1f3ca6472778",
+      "evidence_asof": "2026-11-12T01:00:00.013885Z",
+      "explanation": "Required event evidence must be collected and verified.",
+      "market_conflict": "NOT_ESTABLISHED",
+      "material_event_status": "UNAVAILABLE",
+      "reason_code": "MATERIAL_EVENT_UNAVAILABLE",
+      "requires_quant_recheck": true,
+      "supporting_evidence_ids": [],
+      "thesis_status": "UNREVIEWED",
+      "valid_until": "2026-11-12T10:03:00+09:00"
+    },
+    "guard_at_response": {
+      "allowed": true,
+      "expected_utility_status": "NOT_ESTIMATED",
+      "reasons": [],
+      "reward_risk": 1.4666666666666666,
+      "round_trip_cost_krw": 2800.0,
+      "stop_loss_krw": 15000.0,
+      "target_net_pnl_krw": 22000.0
+    },
+    "orders_sent": 0,
+    "disclaimer": "Synthetic fixture, not actual NAVER Q3 earnings or a verified trading opportunity."
+  },
+  "mock_follow_quant": {
+    "input_classification": "SYNTHETIC_TEST_ONLY",
+    "model_requested": "mock:deterministic-v1",
+    "decision": {
+      "action": "FOLLOW_QUANT",
+      "candidate_id": "mock_20261108T142330145234",
+      "contradicting_evidence_ids": [],
+      "contradiction": null,
+      "decision_id": "decision_a96637544c2b43b3a1a4537a3e25142e",
+      "evidence_asof": "2026-11-12T01:00:00.011005Z",
+      "explanation": "SYNTHETIC: future price is uncertain; no verified contradiction.",
+      "market_conflict": "NOT_ESTABLISHED",
+      "material_event_status": "REVIEWED",
+      "reason_code": "NO_VERIFIED_CONTRADICTION",
+      "requires_quant_recheck": true,
+      "supporting_evidence_ids": [],
+      "thesis_status": "NOT_CONTRADICTED",
+      "valid_until": "2026-11-12T10:03:00+09:00"
+    },
+    "guard_at_response": {
+      "allowed": true,
+      "expected_utility_status": "NOT_ESTIMATED",
+      "reasons": [],
+      "reward_risk": 1.4666666666666666,
+      "round_trip_cost_krw": 2800.0,
+      "stop_loss_krw": 15000.0,
+      "target_net_pnl_krw": 22000.0
+    },
+    "orders_sent": 0,
+    "disclaimer": "Synthetic fixture, not actual NAVER Q3 earnings or a verified trading opportunity."
+  }
+}

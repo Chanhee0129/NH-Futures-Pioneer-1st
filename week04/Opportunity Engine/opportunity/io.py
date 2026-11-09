@@ -71,7 +71,7 @@ class RunRecorder:
         if name == "observations":
             self.kinds.add(value["data_kind"])
 
-    def finish(self, *, error: str | None = None) -> dict:
+    def finish(self, *, error: str | None = None, execution: dict | None = None) -> dict:
         summary = {
             "mode": self.mode,
             "execution_mode": "none",
@@ -83,6 +83,8 @@ class RunRecorder:
             "error": error,
             "notice": "계산·후보·LLM 응답 검증 기록입니다. 모의계좌 주문·체결 또는 수익률 기록이 아닙니다.",
         }
+        if execution is not None:
+            summary.update(execution)
         if not self.closed:
             for stream in self.streams.values():
                 stream.close()

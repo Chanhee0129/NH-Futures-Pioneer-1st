@@ -1,0 +1,161 @@
+# 후보 승인부터 주문까지 통합 실행
+
+실행 흐름은 **시세 → 규칙 후보 → 모델 판단 → 승인 → 최신 시세·비용·계좌 재검사 → 두 종목 주문 → 체결 확인·청산**이다. 신규 진입에는 해당 후보에 대한 유효한 승인이 필요하다. 거절·대기·오류·만료 응답으로는 주문하지 않는다.
+
+## Claude로 시작
+
+**NH 국내 모의 인증과 Claude API 키·모델 설정을 같은 `week04/.env`에 작성**한다. 기존 NH 인증과 `Opportunity Engine/config.local.json`이 준비된 환경에서는 NH 값을 유지하고 빠진 Claude 설정만 추가한다. 아래 값은 예시이므로 기존 `.env` 전체를 덮어쓰지 않는다.
+
+```dotenv
+NH_ENV=DEMO
+NH_APP_KEY=발급받은_국내_모의_APP_KEY
+NH_APP_SECRET=발급받은_국내_모의_APP_SECRET
+
+WEEK04_LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=발급받은_CLAUDE_API_KEY
+ANTHROPIC_MODEL=claude-sonnet-5-5
+ANTHROPIC_EFFORT=low
+ANTHROPIC_MAX_OUTPUT_TOKENS=4096
+```
+
+이미 NH 값과 모델 기본값이 있다면 `ANTHROPIC_API_KEY`만 채우면 된다. `ANTHROPIC_MAX_OUTPUT_TOKENS`는 응답 출력 상한이며 매번 사용하는 토큰 수가 아니다. 실제 키는 공유하지 않으며 빈 설정 틀은 [.env.example](.env.example)을 참고한다.
+
+프로젝트 루트 PowerShell에서 실행한다.
+
+```powershell
+python -X utf8 week04/run.py --check-config
+python -X utf8 week04/run.py
+```
+
+`--check-config`는 키·시장 설정 파일의 **유무만** 확인하며 네트워크 호출은 0회다. 키의 인증 성공, 모델 사용 권한, NH 접속이나 뉴스 수집 성공을 확인하는 명령은 아니다.
+
+기본 실행은 1,800초 동안 **실제 시세·실제 Claude 판단·가상 주문**을 사용하는 `paper` 모드다. 모델 호출에는 API 비용이 발생할 수 있다. 후보가 없거나 사전 검사에서 차단되면 모델 호출·진입도 없다. 실행 시간을 바꾸려면 `--duration 120`처럼 지정한다. NH 계좌의 주문 가능 수량·잔고 대신 가상 계좌 값을 사용한다.
+
+실제 NH 국내 **모의계좌** 주문까지 연결하려면 다음 명령을 사용한다.
+
+```powershell
+python -X utf8 week04/run.py --demo-orders
+```
+
+이 모드는 유효한 실제 모델 승인과 최신 시세·위험·계좌 재검사를 모두 통과해야 주문한다. 가짜 모델이나 잘못된 모델 응답을 자동 승인으로 대체하지 않는다. 실제 Claude API 응답은 확인했으며, 실제 삼성전자 뉴스·장중 시세를 사용한 NH 모의계좌 종단 매매는 아직 검증하지 않았다.
+
+## 자동 준비와 범위
+
+별도의 증거·위험 JSON 파일은 필수가 아니다.
+
+| 항목 | 기본 동작과 범위 |
+| --- | --- |
+| 기업 자료 | 삼성전자 공식 한국어 뉴스룸 RSS의 최근 72시간 기사와 해당 원문을 수집한다. 시작 시 수집 후 60초마다 갱신하고, 후보 시점 이전 120초 이내에 수집한 스냅샷을 사용한다. |
+| 자료 범위 | **DART 공시·전체 언론·전체 기업 사건을 자동 수집하는 것은 아니다.** 자료 없음과 수집 실패를 구분하며, 수집 실패·필수 근거 미확보·오래된 자료는 승인 근거로 대체하지 않는다. |
+| 위험 정책 | 현재 시장 설정과 후보의 계약 수·현금 스프레드·목표·손절·호가·비용에서 생성한다. 임의의 추가 손실 한도나 최소 손익비를 만들지 않는다. 수수료는 추정치이며 계좌 실제 부과액 검증 완료로 표시하지 않는다. |
+| 선택적 추가 한도 | `.env`의 `WEEK04_MAX_POSITION_LOSS_KRW`와 `WEEK04_MIN_REWARD_RISK`로 지정한다. 미입력 시 기존 퀀트 조건을 유지한다. 지정한 한도는 승인 직전과 각 진입 주문 직전에 최신 호가로 재검사한다. |
+| 일봉 베타 | 날짜가 지난 동일 계약의 베타는 실행 전 NH 일봉 재조회로 갱신한다. 원본 설정은 수정하지 않고 실행 폴더의 `runtime_config.json`과 갱신 보고서에 기록한다. 조회·검증 실패 시 중단한다. |
+| 월물 | 현재 2026년 11월물은 **11월 12일 만기 당일부터 차단**한다. 다음 월물로 자동 전환하지 않는다. |
+
+외부에서 수집·검증한 자료나 기존 수동 위험 정책을 쓰려면 `--llm-evidence 경로`·`--llm-risk-config 경로`를 지정한다. 외부 파일 경로는 기존 스키마·출처·시각·검증 요건을 그대로 적용한다. 뉴스 자동 수집과 사건에 대한 LLM 분석은 별개다. 현재는 자료만 미리 수집하며, 사건 분석 모델을 후보 생성 전에 실행하지 않는다.
+
+## 외부 접속 없는 전체 흐름 확인
+
+프로젝트 루트 PowerShell에서 실행한다. 실제 모델이나 NH 서버에 접속하지 않는다.
+
+```powershell
+python -X utf8 "week04/Opportunity Engine/run.py" run --mode rehearsal
+```
+
+같은 실행 코드에서 합성 시세로 후보를 만들고, 고정 승인 응답을 받아 최신 조건과 가상 계좌를 확인한 뒤 진입 2건·청산 2건을 수행한다. `success: true`, `execution.phase: CLOSED`, `execution.flat_verified: true`, `simulated_orders: 4`를 확인한다. `orders_sent: 0`, `llm_calls: 0`은 실제 외부 호출이 없다는 뜻이다. 가상 손익은 전략 성과가 아니다.
+
+거절·대기 경로도 같은 명령으로 확인한다.
+
+```powershell
+python -X utf8 "week04/Opportunity Engine/run.py" run --mode rehearsal --mock-decision REJECT
+python -X utf8 "week04/Opportunity Engine/run.py" run --mode rehearsal --mock-decision WAIT
+```
+
+이 두 경우 `simulated_orders: 0`이어야 한다.
+
+## 실제 시세와 가상 모델·주문
+
+DNS가 정상인 일반 PowerShell에서 실행한다. NH 시세 인증·조회는 수행하지만 계좌 주문과 외부 모델 호출은 없다.
+
+```powershell
+python -X utf8 "week04/Opportunity Engine/run.py" run --mode paper --llm-provider mock --config "week04/Opportunity Engine/config.local.json" --warmup --duration 120
+```
+
+가짜 모델은 후보마다 고정 승인 응답을 돌려준다. 실제 LLM 판단이 아니며, 신호가 생성되지 않으면 판단·가상 주문도 없다. 15:00 이후 신규 진입은 기존 규칙에 따라 차단한다. 날짜가 지난 일봉 베타는 실행 전 자동 갱신한다. `paper`의 주문 가능 수량·잔고는 가상 계좌 값이며 NH 계좌 조회 결과가 아니다.
+
+## 기존 통합 명령
+
+기존 `Opportunity Engine/run.py run` 명령도 계속 지원한다. 아래 명령은 `week04/run.py --demo-orders`와 같은 실행 경로를 사용한다. 증거·위험 파일 옵션을 생략하면 위 자동 준비를 적용한다.
+
+```powershell
+python -X utf8 "week04/Opportunity Engine/run.py" run --mode demo --llm-provider configured --demo-orders --config "week04/Opportunity Engine/config.local.json" --env-file "week04/.env" --warmup --duration 1800
+```
+
+이 명령은 후보가 생기면 설정된 실제 모델을 호출하고, 승인 및 재검사 통과 시 **NH 국내 모의계좌에 주문한다**. 가짜 모델은 이 모드에서 허용되지 않는다. 모델 설정이나 응답이 잘못되어도 자동 승인으로 대체하지 않는다. 실제 모델로 주문 없이 먼저 확인하려면 `--mode paper`를 사용하고 `--demo-orders`를 제거한다.
+
+한 실행에서 진입 시도는 최대 한 페어다. 실행 시간 종료·Ctrl+C·시세 단절 시 신규 진입과 늦은 승인을 차단하고 확인된 포지션의 청산을 시도한다. 통합 거래 실행은 시세 단절 후 자동으로 신규 거래를 재개하지 않는다. 결과가 불명확하면 `recovery_required: true`로 남기며, 공유 거래 기록 `Opportunity Engine/results/domestic_demo_execution_state.jsonl`을 지워 우회하지 않는다.
+
+## 모델 교체 규격
+
+`opportunity/decision_providers.py`의 제공자 연결부가 아래 인터페이스를 따른다.
+
+```python
+provider.review(request: dict) -> dict
+provider.synthetic: bool
+provider.model_version: str
+provider.llm_calls: int  # 선택. 미측정 제공자는 요약에서 null
+provider.close()
+```
+
+| 입력 필드 | 의미 |
+| --- | --- |
+| `schema_version` | 정수 `1` |
+| `candidate_id`, `candidate_fingerprint` | 후보 ID와 원본 내용의 SHA-256 식별값 |
+| `candidate` | 방향·계약 수·베타·Z점수·위험 계획·생성 시세를 포함한 원 후보 |
+| `history` | 후보 시점까지의 시세 기록 |
+| `requested_at`, `expires_at` | 요청 시각·후보 만료 시각 |
+
+| 출력 필드 | 의미 |
+| --- | --- |
+| `schema_version` | 정수 `1` |
+| `candidate_id`, `candidate_fingerprint` | 요청과 같아야 함 |
+| `decision_id` | 중복 처리 방지용 판단 ID |
+| `decision` | `ENTER` 승인 / `REJECT` 거절 / `WAIT` 대기 |
+| `reason` | 판단 이유 |
+| `valid_until` | 승인 유효기간. 원 후보의 만료 시각을 연장할 수 없음 |
+| `model_version` | 설정된 제공자와 일치하는 모델 식별자 |
+| `evidence` | `source`, `published_at`, `collected_at`를 가진 근거 목록. 승인에는 근거 필수 |
+
+응답은 주문 수량·방향·손절 조건을 변경하지 않는다. 후보 ID·내용·모델·유효기간·근거 시각이 맞지 않으면 차단한다. 가상 응답 여부는 모델 출력이 아닌 제공자 설정에서 결정한다. 제공자 내부 구현을 교체해도 이 규격과 실행 경로는 유지할 수 있지만, 모델별 지연·응답 형식·판단 품질은 별도로 검증해야 한다.
+
+친구의 검토 코드는 `ConfiguredDecisionProvider`에서 재사용한다. 후보가 생긴 뒤 사건 분석(Stage A)과 거래 후보 검토(Stage B)를 순서대로 실행하고, 승인·거절 정책을 공통 응답 형식으로 변환한다. 두 단계를 모두 실행하면 모델 호출은 2회, 사건 분석 캐시를 사용하면 1회, 사전 차단이면 0회다. 청산 판단에는 모델을 호출하지 않는다.
+
+별도 판단 작업자가 호출하므로 모델 대기 중에도 웹소켓 수신이 계속된다. 두 단계 검토와 응답 처리는 **후보 생성부터 30초의 유효시간을 공유**하고, 각 모델 호출에는 남은 시간을 전달한다. 호가의 5초 신선도 기준은 별도로 적용하고, 승인·주문 시점의 최신 호가를 다시 확인한다. 지연·오류·만료 시 진입하지 않는다. `llm_calls`는 모델 호출 시도 수이고 `decision_flow.provider_calls`는 후보 검토 요청 수다.
+
+## 결과 기록
+
+모델 API 전송·자료 수집 코드는 `week04/llm_decision/`, 공용 위험 검토 지원 코드는 `week04/riskcollector/`에 있다. 기존 루트의 LLM 실행 기록은 `week04/data/`로 옮겼다. `data/`는 실행·감사 기록이며 실행 코드나 인증 설정 위치가 아니다. 엔진의 실행별 결과는 계속 `week04/Opportunity Engine/results/`에 저장한다.
+
+실행별 결과 폴더의 `candidates.jsonl` → `llm_decisions.jsonl` → `reviewed_candidates.jsonl` → `execution.jsonl`(가상) 또는 공유 거래 기록(모의계좌)에서 같은 후보 ID를 추적한다. `summary.json`에는 모드, 승인 필수 여부, 실제·가상 주문 수, 모델 호출 수, 종료·복구 상태가 남는다. `llm_usage`의 토큰 수·`estimated_cost_usd`는 사용량과 추정 비용이며 실제 청구액 확정값이 아니다. `llm_context`에는 자료 수집 범위·상태와 위험 정책의 출처가 남는다.
+
+## 테스트 데이터와 개인정보
+
+`week04/tests/`와 `week04/Opportunity Engine/tests/`에 등장하는 계좌번호·연락처(전화번호·이메일) 형태의 값은 **개인정보 마스킹과 정보 유출 방지 동작을 검사하기 위해 만든 가짜 테스트 데이터**다. 실제 계좌번호나 개인 연락처를 사용한 값이 아니다. 주민등록번호·API 키 형태의 테스트 값도 같은 목적으로 만든 가짜 데이터다.
+
+실제 NH·Claude API 키와 토큰은 `week04/.env`에 입력하며, 해당 파일은 Git 추적에서 제외한다. 실제 인증정보는 테스트 코드나 공유 문서에 작성하지 않는다.
+
+## 확인한 범위
+
+오프라인 통합 리허설에서 후보 승인·가상 진입·가상 청산을 확인했다. 기존 합성 실행 기록은 `Opportunity Engine/results/approved_pipeline_final_20261109/summary.json`에 있다.
+
+2026-11-09에는 **합성 NAVER 자료를 입력해 Sonnet 5.5 실제 API 응답 2회**를 확인했다.
+
+| 항목 | 결과 |
+| --- | --- |
+| 응답 시간 | 사건 분석 6.65초 + 후보 검토 7.05초 = 13.70초 |
+| 토큰 | 입력 8,923개·출력 1,122개 |
+| 토큰 기준 추정 비용 | 0.029066달러. 확정 청구액은 아님 |
+| 모델 판단 | `FOLLOW_QUANT` |
+| 적용·주문 | 오래된 호가 검사에서 차단되어 승인 적용 0건·주문 0건 |
+
+실제 모델 API 연결·응답은 확인했지만, 합성 NAVER 입력의 판단을 삼성전자 실시간 판단 성능으로 해석하지 않는다. **실제 삼성전자 뉴스와 장중 시세를 사용한 주문·체결·청산의 전체 검증은 남아 있다.**

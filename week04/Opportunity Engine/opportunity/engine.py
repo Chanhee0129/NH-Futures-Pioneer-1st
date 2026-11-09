@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, time
 import hashlib
 import json
 
-from .models import EngineConfig, PairSnapshot, parse_time
+from .models import EngineConfig, MarketLeg, PairSnapshot, parse_time
 from .statistics import beta_fit, describe, spread_value
 from .sizing import choose_quantities
 
@@ -35,7 +35,61 @@ class OpportunityEngine:
     @staticmethod
     def _provenance(row):
         # 같은 제공자의 실제 과거 자료로 준비한 뒤 실시간 자료를 이어 받을 수 있다.
-        return ("synthetic" if row.data_kind == "synthetic" else "market", row.source)
+        source = row.source
+        if source in {"NH_DOMESTIC_DEMO_REST", "NH_DOMESTIC_DEMO_WS"}:
+            source = "NH_DOMESTIC_DEMO"
+        return ("synthetic" if row.data_kind == "synthetic" else "market", source)
+
+    def seed_history(self, rows: list[PairSnapshot], now: datetime) -> dict:
+        """새 엔진에 검증된 과거 봉만 적재한다. 과거 후보·호가·LLM 상태는 만들지 않는다.
+
+        현재 시각을 과거로 바꾸어 update()를 호출하지 않는다. 전체 입력 검증이
+        끝난 뒤 한 번에 반영하며, 베타는 다음 실시간 완료 봉에서 과거 자료로 추정한다.
+        """
+        now = parse_time(now)
+        if self.history or self.last_seen is not None or self.model is not None or self.position_active:
+            raise ValueError("과거 초기 자료는 아직 시작하지 않은 엔진에만 넣을 수 있습니다.")
+        if self.latest is not None or self.pending_candidate is not None:
+            raise ValueError("과거 초기 자료를 기존 시세·후보 상태와 섞을 수 없습니다.")
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 10000:
+            raise ValueError("과거 초기 자료는 1~10000개의 분봉 목록이어야 합니다.")
+        checked, provenance, previous = [], None, None
+        for row in rows:
+            if not isinstance(row, PairSnapshot) or row.data_kind not in {"recorded_market", "synthetic"}:
+                raise ValueError("과거 초기 자료의 유형이 올바르지 않습니다.")
+            stamp = row.naver.bar_end
+            if (row.naver.symbol, row.index.symbol) != (self.config.naver.symbol, self.config.index.symbol):
+                raise ValueError("과거 초기 자료의 종목이 설정과 다릅니다.")
+            if stamp != row.index.bar_end or stamp.second or stamp.microsecond:
+                raise ValueError("두 종목의 과거 분봉 종료 시각이 일치해야 합니다.")
+            if stamp.weekday() >= 5 or not time(9, 1) <= stamp.time() <= time(15, 45):
+                raise ValueError("과거 초기 자료는 국내 주간의 완료 분봉이어야 합니다.")
+            if stamp > now - timedelta(seconds=2) or row.observed_at < stamp or row.observed_at > now:
+                raise ValueError("미완성·미래 자료는 과거 초기 자료에 넣을 수 없습니다.")
+            if stamp.date() < (now - timedelta(days=7)).date():
+                raise ValueError("과거 초기 자료의 조회 범위는 최근 7일로 제한합니다.")
+            if min(row.naver.volume, row.index.volume) <= 0:
+                raise ValueError("과거 초기 자료에는 두 종목 모두 거래량이 필요합니다.")
+            if previous is not None and stamp <= previous:
+                raise ValueError("과거 초기 자료는 중복 없이 시간순이어야 합니다.")
+            current = self._provenance(row)
+            if provenance is not None and current != provenance:
+                raise ValueError("서로 다른 출처의 과거 초기 자료를 섞을 수 없습니다.")
+            provenance, previous = current, stamp
+            # 파일에 호가가 있더라도 과거 호가를 현재 주문 검증에 사용하지 않는다.
+            legs = [MarketLeg(leg.symbol, leg.bar_end, leg.close, leg.volume)
+                    for leg in (row.naver, row.index)]
+            checked.append(PairSnapshot(row.observed_at, row.data_kind, row.source, *legs))
+        limit = max(self.config.beta_window * 8 + 1, self.config.baseline_window + 1)
+        checked = checked[-limit:]
+        self.history = checked
+        self.data_identity = provenance
+        self.last_seen = now
+        fit = self._fit_beta(now)
+        return self._event("history_seeded", "historical_bars_loaded", bars=len(checked),
+                           first_bar_end=checked[0].naver.bar_end.isoformat(),
+                           last_bar_end=checked[-1].naver.bar_end.isoformat(),
+                           calibration=fit, observed_at=now.isoformat())
 
     def _bar_problem(self, row: PairSnapshot):
         cfg = self.config
@@ -73,8 +127,8 @@ class OpportunityEngine:
             if age > self.config.max_quote_age_seconds:
                 return "stale_quote"
             times.append(leg.quote_time)
-            if instrument.tick_size:
-                if any(abs(p / instrument.tick_size - round(p / instrument.tick_size)) > 1e-6
+            if instrument.tick_size or instrument.tick_rule:
+                if any(abs(p / instrument.tick_at(p) - round(p / instrument.tick_at(p))) > 1e-6
                        for p in (leg.bid, leg.ask)):
                     return "invalid_tick_price"
         if abs((times[0] - times[1]).total_seconds()) > self.config.max_quote_skew_seconds:
@@ -101,11 +155,22 @@ class OpportunityEngine:
             return old_id
         return None
 
+    def _fit_beta(self, now: datetime):
+        cfg = self.config
+        if cfg.beta_calibration is not None:
+            from .calibration import validate_daily_calibration
+            try:
+                return validate_daily_calibration(cfg.beta_calibration, cfg, now)
+            except (ValueError, TypeError, KeyError, OverflowError):
+                return {"ready": False, "reason": "invalid_daily_calibration", "source": "daily_returns"}
+        return {**beta_fit(self.history, cfg.beta_window, cfg.bar_seconds),
+                "source": "intraday_returns", "return_frequency": "1min"}
+
     def _prepare_model(self, now: datetime):
         cfg = self.config
         if self.model is not None:
             return None
-        fit = beta_fit(self.history, cfg.beta_window, cfg.bar_seconds)
+        fit = self._fit_beta(now)
         if not fit["ready"]:
             return self._event("warming_up", fit["reason"], calibration=fit)
         if fit["beta"] <= 0:
@@ -114,8 +179,10 @@ class OpportunityEngine:
             return self._event("blocked", "weak_market_relationship", calibration=fit)
         if len(self.history) < cfg.baseline_window:
             return self._event("warming_up", "insufficient_baseline_samples")
-        reference = self.history[-max(cfg.baseline_window, cfg.beta_window + 1)]
+        reference_count = cfg.baseline_window if cfg.beta_calibration is not None else max(cfg.baseline_window, cfg.beta_window + 1)
+        reference = self.history[-reference_count]
         model = {**fit, "fitted_at": now.isoformat(), "session_day": now.date().isoformat(),
+                 "beta_source": fit.get("source", "intraday_returns"),
                  "reference_time": reference.naver.bar_end.isoformat(),
                  "reference_naver": reference.naver.close, "reference_index": reference.index.close,
                  "data_kind": self.history[-1].data_kind, "source": self.data_identity[1]}
@@ -176,6 +243,8 @@ class OpportunityEngine:
                               self.model["reference_naver"], self.model["reference_index"])
         z = (spread - baseline["mean"]) / baseline["std"]
         metrics = {"beta": self.model["beta"], "r_squared": self.model["r_squared"],
+                   "beta_source": self.model.get("beta_source"),
+                   "beta_return_frequency": self.model.get("return_frequency"),
                    "spread": spread, "z_score": z, "baseline": baseline,
                    "model_id": self.model["model_id"], "return_unit": "decimal"}
         if abs(z) <= cfg.rearm_z and not self.pending_candidate and not self.position_active:
@@ -217,6 +286,12 @@ class OpportunityEngine:
                   "target_cash_spread": coefficient * (actual["mean"] + sign * cfg.exit_z * actual["std"] + offset),
                   "stop_cash_spread": coefficient * (actual["mean"] + sign * cfg.stop_z * actual["std"] + offset)}
         candidate = {"schema_version": "1.0", "created_at": now.isoformat(),
+                     "pair_context": {"strategy": "single_stock_vs_market",
+                                      "stock_name": cfg.stock.underlying_name or cfg.stock.name,
+                                      "stock_symbol": cfg.stock.symbol,
+                                      "index_name": cfg.index.name, "index_symbol": cfg.index.symbol,
+                                      "legacy_stock_field": "naver",
+                                      "legacy_field_is_not_company_identity": True},
                      "expires_at": min(now + timedelta(seconds=cfg.candidate_ttl_seconds),
                          datetime.combine(now.date(), time.fromisoformat(cfg.entry_cutoff), now.tzinfo)).isoformat(),
                      "data_kind": row.data_kind, "source": row.source, "execution_mode": "none",
@@ -275,8 +350,14 @@ class OpportunityEngine:
         expected_gross = (cash_spread - frozen["target_cash_spread"]) * (1 if high else -1)
         # 진입·청산 각각 양쪽 호가 간격의 절반 + 각 체결의 슬리피지·수수료.
         spread_cost = an * (a.ask - a.bid) + bi * (b.ask - b.bid)
-        slippage = 2 * cfg.slippage_ticks * (an * cfg.naver.tick_size + bi * cfg.index.tick_size)
-        fees = 2 * (na * cfg.naver.fee_per_contract + ni * cfg.index.fee_per_contract)
+        stock_tick = max(cfg.stock.tick_at(a.bid), cfg.stock.tick_at(a.ask))
+        index_tick = max(cfg.index.tick_at(b.bid), cfg.index.tick_at(b.ask))
+        slippage = 2 * cfg.slippage_ticks * (an * stock_tick + bi * index_tick)
+        stock_fee, index_fee = cfg.stock.fee_at(a.ask), cfg.index.fee_at(b.ask)
+        if stock_fee is None or index_fee is None:
+            return {"ready": False, "reason": "unverified_instrument_metadata"}
+        # 청산 가격은 아직 모르므로 현재 높은 쪽 호가로 왕복 비용을 추정한다.
+        fees = 2 * (na * stock_fee + ni * index_fee)
         cost = spread_cost + slippage + fees
         result = {"ready": True, "z_score": z, "spread": residual,
                   "cash_spread": cash_spread, "gross_notional": gross_notional,
@@ -284,6 +365,8 @@ class OpportunityEngine:
                   "gross_profit_if_target_reached": expected_gross,
                   "net_profit_if_target_reached": expected_gross - cost,
                   "profit_is_conditional_not_prediction": True,
+                  "fees_estimated": True,
+                  "fee_sources": [cfg.stock.fee_source, cfg.index.fee_source],
                   "checked_at": now.isoformat()}
         if expected_gross <= cost * cfg.cost_buffer:
             result.update(ready=False, reason="cost_exceeds_opportunity")

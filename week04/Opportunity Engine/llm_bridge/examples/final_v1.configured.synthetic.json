@@ -1,0 +1,270 @@
+{
+  "notice": "Actual configured LLM on explicitly synthetic market inputs. No company earnings were fabricated. Not live validation or orders.",
+  "summary": {
+    "mode": "MOCK",
+    "input_kind": "synthetic",
+    "provider": "codex_cli:gpt-6-astra",
+    "candidates": 1,
+    "actions": [
+      "FOLLOW_QUANT"
+    ],
+    "native_statuses": [
+      "llm_not_applied"
+    ],
+    "native_reviewed": 0,
+    "execution_allowed": false,
+    "orders_sent": 0,
+    "orders_and_exits": "NOT_VERIFIED"
+  },
+  "review": {
+    "candidate_id": "d979e7ff129c13e61a6e",
+    "candidate_fingerprint": "3322f9a26aaf90dff4b6cdc52ad65575ff9c5b09c18a0415aef2e8790ffcb1e2",
+    "status": "EVALUATED",
+    "decision": {
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "decision_id": "decision_f6337983599042799baa86899eb41875",
+      "evidence_asof": "2026-11-09T01:23:01Z",
+      "valid_until": "2026-11-09T10:23:31+09:00",
+      "action": "FOLLOW_QUANT",
+      "reason_code": "NO_VERIFIED_STRONG_CONTRADICTION",
+      "explanation": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+      "evidence_ids": [
+        "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6"
+      ],
+      "requires_quant_recheck": true
+    },
+    "model_version": "codex_cli:gpt-6-astra",
+    "prompt_version": "final-v1.0",
+    "mode": "MOCK",
+    "cache_hit": false,
+    "execution_allowed": false,
+    "orders_sent": 0,
+    "guard": {
+      "allowed": true,
+      "reasons": [],
+      "round_trip_cost_krw": 27000.000000001022,
+      "target_net_pnl_krw": 23192.48941865275,
+      "stop_loss_krw": 43752.574069433,
+      "reward_risk": 0.5300828559674571,
+      "expected_utility_status": "NOT_ESTIMATED"
+    },
+    "market_card": {
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "as_of": "2026-11-09T01:23:01Z",
+      "source_snapshot_id": "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6",
+      "model_id": "de18e5420ca28239129b",
+      "signal": {
+        "basis": "MODEL_BETA_CLOSE",
+        "beta": 1.1841664387940039,
+        "reference_naver": 251000.0,
+        "reference_index": 300.9,
+        "mean": -5.3412707251938556e-05,
+        "std": 0.0017826487213532815,
+        "residual": 0.004806071417537187,
+        "z_score": 2.72599086212571,
+        "residual_change_5m": 0.005101445223687249,
+        "residual_change_15m": 0.0031531970263991697,
+        "z_5m_change": 2.861722089484087,
+        "z_15m_change": 1.768826908312844,
+        "historical_price_basis": "COMPLETED_CLOSE"
+      },
+      "execution": {
+        "basis": "EFFECTIVE_BETA_MIDQUOTE",
+        "beta": 1.198804780876494,
+        "reference_naver": 251000.0,
+        "reference_index": 300.9,
+        "mean": -2.7888446215228322e-05,
+        "std": 0.001778089335672927,
+        "residual": 0.004860557768924323,
+        "z_score": 2.7492691829735842,
+        "residual_change_5m": 0.005179282868526015,
+        "residual_change_15m": 0.003187250996016132,
+        "z_5m_change": 2.9128361351798384,
+        "z_15m_change": 1.7925145447261235,
+        "historical_price_basis": "SNAPSHOT_MIDQUOTE"
+      },
+      "signed_entry_z": 2.7492691829735842,
+      "z_definition": "DIRECTION_SIGNED_EFFECTIVE_BETA_MIDQUOTE",
+      "recent_shape": "WIDENING",
+      "beta_status": "UNKNOWN",
+      "regime_status": "UNKNOWN",
+      "historical_reversion": {
+        "horizon_seconds": 1800,
+        "n_independent_episodes": 0,
+        "target_first_count": null,
+        "stop_first_count": null,
+        "time_exit_count": null,
+        "ambiguous_count": null,
+        "target_first_rate": null,
+        "stop_first_rate": null,
+        "median_time_to_target_seconds": null,
+        "half_life_seconds": null,
+        "quality": "UNESTIMABLE",
+        "reason": "No validated independent multi-session episode ledger supplied."
+      },
+      "quote_status": "VALID",
+      "quote_ages_seconds": {
+        "naver": 0.0,
+        "index": 0.0
+      },
+      "quote_skew_seconds": 0.0,
+      "remaining_intraday_seconds": 18419.0,
+      "holding_horizon_seconds": 1800,
+      "computed_from": [
+        "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6"
+      ],
+      "unknowns": [
+        "Beta/regime thresholds have not been validated.",
+        "Independent episode outcomes, reversion probability and half-life are UNKNOWN."
+      ]
+    },
+    "evidence_packet": {
+      "as_of": "2026-11-09T01:23:01Z",
+      "knowledge_cutoff": "2026-11-09T10:01:01+09:00",
+      "documents": [
+        {
+          "evidence_id": "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6",
+          "event_id": "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6",
+          "source": "deterministic_fixture_v1",
+          "url": "market:deterministic_fixture_v1:mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6",
+          "document_type": "MARKET",
+          "published_at": "2026-11-09T01:23:01Z",
+          "first_seen_at": "2026-11-09T01:23:01Z",
+          "collected_at": "2026-11-09T01:23:01Z",
+          "content_hash": "97bcdb3d1c42d7efa0ca1b24288394c1cd99e639b92a1a047854bfeb22a02a55",
+          "version": 1,
+          "excerpt_range": [
+            0,
+            533
+          ],
+          "asset": "NAVER_INDEX_PAIR",
+          "novelty": "UNKNOWN",
+          "material_status": "REVIEWED",
+          "verified": true,
+          "synthetic": true,
+          "text": "{\"data_kind\": \"synthetic\", \"index\": {\"ask\": 299.8, \"ask_qty\": 50, \"bar_end\": \"2026-11-09T10:23:00+09:00\", \"bid\": 299.76, \"bid_qty\": 50, \"close\": 299.78, \"quote_time\": \"2026-11-09T10:23:01+09:00\", \"symbol\": \"SYN_MINI_K200\", \"volume\": 115}, \"naver\": {\"ask\": 251200.0, \"ask_qty\": 50, \"bar_end\": \"2026-11-09T10:23:00+09:00\", \"bid\": 251000.0, \"bid_qty\": 50, \"close\": 251100, \"quote_time\": \"2026-11-09T10:23:01+09:00\", \"symbol\": \"SYN_NAVER\", \"volume\": 115}, \"observed_at\": \"2026-11-09T10:23:01+09:00\", \"source\": \"deterministic_fixture_v1\"}"
+        }
+      ],
+      "events": [],
+      "material_status": "NO_NEW_EVENT",
+      "missing_sources": []
+    },
+    "event_cache_hit": false,
+    "event_memo_id": "event-v1:1ac1ca0a20f4f5dc3909bd378fb96b8b1bd7dba4cccda51d477aa2db93c0ad94",
+    "event_memo": {
+      "as_of": "2026-11-09T01:23:01Z",
+      "fact_claims": [],
+      "hypotheses": [
+        {
+          "hypothesis": "H1",
+          "assessment": "NOT_ESTABLISHED",
+          "supporting_evidence_ids": [],
+          "opposing_evidence_ids": [],
+          "rationale": "제공된 문서와 이벤트가 없어 일시적 가격 압력을 판단할 근거가 없다."
+        },
+        {
+          "hypothesis": "H2",
+          "assessment": "NOT_ESTABLISHED",
+          "supporting_evidence_ids": [],
+          "opposing_evidence_ids": [],
+          "rationale": "회사 고유의 지속적 재평가를 입증할 자료가 없다. 정보 부재는 반증이 아니다."
+        },
+        {
+          "hypothesis": "H3",
+          "assessment": "NOT_ESTABLISHED",
+          "supporting_evidence_ids": [],
+          "opposing_evidence_ids": [],
+          "rationale": "NAVER와 MINI_KOSPI200의 수익률 및 베타 자료가 없어 헤지 관계의 불안정성을 판단할 수 없다."
+        }
+      ],
+      "counterarguments": [
+        "새로운 회사 정보가 없다는 사실만으로 H2가 반증되거나 H1이 지지되지는 않는다.",
+        "가격 및 헤지 관계 자료가 없어 일시적 가격 압력과 베타 불안정을 구분할 수 없다."
+      ],
+      "unknowns": [
+        "가격 변동의 크기, 원인 및 지속성",
+        "회사 고유 정보의 존재와 실제 공개 여부",
+        "NAVER와 MINI_KOSPI200 간 베타 및 그 안정성"
+      ]
+    },
+    "assessment": {
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "as_of": "2026-11-09T01:23:01Z",
+      "conflict": "UNKNOWN",
+      "reversion_argument": "모델 베타 종가 Z=2.726과 실효 베타 실행 기준 중간호가 Z=2.749는 각각 양의 이탈을 보여 숏 스프레드 회귀 가설의 출발점은 된다. 호가는 동시·유효하지만 일시적 압력의 증거는 없다. 독립 검증 사례가 0건이어서 30분 내 회귀와 수익성은 미확인이다. 회사 정보 부재는 구조적 재평가의 반증이나 회귀의 지지가 아니다.",
+      "persistence_argument": "실효 베타 중간호가 Z는 최근 5분간 2.913, 15분간 1.793 상승해 확대 중이다. 이는 단기 지속 가능성을 시사하지만 실패나 원인을 입증하지 않는다. 회사 재평가 자료는 없고 베타·레짐 안정성도 UNKNOWN이다. 높은 표본 내 R²와 약 1.24% 헤지 오차만으로 베타 안정성을 확인할 수 없다.",
+      "citations": [],
+      "market_observation_ids": [
+        "mkt_aabbb49306c3c1b6bc6ec6a45ed27cd6"
+      ],
+      "reason_code": "INSUFFICIENT_EVIDENCE",
+      "material": false,
+      "direct_conflict": false,
+      "direction_effect": "UNKNOWN",
+      "horizon_start": "2026-11-09T01:23:01Z",
+      "horizon_end": "2026-11-09T01:53:01Z",
+      "horizon_rationale": "평가 시점부터 최대 보유 1,800초를 적용했다. 당일 청산 시각보다 먼저 도달하며, 신호 만료 30초는 보유 기간과 구분한다.",
+      "causal_attribution": "NOT_ESTABLISHED",
+      "model_version": "codex_cli:gpt-6-astra",
+      "prompt_version": "final-v1.0"
+    },
+    "reviewed_at": "2026-11-09T01:23:28.609000+00:00",
+    "response_received_at": "2026-11-09T01:23:28.625000+00:00"
+  },
+  "calls": [
+    {
+      "record_id": "w4_llm_calls_da43ae9f3a584a49a3c549b85045577e",
+      "recorded_at": "2026-11-09T10:23:12.875000+09:00",
+      "call_id": "call_4c79e7e6696441708c8f30b237e87678",
+      "stage": "event_analyst",
+      "model_version": "codex_cli:gpt-6-astra",
+      "returned_model": null,
+      "prompt_version": "final-v1.0",
+      "wall_clock_completed_utc": "2026-11-09T01:22:26.814911+00:00",
+      "latency_seconds": 11.862724399999934,
+      "budget_seconds": 29.984,
+      "usage": {
+        "input_tokens": 9999,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 311,
+        "reasoning_output_tokens": 0
+      },
+      "usage_status": "REPORTED",
+      "status": "COMPLETED",
+      "error_type": null
+    },
+    {
+      "record_id": "w4_llm_calls_b1304168ec244a728348c34f0268a103",
+      "recorded_at": "2026-11-09T10:23:28.609000+09:00",
+      "call_id": "call_fc3dc9e545e5490ea18b3f488463b366",
+      "stage": "reversion_validator",
+      "model_version": "codex_cli:gpt-6-astra",
+      "returned_model": null,
+      "prompt_version": "final-v1.0",
+      "wall_clock_completed_utc": "2026-11-09T01:22:42.546518+00:00",
+      "latency_seconds": 15.72599640000044,
+      "budget_seconds": 18.109,
+      "usage": {
+        "input_tokens": 12878,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 508,
+        "reasoning_output_tokens": 42
+      },
+      "usage_status": "REPORTED",
+      "status": "COMPLETED",
+      "error_type": null
+    }
+  ],
+  "blocked": [
+    {
+      "record_id": "w4_blocked_reasons_5b6d449bbfe8428481e4c7e843ed3860",
+      "recorded_at": "2026-11-09T10:23:28.625000+09:00",
+      "status": "llm_not_applied",
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "reason": "REJECT_QUANT:STALE_OR_FUTURE_QUOTE",
+      "orders_sent": 0
+    }
+  ]
+}

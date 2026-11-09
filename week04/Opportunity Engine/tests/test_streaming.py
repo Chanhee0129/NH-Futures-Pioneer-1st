@@ -51,6 +51,17 @@ class NormalizationTests(unittest.TestCase):
         self.assertIsNone(normalize_message(message, at(), SYMBOLS))
         self.assertIsNone(normalize_message({"code": "pingpong"}, at(), SYMBOLS))
 
+    def test_subsecond_clock_lead_preserves_exchange_time_and_bounds_effective_time(self):
+        exchange = at()
+        received = exchange - timedelta(seconds=0.31)
+        for message in (trade(SYMBOLS[0], exchange), quote(SYMBOLS[0], exchange)):
+            event = normalize_message(message, received, SYMBOLS)
+            self.assertEqual(event["event_time"], exchange)
+            self.assertEqual(event["effective_time"], received)
+        with self.assertRaisesRegex(ValueError, "future_stream_message"):
+            normalize_message(quote(SYMBOLS[0], exchange),
+                              exchange - timedelta(seconds=1.000001), SYMBOLS)
+
     def test_symbol_conflict_future_and_delayed_messages_are_rejected(self):
         wrong = trade(SYMBOLS[0], at())
         wrong["body"]["sym"] = SYMBOLS[1]
@@ -81,18 +92,25 @@ class StreamTests(unittest.TestCase):
         self.stream.advance(at(1, 2))
         self.feed_both(at(1), 2)
         self.feed_both(at(1), 3)
-        self.quotes_both(at(2, 0))
-        self.stream.advance(at(2, 2))
+        self.finish_minute(2, 4)
+
+    def finish_minute(self, minute, cumulative):
+        self.feed_both(at(minute, 0), cumulative)
+        self.quotes_both(at(minute, 0))
+        self.stream.advance(at(minute, 2.000001))
 
     def test_first_partial_minute_is_discarded_and_complete_pair_is_delayed(self):
         self.feed_both(at(), 1)
         self.stream.advance(at(1, 2))
         self.assertEqual(len(self.stream.engine.history), 0)
         self.feed_both(at(1), 2)
+        self.feed_both(at(2, 0), 3)
         self.quotes_both(at(2, 0))
         self.stream.advance(at(2, 1))
         self.assertEqual(len(self.stream.engine.history), 0)
         self.stream.advance(at(2, 2))
+        self.assertEqual(len(self.stream.engine.history), 0)
+        self.stream.advance(at(2, 2.000001))
         self.assertEqual(len(self.stream.engine.history), 1)
         row = self.stream.engine.history[0]
         self.assertEqual(row.naver.bar_end, at(2, 0))
@@ -105,11 +123,10 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(row.naver.volume, 2)
         self.assertEqual(row.index.volume, 2)
         # 새 분의 동일 누적량 반복은 거래량을 늘리지 않는다.
-        self.feed_both(at(2, 10), 4)
-        self.feed_both(at(2, 10), 4)
-        self.quotes_both(at(3, 0))
-        self.stream.advance(at(3, 2))
-        self.assertEqual(self.stream.engine.history[-1].naver.volume, 1)
+        self.feed_both(at(2, 10), 5)
+        self.feed_both(at(2, 10), 5)
+        self.finish_minute(3, 6)
+        self.assertEqual(self.stream.engine.history[-1].naver.volume, 2)
         self.assertTrue(any(e.get("status") == "duplicate_trade" for e in self.events))
 
     def test_quote_messages_refresh_latest_prices_without_adding_statistics_samples(self):
@@ -121,6 +138,70 @@ class StreamTests(unittest.TestCase):
         self.assertTrue(any(e.get("type") == "engine" and e["result"]["status"] == "quote_refreshed"
                             for e in self.events))
 
+    def test_small_quote_clock_lead_refreshes_engine_without_future_quote_or_reset(self):
+        self.one_complete_bar()
+        received = at(2, 3) - timedelta(seconds=0.31)
+        for symbol in SYMBOLS:
+            self.stream.feed(quote(symbol, at(2, 3)), received)
+        self.assertEqual(self.stream.engine.latest.naver.quote_time, received)
+        self.assertEqual(self.stream.engine.latest.index.quote_time, received)
+        self.assertFalse(any(e.get("status") == "stream_reset" for e in self.events))
+        self.assertEqual(self.stream.engine._quote_problem(self.stream.engine.latest, received), None)
+
+    def test_small_clock_lead_does_not_finalize_future_bar(self):
+        self.feed_both(at(), 1)
+        self.stream.advance(at(1, 2))
+        received = at(2, 0) - timedelta(seconds=0.31)
+        for symbol in SYMBOLS:
+            self.stream.feed(trade(symbol, at(2, 0), cumulative=2), received)
+        self.assertEqual(self.stream.engine.history, [])
+        self.stream.advance(at(2, 2.000001))
+        self.assertIn(at(3, 0), self.stream.bars[SYMBOLS[0]])
+
+    def test_same_second_trades_are_reordered_before_volume_and_close_are_aggregated(self):
+        self.one_complete_bar()
+        exchange = at(2, 10)
+        for cumulative, offset in ((4, 0), (6, 0.002), (5, 0.005)):
+            for symbol in SYMBOLS:
+                self.stream.feed(trade(symbol, exchange, cumulative=cumulative,
+                                       price=100 + cumulative),
+                                 exchange + timedelta(seconds=offset))
+        self.finish_minute(3, 7)
+        row = self.stream.engine.history[-1]
+        self.assertEqual(row.naver.volume, 3)
+        self.assertEqual(row.index.volume, 3)
+        self.assertEqual(row.naver.close, 106)
+        self.assertFalse(any(e.get("reason") in ("trade_sequence_reversed", "missing_trade_ticks")
+                             for e in self.events))
+
+    def test_internal_gap_recovers_only_volume_from_cumulative_quantity(self):
+        self.one_complete_bar()
+        exchange = at(2, 10)
+        for cumulative in (7, 5):  # 누적량 6 체결은 받지 못했지만 같은 분 내부다.
+            for symbol in SYMBOLS:
+                self.stream.feed(trade(symbol, exchange, cumulative=cumulative,
+                                       price=100 + cumulative), exchange)
+        self.finish_minute(3, 8)
+        row = self.stream.engine.history[-1]
+        self.assertEqual(len(self.stream.engine.history), 2)
+        self.assertEqual(row.naver.volume, 4)
+        self.assertEqual(row.index.volume, 4)
+        self.assertEqual(row.naver.close, 107)
+        recovered = [e for e in self.events if e.get("status") == "volume_recovered"]
+        self.assertEqual(len(recovered), 2)
+        self.assertEqual({e["symbol"] for e in recovered}, set(SYMBOLS))
+        for event in recovered:
+            self.assertEqual((event["delta"], event["reported_quantity"], event["recovered_quantity"]), (2, 1, 1))
+            self.assertEqual(event["bar_end"], at(3, 0).isoformat())
+        self.assertFalse(any(e.get("reason") == "missing_trade_ticks" for e in self.events))
+
+    def test_disconnect_discards_buffered_trades(self):
+        self.feed_both(at(), 1)
+        self.stream.reset(at(second=11), "test_disconnect")
+        self.stream.advance(at(1, 2))
+        self.assertEqual(self.stream.last_trade, {})
+        self.assertTrue(all(not events for events in self.stream.pending_trades.values()))
+
     def test_missing_one_leg_is_not_forward_filled_into_a_pair(self):
         self.feed_both(at(), 1)
         self.stream.advance(at(1, 2))
@@ -129,13 +210,84 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(self.stream.engine.history, [])
         self.assertTrue(any(e.get("status") == "discarded_bar" for e in self.events))
 
-    def test_cumulative_volume_gap_discards_contaminated_minute(self):
+    def test_boundary_gap_discards_both_affected_minutes_and_preserves_history(self):
         self.one_complete_bar()
-        self.feed_both(at(2, 10), 6, quantity=1)  # 누적량은 3 증가, 받은 체결량은 1.
-        self.stream.advance(at(3, 2))
+        self.finish_minute(3, 6)  # 분 경계에서 누적량 5의 소속 분을 알 수 없다.
         self.assertEqual(len(self.stream.engine.history), 1)
         self.assertIsNone(self.stream.engine.latest)
         self.assertTrue(any(e.get("reason") == "missing_trade_ticks" for e in self.events))
+        self.finish_minute(4, 7)
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.finish_minute(5, 8)
+        self.assertEqual(len(self.stream.engine.history), 2)
+        self.assertEqual(self.stream.engine.history[-1].naver.bar_end, at(5, 0))
+
+    def test_missing_last_trade_is_detected_before_previous_bar_is_published(self):
+        self.one_complete_bar()
+        self.feed_both(at(2, 59), 5)
+        self.stream.advance(at(3, 3))
+        self.assertEqual(len(self.stream.engine.history), 1)
+        # 09:02:59의 누적량 6이 없었을 가능성을 다음 분 체결로 확인한다.
+        self.feed_both(at(3, 10), 7)
+        self.stream.advance(at(3, 12.000001))
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.assertFalse(any(e.get("type") == "snapshot" and
+                             e["snapshot"]["naver"]["bar_end"] == at(3, 0).isoformat()
+                             for e in self.events))
+
+    def test_both_legs_must_confirm_boundary_before_publishing(self):
+        self.one_complete_bar()
+        self.stream.feed(trade(SYMBOLS[0], at(3, 0), cumulative=5), at(3, 0))
+        self.stream.advance(at(3, 2.000001))
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.assertTrue(self.stream.bars[SYMBOLS[0]][at(3, 0)].boundary_confirmed)
+        self.assertFalse(self.stream.bars[SYMBOLS[1]][at(3, 0)].boundary_confirmed)
+        self.stream.feed(trade(SYMBOLS[1], at(3, 3), cumulative=5), at(3, 3))
+        self.quotes_both(at(3, 5))
+        self.stream.advance(at(3, 5.000001))
+        self.assertEqual(len(self.stream.engine.history), 2)
+
+    def test_unconfirmed_boundary_expires_without_waiting_forever(self):
+        self.one_complete_bar()
+        self.stream.advance(at(3, 3))
+        self.assertIn(at(3, 0), self.stream.bars[SYMBOLS[0]])
+        expiry = at(3, 0) + timedelta(seconds=self.stream.config.max_bar_age_seconds)
+        self.stream.advance(expiry)
+        self.assertIn(at(3, 0), self.stream.bars[SYMBOLS[0]])
+        self.stream.advance(expiry + timedelta(microseconds=1))
+        self.assertNotIn(at(3, 0), self.stream.bars[SYMBOLS[0]])
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.assertTrue(any(e.get("reason") == "stale_completed_bar" for e in self.events))
+
+    def test_delay_limit_includes_last_arrival_before_same_second_is_sorted(self):
+        self.one_complete_bar()
+        exchange = at(2, 10)
+        for symbol in SYMBOLS:
+            self.stream.feed(trade(symbol, exchange, cumulative=6, price=106), exchange)
+        self.stream.advance(exchange + timedelta(seconds=2))
+        for symbol in SYMBOLS:
+            self.stream.feed(trade(symbol, exchange, cumulative=5, price=105),
+                             exchange + timedelta(seconds=2))
+        self.stream.advance(exchange + timedelta(seconds=2, microseconds=1))
+        self.finish_minute(3, 7)
+        row = self.stream.engine.history[-1]
+        self.assertEqual((row.naver.volume, row.naver.close), (3, 106))
+        self.assertFalse(any(e.get("status") in ("stream_reset", "volume_recovered") for e in self.events))
+
+    def test_delta_smaller_than_execution_quantity_is_not_recovered(self):
+        self.one_complete_bar()
+        self.feed_both(at(2, 10), 5, quantity=2)
+        self.finish_minute(3, 6)
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.assertTrue(any(e.get("reason") == "missing_trade_ticks" for e in self.events))
+        self.assertFalse(any(e.get("status") == "volume_recovered" for e in self.events))
+
+    def test_recovered_volume_does_not_make_first_partial_minute_complete(self):
+        self.feed_both(at(), 1)
+        self.feed_both(at(second=20), 4)
+        self.finish_minute(1, 5)
+        self.assertEqual(self.stream.engine.history, [])
+        self.assertTrue(any(e.get("status") == "volume_recovered" for e in self.events))
 
     def test_disconnect_invalidates_pending_candidate_and_quote_cache(self):
         engine = OpportunityEngine(config())

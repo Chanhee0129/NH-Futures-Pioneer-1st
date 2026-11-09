@@ -1,3 +1,5 @@
-# Python 3.10 이상. live 웹소켓 수집에만 필요합니다.
-# demo / replay / ws-replay 및 오프라인 검증은 표준 라이브러리만 사용합니다.
 websockets>=15.0,<16
+pydantic>=2.10,<3
+beautifulsoup4>=4.12,<5
+pypdf>=5,<7
+pytest>=8,<10

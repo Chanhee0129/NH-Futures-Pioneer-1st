@@ -4,6 +4,8 @@ from datetime import datetime, timedelta
 import json
 from functools import wraps
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import sys
 import unittest
 from unittest.mock import patch
@@ -14,6 +16,7 @@ from opportunity.models import KST
 from opportunity.nh_websocket import (
     DemoSessionProvider, NHWebSocketClient, StreamConnectionError,
     market_message_only, subscription_messages,
+    safe_disconnect_details,
 )
 
 
@@ -139,6 +142,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(sent[1:], subscription_messages(SYMBOLS))
         self.assertTrue(connections[0][0].startswith("wss://apidemo.futures.co.kr/trade/ws-stream?"))
         self.assertTrue(connections[0][1]["ssl"].check_hostname)
+        self.assertIsNone(connections[0][1]["ping_interval"])
         self.assertTrue(sockets[0].closed)
         self.assertEqual(disconnected[-1], "stream_stopped")
 
@@ -183,7 +187,7 @@ class ClientTests(unittest.TestCase):
         await client.run(on_message, lambda at, reason: failures.append(reason), duration=30)
         self.assertEqual(len(providers), 2)
         self.assertNotEqual(connections[0][0], connections[1][0])
-        self.assertIn("구독", failures[0])
+        self.assertEqual(failures[0], "subscription_rejected")
         self.assertEqual(clock.delays, [1])
         self.assertTrue(all(s.closed for s in sockets))
         self.assertEqual(len(sockets[1].sent), 5)
@@ -208,8 +212,166 @@ class ClientTests(unittest.TestCase):
             await client.run(lambda *args: received.append(args), lambda *args: None, duration=30)
         self.assertEqual(received, [])
 
+    @offline_async
+    async def test_close_codes_and_phase_are_recorded_without_private_reason(self):
+        class ConnectionClosedError(Exception):
+            def __init__(self):
+                super().__init__("private-token private-key-1 https://server/?access_key=private-key-1")
+                self.rcvd = SimpleNamespace(code=1002, reason="private-server-close-reason")
+                self.sent = SimpleNamespace(code=1002, reason="private-client-close-reason")
+
+        client, _, sockets, _, _ = self.build([
+            acknowledgements() + [market(), ConnectionClosedError()]
+        ], max_reconnects=0)
+        sockets[0].close_code = 1002
+        records = []
+        def disconnected(at, reason):
+            records.append(dict(client.disconnect_details))
+        with self.assertRaises(StreamConnectionError):
+            await client.run(lambda *args: None, disconnected, duration=30)
+        first = records[0]
+        self.assertEqual(first["reason"], "connection_closed")
+        self.assertEqual(first["exception_type"], "ConnectionClosedError")
+        self.assertEqual(first["phase"], "streaming")
+        self.assertEqual(first["received_close_code"], 1002)
+        self.assertEqual(first["sent_close_code"], 1002)
+        self.assertEqual(first["market_messages"], 1)
+        self.assertGreater(first["connected_seconds"], 0)
+        self.assertEqual(records[-1], {"reason": "stream_stopped"})
+        self.assertNotIn("private", json.dumps(records))
+
+    @offline_async
+    async def test_authentication_failure_preserves_stage_without_exception_text(self):
+        client, _, _, connections, _ = self.build([], max_reconnects=0)
+        def fail():
+            raise StreamConnectionError("private-token private-key-1")
+        client.session_provider = fail
+        records = []
+        with self.assertRaises(StreamConnectionError):
+            await client.run(lambda *args: None,
+                             lambda *args: records.append(dict(client.disconnect_details)), duration=30)
+        self.assertEqual(records[0]["reason"], "authentication_failed")
+        self.assertEqual(records[0]["phase"], "authentication")
+        self.assertEqual(records[0]["exception_type"], "StreamConnectionError")
+        self.assertEqual(connections, [])
+        self.assertNotIn("private", json.dumps(records))
+
+    def test_disconnect_allowlist_drops_untrusted_fields_and_invalid_codes(self):
+        cleaned = safe_disconnect_details({
+            "reason": "connection_closed", "exception_type": "private-class-name",
+            "received_close_code": "1002 private-key", "sent_close_code": True,
+            "connected_seconds": float("nan"), "close_reason": "private-token",
+            "url": "https://private/?access_key=private-key", "phase": "streaming",
+        })
+        self.assertEqual(cleaned, {"reason": "connection_closed", "phase": "streaming"})
+        self.assertEqual(safe_disconnect_details({"reason": "private-token"}),
+                         {"reason": "stream_disconnected"})
+
+    def test_disconnect_details_survive_replay_and_old_records_remain_supported(self):
+        import run
+        from opportunity.synthetic import demo_config
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            config = folder / "config.json"
+            config.write_text(json.dumps(demo_config().to_dict()), encoding="utf-8")
+            rows = [
+                {"received_at": "2026-11-09T09:01:00+09:00", "event": "disconnect",
+                 "reason": "connection_closed", "exception_type": "ConnectionClosedError",
+                 "received_close_code": 1002, "connected_seconds": 20.1,
+                 "phase": "streaming", "close_reason": "private-token"},
+                {"received_at": "2026-11-09T09:01:01+09:00", "event": "disconnect",
+                 "reason": "stream_disconnected"},
+            ]
+            data = folder / "frames.jsonl"
+            data.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            output, _ = run.execute_ws_replay(SimpleNamespace(config=config, input=data,
+                                                             output=folder / "output", synthetic=True))
+            replayed = [json.loads(line) for line in (output / "ws_messages.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(replayed[0]["reason"], "connection_closed")
+            self.assertEqual(replayed[0]["received_close_code"], 1002)
+            self.assertEqual(replayed[1]["reason"], "stream_disconnected")
+            self.assertNotIn("private-token", json.dumps(replayed))
+
 
 class SessionProviderTests(unittest.TestCase):
+    def test_rest_and_repeated_websocket_connections_share_token_but_not_keys(self):
+        calls = []
+        def transport(method, path, body=None, token=None):
+            calls.append((method, path, token))
+            if method == "POST":
+                return {"access_token": "shared-fake-token"}
+            return {"access_key": f"single-use-key-{len(calls)}"}
+        provider = DemoSessionProvider({"NH_ENV": "DEMO", "NH_APP_KEY": "fake-app",
+                                        "NH_APP_SECRET": "fake-secret"}, transport)
+        self.assertEqual(provider.get_access_token(), "shared-fake-token")
+        self.assertEqual(len(calls), 1)  # 과거분봉용 토큰 조회는 WS 키를 발급하지 않는다.
+        first, second = provider(), provider()
+        self.assertEqual(first[0], second[0])
+        self.assertNotEqual(first[1], second[1])
+        self.assertEqual([call[0] for call in calls], ["POST", "GET", "GET"])
+        self.assertTrue(all(call[2] == "shared-fake-token" for call in calls[1:]))
+
+    def test_documented_lifetime_refreshes_once_before_expiry(self):
+        now, issues = [100.0], []
+        def transport(method, path, body=None, token=None):
+            issues.append(method)
+            return {"access_token": f"fake-token-{len(issues)}", "expires_in": "100"}
+        provider = DemoSessionProvider({"NH_APP_KEY": "fake", "NH_APP_SECRET": "fake"}, transport,
+                                       monotonic=lambda: now[0])
+        first = provider.get_access_token()
+        now[0] = 189
+        self.assertEqual(provider.get_access_token(), first)
+        now[0] = 190
+        self.assertNotEqual(provider.get_access_token(), first)
+        self.assertEqual(issues, ["POST", "POST"])
+
+    def test_missing_expiry_does_not_invent_lifetime_and_force_refresh_is_single_request(self):
+        now, issues = [0.0], []
+        def transport(method, path, body=None, token=None):
+            issues.append(method)
+            return {"access_token": f"fake-token-{len(issues)}"}
+        provider = DemoSessionProvider({"NH_APP_KEY": "fake", "NH_APP_SECRET": "fake"}, transport,
+                                       monotonic=lambda: now[0])
+        first = provider.get_access_token()
+        now[0] = 1000000
+        self.assertEqual(provider.get_access_token(), first)
+        self.assertNotEqual(provider.get_access_token(force_refresh=True), first)
+        self.assertEqual(issues, ["POST", "POST"])
+
+    def test_failed_refresh_never_returns_previous_token(self):
+        calls = []
+        def transport(method, path, body=None, token=None):
+            calls.append(method)
+            return {"access_token": "old-fake-token"} if len(calls) == 1 else {}
+        provider = DemoSessionProvider({"NH_APP_KEY": "fake", "NH_APP_SECRET": "fake"}, transport)
+        provider.get_access_token()
+        with self.assertRaises(StreamConnectionError):
+            provider.get_access_token(force_refresh=True)
+        self.assertIsNone(provider._cached_token)
+        self.assertEqual(calls, ["POST", "POST"])
+
+    def test_supplied_token_never_switches_to_app_credentials_for_refresh(self):
+        def forbidden(*args, **kwargs):
+            self.fail("고정 제공 토큰에서 자동 APP 인증으로 바뀌면 안 됩니다.")
+        provider = DemoSessionProvider({"NH_ENV": "DEMO", "NH_ACCESS_TOKEN": "Bearer fixed-fake-token",
+                                        "NH_APP_KEY": "other-fake-app", "NH_APP_SECRET": "other-fake-secret"}, forbidden)
+        self.assertEqual(provider.get_access_token(), "fixed-fake-token")
+        with self.assertRaises(StreamConnectionError):
+            provider.get_access_token(force_refresh=True)
+
+    def test_websocket_key_failures_do_not_reissue_cached_access_token(self):
+        calls = []
+        def transport(method, path, body=None, token=None):
+            calls.append(method)
+            if method == "POST":
+                return {"access_token": "fake-token"}
+            raise StreamConnectionError("가짜 접속키 발급 실패")
+        provider = DemoSessionProvider({"NH_APP_KEY": "fake", "NH_APP_SECRET": "fake"}, transport)
+        for _ in range(2):
+            with self.assertRaises(StreamConnectionError):
+                provider()
+        self.assertEqual(calls, ["POST", "GET", "GET"])
+
     def test_existing_token_only_requests_one_use_websocket_key(self):
         calls = []
 

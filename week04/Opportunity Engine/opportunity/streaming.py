@@ -14,6 +14,11 @@ from .models import EngineConfig, MarketLeg, PairSnapshot, parse_time
 from .engine import OpportunityEngine
 
 
+# exch_tm은 초 단위이며 수신 PC와 시계가 완전히 일치하지 않을 수 있다.
+# 큰 미래시각은 거절하고, 작은 선행만 별도 유효시각으로 처리한다.
+MAX_CLOCK_AHEAD_SECONDS = 1.0
+
+
 def number(value, name: str, *, integer=False, positive=False):
     if isinstance(value, bool) or value is None:
         raise ValueError(f"invalid_{name}")
@@ -77,14 +82,17 @@ def normalize_message(message: dict, received_at: datetime, symbols,
     except ValueError:
         raise ValueError("invalid_exchange_time") from None
     delay = (received_at - exchange).total_seconds()
-    if delay < 0:
+    if delay < -MAX_CLOCK_AHEAD_SECONDS:
         raise ValueError("future_stream_message")
     if delay > max_delay_seconds:
         raise ValueError("delayed_stream_message")
     if exchange.weekday() >= 5 or not "090000" <= value <= "154500":
         raise ValueError("outside_domestic_demo_session")
     out = {"kind": "trade" if code == "KA" else "quote", "symbol": symbol,
-           "event_time": exchange, "received_at": received_at}
+           "event_time": exchange, "received_at": received_at,
+           # 원본 거래소 시각은 분봉 경계·순서 검사에 그대로 사용한다.
+           # 선행한 호가가 엔진에 미래 자료로 전달되지 않도록 제한한다.
+           "effective_time": min(exchange, received_at)}
     if code == "KA":
         out.update(price=number(body.get("last_pric"), "last_price", positive=True),
                    quantity=number(body.get("exec_qty"), "execution_quantity", integer=True, positive=True),
@@ -105,6 +113,7 @@ class MinuteBar:
     close: float
     volume: int = 0
     complete: bool = True
+    boundary_confirmed: bool = False
 
 
 class StreamOpportunity:
@@ -122,6 +131,7 @@ class StreamOpportunity:
         self.data_kind, self.source = data_kind, source
         self.max_delay_seconds = max_delay_seconds
         self.bars = {symbol: {} for symbol in self.symbols}
+        self.pending_trades = {symbol: [] for symbol in self.symbols}
         self.quotes = {}
         self.last_trade = {}
         self.latest_closed = None
@@ -140,6 +150,7 @@ class StreamOpportunity:
     def reset(self, now: datetime, reason: str):
         now = parse_time(now)
         self.bars = {symbol: {} for symbol in self.symbols}
+        self.pending_trades = {symbol: [] for symbol in self.symbols}
         self.quotes.clear()
         self.last_trade.clear()
         self.latest_closed = None
@@ -174,7 +185,9 @@ class StreamOpportunity:
             self.advance(now)
             return
         if event["kind"] == "trade":
-            self._trade(event)
+            # 같은 초의 체결이 누적량 순서와 다르게 도착할 수 있다.
+            # 기존 지연 허용 구간 안에서만 정렬하고, 확정한 과거 봉은 고치지 않는다.
+            self.pending_trades[event["symbol"]].append(event)
         else:
             previous = self.quotes.get(event["symbol"])
             if previous and event["event_time"] < previous["event_time"]:
@@ -187,38 +200,76 @@ class StreamOpportunity:
             self.emit({"type": "snapshot", "snapshot": row.to_dict()})
             self._result(self.engine.refresh_quotes(row), now)
 
-    def _trade(self, event):
-        now, symbol = event["received_at"], event["symbol"]
+    def _flush_trades(self, now):
+        watermark = now - timedelta(seconds=self.max_delay_seconds)
+        ready = []
+        for symbol in self.symbols:
+            waiting = []
+            for event in self.pending_trades[symbol]:
+                # 지연 허용 한계에 정확히 도착하는 같은 초 체결까지 기다린다.
+                (ready if event["event_time"] < watermark else waiting).append(event)
+            self.pending_trades[symbol] = waiting
+        ready.sort(key=lambda event: (event["event_time"], event["symbol"],
+                                      event["cumulative_quantity"], event["received_at"]))
+        for event in ready:
+            if not self._trade(event, now):
+                # 초기화가 발생하면 같은 처리 묶음의 나머지도 재사용하지 않는다.
+                break
+
+    def _trade(self, event, now):
+        symbol = event["symbol"]
         stamp = event["event_time"]
         end = stamp.replace(second=0, microsecond=0) + timedelta(minutes=1)
         previous = self.last_trade.get(symbol)
         if self.finalized_until and end <= self.finalized_until:
             self.reset(now, "trade_after_bar_finalized")
-            return
+            return False
+        added_volume = event["quantity"]
+        incomplete = False
+        recovered = 0
         if previous:
             if stamp < previous["event_time"] or event["cumulative_quantity"] < previous["cumulative_quantity"]:
                 self.reset(now, "trade_sequence_reversed")
-                return
+                return False
             delta = event["cumulative_quantity"] - previous["cumulative_quantity"]
             if delta == 0:
                 self._status(now, "duplicate_trade", "same_cumulative_volume", symbol=symbol)
-                return
-            if delta != event["quantity"]:
-                # 누락된 틱을 가상의 체결·거래량으로 보충하지 않는다.
-                for bar in self.bars[symbol].values():
-                    bar.complete = False
+                return True
+            previous_end = previous["event_time"].replace(second=0, microsecond=0) + timedelta(minutes=1)
+            previous_bar = self.bars[symbol].get(previous_end)
+            same_minute = previous_end == end
+            if delta > event["quantity"] and same_minute:
+                # 분 내부의 빠진 개별 체결량은 API 누적량 차이로 확인된다.
+                # 개별 체결이나 체결 가격을 생성하지 않고 분 거래량만 복구한다.
+                added_volume = delta
+                recovered = delta - event["quantity"]
+            elif delta != event["quantity"]:
+                # 분 경계 누락은 어느 분의 거래량·종가인지 확정할 수 없다.
+                # 누적 증가보다 큰 체결량도 정합성 오류이므로 복구하지 않는다.
+                incomplete = True
+                if previous_bar is not None:
+                    previous_bar.complete = False
+                self.latest_closed = None
                 self._result(self.engine.invalidate_feed(now, "missing_trade_ticks"), now)
                 self._status(now, "incomplete_bar", "missing_trade_ticks", symbol=symbol)
+            elif not same_minute and previous_bar is not None:
+                # 다음 분 첫 실제 체결 직전까지 누락이 없어야 종가를 확정한다.
+                previous_bar.boundary_confirmed = True
         bar = self.bars[symbol].get(end)
         if bar is None:
             # 연결한 첫 분은 시작부터 보았다는 증거가 없으므로 폐기한다.
             bar = MinuteBar(end, event["price"], complete=previous is not None)
             self.bars[symbol][end] = bar
-        if previous and event["cumulative_quantity"] - previous["cumulative_quantity"] != event["quantity"]:
+        if incomplete:
             bar.complete = False
         bar.close = event["price"]
-        bar.volume += event["quantity"]
+        bar.volume += added_volume
+        if recovered:
+            self._status(now, "volume_recovered", "same_minute_cumulative_delta", symbol=symbol,
+                         delta=added_volume, reported_quantity=event["quantity"],
+                         recovered_quantity=recovered, bar_end=end.isoformat())
         self.last_trade[symbol] = event
+        return True
 
     def _snapshot(self, pair, now):
         legs = []
@@ -226,7 +277,7 @@ class StreamOpportunity:
             quote = self.quotes.get(symbol)
             kwargs = {} if quote is None else {k: quote[k] for k in ("bid", "ask", "bid_qty", "ask_qty")}
             legs.append(MarketLeg(symbol, bar.end, bar.close, bar.volume,
-                                  quote_time=quote["event_time"] if quote else None, **kwargs))
+                                  quote_time=quote["effective_time"] if quote else None, **kwargs))
         return PairSnapshot(now, self.data_kind, self.source, *legs)
 
     def advance(self, now: datetime):
@@ -236,19 +287,27 @@ class StreamOpportunity:
             self._status(now, "invalid_stream_record", "stream_clock_reversed")
             return False
         self.last_clock = now
+        self._flush_trades(now)
         finalized = False
         ends = sorted(set().union(*(values.keys() for values in self.bars.values())))
         for end in ends:
             # 허용 지연만큼 기다려 늦게 도착한 정상 체결을 포함한 뒤 확정한다.
             if now < end + timedelta(seconds=self.max_delay_seconds):
                 continue
-            pair = tuple(self.bars[symbol].pop(end, None) for symbol in self.symbols)
-            self.finalized_until = end
+            pair = tuple(self.bars[symbol].get(end) for symbol in self.symbols)
+            reason = None
             if any(bar is None or not bar.complete or bar.volume <= 0 for bar in pair):
-                self._status(now, "discarded_bar", "partial_missing_or_empty_bar", bar_end=end.isoformat())
-                continue
-            if (now - end).total_seconds() > self.config.max_bar_age_seconds:
-                self._status(now, "discarded_bar", "stale_completed_bar", bar_end=end.isoformat())
+                reason = "partial_missing_or_empty_bar"
+            elif (now - end).total_seconds() > self.config.max_bar_age_seconds:
+                reason = "stale_completed_bar"
+            elif not all(bar.boundary_confirmed for bar in pair):
+                # 앞 분을 건너뛰고 뒤 분을 먼저 확정하지 않는다.
+                break
+            for symbol in self.symbols:
+                self.bars[symbol].pop(end, None)
+            self.finalized_until = end
+            if reason:
+                self._status(now, "discarded_bar", reason, bar_end=end.isoformat())
                 continue
             row = self._snapshot(pair, now)
             self.latest_closed = pair

@@ -8,7 +8,8 @@ from .models import EngineConfig
 def choose_quantities(config: EngineConfig, beta: float, ref_naver: float,
                       ref_index: float, naver_price: float, index_price: float) -> dict:
     a, b = config.naver, config.index
-    if any(v is None for i in (a, b) for v in (i.multiplier, i.tick_size, i.fee_per_contract)):
+    if any(i.multiplier is None or (i.fee_per_contract is None and i.fee_rate is None) or
+           (i.tick_size is None and i.tick_rule is None) for i in (a, b)):
         return {"ready": False, "reason": "unverified_instrument_metadata"}
     if beta <= 0:
         return {"ready": False, "reason": "nonpositive_beta"}
@@ -19,7 +20,7 @@ def choose_quantities(config: EngineConfig, beta: float, ref_naver: float,
         desired = na * ratio
         lower = max(1, ceil(desired * (1 - config.max_hedge_error) - 1e-12))
         upper = min(b.max_contracts, floor(desired * (1 + config.max_hedge_error) + 1e-12))
-        # 같은 NAVER 수량이면 허용 구간의 최소 지수 수량이 최소 명목금액이다.
+        # 같은 주식선물 수량이면 허용 구간의 최소 지수 수량이 최소 명목금액이다.
         for nb in ([lower] if lower <= upper else []):
             effective_beta = nb * b.multiplier * ref_index / (na * a.multiplier * ref_naver)
             hedge_error = abs(effective_beta / beta - 1)

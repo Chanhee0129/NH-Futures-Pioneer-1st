@@ -44,6 +44,10 @@ class Instrument:
     max_contracts: int = 30
     contract_month: str | None = None
     expiry_date: str | None = None
+    underlying_name: str | None = None
+    tick_rule: str | None = None
+    fee_rate: float | None = None
+    fee_source: str | None = None
 
     def __post_init__(self):
         if not isinstance(self.symbol, str) or not self.symbol.strip() or not isinstance(self.name, str) or not self.name.strip():
@@ -54,6 +58,13 @@ class Instrument:
                 finite(value, key, positive=key != "fee_per_contract")
                 if value < 0:
                     raise ValueError(f"{key}: 음수 불가")
+        if self.fee_rate is not None:
+            if not 0 <= finite(self.fee_rate, "fee_rate") < 1:
+                raise ValueError("fee_rate: 0 이상 1 미만의 소수 요율이 필요합니다.")
+            if self.fee_per_contract is not None:
+                raise ValueError("정액 수수료와 정률 수수료를 동시에 지정할 수 없습니다.")
+        if self.fee_source is not None and (not isinstance(self.fee_source, str) or not self.fee_source.strip()):
+            raise ValueError("fee_source: 수수료 근거가 필요합니다.")
         if type(self.max_contracts) is not int or not 1 <= self.max_contracts <= 10000:
             raise ValueError("max_contracts: 1~10000의 정수 필요")
         if self.contract_month is not None:
@@ -64,6 +75,30 @@ class Instrument:
             if not isinstance(self.expiry_date, str):
                 raise ValueError("expiry_date: YYYY-MM-DD 형식 필요")
             object.__setattr__(self, "expiry_date", date.fromisoformat(self.expiry_date).isoformat())
+        if self.underlying_name is not None and (not isinstance(self.underlying_name, str) or not self.underlying_name.strip()):
+            raise ValueError("underlying_name: 비어 있지 않은 회사명이 필요합니다.")
+        if self.tick_rule not in {None, "krx_stock_futures"}:
+            raise ValueError("알 수 없는 호가 단위 규칙입니다.")
+
+    def tick_at(self, price: float) -> float | None:
+        """주식선물의 가격대별 호가 단위. 지수선물은 설정의 고정 단위 사용."""
+        finite(price, "price", positive=True)
+        if self.tick_rule != "krx_stock_futures":
+            return self.tick_size
+        for ceiling, tick in ((2000, 1), (5000, 5), (20000, 10), (50000, 50),
+                              (200000, 100), (500000, 500)):
+            if price < ceiling:
+                return float(tick)
+        return 1000.0
+
+    def fee_at(self, price: float) -> float | None:
+        """편도 1계약 예상 수수료. 계좌의 실제 부과액과는 구분한다."""
+        finite(price, "price", positive=True)
+        if self.fee_rate is not None:
+            if self.multiplier is None:
+                return None
+            return finite(price * self.multiplier * self.fee_rate, "estimated_fee")
+        return self.fee_per_contract
 
     @classmethod
     def from_dict(cls, data):
@@ -95,8 +130,16 @@ class EngineConfig:
     entry_start: str = "09:00"
     entry_cutoff: str = "15:00"
     flatten_time: str = "15:30"
+    beta_calibration: dict | None = None
+
+    @property
+    def stock(self) -> Instrument:
+        """naver는 이전 기록·LLM과의 호환을 위한 내부 주식 레그 이름이다."""
+        return self.naver
 
     def __post_init__(self):
+        if self.beta_calibration is not None and not isinstance(self.beta_calibration, dict):
+            raise ValueError("beta_calibration은 일봉 보정 객체 또는 null이어야 합니다.")
         if not isinstance(self.naver, Instrument) or not isinstance(self.index, Instrument):
             raise ValueError("두 종목 설정이 필요합니다.")
         if self.naver.symbol == self.index.symbol:
@@ -127,6 +170,7 @@ class EngineConfig:
 
     @classmethod
     def from_dict(cls, data):
+        data = _stock_alias(data)
         data = dict(strict_keys(data, cls))
         for key in ("naver", "index"):
             data[key] = Instrument.from_dict(data[key])
@@ -182,6 +226,10 @@ class PairSnapshot:
     naver: MarketLeg
     index: MarketLeg
 
+    @property
+    def stock(self) -> MarketLeg:
+        return self.naver
+
     def __post_init__(self):
         object.__setattr__(self, "observed_at", parse_time(self.observed_at))
         if self.data_kind not in {"synthetic", "recorded_market", "live_market"}:
@@ -193,6 +241,7 @@ class PairSnapshot:
 
     @classmethod
     def from_dict(cls, data):
+        data = _stock_alias(data)
         data = dict(strict_keys(data, cls))
         for key in ("naver", "index"):
             data[key] = MarketLeg.from_dict(data[key])
@@ -201,3 +250,15 @@ class PairSnapshot:
     def to_dict(self):
         return {"observed_at": self.observed_at.isoformat(), "data_kind": self.data_kind,
                 "source": self.source, "naver": self.naver.to_dict(), "index": self.index.to_dict()}
+
+
+def _stock_alias(data):
+    """새 설정의 stock과 과거 naver를 허용하되 중복 지정은 거부한다."""
+    if not isinstance(data, dict):
+        raise ValueError("객체가 필요합니다.")
+    result = dict(data)
+    if "stock" in result:
+        if "naver" in result:
+            raise ValueError("stock과 naver를 동시에 지정할 수 없습니다.")
+        result["naver"] = result.pop("stock")
+    return result
