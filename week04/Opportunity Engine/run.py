@@ -216,7 +216,8 @@ def execute_live(args):
         if bridge:
             bridge.poll(at)
     try:
-        asyncio.run(client.run(on_message, on_disconnect, duration=args.duration, on_idle=on_idle))
+        receiving = client.run(on_message, on_disconnect, duration=args.duration, on_idle=on_idle)
+        asyncio.run(bridge.run(receiving) if bridge else receiving)
         summary = recorder.finish()
     except KeyboardInterrupt:
         summary = recorder.finish(error="사용자 중단")

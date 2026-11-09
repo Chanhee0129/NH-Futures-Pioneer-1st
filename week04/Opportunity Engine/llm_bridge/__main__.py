@@ -1,3 +1,3 @@
-from .demo import main
+from .rehearsal import main
 
 raise SystemExit(main())

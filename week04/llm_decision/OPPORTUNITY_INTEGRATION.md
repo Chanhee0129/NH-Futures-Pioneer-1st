@@ -1,6 +1,8 @@
 # Opportunity Engine 연결 · 2026-11-10 09:00 KST 테스트 안내
 
-최신 구현은 **[별도 llm_bridge 패키지](../Opportunity%20Engine/llm_bridge/README.md)**에 있다.
+최신 정본 v1은 **[llm_bridge/FINAL_V1.md](../Opportunity%20Engine/llm_bridge/FINAL_V1.md)**에 있다.
+현재 브랜치는 `feat/week04-final-design-v1`, 새 진입점은 `python -m week04.llm_decision.final_rehearsal`다.
+아래 기존 통합 이력·호환 명령보다 정본 문서의 모드/정책/검증 결과를 우선한다.
 원본 대비 수정 라인·신규 파일·실제 모델 판단 기록과 API 점검 항목도 해당 문서에 정리했다.
 
 첫 테스트 범위는 **실시간 시세 수신 → 1분봉 → 정량 후보 생성**이다. LLM은 선택형 SHADOW다.

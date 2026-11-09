@@ -1,0 +1,65 @@
+{
+  "notice": "Actual NH DEMO read-only observation. No valid candidate or live LLM assessment was produced. Orders, fills and exits NOT VERIFIED.",
+  "summary": {
+    "mode": "domestic_demo_websocket",
+    "execution_mode": "none",
+    "orders_sent": 0,
+    "fills_generated": 0,
+    "data_kinds": [],
+    "counts": {
+      "events": 100,
+      "observations": 0,
+      "candidates": 0,
+      "llm_decisions": 0,
+      "reviewed_candidates": 0,
+      "ws_messages": 88
+    },
+    "statuses": {
+      "blocked": 34,
+      "stream_reset": 34,
+      "invalid_stream_record": 32
+    },
+    "error": null,
+    "notice": "계산·후보·LLM 응답 검증 기록입니다. 모의계좌 주문·체결 또는 수익률 기록이 아닙니다."
+  },
+  "contracts": [
+    {
+      "symbol": "A566C000",
+      "expiry": "20261210",
+      "source": "https://apidev.futures.co.kr/guide/master/stk_fut_opt.mst.gz",
+      "master_reference": "w4_master_e2a1ffd9dad441678510d2bd187dca39"
+    },
+    {
+      "symbol": "A056C000",
+      "expiry": "20261210",
+      "source": "https://apidev.futures.co.kr/guide/master/fut_opt.mst.gz",
+      "master_reference": "w4_master_8e6a20a93b8742aa9a03f54b5cfda754"
+    }
+  ],
+  "market_timestamp_example": {
+    "received_at": "2026-11-09T10:24:39.670404+09:00",
+    "message": {
+      "header": {
+        "action_code": "KB",
+        "action_sym": "A056C000"
+      },
+      "body": {
+        "sym": "A056C000",
+        "exch_tm": "102440",
+        "bid_pric_1": "786.84",
+        "ask_pric_1": "787.14",
+        "bid_qty_1": "1",
+        "ask_qty_1": "2"
+      }
+    }
+  },
+  "unverified": [
+    "NAVER_tick_and_session",
+    "fees",
+    "live_liquidity",
+    "clock_alignment",
+    "valid_bar_warmup",
+    "live_candidate_to_llm",
+    "orders_fills_exits"
+  ]
+}

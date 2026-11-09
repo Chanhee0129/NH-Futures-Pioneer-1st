@@ -12,10 +12,10 @@ def bind_evidence_ids(output_model, evidence_ids):
             def visit(node):
                 if isinstance(node, dict):
                     for name, prop in node.get('properties', {}).items():
-                        if name == 'evidence_id':
+                        if name in {'evidence_id', 'source_id'}:
                             if allowed:
                                 prop['enum'] = allowed
-                        elif name.endswith('evidence_ids') and prop.get('type') == 'array':
+                        elif (name.endswith('evidence_ids') or name == 'market_observation_ids') and prop.get('type') == 'array':
                             if allowed:
                                 prop['items']['enum'] = allowed
                             else:

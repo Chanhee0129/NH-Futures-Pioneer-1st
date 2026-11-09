@@ -95,3 +95,55 @@ class EventEvidenceBuilder:
             evidence=[x for x in external.evidence if x.evidence_id != e.evidence_id]+[e], events=external.events,
             coverage='INCOMPLETE' if missing else external.coverage, missing_sources=missing)
         return snapshot, market
+
+    def packet(self, candidate, external):
+        """Final-design input freezes at original candidate reception, not model completion."""
+        from hashlib import sha256
+        from .schemas import EventDocument, EvidencePacket
+        from .market_context import snapshot_id
+        asof = instant(candidate['created_at'])
+        if external is None:
+            external = EvidenceSnapshot(asof=asof, knowledge_cutoff=candidate['model']['fitted_at'], evidence=[], events=[],
+                coverage='COMPLETE' if self.mode == 'MOCK' else 'INCOMPLETE',
+                missing_sources=[] if self.mode == 'MOCK' else ['required_source_monitor_not_configured'])
+        ext = EvidenceSnapshot.model_validate(external)
+        if ext.asof > asof or ext.knowledge_cutoff > asof:
+            raise ValueError('External state is later than candidate reception')
+        documents = []
+        for e in sorted(ext.evidence, key=lambda x: x.evidence_id):
+            if self.mode != 'MOCK' and e.synthetic:
+                raise ValueError('Synthetic document in SHADOW')
+            if e.document_type == 'MARKET':
+                continue  # Market provenance is rebuilt from the actual frozen candidate only.
+            documents.append(EventDocument(evidence_id=e.evidence_id, event_id=e.event_id, source=e.source,
+                url=e.source_reference, document_type=e.document_type, published_at=e.published_at,
+                first_seen_at=e.first_seen_at, collected_at=e.first_seen_at, content_hash=e.content_hash,
+                version=e.content_version, excerpt_range=(0, len(e.text)), asset='NAVER',
+                novelty='NEW' if e.published_at > ext.knowledge_cutoff else 'REPEATED',
+                material_status='REVIEWED' if e.verified else 'UNVERIFIED', verified=e.verified, synthetic=e.synthetic, text=e.text))
+        row = candidate['snapshot']
+        if instant(row['observed_at']) != asof:
+            raise ValueError('Market snapshot reception mismatch')
+        if self.mode != 'MOCK' and row['data_kind'] == 'synthetic':
+            raise ValueError('Synthetic market in SHADOW')
+        body = json.dumps(row, sort_keys=True, ensure_ascii=False, allow_nan=False)
+        sid = snapshot_id(row)
+        published = max(instant(row[role]['quote_time']) for role in ('naver', 'index'))
+        documents.append(EventDocument(evidence_id=sid, event_id=sid, source=row['source'],
+            url='market:'+row['source']+':'+sid, document_type='MARKET', published_at=published,
+            first_seen_at=asof, collected_at=asof, content_hash=sha256(body.encode()).hexdigest(), version=1,
+            excerpt_range=(0, len(body)), asset='NAVER_INDEX_PAIR', novelty='UNKNOWN', material_status='REVIEWED',
+            verified=True, synthetic=row['data_kind'] == 'synthetic', text=body))
+        verified_ids = {d.evidence_id for d in documents if d.verified}
+        released_missing = any(e.required and (e.status in {'RELEASED_MISSING', 'DOWNLOAD_FAILED', 'PARSE_FAILED'} or
+            (e.status == 'REVIEWED' and (not e.evidence_ids or not set(e.evidence_ids) <= verified_ids))) for e in ext.events)
+        missing = list(ext.missing_sources)
+        if (asof-ext.asof).total_seconds() > self.max_evidence_age:
+            missing.append('source_monitor_snapshot_stale')
+        status = ('MATERIAL_UNRESOLVED' if released_missing else 'SYSTEM_UNAVAILABLE' if missing or ext.coverage != 'COMPLETE'
+                  else 'REVIEWED' if any(d.document_type != 'MARKET' for d in documents) else 'NO_NEW_EVENT')
+        packet = EvidencePacket(as_of=asof, knowledge_cutoff=ext.knowledge_cutoff, documents=documents,
+            events=ext.events, material_status=status, missing_sources=missing)
+        self.log.write('evidence_memos', {'kind': 'point_in_time_packet', 'candidate_id': candidate['candidate_id'],
+            'packet': wire(packet), 'collection_time_basis': 'Document collected_at is its recorded first capture, not a fabricated refresh.'})
+        return packet

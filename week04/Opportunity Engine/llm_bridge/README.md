@@ -1,5 +1,9 @@
 # LLM Spread Reversion Validator
 
+현재 코드·실행 방법·테스트·실제 SHADOW 결과는 **[정본 v1 보고서](FINAL_V1.md)**에 있다.
+`live --llm-shadow`와 기본 CLI는 정본의 H1/H2/H3·두 단계 모델·결정론적 정책을 사용한다.
+아래는 이전 호환 경로의 구현 이력이다. 새 실행 경로에는 정본 보고서를 적용한다.
+
 원본 `OpportunityEngine` 위에 붙이는 선택형 검토 패키지다. 새 정량 엔진이나 주문 모듈을 만들지 않는다.
 `StreamOpportunity`가 낸 `candidate` 이벤트만 worker에 제출하고, 완료 응답은 피드 스레드에서
 기존 `accept_decision()`으로 넘긴다. 기본 live는 계속 LLM 없이 실행된다.
