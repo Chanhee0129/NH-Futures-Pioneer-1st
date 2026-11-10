@@ -10,13 +10,20 @@ from week03.archive.src.data.nh_master import fetch_master
 from week03.archive.src.data.nh_stream import verify_bar_clock
 
 
-def capture(directory, seconds=200):
+def capture(directory, seconds=200, roots=None):
     if not 180 <= seconds <= 600:
         raise ValueError('calibration_duration_180_to_600_seconds')
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
-    master = fetch_master()
-    codes = {r['comd']:r['code'] for r in master['selected_rows']}
+    if roots is None:
+        master = fetch_master()
+        codes = {r['comd']:r['code'] for r in master['selected_rows']}
+    else:
+        from .catalog import fetch_catalog
+        catalog,_=fetch_catalog()
+        if len(roots)!=2 or len(set(roots))!=2 or not set(roots)<=catalog.keys():
+            raise ValueError('two_verified_master_roots_required')
+        codes={r:catalog[r]['code'] for r in roots}
     client = ReadClient(); client.connect()
     records = []
     deadline = time.monotonic()+seconds
@@ -37,8 +44,9 @@ def capture(directory, seconds=200):
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--duration',type=int,default=200)
+    p.add_argument('--pair',help='Optional verified roots, e.g. M2K/MYM')
     args=p.parse_args()
-    try:capture(args.output,args.duration)
+    try:capture(args.output,args.duration,args.pair.split('/') if args.pair else None)
     except Exception as exc:
         print(json.dumps({'status':'BLOCKED','error_type':type(exc).__name__,'orders_sent':0}))
         raise SystemExit(1) from None

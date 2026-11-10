@@ -4,7 +4,7 @@ This is a minimum macro monitor, not complete coverage of every US index constit
 It uses the domestic PIT/version store, without the Samsung timezone exception.
 """
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import parsedate_to_datetime, format_datetime
 import hashlib
 import html
 import threading
@@ -21,22 +21,46 @@ SOURCES = (
 )
 
 
+def feed_items(root):
+    if root.tag=='rss' and root.find('channel') is not None:
+        return root.findall('./channel/item')
+    # Bank of Canada's official feed is RSS 1.0/RDF with an explicit dc:date.
+    if root.tag=='{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF':
+        ns={'rss':'http://purl.org/rss/1.0/','dc':'http://purl.org/dc/elements/1.1/'}
+        if root.find('rss:channel',ns) is None:raise ValueError('missing_rdf_channel')
+        out=[]
+        for raw in root.findall('rss:item',ns):
+            item=ET.Element('item')
+            for key in ('title','link','description'):
+                ET.SubElement(item,key).text=raw.findtext('rss:'+key,'',ns)
+            date=raw.findtext('dc:date','',ns)
+            # Invalid per-item time stays a per-item quarantine, not a feed-wide failure.
+            try:
+                at=datetime.fromisoformat(date.replace('Z','+00:00'))
+                date=format_datetime(at) if at.tzinfo else ''
+            except ValueError:date=''
+            ET.SubElement(item,'pubDate').text=date
+            out.append(item)
+        return out
+    raise ValueError('expected_official_rss_channel')
+
+
 class USMacroCollector:
-    def __init__(self, logger, destination, *, fetch=download, clock=None):
+    def __init__(self, logger, destination, *, fetch=download, clock=None, sources=None, asset_id=ASSET):
         self.log=logger;self.builder=EvidenceBuilder(logger);self.destination=destination
         self.fetch=fetch;self.clock=clock or (lambda:datetime.now(timezone.utc))
         self.last=None;self.results=[];self._stop=threading.Event();self._thread=None
         self._snapshots=deque(maxlen=10);self._lock=threading.Lock()
+        self.sources=SOURCES if sources is None else tuple(sources)
+        self.asset_id=asset_id
 
     def poll_once(self):
         results=[]
-        for source,url,host in SOURCES:
+        for source,url,host in self.sources:
             status='COMPLETE';ids=[];quarantined=0
             try:
                 raw,_=self.fetch(url);root=ET.fromstring(raw)
-                if root.tag!='rss' or root.find('channel') is None:
-                    raise ValueError('expected_rss_channel')
-                for item in root.findall('./channel/item'):
+                for item in feed_items(root):
                     try:
                         title=html.unescape(item.findtext('title','')).strip()
                         link=item.findtext('link','').strip()
@@ -58,20 +82,20 @@ class USMacroCollector:
                         evidence=self.builder.ingest(event_id=link,source=source,document_type='NEWS',
                             published_at=published,source_reference=link,text=excerpt,relevant_facts=[title],
                             verified=True,verification_reference=url+';official_body_title_match;RSS_excerpt_only',
-                            asset_id=ASSET,raw_hash=hashlib.sha256(ET.tostring(item)+body).hexdigest())
+                            asset_id=self.asset_id,raw_hash=hashlib.sha256(ET.tostring(item)+body).hexdigest())
                         ids.append(evidence.evidence_id)
                     except Exception as exc:
                         quarantined+=1;status='PARTIAL'
                         self.log.write('live_item_quarantined',{'source':source,'error_type':type(exc).__name__})
-                result={'source':source,'asset_id':ASSET,'required':True,'status':status,
+                result={'source':source,'asset_id':self.asset_id,'required':True,'status':status,
                         'checked_at':self.clock().isoformat(),'evidence_ids':ids,'quarantined_items':quarantined}
             except Exception as exc:
-                result={'source':source,'asset_id':ASSET,'required':True,'status':'FAILED','evidence_ids':ids,
+                result={'source':source,'asset_id':self.asset_id,'required':True,'status':'FAILED','evidence_ids':ids,
                         'checked_at':self.clock().isoformat(),'error_type':type(exc).__name__}
                 if isinstance(getattr(exc,'code',None),int):result['http_status']=exc.code
             results.append(result);self.log.write('source_poll',result)
         now=self.clock()
-        snapshot=snapshot_after_polls(self.builder,now,now,results,asset_id=ASSET)
+        snapshot=snapshot_after_polls(self.builder,now,now,results,asset_id=self.asset_id)
         publish_snapshot(snapshot,self.destination)
         with self._lock:
             self.last=snapshot;self.results=results;self._snapshots.append(snapshot)

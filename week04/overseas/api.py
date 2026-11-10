@@ -11,6 +11,7 @@ from week03.archive.src.execution.nh_demo import NHBrokerDemo, READ_NAMES, quant
 from week03.archive.src.instruments import SPECS
 
 UTC = timezone.utc
+EXTENDED_READ_NAMES = READ_NAMES | {"chart-daily", "order-error"}
 
 
 class OverseasError(ValueError):
@@ -28,7 +29,7 @@ class ReadClient(NHBrokerDemo):
         self.calls = 0
 
     def _call(self, name, payload):
-        if name not in READ_NAMES | {"token", "price"}:
+        if name not in EXTENDED_READ_NAMES | {"token", "price"}:
             raise OverseasError("read_only_endpoint_required")
         if name != "token" and not self._token:
             raise OverseasError("authentication_required")
