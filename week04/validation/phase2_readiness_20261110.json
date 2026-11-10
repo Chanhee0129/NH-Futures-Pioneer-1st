@@ -1,0 +1,1016 @@
+{
+  "baseline_commit": "e6677c3e885cf8fdcceb8605468de9330b70c1f9",
+  "branch": "fix/week04-error-fix",
+  "date": "2026-11-10",
+  "baseline_tests": {
+    "passed": 828,
+    "subtests_passed": 491
+  },
+  "final_tests": {
+    "passed": 859,
+    "subtests_passed": 491,
+    "new_tests": 31
+  },
+  "account_auto_issued": {
+    "run": "domestic_demo_account_check_20261110_154734_49bcae",
+    "environment": "DEMO",
+    "success": true,
+    "account_queries_succeeded": true,
+    "open_position_count": 0,
+    "pending_order_count": 0,
+    "requests_attempted": 9,
+    "orders_sent": 0,
+    "cancels_sent": 0,
+    "source": "issued",
+    "stages": [
+      {
+        "stage": "access_token",
+        "status": "ok"
+      },
+      {
+        "stage": "open-interest",
+        "status": "ok",
+        "open_position_count": 0,
+        "request": {
+          "api": "open-interest",
+          "sent_at": "2026-11-10T15:47:34.410535+09:00",
+          "received_at": "2026-11-10T15:47:34.731732+09:00",
+          "same_token_as_previous_request": null,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "str",
+            "nxt_key": "str",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "missing"
+          },
+          "elapsed_ms": 328.0
+        }
+      },
+      {
+        "stage": "order-history",
+        "status": "ok",
+        "pending_order_count": 0,
+        "request": {
+          "api": "order-history",
+          "sent_at": "2026-11-10T15:47:34.731732+09:00",
+          "received_at": "2026-11-10T15:47:35.086383+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "str",
+            "nxt_key": "str",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "missing"
+          },
+          "elapsed_ms": 344.0
+        }
+      },
+      {
+        "stage": "price",
+        "status": "ok",
+        "symbol": "A116B000",
+        "request": {
+          "api": "price",
+          "sent_at": "2026-11-10T15:47:35.086383+09:00",
+          "received_at": "2026-11-10T15:47:35.396706+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "str",
+            "last_pric": "str",
+            "ord_psb_qty": "missing"
+          },
+          "elapsed_ms": 313.0
+        }
+      },
+      {
+        "stage": "orderable-quantity",
+        "status": "ok",
+        "symbol": "A116B000",
+        "side": "BUY",
+        "request": {
+          "api": "orderable-quantity",
+          "sent_at": "2026-11-10T15:47:35.396706+09:00",
+          "received_at": "2026-11-10T15:47:35.750650+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "str"
+          },
+          "elapsed_ms": 359.0
+        }
+      },
+      {
+        "stage": "orderable-quantity",
+        "status": "ok",
+        "symbol": "A116B000",
+        "side": "SELL",
+        "request": {
+          "api": "orderable-quantity",
+          "sent_at": "2026-11-10T15:47:35.750650+09:00",
+          "received_at": "2026-11-10T15:47:36.105469+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "str"
+          },
+          "elapsed_ms": 359.0
+        }
+      },
+      {
+        "stage": "price",
+        "status": "ok",
+        "symbol": "A056B000",
+        "request": {
+          "api": "price",
+          "sent_at": "2026-11-10T15:47:36.106471+09:00",
+          "received_at": "2026-11-10T15:47:36.408135+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "str",
+            "last_pric": "str",
+            "ord_psb_qty": "missing"
+          },
+          "elapsed_ms": 297.0
+        }
+      },
+      {
+        "stage": "orderable-quantity",
+        "status": "ok",
+        "symbol": "A056B000",
+        "side": "BUY",
+        "request": {
+          "api": "orderable-quantity",
+          "sent_at": "2026-11-10T15:47:36.408135+09:00",
+          "received_at": "2026-11-10T15:47:36.762973+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "str"
+          },
+          "elapsed_ms": 360.0
+        }
+      },
+      {
+        "stage": "orderable-quantity",
+        "status": "ok",
+        "symbol": "A056B000",
+        "side": "SELL",
+        "request": {
+          "api": "orderable-quantity",
+          "sent_at": "2026-11-10T15:47:36.763974+09:00",
+          "received_at": "2026-11-10T15:47:37.117282+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "str"
+          },
+          "elapsed_ms": 343.0
+        }
+      },
+      {
+        "stage": "deposit",
+        "status": "ok",
+        "request": {
+          "api": "deposit",
+          "sent_at": "2026-11-10T15:47:37.117282+09:00",
+          "received_at": "2026-11-10T15:47:37.483609+09:00",
+          "same_token_as_previous_request": true,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true,
+            "single_bearer_prefix": true
+          },
+          "http_status": 200,
+          "codes": {},
+          "error_message_kind": "absent",
+          "response_schema": {
+            "nrec": "missing",
+            "nxt_key": "missing",
+            "Occurs1": "missing",
+            "sym_exch": "missing",
+            "last_pric": "missing",
+            "ord_psb_qty": "missing"
+          },
+          "elapsed_ms": 375.0
+        }
+      }
+    ]
+  },
+  "app_cache": {
+    "status": "BLOCKED_EXPIRED",
+    "expires_at": "2026-11-03T09:41:49+09:00",
+    "file_modified_at": "2026-11-08T16:44:01+09:00",
+    "key_pair_matches_configuration": true,
+    "stored_key_fingerprint_matches": true,
+    "source_code_default_matches": "~/NHFutures/config",
+    "running_app_process_identified": false,
+    "alternate_runtime_path": "NOT_VERIFIED",
+    "files_changed": false
+  },
+  "prior_runs": [
+    {
+      "run": "domestic_demo_websocket_20261110_144326_420725_82e475",
+      "mode": "domestic_demo_websocket",
+      "data_kinds": [
+        "live_market"
+      ],
+      "artifact_availability": {
+        "summary.json": true,
+        "events.jsonl": true,
+        "observations.jsonl": true,
+        "ws_messages.jsonl": true,
+        "candidates.jsonl": true,
+        "warmup_report.json": true,
+        "runtime_config.json": false,
+        "settings_used.json": true,
+        "daily_calibration_report.json": false
+      },
+      "start": "2026-11-10T14:43:26.424456+09:00",
+      "end": "2026-11-10T14:48:26.555145+09:00",
+      "clock_basis": "first/last recorded artifact timestamps; not process lifetime",
+      "pre_cutoff_observed_seconds": 300.130689,
+      "ws_rows": 6179,
+      "market_frames": 6176,
+      "channels": {
+        "A056B000": {
+          "KA": 2025,
+          "KB": 2143
+        },
+        "A116B000": {
+          "KB": 1134,
+          "KA": 874
+        }
+      },
+      "observation_rows": 2365,
+      "aligned_bars": 4,
+      "valid_leg_bars_lower_bound": {
+        "A116B000": 4,
+        "A056B000": 4
+      },
+      "unpaired_valid_leg_bars": null,
+      "leg_bar_basis": "distinct completed positive-volume snapshots; unpaired bars unlogged",
+      "history_seeded": false,
+      "seeded_bars": 0,
+      "beta_source": "daily_returns",
+      "beta": 1.1736664199279507,
+      "r_squared": 0.96715460436647,
+      "calibration_freshness_now": {
+        "status": "INVALID",
+        "last_price_date": "2026-11-06",
+        "basis": "current_calendar_guard; not an original run gate"
+      },
+      "z_observations": 0,
+      "max_abs_z": null,
+      "mean_abs_z": null,
+      "entry_band_hits": 0,
+      "candidate_count": 0,
+      "status_counts": {
+        "history_unavailable": 1,
+        "blocked": 2,
+        "stream_reset": 2,
+        "volume_recovered": 41,
+        "discarded_bar": 1,
+        "warming_up": 4,
+        "quote_refreshed": 2361
+      },
+      "reason_counts": {
+        "websocket_reference_unavailable": 1,
+        "session_init_failed": 2,
+        "same_minute_cumulative_delta": 41,
+        "partial_missing_or_empty_bar": 1,
+        "insufficient_baseline_samples": 4,
+        "latest_quotes_updated": 2361,
+        "stream_stopped": 2
+      },
+      "first_gate_counts": {
+        "preparation": 4
+      },
+      "evaluation_trace": [
+        {
+          "observed_at": "2026-11-10T14:45:04.115293+09:00",
+          "status": "warming_up",
+          "reason": "insufficient_baseline_samples",
+          "first_failed_gate": "preparation",
+          "z_score": null
+        },
+        {
+          "observed_at": "2026-11-10T14:46:02.095110+09:00",
+          "status": "warming_up",
+          "reason": "insufficient_baseline_samples",
+          "first_failed_gate": "preparation",
+          "z_score": null
+        },
+        {
+          "observed_at": "2026-11-10T14:47:02.127245+09:00",
+          "status": "warming_up",
+          "reason": "insufficient_baseline_samples",
+          "first_failed_gate": "preparation",
+          "z_score": null
+        },
+        {
+          "observed_at": "2026-11-10T14:48:02.130896+09:00",
+          "status": "warming_up",
+          "reason": "insufficient_baseline_samples",
+          "first_failed_gate": "preparation",
+          "z_score": null
+        }
+      ],
+      "primary_blocker": "insufficient_baseline_samples",
+      "evaluated_bars_without_entry_signal": 0,
+      "zero_candidate_types": [
+        "A"
+      ],
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": null,
+      "diagnostic_orders_sent": 0,
+      "diagnostic_network_calls": 0
+    },
+    {
+      "run": "approved_pipeline_paper_20261110_144928_251949_e8a574",
+      "mode": "approved_pipeline_paper",
+      "data_kinds": [
+        "live_market"
+      ],
+      "artifact_availability": {
+        "summary.json": true,
+        "events.jsonl": true,
+        "observations.jsonl": true,
+        "ws_messages.jsonl": true,
+        "candidates.jsonl": true,
+        "warmup_report.json": true,
+        "runtime_config.json": false,
+        "settings_used.json": true,
+        "daily_calibration_report.json": false
+      },
+      "start": "2026-11-10T14:49:29.636393+09:00",
+      "end": "2026-11-10T14:54:29.775728+09:00",
+      "clock_basis": "first/last recorded artifact timestamps; not process lifetime",
+      "pre_cutoff_observed_seconds": 300.139335,
+      "ws_rows": 5498,
+      "market_frames": 5497,
+      "channels": {
+        "A116B000": {
+          "KB": 1160,
+          "KA": 855
+        },
+        "A056B000": {
+          "KB": 1842,
+          "KA": 1640
+        }
+      },
+      "observation_rows": 1437,
+      "aligned_bars": 3,
+      "valid_leg_bars_lower_bound": {
+        "A116B000": 3,
+        "A056B000": 3
+      },
+      "unpaired_valid_leg_bars": null,
+      "leg_bar_basis": "distinct completed positive-volume snapshots; unpaired bars unlogged",
+      "history_seeded": true,
+      "seeded_bars": 349,
+      "beta_source": "daily_returns",
+      "beta": 1.1736664199279507,
+      "r_squared": 0.96715460436647,
+      "calibration_freshness_now": {
+        "status": "INVALID",
+        "last_price_date": "2026-11-06",
+        "basis": "current_calendar_guard; not an original run gate"
+      },
+      "z_observations": 3,
+      "max_abs_z": 1.7611150696470457,
+      "mean_abs_z": 1.0971637787785629,
+      "entry_band_hits": 0,
+      "candidate_count": 0,
+      "status_counts": {
+        "history_seeded": 1,
+        "blocked": 1,
+        "incomplete_bar": 1,
+        "discarded_bar": 2,
+        "volume_recovered": 33,
+        "observing": 3,
+        "quote_refreshed": 1434,
+        "decision_stopped": 1,
+        "stream_stopped": 1,
+        "unknown": 1,
+        "execution_worker_stopped": 1
+      },
+      "reason_counts": {
+        "historical_bars_loaded": 1,
+        "missing_trade_ticks": 2,
+        "partial_missing_or_empty_bar": 2,
+        "same_minute_cumulative_delta": 33,
+        "below_entry_threshold": 3,
+        "latest_quotes_updated": 1434,
+        "stop_requested": 1,
+        "run_finished": 1,
+        "ready": 1,
+        "worker_finished": 1
+      },
+      "first_gate_counts": {
+        "entry_signal": 3
+      },
+      "evaluation_trace": [
+        {
+          "observed_at": "2026-11-10T14:52:03.037372+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.7611150696470457
+        },
+        {
+          "observed_at": "2026-11-10T14:53:04.028329+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.3273026581479062
+        },
+        {
+          "observed_at": "2026-11-10T14:54:02.045335+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.2030736085407371
+        }
+      ],
+      "primary_blocker": "below_entry_threshold",
+      "evaluated_bars_without_entry_signal": 3,
+      "zero_candidate_types": [
+        "A"
+      ],
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": 0,
+      "diagnostic_orders_sent": 0,
+      "diagnostic_network_calls": 0
+    },
+    {
+      "run": "approved_pipeline_paper_20261110_145516_197959_563cab",
+      "mode": "approved_pipeline_paper",
+      "data_kinds": [
+        "live_market"
+      ],
+      "artifact_availability": {
+        "summary.json": true,
+        "events.jsonl": true,
+        "observations.jsonl": true,
+        "ws_messages.jsonl": true,
+        "candidates.jsonl": true,
+        "warmup_report.json": true,
+        "runtime_config.json": true,
+        "settings_used.json": true,
+        "daily_calibration_report.json": false
+      },
+      "start": "2026-11-10T14:55:20.652074+09:00",
+      "end": "2026-11-10T15:00:20.765193+09:00",
+      "clock_basis": "first/last recorded artifact timestamps; not process lifetime",
+      "pre_cutoff_observed_seconds": 279.347926,
+      "ws_rows": 6298,
+      "market_frames": 6297,
+      "channels": {
+        "A116B000": {
+          "KB": 1270,
+          "KA": 1135
+        },
+        "A056B000": {
+          "KA": 1873,
+          "KB": 2019
+        }
+      },
+      "observation_rows": 547,
+      "aligned_bars": 1,
+      "valid_leg_bars_lower_bound": {
+        "A116B000": 1,
+        "A056B000": 1
+      },
+      "unpaired_valid_leg_bars": null,
+      "leg_bar_basis": "distinct completed positive-volume snapshots; unpaired bars unlogged",
+      "history_seeded": true,
+      "seeded_bars": 355,
+      "beta_source": "daily_returns",
+      "beta": 1.1736664199279507,
+      "r_squared": 0.96715460436647,
+      "calibration_freshness_now": {
+        "status": "INVALID",
+        "last_price_date": "2026-11-06",
+        "basis": "current_calendar_guard; not an original run gate"
+      },
+      "z_observations": 1,
+      "max_abs_z": 0.6582601370553068,
+      "mean_abs_z": 0.6582601370553068,
+      "entry_band_hits": 0,
+      "candidate_count": 0,
+      "status_counts": {
+        "history_seeded": 1,
+        "volume_recovered": 43,
+        "blocked": 2,
+        "incomplete_bar": 2,
+        "discarded_bar": 4,
+        "observing": 1,
+        "quote_refreshed": 546,
+        "decision_stopped": 1,
+        "stream_stopped": 1,
+        "unknown": 1,
+        "execution_worker_stopped": 1
+      },
+      "reason_counts": {
+        "historical_bars_loaded": 1,
+        "same_minute_cumulative_delta": 43,
+        "missing_trade_ticks": 4,
+        "partial_missing_or_empty_bar": 4,
+        "below_entry_threshold": 1,
+        "latest_quotes_updated": 546,
+        "stop_requested": 1,
+        "run_finished": 1,
+        "ready": 1,
+        "worker_finished": 1
+      },
+      "first_gate_counts": {
+        "entry_signal": 1
+      },
+      "evaluation_trace": [
+        {
+          "observed_at": "2026-11-10T14:58:02.025512+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.6582601370553068
+        }
+      ],
+      "primary_blocker": "below_entry_threshold",
+      "evaluated_bars_without_entry_signal": 1,
+      "zero_candidate_types": [
+        "A"
+      ],
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": 0,
+      "diagnostic_orders_sent": 0,
+      "diagnostic_network_calls": 0
+    }
+  ],
+  "daily_history": {
+    "run": "domestic_demo_stock_comparison_20261110_154738_007319_64817f",
+    "requested_end_date": "2026-11-09",
+    "legs": {
+      "A116B000": {
+        "symbol": "A116B000",
+        "status": "available",
+        "reason": null,
+        "returned_rows": 56,
+        "valid_rows": 56,
+        "positive_volume_rows": 56,
+        "first_date": "2026-08-14",
+        "last_date": "2026-11-06",
+        "outside_date_rows": 0,
+        "today_or_future_rows": 0,
+        "weekend_rows": 0,
+        "zero_volume_rows": 0,
+        "duplicate_rows": 0,
+        "conflicting_rows": 0,
+        "response_shape": {
+          "response_type": "object",
+          "nrec_present": true,
+          "nrec_type": "string",
+          "occurs1_present": true,
+          "occurs1_type": "array",
+          "symbol_present": true,
+          "symbol_matches": true,
+          "actual_rows": 56,
+          "declared_count": 56
+        },
+        "continuation_present": true,
+        "freshness": {
+          "expected_last_session": "2026-11-09",
+          "calendar_version": "krx-day-2026-reviewed-20261110",
+          "latest_session_present": false,
+          "latest_session_positive_volume": false,
+          "status": "MISSING_LATEST_SESSION",
+          "pages_requested": 1
+        }
+      },
+      "A056B000": {
+        "symbol": "A056B000",
+        "status": "available",
+        "reason": null,
+        "returned_rows": 118,
+        "valid_rows": 118,
+        "positive_volume_rows": 97,
+        "first_date": "2026-05-15",
+        "last_date": "2026-11-06",
+        "outside_date_rows": 0,
+        "today_or_future_rows": 0,
+        "weekend_rows": 0,
+        "zero_volume_rows": 21,
+        "duplicate_rows": 0,
+        "conflicting_rows": 0,
+        "response_shape": {
+          "response_type": "object",
+          "nrec_present": true,
+          "nrec_type": "string",
+          "occurs1_present": true,
+          "occurs1_type": "array",
+          "symbol_present": true,
+          "symbol_matches": true,
+          "actual_rows": 118,
+          "declared_count": 118
+        },
+        "continuation_present": true,
+        "freshness": {
+          "expected_last_session": "2026-11-09",
+          "calendar_version": "krx-day-2026-reviewed-20261110",
+          "latest_session_present": false,
+          "latest_session_positive_volume": false,
+          "status": "MISSING_LATEST_SESSION",
+          "pages_requested": 1
+        }
+      }
+    },
+    "narrow_range": {
+      "observed_at": "2026-11-10T15:41:26.582992+09:00",
+      "endpoint": "https://apidemo.futures.co.kr/trade/v1/domestic/chart-daily",
+      "results": [
+        {
+          "symbol": "A116B000",
+          "requested_start": "20261011",
+          "requested_end": "20261109",
+          "status": "received",
+          "rows": 20,
+          "first_date": "20261012",
+          "last_date": "20261106",
+          "nov9_present": false,
+          "cursor": "20261012",
+          "pages_requested": 1,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true
+          }
+        },
+        {
+          "symbol": "A056B000",
+          "requested_start": "20261011",
+          "requested_end": "20261109",
+          "status": "received",
+          "rows": 20,
+          "first_date": "20261012",
+          "last_date": "20261106",
+          "nov9_present": false,
+          "cursor": "20261012",
+          "pages_requested": 1,
+          "request_auth": {
+            "scope": "client_request_before_open",
+            "authorization_header_present": true,
+            "bearer_token_present": true
+          }
+        }
+      ],
+      "orders_sent": 0
+    },
+    "prepare_result": {
+      "command": "prepare-stock current report",
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "실행 실패: missing_latest_completed_session: expected=2026-11-09, actual=2026-11-06\n"
+    },
+    "server_side_cause": "NOT_VERIFIED; first page lacks Nov9 in both 180-day and 30-day requests",
+    "pagination": "one page per request; 30-day response cursor equals oldest returned date; further pages NOT_VERIFIED"
+  },
+  "product_snapshots": {
+    "A116B000": {
+      "status": "available",
+      "identity_verified": true,
+      "name": "삼성전자",
+      "symbol": "A116B000",
+      "contract_month": "2026-11",
+      "expiry_date": "2026-11-12",
+      "collected_at": "2026-11-10T15:47:40.262695+09:00",
+      "exchange_timestamp": null,
+      "freshness_verified": false,
+      "quote_kind": "snapshot",
+      "quality_flags": [],
+      "last_price": 198500.0,
+      "bid_price": 198400.0,
+      "ask_price": 198500.0,
+      "volume": 1670138,
+      "previous_volume": 2061913,
+      "open_interest": 2090942,
+      "multiplier": 10.0,
+      "notional_krw": 1985000.0,
+      "bid_ask_spread_bps": 5.039052658100277
+    },
+    "A056B000": {
+      "status": "available",
+      "identity_verified": true,
+      "name": "미니코스피200",
+      "symbol": "A056B000",
+      "contract_month": "2026-11",
+      "expiry_date": "2026-11-12",
+      "collected_at": "2026-11-10T15:47:41.532684+09:00",
+      "exchange_timestamp": null,
+      "freshness_verified": false,
+      "quote_kind": "snapshot",
+      "quality_flags": [],
+      "last_price": 812.9,
+      "bid_price": 812.86,
+      "ask_price": 812.9,
+      "volume": 157480,
+      "previous_volume": 170226,
+      "open_interest": 83678,
+      "multiplier": 50000.0,
+      "notional_krw": 40645000.0,
+      "bid_ask_spread_bps": 0.49207755142210413
+    }
+  },
+  "market_replay": {
+    "run": "websocket_replay_20261110_154421_724317_1fdf5b",
+    "mode": "websocket_replay",
+    "data_kinds": [
+      "recorded_market"
+    ],
+    "artifact_availability": {
+      "summary.json": true,
+      "events.jsonl": true,
+      "observations.jsonl": true,
+      "ws_messages.jsonl": true,
+      "candidates.jsonl": true,
+      "warmup_report.json": false,
+      "runtime_config.json": false,
+      "settings_used.json": true,
+      "daily_calibration_report.json": false
+    },
+    "start": "2026-11-10T14:55:20.652074+09:00",
+    "end": "2026-11-10T15:00:20.561810+09:00",
+    "clock_basis": "first/last recorded artifact timestamps; not process lifetime",
+    "pre_cutoff_observed_seconds": 279.347926,
+    "ws_rows": 6298,
+    "market_frames": 6297,
+    "channels": {
+      "A116B000": {
+        "KB": 1270,
+        "KA": 1135
+      },
+      "A056B000": {
+        "KA": 1873,
+        "KB": 2019
+      }
+    },
+    "observation_rows": 547,
+    "aligned_bars": 1,
+    "valid_leg_bars_lower_bound": {
+      "A116B000": 1,
+      "A056B000": 1
+    },
+    "unpaired_valid_leg_bars": null,
+    "leg_bar_basis": "distinct completed positive-volume snapshots; unpaired bars unlogged",
+    "history_seeded": true,
+    "seeded_bars": 355,
+    "beta_source": "daily_returns",
+    "beta": 1.1736664199279507,
+    "r_squared": 0.96715460436647,
+    "calibration_freshness_now": {
+      "status": "INVALID",
+      "last_price_date": "2026-11-06",
+      "basis": "current_calendar_guard; not an original run gate"
+    },
+    "z_observations": 0,
+    "max_abs_z": null,
+    "mean_abs_z": null,
+    "entry_band_hits": 0,
+    "candidate_count": 0,
+    "status_counts": {
+      "history_seeded": 1,
+      "volume_recovered": 43,
+      "blocked": 2,
+      "incomplete_bar": 2,
+      "discarded_bar": 4,
+      "warming_up": 1,
+      "quote_refreshed": 546
+    },
+    "reason_counts": {
+      "historical_bars_loaded": 1,
+      "same_minute_cumulative_delta": 43,
+      "missing_trade_ticks": 4,
+      "partial_missing_or_empty_bar": 4,
+      "invalid_daily_calibration": 1,
+      "latest_quotes_updated": 546
+    },
+    "first_gate_counts": {
+      "preparation": 1
+    },
+    "evaluation_trace": [
+      {
+        "observed_at": "2026-11-10T14:58:02.025512+09:00",
+        "status": "warming_up",
+        "reason": "invalid_daily_calibration",
+        "first_failed_gate": "preparation",
+        "z_score": null
+      }
+    ],
+    "primary_blocker": "invalid_daily_calibration",
+    "evaluated_bars_without_entry_signal": 0,
+    "zero_candidate_types": [
+      "A"
+    ],
+    "llm_calls": 0,
+    "orders_sent": 0,
+    "simulated_orders": null,
+    "diagnostic_orders_sent": 0,
+    "diagnostic_network_calls": 0
+  },
+  "synthetic_real_claude": {
+    "run": "synthetic_llm_paper_20261110_154411_687224_3b398d",
+    "input_kind": "synthetic",
+    "model": "anthropic:claude-sonnet-5-5",
+    "completed_api_calls": 2,
+    "call_records": [
+      {
+        "record_id": "w4_llm_calls_50ad0b74a1fd4ed2a503dd142c281446",
+        "recorded_at": "2026-11-09T10:23:07.594000+09:00",
+        "call_id": "call_45cf3a97cb474d559de4391dece2b297",
+        "stage": "event_analyst",
+        "model_version": "anthropic:claude-sonnet-5-5",
+        "returned_model": "claude-sonnet-5-5",
+        "prompt_version": "final-v1.1-company-aware",
+        "wall_clock_completed_utc": "2026-11-10T06:44:18.315336+00:00",
+        "latency_seconds": 6.575111100002687,
+        "budget_seconds": 29.985,
+        "usage": {
+          "input_tokens": 2263,
+          "output_tokens": 576,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "usage_status": "REPORTED",
+        "estimated_cost_usd": 0.010286,
+        "status": "COMPLETED",
+        "error_type": null
+      },
+      {
+        "record_id": "w4_llm_calls_0d55488d8f924eb592644dfef717f01b",
+        "recorded_at": "2026-11-09T10:23:14.172000+09:00",
+        "call_id": "call_58970d4cb3c042ca9229136846b1197d",
+        "stage": "reversion_validator",
+        "model_version": "anthropic:claude-sonnet-5-5",
+        "returned_model": "claude-sonnet-5-5",
+        "prompt_version": "final-v1.1-company-aware",
+        "wall_clock_completed_utc": "2026-11-10T06:44:24.891759+00:00",
+        "latency_seconds": 6.571845300000859,
+        "budget_seconds": 23.406,
+        "usage": {
+          "input_tokens": 6812,
+          "output_tokens": 518,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "usage_status": "REPORTED",
+        "estimated_cost_usd": 0.018804,
+        "status": "COMPLETED",
+        "error_type": null
+      }
+    ],
+    "mean_latency_seconds": 6.573478200001773,
+    "max_latency_seconds": 6.575111100002687,
+    "usage": {
+      "reported_calls": 2,
+      "input_tokens": 9075,
+      "output_tokens": 1094,
+      "estimated_cost_usd": 0.02909,
+      "unpriced_calls": 0,
+      "scope": "reported_anthropic_responses",
+      "currency": "USD",
+      "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+    },
+    "decision": {
+      "candidate_id": "315f4ac94ddd1c0decb1",
+      "decision_id": "decision_c72b21cea42244b1a1f2074b19cff01e",
+      "evidence_asof": "2026-11-09T01:23:01Z",
+      "valid_until": "2026-11-09T10:23:31+09:00",
+      "action": "FOLLOW_QUANT",
+      "reason_code": "NO_VERIFIED_STRONG_CONTRADICTION",
+      "explanation": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+      "evidence_ids": [
+        "mkt_f7dc0deeeba310415f5e9ae444b5c1b0"
+      ],
+      "requires_quant_recheck": true
+    },
+    "decision_elapsed_seconds": 13.172,
+    "candidate_ttl_seconds": 30,
+    "paper_approval_count": 1,
+    "simulated_order_requests": 4,
+    "simulated_closed_pairs": 1,
+    "simulated_flat_verified": true,
+    "nh_orders_sent": 0,
+    "real_market_candidate_verified": false,
+    "telemetry_note": "Original coordinator calls synthetic approvals mock and reports llm_calls=0. API ledger confirms 2; new harness summary separates actual model calls from synthetic approvals."
+  },
+  "nh_demo_orders": 0,
+  "nh_demo_fills": "NOT_VERIFIED",
+  "nh_demo_closes": "NOT_VERIFIED",
+  "performance": "NOT_VERIFIED; synthetic PnL is not market performance"
+}

@@ -71,10 +71,12 @@ class EvidenceBuilder:
                  if r['payload'].get('event_id') == event_id and
                  digest([r['payload']['event_id'], r['payload']['source'], r['payload']['document_type'],
                          r['payload']['source_reference']]) == logical]
-        signature = [sha, text, relevant_facts, verified, verification_reference, synthetic, asset_id]
+        signature = [sha, text, relevant_facts, verified, verification_reference, synthetic, asset_id,
+                     instant(published.isoformat()).isoformat()]
         last = max(prior, key=lambda e: e.content_version) if prior else None
         if last and signature == [last.content_hash, last.text, last.relevant_facts, last.verified,
-                                  last.verification_reference, last.synthetic, last.asset_id]:
+                                  last.verification_reference, last.synthetic, last.asset_id,
+                                  instant(last.published_at.isoformat()).isoformat()]:
             return last
         version = max((e.content_version for e in prior), default=0)+1
         eid = 'ev_' + digest([logical, *signature, version])[:32]

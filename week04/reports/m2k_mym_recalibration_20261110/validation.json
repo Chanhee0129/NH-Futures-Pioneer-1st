@@ -1,0 +1,19 @@
+{
+  "command": "python -X utf8 -m pytest -q week04/tests \"week04/Opportunity Engine/tests\" --tb=short",
+  "baseline": {
+    "passed": 1136,
+    "subtests_passed": 491
+  },
+  "final": {
+    "passed": 1172,
+    "failed": 0,
+    "subtests_passed": 491,
+    "warnings": 10,
+    "seconds": 44.84
+  },
+  "new_tests": 36,
+  "warnings": "statsmodels Pandas4Warning deprecations; not suppressed",
+  "final_output_sha256": "226c6880c6d2b3d9f4c4d1bb6e7834dceeb6057c68e0a5f288b2805732499468",
+  "native_opportunity_and_order_modules_modified": false,
+  "STRATEGY_E2E_SUCCESS": "NOT VERIFIED"
+}

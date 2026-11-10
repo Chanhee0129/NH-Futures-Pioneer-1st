@@ -6,7 +6,7 @@
 """
 from copy import deepcopy
 from dataclasses import replace
-from datetime import timedelta
+from datetime import timedelta, timezone
 from email.message import Message
 from email.utils import format_datetime
 import hashlib
@@ -172,7 +172,7 @@ def _settings(tmp_path, cfg, candidate, now, *, corporate_evidence=False):
 def pipeline(tmp_path, monkeypatch):
     resources = []
 
-    def build(scenario, *, automatic_context=False):
+    def build(scenario, *, automatic_context=False, source_case=None):
         http = ClaudeHttpOnlyFixture(scenario)
         # 실제 URL open을 비롯한 상위 처리 경로는 모두 생산 코드를 사용한다.
         monkeypatch.setattr(anthropic_provider.request, "build_opener", lambda *handlers: http)
@@ -183,6 +183,28 @@ def pipeline(tmp_path, monkeypatch):
             env.write_text("ANTHROPIC_API_KEY=test-only-claude-key\n", encoding="utf-8")
             settings = {"env_file": env}
             http.add_company_sources(now)
+            if source_case:
+                import xml.etree.ElementTree as ET
+                from week04.tests.test_live_evidence import newsroom_article
+                feed_url, article_url = list(http.sources)
+                if source_case == "future":
+                    http.add_company_sources(now + timedelta(minutes=2))
+                elif source_case == "partial":
+                    root = ET.fromstring(http.sources[feed_url][0])
+                    bad = deepcopy(root.find('./channel/item'))
+                    bad.find('pubDate').text = 'invalid-date'
+                    root.find('channel').append(bad)
+                    http.sources[feed_url] = ET.tostring(root), 'application/rss+xml'
+                elif source_case == "collision":
+                    root = ET.fromstring(http.sources[feed_url][0])
+                    published = now-timedelta(minutes=1)
+                    root.find('./channel/item/pubDate').text = format_datetime(
+                        published.replace(tzinfo=timezone.utc))
+                    title = root.findtext('./channel/item/title')
+                    http.sources[feed_url] = ET.tostring(root), 'application/rss+xml'
+                    http.sources[article_url] = newsroom_article(title=title, published=published), 'text/html'
+                else:
+                    raise AssertionError('Unknown offline source case')
         else:
             settings = _settings(tmp_path, cfg, event["candidate"], now, corporate_evidence=scenario == "veto")
         provider = ConfiguredDecisionProvider(cfg, audit_dir=tmp_path/"audit", clock=lambda: now, **settings)
@@ -345,3 +367,42 @@ def test_claude_rejection_or_transport_failure_never_submits_orders(pipeline, sc
     else:
         assert any(row.get("reason") == "decision_provider_failed" for row in events), events
         assert decisions.summary()["responses_blocked"] == 1
+
+
+def test_recovered_official_timestamp_enters_both_claude_stages_and_rechecks(pipeline):
+    decisions, execution, provider, broker, engine, event, http, recorder = pipeline(
+        "follow", automatic_context=True, source_case="collision")
+    evidence = provider.context_summary()["evidence"]["last_collection"]
+    assert evidence["coverage"] == "COMPLETE"
+    assert evidence["sources"][0]["timestamp_recovered_items"] == 1
+    assert decisions.capture(event)
+    events = _wait(decisions, execution, lambda: broker.orders_sent == 2)
+    assert provider.llm_calls == len(http.calls) == 2
+    assert decisions.summary()["approvals_submitted"] == 1
+    assert provider.log.store.records("w4_risk_recheck")
+    packet = next(p["evidence_packet"] for stage, p in http.calls if stage == "reversion_validator")
+    docs = [d for d in packet["documents"] if d["document_type"] != "MARKET"]
+    assert len(docs) == 1
+    assert parse_time(docs[0]["published_at"]) < parse_time(event["candidate"]["created_at"])
+    # Only RehearsalBroker receives these orders; no NH or Claude HTTP leaves the fixture.
+    execution.request_stop("fixture_close")
+    assert execution.join(timeout=6)
+    execution.drain()
+    assert broker.positions() == []
+    assert all(order['remaining'] == 0 for order in broker.orders())
+    assert execution.summary()["flat_verified"] is True
+
+
+@pytest.mark.parametrize("source_case", ["future", "partial"])
+def test_quarantined_required_news_blocks_claude_and_all_entry_orders(pipeline, source_case):
+    decisions, execution, provider, broker, engine, event, http, recorder = pipeline(
+        "follow", automatic_context=True, source_case=source_case)
+    evidence = provider.context_summary()["evidence"]["last_collection"]
+    assert evidence["coverage"] == "INCOMPLETE"
+    assert evidence["sources"][0]["status"] == "PARTIAL"
+    assert decisions.capture(event)
+    _wait(decisions, execution, lambda: not decisions.summary()["decision_pending"])
+    assert provider.llm_calls == len(http.calls) == 0
+    assert decisions.summary()["approvals_submitted"] == 0
+    assert execution.summary()["candidate_attempts"] == broker.orders_sent == 0
+    assert not engine.position_active

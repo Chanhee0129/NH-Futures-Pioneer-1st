@@ -9,6 +9,7 @@ import json
 from .models import EngineConfig, MarketLeg, PairSnapshot, parse_time
 from .statistics import beta_fit, describe, spread_value
 from .sizing import choose_quantities
+from .candidate_diagnostics import first_gate
 
 
 def identity(value: dict) -> str:
@@ -30,7 +31,11 @@ class OpportunityEngine:
         self.session_day = None
 
     def _event(self, status, reason, **extra):
-        return {"status": status, "reason": reason, "execution_mode": "none", "orders_sent": 0, **extra}
+        gate = first_gate(status, reason)
+        if "metrics" not in extra and gate != "preparation":
+            gate = None
+        return {"status": status, "reason": reason, "execution_mode": "none", "orders_sent": 0,
+                "first_failed_gate": gate, **extra}
 
     @staticmethod
     def _provenance(row):

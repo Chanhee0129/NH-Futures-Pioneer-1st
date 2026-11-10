@@ -1,0 +1,389 @@
+{
+  "status": "PARTIAL",
+  "base_commit": "38fe9a6b0bb9e2f2c0eac0dff30f58360fa55985",
+  "branch": "feat/week04-overseas-mes-mnq",
+  "preflight": {
+    "environment": "DEMO",
+    "authentication": {
+      "environment": "DEMO",
+      "credential_scope": "paper.overseas",
+      "token_obtained": true,
+      "bearer_confirmed": true,
+      "demo_scope_confirmed": true,
+      "expires_in": null
+    },
+    "verified_at": "2026-11-10T07:45:56.059896+00:00",
+    "exchange_session": "2026-11-10",
+    "usdkrw": 1355.7,
+    "fx_source": "NH_DEMO_deposit.ref_exrt",
+    "account": {
+      "positions": 0,
+      "orders_today": 0,
+      "pending_orders": 0,
+      "flat": true
+    },
+    "master_source": "https://apidev.futures.co.kr/guide/master/cme_fut.mst.gz",
+    "master_sha256": "9e4bc8892d0f19919974b3e0cacd779dd8e4b54ad6195331a77a8c2e60f6a754",
+    "contracts": {
+      "MES": {
+        "code": "MESZ26",
+        "name": "Micro E-mini S&P 500",
+        "multiplier": 5.0,
+        "tick": 0.25,
+        "tick_value_usd": 1.25,
+        "currency": "USD",
+        "expiry": "2026-12-18",
+        "hours_kst": "08:00 ~ 07:00",
+        "session_open": "2026-11-10T08:00:00+09:00",
+        "session_close": "2026-11-11T07:00:00+09:00",
+        "bid": 7591.75,
+        "ask": 7592.0,
+        "last": 7591.75,
+        "quote_time_raw": "164559",
+        "price_api_rows": 1,
+        "orderable_buy": 34,
+        "orderable_sell": 34,
+        "margin_fields": {},
+        "account_commission_status": "NOT_VERIFIED",
+        "account_margin_per_contract_status": "NOT_VERIFIED"
+      },
+      "MNQ": {
+        "code": "MNQZ26",
+        "name": "Micro E-mini Nasdaq-100",
+        "multiplier": 2.0,
+        "tick": 0.25,
+        "tick_value_usd": 0.5,
+        "currency": "USD",
+        "expiry": "2026-12-18",
+        "hours_kst": "08:00 ~ 07:00",
+        "session_open": "2026-11-10T08:00:00+09:00",
+        "session_close": "2026-11-11T07:00:00+09:00",
+        "bid": 27993.0,
+        "ask": 27993.5,
+        "last": 27993.0,
+        "quote_time_raw": "164601",
+        "price_api_rows": 1,
+        "orderable_buy": 21,
+        "orderable_sell": 21,
+        "margin_fields": {},
+        "account_commission_status": "NOT_VERIFIED",
+        "account_margin_per_contract_status": "NOT_VERIFIED"
+      }
+    },
+    "orders_sent": 0,
+    "pair_order_adapter_verified": false
+  },
+  "live_paper": {
+    "beta": 1.5906747913516295,
+    "r_squared": 0.7434534383213653,
+    "z_first": 1.4643762296399498,
+    "z_last": 2.5580480522960967,
+    "z_min": 0.8456846533142884,
+    "z_max": 2.5580480522960967,
+    "z_entry_band_observations": 2,
+    "aligned_history_bars": 481,
+    "gate_counts": {
+      "below_entry_threshold": 4,
+      "stale_or_future_quote": 3,
+      "latest_quotes_updated": 98,
+      "unverified_instrument_metadata": 2
+    },
+    "natural_candidates": 0,
+    "independent_gates": {
+      "currency": "USD",
+      "usdkrw": 1355.7,
+      "max_gross_krw": 100000000,
+      "max_gross_usd": 73762.63185070443,
+      "minimum_two_leg_notional_usd": 93905.5,
+      "minimum_two_leg_notional_krw": 127307686.35000001,
+      "minimum_is_lower_bound_not_a_hedge": true,
+      "reasons": [
+        "MINIMUM_PAIR_EXCEEDS_UNCHANGED_KRW_CAP",
+        "ACCOUNT_COMMISSIONS_UNVERIFIED"
+      ]
+    },
+    "pipeline": {
+      "pipeline_mode": "PAPER_BLOCKED_OBSERVATION",
+      "reason": "ACCOUNT_COMMISSIONS_UNVERIFIED",
+      "llm_calls": 0,
+      "simulated_orders": 0,
+      "orders_sent": 0,
+      "model_provider": "anthropic:claude-sonnet-5-5:us-index-v1",
+      "execution_allowed": false
+    },
+    "evidence": {
+      "coverage": "INCOMPLETE",
+      "sources": [
+        {
+          "source": "FED_PRESS",
+          "asset_id": "US_INDEX_SPREAD",
+          "required": true,
+          "status": "COMPLETE",
+          "checked_at": "2026-11-10T07:50:17.721615+00:00",
+          "evidence_ids": [
+            "ev_d36f680f171e98cff8b82452a4b09fa0",
+            "ev_09ed57f085896056ea95e2a84e13dfde",
+            "ev_07de9b5266504f31d8637cd2237ea23f",
+            "ev_85c31276fd1af70ba1fb80365c3fca25",
+            "ev_5d2ff101a5b6a67d6dc862bd1411ceb7",
+            "ev_b8607788f88b8a1b440f614fcbb02af2"
+          ],
+          "quarantined_items": 0
+        },
+        {
+          "source": "BLS_INDICATORS",
+          "asset_id": "US_INDEX_SPREAD",
+          "required": true,
+          "status": "FAILED",
+          "evidence_ids": [],
+          "checked_at": "2026-11-10T07:50:18.075961+00:00",
+          "error_type": "HTTPError",
+          "http_status": 403
+        }
+      ],
+      "evidence_count": 6,
+      "coverage_scope": "official_US_macro_last_30_days;index_constituent_news_not_exhaustive"
+    },
+    "collector_joined": true,
+    "error_type": null,
+    "currency": "USD",
+    "execution_mode": "PAPER",
+    "nh_orders_sent": 0,
+    "nh_fills": 0,
+    "nh_closes": 0,
+    "pair_demo_status": "NOT_VERIFIED",
+    "pair_demo_blockers": [
+      "PAIR_ORDER_ADAPTER_NOT_VERIFIED",
+      "ACCOUNT_COMMISSION_AND_MARGIN_UNVERIFIED"
+    ],
+    "bar_clock_status": "OBSERVED_START_KST",
+    "nh_account_after": {
+      "positions": 0,
+      "pending_orders": 0,
+      "orders_today": 0
+    }
+  },
+  "bar_clock": {
+    "source": "NH_DEMO_chart-minute",
+    "scope": "OBSERVED_DEMO_1MIN_ONLY",
+    "capture_sha256": "f4bfdfdae355ff8bb0650af65a5623b65152e2294b02d04764f7f07e3465a5dc",
+    "instruments": {
+      "MES": {
+        "nh_symbol": "MESZ26",
+        "snapshot_count": 19,
+        "identity_basis": "single-symbol request; blank response sym is not identity confirmation",
+        "minute_transitions": 3,
+        "mutable_current_bars": [
+          "2026-11-10T07:34:00+00:00",
+          "2026-11-10T07:35:00+00:00",
+          "2026-11-10T07:36:00+00:00",
+          "2026-11-10T07:37:00+00:00"
+        ],
+        "stabilized_after_close": [
+          "2026-11-10T07:34:00+00:00",
+          "2026-11-10T07:35:00+00:00",
+          "2026-11-10T07:36:00+00:00"
+        ],
+        "closed_bar_revisions": [],
+        "current_label_mismatches": 0,
+        "outside_clock_tolerance": 0,
+        "status": "OBSERVED_START_KST"
+      },
+      "MNQ": {
+        "nh_symbol": "MNQZ26",
+        "snapshot_count": 19,
+        "identity_basis": "single-symbol request; blank response sym is not identity confirmation",
+        "minute_transitions": 3,
+        "mutable_current_bars": [
+          "2026-11-10T07:34:00+00:00",
+          "2026-11-10T07:35:00+00:00",
+          "2026-11-10T07:36:00+00:00",
+          "2026-11-10T07:37:00+00:00"
+        ],
+        "stabilized_after_close": [
+          "2026-11-10T07:34:00+00:00",
+          "2026-11-10T07:35:00+00:00",
+          "2026-11-10T07:36:00+00:00"
+        ],
+        "closed_bar_revisions": [],
+        "current_label_mismatches": 0,
+        "outside_clock_tolerance": 0,
+        "status": "OBSERVED_START_KST"
+      }
+    },
+    "status": "OBSERVED_START_KST",
+    "capture_end": "2026-11-10T07:37:30.534433+00:00",
+    "verified_at": "2026-11-10T07:37:30.546433+00:00",
+    "clock_skew_seconds": 2,
+    "evidence_hash": "a55a3e9c5892a299ab6d9ae0daa266dbf365d681dd72e70604355d6f317d3035"
+  },
+  "observation_window": {
+    "first": "2026-11-10T16:46:07.623644+09:00",
+    "last": "2026-11-10T16:51:05.071245+09:00",
+    "valid_snapshots": 104,
+    "requested_duration_seconds": 300
+  },
+  "quote_blocks": [
+    {
+      "status": "quote_blocked",
+      "reason": "stale_or_future_quote",
+      "symbol": "MNQZ26",
+      "received_at": "2026-11-10T07:46:09.980744+00:00",
+      "vendor_quote_time": "164610",
+      "vendor_business_date": "20261110"
+    },
+    {
+      "status": "quote_blocked",
+      "reason": "stale_or_future_quote",
+      "symbol": "MNQZ26",
+      "received_at": "2026-11-10T07:47:19.995464+00:00",
+      "vendor_quote_time": "164720",
+      "vendor_business_date": "20261110"
+    },
+    {
+      "status": "quote_blocked",
+      "reason": "stale_or_future_quote",
+      "symbol": "MNQZ26",
+      "received_at": "2026-11-10T07:49:03.883907+00:00",
+      "vendor_quote_time": "164904",
+      "vendor_business_date": "20261110"
+    }
+  ],
+  "synthetic_rehearsal": {
+    "kind": "SYNTHETIC_REHEARSAL_ONLY",
+    "cash_currency": "USD",
+    "candidate_id": "12fefd49d5af9cb4baea",
+    "decision": {
+      "candidate_id": "12fefd49d5af9cb4baea",
+      "decision_id": "decision_71ee98573dfa433da339778fc780e2f7",
+      "evidence_asof": "2026-11-10T08:22:01Z",
+      "valid_until": "2026-11-10T17:22:31+09:00",
+      "action": "FOLLOW_QUANT",
+      "reason_code": "NO_VERIFIED_STRONG_CONTRADICTION",
+      "explanation": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+      "evidence_ids": [
+        "mkt_ab7861608d2f93aec4feb48edfbbeffc"
+      ],
+      "requires_quant_recheck": true
+    },
+    "review_status": "reviewed_candidate",
+    "execution": {
+      "execution_mode": "simulated_broker",
+      "phase": "CLOSED",
+      "state": "CLOSED",
+      "reason": "synthetic_end_of_run",
+      "position_active": false,
+      "recovery_required": false,
+      "candidate_id": "12fefd49d5af9cb4baea",
+      "order_attempts": 4,
+      "orders_sent": 4,
+      "cancel_attempts": 0,
+      "flat_verified": true,
+      "gross_pnl_usd": -4.75,
+      "fees_usd": 4.0,
+      "net_pnl_usd": -8.75,
+      "fees_estimated": true,
+      "pnl_price_verified": true,
+      "fills_observed": 4,
+      "fills_generated": 4,
+      "llm_calls": 0,
+      "orders": [
+        {
+          "id": "1",
+          "symbol": "MNQZ26",
+          "side": "SELL",
+          "quantity": 1,
+          "scope": "entry",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "observed": true,
+          "cancel_sent": false,
+          "verified_price": 10075.75
+        },
+        {
+          "id": "2",
+          "symbol": "MESZ26",
+          "side": "BUY",
+          "quantity": 1,
+          "scope": "entry",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "observed": true,
+          "cancel_sent": false,
+          "verified_price": 4814.5
+        },
+        {
+          "id": "3",
+          "symbol": "MNQZ26",
+          "side": "BUY",
+          "quantity": 1,
+          "scope": "exit",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "observed": true,
+          "cancel_sent": false,
+          "verified_price": 10076.25
+        },
+        {
+          "id": "4",
+          "symbol": "MESZ26",
+          "side": "SELL",
+          "quantity": 1,
+          "scope": "exit",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "observed": true,
+          "cancel_sent": false,
+          "verified_price": 4813.75
+        }
+      ]
+    },
+    "model": "mock:final-v1:us-index-v1",
+    "actual_claude_calls": 0,
+    "mock_model_calls": 2,
+    "nh_orders_sent": 0,
+    "paper_orders": 4,
+    "paper_positions": 0,
+    "paper_remaining": 0,
+    "nh_pair_status": "NOT_VERIFIED"
+  },
+  "preserved_baseline_tests": {
+    "passed": 859,
+    "subtests_passed": 491
+  },
+  "latest_tests": {
+    "passed": 919,
+    "new_tests": 60,
+    "subtests_passed": 491,
+    "status": "PASSED",
+    "failed": 0,
+    "duration_seconds": 53.31,
+    "command": "python -m pytest -q week04/tests \"week04/Opportunity Engine/tests\" --tb=short"
+  },
+  "actual_claude": {
+    "calls": 0,
+    "tokens": 0,
+    "latency_mean_seconds": null,
+    "latency_max_seconds": null,
+    "cost_usd": 0,
+    "reason": "NO_QUANT_CANDIDATE_AND_INCOMPLETE_REQUIRED_US_EVIDENCE"
+  },
+  "actual_trade_performance": "NOT_VERIFIED",
+  "not_verified": [
+    "CURRENT_ACCOUNT_MES_MNQ_COMMISSION",
+    "CURRENT_ACCOUNT_PER_CONTRACT_MARGIN",
+    "HOLIDAY_SPECIAL_SESSION",
+    "OVERSEAS_PAIR_ORDER_ADAPTER",
+    "PAIR_DEMO_ACK_FILL_PARTIAL_CANCEL_CLOSE_RECONCILIATION",
+    "US_INDEX_LIVE_CLAUDE_REVIEW"
+  ],
+  "unsuccessful_early_runs": [
+    "paper_live_1: executor correctly refused unknown fees; observation-only startup added",
+    "paper_live_2: bootstrap owner clock ordering; fixed without changing engine",
+    "paper_live_3: future quote halted observation; final observation-only mode discards invalid quote and continues with no executor"
+  ]
+}

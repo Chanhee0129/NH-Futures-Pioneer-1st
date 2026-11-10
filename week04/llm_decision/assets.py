@@ -19,6 +19,24 @@ def candidate_identity(candidate):
     legs = candidate.get('legs', [])
     if len(legs) != 2:
         raise ValueError('Exactly two identified legs are required')
+    # Explicit index-pair identity; these slots do not represent a Korean company.
+    # Contract existence/expiry still requires the overseas master/API preflight.
+    import re
+    stock_code, index_code = legs[0].get('symbol',''), legs[1].get('symbol','')
+    if re.fullmatch(r'M2K[HMUZ]\d{2}',stock_code) and index_code=='MYM'+stock_code[3:]:
+        if not ('Russell' in legs[0].get('name','') and 'Dow' in legs[1].get('name','')):
+            raise ValueError('US small/large index names do not match the contract roots')
+        return {'asset_id':'US_RUSSELL_DOW_SPREAD','company_name':'Russell 2000 relative to Dow Jones',
+                'analysis_scope':'US_MACRO_INDEX_PAIR','settlement_currency':'USD',
+                'stock_contract_code':stock_code,'stock_contract_name':legs[0]['name'],
+                'index_contract_code':index_code,'index_contract_name':legs[1]['name']}
+    if re.fullmatch(r'MNQ[HMUZ]\d{2}',stock_code) and index_code=='MES'+stock_code[3:]:
+        if not ('Nasdaq' in legs[0].get('name','') and 'S&P' in legs[1].get('name','')):
+            raise ValueError('US index pair names do not match the contract roots')
+        return {'asset_id':'US_INDEX_SPREAD','company_name':'Nasdaq-100 relative to S&P 500',
+                'analysis_scope':'US_MACRO_INDEX_PAIR','settlement_currency':'USD',
+                'stock_contract_code':stock_code,'stock_contract_name':legs[0]['name'],
+                'index_contract_code':index_code,'index_contract_name':legs[1]['name']}
     stock, index = legs
     name, code = stock.get('name', ''), stock.get('symbol', '')
     if not isinstance(name, str) or not name.strip() or not isinstance(code, str) or not code.strip():

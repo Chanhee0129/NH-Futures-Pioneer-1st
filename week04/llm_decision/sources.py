@@ -93,7 +93,8 @@ def snapshot_after_polls(builder, asof, knowledge_cutoff, poll_results, *, asset
     if len(identities) > 1 or (asset_id and identities and identities != {asset_id}):
         raise ValueError('Publish each company in its own evidence snapshot')
     asset_id = asset_id or next(iter(identities), None)
-    missing = [p['source'] for p in poll_results if p['required'] and p['status'] == 'FAILED']
+    complete = {'COMPLETE', 'OK', 'NO_RELEVANT_ITEMS'}
+    missing = [p['source'] for p in poll_results if p['required'] and p['status'] not in complete]
     return builder.snapshot(asof, knowledge_cutoff, coverage='INCOMPLETE' if missing else 'COMPLETE',
                             missing_sources=missing, asset_id=asset_id)
 

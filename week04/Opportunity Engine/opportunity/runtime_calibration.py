@@ -13,6 +13,7 @@ from .stock_comparison import (collect_stock_comparison, comparison_failure,
                                validate_comparison_config)
 from .stock_comparison_market import ComparisonHTTP
 from .diagnostics import ERROR_CODE_PATTERN
+from .session_calendar import StaleDailyData, previous_completed_session
 
 
 class DailyCalibrationError(ValueError):
@@ -105,15 +106,19 @@ def prepare_daily_config(config: EngineConfig, auth, *, clock, output_dir) -> En
         created = parse_time(calibration.get("created_at"))
         if created > started:
             raise ValueError("미래에 작성된 일봉 베타를 사용할 수 없습니다.")
-        validate_daily_calibration(calibration, config, created)
-        if created.date() == started.date():
-            validate_daily_calibration(calibration, config, started)
-        else:
-            if started.weekday() >= 5:
-                raise ValueError("평일 거래일에만 일봉 베타를 갱신할 수 있습니다.")
+        try:
+            validate_daily_calibration(calibration, config, created)
+        except StaleDailyData:
+            # Identity, timestamps, sample structure and stored fit were checked
+            # before freshness. Never reuse this calibration; fetch fresh data.
+            refresh = True
+        if created.date() != started.date() or refresh:
+            previous_completed_session(started.date())
             _identity(config, started.date())
             validate_comparison_config(config)
             refresh = True
+        else:
+            validate_daily_calibration(calibration, config, started)
 
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
@@ -161,6 +166,9 @@ def prepare_daily_config(config: EngineConfig, auth, *, clock, output_dir) -> En
     completed = _same_session_clock(clock, requested)
     try:
         current = build_daily_calibration(report, config, completed, window=calibration["window"])
+    except StaleDailyData as exc:
+        # This exception contains only validated ISO dates and a fixed code.
+        raise DailyCalibrationError(str(exc)) from None
     except (ValueError, TypeError, KeyError, OverflowError):
         raise DailyCalibrationError(_report_failure(report)) from None
     prepared = replace(config, beta_calibration=current)

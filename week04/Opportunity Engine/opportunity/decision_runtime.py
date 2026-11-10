@@ -151,6 +151,12 @@ class DecisionCoordinator:
                 events.append(self._blocked("unexpected_decision_response", candidate_id))
                 continue
             if "error" in outcome:
+                if outcome["error"] != "decision_provider_failed":
+                    # Preserve the aggregate audit event for existing monitors,
+                    # alongside the classified failure; count the block once.
+                    events.append(self._event("decision_provider_error", "decision_provider_failed",
+                                              candidate_id=candidate_id,
+                                              failure_reason=outcome["error"]))
                 events.append(self._blocked(outcome["error"], candidate_id))
                 continue
             problem = self._provider_problem()

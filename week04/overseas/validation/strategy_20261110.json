@@ -1,0 +1,734 @@
+{
+  "base_commit": "6a1da870edff514ac581af82209f8f09f9039519",
+  "branch": "feat/week04-overseas-strategy-e2e",
+  "scope": "Actual NH read-only observations; no strategy orders, no actual candidate Claude calls",
+  "clock": {
+    "status": "VERIFIED_START_KST",
+    "semantics": "START_KST",
+    "verified_at": "2026-11-10T10:40:10.301424+00:00",
+    "scope": "OBSERVED_NH_DEMO_1MIN",
+    "instruments": {
+      "M2K": {
+        "nh_symbol": "M2KZ26",
+        "snapshot_count": 50,
+        "stabilized_bars": 3,
+        "closed_bar_revisions": [],
+        "delayed_or_no_trade_latest_labels": 15,
+        "future_labels": 0,
+        "FA_matches": 6,
+        "FA_contradictions": 0,
+        "time_examples": [
+          {
+            "utc": "2026-11-10T10:36:43+00:00",
+            "chicago": "2026-11-10T04:36:43-06:00",
+            "kst": "2026-11-10T19:36:43+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:36:43.828637+00:00"
+          },
+          {
+            "utc": "2026-11-10T10:36:59+00:00",
+            "chicago": "2026-11-10T04:36:59-06:00",
+            "kst": "2026-11-10T19:36:59+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:36:59.398991+00:00"
+          },
+          {
+            "utc": "2026-11-10T10:37:00+00:00",
+            "chicago": "2026-11-10T04:37:00-06:00",
+            "kst": "2026-11-10T19:37:00+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:37:00.556888+00:00"
+          }
+        ],
+        "verified": true
+      },
+      "MYM": {
+        "nh_symbol": "MYMZ26",
+        "snapshot_count": 50,
+        "stabilized_bars": 3,
+        "closed_bar_revisions": [],
+        "delayed_or_no_trade_latest_labels": 1,
+        "future_labels": 0,
+        "FA_matches": 39,
+        "FA_contradictions": 0,
+        "time_examples": [
+          {
+            "utc": "2026-11-10T10:36:32+00:00",
+            "chicago": "2026-11-10T04:36:32-06:00",
+            "kst": "2026-11-10T19:36:32+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:36:32.000752+00:00"
+          },
+          {
+            "utc": "2026-11-10T10:36:43+00:00",
+            "chicago": "2026-11-10T04:36:43-06:00",
+            "kst": "2026-11-10T19:36:43+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:36:43.606768+00:00"
+          },
+          {
+            "utc": "2026-11-10T10:36:43+00:00",
+            "chicago": "2026-11-10T04:36:43-06:00",
+            "kst": "2026-11-10T19:36:43+09:00",
+            "session": "2026-11-10",
+            "received_at": "2026-11-10T10:36:43.916249+00:00"
+          }
+        ],
+        "verified": true
+      }
+    },
+    "clock_tolerance_seconds": 2,
+    "source_timezone_field": "ABSENT_IN_REST; empirically matched to FA.ko_trd_dt/ko_exec_tm",
+    "capture_hash": "5f7344971f2b7a955be60d495ca35d56af0f111c5bc4bdb6a069baa3e2526d7e",
+    "evidence_hash": "9b97f7116f7b57053734c8a988f1c37f750b320a53a715bc24e459fae2dc51d4"
+  },
+  "research_oos": {
+    "schema_version": 1,
+    "pair": [
+      "M2KZ26",
+      "MYMZ26"
+    ],
+    "created_at": "2026-11-10T11:23:34.537391+00:00",
+    "config_hash": "6178ae50accb4a4767241ce531fbc5e5af64d63d85fca6bf3832cd954d378711",
+    "data_cutoff": "2026-11-10T10:38:00+00:00",
+    "clock_semantics_verified": true,
+    "mode": "HISTORICAL_PRICE_RESEARCH_NO_ORDERS",
+    "method": "native OpportunityEngine; past-only 60 one-minute return OLS; rolling past 60 spread baseline",
+    "daily_exposure_beta_used_for_signal": false,
+    "training_bars": 61,
+    "oos_bars": 14214,
+    "exchange_sessions": 12,
+    "entry_band_observations": 2041,
+    "z_min": -13.265414076373416,
+    "z_max": 7.885310717129499,
+    "gate_counts": {
+      "insufficient_beta_samples": 61,
+      "outside_entry_window": 4685,
+      "below_entry_threshold": 7431,
+      "missing_quote": 1273,
+      "beyond_stop_band": 73,
+      "outside_trading_session": 752,
+      "weak_market_relationship": 33
+    },
+    "quality": {
+      "aligned_bars": 14308,
+      "missing_a": 356,
+      "missing_b": 26,
+      "excluded": {
+        "M2K": {
+          "in_progress": 1,
+          "session_break": 165
+        },
+        "MYM": {
+          "in_progress": 1,
+          "session_break": 166
+        }
+      },
+      "source": "NH_DEMO_historical_REST",
+      "historical_first_availability_verified": false,
+      "historical_bid_ask_available": false,
+      "gap_count": 341,
+      "gap_examples": [
+        {
+          "before": "2026-10-26T20:15:00+00:00",
+          "after": "2026-10-26T20:31:00+00:00",
+          "seconds": 960.0
+        },
+        {
+          "before": "2026-10-26T21:00:00+00:00",
+          "after": "2026-10-26T22:01:00+00:00",
+          "seconds": 3660.0
+        },
+        {
+          "before": "2026-10-26T22:09:00+00:00",
+          "after": "2026-10-26T22:11:00+00:00",
+          "seconds": 120.0
+        }
+      ]
+    },
+    "qualification": {
+      "status": "DATA_INSUFFICIENT",
+      "blockers": [
+        "INSUFFICIENT_EXECUTABLE_INDEPENDENT_EPISODES",
+        "HISTORICAL_PIT_UNVERIFIED",
+        "HISTORICAL_QUOTES_UNAVAILABLE",
+        "HISTORICAL_COSTS_UNVERIFIED",
+        "HISTORICAL_FX_UNVERIFIED"
+      ],
+      "independent_price_episodes": 32,
+      "independent_executable_episodes": 0,
+      "target_first_rate": 0.40625,
+      "stop_first_rate": 0.59375,
+      "rates_basis": "historical simulation only; NOT observed fill/strategy success rate",
+      "net_expectancy_usd": null,
+      "net_edge_lower_bound_usd": null,
+      "max_executable_loss_usd": null
+    },
+    "natural_live_candidates": 0,
+    "nh_orders": 0,
+    "report_hash": "7b765b87ff814f4f8cbb40bf15b8c652f78ad4cd5550670aa0287f393717539a"
+  },
+  "archived_quote_replay": {
+    "schema_version": 1,
+    "pair": [
+      "M2KZ26",
+      "MYMZ26"
+    ],
+    "created_at": "2026-11-10T11:23:33.664445+00:00",
+    "config_hash": "6178ae50accb4a4767241ce531fbc5e5af64d63d85fca6bf3832cd954d378711",
+    "data_cutoff": "2026-11-10T20:16:12.146997+09:00",
+    "clock_semantics_verified": true,
+    "mode": "ARCHIVED_LIVE_QUOTE_REPLAY_NO_ORDERS",
+    "dataset_hash": "2eb33c4df9bd8d53326742646c4c7da8fbab03db263fff9843e8b8640ab4be6c",
+    "oos_bars": 0,
+    "exchange_sessions": 1,
+    "quality": {
+      "historical_first_availability_verified": true,
+      "historical_bid_ask_available": true,
+      "historical_costs_verified": true,
+      "historical_fx_verified": false,
+      "slippage": "configured assumption, not measured fill"
+    },
+    "qualification": {
+      "status": "DATA_INSUFFICIENT",
+      "blockers": [
+        "INSUFFICIENT_OOS_SESSIONS",
+        "INSUFFICIENT_OOS_BARS",
+        "INSUFFICIENT_EXECUTABLE_INDEPENDENT_EPISODES",
+        "HISTORICAL_FX_UNVERIFIED"
+      ],
+      "independent_price_episodes": 0,
+      "independent_executable_episodes": 0,
+      "target_first_rate": null,
+      "stop_first_rate": null,
+      "rates_basis": "historical simulation only; NOT observed fill/strategy success rate",
+      "net_expectancy_usd": null,
+      "net_edge_lower_bound_usd": null,
+      "max_executable_loss_usd": null
+    },
+    "gate_counts": {
+      "insufficient_beta_samples": 6,
+      "latest_quotes_updated": 128
+    },
+    "nh_orders": 0,
+    "report_hash": "05685a6ac856b5a192223635e9ee759bc058559945ad6918c90469accbba29ec"
+  },
+  "live_paper_runs": [
+    {
+      "run_id": "strategy-20261110T105328-a766d1",
+      "mode": "PAPER_STRATEGY",
+      "error": null,
+      "clock_status": "VERIFIED_START_KST",
+      "qualification": "NOT_VERIFIED",
+      "beta": 0.9296630668882109,
+      "z_min": -1.648820535253676,
+      "z_max": 0.0017394829508322641,
+      "z_last": 0.0017394829508322641,
+      "z_observations": 5,
+      "entry_band_observations": 0,
+      "natural_candidates": 0,
+      "gates": {
+        "INTRADAY_OOS_NOT_QUALIFIED": 1,
+        "below_entry_threshold": 5,
+        "latest_quotes_updated": 121,
+        "QUOTE_TTL": 2,
+        "stale_bar": 7
+      },
+      "decisions": {
+        "requests_submitted": 0,
+        "provider_calls": 0,
+        "mock_decisions": 0,
+        "decisions_applied": 0,
+        "approvals_submitted": 0,
+        "responses_blocked": 0,
+        "llm_calls": 0,
+        "model_version": "anthropic:claude-sonnet-5-5:russell-dow-v1",
+        "synthetic": false,
+        "decision_pending": false,
+        "decision_stopped": true,
+        "decision_stop_reason": "observation_end",
+        "decision_worker_running": false
+      },
+      "nh_order_requests": 0,
+      "stream_counts": {
+        "FB": 1426,
+        "FA": 97
+      },
+      "account_after": {
+        "positions": 0,
+        "pending": 0,
+        "orders_today": 4,
+        "verified_at": "2026-11-10T10:58:48.628013+00:00",
+        "status": "PASS"
+      },
+      "STRATEGY_E2E_SUCCESS": false,
+      "evidence": {
+        "asof": "2026-11-10T10:58:40.688784+00:00",
+        "coverage": "COMPLETE",
+        "missing_sources": [],
+        "states": [
+          {
+            "event_id": "FRED_CPI:2026-11-10:74afd65dc3e0db17",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T07:30:00-06:00",
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=10&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PPI:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=46&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_EMPLOYMENT:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=50&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_GDP:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=53&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PCE:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=54&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_CLAIMS:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=180&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_RETAIL:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=9&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:b875f86c6aebf882",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T18:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:ca33ab56d687330b",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T15:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:a573b832022ae9fa",
+            "state": "RELEASED_VERIFIED",
+            "scheduled_at": "2026-11-10T04:00:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": [
+              "ev_d6a85e982d96100aae6a3f995583fc3c"
+            ]
+          }
+        ],
+        "source_results": [
+          {
+            "source": "FED_PRESS",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T10:58:38.293012+00:00"
+          },
+          {
+            "source": "FED_SPEECHES",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T10:58:40.170571+00:00"
+          },
+          {
+            "source": "BLS_INDICATORS",
+            "status": "FAILED",
+            "http_status": 403,
+            "checked_at": "2026-11-10T10:58:40.683291+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "strategy-20261110T111054-742e65",
+      "mode": "PAPER_STRATEGY",
+      "error": null,
+      "clock_status": "VERIFIED_START_KST",
+      "qualification": "NOT_VERIFIED",
+      "beta": 0.952792805922585,
+      "z_min": -0.5470084040532192,
+      "z_max": 0.36923694857799944,
+      "z_last": 0.1248726792398237,
+      "z_observations": 6,
+      "entry_band_observations": 0,
+      "natural_candidates": 0,
+      "gates": {
+        "EXECUTABLE_REPLAY_REQUIRED": 1,
+        "below_entry_threshold": 6,
+        "latest_quotes_updated": 128,
+        "QUOTE_TTL": 1
+      },
+      "decisions": {
+        "requests_submitted": 0,
+        "provider_calls": 0,
+        "mock_decisions": 0,
+        "decisions_applied": 0,
+        "approvals_submitted": 0,
+        "responses_blocked": 0,
+        "llm_calls": 0,
+        "model_version": "anthropic:claude-sonnet-5-5:russell-dow-v1",
+        "synthetic": false,
+        "decision_pending": false,
+        "decision_stopped": true,
+        "decision_stop_reason": "observation_end",
+        "decision_worker_running": false
+      },
+      "nh_order_requests": 0,
+      "stream_counts": {
+        "FB": 1381,
+        "FA": 63
+      },
+      "account_after": {
+        "positions": 0,
+        "pending": 0,
+        "orders_today": 4,
+        "verified_at": "2026-11-10T11:16:15.042071+00:00",
+        "status": "PASS"
+      },
+      "STRATEGY_E2E_SUCCESS": false,
+      "evidence": {
+        "asof": "2026-11-10T11:16:04.196987+00:00",
+        "coverage": "COMPLETE",
+        "missing_sources": [],
+        "states": [
+          {
+            "event_id": "FRED_CPI:2026-11-10:74afd65dc3e0db17",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T07:30:00-06:00",
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=10&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PPI:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=46&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_EMPLOYMENT:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=50&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_GDP:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=53&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PCE:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=54&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_CLAIMS:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=180&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_RETAIL:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=9&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:b875f86c6aebf882",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T18:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:ca33ab56d687330b",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T15:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:a573b832022ae9fa",
+            "state": "RELEASED_VERIFIED",
+            "scheduled_at": "2026-11-10T04:00:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": [
+              "ev_a968c4adeb0ce043c8f8ff586029f5ce"
+            ]
+          }
+        ],
+        "source_results": [
+          {
+            "source": "FED_PRESS",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T11:16:01.675369+00:00"
+          },
+          {
+            "source": "FED_SPEECHES",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T11:16:03.609569+00:00"
+          },
+          {
+            "source": "BLS_INDICATORS",
+            "status": "FAILED",
+            "http_status": 403,
+            "checked_at": "2026-11-10T11:16:04.171220+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "strategy-20261110T112355-72af3b",
+      "mode": "PAPER_STRATEGY",
+      "error": null,
+      "clock_status": "VERIFIED_START_KST",
+      "qualification": "NOT_VERIFIED",
+      "beta": 0.7776226621464996,
+      "z_min": 0.3139571082230023,
+      "z_max": 0.5210538564519217,
+      "z_last": 0.3139571082230023,
+      "z_observations": 2,
+      "entry_band_observations": 0,
+      "natural_candidates": 0,
+      "gates": {
+        "EXECUTABLE_REPLAY_REQUIRED": 1,
+        "below_entry_threshold": 2,
+        "latest_quotes_updated": 25
+      },
+      "decisions": {
+        "requests_submitted": 0,
+        "provider_calls": 0,
+        "mock_decisions": 0,
+        "decisions_applied": 0,
+        "approvals_submitted": 0,
+        "responses_blocked": 0,
+        "llm_calls": 0,
+        "model_version": "anthropic:claude-sonnet-5-5:russell-dow-v1",
+        "synthetic": false,
+        "decision_pending": false,
+        "decision_stopped": true,
+        "decision_stop_reason": "observation_end",
+        "decision_worker_running": false
+      },
+      "nh_order_requests": 0,
+      "stream_counts": {
+        "FB": 210,
+        "FA": 8
+      },
+      "account_after": {
+        "positions": 0,
+        "pending": 0,
+        "orders_today": 4,
+        "verified_at": "2026-11-10T11:25:29.733989+00:00",
+        "status": "PASS"
+      },
+      "STRATEGY_E2E_SUCCESS": false,
+      "evidence": {
+        "asof": "2026-11-10T11:25:28.188800+00:00",
+        "coverage": "COMPLETE",
+        "missing_sources": [],
+        "states": [
+          {
+            "event_id": "FRED_CPI:2026-11-10:74afd65dc3e0db17",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T07:30:00-06:00",
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=10&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PPI:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=46&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_EMPLOYMENT:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=50&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_GDP:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=53&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_PCE:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=54&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_CLAIMS:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=180&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FRED_RETAIL:2026-11-10",
+            "state": "NO_RELEVANT_RELEASE",
+            "scheduled_at": null,
+            "source_reference": "https://fred.stlouisfed.org/releases/calendar?rid=9&y=2026&m=11",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:b875f86c6aebf882",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T18:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:ca33ab56d687330b",
+            "state": "SCHEDULED",
+            "scheduled_at": "2026-11-10T15:30:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": []
+          },
+          {
+            "event_id": "FED_CALENDAR:2026-11-10:a573b832022ae9fa",
+            "state": "RELEASED_VERIFIED",
+            "scheduled_at": "2026-11-10T04:00:00-05:00",
+            "source_reference": "https://www.federalreserve.gov/newsevents/2026-november.htm",
+            "evidence_ids": [
+              "ev_a968c4adeb0ce043c8f8ff586029f5ce"
+            ]
+          }
+        ],
+        "source_results": [
+          {
+            "source": "FED_PRESS",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T11:25:25.701428+00:00"
+          },
+          {
+            "source": "FED_SPEECHES",
+            "status": "COMPLETE",
+            "checked_at": "2026-11-10T11:25:27.569023+00:00"
+          },
+          {
+            "source": "BLS_INDICATORS",
+            "status": "FAILED",
+            "http_status": 403,
+            "checked_at": "2026-11-10T11:25:28.183468+00:00"
+          }
+        ]
+      }
+    }
+  ],
+  "synthetic_mock": {
+    "mode": "SYNTHETIC_MOCK_ONLY",
+    "candidate_id": "52a04f7369c00f366ee7",
+    "action": "FOLLOW_QUANT",
+    "native_decision": "ENTER",
+    "reviewed_candidate": "reviewed_candidate",
+    "mock_model_calls": 2,
+    "actual_claude_calls": 0,
+    "nh_order_requests": 0,
+    "paper_orders": 4,
+    "paper_reconciliation": {
+      "positions": 0,
+      "pending": 0,
+      "fill_quantity_balanced": true,
+      "scope": "PAPER",
+      "pnl_verified": true,
+      "gross_usd": "-2.0",
+      "fees_usd": "8",
+      "net_usd": "-10.0"
+    },
+    "evidence_ids": [
+      "mkt_8f3c8e82409dfa92e2e81ee5240a4981"
+    ],
+    "STRATEGY_E2E_SUCCESS": false
+  },
+  "STRATEGY_E2E_SUCCESS": "NOT VERIFIED",
+  "actual_strategy_pnl_usd": null,
+  "tests": {
+    "baseline_passed": 1010,
+    "final_passed": 1136,
+    "subtests_passed": 491,
+    "failed": 0,
+    "new_tests": 126,
+    "final_seconds": 45.46,
+    "command": "python -X utf8 -m pytest -q week04/tests \"week04/Opportunity Engine/tests\" --tb=short"
+  },
+  "hash_scope": "Nested report_hash values identify full local originals; this aggregate is not an executable qualification artifact.",
+  "archived_quote_replay_fx_audit": {
+    "schema_version": 1,
+    "pair": [
+      "M2KZ26",
+      "MYMZ26"
+    ],
+    "created_at": "2026-11-10T11:25:59.762311+00:00",
+    "config_hash": "6178ae50accb4a4767241ce531fbc5e5af64d63d85fca6bf3832cd954d378711",
+    "data_cutoff": "2026-11-10T20:25:14.973463+09:00",
+    "clock_semantics_verified": true,
+    "mode": "ARCHIVED_LIVE_QUOTE_REPLAY_NO_ORDERS",
+    "dataset_hash": "98395aa0d34f61f55799e88bd977c7da4d6006beacb932bc0ea00e8e1f12ea02",
+    "oos_bars": 0,
+    "exchange_sessions": 1,
+    "quality": {
+      "historical_first_availability_verified": true,
+      "historical_bid_ask_available": true,
+      "historical_costs_verified": true,
+      "historical_fx_verified": true,
+      "slippage": "configured assumption, not measured fill"
+    },
+    "qualification": {
+      "status": "DATA_INSUFFICIENT",
+      "blockers": [
+        "INSUFFICIENT_OOS_SESSIONS",
+        "INSUFFICIENT_OOS_BARS",
+        "INSUFFICIENT_EXECUTABLE_INDEPENDENT_EPISODES"
+      ],
+      "independent_price_episodes": 0,
+      "independent_executable_episodes": 0,
+      "target_first_rate": null,
+      "stop_first_rate": null,
+      "rates_basis": "historical simulation only; NOT observed fill/strategy success rate",
+      "net_expectancy_usd": null,
+      "net_edge_lower_bound_usd": null,
+      "max_executable_loss_usd": null
+    },
+    "gate_counts": {
+      "insufficient_beta_samples": 2,
+      "latest_quotes_updated": 25
+    },
+    "nh_orders": 0,
+    "report_hash": "fd69354ba603d44e7e5031e52751fa9c004d4d2d6b2548ed2914d8f7a8cce217"
+  }
+}

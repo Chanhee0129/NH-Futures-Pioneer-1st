@@ -1,0 +1,53 @@
+{
+  "run_id": "smoke-20261110T093801-59e4a1",
+  "environment": "NH_DEMO",
+  "purpose": "DEMO_API_SMOKE",
+  "DEMO_API_E2E_SUCCESS": true,
+  "STRATEGY_E2E_SUCCESS": false,
+  "pair": [
+    "M2KZ26",
+    "MYMZ26"
+  ],
+  "quantities": {
+    "M2K": 2,
+    "MYM": 1
+  },
+  "beta_daily": 0.9037494801254506,
+  "hedge_error_at_fills": 0.02222750505967804,
+  "gross_notional_krw_at_fills": 74379124.8,
+  "margin_requirement_usd": 4186,
+  "order_requests": 4,
+  "acks": 4,
+  "entry_filled_orders": 2,
+  "entry_filled_quantity": 3,
+  "close_filled_orders": 2,
+  "close_filled_quantity": 3,
+  "partial_fills_observed": 0,
+  "cancellations": 0,
+  "final_positions": 0,
+  "final_pending": 0,
+  "gross_pnl_usd": 1,
+  "commission_usd": 12,
+  "net_pnl_usd": -11,
+  "pnl_reconciled": true,
+  "actual_claude_calls": 0,
+  "natural_candidates": 0,
+  "strategy_blockers": [
+    "INTRADAY_OOS_NOT_VERIFIED",
+    "CLOCK_UNVERIFIED",
+    "EVENT_POLICY_INCOMPLETE"
+  ],
+  "test_baseline": {
+    "passed": 919,
+    "subtests": 491
+  },
+  "privacy": "Aggregate only. Account identifiers, broker order/fill IDs and individual execution records stay local.",
+  "final_account_checked_at": "2026-11-10T09:53:39.219032+00:00",
+  "actual_fill_postcheck": "2.222750505967804% hedge error; KRW 74379124.8 gross; passes unchanged limits",
+  "test_final": {
+    "passed": 1010,
+    "subtests": 491,
+    "new_tests": 91,
+    "seconds": 41.13
+  }
+}
