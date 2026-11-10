@@ -82,7 +82,25 @@ python -X utf8 week04/run.py --demo-orders --use-app-token
 외부에서 수집·검증한 자료나 기존 수동 위험 정책을 쓰려면 `--llm-evidence 경로`·`--llm-risk-config 경로`를 지정한다. 외부 파일 경로는 기존 스키마·출처·시각·검증 요건을 그대로 적용한다. 뉴스 자동 수집과 사건에 대한 LLM 분석은 별개다. 현재는 자료만 미리 수집하며, 사건 분석 모델을 후보 생성 전에 실행하지 않는다.
 
 뉴스룸의 본문·발행일 추출 누락을 보완하되 제목·회사·날짜 검증은 유지한다. 필수 증거를 확보하지 못하면 진입하지 않는다.
-공식 한국어 뉴스룸의 확인된 기사 구조에서 HTML 발행일·명시 시각·JSON-LD 시각을 대조하며, RSS가 UTC·HTML이 +09:00으로 같은 시계 시각을 표기해 RSS 절대 시각이 정확히 9시간 늦는 경우에만 더 늦은 원래 RSS 시각과 실제 수집 시각을 유지하고 두 원시 시각·차이·충돌 여부를 검증 기록에 남긴다. 그 밖의 시각·날짜 불일치는 차단한다.
+공식 한국어 뉴스룸의 RSS와 기사 URL·정확한 제목·본문·HTML 발행일·명시 시각·JSON-LD 시각을 대조한다. RSS가 UTC, HTML이 +09:00으로 **같은 벽시각**을 선언해 정확히 9시간 차이가 나고 HTML 내부 시각이 모두 일치할 때만 HTML 시각을 `published_at`으로 사용한다. 검증된 시각도 현재보다 미래이면 사용하지 않는다. 일반 RSS에 9시간을 일괄 차감하지 않는다.
+
+`first_seen_at`은 해당 증거 버전을 실제 확보한 시각이며 발행 시각 복구로 앞당기지 않는다. 발행 시각만 바뀐 경우도 새 증거 버전이다. 기존 버전은 보존하고 `max(published_at, first_seen_at) <= 판단 시각` 조건을 적용한다. 정상 기사는 보존하고 개별 오류 기사는 `QUARANTINED`로 기록한다. 소스 상태는 정상 `COMPLETE`, 기사 일부 오류 `PARTIAL`, 피드 자체 수집 실패 `FAILED`이다. **필수 소스의 PARTIAL/FAILED는 스냅샷 INCOMPLETE이고 신규 승인 불가**다. 정상 빈 피드는 수집 실패와 구별한다.
+
+감사 원장에는 `live_document_verification`, `live_item_verified`, `live_item_quarantined`, `live_source_poll`, `live_evidence_snapshot`을 남긴다. `rss_timezone_collision_verified`, 원 RSS/HTML 시각, 증거 ID·버전·최초 확보 시각, `future_dated_items`, `quarantined_items`, `source_status`, `snapshot_coverage`를 확인한다. `future_dated_items`는 **원 RSS 기준** 개수여서 정상 복구된 기사도 포함한다. `discovery_ids`는 RSS 발견 식별자이며 검증된 `evidence_ids`와 다르다. API 키·요청 헤더·기사 전체 원문을 터미널에 출력하지 않는다. 원문 증빙은 로컬 감사 저장소에 보관하고 검토 없이 Git에 추가하지 않는다.
+
+2026-11-10 수정 및 실측 결과: [RSS 검증 기록](RSS_FIX_VALIDATION_20261110.md). 계좌 인증 성공, 웹소켓 수신, Claude 응답, 최종 승인, 체결, 청산은 각각 별도로 확인해야 한다.
+
+## RSS 회귀 검사 환경
+
+Python **3.11 이상**을 사용한다. 기존 날짜 처리 코드의 `Z` 시간대 및 기본 ISO 날짜 해석은 Python 3.10과 다르다. 이번 전체 검사는 별도 Python 3.12 환경에서 수행했으며 엔진 날짜 계산을 변경하지 않았다.
+
+```powershell
+py -3.12 -m venv week04/.venv
+& "week04/.venv/Scripts/python.exe" -m pip install -r "week04/Opportunity Engine/requirements.txt"
+& "week04/.venv/Scripts/python.exe" -m pytest -q week04/tests "week04/Opportunity Engine/tests" --tb=short
+```
+
+후보를 기다리는 동안 수집기는 별도 스레드에서 60초마다 갱신한다. 후보 처리에서는 네트워크 재수집 없이 후보 시점 이전의 스냅샷을 선택한다. 120초 신선도·30초 후보 TTL·5초 호가 TTL·2초 레그 간 시차는 그대로다. 수집 실패를 이전 정상 스냅샷으로 숨기지 않는다. 두 단계 모델 응답이 느리면 TTL 또는 최신 호가 검증에서 여전히 차단될 수 있다.
 
 ## 웹소켓 연결만 검사
 

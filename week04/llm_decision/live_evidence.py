@@ -74,7 +74,7 @@ def _plain(value):
 
 
 def _newsroom_publication(soup, header, item, source):
-    """공식 기사 시각을 대조하되 관측한 RSS 시간대 충돌은 더 늦은 시각으로 보존한다."""
+    """Reconcile only the verified official feed's exact UTC/KST label collision."""
     def declared(value):
         try:
             result = datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
@@ -135,8 +135,13 @@ def _newsroom_publication(soup, header, item, source):
     difference = (rss_time - html_time).total_seconds()
     conflict = difference != 0
     feed = parse.urlsplit(source.url)
+    document = parse.urlsplit(item['source_reference'])
     if conflict and not (source.name == 'SAMSUNG_NEWSROOM_KR'
+                         and source.document_type == 'NEWS'
+                         and feed.scheme == document.scheme == 'https'
                          and feed.hostname == 'news.samsung.com'
+                         and document.hostname == 'news.samsung.com'
+                         and document.path.startswith('/kr/')
                          and feed.path.rstrip('/') in ('/kr/feed', '/kr/feed/rss')
                          and not feed.query
                          and rss_time.utcoffset() == timedelta(0)
@@ -144,12 +149,12 @@ def _newsroom_publication(soup, header, item, source):
                          and rss_time.replace(tzinfo=None) == html_time.replace(tzinfo=None)
                          and difference == 9 * 60 * 60):
         raise ValueError('article_publication_time_mismatch')
-    # 공개 시각을 앞당기지 않는다. 실제 수집 시각도 EvidenceBuilder가 그대로 보존한다.
-    return ('official_html_timestamp_conservative_rss_bound' if conflict else
+    return ('rss_timezone_collision_verified' if conflict else
             'official_rss_and_html_timestamp'), {
         'rss_published_at': rss_time.isoformat(), 'html_published_at': html_time.isoformat(),
         'html_display_date': display_date, 'publication_time_conflict': conflict,
-        'time_difference_seconds': difference, 'published_at_basis': 'rss_absolute_timestamp_preserved',
+        'time_difference_seconds': difference,
+        'published_at_basis': 'verified_official_html' if conflict else 'rss_html_agree',
     }
 
 
@@ -286,21 +291,43 @@ class LiveEvidenceCollector:
             raise ValueError('rss_item_limit')
         relevant, older, unrelated = 0, 0, 0
         floor = now - timedelta(hours=self.lookback_hours)
-        for item in items:
+        audit = {'source': source.name, 'quarantined_items': 0, 'future_dated_items': 0,
+                 'timestamp_recovered_items': 0}
+        for index, item in enumerate(items):
             text = _plain(item.findtext('title', '') + '\n' + item.findtext('description', ''))
+            # Missing title cannot establish that an item is irrelevant.
+            if not _plain(item.findtext('title', '')):
+                self._quarantine(audit, source, {'item_index': index},
+                                 ValueError('rss_required_field_missing'))
+                channel.remove(item)
+                continue
             if not _company(text):
                 channel.remove(item)
                 unrelated += 1
                 continue
-            published = parsedate_to_datetime(item.findtext('pubDate', ''))
-            if published.tzinfo is None or published > now:
-                raise ValueError('rss_publication_time_invalid')
+            try:
+                try:
+                    published = parsedate_to_datetime(item.findtext('pubDate', ''))
+                    if published.tzinfo is None or published.utcoffset() is None:
+                        raise ValueError()
+                except (ValueError, TypeError, OverflowError):
+                    raise ValueError('rss_publication_time_invalid') from None
+                if published > now:
+                    # Discovery only: the document verifier must establish an
+                    # exact official collision or quarantine the future item.
+                    audit['future_dated_items'] += 1
+                link = item.findtext('link', '')
+                if not link:
+                    raise ValueError('rss_required_field_missing')
+                _url(link, source)
+            except Exception as exc:
+                self._quarantine(audit, source, {'item_index': index}, exc)
+                channel.remove(item)
+                continue
             if published < floor:
                 channel.remove(item)
                 older += 1
                 continue
-            link = item.findtext('link', '')
-            _url(link, source)
             relevant += 1
         discovery = _Discovery(self.builder)
         result = poll_rss(discovery, url=source.url, source=source.name,
@@ -308,7 +335,12 @@ class LiveEvidenceCollector:
             fetch=lambda _: (ET.tostring(root, encoding='utf-8'), 'application/rss+xml'))
         if result['status'] == 'FAILED':
             raise ValueError('rss_discovery_failed')
-        result.update(url=source.url, scope=source.scope, feed_items=len(items),
+        # Discovery IDs identify RSS snippets, never verified article evidence.
+        result['discovery_ids'] = result.pop('evidence_ids', [])
+        result['evidence_ids'] = []
+        result.update(audit)
+        result.update(status='PARTIAL' if audit['quarantined_items'] else 'COMPLETE',
+            url=source.url, scope=source.scope, feed_items=len(items),
             relevant_items=relevant, excluded_older=older, excluded_other_company=unrelated,
             window_start=floor.isoformat(), window_end=now.isoformat(), documents_verified=0)
         return discovery.items, result
@@ -375,6 +407,11 @@ class LiveEvidenceCollector:
         metadata = soup.find('meta', attrs={'property': 'article:published_time'})
         if newsroom_header is not None:
             date_method, publication_details = _newsroom_publication(soup, newsroom_header, item, source)
+            if publication_details['publication_time_conflict']:
+                # Substring agreement is insufficient to repair a publication time.
+                if not any(normalized(title) == normalized(t) for t in titles):
+                    raise ValueError('article_title_unverified')
+                published = _aware(publication_details['html_published_at'])
         elif metadata and metadata.get('content'):
             doc_time = _aware(metadata['content'])
             if doc_time != item['published_at']:
@@ -402,9 +439,11 @@ class LiveEvidenceCollector:
             if not any(value in full_text for value in dates):
                 raise ValueError('article_publication_date_unverified')
             date_method = 'official_rss_timestamp_and_html_date'
+        if published > self._now():
+            raise ValueError('rss_publication_time_invalid')
         extracted = (title + '\n' + text).encode('utf-8')
         verification = {'source': source.name, 'feed_url': source.url,
-            'document_url': item['source_reference'], 'published_at': item['published_at'].isoformat(),
+            'document_url': item['source_reference'], 'published_at': published.isoformat(),
             'timestamp_basis': date_method, 'raw_sha256': hashlib.sha256(raw).hexdigest(),
             'extracted_sha256': hashlib.sha256(extracted).hexdigest(),
             'company': ASSET_ID, 'title': title, **publication_details}
@@ -414,13 +453,49 @@ class LiveEvidenceCollector:
         # remains in the raw archive and is linked by its verification hash.
         spec = {k: item[k] for k in ('event_id', 'source', 'document_type',
                                      'published_at', 'source_reference', 'asset_id')}
-        spec.update(expected_at=item['published_at'], required=source.required,
+        spec.update(published_at=published, expected_at=published, required=source.required,
                     verified=True, relevant_facts=[],
                     verification_reference='journal:' + verification_id)
         self._remaining(deadline)
         event = self.builder.collect(spec, fetch=lambda _: (extracted, 'text/plain'))
         if event.status != 'REVIEWED':
             raise ValueError('underlying_document_collection_failed')
+        evidence = self.log.store.get(event.evidence_ids[0])['payload']
+        self.log.write('live_item_verified', {
+            'source': source.name, 'source_reference': item['source_reference'],
+            'evidence_id': evidence['evidence_id'], 'content_version': evidence['content_version'],
+            'published_at': evidence['published_at'], 'first_seen_at': evidence['first_seen_at'],
+            'timestamp_basis': date_method, 'status': 'VERIFIED'})
+        return {'evidence_id': evidence['evidence_id'],
+                'timestamp_recovered': date_method == 'rss_timezone_collision_verified'}
+
+    @staticmethod
+    def _failure_reason(exc):
+        # Never expose arbitrary exception messages or HTTP response bodies.
+        allowed = {'rss_schema_invalid', 'rss_item_limit', 'rss_publication_time_invalid',
+            'rss_required_field_missing', 'rss_discovery_failed', 'source_url_not_allowed',
+            'source_size_limit', 'source_redirect_limit', 'source_redirect_location_missing',
+            'source_redirect_host_changed', 'source_redirect_loop', 'source_payload_invalid',
+            'collection_deadline', 'document_count_limit', 'underlying_document_not_html',
+            'disclosure_body_unavailable', 'article_body_unavailable',
+            'article_company_or_body_unverified', 'article_title_unverified',
+            'article_publication_time_mismatch', 'article_publication_time_unverified',
+            'article_publication_date_unverified', 'underlying_document_collection_failed'}
+        return str(exc) if str(exc) in allowed else 'source_collection_failed'
+
+    def _quarantine(self, result, source, item, exc):
+        reason = self._failure_reason(exc)
+        result['quarantined_items'] += 1
+        result.update(status='PARTIAL', source_status='PARTIAL')
+        result.setdefault('reason', reason)
+        published = item.get('published_at')
+        self.log.write('live_item_quarantined', {
+            'source': source.name, 'status': 'QUARANTINED', 'source_status': 'PARTIAL',
+            'reason': reason, 'error_type': type(exc).__name__,
+            'item_index': item.get('item_index'),
+            'source_reference': item.get('source_reference'),
+            'rss_published_at': published.isoformat() if published else None,
+            'observed_at': self._now().isoformat(), 'timestamp_basis': 'UNVERIFIED'})
 
     def poll_once(self):
         with self._poll_lock:
@@ -430,32 +505,31 @@ class LiveEvidenceCollector:
             for source in self.sources:
                 result = {'source': source.name, 'asset_id': ASSET_ID, 'required': source.required,
                           'url': source.url, 'scope': source.scope, 'status': 'FAILED',
-                          'checked_at': start.isoformat(), 'documents_verified': 0}
+                          'checked_at': start.isoformat(), 'documents_verified': 0,
+                          'quarantined_items': 0, 'future_dated_items': 0,
+                          'timestamp_recovered_items': 0}
+                feed_collected = False
                 try:
                     items, result = self._feed(source, deadline, start)
+                    feed_collected = True
                     for item in items:
-                        if attempted >= self.max_documents:
-                            raise ValueError('document_count_limit')
-                        attempted += 1
-                        self._verify_document(item, source, deadline)
-                        result['documents_verified'] += 1
+                        try:
+                            if attempted >= self.max_documents:
+                                raise ValueError('document_count_limit')
+                            attempted += 1
+                            verified = self._verify_document(item, source, deadline)
+                            result['documents_verified'] += 1
+                            if verified:
+                                result['evidence_ids'].append(verified['evidence_id'])
+                                if verified['timestamp_recovered']:
+                                    result['timestamp_recovered_items'] += 1
+                        except Exception as exc:
+                            self._quarantine(result, source, item, exc)
                     self._remaining(deadline)
                 except Exception as exc:
-                    result.update(status='FAILED', error_type=type(exc).__name__)
-                    # Never copy arbitrary exception text, HTML, credentials or
-                    # redirected error bodies into the public status report.
-                    reason = str(exc)
-                    allowed = {'rss_schema_invalid', 'rss_item_limit', 'rss_publication_time_invalid',
-                        'rss_discovery_failed', 'source_url_not_allowed', 'source_size_limit',
-                        'source_redirect_limit', 'source_redirect_location_missing',
-                        'source_redirect_host_changed', 'source_redirect_loop',
-                        'source_payload_invalid', 'collection_deadline', 'document_count_limit',
-                        'underlying_document_not_html', 'disclosure_body_unavailable',
-                        'article_body_unavailable', 'article_company_or_body_unverified',
-                        'article_title_unverified', 'article_publication_time_mismatch',
-                        'article_publication_time_unverified',
-                        'article_publication_date_unverified', 'underlying_document_collection_failed'}
-                    result['reason'] = reason if reason in allowed else 'source_collection_failed'
+                    result.update(status='PARTIAL' if feed_collected else 'FAILED',
+                                  error_type=type(exc).__name__, reason=self._failure_reason(exc))
+                result['source_status'] = result['status']
                 polls.append(result)
                 self.log.write('live_source_poll', result)
             finished = self._now()
@@ -469,6 +543,7 @@ class LiveEvidenceCollector:
             if self.destination is not None:
                 publish_snapshot(snapshot, self.destination)
             report = {'asof': finished.isoformat(), 'coverage': snapshot.coverage,
+                'snapshot_coverage': snapshot.coverage,
                 'missing_sources': list(snapshot.missing_sources), 'sources': polls,
                 'coverage_scope': '설정된 공개 RSS의 최근 수집 범위이며 전체 언론·공시 정보의 완비를 뜻하지 않음',
                 'document_attempts': attempted, 'freshness_seconds': FRESHNESS_SECONDS,

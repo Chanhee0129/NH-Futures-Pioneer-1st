@@ -1,0 +1,380 @@
+{
+  "recorded_at": "2026-11-10T06:02:40.195951+00:00",
+  "base_commit": "223fff63ada4df06cd9b702d5e8884ed1e4a1a61",
+  "branch": "fix/week04-error-fix",
+  "python": "3.12.10",
+  "tests": {
+    "baseline_full": {
+      "passed": 806,
+      "failed": 3,
+      "subtests_passed": 491
+    },
+    "final_full": {
+      "passed": 828,
+      "failed": 0,
+      "subtests_passed": 491
+    },
+    "requested_command": {
+      "passed": 215,
+      "failed": 0,
+      "subtests_passed": 64
+    },
+    "added_cases": 19
+  },
+  "public_rss": {
+    "before": {
+      "asof": "2026-11-10T05:38:22.466689+00:00",
+      "coverage": "INCOMPLETE",
+      "missing_sources": [
+        "SAMSUNG_NEWSROOM_KR"
+      ],
+      "sources": [
+        {
+          "source": "SAMSUNG_NEWSROOM_KR",
+          "asset_id": "SAMSUNG_ELECTRONICS",
+          "required": true,
+          "url": "https://news.samsung.com/kr/feed/rss",
+          "scope": "삼성전자 공식 뉴스룸 한국어 RSS에 포함된 최근 72시간 기사와 해당 원문",
+          "status": "FAILED",
+          "checked_at": "2026-11-10T05:38:21.142783+00:00",
+          "documents_verified": 0,
+          "error_type": "ValueError",
+          "reason": "rss_publication_time_invalid"
+        }
+      ],
+      "coverage_scope": "설정된 공개 RSS의 최근 수집 범위이며 전체 언론·공시 정보의 완비를 뜻하지 않음",
+      "document_attempts": 0,
+      "freshness_seconds": 120,
+      "lookback_hours": 72,
+      "knowledge_cutoff_basis": "collection_window_start",
+      "knowledge_cutoff": "2026-11-07T05:38:22.466689+00:00"
+    },
+    "after_coverage": "COMPLETE",
+    "verified_documents": 3,
+    "affected_articles": [
+      {
+        "url": "https://news.samsung.com/kr/%ec%9d%b8%ed%8f%ac%ea%b7%b8%eb%9e%98%ed%94%bd-1000%ea%b0%9c%ec%9d%98-%ea%b0%80%eb%8a%a5%ec%84%b1%ec%9d%84-%ed%82%a4%ec%9a%b4-14%eb%85%84-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-c%eb%9e%a9%ec%9d%b4",
+        "title": "[인포그래픽] 1,000개의 가능성을 키운 14년, 삼성전자 C랩이 만들어온 혁신",
+        "rss_time": "2026-11-10T10:00:00+00:00",
+        "html_times": [
+          "2026-11-10T10:00:00+09:00"
+        ],
+        "display_dates": [
+          "2026/11/10"
+        ],
+        "body_chars": 1633
+      },
+      {
+        "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026-c%eb%9e%a9-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-%eb%8d%b0%eb%aa%a8%eb%8d%b0%ec%9d%b4-%ea%b0%9c%ec%b5%9c-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85%ec%9d%98",
+        "title": "삼성전자, ‘2026 C랩 스타트업 데모데이’ 개최 스타트업의 도전을 새로운 기회로 연결하다",
+        "rss_time": "2026-11-10T10:00:00+00:00",
+        "html_times": [
+          "2026-11-10T10:00:00+09:00"
+        ],
+        "display_dates": [
+          "2026/11/10"
+        ],
+        "body_chars": 4204
+      }
+    ]
+  },
+  "real_claude": {
+    "scope": "actual_public_news_event_analyst_only",
+    "model": "claude-sonnet-5-5",
+    "candidate_id": null,
+    "orders_sent": 0,
+    "stages_completed": [
+      "event_analyst"
+    ],
+    "coverage": "COMPLETE",
+    "success": true,
+    "latency_seconds": 8.764999999999418,
+    "cache_hit": false,
+    "hypotheses": [
+      {
+        "hypothesis": "H1",
+        "assessment": "NOT_ESTABLISHED"
+      },
+      {
+        "hypothesis": "H2",
+        "assessment": "NOT_ESTABLISHED"
+      },
+      {
+        "hypothesis": "H3",
+        "assessment": "NOT_ESTABLISHED"
+      }
+    ],
+    "evidence_ids": [
+      "ev_10417a1a78d57e8f4ff7907f3111a428",
+      "ev_98a5fc944a02aec586f815c1c7eacdc1",
+      "ev_bd7c3efe8df9c78c0d3feec23fc59f08"
+    ],
+    "repeat_event_cache_hit": true,
+    "calls": [
+      {
+        "budget_seconds": 30,
+        "call_id": "call_5bba918f30244cf3ab68f7e8512c07cc",
+        "error_type": null,
+        "estimated_cost_usd": 0.037468,
+        "latency_seconds": 8.761652199998935,
+        "model_version": "anthropic:claude-sonnet-5-5",
+        "prompt_version": "final-v1.1-company-aware",
+        "returned_model": "claude-sonnet-5-5",
+        "stage": "event_analyst",
+        "status": "COMPLETED",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 14744,
+          "output_tokens": 798
+        },
+        "usage_status": "REPORTED",
+        "wall_clock_completed_utc": "2026-11-10T05:51:21.659818+00:00"
+      }
+    ]
+  },
+  "market_observations": [
+    {
+      "run": "domestic_demo_websocket_20261110_144326_420725_82e475",
+      "model": null,
+      "counts": {
+        "events": 2412,
+        "observations": 2365,
+        "candidates": 0,
+        "llm_decisions": 0,
+        "reviewed_candidates": 0,
+        "ws_messages": 6179
+      },
+      "statuses": {
+        "history_unavailable": 1,
+        "blocked": 2,
+        "stream_reset": 2,
+        "volume_recovered": 41,
+        "discarded_bar": 1,
+        "warming_up": 4,
+        "quote_refreshed": 2361
+      },
+      "received_market_messages": null,
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": 0,
+      "decision_counts": {
+        "ENTER": 0,
+        "REJECT": 0,
+        "WAIT": 0
+      },
+      "success": null,
+      "error": null,
+      "pipeline_failure_reason": null,
+      "llm_context": null,
+      "llm_usage": null,
+      "recovery_required": null
+    },
+    {
+      "run": "approved_pipeline_paper_20261110_144928_251949_e8a574",
+      "model": "mock:decision-v1",
+      "counts": {
+        "events": 1479,
+        "observations": 1437,
+        "candidates": 0,
+        "llm_decisions": 0,
+        "reviewed_candidates": 0,
+        "ws_messages": 5498
+      },
+      "statuses": {
+        "history_seeded": 1,
+        "blocked": 1,
+        "incomplete_bar": 1,
+        "discarded_bar": 2,
+        "volume_recovered": 33,
+        "observing": 3,
+        "quote_refreshed": 1434,
+        "decision_stopped": 1,
+        "stream_stopped": 1,
+        "unknown": 1,
+        "execution_worker_stopped": 1
+      },
+      "received_market_messages": 5497,
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": 0,
+      "decision_counts": {
+        "ENTER": 0,
+        "REJECT": 0,
+        "WAIT": 0
+      },
+      "success": true,
+      "error": null,
+      "pipeline_failure_reason": null,
+      "llm_context": null,
+      "llm_usage": null,
+      "recovery_required": false
+    },
+    {
+      "run": "approved_pipeline_paper_20261110_145516_197959_563cab",
+      "model": "anthropic:claude-sonnet-5-5",
+      "counts": {
+        "events": 603,
+        "observations": 547,
+        "candidates": 0,
+        "llm_decisions": 0,
+        "reviewed_candidates": 0,
+        "ws_messages": 6298
+      },
+      "statuses": {
+        "history_seeded": 1,
+        "volume_recovered": 43,
+        "blocked": 2,
+        "incomplete_bar": 2,
+        "discarded_bar": 4,
+        "observing": 1,
+        "quote_refreshed": 546,
+        "decision_stopped": 1,
+        "stream_stopped": 1,
+        "unknown": 1,
+        "execution_worker_stopped": 1
+      },
+      "received_market_messages": 6297,
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "simulated_orders": 0,
+      "decision_counts": {
+        "ENTER": 0,
+        "REJECT": 0,
+        "WAIT": 0
+      },
+      "success": true,
+      "error": null,
+      "pipeline_failure_reason": null,
+      "llm_context": {
+        "evidence": {
+          "cycles": 5,
+          "running": false,
+          "interval_seconds": 60,
+          "sources": [
+            {
+              "name": "SAMSUNG_NEWSROOM_KR",
+              "url": "https://news.samsung.com/kr/feed/rss",
+              "scope": "삼성전자 공식 뉴스룸 한국어 RSS에 포함된 최근 72시간 기사와 해당 원문",
+              "document_type": "NEWS",
+              "required": true
+            }
+          ],
+          "last_collection": {
+            "asof": "2026-11-10T05:59:29.651885+00:00",
+            "coverage": "COMPLETE",
+            "snapshot_coverage": "COMPLETE",
+            "missing_sources": [],
+            "sources": [
+              {
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "status": "COMPLETE",
+                "required": true,
+                "checked_at": "2026-11-10T14:59:28.296300+09:00",
+                "discovery_ids": [
+                  "discovery_b19c73a93f3ea28997e3bd6e",
+                  "discovery_0a3f256d0bf49032256c0013",
+                  "discovery_c4175aaa99dc7d7a9c8bc07c"
+                ],
+                "evidence_ids": [
+                  "ev_bd7c3efe8df9c78c0d3feec23fc59f08",
+                  "ev_10417a1a78d57e8f4ff7907f3111a428",
+                  "ev_98a5fc944a02aec586f815c1c7eacdc1"
+                ],
+                "quarantined_items": 0,
+                "future_dated_items": 2,
+                "timestamp_recovered_items": 3,
+                "url": "https://news.samsung.com/kr/feed/rss",
+                "scope": "삼성전자 공식 뉴스룸 한국어 RSS에 포함된 최근 72시간 기사와 해당 원문",
+                "feed_items": 20,
+                "relevant_items": 3,
+                "excluded_older": 14,
+                "excluded_other_company": 3,
+                "window_start": "2026-11-07T05:59:26.993909+00:00",
+                "window_end": "2026-11-10T05:59:26.993909+00:00",
+                "documents_verified": 3,
+                "source_status": "COMPLETE"
+              }
+            ],
+            "coverage_scope": "설정된 공개 RSS의 최근 수집 범위이며 전체 언론·공시 정보의 완비를 뜻하지 않음",
+            "document_attempts": 3,
+            "freshness_seconds": 120,
+            "lookback_hours": 72,
+            "knowledge_cutoff_basis": "collection_window_start",
+            "knowledge_cutoff": "2026-11-07T05:59:29.651885+00:00"
+          }
+        },
+        "risk_basis": "native_quant"
+      },
+      "llm_usage": {
+        "reported_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      },
+      "recovery_required": false
+    }
+  ],
+  "mock_candidate_trace": {
+    "scope": "OFFLINE_FIXTURE_ONLY",
+    "external_http_calls": 0,
+    "all_market_and_company_input_synthetic": true,
+    "fixture_uses_live_schema_only_to_exercise_production_guards": true,
+    "candidate_id": "34eac08d39bd0de09b8a",
+    "decision": {
+      "candidate_id": "34eac08d39bd0de09b8a",
+      "decision_id": "decision_30d22f87abe7472cb2ec292f66042b65",
+      "evidence_asof": "2026-11-09T00:36:01Z",
+      "valid_until": "2026-11-09T09:36:31+09:00",
+      "action": "FOLLOW_QUANT",
+      "reason_code": "NO_VERIFIED_STRONG_CONTRADICTION",
+      "explanation": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+      "evidence_ids": [
+        "mkt_1e5931b9ffee538cda8bf9d81fd7a449"
+      ],
+      "requires_quant_recheck": true
+    },
+    "native_decision": "ENTER",
+    "evidence_ids": [
+      "ev_0527694c883d87f52dfcf86162a1f591",
+      "mkt_1e5931b9ffee538cda8bf9d81fd7a449"
+    ],
+    "mocked_model_stages": [
+      "event_analyst",
+      "reversion_validator"
+    ],
+    "orders_simulated": 4,
+    "phase": "CLOSED",
+    "flat_verified": true,
+    "remaining_quantities": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "recovery_required": false,
+    "nh_orders_sent": 0
+  },
+  "nh_demo": {
+    "orders_sent": 0,
+    "fills_verified": 0,
+    "closing_fills_verified": 0,
+    "complete_account_reconciliation": false,
+    "blockers": [
+      "deposit_query_http_401_EGW023",
+      "app_token_expired",
+      "no_natural_candidate_in_observed_windows"
+    ]
+  },
+  "real_trading_performance": "NOT_VERIFIED",
+  "cost_note": "Repository estimate; account invoice and model pricing not independently verified."
+}

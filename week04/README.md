@@ -1,5 +1,7 @@
 # 4주차 · 복수상품·스프레드 전략
 
+2026-11-10 RSS 시간대 오류 수정과 실제 HTTP·Claude·NH 검증 결과는 [RSS 검증 기록](RSS_FIX_VALIDATION_20261110.md)에 구분해 기록한다. 과거 계좌 조회 성공은 현재 토큰의 유효성을 보장하지 않는다. 실행·회귀 검사는 Python 3.11 이상을 사용한다.
+
 **삼성전자 주식선물–미니코스피200 선물의 베타 조정 스프레드**를 먼저 구현하고, 이후 SK하이닉스로 확장합니다. 실행은 **[삼성전자 실행 안내](<Opportunity Engine/SAMSUNG_SETUP.md>)**를 먼저 참고합니다.
 
 현재 [Opportunity Engine](<Opportunity Engine/README.md>)은 **시세 → 규칙 후보 → Claude 판단 → 승인 → 최신 가격·계좌 재검사 → 주문·청산**을 연결합니다. NH 인증과 Claude 설정을 같은 `week04/.env`에 작성한 뒤 `python -X utf8 week04/run.py`로 실제 시세·모델과 가상 주문을 실행합니다. NH 모의계좌 주문에는 `--demo-orders`를 추가합니다. 동시에 한 페어만 보유하고 정상 청산 확인 후 다음 후보의 새 승인을 거쳐 자동 재진입합니다. 기존 `live` 관측과 `trade-demo --quant-only` 경로도 유지합니다. 설정과 자동 수집 범위는 [통합 실행 안내](PIPELINE_RUN.md)를 따릅니다. 실제 Claude API 응답은 확인했으며, 실제 삼성전자 뉴스와 장중 시세를 사용한 주문·체결·청산의 종단 검증은 남아 있습니다.

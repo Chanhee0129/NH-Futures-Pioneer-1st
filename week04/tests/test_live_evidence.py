@@ -196,7 +196,7 @@ class LiveEvidenceTests(unittest.TestCase):
         self.assertEqual(collector.summary()['last_collection']['sources'][0]['reason'],
                          'article_body_unavailable')
 
-    def test_observed_newsroom_timezone_conflict_retains_later_rss_bound(self):
+    def test_verified_newsroom_timezone_collision_uses_html_and_retains_first_seen(self):
         self.now = datetime(2026, 11, 10, 1, 0, tzinfo=timezone.utc)
         rss_time = datetime(2026, 11, 9, 17, 0, tzinfo=timezone.utc)
         html_time = rss_time.replace(tzinfo=timezone(timedelta(hours=9)))
@@ -204,10 +204,10 @@ class LiveEvidenceTests(unittest.TestCase):
         self.responses[URL] = (newsroom_article(published=html_time), 'text/html')
         snapshot = self.collector().poll_once()
         self.assertEqual(snapshot.coverage, 'COMPLETE')
-        self.assertEqual(snapshot.evidence[0].published_at, rss_time)
+        self.assertEqual(snapshot.evidence[0].published_at, html_time)
         self.assertEqual(snapshot.evidence[0].first_seen_at, self.now)
         record = self.logger.store.records('w4_live_document_verification')[0]['payload']
-        self.assertEqual(record['timestamp_basis'], 'official_html_timestamp_conservative_rss_bound')
+        self.assertEqual(record['timestamp_basis'], 'rss_timezone_collision_verified')
         self.assertTrue(record['publication_time_conflict'])
         self.assertEqual(record['time_difference_seconds'], 32400)
         self.assertEqual(record['rss_published_at'], rss_time.isoformat())
