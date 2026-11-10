@@ -110,6 +110,12 @@ class TerminalVisibilityTests(unittest.TestCase):
             with self.subTest(status=event["status"]):
                 self.assertIsNone(terminal_event(event))
 
+    def test_quant_candidate_is_not_displayed_as_model_approved(self):
+        result = terminal_event({"status": "execution_candidate_queued",
+                                 "reason": "quant_candidate_revalidated"})
+        self.assertIn("규칙 후보", result["message"])
+        self.assertNotIn("승인", result["message"])
+
     def test_approval_quote_expiry_and_order_outcomes_are_visible(self):
         events = [
             {"status": "execution_candidate_blocked", "reason": "stale_execution_quote"},

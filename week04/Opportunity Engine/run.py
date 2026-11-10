@@ -619,13 +619,19 @@ def execute_prepare_stock(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="개별주식–지수 스프레드 관측 및 명시적 국내 모의 1회 거래")
     sub = parser.add_subparsers(dest="command", required=True)
-    pipeline = sub.add_parser("run", help="후보→LLM 판단→승인 재검사→주문·청산 통합 실행")
+    pipeline = sub.add_parser("run", help="규칙 후보→선택적 LLM 판단→최신 가격·계좌 검사→주문·청산 통합 실행")
     pipeline.add_argument("--mode", choices=("rehearsal", "paper", "demo"), default="rehearsal",
                           help="rehearsal: 전체 합성 시험, paper: 실제 시세·가상 주문, demo: NH 모의 주문")
     pipeline.add_argument("--config", help="paper/demo에 필요한 당일 두 종목 설정")
-    pipeline.add_argument("--llm-provider", choices=("mock", "configured"), default="mock",
-                          help="mock: 고정 시험 응답, configured: 설정한 실제 모델")
+    pipeline.add_argument("--llm-provider", choices=("mock", "configured", "none"), default="mock",
+                          help="mock: 고정 시험 응답, configured: 실제 모델, none: LLM·뉴스 수집 없이 규칙 매매")
     pipeline.add_argument("--mock-decision", choices=("ENTER", "REJECT", "WAIT"), default="ENTER")
+    costs = pipeline.add_mutually_exclusive_group()
+    costs.add_argument("--cost-filter", dest="cost_filter_enabled", action="store_true",
+                       help="비용 대비 이익 조건 사용")
+    costs.add_argument("--no-cost-filter", dest="cost_filter_enabled", action="store_false",
+                       help="비용 대비 이익 조건 해제. 비용 기록·다른 매매 규칙은 유지")
+    pipeline.set_defaults(cost_filter_enabled=None)
     pipeline.add_argument("--demo-orders", action="store_true")
     pipeline.add_argument("--env-file")
     pipeline.add_argument("--use-app-token", action="store_true", help="앱의 국내 모의 토큰을 베타·분봉·웹소켓·계좌에 공유. 자동 발급 없음")

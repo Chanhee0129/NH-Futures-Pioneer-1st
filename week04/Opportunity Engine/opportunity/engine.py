@@ -359,16 +359,19 @@ class OpportunityEngine:
         # 청산 가격은 아직 모르므로 현재 높은 쪽 호가로 왕복 비용을 추정한다.
         fees = 2 * (na * stock_fee + ni * index_fee)
         cost = spread_cost + slippage + fees
+        cost_filter_passed = expected_gross > cost * cfg.cost_buffer
         result = {"ready": True, "z_score": z, "spread": residual,
                   "cash_spread": cash_spread, "gross_notional": gross_notional,
                   "round_trip_cost": cost, "cost_components": {"bid_ask": spread_cost, "slippage": slippage, "fees": fees},
                   "gross_profit_if_target_reached": expected_gross,
                   "net_profit_if_target_reached": expected_gross - cost,
+                  "cost_filter_enabled": cfg.cost_filter_enabled,
+                  "cost_filter_passed": cost_filter_passed,
                   "profit_is_conditional_not_prediction": True,
                   "fees_estimated": True,
                   "fee_sources": [cfg.stock.fee_source, cfg.index.fee_source],
                   "checked_at": now.isoformat()}
-        if expected_gross <= cost * cfg.cost_buffer:
+        if cfg.cost_filter_enabled and not cost_filter_passed:
             result.update(ready=False, reason="cost_exceeds_opportunity")
         return result
 

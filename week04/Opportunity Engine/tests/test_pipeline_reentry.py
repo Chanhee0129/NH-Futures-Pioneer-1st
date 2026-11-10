@@ -30,7 +30,7 @@ class MemoryRecorder:
 
 
 class ReentryRun:
-    def __init__(self, directory):
+    def __init__(self, directory, *, llm_enabled=True):
         self.cfg = config()
         self.engine = OpportunityEngine(self.cfg)
         self.history, _ = warm_engine(self.engine)
@@ -38,7 +38,7 @@ class ReentryRun:
         self.now = self.row.observed_at
         self.ticks = 0.0
         self.broker = RehearsalBroker()
-        self.provider = MockDecisionProvider(clock=lambda: self.now)
+        self.provider = MockDecisionProvider(clock=lambda: self.now) if llm_enabled else None
         self.recorder = MemoryRecorder(directory)
         self.session = PipelineSession(
             self.cfg, self.engine, self.broker, self.provider, self.recorder,
@@ -111,14 +111,13 @@ class ReentryRun:
                   (not drain or not self.engine.position_active), drain=drain)
 
 
-@pytest.fixture
-def reentry(tmp_path):
+def _reentry_run(tmp_path, *, llm_enabled=True):
     with ExitStack() as stack:
         stack.enter_context(patch("urllib.request.OpenerDirector.open",
                                   side_effect=AssertionError("외부 연결 금지")))
         stack.enter_context(patch("socket.create_connection",
                                   side_effect=AssertionError("외부 연결 금지")))
-        run = ReentryRun(tmp_path)
+        run = ReentryRun(tmp_path, llm_enabled=llm_enabled)
         stack.enter_context(patch.object(
             execution_runtime, "time", SimpleNamespace(monotonic=lambda: run.ticks)
         ))
@@ -127,6 +126,47 @@ def reentry(tmp_path):
             yield run
         finally:
             run.session.close()
+
+
+@pytest.fixture
+def reentry(tmp_path):
+    yield from _reentry_run(tmp_path)
+
+
+@pytest.fixture
+def quant_reentry(tmp_path):
+    yield from _reentry_run(tmp_path, llm_enabled=False)
+
+
+def test_quant_only_reenters_after_verified_close_cooldown_and_rearm(quant_reentry):
+    run = quant_reentry
+    first_id = run.open_first()
+    run.close_pair(36)
+    assert run.session.execution.summary()["completed_pairs"] == 1
+    assert not run.session.execution.summary()["worker_finished"]
+    assert not run.engine.position_active
+    assert not run.engine.armed
+    assert run.engine.cooldown_until == run.now + timedelta(seconds=60)
+    assert run.session.decisions is None
+    assert run.feed(run.z_row(37, 4))["reason"] == "cooldown"
+    assert run.feed(run.z_row(38, 4))["reason"] == "excursion_already_reported"
+    assert run.feed(run.z_row(39, 0))["status"] == "observing"
+    assert run.engine.armed
+    second = run.feed(run.z_row(40, 4))
+    assert second["status"] == "candidate"
+    assert second["candidate"]["candidate_id"] != first_id
+    run.pump(lambda: run.session.execution.summary().get("phase") == "ENTERING")
+    run.advance("OPEN")
+    run.close_pair(41)
+    summary = run.session.summary()
+    assert summary["execution"]["completed_pairs"] == 2
+    assert summary["execution"]["candidate_attempts"] == 2
+    assert summary["simulated_orders"] == 8
+    assert summary["llm_calls"] == 0
+    assert not summary["approval_required"]
+    assert not summary["execution"]["approval_consumed"]
+    assert not summary["execution"]["synthetic_approval_used"]
+    assert not [row for name, row in run.recorder.rows if name in {"llm_decisions", "reviewed_candidates"}]
 
 
 def test_verified_close_rearms_and_requires_new_signal_and_approval(reentry):

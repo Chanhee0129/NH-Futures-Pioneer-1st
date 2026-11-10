@@ -128,7 +128,7 @@ def build_runtime_risk(config, candidate, now, settings=None):
                                ("source", "market_source", "source_as_of", "source_completed_at", "session_date")},
         "entry_rules": {key: getattr(config, key) for key in
                         ("entry_z", "exit_z", "stop_z", "max_hedge_error", "max_gross_notional",
-                         "cost_buffer", "slippage_ticks", "max_holding_seconds", "entry_start",
+                         "cost_filter_enabled", "cost_buffer", "slippage_ticks", "max_holding_seconds", "entry_start",
                          "entry_cutoff", "flatten_time")},
         "optional_limits": limits,
     }

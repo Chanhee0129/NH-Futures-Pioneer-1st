@@ -121,6 +121,7 @@ class EngineConfig:
     max_hedge_error: float = 0.05
     slippage_ticks: float = 1.0
     cost_buffer: float = 1.5
+    cost_filter_enabled: bool = True
     candidate_ttl_seconds: int = 30
     cooldown_seconds: int = 60
     max_holding_seconds: int = 3600
@@ -151,6 +152,8 @@ class EngineConfig:
             raise ValueError("통계 구간은 최소 3개 표본이 필요합니다.")
         if type(self.cooldown_seconds) is not int or self.cooldown_seconds < 0:
             raise ValueError("cooldown_seconds: 0 이상의 정수 필요")
+        if type(self.cost_filter_enabled) is not bool:
+            raise ValueError("cost_filter_enabled: true 또는 false 필요")
         for key in ("min_r_squared", "entry_z", "exit_z", "stop_z", "rearm_z", "max_gross_notional", "max_hedge_error", "slippage_ticks", "cost_buffer", "max_quote_age_seconds", "max_quote_skew_seconds", "max_bar_age_seconds"):
             finite(getattr(self, key), key)
         if not 0 <= self.exit_z < self.rearm_z < self.entry_z < self.stop_z:

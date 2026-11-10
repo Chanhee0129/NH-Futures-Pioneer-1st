@@ -1,5 +1,9 @@
 # 삼성전자 Opportunity Engine 실행 안내
 
+**비용 조건 선택:** 규칙 기반 명령에 `--no-cost-filter`를 추가하면 비용 대비 이익 조건만 해제한다. `--cost-filter`로 다시 적용하며 기본값은 켜짐이다. 비용·순이익 기록 및 Z점수·시세·계좌·청산 검사는 유지한다. 목표에 도달해도 비용 차감 후 손실인 거래가 허용될 수 있다. 적용 상태는 시작 출력과 `summary.json`의 `cost_filter_enabled`로 확인한다.
+
+**규칙 기반 실행:** `python -X utf8 week04/run.py --demo-orders --use-app-token --no-llm`으로 뉴스 수집·LLM 검토 없이 실행한다. 기존 가격·계좌 검사, 청산, 정상 청산 후 자동 재진입을 유지한다. `--no-llm` 대신 `--llm`을 사용하면 기존 Claude 검토 경로로 돌아간다. 전환은 기존 실행 종료와 청산·복구 상태 확인 후 새 실행에 적용한다.
+
 삼성전자 주식선물–미니코스피200 선물 한 페어를 먼저 운용한다. SK하이닉스는 이후 확장 대상이다. **시세·계산·Claude 승인·계좌 조회·두 레그 주문·체결 추적·부분 체결 복구·포지션 감시·자동 청산**을 구현했다. 현재 실행은 [통합 실행 안내](../PIPELINE_RUN.md)를 따른다. `week04/.env`의 Claude 키를 채운 뒤 `python -X utf8 week04/run.py`를 쓰며, NH 모의 주문에는 `--demo-orders`를 추가한다. 실제 서버 종단 검증은 사용자 PowerShell에서 진행한다. 아래 기존 `live`와 `trade-demo --quant-only` 명령도 유지한다.
 
 ## 현재 운용 설정과 2026-11-09 베타 기준

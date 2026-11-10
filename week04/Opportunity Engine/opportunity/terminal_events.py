@@ -126,6 +126,8 @@ def terminal_event(event):
             "llm_quant_recheck_failed": "LLM 검토 전 매매 조건 재검사 차단",
             "llm_review_unavailable": "LLM 검토 처리 불가 · 이번 후보 진입 안 됨",
         }.get(safe_reason, message)
+    if name == "execution_candidate_queued" and safe_reason == "quant_candidate_revalidated":
+        message = "규칙 후보 주문 전 검사 대기"
     level = "ERROR" if (name in {"broker_response", "broker_request_failed", "execution_worker_failed",
                                   "execution_shutdown_incomplete", "pipeline_halted", "market_connection_failed",
                                   "invalid_stream_record"}

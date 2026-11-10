@@ -1,6 +1,41 @@
-# 후보 승인부터 주문까지 통합 실행
+# 규칙 후보부터 주문까지 통합 실행
 
-실행 흐름은 **시세 → 규칙 후보 → 모델 판단 → 승인 → 최신 시세·비용·계좌 재검사 → 두 종목 주문 → 체결 확인·청산**이다. 신규 진입에는 해당 후보에 대한 유효한 승인이 필요하다. 거절·대기·오류·만료 응답으로는 주문하지 않는다.
+기본 실행 흐름은 **시세 → 규칙 후보 → 모델 판단 → 승인 → 최신 시세·비용·계좌 재검사 → 두 종목 주문 → 체결 확인·청산**이다. LLM을 사용하는 모드에서는 신규 진입에 해당 후보의 유효한 승인이 필요하며 거절·대기·오류·만료 응답으로 주문하지 않는다. 명시적으로 `--no-llm`을 선택하면 모델 검토를 생략하고 규칙 후보를 최신 시세·비용·계좌 조건으로 재검사한다.
+
+## LLM 켜기와 끄기
+
+```powershell
+# 규칙 기반으로 NH 국내 모의계좌에 주문
+python -X utf8 week04/run.py --demo-orders --use-app-token --no-llm
+
+# LLM 검토를 사용하는 모의 주문(기본 동작)
+python -X utf8 week04/run.py --demo-orders --use-app-token --llm
+
+# 규칙 모드의 시장 설정 파일 유무만 확인: 외부 호출 없음
+python -X utf8 week04/run.py --no-llm --check-config
+```
+
+`--no-llm`은 Claude 키 검사·모델 호출·뉴스 수집·LLM 작업자를 시작하지 않는다. `.env`의 Claude 설정을 지울 필요는 없다. NH 인증, 당일 베타 준비, 과거 분봉 공급, 실시간 시세, 주문 전 최신 호가·계좌·수량 검사는 유지한다. 규칙 후보를 가짜 LLM 승인으로 변환하지 않으며, 결과에 `llm_enabled: false`, `approval_required: false`, `model_provider: null`, `llm_calls: 0`을 기록한다.
+
+두 모드 모두 동시에 한 페어만 보유하고, 수렴·손절·최대 보유 60분·15:30 청산 및 정상 청산 확인 후 자동 재진입 규칙을 유지한다. 모드 변경은 기존 프로세스를 종료하고 청산·복구 상태를 확인한 뒤 새 실행으로 적용한다. 실행별 기록은 두 모드 모두 `Opportunity Engine/results/approved_pipeline_demo_*`에 남고 기존 `watch` 명령으로 확인할 수 있다.
+
+규칙 모드의 위험 기준은 시장 설정의 기존 퀀트 규칙이다. LLM 검토용 `--llm-evidence`·`--llm-risk-config`와 함께 사용할 수 없으며, LLM 경로에 지정하는 선택적 추가 한도 `WEEK04_MAX_POSITION_LOSS_KRW`·`WEEK04_MIN_REWARD_RISK`도 적용하지 않는다. 기본 수량·헤지 오차·총명목 한도·손절 검사는 유지하고 비용 조건은 아래 옵션으로 선택한다. 엔진 직접 실행에서는 `run --llm-provider none`이 같은 선택이다.
+
+## 비용 대비 이익 조건 켜기와 끄기
+
+```powershell
+# LLM과 비용 조건을 모두 끈 모의 매매
+python -X utf8 week04/run.py --demo-orders --use-app-token --no-llm --no-cost-filter
+
+# 비용 조건을 다시 켠 규칙 기반 모의 매매
+python -X utf8 week04/run.py --demo-orders --use-app-token --no-llm --cost-filter
+```
+
+이 옵션은 `목표 수렴 시 총이익 > 예상 왕복비용 × cost_buffer` 조건만 제어한다. 현재 배수는 1.5이며 후보 생성·주문 직전 재검사 모두 같은 선택을 적용한다. 두 옵션은 함께 사용할 수 없다. 생략하면 시장 설정의 `cost_filter_enabled`를 따르며 항목이 없으면 `true`다. 명령행 옵션은 해당 실행만 바꾸며 `.env`·시장 설정 파일을 덮어쓰지 않는다. 엔진의 `run` 명령에서도 같은 옵션을 지원한다.
+
+비용 조건을 꺼도 수수료·호가 차이·슬리피지 및 목표 수렴 시 총이익·순이익을 계산한다. 목표 도달 확률을 반영한 기대수익은 아니며, 순이익이 음수인 후보도 허용할 수 있다. Z점수·수량·헤지 오차·총명목 한도·시세 유효성·계좌 검사·진입 마감·청산·재진입 규칙은 유지한다. LLM을 켜면 별도의 순이익·보상위험비 검사와 모델 판단으로 차단될 수 있다.
+
+시작 시 `cost_filter_mode`를 출력하고, 결과 폴더의 `settings_used.json`·`summary.json`에 `cost_filter_enabled`를 기록한다. 비용을 평가한 후보·검사 기록의 `cost_filter_passed`는 필터 사용 여부와 관계없이 원래 비용 조건을 만족했는지를 뜻한다. 상태 전환은 기존 실행 종료와 청산·복구 상태 확인 후 새 실행에 적용한다.
 
 ## Claude로 시작
 
@@ -64,7 +99,7 @@ python -X utf8 week04/run.py --demo-orders --use-app-token
 
 이 모드는 유효한 실제 모델 승인과 최신 시세·위험·계좌 재검사를 모두 통과해야 주문한다. 가짜 모델이나 잘못된 모델 응답을 자동 승인으로 대체하지 않는다. 실제 Claude API 응답은 확인했으며, 실제 삼성전자 뉴스·장중 시세를 사용한 NH 모의계좌 종단 매매는 아직 검증하지 않았다.
 
-## 자동 준비와 범위
+## LLM 사용 시 자동 준비와 범위
 
 별도의 증거·위험 JSON 파일은 필수가 아니다.
 
@@ -192,7 +227,7 @@ provider.close()
 
 모델 API 전송·자료 수집 코드는 `week04/llm_decision/`, 공용 위험 검토 지원 코드는 `week04/riskcollector/`에 있다. 기존 루트의 LLM 실행 기록은 `week04/data/`로 옮겼다. `data/`는 실행·감사 기록이며 실행 코드나 인증 설정 위치가 아니다. 엔진의 실행별 결과는 계속 `week04/Opportunity Engine/results/`에 저장한다.
 
-실행별 결과 폴더의 `candidates.jsonl` → `llm_decisions.jsonl` → `reviewed_candidates.jsonl` → `execution.jsonl`(가상) 또는 공유 거래 기록(모의계좌)에서 같은 후보 ID를 추적한다. `summary.json`에는 모드, 승인 필수 여부, 실제·가상 주문 수, 모델 호출 수, 종료·복구 상태가 남는다. `llm_usage`의 토큰 수·`estimated_cost_usd`는 사용량과 추정 비용이며 실제 청구액 확정값이 아니다. `llm_context`에는 자료 수집 범위·상태와 위험 정책의 출처가 남는다.
+LLM 사용 시 실행별 결과 폴더의 `candidates.jsonl` → `llm_decisions.jsonl` → `reviewed_candidates.jsonl` → `execution.jsonl`(가상) 또는 공유 거래 기록(모의계좌)에서 같은 후보 ID를 추적한다. 규칙 모드는 LLM 기록을 생성하지 않고 후보에서 거래 기록으로 이어진다. `summary.json`에는 LLM 사용 여부, 모드, 승인 필수 여부, 실제·가상 주문 수, 모델 호출 수, 종료·복구 상태가 남는다. `llm_usage`의 토큰 수·`estimated_cost_usd`는 사용량과 추정 비용이며 실제 청구액 확정값이 아니다. LLM 사용 시 `llm_context`에는 자료 수집 범위·상태와 위험 정책의 출처가 남는다.
 
 ## 테스트 데이터와 개인정보
 
