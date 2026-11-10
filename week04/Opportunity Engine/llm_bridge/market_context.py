@@ -5,11 +5,21 @@ from types import SimpleNamespace
 from week04.llm_decision.decision_logger import instant
 from week04.llm_decision.assets import candidate_identity
 
+
+def _holding_horizon_seconds(candidate):
+    """후보의 최대 보유 시간과 당일 강제 청산 중 먼저 오는 한도를 반환한다."""
+    limit = candidate['risk_plan']['max_holding_seconds']
+    remaining = (instant(candidate['risk_plan']['flatten_at']) - instant(candidate['created_at'])).total_seconds()
+    if type(limit) is not int or limit <= 0 or remaining < 1:
+        raise ValueError('No valid intraday holding horizon')
+    return min(limit, int(remaining))
+
+
 def review_context(candidate):
     """Only policy-validation attributes; never an executable order proposal."""
     return SimpleNamespace(candidate_id=candidate['candidate_id'],
         signal_time=instant(candidate['created_at']), valid_until=instant(candidate['expires_at']),
-        expected_holding_seconds=candidate['risk_plan']['max_holding_seconds'],
+        expected_holding_seconds=_holding_horizon_seconds(candidate),
         legs=[SimpleNamespace(side=l['side'], instrument=SimpleNamespace(role=role))
               for role, l in zip(('NAVER', 'INDEX'), candidate['legs'])])
 
@@ -46,7 +56,7 @@ def _observed_context(candidate, history):
         'frozen_statistical_baseline': deepcopy(signal['baseline']),
         'frozen_execution_baseline': {k: frozen[k] for k in ('mean', 'std', 'beta', 'reference_naver', 'reference_index')},
         'recent_completed_bars': points[-16:], 'snapshot': deepcopy(candidate['snapshot']),
-        'holding_horizon_upper_bound_seconds': candidate['risk_plan']['max_holding_seconds'],
+        'holding_horizon_upper_bound_seconds': _holding_horizon_seconds(candidate),
         'expected_time_to_reversion_seconds': None, 'reversion_probability': None,
         'flatten_at': candidate['risk_plan']['flatten_at'],
         'remaining_intraday_seconds': max(0, (instant(candidate['risk_plan']['flatten_at'])-current.observed_at).total_seconds()),
@@ -159,7 +169,7 @@ class MarketCardBuilder:
         ages = {role: (asof-q.quote_time).total_seconds() if q.quote_time else None
                 for role, q in (('naver', row.naver), ('index', row.index))}
         sid = snapshot_id(c['snapshot'])
-        horizon = c['risk_plan']['max_holding_seconds']
+        horizon = _holding_horizon_seconds(c)
         return MarketCard(candidate_id=c['candidate_id'], as_of=asof, source_snapshot_id=sid,
             model_id=model['model_id'], signal=sig, execution=exe,
             model_calibration={**{key: model.get(key) for key in

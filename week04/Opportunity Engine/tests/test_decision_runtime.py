@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from opportunity.decision_contract import candidate_fingerprint
 from opportunity.decision_runtime import DecisionCoordinator
+from opportunity.decision_providers import DecisionProviderError
 from opportunity.engine import OpportunityEngine
 from tests.helpers import config, shock, warm_engine
 
@@ -250,6 +251,70 @@ def test_provider_exception_does_not_leak_or_retry(setup):
     assert not coordinator.capture(event)
     assert not execution.calls
     assert coordinator.summary()["provider_calls"] == 1
+
+
+@pytest.mark.parametrize("reason", ["llm_review_validation_failed", "llm_review_expired",
+                                   "llm_quant_recheck_failed", "llm_review_unavailable"])
+def test_classified_provider_failure_reaches_event_without_exception_text_or_retry(setup, reason):
+    class FailingProvider(Provider):
+        def review(self, request):
+            self.request = request
+            self.entered.set()
+            try:
+                raise DecisionProviderError("PRIVATE_API_KEY_RESPONSE_TEXT", failure_reason=reason)
+            finally:
+                self.returned.set()
+
+    coordinator, provider, execution, _, event, _, recorder = setup(provider=FailingProvider())
+    assert coordinator.capture(event)
+    events = finish(coordinator, provider)
+    assert any(row.get("reason") == reason for row in events)
+    assert reason in reasons(recorder)
+    assert "PRIVATE_API_KEY_RESPONSE_TEXT" not in repr(recorder.rows)
+    assert not execution.calls
+    assert coordinator.summary()["provider_calls"] == 1
+    assert not coordinator.capture(event)
+
+
+@pytest.mark.parametrize("tampered", ["PRIVATE_ACCESS_TOKEN_NEVER_REAL", [], {"secret": "PRIVATE"}])
+def test_tampered_provider_error_reason_is_not_exposed(setup, tampered):
+    class FailingProvider(Provider):
+        def review(self, request):
+            self.entered.set()
+            try:
+                error = DecisionProviderError("PRIVATE_ERROR_BODY")
+                error.failure_reason = tampered
+                raise error
+            finally:
+                self.returned.set()
+
+    coordinator, provider, execution, _, event, _, recorder = setup(provider=FailingProvider())
+    assert coordinator.capture(event)
+    finish(coordinator, provider)
+    assert "decision_provider_failed" in reasons(recorder)
+    assert "PRIVATE" not in repr(recorder.rows)
+    assert not execution.calls
+    assert coordinator.summary()["provider_calls"] == 1
+
+
+def test_arbitrary_exception_cannot_spoof_public_failure_classification(setup):
+    class FailingProvider(Provider):
+        def review(self, request):
+            self.entered.set()
+            try:
+                error = RuntimeError("PRIVATE_ERROR_BODY")
+                error.failure_reason = "llm_review_validation_failed"
+                raise error
+            finally:
+                self.returned.set()
+
+    coordinator, provider, execution, _, event, _, recorder = setup(provider=FailingProvider())
+    assert coordinator.capture(event)
+    finish(coordinator, provider)
+    assert "decision_provider_failed" in reasons(recorder)
+    assert "llm_review_validation_failed" not in reasons(recorder)
+    assert "PRIVATE" not in repr(recorder.rows)
+    assert not execution.calls
 
 
 def test_mock_is_blocked_before_real_execution_or_model_call(setup):

@@ -123,7 +123,7 @@ class EngineConfig:
     cost_buffer: float = 1.5
     candidate_ttl_seconds: int = 30
     cooldown_seconds: int = 60
-    max_holding_seconds: int = 1800
+    max_holding_seconds: int = 3600
     max_quote_age_seconds: float = 5.0
     max_quote_skew_seconds: float = 2.0
     max_bar_age_seconds: float = 90.0

@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from opportunity.engine import OpportunityEngine
 from opportunity.models import KST
-from opportunity.streaming import StreamOpportunity, normalize_message
+from opportunity.streaming import MinuteBar, StreamOpportunity, normalize_message
 from tests.helpers import config, shock, warm_engine
 
 
@@ -147,6 +147,94 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(self.stream.engine.latest.index.quote_time, received)
         self.assertFalse(any(e.get("status") == "stream_reset" for e in self.events))
         self.assertEqual(self.stream.engine._quote_problem(self.stream.engine.latest, received), None)
+
+    def test_real_one_second_quote_reversal_ignores_old_price_and_keeps_raw_record(self):
+        received = START.replace(hour=10, minute=18, second=9, microsecond=763261)
+        self.stream.feed(quote(SYMBOLS[0], received.replace(second=10), price=1000), received)
+        latest = dict(self.stream.quotes[SYMBOLS[0]])
+        self.stream.feed(quote(SYMBOLS[0], received.replace(microsecond=0), price=900), received)
+        self.assertEqual(self.stream.quotes[SYMBOLS[0]], latest)
+        ignored = [e for e in self.events if e.get("status") == "out_of_order_quote"]
+        self.assertEqual(len(ignored), 1)
+        self.assertEqual(ignored[0]["reason"], "older_quote_ignored")
+        self.assertEqual(ignored[0]["lag_seconds"], 1.0)
+        self.assertEqual(ignored[0]["latest_effective_time"], received.isoformat())
+        self.assertEqual(len([e for e in self.events if e.get("type") == "ws_message"]), 2)
+        self.assertFalse(any(e.get("status") == "stream_reset" for e in self.events))
+
+    def test_ignored_quote_advances_trade_buffer_and_preserves_next_complete_bar(self):
+        self.one_complete_bar()
+        self.feed_both(at(2, 10), 5)
+        self.quotes_both(at(2, 12))
+        previous_pair = self.stream.latest_closed
+        self.assertTrue(self.stream.pending_trades[SYMBOLS[0]])
+        self.stream.feed(quote(SYMBOLS[0], at(2, 11), price=900), at(2, 12.000001))
+        self.assertFalse(self.stream.pending_trades[SYMBOLS[0]])
+        self.assertEqual(self.stream.last_trade[SYMBOLS[0]]["cumulative_quantity"], 5)
+        self.assertIs(self.stream.latest_closed, previous_pair)
+        self.assertEqual(len(self.stream.engine.history), 1)
+        self.finish_minute(3, 6)
+        self.assertEqual(len(self.stream.engine.history), 2)
+        self.assertEqual(self.stream.engine.history[-1].naver.volume, 2)
+        self.assertEqual(self.stream.quotes[SYMBOLS[0]]["event_time"], at(3, 0))
+        self.assertFalse(any(e.get("status") == "stream_reset" for e in self.events))
+
+    def test_ignored_quote_does_not_refresh_snapshot_or_extend_quote_freshness(self):
+        self.one_complete_bar()
+        self.quotes_both(at(2, 3))
+        original = self.stream.engine.latest
+        snapshots = sum(e.get("type") == "snapshot" for e in self.events)
+        self.stream.feed(quote(SYMBOLS[0], at(2, 2), price=900), at(2, 4))
+        self.assertIs(self.stream.engine.latest, original)
+        self.assertEqual(self.stream.quotes[SYMBOLS[0]]["effective_time"], at(2, 3))
+        self.assertEqual(sum(e.get("type") == "snapshot" for e in self.events), snapshots)
+        expired = at(2, 3) + timedelta(seconds=self.stream.config.max_quote_age_seconds, microseconds=1)
+        self.assertEqual(self.stream.engine._quote_problem(self.stream.engine.latest, expired), "stale_quote")
+
+    def test_valid_old_quote_keeps_pending_candidate_and_confirmed_history(self):
+        engine = OpportunityEngine(config())
+        rows, _ = warm_engine(engine)
+        row = shock(rows)
+        event = engine.update(row)
+        self.assertEqual(event["status"], "candidate")
+        self.stream.engine = engine
+        self.stream.latest_closed = tuple(MinuteBar(leg.bar_end, leg.close, int(leg.volume))
+                                          for leg in (row.naver, row.index))
+        for leg in (row.naver, row.index):
+            message = quote(leg.symbol, row.observed_at)
+            message["body"].update(bid_pric_1=str(leg.bid), ask_pric_1=str(leg.ask))
+            self.stream.feed(message, row.observed_at)
+        pending = engine.pending_candidate
+        original = engine.latest
+        length = len(engine.history)
+        old = quote(SYMBOLS[0], row.observed_at - timedelta(seconds=1), price=900)
+        self.stream.feed(old, row.observed_at + timedelta(microseconds=1))
+        self.assertIs(engine.pending_candidate, pending)
+        self.assertEqual(engine.pending_candidate["candidate_id"], event["candidate"]["candidate_id"])
+        self.assertIs(engine.latest, original)
+        self.assertEqual(len(engine.history), length)
+        self.assertFalse(any(e.get("status") == "stream_reset" for e in self.events))
+
+    def test_large_quote_reversal_still_resets_even_if_each_message_is_valid(self):
+        received = at(2, 10)
+        self.stream.feed(quote(SYMBOLS[0], at(2, 11)), received)
+        self.stream.feed(quote(SYMBOLS[0], at(2, 8)), received)
+        self.assertEqual(self.stream.quotes, {})
+        self.assertTrue(any(e.get("status") == "stream_reset" and
+                            e.get("reason") == "quote_time_reversed" for e in self.events))
+        self.assertFalse(any(e.get("status") == "out_of_order_quote" for e in self.events))
+
+    def test_malformed_old_quote_is_rejected_before_reordering_is_considered(self):
+        self.one_complete_bar()
+        self.quotes_both(at(2, 3))
+        invalid = quote(SYMBOLS[0], at(2, 2))
+        invalid["body"]["ask_pric_1"] = "invalid"
+        self.stream.feed(invalid, at(2, 3))
+        self.assertEqual(self.stream.quotes, {})
+        self.assertIsNone(self.stream.engine.latest)
+        self.assertTrue(any(e.get("status") == "invalid_stream_record" and
+                            e.get("reason") == "invalid_best_ask" for e in self.events))
+        self.assertFalse(any(e.get("status") == "out_of_order_quote" for e in self.events))
 
     def test_small_clock_lead_does_not_finalize_future_bar(self):
         self.feed_both(at(), 1)

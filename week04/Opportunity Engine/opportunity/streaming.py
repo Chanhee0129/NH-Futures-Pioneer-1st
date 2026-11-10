@@ -191,6 +191,18 @@ class StreamOpportunity:
         else:
             previous = self.quotes.get(event["symbol"])
             if previous and event["event_time"] < previous["event_time"]:
+                lag = (previous["event_time"] - event["event_time"]).total_seconds()
+                if lag <= self.max_delay_seconds:
+                    # 허용 지연 안의 순서 역전은 옛 호가만 버린다. 최신 호가의
+                    # 가격·시각을 유지하므로 수신만으로 신선도가 연장되지 않는다.
+                    self._status(now, "out_of_order_quote", "older_quote_ignored",
+                                 symbol=event["symbol"], lag_seconds=lag,
+                                 exchange_time=event["event_time"].isoformat(),
+                                 effective_time=event["effective_time"].isoformat(),
+                                 latest_exchange_time=previous["event_time"].isoformat(),
+                                 latest_effective_time=previous["effective_time"].isoformat())
+                    self.advance(now)
+                    return
                 self.reset(now, "quote_time_reversed")
                 return
             self.quotes[event["symbol"]] = event

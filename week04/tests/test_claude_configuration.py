@@ -82,11 +82,15 @@ def test_missing_key_and_invalid_options_stop_before_network(tmp_path):
 def test_launcher_defaults_and_explicit_demo_permission():
     paper = run.pipeline_arguments(run.arguments([]))
     assert paper[paper.index('--mode')+1] == 'paper'
+    assert paper[paper.index('--duration')+1] == '23400'
     assert '--demo-orders' not in paper and '--warmup' in paper
     assert paper[paper.index('--llm-provider')+1] == 'configured'
     assert '--llm-risk-config' not in paper and '--llm-evidence' not in paper
     demo = run.pipeline_arguments(run.arguments(['--demo-orders']))
     assert demo[demo.index('--mode')+1] == 'demo' and '--demo-orders' in demo
+    assert '--use-app-token' not in paper and '--use-app-token' not in demo
+    app_demo = run.pipeline_arguments(run.arguments(['--demo-orders', '--use-app-token']))
+    assert '--use-app-token' in app_demo and '--demo-orders' in app_demo
 
 
 def test_launcher_configuration_check_never_connects(tmp_path, capsys):

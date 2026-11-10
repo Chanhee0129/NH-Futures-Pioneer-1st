@@ -134,6 +134,10 @@ class BrokerTests(unittest.TestCase):
         with self.assertRaises(BrokerRejected) as caught:
             broker.send_order("A116B000", "BUY", 2)
         self.assertTrue(caught.exception.rejected)
+        response = next(event for event in self.events if event["status"] == "broker_response")
+        self.assertFalse(response["request_succeeded"])
+        self.assertEqual(response["http_status"], 200)
+        self.assertEqual(response["codes"], {"errorCode": "ETR999"})
         self.assertNotIn("FAKE_TEST_TOKEN", str(caught.exception) + json.dumps(self.events))
 
     def test_http_failure_does_not_prove_order_rejection(self):
@@ -275,6 +279,110 @@ class BrokerTests(unittest.TestCase):
             broker.positions()
         self.assertEqual(len(self.transport.calls), 1)
 
+    def test_auth_rejection_event_contains_safe_http_details_without_response_text(self):
+        broker = self.make({"open-interest": (401, {
+            "errorCode": "EGW023", "errorMessage": "Invalid token FAKE_TEST_TOKEN_NEVER_REAL",
+            "access_token": "PRIVATE_RESPONSE_TOKEN", "account_no": "123456789012"})})
+        with self.assertRaises(BrokerError):
+            broker.positions()
+        response = next(event for event in self.events if event["status"] == "broker_response")
+        self.assertEqual(response["api"], "open-interest")
+        self.assertEqual(response["http_status"], 401)
+        self.assertEqual(response["codes"], {"errorCode": "EGW023"})
+        self.assertEqual(response["error_message_kind"], "invalid_token")
+        self.assertFalse(response["request_succeeded"])
+        self.assertEqual(response["orders_sent"], 0)
+        self.assertEqual(len(self.transport.calls), 1)
+        serialized = json.dumps(self.events)
+        for secret in ("FAKE_TEST_TOKEN_NEVER_REAL", "PRIVATE_RESPONSE_TOKEN", "123456789012"):
+            self.assertNotIn(secret, serialized)
+
+    def test_timeout_event_preserves_order_uncertainty_and_never_retries(self):
+        for name, expected in (("open-interest", BrokerError), ("order", UnknownOrderOutcome)):
+            with self.subTest(api=name):
+                broker = self.make({name: TimeoutError("PRIVATE_TIMEOUT_BODY")}, orders_enabled=True)
+                with self.assertRaises(expected):
+                    if name == "order":
+                        broker.send_order("A116B000", "BUY", 1)
+                    else:
+                        broker.positions()
+                event = next(row for row in self.events if row["status"] == "broker_request_failed")
+                self.assertEqual(event["api"], name)
+                self.assertEqual(event["reason"], "response_unconfirmed")
+                self.assertEqual(event["transport_reason"], "timeout")
+                self.assertTrue(event["request_attempted"])
+                self.assertEqual(event["orders_sent"], int(name == "order"))
+                self.assertEqual(len(self.transport.calls), 1)
+                self.assertNotIn("PRIVATE_TIMEOUT_BODY", json.dumps(self.events))
+
+    def test_preparation_auth_failure_event_does_not_imply_order_was_sent(self):
+        broker = self.make(orders_enabled=True)
+        def reject_auth():
+            raise DiagnosticFailure("http_error", http_status=403,
+                                    codes={"errorCode": "EAU001", "message": "PRIVATE_AUTH_TEXT"})
+        self.provider.get_access_token = reject_auth
+        with self.assertRaises(BrokerNotSent):
+            broker.send_order("A116B000", "BUY", 1)
+        event = self.events[-1]
+        self.assertEqual(event["status"], "broker_request_failed")
+        self.assertEqual(event["reason"], "request_preparation_failed")
+        self.assertEqual(event["http_status"], 403)
+        self.assertEqual(event["codes"], {"errorCode": "EAU001"})
+        self.assertFalse(event["request_attempted"])
+        self.assertEqual(event["orders_sent"], 0)
+        self.assertEqual(broker.requests_attempted, 0)
+        self.assertEqual(self.transport.calls, [])
+        self.assertNotIn("PRIVATE_AUTH_TEXT", json.dumps(self.events))
+
+    def test_emit_failure_cannot_change_success_rejection_or_unknown_order_result(self):
+        cases = (({"ord_no": "124"}, None),
+                 ({"errorCode": "ETR999"}, BrokerRejected),
+                 (TimeoutError("PRIVATE_TIMEOUT_TEXT"), UnknownOrderOutcome))
+        for response, expected in cases:
+            with self.subTest(outcome=expected):
+                broker = self.make({"order": response}, orders_enabled=True)
+                def broken_sink(event):
+                    raise RuntimeError("PRIVATE_OUTPUT_ERROR")
+                broker.emit = broken_sink
+                broker.connect()
+                if expected is None:
+                    self.assertEqual(broker.send_order("A116B000", "BUY", 1)["id"], "0000000124")
+                else:
+                    with self.assertRaises(expected) as caught:
+                        broker.send_order("A116B000", "BUY", 1)
+                    self.assertNotIn("PRIVATE_OUTPUT_ERROR", str(caught.exception))
+                self.assertEqual(len(self.transport.calls), 1)
+                self.assertEqual(broker.requests_attempted, 1)
+                self.assertEqual(broker.orders_sent, 1)
+
+    def test_connect_failure_event_is_safe_and_does_not_attempt_account_request(self):
+        broker = self.make()
+        def failed_auth():
+            raise DiagnosticFailure("http_error", http_status=401, codes={"errorCode": "EAU001"})
+        self.provider.get_access_token = failed_auth
+        with self.assertRaises(BrokerError):
+            broker.connect()
+        event = self.events[-1]
+        self.assertEqual(event["status"], "broker_request_failed")
+        self.assertEqual(event["api"], "access_token")
+        self.assertEqual(event["reason"], "authentication_failed")
+        self.assertEqual(event["http_status"], 401)
+        self.assertFalse(event["request_attempted"])
+        self.assertEqual(event["orders_sent"], 0)
+        self.assertEqual(self.transport.calls, [])
+
+    def test_price_parser_events_follow_rebound_sink_and_ignore_sink_errors(self):
+        broker = self.make()
+        rebound = []
+        broker.emit = rebound.append
+        broker.log.emit("price_validation_error", api="price", value="PRIVATE_PRICE_TEXT")
+        self.assertEqual(rebound, [{"status": "broker_price_unverified", "api": "price"}])
+        self.assertEqual(self.events, [])
+        def broken_sink(event):
+            raise RuntimeError("PRIVATE_OUTPUT_ERROR")
+        broker.emit = broken_sink
+        broker.log.emit("price_validation_error", api="price")
+
     def test_unknown_endpoint_rejected(self):
         broker = self.make()
         with self.assertRaises(BrokerNotSent):
@@ -315,7 +423,8 @@ class BrokerTests(unittest.TestCase):
         with self.assertRaises(BrokerError) as caught:
             broker.account_preflight([{"symbol": "A116B000"}, {"symbol": "A056B000"}])
         report = broker.failure_report(caught.exception)
-        self.assertTrue(report["authentication_succeeded"])
+        self.assertTrue(report["token_obtained"])
+        self.assertFalse(report["authentication_succeeded"])
         self.assertFalse(report["account_queries_succeeded"])
         self.assertEqual(report["failed_stage"], "open-interest")
         self.assertEqual(report["reason"], "account_response_failed")

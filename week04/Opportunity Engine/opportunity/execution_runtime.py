@@ -16,10 +16,10 @@ from .models import KST, PairSnapshot, parse_time
 
 
 class TradeCoordinator:
-    """한 실행에서 최대 한 후보의 진입만 시도하는 모의 거래 연결기."""
+    """모의 거래를 직렬 처리하고, 선택적으로 확인된 청산 뒤 다음 후보를 기다린다."""
 
     def __init__(self, config, engine, executor, recorder=None, *, poll_interval=2.0,
-                 clock=None, approval_required=False, simulation=False):
+                 clock=None, approval_required=False, simulation=False, repeat_after_close=False):
         if not math.isfinite(poll_interval) or poll_interval < 2.0:
             raise ValueError("계좌 조회 간격은 최소 2초여야 합니다.")
         for instrument in (config.stock, config.index):
@@ -28,12 +28,13 @@ class TradeCoordinator:
                 raise ValueError("두 종목의 확인된 수수료 설정이 필요합니다.")
         if getattr(executor, "mode", "DEMO") != "DEMO":
             raise ValueError("DEMO 실행기만 연결할 수 있습니다.")
-        if type(approval_required) is not bool or type(simulation) is not bool:
-            raise ValueError("승인·시뮬레이션 설정은 bool이어야 합니다.")
+        if any(type(value) is not bool for value in (approval_required, simulation, repeat_after_close)):
+            raise ValueError("승인·시뮬레이션·재진입 설정은 bool이어야 합니다.")
         if simulation and getattr(getattr(executor, "broker", None), "simulation", False) is not True:
             raise ValueError("시뮬레이션에는 가상 브로커가 필요합니다.")
         self.config, self.engine, self.executor = config, engine, executor
         self.approval_required, self.simulation = approval_required, simulation
+        self.repeat_after_close = repeat_after_close
         self._approval_consumed = False
         self._synthetic_approval_used = False
         self._decision_ids = set()
@@ -49,7 +50,9 @@ class TradeCoordinator:
         self._latest = None
         self._pending = None
         self._admitted = False
-        self._entry_processed = False
+        self._candidate_attempts = 0
+        self._completed_pairs = 0
+        self._cycle_completed = None
         self._stopping = False
         self._stop_reason = None
         self._feed_valid = True
@@ -60,6 +63,10 @@ class TradeCoordinator:
         self._executor_summary = {}
         # 어떤 emit 함수가 주입되어 있었든 작업 스레드에서 기록기를 호출하지 않는다.
         self.executor.emit = self._queue_executor_event
+        broker = getattr(self.executor, "broker", None)
+        if callable(getattr(broker, "emit", None)):
+            # 계좌·주문 오류도 작업자에서는 큐에만 넣고 주 스레드의 drain에서 기록한다.
+            broker.emit = self._queue_executor_event
         self.executor.entry_guard = self.entry_guard
         self.executor.snapshot_provider = self.latest_snapshot
 
@@ -217,7 +224,8 @@ class TradeCoordinator:
                         candidate_id=candidate.get("candidate_id"))
             return False
         with self._lock:
-            if self._thread is None or self._stopping or self._done or self._admitted or not self._feed_valid:
+            if (self._thread is None or self._stopping or self._done or self._unfinished or
+                    self._admitted or not self._feed_valid):
                 allowed = False
             else:
                 allowed = True
@@ -247,6 +255,7 @@ class TradeCoordinator:
         self._engine_locked = True
         with self._lock:
             self._admitted = True
+            self._candidate_attempts += 1
             if approval is not None:
                 self._decision_ids.add(approval["decision_id"])
                 self._approval_candidate_ids.add(candidate["candidate_id"])
@@ -284,8 +293,26 @@ class TradeCoordinator:
     def _active(summary):
         return bool(summary.get("position_active", summary.get("active", False)))
 
+    def _complete_cycle(self, state, candidate_id):
+        # 이전 거래의 CLOSED나 주문 실패 후 비보유를 이번 청산 완료로 취급하지 않는다.
+        if (not candidate_id or state.get("candidate_id") != candidate_id or
+                state.get("phase") != "CLOSED" or state.get("flat_verified") is not True or
+                state.get("recovery_required") or self._active(state)):
+            return False
+        with self._lock:
+            self._completed_pairs += 1
+            resume = (self.repeat_after_close and not self._stopping and
+                      self._feed_valid and not self._unfinished)
+            if resume:
+                self._cycle_completed = candidate_id
+        if resume:
+            self._event("execution_cycle_completed", "flat_verified_waiting_for_next_signal",
+                        candidate_id=candidate_id)
+        return resume
+
     def _run(self):
         exit_requested = False
+        candidate_id = None
         next_poll = 0.0
         try:
             self._save_summary()
@@ -294,8 +321,8 @@ class TradeCoordinator:
                     candidate, self._pending = self._pending, None
                     stopping = self._stopping
                     reason = self._stop_reason
-                    processed = self._entry_processed
                 if candidate is not None:
+                    candidate_id = candidate.get("candidate_id")
                     row, at = self.latest_snapshot(), self._now()
                     problem = self._snapshot_problem(candidate, row, at)
                     if not self.entry_guard():
@@ -306,17 +333,18 @@ class TradeCoordinator:
                     else:
                         candidate["snapshot"] = row.to_dict()
                         self.executor.enter(candidate, now=at)
-                    with self._lock:
-                        self._entry_processed = True
-                    processed = True
                     state = self._save_summary()
                     next_poll = time.monotonic() + self.poll_interval
+                    if not self._active(state):
+                        if self._complete_cycle(state, candidate_id):
+                            continue
+                        break
                 else:
                     with self._lock:
                         state = deepcopy(self._executor_summary)
                 if state.get("recovery_required"):
                     break
-                if (processed or stopping) and not self._active(state):
+                if stopping and not self._active(state):
                     break
                 # 종료 요청은 주문·조회 대기 중에도 한 번만 반영한다.
                 if stopping and not exit_requested:
@@ -324,13 +352,20 @@ class TradeCoordinator:
                     exit_requested = True
                     state = self._save_summary()
                     next_poll = time.monotonic() + self.poll_interval
-                    if state.get("recovery_required") or not self._active(state):
+                    if state.get("recovery_required"):
+                        break
+                    if not self._active(state):
+                        self._complete_cycle(state, candidate_id)
                         break
                 if self._active(state) and time.monotonic() >= next_poll:
                     self.executor.step(snapshot=self.latest_snapshot(), now=self._now())
                     state = self._save_summary()
                     next_poll = time.monotonic() + self.poll_interval
-                    if state.get("recovery_required") or not self._active(state):
+                    if state.get("recovery_required"):
+                        break
+                    if not self._active(state):
+                        if self._complete_cycle(state, candidate_id):
+                            continue
                         break
                 wait = max(0.0, next_poll-time.monotonic()) if self._active(state) else self.poll_interval
                 self._wake.wait(wait)
@@ -368,14 +403,25 @@ class TradeCoordinator:
             events.append(event)
             if self.recorder is not None:
                 self.recorder.emit("events", event)
+        with self._lock:
+            completed = self._cycle_completed
+        # 완료 표식보다 오래된 요약을 읽고 표식을 잃지 않도록 이 순서를 유지한다.
         state = self.summary()
-        if (self._engine_locked and state["worker_finished"] and
+        cycle_flat = (completed is not None and completed == state.get("candidate_id") and
+                      state.get("phase") == "CLOSED" and state.get("flat_verified") is True)
+        if (self._engine_locked and (state["worker_finished"] or cycle_flat) and
                 not state["recovery_required"] and not self._active(state)):
             at = self._now()
             if self.engine.last_seen is not None:
                 at = max(at, self.engine.last_seen)
             self.engine.set_position_active(False, at)
             self._engine_locked = False
+            if cycle_flat:
+                with self._lock:
+                    self._cycle_completed = None
+                    if not self._stopping and not self._done and self._feed_valid and not self._unfinished:
+                        self._admitted = False
+                self._wake.set()
         return events
 
     def join(self, timeout=60.0):
@@ -403,7 +449,9 @@ class TradeCoordinator:
                           approval_consumed=self._approval_consumed,
                           synthetic_approval_used=self._synthetic_approval_used,
                           model_calls_by_coordinator=0,
-                          candidate_attempts=int(self._admitted),
+                          candidate_attempts=self._candidate_attempts,
+                          completed_pairs=self._completed_pairs,
+                          repeat_after_close=self.repeat_after_close,
                           worker_finished=self._done, stop_requested=self._stopping,
                           stop_reason=self._stop_reason, worker_error=self._fault,
                           account_poll_interval_seconds=self.poll_interval)

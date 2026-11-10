@@ -69,7 +69,8 @@ class ExecutionCommandTests(unittest.TestCase):
              patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('network forbidden')):
             directory, report = check_account(args, base)
         self.assertFalse(report['success'])
-        self.assertTrue(report['authentication_succeeded'])
+        self.assertTrue(report['token_obtained'])
+        self.assertFalse(report['authentication_succeeded'])
         self.assertEqual(report['failed_stage'], 'open-interest')
         self.assertEqual(report['last_request']['http_status'], 403)
         self.assertEqual(report['last_request']['codes'], {'errorCode': 'EAU001'})
@@ -77,6 +78,59 @@ class ExecutionCommandTests(unittest.TestCase):
         for secret in ('PRIVATE_BODY_TOKEN', 'PRIVATE_AUTH_TOKEN', '123456789012'):
             self.assertNotIn(secret, saved)
         self.assertEqual(json.loads(saved)['orders_sent'], 0)
+
+    def test_app_token_account_check_never_issues_token_or_writes_credentials(self):
+        from opportunity.demo_broker import DemoPairBroker
+        base = self.temp()
+        cfg = base / 'config.json'
+        market = demo_config()
+        market = replace(market, naver=replace(market.stock, symbol='A116B000'),
+                         index=replace(market.index, symbol='A056B000'))
+        cfg.write_text(json.dumps(market.to_dict()), encoding='utf-8')
+        args = SimpleNamespace(config=str(cfg), output=None, env_file=None, timeout=10, use_app_token=True)
+        credentials = {'NH_ENV': 'DEMO', 'NH_APP_KEY': 'FAKE_APP_KEY', 'NH_APP_SECRET': 'FAKE_SECRET'}
+        app_auth = {'source': 'app_cache', 'token_obtained': True, 'key_pair_matches_configuration': True}
+        for rejected in (False, True):
+            with self.subTest(rejected=rejected):
+                calls = []
+                def transport(path, payload, authorization):
+                    name = path.rsplit('/', 1)[-1]
+                    calls.append(name)
+                    self.assertEqual(authorization, 'Bearer FAKE_APP_CACHED_TOKEN')
+                    if rejected:
+                        return 401, {'errorCode': 'EGW023', 'errorMessage': 'Invalid token'}
+                    if name in ('open-interest', 'order-history'):
+                        return 200, {'nrec': '0', 'Occurs1': [], 'nxt_key': ''}
+                    if name == 'price':
+                        return 200, {'sym_exch': payload['sym'], 'last_pric': '1000'}
+                    if name == 'orderable-quantity':
+                        return 200, {'ord_psb_qty': '1'}
+                    if name == 'deposit':
+                        return 200, {'ord_psb_tot_amt': '10000000'}
+                    raise AssertionError('추가 API 호출 금지')
+                def make_broker(**kwargs):
+                    return DemoPairBroker(**kwargs, transport=transport, min_request_interval=0,
+                                          clock=lambda: datetime(2026, 11, 9, 14, 0, tzinfo=KST))
+                with patch('opportunity.environment.load_live_environment', return_value=credentials), \
+                     patch('opportunity.app_token.load_app_token', return_value=('FAKE_APP_CACHED_TOKEN', app_auth)), \
+                     patch('opportunity.demo_broker.DemoPairBroker', side_effect=make_broker), \
+                     patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('외부 연결 금지')):
+                    directory, report = check_account(args, base)
+                self.assertEqual(report['success'], not rejected)
+                self.assertEqual(report['authentication_succeeded'], not rejected)
+                self.assertTrue(report['token_obtained'])
+                self.assertEqual(report['authentication']['source'], 'app_cache')
+                self.assertEqual(report['orders_sent'], 0)
+                self.assertEqual(report['cancels_sent'], 0)
+                self.assertEqual(report['llm_calls'], 0)
+                self.assertNotIn('NH_ACCESS_TOKEN', credentials)
+                self.assertNotIn('token', calls)
+                self.assertFalse(any(name in {'order', 'cancel'} for name in calls))
+                saved = (directory/'report.json').read_text(encoding='utf-8')
+                for secret in ('FAKE_APP_CACHED_TOKEN', 'FAKE_APP_KEY', 'FAKE_SECRET'):
+                    self.assertNotIn(secret, saved)
+                if not rejected:
+                    self.assertEqual(report['order_history_count'], 0)
 
     def test_missing_explicit_order_flags_never_constructs_broker(self):
         for order, quant in ((False, False), (False, True), (True, False)):

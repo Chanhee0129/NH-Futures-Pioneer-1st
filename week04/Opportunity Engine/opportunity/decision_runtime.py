@@ -9,6 +9,7 @@ import threading
 
 from .decision_contract import (DecisionContractError, build_decision_request,
                                 candidate_fingerprint, validate_decision_response)
+from .decision_providers import public_failure_reason
 from .models import KST, parse_time
 
 
@@ -124,9 +125,9 @@ class DecisionCoordinator:
             try:
                 response = deepcopy(self.provider.review(deepcopy(request)))
                 outcome = {"request": request, "response": response}
-            except Exception:
+            except Exception as exc:
                 # 예외 원문·서버 응답·인증정보를 작업 결과에 담지 않는다.
-                outcome = {"request": request, "error": "decision_provider_failed"}
+                outcome = {"request": request, "error": public_failure_reason(exc)}
             if self._stop.is_set():
                 break
             self._results.put(outcome)

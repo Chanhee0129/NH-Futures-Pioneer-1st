@@ -102,7 +102,13 @@ def cash_spread_guard(candidate, config, snapshot, now, policy, mode):
         reasons.append('STALE_BAR')
     if gross_notional > config.max_gross_notional:
         reasons.append('GROSS_NOTIONAL_LIMIT')
-    if now+timedelta(seconds=config.max_holding_seconds) > instant(candidate['risk_plan']['flatten_at']):
+    flatten_at = instant(candidate['risk_plan']['flatten_at'])
+    holding_until = now + timedelta(seconds=config.max_holding_seconds)
+    if native_quant:
+        # max_holding_seconds는 최대치다. 당일 청산 시각이 더 이르면 실행기가
+        # 먼저 청산하므로 남은 장중 구간만 보유 계획에 포함한다.
+        holding_until = min(holding_until, flatten_at)
+    if holding_until > flatten_at or holding_until <= now:
         reasons.append('HOLDING_EXCEEDS_DAY')
     if not native_quant and (policy.max_position_loss_krw is None or policy.min_reward_risk is None):
         reasons.append('RISK_LIMITS_NOT_CONFIGURED')

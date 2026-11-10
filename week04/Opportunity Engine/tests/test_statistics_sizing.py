@@ -47,6 +47,31 @@ class EstimationTests(unittest.TestCase):
 
 
 class SizingTests(unittest.TestCase):
+    def test_one_mini_contract_anchor_stays_within_combined_notional_budget(self):
+        base = config()
+        cfg = replace(base, max_hedge_error=0.05, max_gross_notional=100_000_000,
+                      naver=replace(base.stock, multiplier=10, max_contracts=30),
+                      index=replace(base.index, multiplier=50_000, max_contracts=1))
+        size = choose_quantities(cfg, 1.17, 190_000, 780, 190_000, 780)
+        self.assertTrue(size['ready'])
+        self.assertEqual((size['naver_quantity'], size['index_quantity']), (17, 1))
+        self.assertEqual(size['gross_notional'], 71_300_000)
+        self.assertLessEqual(size['hedge_error'], cfg.max_hedge_error)
+        # 1억원 미만이라는 이유로 헤지 허용오차 밖의 수량을 대신 택하지 않는다.
+        blocked = choose_quantities(replace(cfg, max_gross_notional=71_299_999),
+                                    1.17, 190_000, 780, 190_000, 780)
+        self.assertFalse(blocked['ready'])
+
+    def test_one_contract_anchor_never_scales_up_to_find_a_feasible_hedge(self):
+        base = config()
+        cfg = replace(base, max_hedge_error=0.05,
+                      naver=replace(base.stock, multiplier=1, max_contracts=30),
+                      index=replace(base.index, multiplier=1, max_contracts=1))
+        self.assertFalse(choose_quantities(cfg, 2.0, 100, 100, 100, 100)['ready'])
+        # 비교 조건에서는 지수 2계약을 쓰면 가능하지만 고정 1계약 조건은 우회하지 않는다.
+        flexible = replace(cfg, index=replace(cfg.index, max_contracts=2))
+        self.assertEqual(choose_quantities(flexible, 2.0, 100, 100, 100, 100)['index_quantity'], 2)
+
     def test_feasible_hedge_at_quantity_limit_is_not_lost_by_nearest_rounding(self):
         base = config()
         cfg = replace(base, max_hedge_error=0.05,

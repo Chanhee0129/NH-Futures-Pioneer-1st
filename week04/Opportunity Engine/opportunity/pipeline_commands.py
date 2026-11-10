@@ -17,12 +17,18 @@ from .io import RunRecorder, read_json
 from .models import EngineConfig, KST
 
 
+class PipelineConnectionError(RuntimeError):
+    """연결기의 허용된 분류·숫자만 담는 공개 연결 실패 안내."""
+
+
 class PipelineSession:
     """시세·모델·계좌 작업자의 결과는 주 스레드에서만 기록한다."""
 
     def __init__(self, config, engine, broker, provider, recorder, *, base, mode, clock):
         from .decision_runtime import DecisionCoordinator
+        from .terminal_events import print_terminal_event
         self.engine, self.broker, self.provider, self.recorder = engine, broker, provider, recorder
+        self.recorder.event_sink = print_terminal_event
         self.mode, self.clock = mode, clock
         simulated = mode != "demo"
         state_path = (recorder.directory / "execution.jsonl" if simulated else
@@ -35,11 +41,13 @@ class PipelineSession:
         self.started = False
         self.closed = False
         self.execution_joined = self.decision_joined = True
+        self._failure_reason = None
         try:
             if self.executor.summary().get("recovery_required"):
                 raise RuntimeError("이전 미종결 거래 기록과 계좌를 먼저 확인해야 합니다.")
             self.execution = TradeCoordinator(config, engine, self.executor, recorder,
-                                              clock=clock, approval_required=True, simulation=simulated)
+                                              clock=clock, approval_required=True, simulation=simulated,
+                                              repeat_after_close=True)
             self.decisions = DecisionCoordinator(config, engine, self.execution, provider,
                                                  recorder=recorder, clock=clock)
         except BaseException:
@@ -67,19 +75,32 @@ class PipelineSession:
             self.recorder.emit("events", event)
         self.execution.capture(event)
         if event.get("status") in {"stream_reset", "invalid_stream_record"}:
+            self._record_failure("market_stream_invalid")
             self.decisions.request_stop("market_stream_invalid")
         self.decisions.capture(event)
+
+    def _record_failure(self, reason):
+        if self._failure_reason is None:
+            self._failure_reason = reason
+            self.recorder.emit("events", {"status": "pipeline_halted", "reason": reason,
+                                         "observed_at": self.clock().isoformat()})
+
+    def raise_if_failed(self):
+        """치명적 중단 뒤 시세만 계속 받는 실행을 종료한다. 정리는 호출자가 수행한다."""
+        if self._failure_reason is not None:
+            raise RuntimeError("pipeline_halted_" + self._failure_reason)
 
     def poll(self):
         events = self.decisions.poll() + self.execution.drain()
         state = self.execution.summary()
-        if state.get("worker_finished") and state.get("candidate_attempts", 0):
+        if state.get("worker_finished") or state.get("recovery_required"):
             self.decisions.request_stop("execution_completed")
-        for event in events:
-            if event.get("status") in {"reviewed_candidate", "rejected", "waiting", "decision_blocked",
-                                        "state_changed", "execution_candidate_queued", "execution_worker_failed"}:
-                print(json.dumps({key: event[key] for key in ("status", "phase", "reason") if key in event},
-                                 ensure_ascii=False), file=sys.stderr, flush=True)
+        if state.get("recovery_required"):
+            self._record_failure("execution_recovery_required")
+        elif state.get("worker_finished") and not state.get("stop_requested"):
+            self._record_failure("execution_worker_stopped")
+        if self.decisions.summary().get("decision_stopped") and not state.get("stop_requested"):
+            self._record_failure("decision_worker_stopped")
         return events
 
     def stop(self, reason="run_finished"):
@@ -117,6 +138,7 @@ class PipelineSession:
                 "llm_context": self.provider.context_summary() if hasattr(self.provider, "context_summary") else None,
                 "llm_calls": decisions.get("llm_calls", 0), "decision_flow": decisions,
                 "execution": execution, "execution_worker_joined": self.execution_joined,
+                "pipeline_failure_reason": self._failure_reason,
                 "decision_worker_joined": self.decision_joined,
                 "recovery_required": not self.execution_joined or execution.get("recovery_required", False),
                 "notice": ("모델 응답과 체결이 가상인 전체 연결 시험입니다. NH 계좌 주문·전략 성과가 아닙니다."
@@ -147,6 +169,8 @@ def _validate_options(args):
         raise ValueError("합성 연결 시험은 --llm-provider mock을 사용합니다.")
     if args.mode == "rehearsal" and (args.warmup or args.history_reference):
         raise ValueError("합성 연결 시험에는 과거 실시간 시세를 공급하지 않습니다.")
+    if args.mode == "rehearsal" and getattr(args, "use_app_token", False):
+        raise ValueError("앱 토큰은 실제 시세를 사용하는 paper 또는 demo 모드에서만 선택합니다.")
     if args.mode != "rehearsal" and not args.config:
         raise ValueError("실제 시세를 사용하려면 --config가 필요합니다.")
 
@@ -214,12 +238,13 @@ def _rehearsal(args, base):
 
 
 def _live(args, base):
+    from .app_token import AppTokenError, AppTokenSessionProvider
     from .bootstrap import warmup_live
     from .calibration import validate_daily_calibration
     from .demo_broker import DemoPairBroker
     from .environment import load_live_environment
     from .execution_commands import _SharedSession
-    from .nh_websocket import DemoSessionProvider, NHWebSocketClient
+    from .nh_websocket import DemoSessionProvider, NHWebSocketClient, safe_disconnect_details
     from .streaming import StreamOpportunity
 
     config = EngineConfig.from_dict(read_json(args.config))
@@ -240,18 +265,43 @@ def _live(args, base):
     failure = None
     received_market_messages = 0
     client = None
+    auth_provider = None
+    websocket_failure = None
+    stage = "model_setup"
     try:
         print("초기 준비: 모델 설정과 기업 자료 수집을 확인합니다.", file=sys.stderr, flush=True)
         provider = _provider(args, config, recorder, clock)
+        stage = "broker_configuration"
         credentials = load_live_environment(Path(base).parent / ".env", env_file=args.env_file)
-        auth = _SharedSession(DemoSessionProvider(environ=credentials))
+        if getattr(args, "use_app_token", False):
+            auth_provider = AppTokenSessionProvider(environ=credentials, clock=clock)
+            # 앱 토큰 선택 실패는 자동 발급으로 대체하지 않고 작업자 시작 전에 중단한다.
+            auth_provider.get_access_token()
+            authentication = auth_provider.authentication_metadata
+            recorder.emit("events", {"status": "broker_token_source", **authentication})
+            print(json.dumps({"status": "broker_token_source", **authentication}, ensure_ascii=False),
+                  file=sys.stderr, flush=True)
+        else:
+            auth_provider = DemoSessionProvider(environ=credentials)
+        auth = _SharedSession(auth_provider)
         if args.llm_provider == "configured":
             from .runtime_calibration import prepare_daily_config
             print("초기 준비: 당일 베타를 확인하고 필요하면 다시 조회합니다.", file=sys.stderr, flush=True)
+            stage = "daily_calibration"
             config = prepare_daily_config(config, auth, clock=clock, output_dir=recorder.directory)
             provider.config = config
+            calibration = config.beta_calibration
+            if calibration is not None:
+                reused = (recorder.directory / "daily_calibration_reuse.json").exists()
+                print(json.dumps({"status": "daily_calibration_ready",
+                                  "source": "same_session_cache" if reused else "validated_configuration_or_rest",
+                                  "session_date": calibration["session_date"],
+                                  "window": calibration["window"], "beta": calibration["fit"]["beta"],
+                                  "last_price_date": calibration["fit"].get("last_price_date")},
+                                 ensure_ascii=False), file=sys.stderr, flush=True)
             print(json.dumps({"status": "model_ready", "model": provider.model_version,
                               "context": provider.context_summary()}, ensure_ascii=False), file=sys.stderr, flush=True)
+        stage = "execution_setup"
         broker = (DemoPairBroker(session_provider=auth, orders_enabled=True,
                                 max_order_quantity=max(config.stock.max_contracts, config.index.max_contracts))
                   if args.mode == "demo" else RehearsalBroker())
@@ -259,31 +309,56 @@ def _live(args, base):
         session = PipelineSession(config, stream.engine, broker, provider, recorder,
                                   base=base, mode=args.mode, clock=clock)
         if args.warmup:
+            stage = "history_warmup"
             print("초기 준비: 과거 분봉을 공급한 뒤 실시간 시세를 기다립니다.", file=sys.stderr, flush=True)
             warmup_live(config, auth, stream, recorder, base, reference_path=args.history_reference)
         session.start()
+        stage = "market_stream"
         client = NHWebSocketClient([config.stock.symbol, config.index.symbol], session_provider=auth)
         print("후보 → 모델 판단 → 승인 재검사 → " + ("NH 모의 주문" if args.mode == "demo" else "가상 주문") +
-              " · 한 실행에서 최대 한 페어 진입", file=sys.stderr, flush=True)
+              " · 동시 한 페어 · 정상 청산 확인 후 자동 재진입", file=sys.stderr, flush=True)
         def on_message(message, at):
             stream.feed(message, at)
             session.poll()
+            session.raise_if_failed()
         def on_idle(at):
             stream.advance(at)
             session.poll()
+            session.raise_if_failed()
         def on_disconnect(at, reason):
+            nonlocal websocket_failure
             if reason == "stream_stopped":
                 # 정상 종료에는 마지막 호가를 유지하며 새로운 진입만 차단한다.
                 session.stop("duration_finished")
-                recorder.emit("events", {"status": "stream_stopped", "reason": "run_finished",
+                recorder.emit("events", {"status": "stream_stopped", "reason": (
+                                             "failed_run_stopped" if websocket_failure else "run_finished"),
                                          "observed_at": at.isoformat()})
                 session.poll()
                 return
+            # 종료 콜백이 원래 실패 이유를 지우지 않도록 이 시점의 진단을 보존한다.
+            diagnostic = getattr(client, "disconnect_details", {})
+            websocket_failure = safe_disconnect_details({**diagnostic, "reason": reason}
+                                                        if isinstance(diagnostic, dict) else {"reason": reason})
+            recorder.emit("events", {"status": "market_connection_failed",
+                                     "reason": websocket_failure["reason"],
+                                     "connection_phase": websocket_failure.get("phase"),
+                                     **{key: websocket_failure[key] for key in (
+                                         "http_status", "codes", "exception_type", "connected_seconds", "market_messages",
+                                         "close_code", "received_close_code", "sent_close_code",
+                                         "response_diagnostics", "close_message_kind")
+                                        if key in websocket_failure}, "observed_at": at.isoformat()})
+            # 연결 단절을 잘못된 가격 데이터로 분류하기 전에 연결 실패로 기록한다.
+            session._record_failure("market_connection_lost")
             session.disconnect("feed_disconnected")
             stream.reset(at, "feed_disconnected")
             session.poll()
             # 거래 작업자가 중지된 뒤 시세만 재접속하는 반쪽 실행을 계속하지 않는다.
-            raise RuntimeError("market_connection_lost")
+            description = "웹소켓 연결 실패: " + websocket_failure["reason"]
+            if "phase" in websocket_failure:
+                description += " / 단계: " + websocket_failure["phase"]
+            if "http_status" in websocket_failure:
+                description += " / HTTP " + str(websocket_failure["http_status"])
+            raise PipelineConnectionError(description)
         result = asyncio.run(client.run(on_message, on_disconnect, duration=args.duration, on_idle=on_idle))
         received_market_messages = result.get("received_market_messages", 0)
         if type(received_market_messages) is not int or received_market_messages <= 0:
@@ -293,8 +368,11 @@ def _live(args, base):
         failure = "사용자 종료 요청"
     except Exception as exc:
         from .decision_providers import DecisionProviderError
+        from .runtime_calibration import DailyCalibrationError
         # 이 예외는 연결기에서 공개 가능한 고정 메시지로 정규화했다.
-        failure = str(exc) if isinstance(exc, DecisionProviderError) else type(exc).__name__ + ": 통합 실행을 완료하지 못했습니다."
+        failure = (str(exc) if isinstance(exc, (DecisionProviderError, DailyCalibrationError, AppTokenError,
+                                               PipelineConnectionError)) else
+                   type(exc).__name__ + ": 통합 실행을 완료하지 못했습니다.")
     finally:
         if session:
             session.close()
@@ -304,7 +382,14 @@ def _live(args, base):
         if type(observed) is int and observed > received_market_messages:
             received_market_messages = observed
     details = session.summary() if session else {"orders_sent": 0, "llm_calls": 0}
+    if websocket_failure is not None:
+        details["websocket_disconnect"] = websocket_failure
+    if auth_provider is not None:
+        authentication = getattr(auth_provider, "authentication_metadata", None)
+        if isinstance(authentication, dict):
+            details["authentication"] = authentication
     details.update(received_market_messages=received_market_messages,
+                   failure_stage=stage if failure else None,
                    connection_verified=received_market_messages > 0,
                    paired_observations_received=recorder.counts["observations"] > 0)
     details["success"] = bool(not failure and not details.get("recovery_required")

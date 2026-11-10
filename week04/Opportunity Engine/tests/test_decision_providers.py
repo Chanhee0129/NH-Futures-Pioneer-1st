@@ -94,6 +94,7 @@ class FakeReviewer:
         self.risk_policy = risk_policy
         self.calls = []
         self.status = "EVALUATED"
+        self.error_type = None
         self.model_override = None
         self.fingerprint_override = None
 
@@ -104,6 +105,8 @@ class FakeReviewer:
                   "candidate_fingerprint": self.fingerprint_override or candidate_fingerprint(candidate),
                   "model_version": self.model_override or self.provider.model_version,
                   "decision": {"decision_id": "actual-review-one"}}
+        if self.error_type is not None:
+            result["error_type"] = self.error_type
         candidate["reviewer_mutated_its_copy"] = True
         return result
 
@@ -158,6 +161,29 @@ def test_failed_actual_review_never_falls_back_to_mock(configured, request_packe
             configured.review(request_packet)
     adapter.assert_not_called()
     assert configured.llm_calls == 0
+
+
+@pytest.mark.parametrize("status,error_type,expected", [
+    ("SYSTEM_UNAVAILABLE", "ValueError", "llm_review_validation_failed"),
+    ("SYSTEM_UNAVAILABLE", "ValidationError", "llm_review_validation_failed"),
+    ("SYSTEM_UNAVAILABLE", "AnthropicProviderError", "llm_review_unavailable"),
+    ("SYSTEM_UNAVAILABLE", "PRIVATE_RESPONSE_SHOULD_NOT_APPEAR", "llm_review_unavailable"),
+    ("EXPIRED", "ValueError", "llm_review_expired"),
+    ("REJECT_QUANT", None, "llm_quant_recheck_failed"),
+    ("UNRECOGNIZED_PRIVATE_STATUS", None, "llm_review_unavailable"),
+])
+def test_failed_review_exposes_only_fixed_public_reason(configured, request_packet, status, error_type, expected):
+    configured.reviewer.status = status
+    configured.reviewer.error_type = error_type
+    with patch("llm_bridge.decision_adapter.FinalDecisionAdapter.to_native") as adapter:
+        with pytest.raises(DecisionProviderError) as caught:
+            configured.review(request_packet)
+    error = caught.value
+    assert error.failure_reason == expected
+    assert str(error).startswith("review_not_evaluated:")
+    assert "PRIVATE" not in str(error)
+    assert configured.llm_calls == 0
+    adapter.assert_not_called()
 
 
 def test_review_count_is_distinct_from_two_model_stage_calls(configured, request_packet):

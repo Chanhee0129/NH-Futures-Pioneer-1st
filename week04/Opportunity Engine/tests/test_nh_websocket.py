@@ -1,14 +1,18 @@
 """실제 소켓·인증 호출 없이 세션 연결과 수신 경로를 검증한다."""
 import asyncio
 from datetime import datetime, timedelta
+from io import BytesIO
 import json
 from functools import wraps
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import sys
+import socket
+import ssl
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -16,7 +20,7 @@ from opportunity.models import KST
 from opportunity.nh_websocket import (
     DemoSessionProvider, NHWebSocketClient, StreamConnectionError,
     market_message_only, subscription_messages,
-    safe_disconnect_details,
+    safe_disconnect_details, _disconnect_details,
 )
 
 
@@ -145,6 +149,7 @@ class ClientTests(unittest.TestCase):
         self.assertIsNone(connections[0][1]["ping_interval"])
         self.assertTrue(sockets[0].closed)
         self.assertEqual(disconnected[-1], "stream_stopped")
+        self.assertEqual(client.disconnect_details, {"reason": "stream_stopped"})
 
     @offline_async
     async def test_pingpong_is_echoed_without_becoming_market_data(self):
@@ -191,6 +196,8 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(clock.delays, [1])
         self.assertTrue(all(s.closed for s in sockets))
         self.assertEqual(len(sockets[1].sent), 5)
+        self.assertEqual(client.disconnect_details["reason"], "subscription_rejected")
+        self.assertEqual(client.disconnect_details["phase"], "subscribing")
 
     @offline_async
     async def test_failure_message_does_not_disclose_exception_credentials(self):
@@ -237,8 +244,165 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(first["sent_close_code"], 1002)
         self.assertEqual(first["market_messages"], 1)
         self.assertGreater(first["connected_seconds"], 0)
-        self.assertEqual(records[-1], {"reason": "stream_stopped"})
+        self.assertEqual(records[-1], first)
+        self.assertEqual(client.disconnect_details, first)
         self.assertNotIn("private", json.dumps(records))
+
+    @offline_async
+    async def test_callback_failure_and_final_stop_preserve_original_connection_failure(self):
+        client, _, _, _, providers = self.build([[{"code": "INIT", "msg": "WRONG_INIT"}]])
+        callbacks = []
+
+        def disconnected(at, reason):
+            callbacks.append((reason, dict(client.disconnect_details)))
+            if reason != "stream_stopped":
+                raise RuntimeError("private-callback-error")
+
+        with self.assertRaises(RuntimeError):
+            await client.run(lambda *args: self.fail("시세 전달 금지"), disconnected, duration=30)
+        self.assertEqual([reason for reason, _ in callbacks], ["session_init_failed", "stream_stopped"])
+        first = callbacks[0][1]
+        self.assertEqual(first["phase"], "session_init")
+        self.assertEqual(first["market_messages"], 0)
+        self.assertEqual(client.disconnect_details, first)
+        self.assertEqual(callbacks[-1][1], first)
+        self.assertEqual(len(providers), 1)
+        self.assertNotIn("private", json.dumps(callbacks))
+
+    @offline_async
+    async def test_websocket_key_http_error_preserves_authentication_phase_and_status(self):
+        client, _, _, connections, _ = self.build([], max_reconnects=0)
+        client.session_provider = DemoSessionProvider({"NH_ENV": "DEMO", "NH_ACCESS_TOKEN": "private-token"})
+        response = HTTPError("https://private/?access_key=private-key", 401, "private-message", {},
+                             BytesIO(b"private-body"))
+        records = []
+        opener = SimpleNamespace(open=Mock(side_effect=response))
+        with patch("opportunity.nh_websocket.request.build_opener", return_value=opener), \
+                self.assertRaises(StreamConnectionError):
+            await client.run(lambda *args: self.fail("시세 전달 금지"),
+                             lambda *args: records.append(dict(client.disconnect_details)), duration=30)
+        self.assertEqual(client.disconnect_details["reason"], "authentication_failed")
+        self.assertEqual(client.disconnect_details["phase"], "authentication")
+        self.assertEqual(client.disconnect_details["http_status"], 401)
+        self.assertEqual(client.disconnect_details["market_messages"], 0)
+        self.assertEqual(connections, [])
+        self.assertEqual(opener.open.call_count, 1)
+        self.assertNotIn("private", json.dumps(records))
+
+    @offline_async
+    async def test_initialization_and_subscription_error_codes_are_kept_without_message_text(self):
+        cases = [
+            ([{"code": "EST04", "msg": "private-token private-key"}], "session_init_failed", {"code": "EST04"}),
+            ([{"code": "RT_FAIL", "data": {"errorCode": "EST04", "msg": "private-token"}}],
+             "session_init_failed", {"errorCode": "EST04"}),
+            ([{"code": "INIT", "msg": "private-token", "data": {"errorCode": "EGW023", "body": "private-body"}}],
+             "session_init_failed", {"errorCode": "EGW023"}),
+            ([{"code": "INIT", "msg": "INIT_SUCCESS"},
+              {"code": "RT_FAIL", "data": {"msg_cd": "EST06", "msg": "private-token"}}],
+             "subscription_rejected", {"msg_cd": "EST06"}),
+        ]
+        for frames, reason, codes in cases:
+            with self.subTest(reason=reason, codes=codes):
+                client, _, _, _, _ = self.build([frames], max_reconnects=0)
+                records = []
+                with self.assertRaises(StreamConnectionError):
+                    await client.run(lambda *args: self.fail("시세 전달 금지"),
+                                     lambda *args: records.append(dict(client.disconnect_details)), duration=30)
+                self.assertEqual(client.disconnect_details["reason"], reason)
+                self.assertEqual(client.disconnect_details["codes"], codes)
+                self.assertNotIn("private", json.dumps(records))
+
+    def test_websocket_error_code_allowlist_does_not_parse_free_text(self):
+        details = safe_disconnect_details({"reason": "session_init_failed", "codes": {
+            "code": "EST04", "rt_cd": "private-token", "msg_cd": "EGW023 private-token",
+            "errorCode": "EAU001", "msg": "EST06 private-token", "Authorization": "EST07"}})
+        self.assertEqual(details["codes"], {"code": "EST04", "errorCode": "EAU001"})
+        self.assertNotIn("private", json.dumps(details))
+        self.assertEqual(StreamConnectionError("가짜 오류", codes={"msg": "EGW023"}).codes, {})
+
+    @offline_async
+    async def test_failed_init_classifies_server_response_without_exposing_message(self):
+        cases = [
+            ({"code": "INIT", "msg": "Invalid token FAKE_PRIVATE_SESSION_TOKEN"}, "INIT", False, "invalid_token"),
+            ({"code": "INIT", "msg": "JWT signature verification failed FAKE_PRIVATE_SESSION_TOKEN"},
+             "INIT", False, "invalid_token"),
+            ({"code": "INIT_FAIL", "msg": "접근토큰 인증 실패 FAKE_PRIVATE_SESSION_TOKEN"},
+             "INIT_FAIL", False, "invalid_token"),
+            ({"code": "INIT", "msg": "INIT_SUCCESS "}, "INIT", True, "unknown"),
+            ({"code": "FAKE_PRIVATE_PROTOCOL_CODE", "msg": "FAKE_PRIVATE_SESSION_TOKEN"},
+             "OTHER", False, "unknown"),
+            ({"data": {"code": "EST04", "msg": "Token expired FAKE_PRIVATE_SESSION_TOKEN"}},
+             "MISSING", False, "expired_token"),
+            ({"code": "INIT", "msg": {"secret": "FAKE_PRIVATE_SESSION_TOKEN"}, "data": []},
+             "INIT", False, "unknown"),
+        ]
+        for frame, protocol, after_strip, message_kind in cases:
+            with self.subTest(protocol=protocol, message_kind=message_kind):
+                client, _, sockets, _, providers = self.build([[frame]], max_reconnects=0)
+                sockets[0].close_code = 1007
+                sockets[0].close_reason = "Invalid token FAKE_PRIVATE_CLOSE_REASON"
+                with self.assertRaises(StreamConnectionError):
+                    await client.run(lambda *args: self.fail("시세 전달 금지"), lambda *args: None, duration=30)
+                details = client.disconnect_details
+                self.assertEqual(details["reason"], "session_init_failed")
+                diagnostic = details["response_diagnostics"]
+                self.assertEqual(diagnostic["protocol_code"], protocol)
+                self.assertFalse(diagnostic["init_success_exact"])
+                self.assertEqual(diagnostic["init_success_after_strip"], after_strip)
+                self.assertEqual(diagnostic["server_message_kind"], message_kind)
+                self.assertEqual(diagnostic["response_schema"]["code"],
+                                 "missing" if "code" not in frame else "str")
+                self.assertEqual(diagnostic["response_schema"]["msg"],
+                                 "missing" if "msg" not in frame else "dict" if isinstance(frame["msg"], dict) else "str")
+                self.assertEqual(details["close_code"], 1007)
+                self.assertEqual(details["close_message_kind"], "invalid_token")
+                self.assertEqual(len(providers), 1)
+                self.assertEqual(len(sockets[0].sent), 1)
+                self.assertNotIn("FAKE_PRIVATE", json.dumps(details))
+
+    def test_response_diagnostic_allowlist_rejects_private_or_malformed_values(self):
+        details = safe_disconnect_details({"reason": "session_init_failed", "close_message_kind": "FAKE_PRIVATE_CLOSE",
+            "response_diagnostics": {
+                "protocol_code": "FAKE_PRIVATE_PROTOCOL", "msg": "FAKE_PRIVATE_MESSAGE",
+                "init_success_exact": True, "init_success_after_strip": "FAKE_PRIVATE_BOOL",
+                "server_message_kind": "FAKE_PRIVATE_KIND", "private": "FAKE_PRIVATE_FIELD",
+                "response_schema": {"code": "str", "msg": "FAKE_PRIVATE_TYPE", "private": "str",
+                                    "data.code": "null", "body": {"private": "str"}}}})
+        self.assertEqual(details["response_diagnostics"], {
+            "init_success_exact": True, "response_schema": {"code": "str", "data.code": "null"}})
+        self.assertNotIn("close_message_kind", details)
+        self.assertNotIn("FAKE_PRIVATE", json.dumps(details))
+
+    def test_closed_socket_reason_is_classified_without_copying_text(self):
+        cases = [("JWT signature verification failed FAKE_PRIVATE_CLOSE", "invalid_token"),
+                 ("Token is missing FAKE_PRIVATE_CLOSE", "missing_token"),
+                 ("Access key is invalid FAKE_PRIVATE_CLOSE", "invalid_access_key"),
+                 ("IP mismatch FAKE_PRIVATE_CLOSE", "ip_mismatch"),
+                 ("Too many requests FAKE_PRIVATE_CLOSE", "request_limit_exceeded"),
+                 ("Invalid JSON payload FAKE_PRIVATE_CLOSE", "invalid_request"),
+                 ("FAKE_PRIVATE_CLOSE", "unknown")]
+        for raw, kind in cases:
+            with self.subTest(kind=kind):
+                socket = SimpleNamespace(close_code=1007, close_reason=raw)
+                details = _disconnect_details(StreamConnectionError("고정 안내", reason="session_init_failed"),
+                                              "session_init", socket, 0, 0)
+                self.assertEqual(details["close_message_kind"], kind)
+                self.assertNotIn("FAKE_PRIVATE", json.dumps(details))
+
+    def test_handshake_http_status_is_safe_and_does_not_copy_response_text(self):
+        class InvalidStatus(Exception):
+            def __init__(self):
+                super().__init__("private-token private-header")
+                self.response = SimpleNamespace(status_code=403, body=b"private-body", headers={"secret": "private"})
+        details = _disconnect_details(InvalidStatus(), "connecting", None, 0, 0)
+        self.assertEqual(details["reason"], "handshake_failed")
+        self.assertEqual(details["http_status"], 403)
+        self.assertEqual(details["phase"], "connecting")
+        self.assertNotIn("private", json.dumps(details))
+        for status in (True, "401", 99, 600, None):
+            with self.subTest(status=status):
+                self.assertNotIn("http_status", safe_disconnect_details({"http_status": status}))
+                self.assertIsNone(StreamConnectionError("가짜 오류", http_status=status).http_status)
 
     @offline_async
     async def test_authentication_failure_preserves_stage_without_exception_text(self):
@@ -294,6 +458,51 @@ class ClientTests(unittest.TestCase):
 
 
 class SessionProviderTests(unittest.TestCase):
+    def test_websocket_key_http_body_distinguishes_rate_limit_without_exposing_secrets(self):
+        for status, code, reason in ((401, "EGW023", "authentication_failed"),
+                                     (401, "EGW036", "request_limit_exceeded"),
+                                     (429, "EGW020", "request_limit_exceeded"),
+                                     (401, "EGW037", "request_limit_exceeded")):
+            with self.subTest(status=status, code=code):
+                raw = json.dumps({"errorCode": code, "errorMessage": "FAKE_PRIVATE_SERVER_TEXT",
+                                  "access_token": "FAKE_PRIVATE_ACCESS_TOKEN"}).encode()
+                body = BytesIO(raw)
+                failure = HTTPError("https://private/?access_key=private", status, "private", {}, body)
+                opener = SimpleNamespace(open=Mock(side_effect=failure))
+                with patch("opportunity.nh_websocket.request.build_opener", return_value=opener), \
+                        self.assertRaises(StreamConnectionError) as caught:
+                    DemoSessionProvider._http("GET", "/permission/v1/web-socket-key", token="FAKE_PRIVATE_ACCESS_TOKEN")
+                self.assertEqual(caught.exception.reason, reason)
+                self.assertEqual(caught.exception.codes, {"errorCode": code})
+                self.assertEqual(opener.open.call_count, 1)
+                self.assertTrue(body.closed)
+                details = _disconnect_details(caught.exception, "authentication", None, 0, 0)
+                self.assertEqual(details["codes"], {"errorCode": code})
+                self.assertNotIn("FAKE_PRIVATE", str(caught.exception) + json.dumps(details))
+
+    def test_authentication_http_and_network_errors_keep_only_fixed_diagnostics(self):
+        cases = [
+            (HTTPError("https://private/?access_key=private", 401, "private-error", {}, BytesIO(b"private-body")),
+             "authentication_failed", 401),
+            (URLError(socket.gaierror(11001, "private-dns")), "dns_error", None),
+            (URLError(TimeoutError("private-timeout")), "connection_timeout", None),
+            (URLError(ssl.SSLError("private-tls")), "tls_error", None),
+            (TimeoutError("private-timeout"), "connection_timeout", None),
+            (ssl.SSLError("private-tls"), "tls_error", None),
+            (OSError("private-network"), "network_error", None),
+            (ValueError("private-json"), "authentication_failed", None),
+        ]
+        for failure, reason, status in cases:
+            with self.subTest(reason=reason, failure=type(failure).__name__):
+                opener = SimpleNamespace(open=Mock(side_effect=failure))
+                with patch("opportunity.nh_websocket.request.build_opener", return_value=opener), \
+                        self.assertRaises(StreamConnectionError) as caught:
+                    DemoSessionProvider._http("GET", "/permission/v1/web-socket-key", token="private-token")
+                self.assertEqual(caught.exception.reason, reason)
+                self.assertEqual(caught.exception.http_status, status)
+                self.assertEqual(opener.open.call_count, 1)
+                self.assertNotIn("private", str(caught.exception))
+
     def test_rest_and_repeated_websocket_connections_share_token_but_not_keys(self):
         calls = []
         def transport(method, path, body=None, token=None):

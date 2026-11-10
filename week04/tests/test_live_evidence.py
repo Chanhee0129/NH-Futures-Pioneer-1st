@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from email.message import Message
 from io import BytesIO
+import json
 from pathlib import Path
 import tempfile
 import threading
@@ -48,6 +49,22 @@ def article(title=TITLE, published=PUB, *, metadata=True, company='삼성전자'
                + '</p></article>') if body else '<div>navigation shell</div>'
     return (f'<html><head>{meta}<title>{title}</title></head><body>'
             f'{content}</body></html>').encode()
+
+
+def newsroom_article(title=TITLE, published=PUB, *, company='삼성전자'):
+    html_time = published.astimezone(timezone(timedelta(hours=9)))
+    day = html_time.strftime('%Y/%m/%d')
+    text = f'{company}는 연구 개발 계획을 공식 발표했다. ' + '검증용 가상 기사 본문이며 실제 기업 발표 내용이 아니다. ' * 5
+    return (f'<html><head><title>{title}</title>'
+            f'<meta name="date" content="{html_time.isoformat()}"></head><body><main id="main">'
+            '<div id="container"><div class="single_container">'
+            '<div class="single_top_box"><div class="single_top_title_box">'
+            f'<h1 class="single-title">{title}</h1></div><div class="single_atc_box">'
+            f'<p class="single-date">{day}</p></div></div>'
+            f'<div class="single_contents"><p>{text}</p></div>'
+            '<div class="contents_inner">UNVERIFIED_RELATED_ARTICLE 2026/11/09</div>'
+            '</div></div></main><footer>UNVERIFIED_FOOTER 2026/11/09</footer>'
+            '</body></html>').encode()
 
 
 def redirect(url, location, status=301):
@@ -129,6 +146,127 @@ class LiveEvidenceTests(unittest.TestCase):
         self.assertTrue(snapshot.evidence[0].verified)
         record = self.logger.store.records('w4_live_document_verification')[0]['payload']
         self.assertEqual(record['timestamp_basis'], 'official_rss_timestamp_and_html_date')
+
+    def test_korean_newsroom_template_verifies_body_and_scoped_publication_date(self):
+        self.responses[URL] = (newsroom_article(), 'text/html')
+        collector = self.collector()
+        with patch('urllib.request.OpenerDirector.open', side_effect=AssertionError('network forbidden')):
+            snapshot = collector.poll_once()
+        self.assertEqual(snapshot.coverage, 'COMPLETE')
+        self.assertEqual(len(snapshot.evidence), 1)
+        self.assertTrue(snapshot.evidence[0].verified)
+        self.assertNotIn('UNVERIFIED_RELATED_ARTICLE', snapshot.evidence[0].text)
+        self.assertNotIn('UNVERIFIED_FOOTER', snapshot.evidence[0].text)
+        self.assertEqual(collector.summary()['last_collection']['sources'][0]['documents_verified'], 1)
+        record = self.logger.store.records('w4_live_document_verification')[0]['payload']
+        self.assertEqual(record['timestamp_basis'], 'official_rss_and_html_timestamp')
+
+    def test_korean_newsroom_wrong_body_company_title_and_date_remain_blocked(self):
+        values = [
+            newsroom_article(company='삼성전자서비스'),
+            newsroom_article(title='다른 기사 제목').replace(
+                '<p>삼성전자는'.encode(), f'<p>{TITLE} 삼성전자는'.encode()),
+            newsroom_article(published=PUB-timedelta(days=1)),
+        ]
+        for raw in values:
+            with self.subTest(raw=raw):
+                self.responses[URL] = (raw, 'text/html')
+                snapshot = self.collector().poll_once()
+                self.assertEqual(snapshot.coverage, 'INCOMPLETE')
+                self.assertEqual(snapshot.evidence, [])
+
+    def test_korean_newsroom_date_from_related_content_cannot_verify_article(self):
+        day = PUB.astimezone(timezone(timedelta(hours=9))).strftime('%Y/%m/%d')
+        raw = newsroom_article().replace(f'<p class="single-date">{day}</p>'.encode(), b'')
+        raw = raw.replace(b'</main>', f'<p class="single-date">{day}</p></main>'.encode())
+        self.responses[URL] = (raw, 'text/html')
+        collector = self.collector()
+        self.assertEqual(collector.poll_once().coverage, 'INCOMPLETE')
+        self.assertEqual(collector.summary()['last_collection']['sources'][0]['reason'],
+                         'article_publication_date_unverified')
+
+    def test_korean_newsroom_template_is_not_applied_to_other_hosts(self):
+        source = SourceSpec('OTHER_OFFICIAL_SITE', 'https://other.example/feed',
+                            allowed_hosts=('other.example',))
+        url = 'https://other.example/kr/example-report'
+        self.responses[source.url] = (rss([item(url=url)]), 'application/rss+xml')
+        self.responses[url] = (newsroom_article(), 'text/html')
+        collector = self.collector(sources=[source])
+        self.assertEqual(collector.poll_once().coverage, 'INCOMPLETE')
+        self.assertEqual(collector.summary()['last_collection']['sources'][0]['reason'],
+                         'article_body_unavailable')
+
+    def test_observed_newsroom_timezone_conflict_retains_later_rss_bound(self):
+        self.now = datetime(2026, 11, 10, 1, 0, tzinfo=timezone.utc)
+        rss_time = datetime(2026, 11, 9, 17, 0, tzinfo=timezone.utc)
+        html_time = rss_time.replace(tzinfo=timezone(timedelta(hours=9)))
+        self.responses[FEED] = (rss([item(published=rss_time)]), 'text/xml')
+        self.responses[URL] = (newsroom_article(published=html_time), 'text/html')
+        snapshot = self.collector().poll_once()
+        self.assertEqual(snapshot.coverage, 'COMPLETE')
+        self.assertEqual(snapshot.evidence[0].published_at, rss_time)
+        self.assertEqual(snapshot.evidence[0].first_seen_at, self.now)
+        record = self.logger.store.records('w4_live_document_verification')[0]['payload']
+        self.assertEqual(record['timestamp_basis'], 'official_html_timestamp_conservative_rss_bound')
+        self.assertTrue(record['publication_time_conflict'])
+        self.assertEqual(record['time_difference_seconds'], 32400)
+        self.assertEqual(record['rss_published_at'], rss_time.isoformat())
+        self.assertEqual(record['html_published_at'], html_time.isoformat())
+
+    def test_other_newsroom_time_conflicts_are_not_normalized_or_accepted(self):
+        self.now = datetime(2026, 11, 10, 1, 0, tzinfo=timezone.utc)
+        rss_time = datetime(2026, 11, 9, 17, 0, tzinfo=timezone.utc)
+        html_time = rss_time.replace(tzinfo=timezone(timedelta(hours=9)))
+        cases = [
+            (rss_time, html_time.replace(hour=18)),
+            (rss_time.replace(tzinfo=timezone(timedelta(hours=1))), html_time),
+            (rss_time.replace(hour=8), html_time.replace(hour=18)),
+            (rss_time, html_time-timedelta(days=1)),
+        ]
+        for feed_time, document_time in cases:
+            with self.subTest(feed=feed_time, document=document_time):
+                self.responses[FEED] = (rss([item(published=feed_time)]), 'text/xml')
+                self.responses[URL] = (newsroom_article(published=document_time), 'text/html')
+                self.assertEqual(self.collector().poll_once().coverage, 'INCOMPLETE')
+        wrong_offset = newsroom_article(published=html_time).replace(
+            html_time.isoformat().encode(),
+            html_time.replace(tzinfo=timezone(timedelta(hours=8))).isoformat().encode())
+        self.responses[FEED] = (rss([item(published=rss_time)]), 'text/xml')
+        self.responses[URL] = (wrong_offset, 'text/html')
+        self.assertEqual(self.collector().poll_once().coverage, 'INCOMPLETE')
+
+    def test_newsroom_timezone_exception_requires_known_source_and_article_template(self):
+        self.now = datetime(2026, 11, 10, 1, 0, tzinfo=timezone.utc)
+        rss_time = datetime(2026, 11, 9, 17, 0, tzinfo=timezone.utc)
+        html_time = rss_time.replace(tzinfo=timezone(timedelta(hours=9)))
+        self.responses[FEED] = (rss([item(published=rss_time)]), 'text/xml')
+        self.responses[URL] = (article(published=html_time), 'text/html')
+        self.assertEqual(self.collector().poll_once().coverage, 'INCOMPLETE')
+        source = SourceSpec('SECOND_OFFICIAL_SOURCE', 'https://news.samsung.com/kr/second-feed')
+        self.responses[source.url] = self.responses[FEED]
+        self.responses[URL] = (newsroom_article(published=html_time), 'text/html')
+        self.assertEqual(self.collector(sources=[source]).poll_once().coverage, 'INCOMPLETE')
+        different_feed = SourceSpec('SAMSUNG_NEWSROOM_KR', 'https://news.samsung.com/kr/other-feed')
+        self.responses[different_feed.url] = self.responses[FEED]
+        self.assertEqual(self.collector(sources=[different_feed]).poll_once().coverage, 'INCOMPLETE')
+
+    def test_newsroom_html_metadata_and_article_linked_data_must_agree(self):
+        linked = {'@type': 'NewsArticle', 'url': URL,
+                  'datePublished': (PUB+timedelta(hours=1)).isoformat()}
+        raw = newsroom_article().replace(b'</head>',
+            ('<script type="application/ld+json">'+json.dumps(linked)+'</script></head>').encode())
+        self.responses[URL] = (raw, 'text/html')
+        self.assertEqual(self.collector().poll_once().coverage, 'INCOMPLETE')
+
+    def test_newsroom_template_requires_an_aware_html_publication_timestamp(self):
+        raw = newsroom_article()
+        html_time = PUB.astimezone(timezone(timedelta(hours=9))).isoformat()
+        raw = raw.replace(html_time.encode(), PUB.replace(tzinfo=None).isoformat().encode())
+        self.responses[URL] = (raw, 'text/html')
+        collector = self.collector()
+        self.assertEqual(collector.poll_once().coverage, 'INCOMPLETE')
+        self.assertEqual(collector.summary()['last_collection']['sources'][0]['reason'],
+                         'article_publication_time_unverified')
 
     def test_rss_snippet_alone_never_becomes_verified_evidence(self):
         self.responses[URL] = RuntimeError('body unavailable')

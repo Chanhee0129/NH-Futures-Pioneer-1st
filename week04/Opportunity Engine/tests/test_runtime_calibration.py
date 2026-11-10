@@ -156,6 +156,20 @@ def test_auth_or_network_failure_stops_and_does_not_persist_exception_body(tmp_p
     assert not (tmp_path / "runtime_config.json").exists()
 
 
+def test_failed_quote_exposes_http_status_and_safe_code_without_private_body(tmp_path, network):
+    report = current_report()
+    report.update(status="failed", quotes={"TEST_STOCK": {
+        "status": "failed", "http_status": 401,
+        "api_error_codes": {"errorCode": "EGW023", "message": "private-token-never-show"},
+    }})
+    network[1].return_value = report
+    with pytest.raises(ValueError) as error:
+        prepare_daily_config(calibrated(), Mock(), clock=lambda: NOW, output_dir=tmp_path)
+    assert "HTTP 401 / EGW023" in str(error.value)
+    assert "private-token-never-show" not in str(error.value)
+    assert not (tmp_path / "runtime_config.json").exists()
+
+
 @pytest.mark.parametrize("where,changed", [
     ("authentication", NOW - timedelta(seconds=1)),
     ("authentication", NOW + timedelta(days=1)),

@@ -1,9 +1,20 @@
 """Constrain generated evidence IDs to supplied IDs; still validate responses in code."""
 from copy import deepcopy
+from datetime import datetime
 
 
-def bind_evidence_ids(output_model, evidence_ids):
+def bind_evidence_ids(output_model, evidence_ids, *, as_of=None):
     allowed = sorted(set(evidence_ids))
+    if as_of is not None:
+        from week04.llm_decision.decision_logger import instant
+        if isinstance(as_of, datetime):
+            if as_of.tzinfo is None or as_of.utcoffset() is None:
+                raise ValueError('Output as_of binding requires an aware timestamp')
+            expected_as_of = as_of.isoformat()
+        else:
+            expected_as_of = instant(as_of).isoformat()
+    else:
+        expected_as_of = None
 
     class EvidenceBoundOutput(output_model):
         @classmethod
@@ -26,5 +37,7 @@ def bind_evidence_ids(output_model, evidence_ids):
                     for value in node:
                         visit(value)
             visit(schema)
+            if expected_as_of is not None and 'as_of' in schema.get('properties', {}):
+                schema['properties']['as_of']['enum'] = [expected_as_of]
             return schema
     return EvidenceBoundOutput

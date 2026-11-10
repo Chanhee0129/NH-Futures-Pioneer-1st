@@ -2,16 +2,19 @@
 from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime, timedelta
+import json
 from pathlib import Path
 import sys
 import threading
 import time
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from opportunity.execution_runtime import TradeCoordinator
+from opportunity.io import RunRecorder
 from opportunity.models import KST
 from tests.helpers import config, snapshot
 
@@ -185,6 +188,63 @@ class CoordinatorTests(unittest.TestCase):
         self.assertEqual(executor.calls.count("enter"), 1)
         self.assertEqual(len(executor.worker_ids), 1)
         self.assertNotIn(threading.get_ident(), executor.worker_ids)
+        self.assertFalse(self.engine.position_active)
+
+    def test_broker_events_are_queued_off_thread_and_written_by_main_thread(self):
+        root = Path(__file__).resolve().parents[1] / "results"
+        root.mkdir(exist_ok=True)
+        temporary = TemporaryDirectory(prefix="broker_event_queue_", dir=root)
+        self.addCleanup(temporary.cleanup)
+        recorder = RunRecorder(Path(temporary.name) / "run", root, "queue_test", self.cfg.to_dict())
+        self.addCleanup(recorder.finish)
+        owner = threading.get_ident()
+        original_emit = recorder.emit
+        recorded_threads = []
+        def main_thread_emit(name, event):
+            self.assertEqual(threading.get_ident(), owner)
+            recorded_threads.append(threading.get_ident())
+            original_emit(name, event)
+        recorder.emit = main_thread_emit
+        original_callbacks = []
+        response = {"status": "broker_response", "api": "open-interest", "http_status": 401,
+                    "codes": {"errorCode": "EGW023"}}
+        class EmittingExecutor(FakeExecutor):
+            def __init__(self):
+                super().__init__()
+                self.entry_returned = threading.Event()
+            def enter(self, candidate, now=None):
+                self.broker.emit(response)
+                super().enter(candidate, now)
+                self.entry_returned.set()
+        executor = EmittingExecutor()
+        executor.broker = SimpleNamespace(
+            simulation=False, emit=lambda event: original_callbacks.append(event))
+        coordinator = TradeCoordinator(self.cfg, self.engine, executor, recorder, clock=self.clock)
+        self.runtimes.append((coordinator, executor))
+        coordinator.start()
+        self.assertTrue(executor.started.wait(1))
+        self.assertTrue(self.capture(coordinator))
+        self.assertTrue(executor.entry_returned.wait(1))
+
+        self.assertEqual(original_callbacks, [])
+        self.assertEqual(recorded_threads, [])
+        event_file = recorder.directory / "events.jsonl"
+        self.assertEqual(event_file.read_text(encoding="utf-8"), "")
+        events = coordinator.drain()
+        self.assertIn(response, events)
+        saved = [json.loads(line) for line in event_file.read_text(encoding="utf-8").splitlines()]
+        self.assertIn(response, saved)
+        self.assertTrue(recorded_threads)
+        self.assertEqual(set(recorded_threads), {owner})
+
+        # 큐 연결은 기존 단일 진입과 정상 종료 동작을 바꾸지 않는다.
+        self.assertEqual(executor.calls.count("enter"), 1)
+        self.assertEqual(executor.orders_sent, 2)
+        coordinator.request_stop()
+        self.assertTrue(coordinator.join(2))
+        coordinator.drain()
+        self.assertEqual(executor.calls.count("force_exit"), 1)
+        self.assertTrue(executor.closed)
         self.assertFalse(self.engine.position_active)
 
     def test_expired_candidate_is_not_queued_or_position_locked(self):

@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
+import json
 import re
 import threading
 import time
@@ -70,6 +71,86 @@ def _url(url, source):
 def _plain(value):
     from bs4 import BeautifulSoup
     return BeautifulSoup(value, 'html.parser').get_text(' ', strip=True)
+
+
+def _newsroom_publication(soup, header, item, source):
+    """공식 기사 시각을 대조하되 관측한 RSS 시간대 충돌은 더 늦은 시각으로 보존한다."""
+    def declared(value):
+        try:
+            result = datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+        except (ValueError, AttributeError, TypeError):
+            raise ValueError('article_publication_time_unverified') from None
+        if result.tzinfo is None or result.utcoffset() is None:
+            raise ValueError('article_publication_time_unverified')
+        return result
+
+    dates = header.select('.single_atc_box > p.single-date')
+    if len(dates) != 1:
+        raise ValueError('article_publication_date_unverified')
+    metadata = soup.find_all('meta', attrs={'name': 'date'})
+    if len(metadata) != 1:
+        raise ValueError('article_publication_time_unverified')
+    html_time = declared(metadata[0].get('content'))
+    display_date = dates[0].get_text(' ', strip=True)
+    if display_date != html_time.strftime('%Y/%m/%d'):
+        raise ValueError('article_publication_date_unverified')
+
+    # 같은 기사에 있는 다른 명시적 발행 시각도 일치해야 한다.
+    for node in soup.find_all('meta', attrs={'property': 'article:published_time'}):
+        if declared(node.get('content')) != html_time:
+            raise ValueError('article_publication_time_mismatch')
+    linked_data = soup.find_all('script', type='application/ld+json')
+    article_times = []
+    for script in linked_data:
+        try:
+            pending = [json.loads(script.string or script.get_text())]
+        except (ValueError, TypeError):
+            raise ValueError('article_publication_time_unverified') from None
+        inspected = 0
+        while pending:
+            node = pending.pop()
+            inspected += 1
+            if inspected > 500:
+                raise ValueError('article_publication_time_unverified')
+            if isinstance(node, list):
+                pending.extend(node)
+            elif isinstance(node, dict):
+                if '@graph' in node:
+                    pending.append(node['@graph'])
+                kinds = node.get('@type', [])
+                kinds = [kinds] if isinstance(kinds, str) else kinds
+                if not isinstance(kinds, list) or not {'Article', 'NewsArticle'}.intersection(kinds):
+                    continue
+                document_url = node.get('url', node.get('mainEntityOfPage'))
+                if isinstance(document_url, dict):
+                    document_url = document_url.get('@id')
+                if (not isinstance(document_url, str) or
+                        _url(document_url, source) != _url(item['source_reference'], source)):
+                    continue
+                article_times.append(declared(node.get('datePublished')))
+    if linked_data and (len(article_times) != 1 or article_times[0] != html_time):
+        raise ValueError('article_publication_time_mismatch')
+
+    rss_time = item['published_at']
+    difference = (rss_time - html_time).total_seconds()
+    conflict = difference != 0
+    feed = parse.urlsplit(source.url)
+    if conflict and not (source.name == 'SAMSUNG_NEWSROOM_KR'
+                         and feed.hostname == 'news.samsung.com'
+                         and feed.path.rstrip('/') in ('/kr/feed', '/kr/feed/rss')
+                         and not feed.query
+                         and rss_time.utcoffset() == timedelta(0)
+                         and html_time.utcoffset() == timedelta(hours=9)
+                         and rss_time.replace(tzinfo=None) == html_time.replace(tzinfo=None)
+                         and difference == 9 * 60 * 60):
+        raise ValueError('article_publication_time_mismatch')
+    # 공개 시각을 앞당기지 않는다. 실제 수집 시각도 EvidenceBuilder가 그대로 보존한다.
+    return ('official_html_timestamp_conservative_rss_bound' if conflict else
+            'official_rss_and_html_timestamp'), {
+        'rss_published_at': rss_time.isoformat(), 'html_published_at': html_time.isoformat(),
+        'html_display_date': display_date, 'publication_time_conflict': conflict,
+        'time_difference_seconds': difference, 'published_at_basis': 'rss_absolute_timestamp_preserved',
+    }
 
 
 class _Discovery:
@@ -238,6 +319,7 @@ class LiveEvidenceCollector:
             raise ValueError('underlying_document_not_html')
         from bs4 import BeautifulSoup
         soup = BeautifulSoup(raw, 'html.parser')
+        newsroom_header = None
         if source.document_type == 'DISCLOSURE':
             # The DART navigation shell is not the disclosure. Only follow an
             # explicit official iframe; unknown dynamic viewers fail closed.
@@ -251,8 +333,22 @@ class LiveEvidenceCollector:
                 soup = BeautifulSoup(raw, 'html.parser')
             body = soup.find('body')
         else:
-            body = (soup.find(class_='article-content') or soup.find(class_='article_content')
-                    or soup.find(class_='entry-content') or soup.find('article'))
+            parts = parse.urlsplit(item['source_reference'])
+            newsroom = (soup.select('main#main .single_container')
+                        if parts.hostname == 'news.samsung.com' and parts.path.startswith('/kr/')
+                        else [])
+            if newsroom:
+                # 공식 한국어 뉴스룸의 기사 컨테이너만 허용한다. 연관 기사·푸터는 포함하지 않는다.
+                if len(newsroom) != 1:
+                    raise ValueError('article_body_unavailable')
+                contents = newsroom[0].find_all('div', class_='single_contents', recursive=False)
+                headers = newsroom[0].find_all('div', class_='single_top_box', recursive=False)
+                if len(contents) != 1 or len(headers) != 1:
+                    raise ValueError('article_body_unavailable')
+                body, newsroom_header = contents[0], headers[0]
+            else:
+                body = (soup.find(class_='article-content') or soup.find(class_='article_content')
+                        or soup.find(class_='entry-content') or soup.find('article'))
         if body is None:
             raise ValueError('article_body_unavailable')
         for tag in body.find_all(['script', 'style', 'nav', 'footer', 'aside']):
@@ -262,14 +358,24 @@ class LiveEvidenceCollector:
             raise ValueError('article_company_or_body_unverified')
         title = _plain(item['relevant_facts'][0]) if item['relevant_facts'] else ''
         title_core = re.sub(r'^\([^)]*\)\s*삼성전자\s*[-:]\s*', '', title)
-        titles = [node.get_text(' ', strip=True) for node in soup.find_all(['h1', 'title'])]
+        if newsroom_header is not None:
+            title_nodes = newsroom_header.select('.single_top_title_box > h1.single-title')
+            if len(title_nodes) != 1:
+                raise ValueError('article_title_unverified')
+        else:
+            title_nodes = soup.find_all(['h1', 'title'])
+        titles = [node.get_text(' ', strip=True) for node in title_nodes]
         normalized = lambda value: re.sub(r'\s+', '', value)
+        title_candidates = titles if newsroom_header is not None else titles + [text]
         if not title_core or not any(normalized(title_core) in normalized(t)
-                                    for t in titles + [text]):
+                                    for t in title_candidates):
             raise ValueError('article_title_unverified')
         published = item['published_at'].astimezone(KST)
+        publication_details = {}
         metadata = soup.find('meta', attrs={'property': 'article:published_time'})
-        if metadata and metadata.get('content'):
+        if newsroom_header is not None:
+            date_method, publication_details = _newsroom_publication(soup, newsroom_header, item, source)
+        elif metadata and metadata.get('content'):
             doc_time = _aware(metadata['content'])
             if doc_time != item['published_at']:
                 raise ValueError('article_publication_time_mismatch')
@@ -301,7 +407,7 @@ class LiveEvidenceCollector:
             'document_url': item['source_reference'], 'published_at': item['published_at'].isoformat(),
             'timestamp_basis': date_method, 'raw_sha256': hashlib.sha256(raw).hexdigest(),
             'extracted_sha256': hashlib.sha256(extracted).hexdigest(),
-            'company': ASSET_ID, 'title': title}
+            'company': ASSET_ID, 'title': title, **publication_details}
         verification_id = self.log.write('live_document_verification', verification,
             record_id='verification_' + digest(verification))
         # Only the checked article text is certified. The original full page
@@ -347,6 +453,7 @@ class LiveEvidenceCollector:
                         'underlying_document_not_html', 'disclosure_body_unavailable',
                         'article_body_unavailable', 'article_company_or_body_unverified',
                         'article_title_unverified', 'article_publication_time_mismatch',
+                        'article_publication_time_unverified',
                         'article_publication_date_unverified', 'underlying_document_collection_failed'}
                     result['reason'] = reason if reason in allowed else 'source_collection_failed'
                 polls.append(result)

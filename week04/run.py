@@ -13,9 +13,10 @@ BASE = Path(__file__).resolve().parent
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description="Claude 승인 기반 스프레드 매매. 기본은 실제 시세·가상 주문입니다.")
     parser.add_argument("--demo-orders", action="store_true", help="승인 후 NH 국내 모의계좌에 주문")
-    parser.add_argument("--duration", type=float, default=1800, help="실행 시간(초), 기본 1800")
+    parser.add_argument("--duration", type=float, default=23400, help="실행 시간(초), 기본 23400(6시간 30분)")
     parser.add_argument("--config", default=str(BASE/"Opportunity Engine"/"config.local.json"))
     parser.add_argument("--env-file", default=str(BASE/".env"))
+    parser.add_argument("--use-app-token", action="store_true", help="앱에 저장된 국내 모의 토큰을 시세·계좌 조회·주문에 공유")
     parser.add_argument("--llm-evidence", help="선택: 자동 수집 대신 외부 수집기의 증거 JSON 사용")
     parser.add_argument("--llm-risk-config", help="선택: 기존 퀀트 조건 대신 명시한 추가 위험 정책 사용")
     parser.add_argument("--output")
@@ -29,6 +30,8 @@ def pipeline_arguments(args):
               "--warmup", "--duration", str(args.duration)]
     if args.demo_orders:
         values.append("--demo-orders")
+    if getattr(args, "use_app_token", False):
+        values.append("--use-app-token")
     for key in ("llm_evidence", "llm_risk_config", "output"):
         if getattr(args, key):
             values.extend(["--"+key.replace("_", "-"), getattr(args, key)])

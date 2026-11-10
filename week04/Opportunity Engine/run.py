@@ -229,7 +229,8 @@ def execute_live(args):
             bridge.poll(at)
     def on_disconnect(at, reason):
         safe_reason = _disconnect_reason(reason)
-        details = safe_disconnect_details(getattr(client, "disconnect_details", {}))
+        details = ({"reason": "stream_stopped"} if safe_reason == "stream_stopped" else
+                   safe_disconnect_details(getattr(client, "disconnect_details", {})))
         details["reason"] = safe_reason
         recorder.emit("ws_messages", {"received_at": at.isoformat(), "event": "disconnect", **details})
         stream.reset(at, safe_reason)
@@ -345,6 +346,8 @@ def history_range_summary(report):
         "checked_weekdays": report.get("checked_weekdays", 0),
         "weekdays_with_both_legs": report.get("weekdays_with_both_legs", 0),
         "requests": report.get("requests", 0),
+        "chart_requests": report.get("chart_requests", report.get("requests", 0)),
+        "auth_control": report.get("auth_control", {"status": "not_checked"}),
         "common_bars": report.get("common_bars", 0),
         "return_samples": report.get("return_samples", 0),
         "first_label": report.get("first_label"),
@@ -625,9 +628,10 @@ def main(argv=None):
     pipeline.add_argument("--mock-decision", choices=("ENTER", "REJECT", "WAIT"), default="ENTER")
     pipeline.add_argument("--demo-orders", action="store_true")
     pipeline.add_argument("--env-file")
+    pipeline.add_argument("--use-app-token", action="store_true", help="앱의 국내 모의 토큰을 베타·분봉·웹소켓·계좌에 공유. 자동 발급 없음")
     pipeline.add_argument("--llm-evidence")
     pipeline.add_argument("--llm-risk-config")
-    pipeline.add_argument("--duration", type=float, default=1800)
+    pipeline.add_argument("--duration", type=float, default=23400)
     pipeline.add_argument("--warmup", action="store_true")
     pipeline.add_argument("--history-reference")
     pipeline.add_argument("--output")
@@ -635,11 +639,21 @@ def main(argv=None):
     demo.add_argument("--output", help="새 결과 폴더 경로. 기존 폴더는 덮어쓰지 않음")
     execution_demo = sub.add_parser("execution-demo", help="외부 접속 없는 합성 주문·체결·청산 리허설")
     execution_demo.add_argument("--output", help="새 결과 폴더 경로")
+    watch = sub.add_parser("watch", help="현재 실행의 매매 관련 로그만 표시. API·LLM·주문 호출 없음")
+    watch.add_argument("--input", help="감시할 events.jsonl. 생략하면 가장 최근 NH 모의 통합 실행")
+    watch.add_argument("--once", action="store_true", help="현재 기록만 표시하고 종료")
     account_check = sub.add_parser("check-account", help="국내 모의 잔고·미체결·주문가능수량·예수금 조회. 주문 없음")
     account_check.add_argument("--config", required=True)
     account_check.add_argument("--env-file", help="기본값 week04/.env")
+    account_check.add_argument("--use-app-token", action="store_true", help="앱에 저장된 국내 모의 토큰으로 검사. 토큰 재발급·파일 변경 없음")
     account_check.add_argument("--timeout", type=float, default=10)
     account_check.add_argument("--output")
+    stream_check = sub.add_parser("check-stream", help="웹소켓 접속·초기화·구독·실제 시세 수신만 검사. LLM·주문 없음")
+    stream_check.add_argument("--config", required=True)
+    stream_check.add_argument("--env-file", help="기본값 week04/.env")
+    stream_check.add_argument("--use-app-token", action="store_true")
+    stream_check.add_argument("--duration", type=float, default=10, help="검사 시간(초), 기본 10, 최대 30")
+    stream_check.add_argument("--output")
     trade = sub.add_parser("trade-demo", help="LLM 없이 국내 모의계좌에서 최대 한 페어 진입·청산")
     trade.add_argument("--config", required=True)
     trade.add_argument("--env-file", help="기본값 week04/.env")
@@ -714,11 +728,16 @@ def main(argv=None):
     if args.command in ("live", "trade-demo", "run") and getattr(args, "history_reference", None) and not args.warmup:
         parser.error("--history-reference는 --warmup과 함께 사용합니다.")
     try:
+        if args.command == "watch":
+            from opportunity.watch import watch_events
+            return watch_events(BASE, input_path=args.input, follow=not args.once)
         from opportunity.execution_commands import check_account, execution_demo as rehearse, trade_demo
         from opportunity.pipeline_commands import run_pipeline
+        from opportunity.stream_diagnostics import check_stream
         handler = {"demo": execute_demo, "replay": execute_replay,
                    "run": lambda a: run_pipeline(a, BASE),
                    "check-account": lambda a: check_account(a, BASE),
+                   "check-stream": lambda a: check_stream(a, BASE),
                    "execution-demo": lambda a: rehearse(a, BASE),
                    "trade-demo": lambda a: trade_demo(a, BASE),
                    "ws-replay": execute_ws_replay, "live": execute_live,
@@ -733,7 +752,7 @@ def main(argv=None):
         print(f"실행 실패: {exc}", file=sys.stderr)
         return 2
     print(json.dumps({"output": str(directory.resolve()), **summary}, ensure_ascii=False, allow_nan=False, indent=2))
-    if args.command in ("check-account", "execution-demo", "run"):
+    if args.command in ("check-account", "check-stream", "execution-demo", "run"):
         return 0 if summary.get("success") else 1
     if args.command == "trade-demo":
         return 1 if summary.get("error") or summary.get("recovery_required") else 0

@@ -8,6 +8,7 @@ from .market_context import MarketCardBuilder
 from .schemas import ReversionAssessment
 from .decision_policy import decide
 from .output_schema import bind_evidence_ids
+from .response_normalization import normalize_response
 from .risk import CashSpreadRiskPolicy, cash_spread_guard
 
 SYSTEM = '''Critically assess this intraday beta-adjusted spread mean-reversion candidate.
@@ -90,9 +91,14 @@ class MarketGroundedValidator:
                     'evidence_packet': wire(packet), 'envelope': {'candidate_id': c['candidate_id'],
                     'as_of': card.as_of.isoformat(), 'model_version': self.provider.model_version, 'prompt_version': PROMPT_VERSION}}
                 raw = self.log.call(self.provider, 'reversion_validator', SYSTEM, payload,
-                    bind_evidence_ids(ReversionAssessment, [d.evidence_id for d in packet.documents]),
+                    bind_evidence_ids(ReversionAssessment, [d.evidence_id for d in packet.documents], as_of=card.as_of),
                     timeout=budget(), prompt_version=PROMPT_VERSION)
                 assessment = ReversionAssessment.model_validate(raw)
+                normalized, changes = normalize_response(assessment.model_dump(mode='json'), packet,
+                                                         stage='reversion_validator')
+                if changes:
+                    self.log.write('response_normalization', {'stage': 'reversion_validator', 'changes': changes})
+                assessment = ReversionAssessment.model_validate(normalized)
             budget()
             decision = decide(c, card, packet, assessment, model_version=self.provider.model_version)
             result.update(status='EVALUATED', decision=wire(decision), event_memo=wire(memo) if memo else None,

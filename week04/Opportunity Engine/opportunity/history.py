@@ -14,7 +14,7 @@ import re
 import time
 from urllib import request
 
-from .diagnostics import DiagnosticFailure, JSON_LIMIT, ReadOnlyHTTP, _json_object
+from .diagnostics import DiagnosticFailure, JSON_LIMIT, MINI_PATH, ReadOnlyHTTP, _json_object
 from .models import KST, EngineConfig, MarketLeg, PairSnapshot, parse_time
 from .nh_websocket import DEMO_HTTP
 
@@ -46,6 +46,32 @@ class HistoryHTTP(ReadOnlyHTTP):
         self._clock = clock or time.monotonic
         self._sleep = sleep or time.sleep
         self._last_request_started = None
+        self.last_request_auth = None
+
+    def _read(self, req, limit):
+        # 클라이언트 요청 객체만 확인하며 토큰 값이나 서버 수신 여부는 기록하지 않는다.
+        authorization = req.get_header("Authorization")
+        self.last_request_auth = {
+            "scope": "client_request_before_open",
+            "authorization_header_present": isinstance(authorization, str),
+            "bearer_token_present": (isinstance(authorization, str)
+                                     and authorization.startswith("Bearer ")
+                                     and bool(authorization[7:].strip())),
+        }
+        return super()._read(req, limit)
+
+    def _pace(self):
+        current = self._clock()
+        if self._last_request_started is not None:
+            delay = MIN_HISTORY_INTERVAL_SECONDS - (current - self._last_request_started)
+            if delay > 0:
+                self._sleep(delay)
+        self._last_request_started = self._clock()
+
+    def fetch_auth_control(self, token):
+        """분봉 인증 오류 진단용으로 동일 토큰의 현재가 경로를 한 번 비교한다."""
+        self._pace()
+        return self.market(MINI_PATH, {"prd": "05"}, token)
 
     def fetch_chart(self, body, token):
         if not isinstance(body, dict) or set(body) != REQUEST_KEYS:
@@ -69,12 +95,7 @@ class HistoryHTTP(ReadOnlyHTTP):
                               headers=headers, method="POST")
         # 초기 과거 자료 조회끼리도 서버 호출 한도에 여유를 둔다.
         # 실시간 시세 폴링이나 재시도 루프는 아니다.
-        current = self._clock()
-        if self._last_request_started is not None:
-            delay = MIN_HISTORY_INTERVAL_SECONDS - (current - self._last_request_started)
-            if delay > 0:
-                self._sleep(delay)
-        self._last_request_started = self._clock()
+        self._pace()
         return _json_object(self._read(req, JSON_LIMIT))
 
 

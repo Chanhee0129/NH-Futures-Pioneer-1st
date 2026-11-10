@@ -41,14 +41,31 @@ def _write(path, value):
 def check_account(args, base):
     from .demo_broker import DemoPairBroker
     config = EngineConfig.from_dict(read_json(args.config))
+    app_authentication = None
+    if getattr(args, 'use_app_token', False):
+        from .app_token import load_app_token
+        from .environment import load_live_environment
+        credentials = load_live_environment(Path(base).parent / '.env', env_file=args.env_file)
+        token, app_authentication = load_app_token(credentials)
+        # 파일이나 프로세스 환경을 변경하지 않고 이 검사 인스턴스에만 적용한다.
+        credentials = {**credentials, 'NH_ACCESS_TOKEN': token}
+        broker = DemoPairBroker(credentials=credentials, timeout=args.timeout, orders_enabled=False)
+    else:
+        broker = DemoPairBroker(env_file=args.env_file, timeout=args.timeout, orders_enabled=False)
     directory = _directory(base, args.output, 'domestic_demo_account_check')
-    broker = DemoPairBroker(env_file=args.env_file, timeout=args.timeout, orders_enabled=False)
     try:
         report = broker.account_preflight([{'symbol': config.stock.symbol}, {'symbol': config.index.symbol}])
         report['success'] = bool(report.get('authentication_succeeded') and report.get('account_queries_succeeded'))
     except Exception as exc:
+        broker.probe_failed_authorization()
         report = {'success': False, **broker.failure_report(exc),
                   'notice': '계좌 연결 검사를 완료하지 못했습니다. 인증값과 응답 원문은 저장하지 않습니다.'}
+    if app_authentication is not None:
+        report['authentication'] = app_authentication
+    else:
+        metadata = getattr(broker.provider, 'authentication_metadata', None)
+        if isinstance(metadata, dict):
+            report['authentication'] = metadata
     report.update(mode='domestic_demo_account_check', llm_calls=0,
                   fee_sources=[config.stock.fee_source, config.index.fee_source],
                   estimated_fees_not_account_verified=True)

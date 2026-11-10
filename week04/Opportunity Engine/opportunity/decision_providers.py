@@ -17,8 +17,31 @@ from uuid import uuid4
 from .models import KST, parse_time
 
 
+PROVIDER_FAILURE_REASONS = frozenset({
+    "decision_provider_failed", "llm_review_validation_failed", "llm_review_expired",
+    "llm_quant_recheck_failed", "llm_review_unavailable",
+})
+
+
 class DecisionProviderError(RuntimeError):
-    """상위 실행기가 거래를 차단할 수 있는 비밀정보 없는 제공자 오류."""
+    """기존 오류 문구와 별도로 공개 가능한 고정 분류만 전달한다."""
+
+    def __init__(self, message="", *, failure_reason="decision_provider_failed"):
+        super().__init__(message)
+        self.failure_reason = (failure_reason if isinstance(failure_reason, str)
+                               and failure_reason in PROVIDER_FAILURE_REASONS else "decision_provider_failed")
+
+
+def public_failure_reason(exc):
+    """임의 예외·메시지·조작된 속성이 판단 작업자 로그로 전달되지 않게 한다."""
+    if isinstance(exc, DecisionProviderError):
+        try:
+            reason = exc.failure_reason
+        except Exception:
+            reason = None
+        if isinstance(reason, str) and reason in PROVIDER_FAILURE_REASONS:
+            return reason
+    return "decision_provider_failed"
 
 
 class _CountingTransport:
@@ -241,7 +264,16 @@ class ConfiguredDecisionProvider:
             if result.get("status") != "EVALUATED":
                 status = result.get("status")
                 code = status if status in {"EXPIRED", "REJECT_QUANT", "SYSTEM_UNAVAILABLE"} else "INVALID_RESULT"
-                raise DecisionProviderError("review_not_evaluated:"+code)
+                if code == "EXPIRED":
+                    reason = "llm_review_expired"
+                elif code == "REJECT_QUANT":
+                    reason = "llm_quant_recheck_failed"
+                elif (code == "SYSTEM_UNAVAILABLE" and isinstance(result.get("error_type"), str)
+                      and result["error_type"] in {"ValueError", "ValidationError"}):
+                    reason = "llm_review_validation_failed"
+                else:
+                    reason = "llm_review_unavailable"
+                raise DecisionProviderError("review_not_evaluated:"+code, failure_reason=reason)
             if (result.get("candidate_id") != value["candidate_id"] or
                     result.get("candidate_fingerprint") != value["candidate_fingerprint"] or
                     result.get("model_version") != self.model_version):

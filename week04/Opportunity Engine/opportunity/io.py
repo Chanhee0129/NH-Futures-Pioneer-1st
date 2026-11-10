@@ -52,6 +52,7 @@ class RunRecorder:
         self.statuses = Counter()
         self.kinds = set()
         self.closed = False
+        self.event_sink = None
         self.write_json("settings_used.json", config)
 
     def write_json(self, name: str, value: dict):
@@ -70,6 +71,12 @@ class RunRecorder:
             self.statuses[str(value.get("status", "unknown"))] += 1
         if name == "observations":
             self.kinds.add(value["data_kind"])
+        if name == "events" and self.event_sink is not None:
+            # 파일 기록은 유지하고 터미널 출력 오류가 체결 관리를 중단하지 않게 한다.
+            try:
+                self.event_sink(value)
+            except Exception:
+                pass
 
     def finish(self, *, error: str | None = None, execution: dict | None = None) -> dict:
         summary = {

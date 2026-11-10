@@ -16,7 +16,9 @@ BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 
 from opportunity import pipeline_commands as pipeline
+from opportunity.app_token import AppTokenError
 from opportunity.decision_providers import MockDecisionProvider
+from opportunity.demo_broker import DemoPairBroker
 from opportunity.models import KST
 from opportunity.synthetic import demo_config, demo_snapshots
 
@@ -131,6 +133,137 @@ class PipelineCommandTests(unittest.TestCase):
         session.assert_not_called()
         self.assert_no_external_call()
 
+    def test_app_token_selection_is_shared_by_calibration_history_websocket_and_broker(self):
+        from opportunity.demo_broker import DemoPairBroker
+        from opportunity.execution import PairExecutor
+        config = self.live_config()
+        provider = MockDecisionProvider("ENTER", clock=self.clock)
+        provider.context_summary = lambda: {}
+        references, brokers = {}, []
+        fake_token = "FAKE_PIPELINE_APP_TOKEN_NEVER_REAL"
+        credentials = {"NH_ENV": "DEMO", "NH_APP_KEY": "FAKE_PIPELINE_APP_KEY",
+                       "NH_APP_SECRET": "FAKE_PIPELINE_APP_SECRET"}
+
+        class FixedDate:
+            now = staticmethod(lambda tz: PipelineCommandTests.clock())
+
+        class AppAuthentication:
+            def __init__(self, *, environ, clock):
+                self.environ = dict(environ)
+                self.clock, self.calls = clock, 0
+                references["selected_provider"] = self
+
+            def get_access_token(self, **kwargs):
+                self.calls += 1
+                return fake_token
+
+            @property
+            def authentication_metadata(self):
+                return {"source": "app_cache", "token_obtained": True,
+                        "expires_at": "2026-11-10T10:00:00+09:00"}
+
+        def calibration(config, auth, **kwargs):
+            references["calibration"] = auth
+            self.assertEqual(auth.get_access_token(), fake_token)
+            return config
+
+        def warmup(config, auth, stream, recorder, base, **kwargs):
+            references["history"] = auth
+            self.assertEqual(auth.get_access_token(), fake_token)
+
+        def broker_factory(**kwargs):
+            references["broker"] = kwargs["session_provider"]
+            self.assertTrue(kwargs["orders_enabled"])
+            broker = DemoPairBroker(**kwargs, transport=lambda *a: self.fail("계좌·주문 호출 금지"))
+            brokers.append(broker)
+            return broker
+
+        def executor_factory(*args, **kwargs):
+            kwargs["lock_path"] = self.base / "offline_execution.lock"
+            return PairExecutor(*args, **kwargs)
+
+        class OfflineWebSocket:
+            def __init__(self, symbols, *, session_provider):
+                references["websocket"] = session_provider
+                self.received_market_messages = 1
+
+            def run(self, on_message, on_disconnect, **kwargs):
+                def receive():
+                    on_disconnect(PipelineCommandTests.clock(), "stream_stopped")
+                    return {"received_market_messages": 1}
+                return receive
+
+        with patch.object(pipeline, "datetime", FixedDate), \
+                patch.object(pipeline, "_provider", return_value=provider), \
+                patch.object(pipeline, "PairExecutor", side_effect=executor_factory), \
+                patch("opportunity.environment.load_live_environment", return_value=credentials), \
+                patch("opportunity.app_token.AppTokenSessionProvider", AppAuthentication), \
+                patch("opportunity.nh_websocket.DemoSessionProvider") as automatic, \
+                patch("opportunity.runtime_calibration.prepare_daily_config", side_effect=calibration), \
+                patch("opportunity.bootstrap.warmup_live", side_effect=warmup), \
+                patch("opportunity.demo_broker.DemoPairBroker", side_effect=broker_factory), \
+                patch("opportunity.nh_websocket.NHWebSocketClient", OfflineWebSocket), \
+                patch.object(pipeline.asyncio, "run", side_effect=lambda callback: callback()):
+            directory, result = pipeline.run_pipeline(
+                self.args(mode="demo", llm_provider="configured", demo_orders=True,
+                          config=config, use_app_token=True, warmup=True), self.base)
+        self.assertTrue(result["success"], result)
+        selected = references["selected_provider"]
+        for stage in ("calibration", "history", "websocket", "broker"):
+            self.assertIs(references[stage], references["calibration"])
+            self.assertIs(references[stage].provider, selected)
+        automatic.assert_not_called()
+        self.assertEqual(selected.calls, 3)
+        self.assertEqual(result["authentication"]["source"], "app_cache")
+        self.assertEqual(result["orders_sent"], 0)
+        self.assertEqual(result["llm_calls"], 0)
+        self.assertEqual(brokers[0].requests_attempted, 0)
+        self.assertTrue(result["execution_worker_joined"])
+        self.assertTrue(result["decision_worker_joined"])
+        self.assertTrue(provider.closed)
+        saved = "\n".join(path.read_text(encoding="utf-8") for path in directory.glob("*.json*"))
+        for secret in (fake_token, credentials["NH_APP_KEY"], credentials["NH_APP_SECRET"]):
+            self.assertNotIn(secret, saved)
+        self.assert_no_external_call()
+
+    def test_invalid_app_token_stops_before_workers_without_automatic_fallback(self):
+        from opportunity.app_token import AppTokenError
+        config = self.live_config()
+        provider = MockDecisionProvider("ENTER", clock=self.clock)
+
+        class FixedDate:
+            now = staticmethod(lambda tz: PipelineCommandTests.clock())
+
+        with patch.object(pipeline, "datetime", FixedDate), \
+                patch.object(pipeline, "_provider", return_value=provider), \
+                patch("opportunity.environment.load_live_environment", return_value={"NH_ENV": "DEMO"}), \
+                patch("opportunity.app_token.AppTokenSessionProvider") as app, \
+                patch("opportunity.nh_websocket.DemoSessionProvider") as automatic, \
+                patch("opportunity.demo_broker.DemoPairBroker") as broker, \
+                patch.object(pipeline, "PipelineSession") as session:
+            app.return_value.get_access_token.side_effect = AppTokenError("앱의 국내 모의 토큰이 만료됐습니다.")
+            app.return_value.authentication_metadata = {"source": "app_cache", "token_obtained": False}
+            _, result = pipeline.run_pipeline(
+                self.args(mode="paper", config=config, use_app_token=True), self.base)
+        self.assertFalse(result["success"])
+        self.assertEqual(result["failure_stage"], "broker_configuration")
+        self.assertEqual(result["error"], "앱의 국내 모의 토큰이 만료됐습니다.")
+        self.assertEqual(result["authentication"]["source"], "app_cache")
+        self.assertEqual(result["orders_sent"], 0)
+        self.assertEqual(result["llm_calls"], 0)
+        self.assertTrue(provider.closed)
+        automatic.assert_not_called()
+        broker.assert_not_called()
+        session.assert_not_called()
+        self.assert_no_external_call()
+
+    def test_rehearsal_cannot_read_app_token(self):
+        with patch.object(pipeline, "_provider") as provider:
+            with self.assertRaises(ValueError):
+                pipeline.run_pipeline(self.args(use_app_token=True), self.base)
+        provider.assert_not_called()
+        self.assert_no_external_call()
+
     def test_websocket_failure_closes_actual_coordinators_executor_and_provider(self):
         config = self.live_config()
         provider = MockDecisionProvider("ENTER", clock=self.clock)
@@ -168,7 +301,8 @@ class PipelineCommandTests(unittest.TestCase):
         broker.assert_not_called()
         self.assert_no_external_call()
 
-    def paper_callback_run(self, *, received, disconnect_reason=None, seed_snapshot=False):
+    def paper_callback_run(self, *, received, disconnect_reason=None, seed_snapshot=False,
+                           callback=None, disconnect_details=None, stop_after_failure=False):
         """이벤트 루프 대신 콜백을 동기 호출하되 실제 종료·작업자 경로를 사용한다."""
         config = self.live_config()
         provider = MockDecisionProvider("ENTER", clock=self.clock)
@@ -187,14 +321,22 @@ class PipelineCommandTests(unittest.TestCase):
             now = staticmethod(lambda tz: PipelineCommandTests.clock())
         class CallbackWebSocket:
             def __init__(self, *args, **kwargs):
-                pass
+                self.received_market_messages = received
+                self.disconnect_details = dict(disconnect_details or {})
             def run(self, on_message, on_disconnect, **kwargs):
                 def receive():
                     calls.append("receive_started")
                     if seed_snapshot:
                         sessions[0].capture({"type": "snapshot", "snapshot": row.to_dict()})
+                    if callback is not None:
+                        callback(sessions[0], on_message, kwargs["on_idle"], calls)
                     if disconnect_reason is not None:
-                        on_disconnect(PipelineCommandTests.clock(), disconnect_reason)
+                        try:
+                            on_disconnect(PipelineCommandTests.clock(), disconnect_reason)
+                        finally:
+                            if stop_after_failure:
+                                self.disconnect_details = {"reason": "stream_stopped"}
+                                on_disconnect(PipelineCommandTests.clock(), "stream_stopped")
                         calls.append("disconnect_returned")
                     return {"received_market_messages": received}
                 return receive
@@ -246,6 +388,63 @@ class PipelineCommandTests(unittest.TestCase):
         self.assertIsNone(session.execution.latest_snapshot())
         # 단절 콜백이 예외를 전달하므로 클라이언트가 재접속 루프로 돌아가지 않는다.
         self.assertEqual(calls, ["receive_started"])
+
+    def test_fatal_stream_event_stops_the_live_loop_after_capture_returns(self):
+        for status in ("stream_reset", "invalid_stream_record"):
+            for trigger in ("message", "idle"):
+                with self.subTest(status=status, trigger=trigger):
+                    def callback(session, on_message, on_idle, calls):
+                        # reset() 내부의 emit에서 예외를 던지면 재귀 reset이 생길 수 있다.
+                        session.capture({"type": "stream", "status": status,
+                                         "reason": "invalid_stream_data"})
+                        calls.append("capture_returned")
+                        if trigger == "message":
+                            on_message({}, self.clock())
+                        else:
+                            on_idle(self.clock())
+                        calls.append("unexpected_loop_continued")
+                    result, session, _, calls = self.paper_callback_run(
+                        received=1, seed_snapshot=True, callback=callback)
+                    self.assertFalse(result["success"])
+                    self.assertIsNotNone(result["error"])
+                    self.assertEqual(result["pipeline_failure_reason"], "market_stream_invalid")
+                    self.assertTrue(result["decision_flow"]["decision_stopped"])
+                    self.assertTrue(result["execution"]["stop_requested"])
+                    self.assertIsNone(session.execution.latest_snapshot())
+                    self.assertEqual(calls, ["receive_started", "capture_returned"])
+
+    def test_websocket_failure_keeps_original_phase_and_status_after_cleanup(self):
+        for reason, phase in (("authentication_failed", "authentication"),
+                              ("session_init_failed", "session_init"),
+                              ("subscription_rejected", "subscribing")):
+            with self.subTest(reason=reason):
+                diagnostic = {"reason": reason, "phase": phase, "http_status": 401,
+                              "exception_type": "StreamConnectionError", "market_messages": 0,
+                              "close_reason": "FAKE_PRIVATE_WS_DETAIL_NEVER_REAL"}
+                result, session, _, _ = self.paper_callback_run(
+                    received=0, disconnect_reason=reason, disconnect_details=diagnostic,
+                    stop_after_failure=True)
+                self.assertFalse(result["success"])
+                self.assertEqual(result["pipeline_failure_reason"], "market_connection_lost")
+                self.assertEqual(result["websocket_disconnect"]["reason"], reason)
+                self.assertEqual(result["websocket_disconnect"]["phase"], phase)
+                self.assertEqual(result["websocket_disconnect"]["http_status"], 401)
+                self.assertIn(reason, result["error"])
+                self.assertNotIn("FAKE_PRIVATE_WS_DETAIL_NEVER_REAL", json.dumps(result))
+                self.assertEqual(session.execution.summary()["stop_reason"], "feed_disconnected")
+
+    def test_unexpected_decision_stop_cannot_leave_a_live_quote_only_loop(self):
+        def callback(session, on_message, on_idle, calls):
+            session.decisions.request_stop("unexpected_test_stop")
+            calls.append("decision_stopped")
+            on_idle(self.clock())
+            calls.append("unexpected_loop_continued")
+        result, _, _, calls = self.paper_callback_run(
+            received=1, seed_snapshot=True, callback=callback)
+        self.assertFalse(result["success"])
+        self.assertIsNotNone(result["error"])
+        self.assertEqual(result["pipeline_failure_reason"], "decision_worker_stopped")
+        self.assertEqual(calls, ["receive_started", "decision_stopped"])
 
     def test_run_command_routes_to_common_pipeline_and_returns_success(self):
         spec = importlib.util.spec_from_file_location("_approved_pipeline_cli_test", BASE / "run.py")

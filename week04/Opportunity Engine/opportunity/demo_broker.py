@@ -90,6 +90,38 @@ def _response_schema(body):
     return result
 
 
+def _request_auth(req):
+    """전송 직전 요청 객체만 관측한다. 서버 수신 여부나 인증값은 기록하지 않는다."""
+    authorization = req.get_header("Authorization")
+    parts = authorization.split() if isinstance(authorization, str) else []
+    bearer = bool(len(parts) >= 2 and parts[0].lower() == "bearer" and parts[1])
+    return {"scope": "client_request_before_open",
+            "authorization_header_present": bool(authorization),
+            "bearer_token_present": bearer,
+            "single_bearer_prefix": bool(bearer and len(parts) == 2 and parts[1].lower() != "bearer")}
+
+
+def _error_message_kind(body):
+    """서버 오류 문구는 고정 분류로만 남기며, 원문은 반환하지 않는다."""
+    if not isinstance(body, dict):
+        return "absent"
+    groups = [body]
+    if isinstance(body.get("error"), dict):
+        groups.append(body["error"])
+    messages = [group[key].lower() for group in groups for key in ("errorMessage", "message", "msg1")
+                if isinstance(group.get(key), str) and group[key]]
+    if not messages:
+        return "absent"
+    for message in messages:
+        if (("authorization" in message or "접근토큰" in message or "접근 토큰" in message)
+                and ("missing" in message or "누락" in message)):
+            return "authorization_missing"
+        if (("token" in message and "invalid" in message)
+                or ("토큰" in message and ("무효" in message or "유효하지" in message))):
+            return "invalid_token"
+    return "other"
+
+
 class BrokerError(RuntimeError):
     """예외 메시지는 고정된 오류 분류만 포함한다."""
 
@@ -162,15 +194,18 @@ class DemoPairBroker(_legacy.DemoBroker):
         self.max_order_quantity = max_order_quantity
         self.timeout = float(timeout)
         self.emit = emit or (lambda event: None)
-        self.log = _ParserLog(self.emit)
+        self.log = _ParserLog(self._emit_status)
         self.now = clock or (lambda: datetime.now(KST))
         self.sleep, self.monotonic = sleep, monotonic
         self.min_request_interval = float(min_request_interval)
         self._last_request_started = None
+        self._last_attempted_token = None
+        self.auth_control = {"status": "not_checked"}
         self._mutation_lock = threading.Lock()
         self.requests_attempted = self.orders_sent = self.cancels_sent = 0
         self.last_request = {}
         self.preflight_stages = []
+        self.token_obtained = False
         self.authentication_succeeded = False
         self.order_day = self._now().date()
 
@@ -179,6 +214,35 @@ class DemoPairBroker(_legacy.DemoBroker):
         if not isinstance(current, datetime) or current.tzinfo is None or current.utcoffset() is None:
             raise BrokerNotSent("clock_timezone_missing")
         return current.astimezone(KST)
+
+    def _emit_status(self, event):
+        """화면·큐 출력 실패가 요청 결과나 주문 확정 상태를 바꾸지 않게 한다."""
+        try:
+            self.emit(event)
+        except Exception:
+            pass
+
+    def _emit_request_failure(self, name, reason, *, request_attempted):
+        event = {"status": "broker_request_failed", "api": name, "reason": reason,
+                 "request_attempted": request_attempted,
+                 "orders_sent": self.orders_sent, "cancels_sent": self.cancels_sent}
+        status = self.last_request.get("http_status")
+        if type(status) is int and 100 <= status <= 599:
+            event["http_status"] = status
+        codes = self.last_request.get("codes")
+        if isinstance(codes, dict):
+            # 전송 실패 진단도 정해진 코드 형식만 화면 이벤트에 전달한다.
+            allowed = set(ERROR_CODE_FIELDS) | {"error." + key for key in ERROR_CODE_FIELDS}
+            event["codes"] = {key: value for key, value in codes.items()
+                              if key in allowed and isinstance(value, str)
+                              and ERROR_CODE_PATTERN.fullmatch(value) and value not in self._secrets}
+            oauth = codes.get("error")
+            if isinstance(oauth, str) and oauth in OAUTH_ERRORS and oauth not in self._secrets:
+                event["codes"]["error"] = oauth
+        category = self.last_request.get("transport_reason")
+        if category in TRANSPORT_REASONS or category == "transport_error":
+            event["transport_reason"] = category
+        self._emit_status(event)
 
     def connect(self):
         try:
@@ -189,9 +253,10 @@ class DemoPairBroker(_legacy.DemoBroker):
         except Exception as exc:
             self.last_request = {"api": "access_token"}
             self._record_transport_failure(exc)
+            self._emit_request_failure("access_token", "authentication_failed", request_attempted=False)
             raise BrokerError("authentication_failed") from None
-        self.authentication_succeeded = True
-        self.emit({"status": "broker_authenticated", "environment": "DEMO"})
+        self.token_obtained = True
+        self._emit_status({"status": "broker_token_obtained", "environment": "DEMO"})
         return self
 
     def _http(self, path, payload, authorization=None):
@@ -200,6 +265,7 @@ class DemoPairBroker(_legacy.DemoBroker):
         req = request.Request(DEMO_HTTP + path, data=json.dumps(payload, allow_nan=False).encode(),
                               headers={"Authorization": authorization, "Content-Type": "application/json",
                                        "Accept": "application/json"}, method="POST")
+        self.last_request["request_auth"] = _request_auth(req)
         opener = request.build_opener(_NoRedirect(), request.HTTPSHandler(context=ssl.create_default_context()))
         try:
             response = opener.open(req, timeout=self.timeout)
@@ -247,8 +313,10 @@ class DemoPairBroker(_legacy.DemoBroker):
         return {"error_type": type(exc).__name__,
                 "reason": str(exc) if isinstance(exc, BrokerError) and str(exc) in ERROR_REASONS else "unexpected_error",
                 "authentication_succeeded": self.authentication_succeeded,
+                "token_obtained": self.token_obtained,
                 "account_queries_succeeded": False, "failed_stage": failed,
                 "stages": self.preflight_stages, "last_request": self.last_request,
+                "auth_control": self.auth_control,
                 "requests_attempted": self.requests_attempted,
                 "orders_sent": self.orders_sent, "cancels_sent": self.cancels_sent}
 
@@ -294,6 +362,7 @@ class DemoPairBroker(_legacy.DemoBroker):
                 if not isinstance(token, str) or not token or "\r" in token or "\n" in token:
                     raise ValueError("invalid_token")
                 self._secrets.add(token)
+                self.token_obtained = True
                 if self._last_request_started is not None:
                     wait = self.min_request_interval - (self.monotonic() - self._last_request_started)
                     if wait > 0:
@@ -301,12 +370,17 @@ class DemoPairBroker(_legacy.DemoBroker):
                 if mutation:
                     self._check_mutation_clock()
                 stamp = self._now().isoformat()
-                self.emit({"status": "broker_request", "api": name, "observed_at": stamp})
+                self._emit_status({"status": "broker_request", "api": name, "observed_at": stamp})
             except BrokerNotSent:
                 raise
-            except Exception:
+            except Exception as exc:
+                self.last_request = {"api": name}
+                self._record_transport_failure(exc)
+                self._emit_request_failure(name, "request_preparation_failed", request_attempted=False)
                 raise (BrokerNotSent if mutation else BrokerError)("request_preparation_failed") from None
-            self.last_request = {"api": name, "sent_at": stamp, "received_at": None}
+            self.last_request = {"api": name, "sent_at": stamp, "received_at": None,
+                                 "same_token_as_previous_request": (
+                                     None if self._last_attempted_token is None else token == self._last_attempted_token)}
             # 인증 갱신·요청 간격 대기·로그 저장 중 바뀐 신호를 최종 확인한다.
             # 이 지점 이후에는 토큰 발급, 대기, 로그 I/O를 수행하지 않는다.
             if mutation:
@@ -322,19 +396,28 @@ class DemoPairBroker(_legacy.DemoBroker):
             self.orders_sent += int(name == "order")
             self.cancels_sent += int(name == "cancel")
             self._last_request_started = started = self.monotonic()
+            self._last_attempted_token = token
             try:
                 status, body = self.transport(PATHS[name], payload, "Bearer " + token)
                 if type(status) is not int:
                     raise ValueError("invalid_status")
                 self.last_request.update(http_status=status, codes=_safe_codes(body, self._secrets),
+                                         error_message_kind=_error_message_kind(body),
                                          response_schema=_response_schema(body), received_at=self._now().isoformat(),
                                          elapsed_ms=round((self.monotonic() - started) * 1000, 3))
-                self.emit({"status": "broker_response", "api": name, "http_status": status,
-                           "elapsed_ms": self.last_request["elapsed_ms"]})
+                self._emit_status({"status": "broker_response", "api": name, "http_status": status,
+                                   "codes": dict(self.last_request["codes"]),
+                                   "error_message_kind": self.last_request["error_message_kind"],
+                                   "request_succeeded": _legacy.succeeded(status, body),
+                                   "orders_sent": self.orders_sent, "cancels_sent": self.cancels_sent,
+                                   "elapsed_ms": self.last_request["elapsed_ms"]})
             except (Exception, KeyboardInterrupt) as exc:
                 self._record_transport_failure(exc)
+                self._emit_request_failure(name, "response_unconfirmed", request_attempted=True)
                 raise (UnknownOrderOutcome if mutation else BrokerError)("response_unconfirmed") from None
             if not _legacy.succeeded(status, body):
+                if status in (401, 403):
+                    self.authentication_succeeded = False
                 business_error = isinstance(body, dict) and any(str(body.get(k) or "").strip().strip("0") for k in ("errorCode", "msg_cd"))
                 if mutation:
                     kind = BrokerRejected if 200 <= status < 300 and business_error else UnknownOrderOutcome
@@ -342,10 +425,55 @@ class DemoPairBroker(_legacy.DemoBroker):
                 exc = BrokerError("account_response_failed")
                 exc.http_status = status
                 raise exc
+            self.authentication_succeeded = True
             return body
         finally:
             if acquired:
                 self._mutation_lock.release()
+
+    def probe_failed_authorization(self):
+        """check-account 전용: 실패한 토큰으로 잔고 첫 페이지만 한 번 대조한다."""
+        if self.auth_control["status"] != "not_checked":
+            return self.auth_control
+        failed = self.last_request
+        eligible = (not self.orders_enabled and failed.get("api") == "order-history"
+                    and failed.get("http_status") == 401
+                    and "EGW023" in failed.get("codes", {}).values()
+                    and any(row.get("stage") == "open-interest" and row.get("status") == "ok"
+                            for row in self.preflight_stages)
+                    and any(row.get("stage") == "order-history" and row.get("status") == "failed"
+                            for row in self.preflight_stages)
+                    and isinstance(self._last_attempted_token, str) and bool(self._last_attempted_token))
+        if not eligible:
+            self.auth_control = {"status": "skipped"}
+            return self.auth_control
+        # 인증 제공자를 다시 호출하지 않고 실패 요청의 토큰을 메모리 안에서만 고정한다.
+        token = self._last_attempted_token
+        control = {"status": "failed", "api": "open-interest", "same_token_as_failed_request": True}
+        self.auth_control = control
+        self.last_request = control
+        try:
+            if self._last_request_started is not None:
+                wait = self.min_request_interval - (self.monotonic() - self._last_request_started)
+                if wait > 0:
+                    self.sleep(wait)
+            control["sent_at"] = self._now().isoformat()
+            self.requests_attempted += 1
+            self._last_request_started = started = self.monotonic()
+            status, body = self.transport(PATHS["open-interest"], {"nxt_key": ""}, "Bearer " + token)
+            if type(status) is not int:
+                raise ValueError("invalid_status")
+            control.update(http_status=status, codes=_safe_codes(body, self._secrets),
+                           error_message_kind=_error_message_kind(body), response_schema=_response_schema(body),
+                           received_at=self._now().isoformat(),
+                           elapsed_ms=round((self.monotonic() - started) * 1000, 3))
+            if 200 <= status < 300 and _legacy.succeeded(status, body):
+                control["status"] = "ok"
+        except Exception as exc:
+            self._record_transport_failure(exc)
+        finally:
+            self.last_request = failed
+        return control
 
     def _rows(self, name, payload):
         rows, seen, cursor = [], set(), ""
@@ -454,6 +582,7 @@ class DemoPairBroker(_legacy.DemoBroker):
         if len(instruments) != 2 or len({row["symbol"] for row in instruments}) != 2:
             raise ValueError("서로 다른 두 상품이 필요합니다.")
         self.preflight_stages = []
+        self.token_obtained = False
         self.authentication_succeeded = False
         self.last_request = {}
         def check(stage, action, **context):
@@ -479,7 +608,9 @@ class DemoPairBroker(_legacy.DemoBroker):
         open_positions = sum(1 for row in positions if row["quantity"] > 0)
         deposit = check("deposit", self.deposit) if include_deposit else None
         return {"environment": "DEMO", "authentication_succeeded": True,
+                "token_obtained": self.token_obtained,
                 "account_queries_succeeded": True, "open_position_count": open_positions,
+                "order_history_count": len(orders),
                 "pending_order_count": pending, "orderable": capacities,
                 "account_clear": open_positions == 0 and pending == 0,
                 "deposit": deposit, "stages": self.preflight_stages,

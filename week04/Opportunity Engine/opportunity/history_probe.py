@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 import time
 
+from .daily_history import _check_auth_control, _request_auth
 from .history import (HistoryFailure, HistoryHTTP, SOURCE, _failure_details,
                       _parse_bar, _request_body, _response, _response_shape, _window)
 from .models import KST, parse_time
@@ -118,7 +119,9 @@ def probe_history(config, token, *, now, weekdays=20, http=None, clock=None,
         "as_of": as_of.isoformat(), "requested_weekdays": weekdays,
         "calendar_basis": "weekdays_excluding_today_holidays_not_checked",
         "checked_weekdays": 0, "weekdays_with_both_legs": 0,
-        "requests": 0, "max_requests": 2 * weekdays, "max_seconds": MAX_PROBE_SECONDS,
+        "requests": 0, "chart_requests": 0, "max_requests": 2 * weekdays + 1,
+        "max_chart_requests": 2 * weekdays, "max_seconds": MAX_PROBE_SECONDS,
+        "auth_control": {"status": "not_checked"},
         "common_bars": 0, "return_samples": 0, "first_label": None, "last_label": None,
         "stopped_reason": None, "time_label": "unverified", "volume_semantics": "unverified",
         "return_samples_are_provisional": True, "complete_sessions_verified": False,
@@ -143,6 +146,7 @@ def probe_history(config, token, *, now, weekdays=20, http=None, clock=None,
                 continue
             result = daily["legs"][symbol]
             report["requests"] += 1
+            report["chart_requests"] += 1
             result["request_number"] = report["requests"]
             started = monotonic()
             try:
@@ -160,7 +164,17 @@ def probe_history(config, token, *, now, weekdays=20, http=None, clock=None,
                 if consecutive_transient >= 2:
                     report["stopped_reason"] = "consecutive_transport_failures"
             finally:
+                result["request_auth"] = _request_auth(http)
                 result["elapsed_ms"] = round(max(0.0, monotonic() - started) * 1000, 3)
+            if (result.get("http_status") == 401
+                    and "EGW023" in result.get("api_error_codes", {}).values()
+                    and callable(getattr(http, "fetch_auth_control", None))):
+                # 같은 실패를 재시도하지 않는다. 같은 토큰의 다른 읽기 경로만 1회 비교한다.
+                if monotonic() - began < MAX_PROBE_SECONDS:
+                    report["requests"] += 1
+                    report["auth_control"] = _check_auth_control(http, token)
+                else:
+                    report["auth_control"] = {"status": "not_checked", "reason": "time_budget_reached"}
         if all(leg["status"] != "not_checked" for leg in daily["legs"].values()):
             report["checked_weekdays"] += 1
         positive = [{stamp for stamp, bar in records[symbol].items() if bar.volume > 0} for symbol in symbols]
