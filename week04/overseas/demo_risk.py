@@ -59,6 +59,7 @@ def book(raw, c, received):
 
 
 class SmokeRisk:
+    purpose='DEMO_API_SMOKE'
     def __init__(self,client,discovery,selection,costs,kill_path):
         self.client,self.discovery,self.selection,self.costs=client,discovery,selection,costs
         self.kill_path=Path(kill_path);self.plan=None;self.executor=None
@@ -186,7 +187,7 @@ class SmokeRisk:
 
     def authorize(self,req,closing):
         now,day=self._window(closing)
-        if self.plan is None or self.plan['purpose']!='DEMO_API_SMOKE':raise ValueError('NO_SMOKE_PLAN')
+        if self.plan is None or self.plan['purpose']!=self.purpose:raise ValueError('NO_SMOKE_PLAN')
         if req.get('cancel_id'):
             return {'approved':True,'environment':'DEMO','at':self.client.clock()}
         if not closing and (self.kill_path.exists() or now>datetime.fromisoformat(self.plan['entry_deadline'])):
@@ -226,4 +227,8 @@ class SmokeRisk:
             raise ValueError('FRESH_MARGIN_FAILED')
         if not closing and self.client.clock()>datetime.fromisoformat(self.plan['entry_deadline']):
             raise ValueError('ENTRY_TTL')
+        self.final_entry_check(req,quotes,snap)
         return {'approved':True,'environment':'DEMO','at':self.client.clock(),'limit_price':str(price)}
+
+    def final_entry_check(self,req,quotes,account):
+        """Extension point after account I/O; smoke gates above stay unchanged."""

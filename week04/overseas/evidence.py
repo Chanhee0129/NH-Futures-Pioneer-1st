@@ -74,15 +74,37 @@ class USMacroCollector:
                         if published<self.clock()-timedelta(days=30):continue
                         body,mime=self.fetch(link);text=extract_text(body,mime)
                         normalize=lambda s:' '.join(html.unescape(s).split()).casefold()
-                        if normalize(title) not in normalize(text):
-                            raise ValueError('official_title_mismatch')
                         from bs4 import BeautifulSoup
+                        speech_text=None
+                        if source=='FED_SPEECHES' and host=='www.federalreserve.gov':
+                            # The official feed prepends the speaker surname, while
+                            # the official article h3 contains only the speech title.
+                            # Verify BOTH instead of weakening generic title checks.
+                            import re
+                            from zoneinfo import ZoneInfo
+                            speaker,separator,heading=title.partition(', ')
+                            soup=BeautifulSoup(body,'html.parser')
+                            matches=[h for h in soup.find_all('h3') if normalize(h.get_text(' ',strip=True))==normalize(heading)]
+                            expected_date=published.astimezone(ZoneInfo('America/New_York')).strftime('%B %d, %Y').replace(' 0',' ')
+                            if (not separator or not re.fullmatch('[A-Za-z]+',speaker) or len(matches)!=1 or
+                                not parts.path.startswith('/newsevents/speech/'+speaker.lower()) or
+                                normalize(speaker) not in normalize(text) or normalize(expected_date) not in normalize(text)):
+                                raise ValueError('official_speech_identity_or_date_mismatch')
+                            article=soup.select_one('#article')
+                            if article is None:raise ValueError('official_speech_body_missing')
+                            speech_text=article.get_text(' ',strip=True)[:8000]
+                        elif normalize(title) not in normalize(text):
+                            raise ValueError('official_title_mismatch')
                         description=BeautifulSoup(item.findtext('description',''),'html.parser').get_text(' ',strip=True)
-                        excerpt=title+'\n'+description[:1500]
+                        excerpt=title+'\n'+(speech_text if speech_text is not None else description[:1500])
+                        # Semantic evidence versions exclude changing site scripts;
+                        # preserve the raw fetch checksum separately for audit.
+                        self.log.write('official_document_fetch',{'source':source,'source_reference':link,
+                            'collected_at':self.clock().isoformat(),'raw_hash':hashlib.sha256(ET.tostring(item)+body).hexdigest()})
                         evidence=self.builder.ingest(event_id=link,source=source,document_type='NEWS',
                             published_at=published,source_reference=link,text=excerpt,relevant_facts=[title],
-                            verified=True,verification_reference=url+';official_body_title_match;RSS_excerpt_only',
-                            asset_id=self.asset_id,raw_hash=hashlib.sha256(ET.tostring(item)+body).hexdigest())
+                            verified=True,verification_reference=url+(';official_speaker_heading_date_and_body' if speech_text is not None else ';official_body_title_match;RSS_excerpt_only'),
+                            asset_id=self.asset_id,raw_hash=hashlib.sha256(excerpt.encode()).hexdigest())
                         ids.append(evidence.evidence_id)
                     except Exception as exc:
                         quarantined+=1;status='PARTIAL'

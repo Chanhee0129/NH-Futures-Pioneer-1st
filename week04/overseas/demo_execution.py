@@ -381,7 +381,9 @@ class PairExecution:
         self.data['execution_e2e_complete']=success
         actual=getattr(self.broker,'is_simulated',True) is False
         self.data['demo_api_e2e_success']=success and actual and self.data['plan']['purpose']=='DEMO_API_SMOKE'
-        self.data['strategy_e2e_success']=success and actual and self.data['plan']['purpose']=='STRATEGY'
+        certify=getattr(self.broker,'certify_strategy_completion',None)
+        self.data['strategy_e2e_success']=bool(success and actual and pnl_ok and self.data['plan']['purpose']=='STRATEGY'
+            and callable(certify) and certify(self.data) is True)
         self.store.save()
         return self.data['reconciliation']
 

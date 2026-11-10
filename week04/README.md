@@ -1,5 +1,7 @@
 # 4주차 · 복수상품·스프레드 전략
 
+M2K/MYM 전략 연결은 [전략 E2E 운영 안내](overseas/STRATEGY_E2E.md)와 [2026-11-10 검증 결과](OVERSEAS_STRATEGY_E2E_20261110.md)를 따른다. 기존 Quant 계산과 국내 실행기는 그대로 사용한다. 분봉 시각 검증·해외 전략 연결·실제 Paper 관측을 추가했으며, 실행 가능한 호가/PIT를 포함한 OOS 표본 부족으로 **STRATEGY_E2E_SUCCESS는 NOT VERIFIED**다. 과거 DEMO API 왕복 성공과 구분한다.
+
 해외 확장은 [해외 DEMO E2E 보고서](OVERSEAS_DEMO_E2E_20261110.md)와 [별도 운영 명령](overseas/DEMO_E2E.md)을 따른다. 11/10 M2K/MYM 실제 DEMO 두 레그 스모크의 체결·청산·계좌 대사는 성공했다. 자연 Quant 신호·Claude 기반 해외 전략은 아직 미검증이며 국내 실행 명령과 분리한다.
 
 2026-11-10 2차 검증은 [후보 0건·인증·일봉 신선도 보고서](PHASE2_READINESS_20261110.md)를 따른다. 자동 발급 DEMO 계좌 조회와 합성 삼성 후보의 실제 Claude→Paper는 성공했지만, 현재 일봉은 11/06까지만 반환되어 최신 베타 준비를 차단한다. 실제 시장 후보의 NH 주문·체결·청산은 미검증이다. `diagnose-candidates`는 저장 원장만 분석하며, `llm-paper-rehearsal`은 NH 통신 없이 합성 후보를 가상 체결까지 검사한다.
