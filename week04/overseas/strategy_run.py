@@ -28,6 +28,7 @@ from .provider import OverseasDecisionProvider
 from .strategy_events import StrategyEvents
 from .strategy_execution import StrategyExecutionController
 from .stream import DemoStream
+from .readiness import readiness
 from opportunity.engine import OpportunityEngine
 from opportunity.decision_runtime import DecisionCoordinator
 from week04.llm_decision.decision_logger import DecisionLogger
@@ -66,6 +67,7 @@ async def run(args):
         state_dir.mkdir(parents=True,exist_ok=True)
         try:
             pre=await asyncio.to_thread(account_snapshot,execution_client)
+            pre_at=clock()
             if positions(pre['positions']) or pre['pending']:raise ValueError('ACCOUNT_NOT_FLAT')
             try:require_qualification(report,config,clock());qualification_status='PASS'
             except ValueError as exc:counts[str(exc)]+=1
@@ -73,7 +75,7 @@ async def run(args):
             await asyncio.to_thread(collector.poll_once);collector.start()
             if args.llm_env:
                 provider=OverseasDecisionProvider(config,evidence_path=out/'evidence.latest.json',collector=collector,
-                    audit_dir=out/'llm_audit',env_file=args.llm_env,clock=clock)
+                    audit_dir=out/'llm_audit',env_file=args.llm_env,clock=clock,model_override=getattr(args,'llm_model',None))
             stream=DemoStream(client,[c['code'] for c in contracts.values()],lambda e:rec.emit('stream',e))
             if provider:
                 execution=StrategyExecutionController(config,engine,provider,collector,report,discovery,execution_client,
@@ -144,6 +146,11 @@ async def run(args):
                                 rec.emit('events',result);counts[result['reason']]+=1
                                 if 'metrics' in result:
                                     zs.append(result['metrics']['z_score']);beta=result['metrics']['beta']
+                                    rec.emit('readiness',{'at':now.isoformat(),'signal_z':result['metrics']['z_score'],
+                                        'signal_in_band':config.entry_z<=abs(result['metrics']['z_score'])<config.stop_z,
+                                        **readiness(config,report,now,snapshot=collector.select_snapshot(now),
+                                            flat=True if (now-pre_at).total_seconds()<=120 and not (execution and execution.busy) else None,
+                                            quote_problem=engine._quote_problem(row,now))})
                                 if result['status']=='candidate':
                                     c=result['candidate'];cids.append(c['candidate_id']);rec.emit('candidates',c)
                                     snap=collector.select_snapshot(stamp(c['created_at']))
@@ -199,7 +206,7 @@ async def run(args):
             summary={'run_id':run_id,'mode':'NH_DEMO_STRATEGY' if args.demo_strategy_orders else 'PAPER_STRATEGY',
                 'clock_status':clock_evidence['status'],'qualification':qualification_status,'error':error,
                 'beta':beta,'z_min':min(zs) if zs else None,'z_max':max(zs) if zs else None,'z_last':zs[-1] if zs else None,
-                'z_observations':len(zs),'entry_band_observations':sum(2<=abs(z)<3.5 for z in zs),
+                'z_observations':len(zs),'entry_band_observations':sum(config.entry_z<=abs(z)<config.stop_z for z in zs),
                 'natural_candidates':len(cids),'candidate_ids':cids,'gates':dict(counts),
                 'evidence':result_evidence,'decisions':coordinator.summary() if coordinator else {'llm_calls':0},
                 'llm_usage':provider.usage_summary() if provider else None,'executions':executions,
@@ -215,6 +222,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--discovery',required=True);p.add_argument('--bar-clock',required=True);p.add_argument('--qualification',required=True)
     p.add_argument('--llm-env');p.add_argument('--out',default='week04/data/overseas_validation');p.add_argument('--duration',type=int,default=300)
+    p.add_argument('--llm-model',choices=['claude-sonnet-5-5'],help='Explicit in-memory override; credential file is unchanged')
     p.add_argument('--demo-strategy-orders',action='store_true')
     args=p.parse_args()
     if args.demo_strategy_orders and not args.llm_env:p.error('DEMO strategy requires the approved actual Claude configuration')

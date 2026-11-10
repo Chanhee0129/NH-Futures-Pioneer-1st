@@ -37,12 +37,19 @@ class IndexScopedTransport:
 
 
 class OverseasDecisionProvider(ConfiguredDecisionProvider):
-    def __init__(self, config, *, evidence_path, collector=None, **kwargs):
+    def __init__(self, config, *, evidence_path, collector=None, model_override=None, **kwargs):
         self.us_collector=collector
         self.approval_contexts={}
         self.asset_id='US_RUSSELL_DOW_SPREAD' if config.stock.symbol.startswith('M2K') else 'US_INDEX_SPREAD'
         if evidence_path is None:raise ValueError('US_evidence_required')
         super().__init__(config,evidence_path=evidence_path,**kwargs)
+        if model_override is not None:
+            if model_override!='claude-sonnet-5-5' or self.transport.name!='anthropic':
+                self.close();raise ValueError('OVERSEAS_MODEL_OVERRIDE_NOT_ALLOWED')
+            # Explicit session setting; do not rewrite/copy the user's key file.
+            from week04.llm_decision.providers import ConfiguredProvider
+            self.settings={**self.settings,'ANTHROPIC_MODEL':model_override}
+            self.transport=ConfiguredProvider(self.log,config=self.settings)
         scope=US_SCOPE
         if self.asset_id=='US_RUSSELL_DOW_SPREAD':
             scope=scope.replace('Nasdaq-100 (MNQ) relative to S&P 500 (MES)',

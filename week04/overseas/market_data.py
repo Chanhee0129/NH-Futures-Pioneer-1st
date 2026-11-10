@@ -144,13 +144,15 @@ def snapshot(pair,observed,books=None,*,kind='recorded_market'):
          **((books or {}).get(r['symbol']) or {})) for r in pair))
 
 
-def download_history(client,contracts,destination,days=14):
+def download_history(client,contracts,destination,days=14,max_pages=100):
+    if type(days) is not int or not 1<=days<=120 or type(max_pages) is not int or not 1<=max_pages<=400:
+        raise ValueError('HISTORY_BOUNDS')
     destination=Path(destination);destination.mkdir(parents=True,exist_ok=False)
     now=client.clock().astimezone(KST);summary={}
     for root,c in contracts.items():
         cursor='99999999';seen=set();total=0
         with (destination/(root+'.jsonl')).open('x',encoding='utf-8') as f:
-            for page in range(100):
+            for page in range(max_pages):
                 body=client.read('chart-minute',{'exch_cd':c['ExchName'],'sym':c['code'],
                     'inq_strt_dt':(now-timedelta(days=days)).strftime('%Y%m%d'),'inq_ed_dt':now.strftime('%Y%m%d'),
                     'strt_tm':'000000','ed_tm':'235959','req_qty':'300','dcnt':'1','cidx_yn':'0','nxt_key':cursor})
@@ -171,9 +173,11 @@ if __name__=='__main__':
     from .api import ReadClient
     from .catalog import fetch_catalog
     p=argparse.ArgumentParser();p.add_argument('command',choices=['calibrate','history']);p.add_argument('--out',required=True)
-    p.add_argument('--capture');a=p.parse_args();catalog,_=fetch_catalog();contracts={r:catalog[r] for r in ('M2K','MYM')}
+    p.add_argument('--capture');p.add_argument('--days',type=int,default=14)
+    p.add_argument('--max-pages',type=int,default=100)
+    a=p.parse_args();catalog,_=fetch_catalog();contracts={r:catalog[r] for r in ('M2K','MYM')}
     if a.command=='history':
-        client=ReadClient();client.connect();result=download_history(client,contracts,a.out)
+        client=ReadClient();client.connect();result=download_history(client,contracts,a.out,days=a.days,max_pages=a.max_pages)
     else:
         records=[json.loads(line) for line in Path(a.capture).read_text(encoding='utf-8').splitlines()]
         result=verify_clock(records,contracts,datetime.now(timezone.utc))

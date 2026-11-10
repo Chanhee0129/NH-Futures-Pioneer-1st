@@ -1,0 +1,63 @@
+{
+  "base_commit": "2c873adf234460d2ae73ab93f0c4609ec475109c",
+  "branch": "feat/week04-m2k-mym-recalibration",
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "statsmodels": "0.14.6",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "pydantic": "2.14.3"
+  },
+  "inputs": {
+    "M2K_history": {
+      "sha256": "183ac8de29aa2a495016eb762b5a8cff94c0ff7a829af817eecc850f911bf459",
+      "bytes": 21369407
+    },
+    "MYM_history": {
+      "sha256": "2828335d4c149e2d0c8ec6da67374a412861e8dd5f4b752d20e83bf6b6427ac7",
+      "bytes": 22301727
+    },
+    "discovery": {
+      "sha256": "77edec84933014b276ea1e85ed31ce91e0a96ae145414b03714f31a98ffe1b68",
+      "bytes": 54265
+    },
+    "clock_evidence": {
+      "sha256": "f79b40800f19b4139abe76408a9f5c5730c951d4e7b9548833195a049322f52a",
+      "bytes": 2743
+    },
+    "research_report": {
+      "sha256": "456627b1c4ba857b77f8caa6adeba4bffbd133fb5a10d5c58af0d377f9b489c4",
+      "bytes": 1567218
+    },
+    "price_episodes": {
+      "sha256": "c524fa31e54c82ab71fd5f5019fce6183c5af0e41fab8e36e8468826794d909e",
+      "bytes": 947857
+    },
+    "live_summary": {
+      "sha256": "9eb2716111f34b6ba14d98cead0fe5a0f4d5e84dd8c5ca2d6f862cb4daa8cee7",
+      "bytes": 28143
+    },
+    "live_observations": {
+      "sha256": "b4aa4f808dcfc57fb2c6810bcd8941b895570b7ecd0f1ca127cff1c5edecd1a7",
+      "bytes": 117510
+    },
+    "account_final": {
+      "sha256": "203cbae824ba30057c946b935127f8346f77347c0c22c8752304af8300e65651",
+      "bytes": 257
+    },
+    "research_source": {
+      "sha256": "b67b611962437dc84dd0da20368f8807e0e54605b4f55340a76875d66fac9c78",
+      "bytes": 19644
+    }
+  },
+  "clock": {
+    "status": "VERIFIED_START_KST",
+    "verified_at": "2026-11-10T10:40:10.301424+00:00"
+  },
+  "raw_data_committed": false,
+  "credentials_committed": false,
+  "research_is_execution_permit": false
+}

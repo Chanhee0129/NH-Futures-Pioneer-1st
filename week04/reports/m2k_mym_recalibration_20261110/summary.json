@@ -1,0 +1,2536 @@
+{
+  "mode": "RECALIBRATION_PRICE_RESEARCH_NO_ORDERS",
+  "created_at": "2026-11-10T14:34:33.918359+00:00",
+  "pair": [
+    "M2KZ26",
+    "MYMZ26"
+  ],
+  "data_first": "2026-07-13T07:05:00+09:00",
+  "data_last": "2026-11-10T23:06:00+09:00",
+  "aligned_bars": 58284,
+  "exchange_sessions": 87,
+  "selection_cutoff": "2026-11-10T14:06:00+00:00",
+  "completed_sessions_for_selection": [
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09"
+  ],
+  "excluded_ongoing_sessions": [
+    "2026-11-10"
+  ],
+  "grid_size": 216,
+  "baseline_id": "b60-l60-e2-t0.5-s3.5",
+  "initialization": "native per KST operating day; first available >=08:15 seeded only with earlier same-day bars; late live restart differs",
+  "assumptions": {
+    "fees": "2 USD per contract per side, sensitivity only for history; 2 M2K + 1 MYM => 12 USD",
+    "spreads_and_slippage_ticks": {
+      "fee_only": [
+        0,
+        0
+      ],
+      "base": [
+        1,
+        1
+      ],
+      "stress": [
+        2,
+        2
+      ],
+      "wide": [
+        4,
+        2
+      ]
+    },
+    "fx_krw_per_usd_scenario": 1355.7,
+    "historical_execution_quotes": false,
+    "historical_pit": false,
+    "barrier_basis": "minute closes; intraminute first-touch and fills UNKNOWN",
+    "drawdown_basis": "closed trade equity and observed-minute adverse excursion; censored gaps excluded from dollar estimates"
+  },
+  "walk_forward": {
+    "status": "PRICE_SCENARIO_RESEARCH_ONLY",
+    "folds": [
+      {
+        "train_end": "2026-07-24",
+        "validation_start": "2026-07-27",
+        "validation_end": "2026-07-31",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-07-31",
+        "validation_start": "2026-08-03",
+        "validation_end": "2026-08-07",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-08-07",
+        "validation_start": "2026-08-10",
+        "validation_end": "2026-08-14",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-08-14",
+        "validation_start": "2026-08-17",
+        "validation_end": "2026-08-21",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-08-21",
+        "validation_start": "2026-08-24",
+        "validation_end": "2026-08-28",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-08-28",
+        "validation_start": "2026-08-31",
+        "validation_end": "2026-09-04",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-09-04",
+        "validation_start": "2026-09-07",
+        "validation_end": "2026-09-11",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-09-11",
+        "validation_start": "2026-09-14",
+        "validation_end": "2026-09-18",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-09-18",
+        "validation_start": "2026-09-21",
+        "validation_end": "2026-09-25",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-09-25",
+        "validation_start": "2026-09-28",
+        "validation_end": "2026-10-02",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-10-02",
+        "validation_start": "2026-10-05",
+        "validation_end": "2026-10-09",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-10-09",
+        "validation_start": "2026-10-12",
+        "validation_end": "2026-10-16",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 1,
+          "completed": 1,
+          "censored": 0,
+          "outcomes": {
+            "STOP_CLOSE": 1
+          },
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": 1320.0,
+          "max_adverse_gross_usd": -3.0,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": -15.0,
+              "mean_usd": -15.0,
+              "worst_trade_usd": -15.0,
+              "closed_trade_drawdown_usd": 15.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": -19.5,
+              "mean_usd": -19.5,
+              "worst_trade_usd": -19.5,
+              "closed_trade_drawdown_usd": 19.5,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": -24.0,
+              "mean_usd": -24.0,
+              "worst_trade_usd": -24.0,
+              "closed_trade_drawdown_usd": 24.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": -27.0,
+              "mean_usd": -27.0,
+              "worst_trade_usd": -27.0,
+              "closed_trade_drawdown_usd": 27.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-10-16",
+        "validation_start": "2026-10-19",
+        "validation_end": "2026-10-23",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 1,
+          "completed": 1,
+          "censored": 0,
+          "outcomes": {
+            "STOP_CLOSE": 1
+          },
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": 1320.0,
+          "max_adverse_gross_usd": -3.0,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": -15.0,
+              "mean_usd": -15.0,
+              "worst_trade_usd": -15.0,
+              "closed_trade_drawdown_usd": 15.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": -19.5,
+              "mean_usd": -19.5,
+              "worst_trade_usd": -19.5,
+              "closed_trade_drawdown_usd": 19.5,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": -24.0,
+              "mean_usd": -24.0,
+              "worst_trade_usd": -24.0,
+              "closed_trade_drawdown_usd": 24.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": -27.0,
+              "mean_usd": -27.0,
+              "worst_trade_usd": -27.0,
+              "closed_trade_drawdown_usd": 27.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 7,
+          "completed": 5,
+          "censored": 2,
+          "outcomes": {
+            "STOP_CLOSE": 3,
+            "TARGET_CLOSE": 2,
+            "CENSORED_GAP": 2
+          },
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": 876.0,
+          "max_adverse_gross_usd": -30.0,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": -22.5,
+              "mean_usd": -4.5,
+              "worst_trade_usd": -46.0,
+              "closed_trade_drawdown_usd": 46.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": -52.5,
+              "mean_usd": -10.5,
+              "worst_trade_usd": -52.0,
+              "closed_trade_drawdown_usd": 59.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": -82.5,
+              "mean_usd": -16.5,
+              "worst_trade_usd": -58.0,
+              "closed_trade_drawdown_usd": 82.5,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": -102.5,
+              "mean_usd": -20.5,
+              "worst_trade_usd": -62.0,
+              "closed_trade_drawdown_usd": 102.5,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-10-23",
+        "validation_start": "2026-10-26",
+        "validation_end": "2026-10-30",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 8,
+          "completed": 6,
+          "censored": 2,
+          "outcomes": {
+            "STOP_CLOSE": 4,
+            "TARGET_CLOSE": 2,
+            "CENSORED_GAP": 2
+          },
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": 950.0,
+          "max_adverse_gross_usd": -30.0,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": -37.5,
+              "mean_usd": -6.25,
+              "worst_trade_usd": -46.0,
+              "closed_trade_drawdown_usd": 46.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": -72.0,
+              "mean_usd": -12.0,
+              "worst_trade_usd": -52.0,
+              "closed_trade_drawdown_usd": 72.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": -106.5,
+              "mean_usd": -17.75,
+              "worst_trade_usd": -58.0,
+              "closed_trade_drawdown_usd": 106.5,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": -129.5,
+              "mean_usd": -21.583333333333332,
+              "worst_trade_usd": -62.0,
+              "closed_trade_drawdown_usd": 129.5,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      },
+      {
+        "train_end": "2026-10-30",
+        "validation_start": "2026-11-02",
+        "validation_end": "2026-11-02",
+        "selected_id": "b60-l60-e2-t0.5-s3.5",
+        "selection_train_metrics": {
+          "entries": 8,
+          "completed": 6,
+          "censored": 2,
+          "outcomes": {
+            "STOP_CLOSE": 4,
+            "TARGET_CLOSE": 2,
+            "CENSORED_GAP": 2
+          },
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": 950.0,
+          "max_adverse_gross_usd": -30.0,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": -37.5,
+              "mean_usd": -6.25,
+              "worst_trade_usd": -46.0,
+              "closed_trade_drawdown_usd": 46.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": -72.0,
+              "mean_usd": -12.0,
+              "worst_trade_usd": -52.0,
+              "closed_trade_drawdown_usd": 72.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": -106.5,
+              "mean_usd": -17.75,
+              "worst_trade_usd": -58.0,
+              "closed_trade_drawdown_usd": 106.5,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": -129.5,
+              "mean_usd": -21.583333333333332,
+              "worst_trade_usd": -62.0,
+              "closed_trade_drawdown_usd": 129.5,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        },
+        "validation": {
+          "entries": 0,
+          "completed": 0,
+          "censored": 0,
+          "outcomes": {},
+          "target_close_rate": null,
+          "stop_close_rate": null,
+          "mean_hold_seconds": null,
+          "max_adverse_gross_usd": null,
+          "scenarios": {
+            "fee_only": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "base": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "stress": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            },
+            "wide": {
+              "sum_usd": 0.0,
+              "mean_usd": null,
+              "worst_trade_usd": null,
+              "closed_trade_drawdown_usd": 0.0,
+              "mean_lower_2se_usd": null
+            }
+          },
+          "actual_cost_adjusted_pnl_usd": null,
+          "historically_executable_trades": 0
+        }
+      }
+    ],
+    "validation": {
+      "entries": 8,
+      "completed": 6,
+      "censored": 2,
+      "outcomes": {
+        "STOP_CLOSE": 4,
+        "TARGET_CLOSE": 2,
+        "CENSORED_GAP": 2
+      },
+      "target_close_rate": null,
+      "stop_close_rate": null,
+      "mean_hold_seconds": 950.0,
+      "max_adverse_gross_usd": -30.0,
+      "scenarios": {
+        "fee_only": {
+          "sum_usd": -37.5,
+          "mean_usd": -6.25,
+          "worst_trade_usd": -46.0,
+          "closed_trade_drawdown_usd": 46.0,
+          "mean_lower_2se_usd": null
+        },
+        "base": {
+          "sum_usd": -72.0,
+          "mean_usd": -12.0,
+          "worst_trade_usd": -52.0,
+          "closed_trade_drawdown_usd": 72.0,
+          "mean_lower_2se_usd": null
+        },
+        "stress": {
+          "sum_usd": -106.5,
+          "mean_usd": -17.75,
+          "worst_trade_usd": -58.0,
+          "closed_trade_drawdown_usd": 106.5,
+          "mean_lower_2se_usd": null
+        },
+        "wide": {
+          "sum_usd": -129.5,
+          "mean_usd": -21.583333333333332,
+          "worst_trade_usd": -62.0,
+          "closed_trade_drawdown_usd": 129.5,
+          "mean_lower_2se_usd": null
+        }
+      },
+      "actual_cost_adjusted_pnl_usd": null,
+      "historically_executable_trades": 0
+    },
+    "selection_frozen_before": "2026-11-03",
+    "holdout_days": [
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09"
+    ],
+    "selected_id": "b60-l60-e2-t0.5-s3.5",
+    "holdout": {
+      "entries": 0,
+      "completed": 0,
+      "censored": 0,
+      "outcomes": {},
+      "target_close_rate": null,
+      "stop_close_rate": null,
+      "mean_hold_seconds": null,
+      "max_adverse_gross_usd": null,
+      "scenarios": {
+        "fee_only": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "base": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "stress": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "wide": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        }
+      },
+      "actual_cost_adjusted_pnl_usd": null,
+      "historically_executable_trades": 0
+    },
+    "baseline_holdout": {
+      "entries": 0,
+      "completed": 0,
+      "censored": 0,
+      "outcomes": {},
+      "target_close_rate": null,
+      "stop_close_rate": null,
+      "mean_hold_seconds": null,
+      "max_adverse_gross_usd": null,
+      "scenarios": {
+        "fee_only": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "base": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "stress": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        },
+        "wide": {
+          "sum_usd": 0.0,
+          "mean_usd": null,
+          "worst_trade_usd": null,
+          "closed_trade_drawdown_usd": 0.0,
+          "mean_lower_2se_usd": null
+        }
+      },
+      "actual_cost_adjusted_pnl_usd": null,
+      "historically_executable_trades": 0
+    },
+    "live_promotion_allowed": false
+  },
+  "stationarity": {
+    "records": [
+      {
+        "session": "2026-07-13",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-14",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-07-15",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-16",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-17",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-07-20",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-21",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 1
+      },
+      {
+        "session": "2026-07-22",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-23",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-24",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-27",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-07-28",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 6
+      },
+      {
+        "session": "2026-07-29",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 5
+      },
+      {
+        "session": "2026-07-30",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-07-31",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-03",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-04",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 8
+      },
+      {
+        "session": "2026-08-05",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-06",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-07",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-10",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 1
+      },
+      {
+        "session": "2026-08-11",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 4
+      },
+      {
+        "session": "2026-08-12",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-13",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 4
+      },
+      {
+        "session": "2026-08-14",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-17",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-18",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-19",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 6
+      },
+      {
+        "session": "2026-08-20",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-21",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-24",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-25",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 3
+      },
+      {
+        "session": "2026-08-26",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-27",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-08-28",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 5
+      },
+      {
+        "session": "2026-08-31",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 4
+      },
+      {
+        "session": "2026-09-01",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 4
+      },
+      {
+        "session": "2026-09-02",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 9
+      },
+      {
+        "session": "2026-09-03",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 5
+      },
+      {
+        "session": "2026-09-04",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 5
+      },
+      {
+        "session": "2026-09-07",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 2
+      },
+      {
+        "session": "2026-09-08",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 6
+      },
+      {
+        "session": "2026-09-09",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 10
+      },
+      {
+        "session": "2026-09-10",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 17
+      },
+      {
+        "session": "2026-09-11",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 129
+      },
+      {
+        "session": "2026-09-14",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 536,
+        "beta_train_120": 1.0746512223614224,
+        "beta_last_120": 0.6581548448061885,
+        "relative_beta_shift": 0.38756423376137894,
+        "adf_p": 0.035075449243284526,
+        "kpss_p": 0.04960970402139896,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9545981069513778,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-09-15",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 654,
+        "beta_train_120": 0.7308754049275039,
+        "beta_last_120": 0.6367745333257198,
+        "relative_beta_shift": 0.1287509074287677,
+        "adf_p": 0.26549255615229467,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9833880958609791,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-09-16",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 525,
+        "beta_train_120": 0.6798580026052703,
+        "beta_last_120": 1.1018242693982196,
+        "relative_beta_shift": 0.6206682353902444,
+        "adf_p": 0.36371485341316423,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9848963814145246,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7101099519018921
+      },
+      {
+        "session": "2026-09-17",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 560,
+        "beta_train_120": 1.1762190757325792,
+        "beta_last_120": 0.8739411422155966,
+        "relative_beta_shift": 0.2569911845110284,
+        "adf_p": 0.7952456680499593,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9944350933703576,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.8874716601327911
+      },
+      {
+        "session": "2026-09-18",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 561,
+        "beta_train_120": 1.074108285948635,
+        "beta_last_120": 0.5316326703386245,
+        "relative_beta_shift": 0.5050474171986346,
+        "adf_p": 0.05581088642203755,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9712450655354132,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-09-21",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 627,
+        "beta_train_120": 0.6891769254136232,
+        "beta_last_120": 0.7735289890497573,
+        "relative_beta_shift": 0.12239536833812092,
+        "adf_p": 0.2732947518453081,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9748809743530505,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-09-22",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 638,
+        "beta_train_120": 1.2955066932622539,
+        "beta_last_120": 0.8777034422013542,
+        "relative_beta_shift": 0.3225018081603399,
+        "adf_p": 0.42435165115496404,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9954544790876597,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7564529433631967
+      },
+      {
+        "session": "2026-09-23",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 592,
+        "beta_train_120": 0.9002057307462118,
+        "beta_last_120": 0.6853639534036219,
+        "relative_beta_shift": 0.23865853104989687,
+        "adf_p": 0.30408167491380517,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9929859953224397,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6926304817481118
+      },
+      {
+        "session": "2026-09-24",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 751,
+        "beta_train_120": 1.0703512142946863,
+        "beta_last_120": 1.247515900960048,
+        "relative_beta_shift": 0.16552014357465406,
+        "adf_p": 0.36206950940823956,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9842506327821713,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7101099519018921
+      },
+      {
+        "session": "2026-09-25",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 432,
+        "beta_train_120": 0.8346061899520073,
+        "beta_last_120": 1.1110737207333918,
+        "relative_beta_shift": 0.33125506868968024,
+        "adf_p": 0.47771233990005096,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9856755546656842,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7855110279325535
+      },
+      {
+        "session": "2026-09-28",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 675,
+        "beta_train_120": 1.2218920223222656,
+        "beta_last_120": 1.0108202137278832,
+        "relative_beta_shift": 0.1727417846572319,
+        "adf_p": 0.336673052522856,
+        "kpss_p": 0.01304088244116929,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9797112064972179,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7101099519018921
+      },
+      {
+        "session": "2026-09-29",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 577,
+        "beta_train_120": 1.2306786349321919,
+        "beta_last_120": 0.8702530468385472,
+        "relative_beta_shift": 0.2928673480331472,
+        "adf_p": 0.6425221695864773,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9813532107184022,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-09-30",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 580,
+        "beta_train_120": 1.5476140404391239,
+        "beta_last_120": 1.0161745539208684,
+        "relative_beta_shift": 0.34339277922773526,
+        "adf_p": 0.8844451128668611,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9959841011114275,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.9095061768992785
+      },
+      {
+        "session": "2026-10-01",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 926,
+        "beta_train_120": 1.05935732185696,
+        "beta_last_120": 1.0319120482596622,
+        "relative_beta_shift": 0.025907475250360967,
+        "adf_p": 0.7612105821428744,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9967868038087124,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.8874716601327911
+      },
+      {
+        "session": "2026-10-02",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 581,
+        "beta_train_120": 1.523577452348026,
+        "beta_last_120": 0.8415751584922098,
+        "relative_beta_shift": 0.4476321783344617,
+        "adf_p": 0.4981289445425949,
+        "kpss_p": 0.01428315131530293,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9839737806385291,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7855110279325535
+      },
+      {
+        "session": "2026-10-05",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 545,
+        "beta_train_120": 1.2267892792983457,
+        "beta_last_120": 1.2019163209303294,
+        "relative_beta_shift": 0.020274841643743602,
+        "adf_p": 0.10814122295834144,
+        "kpss_p": 0.1,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.957065642680519,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.5542237676614998
+      },
+      {
+        "session": "2026-10-06",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 604,
+        "beta_train_120": 0.9901030484394918,
+        "beta_last_120": 0.5551552111955075,
+        "relative_beta_shift": 0.43929552376341896,
+        "adf_p": 0.40006439232971863,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9953197997457276,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7455745493417483
+      },
+      {
+        "session": "2026-10-07",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 689,
+        "beta_train_120": 0.7069630575904912,
+        "beta_last_120": 1.178524090577593,
+        "relative_beta_shift": 0.6670235847885759,
+        "adf_p": 0.6319711680851493,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9916135856724969,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-10-08",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 655,
+        "beta_train_120": 1.0207960242342156,
+        "beta_last_120": 0.7602571912959833,
+        "relative_beta_shift": 0.2552310420034053,
+        "adf_p": 0.4842955468730825,
+        "kpss_p": 0.015448477978581612,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9903462099825011,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7855110279325535
+      },
+      {
+        "session": "2026-10-09",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 505,
+        "beta_train_120": 0.7835917921080388,
+        "beta_last_120": 0.8640426964321523,
+        "relative_beta_shift": 0.1026694066149958,
+        "adf_p": 0.23499716659452385,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9766358095991553,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-10-12",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 487,
+        "beta_train_120": 0.48758370039003346,
+        "beta_last_120": 0.49720831787260683,
+        "relative_beta_shift": 0.01973941597078488,
+        "adf_p": 0.5359004310713948,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9728569514024064,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-10-13",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 604,
+        "beta_train_120": 0.19804150661056497,
+        "beta_last_120": 0.8484457962705229,
+        "relative_beta_shift": 3.284181688937225,
+        "adf_p": 0.19159176622659152,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9865803153365472,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-10-14",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 499,
+        "beta_train_120": 1.6200545240191389,
+        "beta_last_120": 1.1778829895273795,
+        "relative_beta_shift": 0.27293620550176967,
+        "adf_p": 0.8008890591442261,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9875335068938818,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.8874716601327911
+      },
+      {
+        "session": "2026-10-15",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 505,
+        "beta_train_120": 0.806680790205853,
+        "beta_last_120": 0.783196502068496,
+        "relative_beta_shift": 0.029112244176986324,
+        "adf_p": 0.1888420065868443,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9835233490999554,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-10-16",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 536,
+        "beta_train_120": 0.7958910700481299,
+        "beta_last_120": 1.1032884600801198,
+        "relative_beta_shift": 0.38623048002461036,
+        "adf_p": 0.04840433913927889,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9896207523924248,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-10-19",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 539,
+        "beta_train_120": 0.9225344210620776,
+        "beta_last_120": 1.0641281669978286,
+        "relative_beta_shift": 0.1534834285887563,
+        "adf_p": 0.04889974181750232,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9804082380027581,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-10-20",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 577,
+        "beta_train_120": 0.8686183229590936,
+        "beta_last_120": 1.0238211298730224,
+        "relative_beta_shift": 0.1786777953119898,
+        "adf_p": 0.1827739493994614,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9891881091430926,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-10-21",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 661,
+        "beta_train_120": 1.0105707338094154,
+        "beta_last_120": 1.01539099147021,
+        "relative_beta_shift": 0.00476983698372524,
+        "adf_p": 0.9095061768992785,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9976010612912913,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.9095061768992785
+      },
+      {
+        "session": "2026-10-22",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 631,
+        "beta_train_120": 0.632656846611122,
+        "beta_last_120": 1.1244977912654144,
+        "relative_beta_shift": 0.7774213577058062,
+        "adf_p": 0.01123374066173761,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9615073160714405,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-10-23",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 587,
+        "beta_train_120": 0.7990747289883386,
+        "beta_last_120": 0.8717870796273675,
+        "relative_beta_shift": 0.09099568288323368,
+        "adf_p": 0.5642496318035746,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9910429250544798,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-10-26",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 563,
+        "beta_train_120": 0.9018894248457197,
+        "beta_last_120": 0.855812956926459,
+        "relative_beta_shift": 0.0510888215893458,
+        "adf_p": 0.2059205987362232,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9882469753789931,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-10-27",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 503,
+        "beta_train_120": 0.5846445016079749,
+        "beta_last_120": 0.5690479655985766,
+        "relative_beta_shift": 0.026676956623217007,
+        "adf_p": 0.018512669007236495,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9868869346379847,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-10-28",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 515,
+        "beta_train_120": 0.7610248260815689,
+        "beta_last_120": 1.5521777924959501,
+        "relative_beta_shift": 1.0395889060386359,
+        "adf_p": 0.5981423446026423,
+        "kpss_p": 0.09055193438076377,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9657086246887383,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-10-29",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 563,
+        "beta_train_120": 0.5163797182919028,
+        "beta_last_120": 0.6173213251633799,
+        "relative_beta_shift": 0.1954794181409274,
+        "adf_p": 0.0408069256886158,
+        "kpss_p": 0.019924137445557502,
+        "kpss_table_bound": false,
+        "ar1_phi": 0.9848799726871366,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.32689233475764845
+      },
+      {
+        "session": "2026-10-30",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 628,
+        "beta_train_120": 0.7967056910019795,
+        "beta_last_120": 1.124628853063986,
+        "relative_beta_shift": 0.41159886990338035,
+        "adf_p": 0.6111409328879823,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9944531175454553,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-11-02",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 534,
+        "beta_train_120": 1.168130268860356,
+        "beta_last_120": 1.3885367694724948,
+        "relative_beta_shift": 0.18868315160360516,
+        "adf_p": 0.2650883186557885,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9849261393600046,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-11-03",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 564,
+        "beta_train_120": 1.1954378703665416,
+        "beta_last_120": 1.086407536033866,
+        "relative_beta_shift": 0.09120535415131603,
+        "adf_p": 0.2728799489314314,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9872644223043822,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.6591226368033901
+      },
+      {
+        "session": "2026-11-04",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 1006,
+        "beta_train_120": 0.8649289709981282,
+        "beta_last_120": 0.5158791139541473,
+        "relative_beta_shift": 0.4035589843188826,
+        "adf_p": 0.8881147555738214,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9988392648439961,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.9095061768992785
+      },
+      {
+        "session": "2026-11-05",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 816,
+        "beta_train_120": 0.776760136892808,
+        "beta_last_120": 1.2002378485033367,
+        "relative_beta_shift": 0.545184660614179,
+        "adf_p": 0.8898037441533031,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9989296651931885,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.9095061768992785
+      },
+      {
+        "session": "2026-11-06",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 583,
+        "beta_train_120": 1.0093319442627848,
+        "beta_last_120": 1.0404514931885864,
+        "relative_beta_shift": 0.030831828025151164,
+        "adf_p": 0.7490023649087661,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9934577040256019,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.8874716601327911
+      },
+      {
+        "session": "2026-11-09",
+        "status": "DESCRIPTIVE_HOLDOUT_DIAGNOSTIC",
+        "longest_block": 620,
+        "beta_train_120": 1.015860315159375,
+        "beta_last_120": 1.1567699212740903,
+        "relative_beta_shift": 0.138709627703695,
+        "adf_p": 0.5974205470478803,
+        "kpss_p": 0.01,
+        "kpss_table_bound": true,
+        "ar1_phi": 0.9934667061840061,
+        "half_life_minutes_descriptive": null,
+        "adf_fdr_p": 0.7982851197892596
+      },
+      {
+        "session": "2026-11-10",
+        "status": "INSUFFICIENT_CONTIGUOUS_BARS",
+        "longest_block": 183
+      }
+    ],
+    "testable_sessions": 41,
+    "joint_stationarity_sessions": 0,
+    "beta_shift_over_50pct_sessions": 7,
+    "caution": "Fixed prior 120-return beta residual, not level cointegration; descriptive tests do not prove future reversion. KPSS probabilities may be table bounds."
+  },
+  "grid_sample_diagnostics": {
+    "max_completed_closed_session_episodes": 13,
+    "settings_with_30_completed": 0
+  },
+  "decision": "KEEP_EXISTING_UNQUALIFIED",
+  "live_settings_changed": false,
+  "reason": "No verified executable OOS; parameter search does not authorize live deployment. Profitability UNESTIMABLE.",
+  "report_hash": "8d0e50bdc45ddc02ead304d3c7621b31da35013de62393c82cf3bcb3e9335b72",
+  "quality": {
+    "aligned_bars": 58284,
+    "missing_a": 9108,
+    "missing_b": 4420,
+    "excluded": {
+      "M2K": {
+        "in_progress": 1,
+        "session_break": 681
+      },
+      "MYM": {
+        "in_progress": 1,
+        "session_break": 709
+      }
+    },
+    "source": "NH_DEMO_historical_REST",
+    "historical_first_availability_verified": false,
+    "historical_bid_ask_available": false,
+    "gap_count": 3481,
+    "max_gap_seconds": 229980.0
+  },
+  "summary_not_execution_permit": true,
+  "live": {
+    "run_id": "strategy-20261110T141518-43a18b",
+    "mode": "PAPER_STRATEGY",
+    "beta": 2.0552221579127328,
+    "z_min": 0.30333571683523886,
+    "z_max": 0.5156489787636197,
+    "z_last": 0.3480976269550756,
+    "z_observations": 4,
+    "entry_band_observations": 0,
+    "natural_candidates": 0,
+    "gates": {
+      "EXECUTABLE_REPLAY_REQUIRED": 1,
+      "outside_entry_window": 4,
+      "latest_quotes_updated": 78
+    },
+    "decisions": {
+      "requests_submitted": 0,
+      "provider_calls": 0,
+      "mock_decisions": 0,
+      "decisions_applied": 0,
+      "approvals_submitted": 0,
+      "responses_blocked": 0,
+      "llm_calls": 0,
+      "model_version": "anthropic:claude-sonnet-5-5:russell-dow-v1",
+      "synthetic": false,
+      "decision_pending": false,
+      "decision_stopped": true,
+      "decision_stop_reason": "observation_end",
+      "decision_worker_running": false
+    },
+    "nh_order_requests": 0,
+    "stream_counts": {
+      "FA": 423,
+      "FB": 1126
+    },
+    "account_after": {
+      "positions": 0,
+      "pending": 0,
+      "orders_today": 4,
+      "verified_at": "2026-11-10T14:18:37.570097+00:00",
+      "status": "PASS"
+    },
+    "STRATEGY_E2E_SUCCESS": false,
+    "evidence": {
+      "asof": "2026-11-10T14:17:59.036517+00:00",
+      "coverage": "INCOMPLETE",
+      "missing_sources": [
+        "FRED_CPI:2026-11-10:74afd65dc3e0db17"
+      ]
+    }
+  }
+}

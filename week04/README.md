@@ -1,5 +1,7 @@
 # 4주차 · 복수상품·스프레드 전략
 
+M2K/MYM 재보정은 [2026-11-10 재보정 결과](M2K_MYM_RECALIBRATION_20261110.md)와 [재현 명령](overseas/RECALIBRATION.md)을 따른다. 실제 정렬 분봉 58,284개·216개 설정을 비교했지만 충분한 독립 OOS 표본을 확보하지 못했다. **Z=2.0·lookback 60·목표 0.5·손절 3.5를 유지하며 전략 주문 자격은 부여하지 않는다.** 실제 Paper 관측은 후보 0건, Claude 호출 0건, NH 신규 주문 0건이다.
+
 M2K/MYM 전략 연결은 [전략 E2E 운영 안내](overseas/STRATEGY_E2E.md)와 [2026-11-10 검증 결과](OVERSEAS_STRATEGY_E2E_20261110.md)를 따른다. 기존 Quant 계산과 국내 실행기는 그대로 사용한다. 분봉 시각 검증·해외 전략 연결·실제 Paper 관측을 추가했으며, 실행 가능한 호가/PIT를 포함한 OOS 표본 부족으로 **STRATEGY_E2E_SUCCESS는 NOT VERIFIED**다. 과거 DEMO API 왕복 성공과 구분한다.
 
 해외 확장은 [해외 DEMO E2E 보고서](OVERSEAS_DEMO_E2E_20261110.md)와 [별도 운영 명령](overseas/DEMO_E2E.md)을 따른다. 11/10 M2K/MYM 실제 DEMO 두 레그 스모크의 체결·청산·계좌 대사는 성공했다. 자연 Quant 신호·Claude 기반 해외 전략은 아직 미검증이며 국내 실행 명령과 분리한다.
