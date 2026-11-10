@@ -619,6 +619,12 @@ def execute_prepare_stock(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="개별주식–지수 스프레드 관측 및 명시적 국내 모의 1회 거래")
     sub = parser.add_subparsers(dest="command", required=True)
+    diagnose = sub.add_parser("diagnose-candidates", help="과거 실행 폴더의 최초 탈락 게이트·Z·봉 수 분석. 통신·주문 없음")
+    diagnose.add_argument("--input", required=True, help="기존 실행 결과 폴더")
+    paper_test = sub.add_parser("llm-paper-rehearsal", help="합성 후보·가상 체결 전용 두 단계 LLM 시험. NH 통신 없음")
+    paper_test.add_argument("--configured-model", action="store_true", help="승인된 실제 LLM 사용; 기본값 mock")
+    paper_test.add_argument("--env-file", help="실제 모델 사용 시 승인된 키가 있는 환경 파일")
+    paper_test.add_argument("--output")
     pipeline = sub.add_parser("run", help="후보→LLM 판단→승인 재검사→주문·청산 통합 실행")
     pipeline.add_argument("--mode", choices=("rehearsal", "paper", "demo"), default="rehearsal",
                           help="rehearsal: 전체 합성 시험, paper: 실제 시세·가상 주문, demo: NH 모의 주문")
@@ -728,6 +734,16 @@ def main(argv=None):
     if args.command in ("live", "trade-demo", "run") and getattr(args, "history_reference", None) and not args.warmup:
         parser.error("--history-reference는 --warmup과 함께 사용합니다.")
     try:
+        if args.command == "diagnose-candidates":
+            from opportunity.candidate_diagnostics import diagnose_candidates
+            print(json.dumps(diagnose_candidates(args.input), ensure_ascii=False, allow_nan=False, indent=2))
+            return 0
+        if args.command == "llm-paper-rehearsal":
+            from opportunity.llm_paper_rehearsal import run as llm_paper_run
+            directory, summary = llm_paper_run(BASE, output=args.output, env_file=args.env_file,
+                                               configured=args.configured_model)
+            print(json.dumps({"output": str(directory), **summary}, ensure_ascii=False, allow_nan=False, indent=2))
+            return 0 if summary["success"] else 1
         if args.command == "watch":
             from opportunity.watch import watch_events
             return watch_events(BASE, input_path=args.input, follow=not args.once)

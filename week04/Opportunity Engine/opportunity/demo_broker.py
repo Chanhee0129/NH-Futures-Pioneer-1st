@@ -588,8 +588,19 @@ class DemoPairBroker(_legacy.DemoBroker):
         def check(stage, action, **context):
             item = {"stage": stage, **context, "status": "failed"}
             self.preflight_stages.append(item)
-            value = action()
+            try:
+                value = action()
+            finally:
+                # Preserve each endpoint's safe diagnostics even if a later
+                # endpoint fails. Never include payloads, headers or tokens.
+                if stage != "access_token":
+                    item["request"] = dict(self.last_request)
             item["status"] = "ok"
+            if stage == "open-interest":
+                item["open_position_count"] = sum(row["quantity"] > 0 for row in value)
+            elif stage == "order-history":
+                item["order_history_count"] = len(value)
+                item["pending_order_count"] = sum(row["kind"] == "1" and row["remaining"] > 0 for row in value)
             return value
         check("access_token", self.connect)
         positions = check("open-interest", self.positions)

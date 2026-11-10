@@ -5,11 +5,12 @@
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 import math
 
 from .models import finite, parse_time
 from .stock_comparison_analysis import _fit
+from .session_calendar import require_latest_close
 
 
 SCHEMA = "daily-beta-1"
@@ -74,8 +75,6 @@ def _read_returns(rows, window, session):
         checked.append({"before": before.isoformat(), "after": after.isoformat(),
                         "stock_return": stock_return, "index_return": index_return})
         previous_end = after
-    if previous_end < session - timedelta(days=7):
-        raise ValueError("최근 7일 이내 완료 종가가 없어 일봉 베타를 사용할 수 없습니다.")
     return checked
 
 
@@ -125,7 +124,8 @@ def validate_daily_calibration(value, config, now):
             raise ValueError("저장된 회귀값과 원 수익률의 재계산 결과가 다릅니다.")
     if stored.get("samples") != len(rows):
         raise ValueError("저장된 회귀 표본 수가 원 자료와 다릅니다.")
-    return {**fit, "session_date": session.isoformat(), "source_as_of": source_at.isoformat(),
+    freshness = require_latest_close(_day(rows[-1]["after"], "after"), session)
+    return {**fit, **freshness, "session_date": session.isoformat(), "source_as_of": source_at.isoformat(),
             "market_source": MARKET_SOURCE, "exploratory": True,
             "calendar_continuity_verified": False, "intraday_mean_reversion_verified": False}
 

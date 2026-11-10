@@ -162,6 +162,18 @@ def _read_daily_leg(http, token, symbol, start, end, today, result):
     result["zero_volume_rows"] = len(days) - result["positive_volume_rows"]
     if days:
         result["first_date"], result["last_date"] = days[0].isoformat(), days[-1].isoformat()
+    from .session_calendar import previous_completed_session, CALENDAR_VERSION
+    try:
+        latest = previous_completed_session(today)
+        result["freshness"] = {
+            "expected_last_session": latest.isoformat(), "calendar_version": CALENDAR_VERSION,
+            "latest_session_present": latest in unique,
+            "latest_session_positive_volume": latest in unique and unique[latest][1] > 0,
+            "status": "CURRENT" if latest in unique and unique[latest][1] > 0 else "MISSING_LATEST_SESSION",
+            "pages_requested": 1,
+        }
+    except ValueError:
+        result["freshness"] = {"status": "UNVERIFIED_CALENDAR", "pages_requested": 1}
     if result["positive_volume_rows"]:
         result["status"] = "available"
     elif days:
