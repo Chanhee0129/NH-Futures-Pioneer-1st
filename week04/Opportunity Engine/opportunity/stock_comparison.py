@@ -1,9 +1,9 @@
 """세 주식선물과 같은 월물 미니 지수를 제한된 조회로 비교한다. 주문은 없다."""
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 
-from .daily_history import _empty_leg, _read_daily_leg
+from .daily_history import _daily_request_dates, _empty_leg, _read_daily_leg
 from .diagnostics import DiagnosticFailure
 from .history import HistoryFailure, SOURCE, _failure_details
 from .models import KST, parse_time
@@ -51,12 +51,14 @@ def collect_stock_comparison(config, token, *, now, calendar_days=180,
     progress = progress or (lambda message: None)
     http = http if http is not None else ComparisonHTTP(
         (config.naver.symbol, config.index.symbol))
-    start, end = as_of.date() - timedelta(days=calendar_days), as_of.date() - timedelta(days=1)
+    start, end = _daily_request_dates(as_of.date(), calendar_days)
     report = {
         "mode": "domestic_demo_stock_comparison", "source": SOURCE,
         "status": "pending", "as_of": as_of.isoformat(),
         "contract_month": month, "contract_series": "same_month_without_roll",
         "requested_start_date": start.isoformat(), "requested_end_date": end.isoformat(),
+        "daily_sample_before_date": as_of.date().isoformat(),
+        "current_session_excluded": True,
         "requests": 0, "max_market_requests": 8, "master_requests": 0,
         "quote_requests": 0, "chart_requests": 0, "stopped_reason": None,
         "discovery": {"status": "not_checked"}, "stocks": [],

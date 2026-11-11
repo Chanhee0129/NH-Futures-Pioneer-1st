@@ -132,6 +132,7 @@ class EngineConfig:
     entry_cutoff: str = "15:00"
     flatten_time: str = "15:30"
     beta_calibration: dict | None = None
+    daily_beta_window: int | None = None
 
     @property
     def stock(self) -> Instrument:
@@ -141,6 +142,9 @@ class EngineConfig:
     def __post_init__(self):
         if self.beta_calibration is not None and not isinstance(self.beta_calibration, dict):
             raise ValueError("beta_calibration은 일봉 보정 객체 또는 null이어야 합니다.")
+        if self.daily_beta_window is not None and (type(self.daily_beta_window) is not int or
+                                                   not 3 <= self.daily_beta_window <= 250):
+            raise ValueError("daily_beta_window: 3~250개 일별 수익률 또는 null 필요")
         if not isinstance(self.naver, Instrument) or not isinstance(self.index, Instrument):
             raise ValueError("두 종목 설정이 필요합니다.")
         if self.naver.symbol == self.index.symbol:

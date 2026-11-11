@@ -24,6 +24,18 @@ def _daily_body(symbol, start, end):
             "nxt_key": "99999999", "fut_cidx_exp_mod": "0"}
 
 
+def _daily_request_dates(today, calendar_days):
+    """조회 상한은 오늘, 계산 표본은 별도 필터로 오늘 이전에 한정한다.
+
+    종료일을 전일로 보내면 전일 일봉이 빠진 실제 응답이 있어 오늘까지
+    요청한다. 서버의 종료일 포함 여부와 관계없이 미완성 당일 봉은
+    _read_daily_leg에서 제외한다. 요청 길이는 양 끝 포함 30~365일이다.
+    """
+    if type(calendar_days) is not int or not 30 <= calendar_days <= 365:
+        raise ValueError("조회 달력일 수는 30~365의 정수여야 합니다.")
+    return today - timedelta(days=calendar_days - 1), today
+
+
 class DailyHistoryHTTP(ReadOnlyHTTP):
     """같은 두 월물의 주간 일봉 첫 페이지만 허용한다."""
     def __init__(self, symbols, timeout=10.0, *, clock=None, sleep=None):
@@ -193,8 +205,7 @@ def probe_daily_history(config, token, *, now, calendar_days=180, http=None, clo
         raise ValueError("일봉 조회에 접근토큰이 필요합니다.")
     as_of = parse_time(now)
     clock = clock or (lambda: datetime.now(KST))
-    start = as_of.date() - timedelta(days=calendar_days)
-    end = as_of.date() - timedelta(days=1)
+    start, end = _daily_request_dates(as_of.date(), calendar_days)
     symbols = (config.naver.symbol, config.index.symbol)
     if len(set(symbols)) != 2:
         raise ValueError("서로 다른 두 종목이 필요합니다.")
@@ -203,6 +214,8 @@ def probe_daily_history(config, token, *, now, calendar_days=180, http=None, clo
         "mode": "domestic_demo_daily_history_probe", "status": "pending", "source": SOURCE,
         "as_of": as_of.isoformat(), "calendar_days": calendar_days,
         "requested_start_date": start.isoformat(), "requested_end_date": end.isoformat(),
+        "daily_sample_before_date": as_of.date().isoformat(),
+        "current_session_excluded": True,
         "requests": 0, "chart_requests": 0, "max_requests": 3, "stopped_reason": None,
         "auth_control": {"status": "not_checked"},
         "legs": {symbol: _empty_leg(symbol) for symbol in symbols},

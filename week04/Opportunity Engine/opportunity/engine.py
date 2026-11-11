@@ -168,6 +168,8 @@ class OpportunityEngine:
                 return validate_daily_calibration(cfg.beta_calibration, cfg, now)
             except (ValueError, TypeError, KeyError, OverflowError):
                 return {"ready": False, "reason": "invalid_daily_calibration", "source": "daily_returns"}
+        if cfg.daily_beta_window is not None:
+            return {"ready": False, "reason": "daily_calibration_required", "source": "daily_returns"}
         return {**beta_fit(self.history, cfg.beta_window, cfg.bar_seconds),
                 "source": "intraday_returns", "return_frequency": "1min"}
 

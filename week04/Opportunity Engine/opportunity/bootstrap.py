@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
+import re
 
 from .io import read_jsonl
 from .models import KST, PairSnapshot, parse_time
@@ -51,7 +52,16 @@ def find_reference(base, config, now, explicit_path=None):
     if explicit_path:
         path = Path(explicit_path)
         return [path], read_reference(path, config, now)
-    paths = sorted((Path(base) / "results").glob("domestic_demo_websocket_*/observations.jsonl"), reverse=True)
+    directory = Path(base) / "results"
+    patterns = ("domestic_demo_websocket_*/observations.jsonl",
+                "approved_pipeline_demo_*/observations.jsonl",
+                "approved_pipeline_paper_*/observations.jsonl")
+    def chronological(path):
+        # 실행 종류의 접두사와 무관하게 폴더의 실제 날짜·시각 순으로 비교한다.
+        stamp = re.search(r"_(\d{8})(?:_(\d{6}))?", path.parent.name)
+        return (stamp.group(1), stamp.group(2) or "", str(path)) if stamp else ("", "", str(path))
+    paths = sorted({path for pattern in patterns for path in directory.glob(pattern)},
+                   key=chronological, reverse=True)
     chosen, unique = [], {}
     for path in paths[:20]:
         try:

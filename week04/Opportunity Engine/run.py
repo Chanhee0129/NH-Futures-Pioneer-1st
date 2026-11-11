@@ -191,6 +191,7 @@ def execute_ws_replay(args):
 
 
 def execute_live(args):
+    from opportunity.app_token import AppTokenSessionProvider
     from opportunity.environment import load_live_environment
     from opportunity.streaming import StreamOpportunity
     from opportunity.nh_websocket import DemoSessionProvider, NHWebSocketClient, safe_disconnect_details
@@ -206,9 +207,15 @@ def execute_live(args):
     if config.bar_seconds != 60:
         raise ValueError("현재 웹소켓 수집기는 1분봉을 생성합니다. bar_seconds=60이 필요합니다.")
     credentials = load_live_environment(BASE.parent / ".env", env_file=getattr(args, "env_file", None))
-    provider = DemoSessionProvider(environ=credentials)
+    if getattr(args, "use_app_token", False):
+        provider = AppTokenSessionProvider(environ=credentials)
+        provider.get_access_token()
+    else:
+        provider = DemoSessionProvider(environ=credentials)
     client = NHWebSocketClient(symbols, session_provider=provider)
     recorder = RunRecorder(args.output, BASE, "domestic_demo_websocket", config.to_dict())
+    if getattr(args, "use_app_token", False):
+        recorder.emit("events", {"status": "broker_token_source", **provider.authentication_metadata})
     stream = StreamOpportunity(config, _stream_emit(recorder))
     bridge = llm_log = None
     if getattr(args, "llm_shadow", False):
@@ -688,6 +695,7 @@ def main(argv=None):
     live = sub.add_parser("live", help="국내 모의 KA/KB 웹소켓 시세 수집. 주문 없음")
     live.add_argument("--config", required=True, help="실제 두 종목 설정 JSON")
     live.add_argument("--env-file", help="인증 환경 파일. 기본값: run.py 위치 기준 week04/.env")
+    live.add_argument("--use-app-token", action="store_true", help="앱의 국내 모의 토큰으로 조회·수신. 자동 발급 없음")
     live.add_argument("--duration", type=float, default=300, help="실행 시간(초), 기본 300")
     live.add_argument("--output", help="새 결과 폴더 경로")
     live.add_argument("--warmup", action="store_true", help="과거 분봉을 실제 웹소켓 기록과 검증한 뒤 초기 공급")

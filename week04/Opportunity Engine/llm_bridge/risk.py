@@ -119,7 +119,11 @@ def cash_spread_guard(candidate, config, snapshot, now, policy, mode):
     net = sign*(cash-candidate['frozen_spread']['target_cash_spread'])-cost
     loss = sign*(candidate['frozen_spread']['stop_cash_spread']-cash)+cost
     ratio = net/loss if loss > 0 else 0.
-    if net <= 0 or loss <= 0 or (policy.min_reward_risk is not None and ratio < policy.min_reward_risk):
+    # Native candidates use the same cost switch before review and after approval.
+    # Keep estimates and stop-loss validation even when estimated-profit gates are off.
+    filter_estimated_profit = not native_quant or config.cost_filter_enabled
+    if (loss <= 0 or (filter_estimated_profit and
+                     (net <= 0 or (policy.min_reward_risk is not None and ratio < policy.min_reward_risk)))):
         reasons.append('INVALID_NET_REWARD_RISK')
     if policy.max_position_loss_krw is not None and loss > policy.max_position_loss_krw:
         reasons.append('POSITION_LOSS_LIMIT')

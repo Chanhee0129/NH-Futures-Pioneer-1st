@@ -113,6 +113,8 @@ def validate_daily_calibration(value, config, now):
     if (value.get("exploratory") is not True or value.get("calendar_continuity_verified") is not False
             or value.get("intraday_mean_reversion_verified") is not False):
         raise ValueError("일봉 베타의 탐색·미검증 상태를 변경할 수 없습니다.")
+    if config.daily_beta_window is not None and value.get("window") != config.daily_beta_window:
+        raise ValueError("일봉 베타 표본 수가 명시한 daily_beta_window와 다릅니다.")
     rows = _read_returns(value.get("returns"), value.get("window"), session)
     fit = _calculate(rows)
     stored = value.get("fit")

@@ -9,7 +9,8 @@ from unittest.mock import MagicMock, patch
 from urllib import error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from opportunity.daily_history import DAILY_PATH, DailyHistoryHTTP, _daily_body, probe_daily_history
+from opportunity.daily_history import (DAILY_PATH, DailyHistoryHTTP, _daily_body,
+                                       _daily_request_dates, probe_daily_history)
 from opportunity.diagnostics import DiagnosticFailure, MINI_PATH
 from opportunity.history import HistoryFailure
 from opportunity.models import KST
@@ -47,8 +48,56 @@ class DailyHistoryTests(unittest.TestCase):
         self.assertFalse(result["history_loaded"])
         self.assertNotIn("beta", result)
         for body in http.requests:
-            self.assertEqual(body, _daily_body(body["sym"], NOW.date()-timedelta(days=180), NOW.date()-timedelta(days=1)))
+            self.assertEqual(body, _daily_body(body["sym"], NOW.date()-timedelta(days=179), NOW.date()))
         self.assertEqual(result["legs"]["TEST_NAVER"]["last_date"], "2026-11-06")
+
+    def test_exclusive_end_server_returns_latest_completed_day(self):
+        now = datetime(2026, 11, 11, 10, 0, tzinfo=KST)
+        def handler(body):
+            end = datetime.strptime(body["inq_ed_dt"], "%Y%m%d").date()
+            rows = [row(day) for day in ("20261109", "20261110")
+                    if datetime.strptime(day, "%Y%m%d").date() < end]
+            return response(body["sym"], rows)
+        http = FakeHTTP(handler=handler)
+        report = probe_daily_history(config(), "test-token", now=now, http=http, clock=lambda: now)
+        self.assertEqual(len(http.requests), 2)
+        self.assertEqual(report["requested_end_date"], "2026-11-11")
+        self.assertEqual(report["daily_sample_before_date"], "2026-11-11")
+        for leg in report["legs"].values():
+            self.assertEqual(leg["last_date"], "2026-11-10")
+            self.assertEqual(leg["freshness"]["status"], "CURRENT")
+
+    def test_inclusive_end_response_still_excludes_current_and_future_daily_rows(self):
+        now = datetime(2026, 11, 11, 10, 0, tzinfo=KST)
+        raw = [row("20261109"), row("20261110"), row("20261111", close="invalid"),
+               row("20261112", close="invalid")]
+        http = FakeHTTP(handler=lambda body: response(body["sym"], raw))
+        report = probe_daily_history(config(), "test-token", now=now, http=http, clock=lambda: now)
+        self.assertTrue(report["current_session_excluded"])
+        self.assertEqual(report["common_positive_close_dates"], ["2026-11-09", "2026-11-10"])
+        for leg in report["legs"].values():
+            self.assertEqual(leg["today_or_future_rows"], 2)
+            self.assertEqual(leg["last_date"], "2026-11-10")
+
+    def test_wider_request_does_not_mark_missing_yesterday_current(self):
+        now = datetime(2026, 11, 11, 10, 0, tzinfo=KST)
+        http = FakeHTTP(handler=lambda body: response(body["sym"], [row("20261109")]))
+        report = probe_daily_history(config(), "test-token", now=now, http=http, clock=lambda: now)
+        self.assertFalse(report["calibration_ready"])
+        for leg in report["legs"].values():
+            self.assertEqual(leg["freshness"]["status"], "MISSING_LATEST_SESSION")
+            self.assertFalse(leg["freshness"]["latest_session_present"])
+
+    def test_current_end_request_keeps_thirty_and_365_day_http_limits(self):
+        for days in (30, 365):
+            with self.subTest(days=days):
+                start, end = _daily_request_dates(NOW.date(), days)
+                self.assertEqual((end - start).days + 1, days)
+                client = DailyHistoryHTTP(("TEST_NAVER", "TEST_INDEX"))
+                raw = json.dumps(response("TEST_NAVER", [])).encode()
+                with patch("opportunity.diagnostics.ReadOnlyHTTP._read", return_value=raw) as read:
+                    client.fetch_chart(_daily_body("TEST_NAVER", start, end), "test-token")
+                read.assert_called_once()
 
     def test_today_future_outside_weekends_zero_volume_and_duplicates_are_separate(self):
         raw = [row("20261106"), row("20261106"), row("20261105", volume=0),

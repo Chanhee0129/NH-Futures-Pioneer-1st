@@ -20,6 +20,12 @@ class DailyCalibrationError(ValueError):
     """인증값 없이 사용자에게 표시할 수 있는 베타 준비 실패."""
 
 
+def _requested_window(config):
+    if config.daily_beta_window is not None:
+        return config.daily_beta_window
+    return config.beta_calibration.get("window") if config.beta_calibration is not None else None
+
+
 def _cached_daily_calibration(config, started, directory):
     """같은 거래일의 성공 보고서와 재계산 결과가 일치하는 보정만 재사용한다."""
     root = directory.parent.resolve()
@@ -37,7 +43,7 @@ def _cached_daily_calibration(config, started, directory):
             stored = json.loads(raw_config.decode("utf-8-sig"))
             report = json.loads(raw_report.decode("utf-8-sig"))
             value = stored["beta_calibration"]
-            if value["window"] != config.beta_calibration["window"]:
+            if value["window"] != _requested_window(config):
                 continue
             validate_daily_calibration(value, config, started)
             rebuilt = build_daily_calibration(report, config, parse_time(value["created_at"]),
@@ -93,14 +99,21 @@ def prepare_daily_config(config: EngineConfig, auth, *, clock, output_dir) -> En
     """당일 보정은 재사용하고 과거의 유효한 동일 계약 보정만 새로 수집한다.
 
     auth는 get_access_token()을 제공하는 국내 모의 인증 객체다. 보정이 없는
-    설정은 기존 장중 rolling-beta 모드를 유지한다. 원본 설정을 수정하지 않고
+    설정은 daily_beta_window를 명시한 경우 새 일봉으로 준비하며, 둘 다 없는
+    설정만 기존 장중 rolling-beta 모드를 유지한다. 원본 설정을 수정하지 않고
     실행 폴더의 runtime_config.json에 실제 사용 설정을 저장한다. 갱신 시에는
     daily_calibration_report.json도 남긴다. 이전 실행의 검증된 당일 보정이 있으면
     원 보고서와 재계산 결과를 대조해 재사용하고, 없으면 새 조회 실패 시 중단한다.
     """
     started = parse_time(clock())
     calibration = config.beta_calibration
+    window = _requested_window(config)
     refresh = False
+    if calibration is None and window is not None:
+        previous_completed_session(started.date())
+        _identity(config, started.date())
+        validate_comparison_config(config)
+        refresh = True
     if calibration is not None:
         # 오래됐다는 이유로 손상되거나 다른 계약에 속한 보정을 묵인하지 않는다.
         created = parse_time(calibration.get("created_at"))
@@ -165,7 +178,7 @@ def prepare_daily_config(config: EngineConfig, auth, *, clock, output_dir) -> En
     _save(report_path, report)
     completed = _same_session_clock(clock, requested)
     try:
-        current = build_daily_calibration(report, config, completed, window=calibration["window"])
+        current = build_daily_calibration(report, config, completed, window=window)
     except StaleDailyData as exc:
         # This exception contains only validated ISO dates and a fixed code.
         raise DailyCalibrationError(str(exc)) from None
