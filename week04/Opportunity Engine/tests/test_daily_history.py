@@ -47,7 +47,9 @@ class DailyHistoryTests(unittest.TestCase):
         self.assertFalse(result["history_loaded"])
         self.assertNotIn("beta", result)
         for body in http.requests:
-            self.assertEqual(body, _daily_body(body["sym"], NOW.date()-timedelta(days=180), NOW.date()-timedelta(days=1)))
+            # NH chart-daily treats inq_ed_dt as exclusive: the request runs through
+            # today so the last completed session is returned; today's row is dropped.
+            self.assertEqual(body, _daily_body(body["sym"], NOW.date()-timedelta(days=180), NOW.date()))
         self.assertEqual(result["legs"]["TEST_NAVER"]["last_date"], "2026-11-06")
 
     def test_today_future_outside_weekends_zero_volume_and_duplicates_are_separate(self):

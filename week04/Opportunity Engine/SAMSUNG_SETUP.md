@@ -137,6 +137,18 @@ python "week04/Opportunity Engine/run.py" live `
 
 통합 실행은 동시에 한 페어만 보유한다. 정상 청산 후 잔고·미체결이 없는 상태가 확인되면 60초 대기와 `|Z| ≤ 1` 재준비 조건을 거쳐 다음 후보를 기다린다. 재진입도 매번 새 LLM 승인과 최신 시세·계좌 재검사를 통과해야 한다. 신규 진입은 15:00 전, 당일 청산은 15:30까지이며 복구 필요·시세 단절·종료 상태에서는 재진입하지 않는다.
 
+## 주문 경로 스모크 시험 (2026-11-11 실측)
+
+전략 신호 없이 **기존 `PairExecutor`·`DemoPairBroker` 주문 경로만** NH 국내 모의계좌에서 검증하는 명령이다. Z-score 신호 게이트와 비용 대비 기회 게이트만 건너뛰고, 정수 헤지 사이징·호가 신선도·잔량·총명목금액·수수료 설정·계좌 잔고·미체결·주문가능수량 검사와 두 레그 체결 추적·부분 체결 취소·청산 복구는 그대로 사용한다. 두 레그 체결이 확인되면 목표 수렴을 기다리지 않고 즉시 청산한다. `--demo-orders`가 없으면 시작하지 않으며, 14:45 이후에는 시작을 거부한다. LLM은 호출하지 않는다.
+
+```powershell
+python -X utf8 'week04/Opportunity Engine/run.py' smoke-demo --config '당일_config.prepared.json' --env-file 'week04/.env' --demo-orders --wait-seconds 600 --max-seconds 240
+```
+
+2026-11-11 12:21~12:23 KST 실측: SELL 삼성전자 17계약 + BUY 미니코스피200 1계약(총명목 약 7,643만원, 헤지 오차 1.6%) 시장가 진입 2건 접수·전량 체결 → 즉시 청산 2건 접수·전량 체결 → 잔고 0·미체결 0 확인(`flat_verified`, `final_account_clear`). 결과 `summary.json`의 `demo_api_e2e_success`는 **주문 API 경로 검증**이며 전략 거래 성공(`STRATEGY_E2E_SUCCESS`)이 아니다. 주문번호는 해시로만 남긴다. 상세는 [국내 DEMO 검증 보고서](../DOMESTIC_DEMO_VALIDATION_20261111.md)를 본다.
+
+같은 날 확인한 수정 두 가지: (1) NH `chart-daily`의 `inq_ed_dt`는 **배타적**이어서 종료일을 어제로 넣으면 직전 거래일 종가가 빠진다. 이제 오늘 날짜로 요청하고 당일 행은 기존대로 버린다. (2) DEMO 웹소켓의 정상 체결이 거래소 시각보다 2~3초 늦게 도착해 기본 2초 허용에서는 분봉이 매번 초기화됐다. `EngineConfig.max_stream_delay_seconds`(기본 2.0, 당일 설정 5.0)로 조정한다. 삼성 체결 틱이 분 경계에서 가끔 누락되어 `missing_trade_ticks`로 봉이 폐기되는 현상은 기존 무결성 규칙대로 유지한다.
+
 ## LLM 없는 개별 연결 점검
 
 프로젝트 루트의 일반 PowerShell에서 실행한다. 2026-11-09 14:35 Work 환경은 DNS 조회 실패와 asyncio 내부 소켓 생성 실패가 있어 실제 연결을 재확인하지 못했다. 아래 명령은 LLM을 호출하지 않는다.

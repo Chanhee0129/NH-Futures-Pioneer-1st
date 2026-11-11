@@ -660,6 +660,13 @@ def main(argv=None):
     stream_check.add_argument("--use-app-token", action="store_true")
     stream_check.add_argument("--duration", type=float, default=10, help="검사 시간(초), 기본 10, 최대 30")
     stream_check.add_argument("--output")
+    smoke = sub.add_parser("smoke-demo", help="전략 신호와 격리된 국내 모의계좌 주문 경로 스모크 1회. --demo-orders 필수")
+    smoke.add_argument("--config", required=True, help="당일 일봉 베타가 포함된 두 종목 설정 JSON")
+    smoke.add_argument("--env-file", help="기본값 week04/.env")
+    smoke.add_argument("--demo-orders", action="store_true", help="NH 국내 모의계좌 주문 허용. 없으면 시작하지 않음")
+    smoke.add_argument("--wait-seconds", type=float, default=300, help="첫 완료 분봉·신선한 호가 대기 상한(초)")
+    smoke.add_argument("--max-seconds", type=float, default=240, help="진입부터 청산 확인까지 제한시간(초)")
+    smoke.add_argument("--output")
     trade = sub.add_parser("trade-demo", help="LLM 없이 국내 모의계좌에서 최대 한 페어 진입·청산")
     trade.add_argument("--config", required=True)
     trade.add_argument("--env-file", help="기본값 week04/.env")
@@ -748,6 +755,7 @@ def main(argv=None):
             from opportunity.watch import watch_events
             return watch_events(BASE, input_path=args.input, follow=not args.once)
         from opportunity.execution_commands import check_account, execution_demo as rehearse, trade_demo
+        from opportunity.smoke_demo import smoke_demo
         from opportunity.pipeline_commands import run_pipeline
         from opportunity.stream_diagnostics import check_stream
         handler = {"demo": execute_demo, "replay": execute_replay,
@@ -756,6 +764,7 @@ def main(argv=None):
                    "check-stream": lambda a: check_stream(a, BASE),
                    "execution-demo": lambda a: rehearse(a, BASE),
                    "trade-demo": lambda a: trade_demo(a, BASE),
+                   "smoke-demo": lambda a: smoke_demo(a, BASE),
                    "ws-replay": execute_ws_replay, "live": execute_live,
                      "check-api": execute_check_api, "check-history": execute_check_history,
                      "check-history-range": execute_check_history_range,
@@ -772,6 +781,8 @@ def main(argv=None):
         return 0 if summary.get("success") else 1
     if args.command == "trade-demo":
         return 1 if summary.get("error") or summary.get("recovery_required") else 0
+    if args.command == "smoke-demo":
+        return 0 if summary.get("success") else 1
     if args.command == "check-api":
         return 0 if summary["success"] else 1
     if args.command == "check-history":

@@ -194,7 +194,10 @@ def probe_daily_history(config, token, *, now, calendar_days=180, http=None, clo
     as_of = parse_time(now)
     clock = clock or (lambda: datetime.now(KST))
     start = as_of.date() - timedelta(days=calendar_days)
-    end = as_of.date() - timedelta(days=1)
+    # NH chart-daily treats inq_ed_dt as exclusive (verified 2026-11-11: end=yesterday
+    # omitted the last completed session). Request through today; _read_daily_leg
+    # still discards any row dated today or later, so no partial bar is used.
+    end = as_of.date()
     symbols = (config.naver.symbol, config.index.symbol)
     if len(set(symbols)) != 2:
         raise ValueError("서로 다른 두 종목이 필요합니다.")

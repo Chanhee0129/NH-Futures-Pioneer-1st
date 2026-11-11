@@ -229,10 +229,14 @@ class PairExecutor:
             fee = _fee(instrument, quote.ask)
             if fee is None or not isinstance(fee, (int, float)) or not math.isfinite(fee) or fee < 0:
                 raise ExecutionError("unverified_fees")
-        check = OpportunityEngine(self.config)._trade_evaluation(candidate, snapshot, at)
+        check = self._trade_check(candidate, snapshot, at)
         if not check["ready"]:
             raise ExecutionError(check["reason"])
         return snapshot
+
+    def _trade_check(self, candidate, snapshot, at):
+        """전략 실행기는 엔진의 신호·비용 재평가를 그대로 사용한다. 하위 클래스가 교체할 수 있다."""
+        return OpportunityEngine(self.config)._trade_evaluation(candidate, snapshot, at)
 
     def enter(self, candidate, now=None):
         at = self._time(now)

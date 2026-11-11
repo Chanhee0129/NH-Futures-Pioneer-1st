@@ -80,7 +80,8 @@ class FakeComparisonHTTP:
     def fetch_chart(self, body, token):
         symbol = body["sym"]
         assert token == TOKEN and symbol in self.allowed_symbols
-        assert body["inq_ed_dt"] == "20261108" and body["cidx_yn"] == "0"
+        # inq_ed_dt is exclusive on NH chart-daily, so the collector requests through today.
+        assert body["inq_ed_dt"] == "20261109" and body["cidx_yn"] == "0"
         self.calls.append(("chart", symbol))
         if symbol in self.chart_failures:
             raise self.chart_failures[symbol]

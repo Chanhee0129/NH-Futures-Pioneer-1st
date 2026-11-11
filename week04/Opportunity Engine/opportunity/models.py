@@ -127,6 +127,9 @@ class EngineConfig:
     max_quote_age_seconds: float = 5.0
     max_quote_skew_seconds: float = 2.0
     max_bar_age_seconds: float = 90.0
+    # 웹소켓 체결·호가의 거래소 시각 대비 허용 수신 지연. 2026-11-11 DEMO 피드는 정상
+    # 체결이 2~3초 늦게 도착해 기본 2초에서는 분봉이 매번 초기화됐다. 기본값은 유지한다.
+    max_stream_delay_seconds: float = 2.0
     entry_start: str = "09:00"
     entry_cutoff: str = "15:00"
     flatten_time: str = "15:30"
@@ -161,6 +164,8 @@ class EngineConfig:
             raise ValueError("명목금액·비용 설정 오류")
         if min(self.max_quote_age_seconds, self.max_bar_age_seconds) <= 0 or self.max_quote_skew_seconds < 0:
             raise ValueError("시세 유효시간 설정 오류")
+        if not 0 < finite(self.max_stream_delay_seconds, "max_stream_delay_seconds") <= 10:
+            raise ValueError("max_stream_delay_seconds: 0초 초과 10초 이하")
         try:
             times = [time.fromisoformat(getattr(self, k)) for k in ("entry_start", "entry_cutoff", "flatten_time")]
         except (ValueError, TypeError) as exc:

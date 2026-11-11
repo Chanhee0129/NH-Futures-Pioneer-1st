@@ -51,7 +51,9 @@ def collect_stock_comparison(config, token, *, now, calendar_days=180,
     progress = progress or (lambda message: None)
     http = http if http is not None else ComparisonHTTP(
         (config.naver.symbol, config.index.symbol))
-    start, end = as_of.date() - timedelta(days=calendar_days), as_of.date() - timedelta(days=1)
+    # inq_ed_dt is exclusive on NH chart-daily; request through today and let
+    # _read_daily_leg drop today's partial row (see daily_history.probe_daily_history).
+    start, end = as_of.date() - timedelta(days=calendar_days), as_of.date()
     report = {
         "mode": "domestic_demo_stock_comparison", "source": SOURCE,
         "status": "pending", "as_of": as_of.isoformat(),

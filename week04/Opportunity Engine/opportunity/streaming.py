@@ -118,9 +118,12 @@ class MinuteBar:
 
 class StreamOpportunity:
     def __init__(self, config: EngineConfig, emit, *, data_kind="live_market",
-                 source="NH_DOMESTIC_DEMO_WS", max_delay_seconds=2.0):
+                 source="NH_DOMESTIC_DEMO_WS", max_delay_seconds=None):
         if config.bar_seconds != 60:
             raise ValueError("웹소켓 집계는 현재 1분봉만 지원합니다.")
+        if max_delay_seconds is None:
+            # 명시하지 않으면 설정의 허용 지연을 쓴다. 설정 기본값은 기존과 같은 2초다.
+            max_delay_seconds = getattr(config, "max_stream_delay_seconds", 2.0)
         if data_kind not in ("live_market", "recorded_market", "synthetic"):
             raise ValueError("잘못된 데이터 구분입니다.")
         if not 0 < max_delay_seconds <= 10:
