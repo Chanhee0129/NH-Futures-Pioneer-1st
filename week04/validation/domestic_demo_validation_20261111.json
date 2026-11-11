@@ -925,5 +925,74 @@
       "diagnostic_orders_sent": 0,
       "diagnostic_network_calls": 0
     }
+  },
+  "close_of_day_reconciliation": {
+    "checked_at": "2026-11-11T15:35:22+09:00",
+    "success": true,
+    "requests": 9,
+    "open_position_count": 0,
+    "pending_order_count": 0,
+    "order_history_count": 4,
+    "account_clear": true,
+    "cumulative_fee_krw": 7123.0,
+    "orderable_cash_delta_krw": -79123.0
+  },
+  "resumed_gated_run": {
+    "directory": "approved_pipeline_demo_20261111_strategy_resume",
+    "started_at": "2026-11-11T14:57:26+09:00",
+    "halted_at": "2026-11-11T15:04:26+09:00",
+    "halt_reason": "market_stream_invalid (one KB quote > max_stream_delay_seconds)",
+    "z_samples": [
+      [
+        "15:00:06",
+        2.434
+      ],
+      [
+        "15:01:08",
+        -0.076
+      ],
+      [
+        "15:02:11",
+        0.763
+      ],
+      [
+        "15:03:07",
+        0.931
+      ],
+      [
+        "15:04:06",
+        1.395
+      ]
+    ],
+    "entry_window_blocks": 5,
+    "candidates": 0,
+    "llm_calls": 0,
+    "orders_sent": 0,
+    "recovery_required": false
+  },
+  "other_session_gate_modified_runs": {
+    "note": "Not part of the original-strategy verdict; run by session '국내 Quant 자동매매 프로세스 상태 확인' on the user's instruction there.",
+    "nocost": {
+      "window": "13:52:37-14:08:29",
+      "cost_gate_enabled": false,
+      "candidates": 0,
+      "orders": 0
+    },
+    "relaxed": {
+      "window": "14:09:25-14:50:20",
+      "cost_gate_enabled": false,
+      "entry_z": 1.5,
+      "max_quote_skew_seconds": 5,
+      "max_quote_age_seconds": 10,
+      "candidate_ttl_seconds": 60,
+      "bar_evaluations": 31,
+      "abs_z_max": 2.65,
+      "band_hits": 4,
+      "band_hit_block": "executable_signal_not_valid",
+      "candidates": 0,
+      "llm_calls": 0,
+      "orders": 0,
+      "halt": "market_stream_invalid"
+    }
   }
 }
