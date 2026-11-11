@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" width="1180" height="700" font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #374151; stroke-width: 1.2; rx: 6; }
+    .gate { fill: #fff7ed; stroke: #c2410c; stroke-width: 1.2; }
+    .llm { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .exec { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.2; }
+    .shadow { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.2; stroke-dasharray: 5 3; }
+    .title { font-size: 13px; font-weight: 600; fill: #111827; }
+    .note { font-size: 10.5px; fill: #374151; }
+    .count { font-size: 10.5px; fill: #b91c1c; font-weight: 600; }
+    .lane { font-size: 14px; font-weight: 700; fill: #111827; }
+    .edge { stroke: #374151; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+    .edge-red { stroke: #b91c1c; stroke-width: 1.2; fill: none; marker-end: url(#arrow-red); }
+    .edge-blue { stroke: #1d4ed8; stroke-width: 1.2; fill: none; marker-end: url(#arrow-blue); }
+    .edge-green { stroke: #15803d; stroke-width: 1.2; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrow); }
+  </style>
+
+  <text x="20" y="26" class="lane">Week04 국내 Quant + Claude 실행 경로와 LLM 그림자 평가 (2026-11-11 DEMO, 실제 원장 기준)</text>
+  <text x="20" y="44" class="note">위: 라이브 경로 (approved_pipeline_demo_20261111_strategy 원장이 기록한 흐름). 아래: 읽기 전용 그림자 경로 (shadow-llm). 붉은 숫자는 13:04–13:20 KST 실제 집계.</text>
+
+  <!-- ===== Live lane ===== -->
+  <text x="20" y="78" class="lane">라이브 경로</text>
+
+  <!-- quote -->
+  <rect x="20" y="92" width="150" height="74" class="box"/>
+  <text x="30" y="110" class="title">① 시세 수신</text>
+  <text x="30" y="126" class="note">NH DEMO 웹소켓 KA/KB</text>
+  <text x="30" y="140" class="note">A116B000 · A056B000</text>
+  <text x="30" y="156" class="note">허용 지연 5.0 s (max_stream_delay)</text>
+
+  <!-- bar -->
+  <rect x="195" y="92" width="150" height="74" class="box"/>
+  <text x="205" y="110" class="title">② 1분봉 확정</text>
+  <text x="205" y="126" class="note">StreamOpportunity</text>
+  <text x="205" y="140" class="note">체결→봉, 호가→refresh_quotes</text>
+  <text x="205" y="156" class="count">quote_refreshed 34,188</text>
+
+  <!-- Z -->
+  <rect x="370" y="92" width="150" height="74" class="box"/>
+  <text x="380" y="110" class="title">③ Z-score</text>
+  <text x="380" y="126" class="note">일봉 β=1.175 (R²=0.966)</text>
+  <text x="380" y="140" class="note">spread=(S/S₀−1)−β(I/I₀−1)</text>
+  <text x="380" y="156" class="note">μ·σ: 60봉 기준, 기준시각 11:30</text>
+
+  <!-- gates -->
+  <rect x="545" y="84" width="200" height="104" class="gate"/>
+  <text x="555" y="102" class="title">④ 네이티브 게이트</text>
+  <text x="555" y="117" class="note">진입창 · |Z|≥2.0 · armed · stop 3.5</text>
+  <text x="555" y="131" class="note">계약만기 · 호가 ≤5 s / 시차 ≤2 s · 정수헤지</text>
+  <text x="555" y="145" class="note">실행 호가 Z(중간값·유효β) ≥ 2.0</text>
+  <text x="555" y="159" class="note">목표 도달 총이익 &gt; 왕복비용 × 1.5</text>
+  <text x="555" y="178" class="count">진입구간 9봉: 실행Z 6 · 비용 3 차단</text>
+
+  <!-- candidate -->
+  <rect x="770" y="92" width="130" height="74" class="box"/>
+  <text x="780" y="110" class="title">⑤ 후보</text>
+  <text x="780" y="126" class="note">TTL 30 s · 동시 1건</text>
+  <text x="780" y="140" class="note">DecisionCoordinator</text>
+  <text x="780" y="156" class="count">후보 0건</text>
+
+  <!-- evidence -->
+  <rect x="925" y="92" width="235" height="74" class="llm"/>
+  <text x="935" y="110" class="title">⑥ 증거 스냅샷 (시점 고정)</text>
+  <text x="935" y="126" class="note">LiveEvidenceCollector · 삼성 뉴스룸 RSS</text>
+  <text x="935" y="140" class="note">60 s 주기 · 120 s 신선도 · 원문 검증·해시</text>
+  <text x="935" y="156" class="note">knowledge_cutoff = min(모델 기준시각, asof)</text>
+
+  <!-- row 2: guard, stage A, stage B, policy, adapter, executor -->
+  <rect x="20" y="220" width="150" height="74" class="gate"/>
+  <text x="30" y="238" class="title">⑦ 현금 스프레드 가드</text>
+  <text x="30" y="254" class="note">cash_spread_guard (native_quant)</text>
+  <text x="30" y="268" class="note">비용·목표·손절 현금 재계산</text>
+  <text x="30" y="284" class="note">실패 → REJECT_QUANT, 모델 0회</text>
+
+  <rect x="195" y="220" width="175" height="74" class="llm"/>
+  <text x="205" y="238" class="title">⑧ Stage A 사건 분석</text>
+  <text x="205" y="254" class="note">EventAnalyst · 방향 비공개</text>
+  <text x="205" y="268" class="note">H1 일시 압력 / H2 구조적 재평가</text>
+  <text x="205" y="282" class="note">H3 β 불안정 · 인용 오프셋 검증 · 캐시</text>
+
+  <rect x="395" y="220" width="175" height="74" class="llm"/>
+  <text x="405" y="238" class="title">⑨ Stage B 후보 검토</text>
+  <text x="405" y="254" class="note">reversion_validator · MarketCard</text>
+  <text x="405" y="268" class="note">conflict NONE/WEAK/STRONG/UNKNOWN</text>
+  <text x="405" y="282" class="note">material · direct · 방향 · 지평 · 인용</text>
+
+  <rect x="595" y="220" width="160" height="74" class="box"/>
+  <text x="605" y="238" class="title">⑩ 코드 결정 정책</text>
+  <text x="605" y="254" class="note">decide(): 모델은 평가만, 선택은 코드</text>
+  <text x="605" y="268" class="note">VETO ⇔ STRONG·material·direct·</text>
+  <text x="605" y="282" class="note">방향 일치·지평 내·검증된 새 문서</text>
+
+  <rect x="780" y="220" width="150" height="74" class="box"/>
+  <text x="790" y="238" class="title">⑪ 어댑터·재검사</text>
+  <text x="790" y="254" class="note">FOLLOW_QUANT→ENTER</text>
+  <text x="790" y="268" class="note">VETO→REJECT · PENDING→WAIT</text>
+  <text x="790" y="282" class="note">accept_decision: 최신 호가·비용 재검사</text>
+
+  <rect x="955" y="220" width="205" height="74" class="exec"/>
+  <text x="965" y="238" class="title">⑫ 실행기 · 브로커</text>
+  <text x="965" y="254" class="note">TradeCoordinator · PairExecutor</text>
+  <text x="965" y="268" class="note">DemoPairBroker → NH 국내 모의 주문</text>
+  <text x="965" y="284" class="count">Claude 호출 0회 · 주문 0건</text>
+
+  <!-- live edges row 1 -->
+  <path d="M170,129 L195,129" class="edge"/>
+  <path d="M345,129 L370,129" class="edge"/>
+  <path d="M520,129 L545,129" class="edge"/>
+  <path d="M745,129 L770,129" class="edge"/>
+  <path d="M900,129 L925,129" class="edge"/>
+  <!-- wrap to row 2 -->
+  <path d="M1042,166 L1042,200 L95,200 L95,220" class="edge"/>
+  <path d="M170,257 L195,257" class="edge-blue"/>
+  <path d="M370,257 L395,257" class="edge-blue"/>
+  <path d="M570,257 L595,257" class="edge"/>
+  <path d="M755,257 L780,257" class="edge"/>
+  <path d="M930,257 L955,257" class="edge-red"/>
+
+  <!-- blocked branch -->
+  <path d="M645,188 L645,330" class="edge-red"/>
+  <text x="652" y="318" class="count">blocked 사건 → events.jsonl (후보 없음)</text>
+
+  <!-- ===== Shadow lane ===== -->
+  <text x="20" y="372" class="lane">그림자 경로 (shadow-llm, 읽기 전용 · 11/11 사후 재생)</text>
+
+  <rect x="20" y="390" width="190" height="88" class="shadow"/>
+  <text x="30" y="408" class="title">Ⓐ 원장 복원</text>
+  <text x="30" y="424" class="note">events / observations /</text>
+  <text x="30" y="438" class="note">warmup_history / llm_audit 원장</text>
+  <text x="30" y="452" class="note">JSONL만 읽음 · 잠금·SQLite 미접근</text>
+  <text x="30" y="468" class="count">9 사건 → 2 사례 (재준비 규칙)</text>
+
+  <rect x="235" y="390" width="190" height="88" class="shadow"/>
+  <text x="245" y="408" class="title">Ⓑ 엔진 재생 · 후보 복원</text>
+  <text x="245" y="424" class="note">같은 OpportunityEngine에 관측 재입력</text>
+  <text x="245" y="438" class="note">차단 직전 후보를 같은 공식으로 복원</text>
+  <text x="245" y="452" class="note">trade_check 수치 원장과 일치 검증</text>
+  <text x="245" y="468" class="note">candidate_id = shadow-…</text>
+
+  <rect x="450" y="390" width="190" height="88" class="shadow"/>
+  <text x="460" y="408" class="title">Ⓒ 시점 고정 증거</text>
+  <text x="460" y="424" class="note">결정 시각 이전 마지막 수집 asof</text>
+  <text x="460" y="438" class="note">max(published, first_seen) ≤ asof</text>
+  <text x="460" y="452" class="note">문서 4건 (모두 기준시각 이전 공개)</text>
+  <text x="460" y="468" class="note">+ 합성 시나리오 S1–S4 (synthetic=true)</text>
+
+  <rect x="665" y="390" width="250" height="88" class="shadow"/>
+  <text x="675" y="408" class="title">Ⓓ ShadowReviewer</text>
+  <text x="675" y="424" class="note">⑦ 가드 결과는 기록만 (라이브면 여기서 종료)</text>
+  <text x="675" y="438" class="note">⑧ Stage A → ⑨ Stage B → ⑩ decide() 동일 구성</text>
+  <text x="675" y="452" class="note">Sonnet 5.5 · 단계당 35 s · 가상 시계 = 사건시각+경과</text>
+  <text x="675" y="468" class="note">⑪ 어댑터 변환만 기록 · apply() 없음</text>
+
+  <rect x="940" y="390" width="220" height="88" class="shadow"/>
+  <text x="950" y="408" class="title">Ⓔ 기록</text>
+  <text x="950" y="424" class="note">shadow_cases.jsonl · summary.json</text>
+  <text x="950" y="438" class="note">단계별 지연·토큰·USD·인용·가설</text>
+  <text x="950" y="452" class="note">근거 ID·공개시각 · 반대 근거 강도</text>
+  <text x="950" y="468" class="count">orders_sent = 0 (assert)</text>
+
+  <path d="M210,434 L235,434" class="edge-green"/>
+  <path d="M425,434 L450,434" class="edge-green"/>
+  <path d="M640,434 L665,434" class="edge-green"/>
+  <path d="M915,434 L940,434" class="edge-green"/>
+  <path d="M645,330 L645,352 L115,352 L115,390" class="edge-red"/>
+
+  <!-- barrier -->
+  <line x="20" y1="520" x2="1160" y2="520" stroke="#b91c1c" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="20" y="540" class="count">그림자 결과는 엔진·실행기·브로커 어느 것에도 전달되지 않는다. 모듈은 execution / demo_broker / pipeline_commands를 가져오지 않으며 테스트가 이를 검사한다.</text>
+
+  <!-- legend -->
+  <rect x="20" y="560" width="14" height="14" class="gate"/><text x="40" y="571" class="note">코드 게이트 (퀀트 규칙)</text>
+  <rect x="200" y="560" width="14" height="14" class="llm"/><text x="220" y="571" class="note">모델 단계 (Claude Sonnet 5.5)</text>
+  <rect x="400" y="560" width="14" height="14" class="exec"/><text x="420" y="571" class="note">주문 경로 (그림자 평가에서 미사용)</text>
+  <rect x="640" y="560" width="14" height="14" class="shadow"/><text x="660" y="571" class="note">읽기 전용 그림자 구성요소</text>
+
+  <text x="20" y="605" class="note">실측 흐름 근거: approved_pipeline_demo_20261111_strategy/events.jsonl (quote_refreshed·observing·blocked), llm_audit/source_collection/journal (w4_evidence·w4_event·w4_live_evidence_snapshot),</text>
+  <text x="20" y="620" class="note">runtime_config.json (일봉 β·게이트 임계값). 정책 식은 llm_bridge/decision_policy.py, 가드는 llm_bridge/risk.py, 두 단계 프롬프트는 llm_bridge/event_analyst.py·reversion_validator.py.</text>
+  <text x="20" y="645" class="note">13:04–13:20 KST 진입 구간 9봉은 모두 ④에서 끝났다. 라이브에서 ⑤~⑫는 한 번도 실행되지 않았고, 그림자 경로는 ⑦의 결과를 기록만 한 채 ⑧~⑩을 실행해 “모델이 무엇을 말했을지”만 관찰한다.</text>
+  <text x="20" y="662" class="note">따라서 이 자료는 성과 개선의 근거가 아니라 LLM이 추가하는 위험 정보의 정확성·시의성 평가다.</text>
+</svg>

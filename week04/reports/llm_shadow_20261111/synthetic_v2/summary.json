@@ -1,0 +1,61 @@
+{
+  "mode": "llm_shadow_evaluation",
+  "execution_mode": "none",
+  "orders_sent": 0,
+  "fills_generated": 0,
+  "broker_used": false,
+  "executor_used": false,
+  "decisions_forwarded_to_engine": 0,
+  "run_directory": "approved_pipeline_demo_20261111_strategy",
+  "run_directory_modified": false,
+  "model_version": "anthropic:claude-sonnet-5-5",
+  "synthetic_model": false,
+  "stage_timeout_seconds": 35.0,
+  "events_selection": "none",
+  "entry_band_events": 9,
+  "cases": 2,
+  "replay": {
+    "targets": 2,
+    "restored": 2
+  },
+  "real_records": 0,
+  "synthetic_records": 4,
+  "stage_calls": 4,
+  "llm_calls": 4,
+  "stage_a_calls": 2,
+  "stage_b_calls": 2,
+  "llm_usage": {
+    "reported_calls": 4,
+    "input_tokens": 91915,
+    "output_tokens": 4037,
+    "estimated_cost_usd": 0.2242,
+    "unpriced_calls": 0,
+    "scope": "reported_anthropic_responses",
+    "currency": "USD",
+    "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+  },
+  "policy_actions": {
+    "real": {
+      "FOLLOW_QUANT": 0,
+      "VETO": 0,
+      "PENDING": 0
+    },
+    "synthetic": {
+      "FOLLOW_QUANT": 2,
+      "VETO": 0,
+      "PENDING": 1
+    }
+  },
+  "review_statuses": {
+    "EVALUATED": 3,
+    "SYSTEM_UNAVAILABLE": 1
+  },
+  "synthetic_expectations_met": false,
+  "within_candidate_ttl": {
+    "true": 4,
+    "false": 0
+  },
+  "error": null,
+  "success": true,
+  "notice": "읽기 전용 그림자 평가다. 실제 사건은 모두 네이티브 게이트에서 차단되어 라이브 모델 호출·주문이 0건이었고, 그림자 판단은 주문 경로에 전달되지 않는다. 성과 개선 주장 근거가 아니다."
+}
