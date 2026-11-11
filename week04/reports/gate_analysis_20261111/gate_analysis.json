@@ -1,0 +1,802 @@
+{
+  "directory": "results\\approved_pipeline_demo_20261111_strategy",
+  "beta": 1.1754030613139432,
+  "cases": [
+    {
+      "observed_at": "2026-11-11T13:04:19.009484+09:00",
+      "bar_end": "2026-11-11T13:04:00+09:00",
+      "gate": "cost_exceeds_opportunity",
+      "ledger": {
+        "z_bar": -2.467787744291295,
+        "z_exec": -2.2340149919222605,
+        "round_trip_cost": 266151.4979999982,
+        "cost_components": {
+          "bid_ask": 86999.99999999818,
+          "slippage": 172000.0,
+          "fees": 7151.4980000000005
+        },
+        "gross_if_target": 69417.05464748945
+      },
+      "recomputed": {
+        "z_bar": -2.4943534360788333,
+        "z_exec_mid_effective_beta": -2.2340149919220336,
+        "z_close_effective_beta": -2.6211998488895007,
+        "z_mid_model_beta": -2.093863317650462,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1977397855694,
+        "hedge_error": 0.01900345931589409,
+        "baseline_model": {
+          "mean": -5.603984251967689e-05,
+          "std": 0.0011579208658452236
+        },
+        "baseline_effective": {
+          "mean": -0.00014681734762876932,
+          "std": 0.001160027741862885
+        },
+        "reference": {
+          "bar_end": "2026-11-11T11:58:00+09:00",
+          "stock": 203000.0,
+          "index": 826.68
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76747000.0
+        },
+        "cost": {
+          "bid_ask": 86999.99999999818,
+          "slippage": 172000.0,
+          "fees": 7151.4980000000005,
+          "total": 266151.4979999982,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.03999999999996362,
+          "stock_fee_per_contract": 174.675,
+          "index_fee_per_contract": 606.274,
+          "stock_notional": 34935000.0,
+          "index_notional": 41812000.0
+        },
+        "expected_gross_if_target": 69417.05464749038,
+        "cost_times_buffer": 399227.2469999973,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": -0.12684641281066744,
+        "price_basis_close_to_mid": 0.3871848569674672,
+        "total_gap": 0.26033844415679974
+      },
+      "quotes": {
+        "stock": {
+          "close": 205000.0,
+          "bid": 205000.0,
+          "ask": 205500.0,
+          "mid": 205250.0,
+          "bid_qty": 5404,
+          "ask_qty": 9316,
+          "quote_time": "2026-11-11T13:04:18.947469+09:00",
+          "quote_age_s": 0.062015,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 835.68,
+          "bid": 836.2,
+          "ask": 836.24,
+          "mid": 836.22,
+          "bid_qty": 1,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:04:18.994475+09:00",
+          "quote_age_s": 0.015009,
+          "close_minus_mid_ticks": -27.000000000003865
+        },
+        "evaluation_delay_after_bar_end_s": 19.009484
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:05:25.011380+09:00",
+      "bar_end": "2026-11-11T13:05:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.8012504518176993,
+        "z_exec": -1.5051917322399713,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.8277914604586334,
+        "z_exec_mid_effective_beta": -1.5051917322398158,
+        "z_close_effective_beta": -2.9370172008012307,
+        "z_mid_model_beta": -1.39457149009328,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1971892205157926,
+        "hedge_error": 0.018535053990326844,
+        "baseline_model": {
+          "mean": -0.0006479524615576535,
+          "std": 0.001216577597428995
+        },
+        "baseline_effective": {
+          "mean": -0.0007505070993915245,
+          "std": 0.001224391573981734
+        },
+        "reference": {
+          "bar_end": "2026-11-11T11:59:00+09:00",
+          "stock": 203000.0,
+          "index": 826.3
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76723000.0
+        },
+        "cost": {
+          "bid_ask": 86999.99999999818,
+          "slippage": 172000.0,
+          "fees": 7150.802000000001,
+          "total": 266150.8019999982,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.03999999999996362,
+          "stock_fee_per_contract": 174.675,
+          "index_fee_per_contract": 605.926,
+          "stock_notional": 34935000.0,
+          "index_notional": 41788000.0
+        },
+        "expected_gross_if_target": 42473.12339094188,
+        "cost_times_buffer": 399226.2029999973,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": -0.10922574034259735,
+        "price_basis_close_to_mid": 1.431825468561415,
+        "total_gap": 1.3225997282188175
+      },
+      "quotes": {
+        "stock": {
+          "close": 205000.0,
+          "bid": 205000.0,
+          "ask": 205500.0,
+          "mid": 205250.0,
+          "bid_qty": 4722,
+          "ask_qty": 7099,
+          "quote_time": "2026-11-11T13:05:23+09:00",
+          "quote_age_s": 2.01138,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 836.1,
+          "bid": 835.72,
+          "ask": 835.76,
+          "mid": 835.74,
+          "bid_qty": 2,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:05:24+09:00",
+          "quote_age_s": 1.01138,
+          "close_minus_mid_ticks": 18.000000000000682
+        },
+        "evaluation_delay_after_bar_end_s": 25.01138
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:11:11.031752+09:00",
+      "bar_end": "2026-11-11T13:11:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.531425742956921,
+        "z_exec": -1.4368649242532043,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.5364109412086338,
+        "z_exec_mid_effective_beta": -1.4368649242532945,
+        "z_close_effective_beta": -2.580602210642384,
+        "z_mid_model_beta": -1.3813401556197054,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1997966594045026,
+        "hedge_error": 0.020753389959092594,
+        "baseline_model": {
+          "mean": 0.0013482077322892157,
+          "std": 0.0013275181935545044
+        },
+        "baseline_effective": {
+          "mean": 0.0012079399661098116,
+          "std": 0.0013460947831307963
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:03:00+09:00",
+          "stock": 202500.0,
+          "index": 826.06
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76562000.0
+        },
+        "cost": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7134.148,
+          "total": 267134.14800000296,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.06000000000005912,
+          "stock_fee_per_contract": 174.25,
+          "index_fee_per_contract": 604.824,
+          "stock_notional": 34850000.0,
+          "index_notional": 41712000.0
+        },
+        "expected_gross_if_target": 43413.676878687926,
+        "cost_times_buffer": 400701.22200000443,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": -0.04419126943375007,
+        "price_basis_close_to_mid": 1.1437372863890893,
+        "total_gap": 1.0995460169553393
+      },
+      "quotes": {
+        "stock": {
+          "close": 204500.0,
+          "bid": 204500.0,
+          "ask": 205000.0,
+          "mid": 204750.0,
+          "bid_qty": 4646,
+          "ask_qty": 6836,
+          "quote_time": "2026-11-11T13:11:11+09:00",
+          "quote_age_s": 0.031752,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 834.42,
+          "bid": 834.18,
+          "ask": 834.24,
+          "mid": 834.21,
+          "bid_qty": 1,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:11:10.755752+09:00",
+          "quote_age_s": 0.276,
+          "close_minus_mid_ticks": 10.499999999996135
+        },
+        "evaluation_delay_after_bar_end_s": 11.031752
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:13:06.019344+09:00",
+      "bar_end": "2026-11-11T13:13:00+09:00",
+      "gate": "cost_exceeds_opportunity",
+      "ledger": {
+        "z_bar": -3.0098805260227115,
+        "z_exec": -2.184982953657941,
+        "round_trip_cost": 267118.56700000295,
+        "cost_components": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7118.567
+        },
+        "gross_if_target": 84404.03801279701
+      },
+      "recomputed": {
+        "z_bar": -3.009297275759888,
+        "z_exec_mid_effective_beta": -2.1849829536579124,
+        "z_close_effective_beta": -3.0034781669969832,
+        "z_mid_model_beta": -2.1762964655554837,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.198348304839177,
+        "hedge_error": 0.019521170465205406,
+        "baseline_model": {
+          "mean": 0.00026808793043915435,
+          "std": 0.0014272419317387115
+        },
+        "baseline_effective": {
+          "mean": 0.00015792523906120424,
+          "std": 0.0014515190951725808
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:05:00+09:00",
+          "stock": 203000.0,
+          "index": 827.1
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76438000.0
+        },
+        "cost": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7118.567,
+          "total": 267118.56700000295,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.06000000000005912,
+          "stock_fee_per_contract": 173.82500000000002,
+          "index_fee_per_contract": 604.2585,
+          "stock_notional": 34765000.0,
+          "index_notional": 41673000.0
+        },
+        "expected_gross_if_target": 84404.03801280167,
+        "cost_times_buffer": 400677.8505000044,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.005819108762904701,
+        "price_basis_close_to_mid": 0.8184952133390708,
+        "total_gap": 0.8243143221019755
+      },
+      "quotes": {
+        "stock": {
+          "close": 204000.0,
+          "bid": 204000.0,
+          "ask": 204500.0,
+          "mid": 204250.0,
+          "bid_qty": 5760,
+          "ask_qty": 4534,
+          "quote_time": "2026-11-11T13:13:05.799958+09:00",
+          "quote_age_s": 0.219386,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 833.4,
+          "bid": 833.4,
+          "ask": 833.46,
+          "mid": 833.4300000000001,
+          "bid_qty": 2,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:13:06+09:00",
+          "quote_age_s": 0.019344,
+          "close_minus_mid_ticks": -1.50000000000432
+        },
+        "evaluation_delay_after_bar_end_s": 6.019344
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:15:11.635449+09:00",
+      "bar_end": "2026-11-11T13:15:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.1129552898587067,
+        "z_exec": -1.2636928940878804,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.109646950522017,
+        "z_exec_mid_effective_beta": -1.263692894087828,
+        "z_close_effective_beta": -2.0984089843029468,
+        "z_mid_model_beta": -1.2621679199477323,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1957324106113034,
+        "hedge_error": 0.017295640930724332,
+        "baseline_model": {
+          "mean": -0.0015279589024098106,
+          "std": 0.0015463800442739749
+        },
+        "baseline_effective": {
+          "mean": -0.00157487504805844,
+          "std": 0.0015717863855380179
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:07:00+09:00",
+          "stock": 204000.0,
+          "index": 829.36
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76400000.0
+        },
+        "cost": {
+          "bid_ask": 87000.00000000387,
+          "slippage": 172000.0,
+          "fees": 7117.465,
+          "total": 266117.46500000387,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.04000000000007731,
+          "stock_fee_per_contract": 173.82500000000002,
+          "index_fee_per_contract": 603.7075,
+          "stock_notional": 34765000.0,
+          "index_notional": 41635000.0
+        },
+        "expected_gross_if_target": 41628.557408100925,
+        "cost_times_buffer": 399176.19750000583,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.011237966219070028,
+        "price_basis_close_to_mid": 0.8347160902151187,
+        "total_gap": 0.8459540564341888
+      },
+      "quotes": {
+        "stock": {
+          "close": 204000.0,
+          "bid": 204000.0,
+          "ask": 204500.0,
+          "mid": 204250.0,
+          "bid_qty": 4337,
+          "ask_qty": 6517,
+          "quote_time": "2026-11-11T13:15:10+09:00",
+          "quote_age_s": 1.635449,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 832.74,
+          "bid": 832.66,
+          "ask": 832.7,
+          "mid": 832.6800000000001,
+          "bid_qty": 2,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:15:10+09:00",
+          "quote_age_s": 1.635449,
+          "close_minus_mid_ticks": 2.9999999999972715
+        },
+        "evaluation_delay_after_bar_end_s": 11.635449
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:16:09.013664+09:00",
+      "bar_end": "2026-11-11T13:16:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.6462125736211237,
+        "z_exec": -1.5819463820835644,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.635318058339302,
+        "z_exec_mid_effective_beta": -1.5819463820834574,
+        "z_close_effective_beta": -2.6000601620468315,
+        "z_mid_model_beta": -1.6055267499045915,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1958189158016148,
+        "hedge_error": 0.017369237123518566,
+        "baseline_model": {
+          "mean": -0.0015225664990553276,
+          "std": 0.0015891184592288759
+        },
+        "baseline_effective": {
+          "mean": -0.0015695886197617044,
+          "std": 0.0016143565171822243
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:08:00+09:00",
+          "stock": 204000.0,
+          "index": 829.42
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76253000.0
+        },
+        "cost": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7101.217000000001,
+          "total": 267101.217000003,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.06000000000005912,
+          "stock_fee_per_contract": 173.4,
+          "index_fee_per_contract": 602.8085,
+          "stock_notional": 34680000.0,
+          "index_notional": 41573000.0
+        },
+        "expected_gross_if_target": 60573.72465872299,
+        "cost_times_buffer": 400651.82550000446,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.03525789629247056,
+        "price_basis_close_to_mid": 1.0181137799633742,
+        "total_gap": 1.0533716762558447
+      },
+      "quotes": {
+        "stock": {
+          "close": 203500.0,
+          "bid": 203500.0,
+          "ask": 204000.0,
+          "mid": 203750.0,
+          "bid_qty": 6370,
+          "ask_qty": 5097,
+          "quote_time": "2026-11-11T13:16:08+09:00",
+          "quote_age_s": 1.013664,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 831.72,
+          "bid": 831.4,
+          "ask": 831.46,
+          "mid": 831.4300000000001,
+          "bid_qty": 3,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:16:09+09:00",
+          "quote_age_s": 0.013664,
+          "close_minus_mid_ticks": 14.499999999998181
+        },
+        "evaluation_delay_after_bar_end_s": 9.013664
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:17:09.134775+09:00",
+      "bar_end": "2026-11-11T13:17:00+09:00",
+      "gate": "cost_exceeds_opportunity",
+      "ledger": {
+        "z_bar": -2.7892474611035136,
+        "z_exec": -2.316914160188881,
+        "round_trip_cost": 266102.66700000386,
+        "cost_components": {
+          "bid_ask": 87000.00000000387,
+          "slippage": 172000.0,
+          "fees": 7102.667
+        },
+        "gross_if_target": 106441.49860211741
+      },
+      "recomputed": {
+        "z_bar": -2.7842878903674926,
+        "z_exec_mid_effective_beta": -2.3169141601889502,
+        "z_close_effective_beta": -2.7521890453912996,
+        "z_mid_model_beta": -2.336284432346705,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.198612516259575,
+        "hedge_error": 0.01974595414077518,
+        "baseline_model": {
+          "mean": 0.0007000090060878208,
+          "std": 0.0016665407531021683
+        },
+        "baseline_effective": {
+          "mean": 0.0006426747603218716,
+          "std": 0.0016934143506990072
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:09:00+09:00",
+          "stock": 203500.0,
+          "index": 829.32
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76303000.0
+        },
+        "cost": {
+          "bid_ask": 87000.00000000387,
+          "slippage": 172000.0,
+          "fees": 7102.667,
+          "total": 266102.66700000386,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.04000000000007731,
+          "stock_fee_per_contract": 173.4,
+          "index_fee_per_contract": 603.5335,
+          "stock_notional": 34680000.0,
+          "index_notional": 41623000.0
+        },
+        "expected_gross_if_target": 106441.49860211834,
+        "cost_times_buffer": 399154.0005000058,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.032098844976192975,
+        "price_basis_close_to_mid": 0.43527488520234936,
+        "total_gap": 0.46737373017854233
+      },
+      "quotes": {
+        "stock": {
+          "close": 203500.0,
+          "bid": 203500.0,
+          "ask": 204000.0,
+          "mid": 203750.0,
+          "bid_qty": 8656,
+          "ask_qty": 1237,
+          "quote_time": "2026-11-11T13:17:08+09:00",
+          "quote_age_s": 1.134775,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 832.1,
+          "bid": 832.42,
+          "ask": 832.46,
+          "mid": 832.44,
+          "bid_qty": 1,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:17:09+09:00",
+          "quote_age_s": 0.134775,
+          "close_minus_mid_ticks": -17.00000000000159
+        },
+        "evaluation_delay_after_bar_end_s": 9.134775
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:18:10.159335+09:00",
+      "bar_end": "2026-11-11T13:18:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.174587625849966,
+        "z_exec": -1.4796766213192183,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.174262465296398,
+        "z_exec_mid_effective_beta": -1.4796766213192636,
+        "z_close_effective_beta": -2.1718916137042954,
+        "z_mid_model_beta": -1.472369324172713,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1973183391003461,
+        "hedge_error": 0.01864490446528566,
+        "baseline_model": {
+          "mean": -0.00020788162528618574,
+          "std": 0.001766143251628071
+        },
+        "baseline_effective": {
+          "mean": -0.00023308342945015982,
+          "std": 0.0017912176728863266
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:10:00+09:00",
+          "stock": 204000.0,
+          "index": 830.46
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76432000.0
+        },
+        "cost": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7118.393,
+          "total": 267118.39300000295,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.06000000000005912,
+          "stock_fee_per_contract": 173.82500000000002,
+          "index_fee_per_contract": 604.1715,
+          "stock_notional": 34765000.0,
+          "index_notional": 41667000.0
+        },
+        "expected_gross_if_target": 60856.952218815684,
+        "cost_times_buffer": 400677.5895000044,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.0023708515921025963,
+        "price_basis_close_to_mid": 0.6922149923850318,
+        "total_gap": 0.6945858439771344
+      },
+      "quotes": {
+        "stock": {
+          "close": 204000.0,
+          "bid": 204000.0,
+          "ask": 204500.0,
+          "mid": 204250.0,
+          "bid_qty": 3971,
+          "ask_qty": 6171,
+          "quote_time": "2026-11-11T13:18:09.916145+09:00",
+          "quote_age_s": 0.24319,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 833.32,
+          "bid": 833.28,
+          "ask": 833.34,
+          "mid": 833.31,
+          "bid_qty": 1,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:18:10+09:00",
+          "quote_age_s": 0.159335,
+          "close_minus_mid_ticks": 0.5000000000052296
+        },
+        "evaluation_delay_after_bar_end_s": 10.159335
+      }
+    },
+    {
+      "observed_at": "2026-11-11T13:20:05.017699+09:00",
+      "bar_end": "2026-11-11T13:20:00+09:00",
+      "gate": "executable_signal_not_valid",
+      "ledger": {
+        "z_bar": -2.370039292695056,
+        "z_exec": -1.9882618655743287,
+        "round_trip_cost": null,
+        "cost_components": null,
+        "gross_if_target": null
+      },
+      "recomputed": {
+        "z_bar": -2.3696658973428657,
+        "z_exec_mid_effective_beta": -1.988261865574289,
+        "z_close_effective_beta": -2.367846032350468,
+        "z_mid_model_beta": -1.9807468890341076,
+        "beta_model": 1.1754030613139432,
+        "beta_effective": 1.1949662016395801,
+        "hedge_error": 0.016643771800090468,
+        "baseline_model": {
+          "mean": -0.002229000237060058,
+          "std": 0.001870196658196911
+        },
+        "baseline_effective": {
+          "mean": -0.0022450740687472667,
+          "std": 0.0018944785226312458
+        },
+        "reference": {
+          "bar_end": "2026-11-11T12:12:00+09:00",
+          "stock": 204500.0,
+          "index": 830.86
+        },
+        "sizing": {
+          "stock": 17,
+          "index": 1,
+          "gross_notional": 76476000.0
+        },
+        "cost": {
+          "bid_ask": 88000.00000000295,
+          "slippage": 172000.0,
+          "fees": 7119.669,
+          "total": 267119.66900000296,
+          "stock_tick": 500.0,
+          "index_tick": 0.02,
+          "stock_spread": 500.0,
+          "index_spread": 0.06000000000005912,
+          "stock_fee_per_contract": 173.82500000000002,
+          "index_fee_per_contract": 604.8095,
+          "stock_notional": 34765000.0,
+          "index_notional": 41711000.0
+        },
+        "expected_gross_if_target": 98019.22708036099,
+        "cost_times_buffer": 400679.5035000044,
+        "passes_cost_gate": false
+      },
+      "decomposition": {
+        "beta_substitution": 0.0018198649923975019,
+        "price_basis_close_to_mid": 0.37958416677617923,
+        "total_gap": 0.38140403176857673
+      },
+      "quotes": {
+        "stock": {
+          "close": 204000.0,
+          "bid": 204000.0,
+          "ask": 204500.0,
+          "mid": 204250.0,
+          "bid_qty": 8949,
+          "ask_qty": 3402,
+          "quote_time": "2026-11-11T13:20:04+09:00",
+          "quote_age_s": 1.017699,
+          "close_minus_mid_ticks": -0.5
+        },
+        "index": {
+          "close": 833.84,
+          "bid": 834.16,
+          "ask": 834.22,
+          "mid": 834.19,
+          "bid_qty": 2,
+          "ask_qty": 1,
+          "quote_time": "2026-11-11T13:20:04+09:00",
+          "quote_age_s": 1.017699,
+          "close_minus_mid_ticks": -17.500000000001137
+        },
+        "evaluation_delay_after_bar_end_s": 5.017699
+      }
+    }
+  ],
+  "config": {
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "stop_z": 3.5,
+    "slippage_ticks": 1.0,
+    "cost_buffer": 1.5,
+    "max_hedge_error": 0.05,
+    "max_gross_notional": 100000000.0,
+    "baseline_window": 60
+  }
+}
