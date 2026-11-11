@@ -625,6 +625,17 @@ def main(argv=None):
     paper_test.add_argument("--configured-model", action="store_true", help="승인된 실제 LLM 사용; 기본값 mock")
     paper_test.add_argument("--env-file", help="실제 모델 사용 시 승인된 키가 있는 환경 파일")
     paper_test.add_argument("--output")
+    shadow = sub.add_parser("shadow-llm", help="저장 실행 원장의 진입 구간 사건을 복원해 두 단계 Claude 검토를 읽기 전용으로 재생. 주문·브로커 없음")
+    shadow.add_argument("--run-dir", required=True, help="events/observations/warmup_history/llm_audit가 있는 기존 실행 폴더(읽기만 함)")
+    shadow.add_argument("--env-file", help="승인된 Claude 설정 파일. --mock이 없으면 필수")
+    shadow.add_argument("--mock", action="store_true", help="고정 합성 응답으로 복원·연결만 검사. 네트워크 없음")
+    shadow.add_argument("--stage-timeout", type=float, default=35.0, help="단계별 모델 호출 한도(초), 기본 35, 최대 120")
+    shadow.add_argument("--events", choices=("all", "peak", "none"), default="all",
+                        help="사례별 모든 사건, 최대 |Z| 사건만, 또는 실제 사건 없이 합성 시나리오만 검토")
+    shadow.add_argument("--synthetic", choices=("all", "none"), default="all", help="합성 체제 시나리오(synthetic=true) 포함 여부")
+    shadow.add_argument("--max-gap-seconds", type=float, default=300, help="같은 사례로 묶는 봉 사건 간 최대 간격(초)")
+    shadow.add_argument("--report-dir", help="선택: comparison_table.md와 기록 사본을 쓸 발표 자료 폴더")
+    shadow.add_argument("--output", help="새 결과 폴더 경로")
     pipeline = sub.add_parser("run", help="후보→LLM 판단→승인 재검사→주문·청산 통합 실행")
     pipeline.add_argument("--mode", choices=("rehearsal", "paper", "demo"), default="rehearsal",
                           help="rehearsal: 전체 합성 시험, paper: 실제 시세·가상 주문, demo: NH 모의 주문")
@@ -749,6 +760,15 @@ def main(argv=None):
             from opportunity.llm_paper_rehearsal import run as llm_paper_run
             directory, summary = llm_paper_run(BASE, output=args.output, env_file=args.env_file,
                                                configured=args.configured_model)
+            print(json.dumps({"output": str(directory), **summary}, ensure_ascii=False, allow_nan=False, indent=2))
+            return 0 if summary["success"] else 1
+        if args.command == "shadow-llm":
+            from opportunity.llm_shadow_eval import run as shadow_run, write_report_material
+            directory, summary = shadow_run(BASE, run_dir=args.run_dir, output=args.output, env_file=args.env_file,
+                                            mock=args.mock, stage_timeout=args.stage_timeout, events=args.events,
+                                            synthetic=args.synthetic, max_gap_seconds=args.max_gap_seconds)
+            if args.report_dir and summary["success"]:
+                summary["report_dir"] = str(write_report_material(directory, args.report_dir))
             print(json.dumps({"output": str(directory), **summary}, ensure_ascii=False, allow_nan=False, indent=2))
             return 0 if summary["success"] else 1
         if args.command == "watch":

@@ -106,6 +106,10 @@ py -3.12 -m venv week04/.venv
 
 시장 설정의 `max_stream_delay_seconds`(기본 2.0초)는 웹소켓 체결·호가의 거래소 시각 대비 허용 수신 지연이다. 2026-11-11 DEMO 피드는 정상 체결이 2~3초 늦게 도착해 당일 설정은 5.0초를 사용했다. 호가 유효시간 5초·레그 간 2초 시차 검사는 그대로다. 전략과 분리된 주문 경로 스모크는 `Opportunity Engine/run.py smoke-demo --demo-orders`이며 [삼성전자 실행 안내](<Opportunity Engine/SAMSUNG_SETUP.md>)에 실측 결과를 적었다.
 
+## 저장 원장으로 LLM 그림자 평가
+
+후보가 네이티브 게이트에서 차단되어 모델 호출이 0회였던 실행도 `Opportunity Engine/run.py shadow-llm --run-dir <실행 폴더> --env-file week04/.env`로 사후에 같은 두 단계 Claude 검토를 읽기 전용으로 재생할 수 있다. 원장만 읽고 주문·브로커·실행기를 쓰지 않으며, 2026-11-11 진입 구간 9봉(13:04~13:20 KST)의 실측 결과와 합성 체제 비교는 [LLM 그림자 평가 보고서](reports/llm_shadow_20261111/README.md)에 정리했다. 명령 설명은 [Opportunity Engine README](<Opportunity Engine/README.md#llm-그림자-평가-읽기-전용>)를 본다.
+
 ## 웹소켓 연결만 검사
 
 웹소켓 접속키·연결·세션 초기화·구독·실제 시세 수신만 검사하려면 다음 명령을 사용한다. 기본 10초 동안 연결을 한 번만 시도하고, 실패 시 재접속하지 않는다. LLM·기업 자료 수집·베타 준비·계좌 조회·주문은 실행하지 않는다.

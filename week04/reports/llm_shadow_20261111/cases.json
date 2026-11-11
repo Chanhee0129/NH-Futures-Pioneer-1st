@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "case_id": "C1",
+      "sign": -1,
+      "direction": "LONG_SPREAD",
+      "first_at": "2026-11-11T13:04:19.009484+09:00",
+      "last_at": "2026-11-11T13:05:25.011380+09:00",
+      "events": [
+        {
+          "observed_at": "2026-11-11T13:04:19.009484+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.467787744291295,
+          "spread": 0.0007887795953763037,
+          "executable_z_score": -2.2340149919222605,
+          "round_trip_cost": 266151.4979999982,
+          "gross_profit_if_target_reached": 69417.05464748945,
+          "net_profit_if_target_reached": -196734.44335250877,
+          "gross_notional": 76747000.0
+        },
+        {
+          "observed_at": "2026-11-11T13:05:25.011380+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.8012504518176993,
+          "spread": 0.0001909722742913407,
+          "executable_z_score": -1.5051917322399713,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        }
+      ],
+      "closed_by": "rearm_z_reached",
+      "closed_at": "2026-11-11T13:08:06.057121+09:00",
+      "peak_observed_at": "2026-11-11T13:05:25.011380+09:00",
+      "peak_z_score": -2.8012504518176993,
+      "event_count": 2,
+      "reasons": [
+        "cost_exceeds_opportunity",
+        "executable_signal_not_valid"
+      ]
+    },
+    {
+      "case_id": "C2",
+      "sign": -1,
+      "direction": "LONG_SPREAD",
+      "first_at": "2026-11-11T13:11:11.031752+09:00",
+      "last_at": "2026-11-11T13:20:05.017699+09:00",
+      "events": [
+        {
+          "observed_at": "2026-11-11T13:11:11.031752+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.531425742956921,
+          "spread": 0.00010695403387845324,
+          "executable_z_score": -1.4368649242532043,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        },
+        {
+          "observed_at": "2026-11-11T13:13:06.019344+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -3.0098805260227115,
+          "spread": -0.0009164757110965548,
+          "executable_z_score": -2.184982953657941,
+          "round_trip_cost": 267118.56700000295,
+          "gross_profit_if_target_reached": 84404.03801279701,
+          "net_profit_if_target_reached": -182714.52898720594,
+          "gross_notional": 76438000.0
+        },
+        {
+          "observed_at": "2026-11-11T13:15:11.635449+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.1129552898587067,
+          "spread": 2.2935793465305582e-05,
+          "executable_z_score": -1.2636928940878804,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        },
+        {
+          "observed_at": "2026-11-11T13:16:09.013664+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.6462125736211237,
+          "spread": -0.0010004939515099644,
+          "executable_z_score": -1.5819463820835644,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        },
+        {
+          "observed_at": "2026-11-11T13:17:09.134775+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.7892474611035136,
+          "spread": -0.0015413672420151823,
+          "executable_z_score": -2.316914160188881,
+          "round_trip_cost": 266102.66700000386,
+          "gross_profit_if_target_reached": 106441.49860211741,
+          "net_profit_if_target_reached": -159661.16839788645,
+          "gross_notional": 76303000.0
+        },
+        {
+          "observed_at": "2026-11-11T13:18:10.159335+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.174587625849966,
+          "spread": -0.0008026076499378504,
+          "executable_z_score": -1.4796766213192183,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        },
+        {
+          "observed_at": "2026-11-11T13:20:05.017699+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.370039292695056,
+          "spread": -0.0015427500474713904,
+          "executable_z_score": -1.9882618655743287,
+          "round_trip_cost": null,
+          "gross_profit_if_target_reached": null,
+          "net_profit_if_target_reached": null,
+          "gross_notional": null
+        }
+      ],
+      "closed_by": "rearm_z_reached",
+      "closed_at": "2026-11-11T13:24:07.396909+09:00",
+      "peak_observed_at": "2026-11-11T13:13:06.019344+09:00",
+      "peak_z_score": -3.0098805260227115,
+      "event_count": 7,
+      "reasons": [
+        "cost_exceeds_opportunity",
+        "executable_signal_not_valid"
+      ]
+    }
+  ],
+  "entry_band_events": [
+    {
+      "observed_at": "2026-11-11T13:04:19.009484+09:00",
+      "status": "blocked",
+      "reason": "cost_exceeds_opportunity",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.467787744291295,
+      "spread": 0.0007887795953763037,
+      "executable_z_score": -2.2340149919222605,
+      "round_trip_cost": 266151.4979999982,
+      "gross_profit_if_target_reached": 69417.05464748945,
+      "net_profit_if_target_reached": -196734.44335250877,
+      "gross_notional": 76747000.0
+    },
+    {
+      "observed_at": "2026-11-11T13:05:25.011380+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.8012504518176993,
+      "spread": 0.0001909722742913407,
+      "executable_z_score": -1.5051917322399713,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    },
+    {
+      "observed_at": "2026-11-11T13:11:11.031752+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.531425742956921,
+      "spread": 0.00010695403387845324,
+      "executable_z_score": -1.4368649242532043,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    },
+    {
+      "observed_at": "2026-11-11T13:13:06.019344+09:00",
+      "status": "blocked",
+      "reason": "cost_exceeds_opportunity",
+      "first_failed_gate": "trade_check",
+      "z_score": -3.0098805260227115,
+      "spread": -0.0009164757110965548,
+      "executable_z_score": -2.184982953657941,
+      "round_trip_cost": 267118.56700000295,
+      "gross_profit_if_target_reached": 84404.03801279701,
+      "net_profit_if_target_reached": -182714.52898720594,
+      "gross_notional": 76438000.0
+    },
+    {
+      "observed_at": "2026-11-11T13:15:11.635449+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.1129552898587067,
+      "spread": 2.2935793465305582e-05,
+      "executable_z_score": -1.2636928940878804,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    },
+    {
+      "observed_at": "2026-11-11T13:16:09.013664+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.6462125736211237,
+      "spread": -0.0010004939515099644,
+      "executable_z_score": -1.5819463820835644,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    },
+    {
+      "observed_at": "2026-11-11T13:17:09.134775+09:00",
+      "status": "blocked",
+      "reason": "cost_exceeds_opportunity",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.7892474611035136,
+      "spread": -0.0015413672420151823,
+      "executable_z_score": -2.316914160188881,
+      "round_trip_cost": 266102.66700000386,
+      "gross_profit_if_target_reached": 106441.49860211741,
+      "net_profit_if_target_reached": -159661.16839788645,
+      "gross_notional": 76303000.0
+    },
+    {
+      "observed_at": "2026-11-11T13:18:10.159335+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.174587625849966,
+      "spread": -0.0008026076499378504,
+      "executable_z_score": -1.4796766213192183,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    },
+    {
+      "observed_at": "2026-11-11T13:20:05.017699+09:00",
+      "status": "blocked",
+      "reason": "executable_signal_not_valid",
+      "first_failed_gate": "trade_check",
+      "z_score": -2.370039292695056,
+      "spread": -0.0015427500474713904,
+      "executable_z_score": -1.9882618655743287,
+      "round_trip_cost": null,
+      "gross_profit_if_target_reached": null,
+      "net_profit_if_target_reached": null,
+      "gross_notional": null
+    }
+  ]
+}

@@ -447,6 +447,17 @@ python "week04/Opportunity Engine/run.py" replay `
 
 실행 결과의 `observations.jsonl`, `settings_used.json`, `llm_decisions.jsonl`을 각각 재생 입력·설정·응답으로 지정하면 같은 가상 실행을 다시 확인할 수 있다.
 
+## LLM 그림자 평가 (읽기 전용)
+
+`shadow-llm`은 저장된 실행 폴더의 `events.jsonl`·`observations.jsonl`·`warmup_history.jsonl`·`llm_audit/source_collection` 원장만 읽어, 진입 구간에 들어왔지만 네이티브 게이트(실행 호가 Z·비용)에서 차단된 봉을 복원하고 같은 두 단계 Claude 검토(Stage A 사건 분석 → Stage B 후보 검토 → 코드 결정 정책 → 네이티브 어댑터 변환)를 다시 실행한다. 엔진을 같은 관측으로 재생해 차단 직전 후보를 같은 공식으로 복원하며, 복원 결과의 거래 검사 수치가 원장의 `trade_check`와 다르면 실패한다. 증거는 결정 시각 이전의 마지막 수집 스냅샷에서 `max(published_at, first_seen_at) ≤ asof`인 문서만 쓴다. 브로커·실행기·주문 경로 모듈은 가져오지 않고, 결과의 `orders_sent`는 0으로 고정된다. 실행 중인 원장의 잠금·상태·SQLite 파일은 열지 않는다.
+
+```powershell
+python -X utf8 'week04/Opportunity Engine/run.py' shadow-llm --run-dir '<실행 폴더>' --env-file 'week04/.env' --report-dir 'week04/reports/llm_shadow_<날짜>'
+python -X utf8 'week04/Opportunity Engine/run.py' shadow-llm --run-dir '<실행 폴더>' --mock   # 네트워크 없이 복원·연결만 검사
+```
+
+라이브 검토기와의 의도된 차이는 하나다. 라이브에서는 현금 스프레드 가드가 실패하면 모델을 호출하지 않지만, 그림자 검토는 그 결과를 `quant_guard`에 기록만 하고 Stage A·B를 끝까지 실행해 모델의 근거·인용·판단을 관찰한다. 사례는 엔진의 재준비 규칙(|Z| ≤ `rearm_z`, 부호 반전, 봉 간격)으로 묶고, 합성 체제 시나리오(S1 새 구조적 공시, S2 이미 알려진 공시, S3 필수 공시 미확보, S4 수집기 지연)는 모든 기록에 `synthetic: true`로 표시된다. 2026-11-11 실측 결과는 [LLM 그림자 평가 보고서](../reports/llm_shadow_20261111/README.md)에 있다. 성과 개선의 근거가 아니라 LLM이 추가하는 위험 정보의 정확성·시의성 평가다.
+
 ## 출력
 
 | 파일 | 내용 |
