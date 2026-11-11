@@ -1,0 +1,929 @@
+{
+  "session_date": "2026-11-11",
+  "branch": "feat/week04-domestic-demo-validation",
+  "base_commit": "38fe9a6b0bb9e2f2c0eac0dff30f58360fa55985",
+  "notice": "계좌번호·인증값·주문번호 원문·계좌 절대금액은 포함하지 않는다. 주문번호는 SHA-256 앞 12자리다.",
+  "authentication": {
+    "api_check": {
+      "success": true,
+      "stages": [
+        {
+          "stage": "environment",
+          "status": "ok"
+        },
+        {
+          "stage": "access_token",
+          "status": "ok"
+        },
+        {
+          "stage": "websocket_key",
+          "status": "ok"
+        },
+        {
+          "stage": "product_detail",
+          "status": "ok"
+        },
+        {
+          "stage": "mini_futures",
+          "status": "ok"
+        },
+        {
+          "stage": "stock_master",
+          "status": "ok"
+        }
+      ],
+      "started_at": "2026-11-11T12:03:49.048424+09:00"
+    },
+    "account_check": {
+      "success": true,
+      "requests": 9,
+      "stages": [
+        {
+          "stage": "access_token",
+          "status": "ok"
+        },
+        {
+          "stage": "open-interest",
+          "status": "ok",
+          "http_status": 200,
+          "open_position_count": 0
+        },
+        {
+          "stage": "order-history",
+          "status": "ok",
+          "http_status": 200,
+          "order_history_count": 0,
+          "pending_order_count": 0
+        },
+        {
+          "stage": "price",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "orderable-quantity",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "orderable-quantity",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "price",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "orderable-quantity",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "orderable-quantity",
+          "status": "ok",
+          "http_status": 200
+        },
+        {
+          "stage": "deposit",
+          "status": "ok",
+          "http_status": 200
+        }
+      ],
+      "account_clear": true,
+      "token_source": "issued",
+      "scope_is_demo": true
+    },
+    "stream_check": {
+      "success": true,
+      "connection_verified": true,
+      "subscriptions_verified": true,
+      "all_channels_received": true,
+      "received_market_messages": 224,
+      "duration_seconds": 15.0,
+      "started_at": "2026-11-11T12:05:23.627623+09:00"
+    }
+  },
+  "daily_close": {
+    "end_date_probe": {
+      "end_today:A116B000": {
+        "request_end": "2026-11-11",
+        "nrec": "26",
+        "first": [
+          "20261002"
+        ],
+        "last": [
+          "20261110"
+        ]
+      },
+      "end_today:A056B000": {
+        "request_end": "2026-11-11",
+        "nrec": "26",
+        "first": [
+          "20261002"
+        ],
+        "last": [
+          "20261110"
+        ]
+      },
+      "end_yesterday:A116B000": {
+        "request_end": "2026-11-10",
+        "nrec": "25",
+        "first": [
+          "20261002"
+        ],
+        "last": [
+          "20261109"
+        ]
+      },
+      "end_yesterday:A056B000": {
+        "request_end": "2026-11-10",
+        "nrec": "25",
+        "first": [
+          "20261002"
+        ],
+        "last": [
+          "20261109"
+        ]
+      }
+    },
+    "finding": "NH chart-daily inq_ed_dt is exclusive: end=2026-11-10 returned last row 2026-11-09, end=2026-11-11 returned 2026-11-10 with no 2026-11-11 row.",
+    "before_fix": {
+      "A566B000": {
+        "last_date": "2026-11-09",
+        "freshness": "MISSING_LATEST_SESSION"
+      },
+      "A116B000": {
+        "last_date": "2026-11-09",
+        "freshness": "MISSING_LATEST_SESSION"
+      },
+      "A506B000": {
+        "last_date": "2026-11-09",
+        "freshness": "MISSING_LATEST_SESSION"
+      },
+      "A056B000": {
+        "last_date": "2026-11-09",
+        "freshness": "MISSING_LATEST_SESSION"
+      }
+    },
+    "after_fix": {
+      "A566B000": {
+        "last_date": "2026-11-10",
+        "freshness": "CURRENT"
+      },
+      "A116B000": {
+        "last_date": "2026-11-10",
+        "freshness": "CURRENT"
+      },
+      "A506B000": {
+        "last_date": "2026-11-10",
+        "freshness": "CURRENT"
+      },
+      "A056B000": {
+        "last_date": "2026-11-10",
+        "freshness": "CURRENT"
+      }
+    }
+  },
+  "beta": {
+    "session_date": "2026-11-11",
+    "window": 20,
+    "beta": 1.1754030613139432,
+    "r_squared": 0.9661885965218243,
+    "first_price_date": "2026-10-13",
+    "last_price_date": "2026-11-10",
+    "created_at": "2026-11-11T12:15:58.347816+09:00",
+    "max_stream_delay_seconds": 5.0,
+    "max_holding_seconds": 1800
+  },
+  "smoke": {
+    "run1": {
+      "success": false,
+      "error": "NameError: 스모크 실행을 완료하지 못했습니다.",
+      "failure_stage": "fill_tracking",
+      "orders_sent": 0,
+      "entry_block_reason": "stale_quote",
+      "note": "driver bug: snapshot refresher not wired, 5.0 s old quote at re-check; no order sent"
+    },
+    "run2": {
+      "success": true,
+      "demo_api_e2e_success": true,
+      "started_at": "2026-11-11T12:21:12.665890+09:00",
+      "completed_at": "2026-11-11T12:23:44.291401+09:00",
+      "candidate": {
+        "direction": "SHORT_SPREAD",
+        "legs": [
+          [
+            "A116B000",
+            "SELL",
+            17
+          ],
+          [
+            "A056B000",
+            "BUY",
+            1
+          ]
+        ],
+        "gross_notional": 76432000.0,
+        "hedge_error": 0.016319031134280015,
+        "round_trip_cost_estimate": 267130.3779999973,
+        "strategy_signal_gates_skipped": [
+          "executable_signal_not_valid",
+          "cost_exceeds_opportunity"
+        ]
+      },
+      "orders_sent": 4,
+      "cancels_sent": 0,
+      "requests_attempted": 32,
+      "orders": [
+        {
+          "symbol": "A116B000",
+          "side": "SELL",
+          "quantity": 17,
+          "scope": "entry",
+          "filled": 17,
+          "remaining": 0,
+          "cancelled": 0,
+          "id_sha256_12": "c7d5fc2e7a58"
+        },
+        {
+          "symbol": "A056B000",
+          "side": "BUY",
+          "quantity": 1,
+          "scope": "entry",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "id_sha256_12": "defcc03c61fb"
+        },
+        {
+          "symbol": "A116B000",
+          "side": "BUY",
+          "quantity": 17,
+          "scope": "exit",
+          "filled": 17,
+          "remaining": 0,
+          "cancelled": 0,
+          "id_sha256_12": "66cf0282b154"
+        },
+        {
+          "symbol": "A056B000",
+          "side": "SELL",
+          "quantity": 1,
+          "scope": "exit",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "id_sha256_12": "8c185ba59db2"
+        }
+      ],
+      "phase": "CLOSED",
+      "reason": "smoke_flatten_after_fill",
+      "fills_observed": 36,
+      "flat_verified": true,
+      "final_account_clear": true,
+      "pnl_price_verified": false,
+      "executor_pnl_krw": null,
+      "deposit_fee_delta_krw": 7123.0,
+      "orderable_cash_delta_krw": -79123.0,
+      "after_positions": 0,
+      "after_pending": 0,
+      "after_order_history_rows": 4
+    }
+  },
+  "strategy_run": {
+    "directory": "approved_pipeline_demo_20261111_strategy",
+    "summary_present": false,
+    "summary": null,
+    "warmup": {
+      "history_loaded": true,
+      "reference_bars": 5,
+      "seeded_bars": 209
+    },
+    "event_status_counts": {
+      "history_seeded": 1,
+      "volume_recovered": 522,
+      "discarded_bar": 11,
+      "observing": 62,
+      "quote_refreshed": 37294,
+      "blocked": 994,
+      "incomplete_bar": 5
+    },
+    "gate_reason_counts": {
+      "quote_refreshed:latest_quotes_updated": 37294,
+      "blocked:quote_time_skew": 862,
+      "volume_recovered:same_minute_cumulative_delta": 522,
+      "blocked:stale_quote": 118,
+      "observing:below_entry_threshold": 62,
+      "discarded_bar:partial_missing_or_empty_bar": 11,
+      "blocked:executable_signal_not_valid": 6,
+      "blocked:missing_trade_ticks": 5,
+      "incomplete_bar:missing_trade_ticks": 5,
+      "blocked:cost_exceeds_opportunity": 3,
+      "history_seeded:historical_bars_loaded": 1
+    },
+    "z_samples": 71,
+    "z_min": -3.0098805260227115,
+    "z_max": 1.2114238499031216,
+    "abs_z_max": 3.0098805260227115,
+    "candidates": 0,
+    "llm_decisions": 0,
+    "reviewed_candidates": 0,
+    "llm_decision_summary": {},
+    "strategy_orders_in_journal": 0,
+    "diagnose_candidates": {
+      "run": "approved_pipeline_demo_20261111_strategy",
+      "mode": "UNKNOWN",
+      "data_kinds": [
+        "live_market"
+      ],
+      "artifact_availability": {
+        "summary.json": false,
+        "events.jsonl": true,
+        "observations.jsonl": true,
+        "ws_messages.jsonl": true,
+        "candidates.jsonl": true,
+        "warmup_report.json": true,
+        "runtime_config.json": true,
+        "settings_used.json": true,
+        "daily_calibration_report.json": false
+      },
+      "start": "2026-11-11T12:30:05.538450+09:00",
+      "end": "2026-11-11T13:52:34.902208+09:00",
+      "clock_basis": "first/last recorded artifact timestamps; not process lifetime",
+      "pre_cutoff_observed_seconds": 4949.363758,
+      "ws_rows": 82943,
+      "market_frames": 82942,
+      "channels": {
+        "A056B000": {
+          "KA": 32346,
+          "KB": 35053
+        },
+        "A116B000": {
+          "KB": 9991,
+          "KA": 5552
+        }
+      },
+      "observation_rows": 38345,
+      "aligned_bars": 71,
+      "valid_leg_bars_lower_bound": {
+        "A116B000": 71,
+        "A056B000": 71
+      },
+      "unpaired_valid_leg_bars": null,
+      "leg_bar_basis": "distinct completed positive-volume snapshots; unpaired bars unlogged",
+      "history_seeded": true,
+      "seeded_bars": 209,
+      "beta_source": "daily_returns",
+      "beta": 1.1754030613139432,
+      "r_squared": 0.9661885965218243,
+      "calibration_freshness_now": {
+        "status": "VALID",
+        "latest_completed_session": "2026-11-10",
+        "latest_close_freshness_verified": true,
+        "calendar_version": "krx-day-2026-reviewed-20261110"
+      },
+      "z_observations": 71,
+      "max_abs_z": 3.0098805260227115,
+      "mean_abs_z": 1.0882390756233866,
+      "entry_band_hits": 9,
+      "candidate_count": 0,
+      "status_counts": {
+        "history_seeded": 1,
+        "volume_recovered": 522,
+        "discarded_bar": 11,
+        "observing": 62,
+        "quote_refreshed": 37294,
+        "blocked": 994,
+        "incomplete_bar": 5
+      },
+      "reason_counts": {
+        "historical_bars_loaded": 1,
+        "same_minute_cumulative_delta": 522,
+        "partial_missing_or_empty_bar": 11,
+        "below_entry_threshold": 62,
+        "latest_quotes_updated": 37294,
+        "quote_time_skew": 862,
+        "stale_quote": 118,
+        "missing_trade_ticks": 10,
+        "cost_exceeds_opportunity": 3,
+        "executable_signal_not_valid": 6
+      },
+      "first_gate_counts": {
+        "entry_signal": 62,
+        "trade_check": 9
+      },
+      "evaluation_trace": [
+        {
+          "observed_at": "2026-11-11T12:32:09.077805+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5402400264856551
+        },
+        {
+          "observed_at": "2026-11-11T12:33:06.038515+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.09650303630879846
+        },
+        {
+          "observed_at": "2026-11-11T12:34:15.034787+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.19322263616431828
+        },
+        {
+          "observed_at": "2026-11-11T12:35:08.088800+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.1737262742886446
+        },
+        {
+          "observed_at": "2026-11-11T12:36:05.055373+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.755365434424578
+        },
+        {
+          "observed_at": "2026-11-11T12:37:05.035552+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.4704669218370589
+        },
+        {
+          "observed_at": "2026-11-11T12:38:10.231922+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.3419001887403785
+        },
+        {
+          "observed_at": "2026-11-11T12:39:12.375186+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.722121017865351
+        },
+        {
+          "observed_at": "2026-11-11T12:40:07.029721+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.9778814817224734
+        },
+        {
+          "observed_at": "2026-11-11T12:41:11.060187+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.2933131121865445
+        },
+        {
+          "observed_at": "2026-11-11T12:42:19.034685+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.8782025906621573
+        },
+        {
+          "observed_at": "2026-11-11T12:43:19.205136+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.7862292854328998
+        },
+        {
+          "observed_at": "2026-11-11T12:44:09.582726+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.5388109583054532
+        },
+        {
+          "observed_at": "2026-11-11T12:45:14.049698+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.7153243875932414
+        },
+        {
+          "observed_at": "2026-11-11T12:46:07.243849+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.5958693675293462
+        },
+        {
+          "observed_at": "2026-11-11T12:47:05.093845+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.835607478465205
+        },
+        {
+          "observed_at": "2026-11-11T12:48:06.083604+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.29881750245730343
+        },
+        {
+          "observed_at": "2026-11-11T12:49:07.054185+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.15624313784319918
+        },
+        {
+          "observed_at": "2026-11-11T12:50:05.161312+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.28825627250207114
+        },
+        {
+          "observed_at": "2026-11-11T12:51:07.903421+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 1.2114238499031216
+        },
+        {
+          "observed_at": "2026-11-11T12:52:13.127775+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.3960635912427785
+        },
+        {
+          "observed_at": "2026-11-11T12:53:19.005729+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.1941670151639275
+        },
+        {
+          "observed_at": "2026-11-11T12:54:25.017922+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.7482004183616798
+        },
+        {
+          "observed_at": "2026-11-11T12:55:09.039078+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5345680772596481
+        },
+        {
+          "observed_at": "2026-11-11T12:58:05.213227+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.2091067021890993
+        },
+        {
+          "observed_at": "2026-11-11T12:59:11.482816+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.29601551577780766
+        },
+        {
+          "observed_at": "2026-11-11T13:02:07.679721+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.6662450355554084
+        },
+        {
+          "observed_at": "2026-11-11T13:03:06.081552+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5030075385630551
+        },
+        {
+          "observed_at": "2026-11-11T13:04:19.009484+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.467787744291295
+        },
+        {
+          "observed_at": "2026-11-11T13:05:25.011380+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.8012504518176993
+        },
+        {
+          "observed_at": "2026-11-11T13:08:06.057121+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.1723516893030128
+        },
+        {
+          "observed_at": "2026-11-11T13:09:06.075292+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.899881047683412
+        },
+        {
+          "observed_at": "2026-11-11T13:10:07.003972+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5020256367860554
+        },
+        {
+          "observed_at": "2026-11-11T13:11:11.031752+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.531425742956921
+        },
+        {
+          "observed_at": "2026-11-11T13:12:21.098144+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.9492570480579903
+        },
+        {
+          "observed_at": "2026-11-11T13:13:06.019344+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -3.0098805260227115
+        },
+        {
+          "observed_at": "2026-11-11T13:14:08.157584+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.538651289717278
+        },
+        {
+          "observed_at": "2026-11-11T13:15:11.635449+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.1129552898587067
+        },
+        {
+          "observed_at": "2026-11-11T13:16:09.013664+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.6462125736211237
+        },
+        {
+          "observed_at": "2026-11-11T13:17:09.134775+09:00",
+          "status": "blocked",
+          "reason": "cost_exceeds_opportunity",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.7892474611035136
+        },
+        {
+          "observed_at": "2026-11-11T13:18:10.159335+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.174587625849966
+        },
+        {
+          "observed_at": "2026-11-11T13:19:05.033405+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.7188444476434794
+        },
+        {
+          "observed_at": "2026-11-11T13:20:05.017699+09:00",
+          "status": "blocked",
+          "reason": "executable_signal_not_valid",
+          "first_failed_gate": "trade_check",
+          "z_score": -2.370039292695056
+        },
+        {
+          "observed_at": "2026-11-11T13:21:06.094690+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.6223640243942778
+        },
+        {
+          "observed_at": "2026-11-11T13:22:14.069400+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.5461165915135464
+        },
+        {
+          "observed_at": "2026-11-11T13:23:12.076147+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.8068372066386549
+        },
+        {
+          "observed_at": "2026-11-11T13:24:07.396909+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.8015215057879714
+        },
+        {
+          "observed_at": "2026-11-11T13:25:12.004153+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.045173113349321614
+        },
+        {
+          "observed_at": "2026-11-11T13:26:05.031262+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.712275288373719
+        },
+        {
+          "observed_at": "2026-11-11T13:27:25.197017+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.0322483337852562
+        },
+        {
+          "observed_at": "2026-11-11T13:28:09.398567+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.4876785669681616
+        },
+        {
+          "observed_at": "2026-11-11T13:29:15.028467+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5927958205182641
+        },
+        {
+          "observed_at": "2026-11-11T13:32:08.018371+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.3418626031128225
+        },
+        {
+          "observed_at": "2026-11-11T13:33:05.019452+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.2239423540082808
+        },
+        {
+          "observed_at": "2026-11-11T13:34:23.199867+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.0615166187639689
+        },
+        {
+          "observed_at": "2026-11-11T13:35:07.001961+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.465983616567164
+        },
+        {
+          "observed_at": "2026-11-11T13:36:13.484234+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5101549177899419
+        },
+        {
+          "observed_at": "2026-11-11T13:37:08.137622+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.165759075458228
+        },
+        {
+          "observed_at": "2026-11-11T13:38:21.037357+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.2094031846849993
+        },
+        {
+          "observed_at": "2026-11-11T13:39:06.033027+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.6689771780927504
+        },
+        {
+          "observed_at": "2026-11-11T13:40:12.033527+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.971756364479627
+        },
+        {
+          "observed_at": "2026-11-11T13:41:12.026572+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.6929587331013505
+        },
+        {
+          "observed_at": "2026-11-11T13:42:05.102793+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -1.2047100375503812
+        },
+        {
+          "observed_at": "2026-11-11T13:43:11.567449+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.08066718362357626
+        },
+        {
+          "observed_at": "2026-11-11T13:46:07.122057+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": 0.7321278900850109
+        },
+        {
+          "observed_at": "2026-11-11T13:47:05.139865+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.8532915759345144
+        },
+        {
+          "observed_at": "2026-11-11T13:48:05.029603+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.40915175219467464
+        },
+        {
+          "observed_at": "2026-11-11T13:49:05.000465+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.3814954156662039
+        },
+        {
+          "observed_at": "2026-11-11T13:50:05.101739+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.5217689575929342
+        },
+        {
+          "observed_at": "2026-11-11T13:51:05.065587+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.6635621233938219
+        },
+        {
+          "observed_at": "2026-11-11T13:52:08.047550+09:00",
+          "status": "observing",
+          "reason": "below_entry_threshold",
+          "first_failed_gate": "entry_signal",
+          "z_score": -0.35757761359158974
+        }
+      ],
+      "primary_blocker": "below_entry_threshold",
+      "evaluated_bars_without_entry_signal": 62,
+      "zero_candidate_types": [
+        "A",
+        "C"
+      ],
+      "llm_calls": null,
+      "orders_sent": null,
+      "simulated_orders": null,
+      "diagnostic_orders_sent": 0,
+      "diagnostic_network_calls": 0
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 4주차 · 복수상품·스프레드 전략
 
+2026-11-11 실제 NH DEMO 검증은 [국내 DEMO 검증 보고서](DOMESTIC_DEMO_VALIDATION_20261111.md)를 따른다. 주문 경로 스모크(4건 주문·전량 체결·평탄 확인)로 **DEMO_API_E2E_SUCCESS**를 확인했고, 기존 게이트를 유지한 전략 실행은 Z −3.01~+1.21 범위에서 진입 구간 9건이 모두 게이트에서 탈락해 **STRATEGY_E2E_SUCCESS는 미검증**이다. NH 일봉 종료일 배타 처리와 웹소켓 지연 허용(`max_stream_delay_seconds`)을 수정했고, 비용 게이트 탈락 분해는 [게이트 분석](reports/gate_analysis_20261111/README.md)에 있다.
+
 2026-11-10 2차 검증은 [후보 0건·인증·일봉 신선도 보고서](PHASE2_READINESS_20261110.md)를 따른다. 자동 발급 DEMO 계좌 조회와 합성 삼성 후보의 실제 Claude→Paper는 성공했지만, 현재 일봉은 11/06까지만 반환되어 최신 베타 준비를 차단한다. 실제 시장 후보의 NH 주문·체결·청산은 미검증이다. `diagnose-candidates`는 저장 원장만 분석하며, `llm-paper-rehearsal`은 NH 통신 없이 합성 후보를 가상 체결까지 검사한다.
 
 2026-11-10 RSS 시간대 오류 수정과 실제 HTTP·Claude·NH 검증 결과는 [RSS 검증 기록](RSS_FIX_VALIDATION_20261110.md)에 구분해 기록한다. 과거 계좌 조회 성공은 현재 토큰의 유효성을 보장하지 않는다. 실행·회귀 검사는 Python 3.11 이상을 사용한다.
