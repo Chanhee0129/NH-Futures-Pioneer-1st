@@ -1,0 +1,311 @@
+{
+  "at_utc": "2026-11-12T14:25:56.026020+00:00",
+  "at_kst": "2026-11-12T23:25:56.026020+09:00",
+  "environment": "DEMO",
+  "orders_sent": 0,
+  "usdkrw": 1336.7,
+  "fx_basis": "NH_DEMO_deposit.ref_exrt; broker_reference_not_tradable_spot",
+  "account": {
+    "positions": 0,
+    "pending": 0,
+    "orders_today": 26
+  },
+  "fee_per_side_usd": 2,
+  "fee_source": "https://www.futures.co.kr/content/Getcontent.do?content=3000167",
+  "margin_source": "https://www.futures.co.kr/DepositOsFutures/api/SGBS7108Q01.do",
+  "blocks": {},
+  "instruments": {
+    "MGC": {
+      "symbol": "MGCZ26",
+      "month": "202612",
+      "exchange": "FCME",
+      "multiplier": 10.0,
+      "tick": 0.1,
+      "tick_usd": 1.0,
+      "expiry": "2026-11-30",
+      "first_notice": "2026-11-30",
+      "delivery": "PHYSICAL",
+      "public_margin": {
+        "cmdtcd": "MGC",
+        "ctr_mrgn_amt": "2209",
+        "mtn_mrgn": "2008",
+        "mrgn_rt": "2209",
+        "ctr_unt": "10",
+        "tick_unt": "0.1",
+        "tick_val": "1",
+        "apl_dt": "20261111",
+        "curr_cd": "USD",
+        "cmdt_nm": "Micro Gold"
+      },
+      "public_margin_all_keys": [
+        "apl_dt",
+        "cmdt_div_cd_nm",
+        "cmdt_grp_cd",
+        "cmdt_grp_nm",
+        "cmdt_nm",
+        "cmdtcd",
+        "ctr_mrgn_amt",
+        "ctr_unt",
+        "ctr_wth_unt",
+        "curr_cd",
+        "delv_div_cd",
+        "delv_div_nm",
+        "exch_vcd",
+        "fts_opt_div_cd",
+        "fts_opt_div_nm",
+        "ko_cmdt_nm",
+        "mrgn_rt",
+        "mtn_mrgn",
+        "prc_aj_unt",
+        "tick_unt",
+        "tick_val"
+      ],
+      "book": {
+        "bid": [
+          [
+            "3907.6",
+            5
+          ],
+          [
+            "3907.5",
+            7
+          ],
+          [
+            "3907.4",
+            10
+          ],
+          [
+            "3907.3",
+            7
+          ],
+          [
+            "3907.2",
+            6
+          ]
+        ],
+        "ask": [
+          [
+            "3907.9",
+            3
+          ],
+          [
+            "3908",
+            6
+          ],
+          [
+            "3908.1",
+            6
+          ],
+          [
+            "3908.2",
+            5
+          ],
+          [
+            "3908.3",
+            9
+          ]
+        ]
+      },
+      "book_time": "232556",
+      "book_received_kst": "2026-11-12T23:25:56.091564+09:00",
+      "spread_ticks": 3.0,
+      "orderable_buy": {
+        "buy_cls_psb_qty": "00000000000000.000000000",
+        "new_buy_ord_psb_qty": "00000000000045.000000000",
+        "cur_cd": "USD",
+        "sel_ord_psb_qty": "00000000000045.000000000",
+        "new_sel_ord_psb_qty": "00000000000045.000000000",
+        "buy_ord_psb_qty": "00000000000045.000000000",
+        "ord_psb_amt": "00000000000000100132.250",
+        "sel_cls_psb_qty": "00000000000000.000000000"
+      },
+      "orderable_sell": {
+        "buy_cls_psb_qty": "00000000000000.000000000",
+        "new_buy_ord_psb_qty": "00000000000045.000000000",
+        "cur_cd": "USD",
+        "sel_ord_psb_qty": "00000000000045.000000000",
+        "new_sel_ord_psb_qty": "00000000000045.000000000",
+        "buy_ord_psb_qty": "00000000000045.000000000",
+        "ord_psb_amt": "00000000000000100132.250",
+        "sel_cls_psb_qty": "00000000000000.000000000"
+      },
+      "notional_krw_per_contract": 52236899,
+      "notional_usd_per_contract": 39079.0,
+      "public_margin_refetched_at_utc": "2026-11-12T14:26:16.427606+00:00"
+    },
+    "MCL": {
+      "symbol": "MCLF27",
+      "month": "202701",
+      "exchange": "FCME",
+      "multiplier": 100.0,
+      "tick": 0.01,
+      "tick_usd": 1.0,
+      "expiry": "2026-12-18",
+      "first_notice": "2026-12-18",
+      "delivery": "CASH",
+      "public_margin": {
+        "cmdtcd": "MCL",
+        "ctr_mrgn_amt": "926",
+        "mtn_mrgn": "842",
+        "mrgn_rt": "926",
+        "ctr_unt": "100",
+        "tick_unt": "0.01",
+        "tick_val": "1",
+        "apl_dt": "20261111",
+        "curr_cd": "USD",
+        "cmdt_nm": "Micro WTI Crude Oil"
+      },
+      "public_margin_all_keys": [
+        "apl_dt",
+        "cmdt_div_cd_nm",
+        "cmdt_grp_cd",
+        "cmdt_grp_nm",
+        "cmdt_nm",
+        "cmdtcd",
+        "ctr_mrgn_amt",
+        "ctr_unt",
+        "ctr_wth_unt",
+        "curr_cd",
+        "delv_div_cd",
+        "delv_div_nm",
+        "exch_vcd",
+        "fts_opt_div_cd",
+        "fts_opt_div_nm",
+        "ko_cmdt_nm",
+        "mrgn_rt",
+        "mtn_mrgn",
+        "prc_aj_unt",
+        "tick_unt",
+        "tick_val"
+      ],
+      "book": {
+        "bid": [
+          [
+            "85.43",
+            3
+          ],
+          [
+            "85.42",
+            10
+          ],
+          [
+            "85.41",
+            2
+          ],
+          [
+            "85.4",
+            2
+          ],
+          [
+            "85.39",
+            4
+          ]
+        ],
+        "ask": [
+          [
+            "85.45",
+            1
+          ],
+          [
+            "85.46",
+            6
+          ],
+          [
+            "85.47",
+            9
+          ],
+          [
+            "85.48",
+            1
+          ],
+          [
+            "85.49",
+            3
+          ]
+        ]
+      },
+      "book_time": "232557",
+      "book_received_kst": "2026-11-12T23:25:57.317325+09:00",
+      "spread_ticks": 2.0,
+      "orderable_buy": {
+        "buy_cls_psb_qty": "00000000000000.000000000",
+        "new_buy_ord_psb_qty": "00000000000107.000000000",
+        "cur_cd": "USD",
+        "sel_ord_psb_qty": "00000000000107.000000000",
+        "new_sel_ord_psb_qty": "00000000000107.000000000",
+        "buy_ord_psb_qty": "00000000000107.000000000",
+        "ord_psb_amt": "00000000000000100132.250",
+        "sel_cls_psb_qty": "00000000000000.000000000"
+      },
+      "orderable_sell": {
+        "buy_cls_psb_qty": "00000000000000.000000000",
+        "new_buy_ord_psb_qty": "00000000000107.000000000",
+        "cur_cd": "USD",
+        "sel_ord_psb_qty": "00000000000107.000000000",
+        "new_sel_ord_psb_qty": "00000000000107.000000000",
+        "buy_ord_psb_qty": "00000000000107.000000000",
+        "ord_psb_amt": "00000000000000100132.250",
+        "sel_cls_psb_qty": "00000000000000.000000000"
+      },
+      "notional_krw_per_contract": 11422102,
+      "notional_usd_per_contract": 8545.0,
+      "public_margin_refetched_at_utc": "2026-11-12T14:26:16.427606+00:00"
+    }
+  },
+  "deposit": {
+    "cur_cd": "USD",
+    "biz_dt": "20261112",
+    "fut_cls_pl_amt": "212.250",
+    "pstn_mrgn": "0.000",
+    "fee": "80.000",
+    "aff_mrgn_amt": "0.000",
+    "td_ck_dps_amt": "0.000",
+    "strt_dps_sbst_amt": "0.000",
+    "opt_ord_mrgn": "0.000",
+    "opt_sel_amt": "0.000",
+    "td_rnd_amt": "0.000",
+    "dps_tot_amt": "100000.000",
+    "cls_pl_amt": "212.250",
+    "nxd_stl_pla_amt": "0.000",
+    "fut_opint_pl_amt": "0.000",
+    "tot_acc_aset_wth_amt": "100132.250",
+    "opt_mkt_val_amt": "0.000",
+    "nxd_dpg_csh_amt": "100132.250",
+    "td_csh_dps_amt": "0.000",
+    "mtn_mrgn": "0.000",
+    "wdw_psb_amt": "99920.000",
+    "fx_psb_amt": "99920.000",
+    "pl_amt": "0.000",
+    "init_mrgn": "0.000",
+    "pv_typ_amt": "0.000",
+    "adt_mrgn": "0.000",
+    "strt_dps_tot_amt": "100000.000",
+    "etc_fee": "0.000",
+    "dps_sbst_amt": "0.000",
+    "td_ck_wdw_amt": "0.000",
+    "strt_dps_csh_amt": "100000.000",
+    "etc_out_amt": "0.000",
+    "dps_aset_amt": "100132.250",
+    "opt_trd_amt": "0.000",
+    "dps_fcur_amt": "0.000",
+    "ord_mrgn": "0.000",
+    "fut_ord_mrgn": "0.000",
+    "fut_tp_opt_opint_pl_amt": "0.000",
+    "opt_buy_mkt_val_amt": "0.000",
+    "strt_dps_fcur_blc_amt": "0.000",
+    "dps_csh_amt": "100000.000",
+    "rnd_amt": "0.000",
+    "ord_psb_amt": "100132.250",
+    "ftr_drw_pla_amt": "0.000",
+    "opt_sel_mkt_val_amt": "0.000",
+    "fut_tp_opt_opint_cls_amt": "0.000",
+    "urv_amt": "0.000",
+    "opt_pl_amt": "0.000",
+    "td_csh_wdw_amt": "0.000",
+    "ref_exrt": "1336.7000000000",
+    "etc_rnd_amt": "0.000",
+    "mgg_incd_tot_acc_aset_wth_amt": "100132.250",
+    "opt_buy_amt": "0.000"
+  },
+  "rest_calls": 27
+}

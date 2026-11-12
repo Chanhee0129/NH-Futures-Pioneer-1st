@@ -1,0 +1,89 @@
+{
+  "MGC:H1": {
+    "committed_trades": 38,
+    "committed_net_usd": -200.0,
+    "engine_trades": 38,
+    "engine_net_usd": -200.0,
+    "engine_equals_committed": true,
+    "oos_days": 14
+  },
+  "MCL:H1": {
+    "committed_trades": 30,
+    "committed_net_usd": -209.0,
+    "engine_trades": 30,
+    "engine_net_usd": -209.0,
+    "engine_equals_committed": true,
+    "oos_days": 9
+  },
+  "rehearsal_20261112": {
+    "net_from_fills_usd": 197.0,
+    "expected_usd": 197.0,
+    "match": true,
+    "by_root": {
+      "MGC": {
+        "trades": 4,
+        "net_usd": 215.0
+      },
+      "MCL": {
+        "trades": 1,
+        "net_usd": -18.0
+      }
+    },
+    "bar_replay_1_contract": {
+      "trades": 5,
+      "net_usd": 183.0,
+      "detail": [
+        {
+          "root": "MGC",
+          "direction": "SHORT",
+          "entry_time": "2026-11-12T15:50:00+09:00",
+          "exit_time": "2026-11-12T15:54:00+09:00",
+          "entry": 3975.55,
+          "exit": 3970.9,
+          "reason": "TARGET",
+          "net_usd": 42.5
+        },
+        {
+          "root": "MGC",
+          "direction": "SHORT",
+          "entry_time": "2026-11-12T16:11:00+09:00",
+          "exit_time": "2026-11-12T16:33:00+09:00",
+          "entry": 3969.25,
+          "exit": 3963.3,
+          "reason": "TARGET",
+          "net_usd": 55.5
+        },
+        {
+          "root": "MGC",
+          "direction": "SHORT",
+          "entry_time": "2026-11-12T17:12:00+09:00",
+          "exit_time": "2026-11-12T17:22:00+09:00",
+          "entry": 3963.15,
+          "exit": 3957.9,
+          "reason": "TARGET",
+          "net_usd": 48.5
+        },
+        {
+          "root": "MCL",
+          "direction": "LONG",
+          "entry_time": "2026-11-12T17:30:00+09:00",
+          "exit_time": "2026-11-12T17:31:00+09:00",
+          "entry": 86.39,
+          "exit": 86.24,
+          "reason": "STOP",
+          "net_usd": -19.0
+        },
+        {
+          "root": "MGC",
+          "direction": "SHORT",
+          "entry_time": "2026-11-12T17:41:00+09:00",
+          "exit_time": "2026-11-12T17:48:00+09:00",
+          "entry": 3951.95,
+          "exit": 3946.0,
+          "reason": "TARGET",
+          "net_usd": 55.5
+        }
+      ]
+    }
+  }
+}

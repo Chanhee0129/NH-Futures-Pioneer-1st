@@ -1,0 +1,351 @@
+[
+  {
+    "candidate": "conservative",
+    "config": "default.json",
+    "roots": "MGC,MCL",
+    "checks": [
+      {
+        "name": "config_loads",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "max_contracts": 1,
+          "max_gross_krw": 100000000,
+          "strategy_loss_limit_usd": 150
+        }
+      },
+      {
+        "name": "only_three_risk_keys_changed",
+        "root": null,
+        "status": "PASS",
+        "evidence": []
+      },
+      {
+        "name": "account_flat_in_snapshot",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "positions": 0,
+          "pending": 0,
+          "orders_today": 26
+        }
+      },
+      {
+        "name": "notional_under_cap",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "quantity": 1,
+          "notional_krw": 52238236,
+          "cap_krw": 100000000
+        }
+      },
+      {
+        "name": "margin_with_buffer",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "margin_usd": 2209.0,
+          "equity_usd": 100132.25
+        }
+      },
+      {
+        "name": "nh_orderable_quantity",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "orderable": 45,
+          "quantity": 1
+        }
+      },
+      {
+        "name": "worst_single_stop_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "worst_stop_usd": 49.0,
+          "limit_usd": 150.0
+        }
+      },
+      {
+        "name": "three_worst_stops_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "three_stops_usd": 147.0,
+          "limit_usd": 150.0
+        }
+      },
+      {
+        "name": "best_size_covers_quantity_in_snapshot",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "best_size_min_side": 3,
+          "quantity": 1,
+          "note": "live QUOTE_SIZE rejects the entry when best size < quantity"
+        }
+      },
+      {
+        "name": "notional_under_cap",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "quantity": 1,
+          "notional_krw": 11423438,
+          "cap_krw": 100000000
+        }
+      },
+      {
+        "name": "margin_with_buffer",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "margin_usd": 926.0,
+          "equity_usd": 100132.25
+        }
+      },
+      {
+        "name": "nh_orderable_quantity",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "orderable": 107,
+          "quantity": 1
+        }
+      },
+      {
+        "name": "worst_single_stop_within_limit",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "worst_stop_usd": 40.0,
+          "limit_usd": 150.0
+        }
+      },
+      {
+        "name": "three_worst_stops_within_limit",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "three_stops_usd": 120.0,
+          "limit_usd": 150.0
+        }
+      },
+      {
+        "name": "best_size_covers_quantity_in_snapshot",
+        "root": "MCL",
+        "status": "PASS",
+        "evidence": {
+          "best_size_min_side": 1,
+          "quantity": 1,
+          "note": "live QUOTE_SIZE rejects the entry when best size < quantity"
+        }
+      }
+    ],
+    "snapshot_at_kst": "2026-11-12T23:25:56.026020+09:00",
+    "status": "PASS",
+    "run_commands": [
+      "python -X utf8 -m week03.competition preflight --config week03/competition/config/default.json --clock <clock.json>",
+      "python -X utf8 -u -m week03.competition demo --config week03/competition/config/default.json --roots MGC,MCL --edge-mode EXPERIMENTAL_DEMO --history <history> --demo-orders"
+    ]
+  },
+  {
+    "candidate": "neutral_mgc2",
+    "config": "neutral_mgc2.json",
+    "roots": "MGC",
+    "checks": [
+      {
+        "name": "config_loads",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "max_contracts": 2,
+          "max_gross_krw": 200000000,
+          "strategy_loss_limit_usd": 300
+        }
+      },
+      {
+        "name": "only_three_risk_keys_changed",
+        "root": null,
+        "status": "PASS",
+        "evidence": [
+          "risk.max_contracts",
+          "risk.max_gross_krw",
+          "risk.strategy_loss_limit_usd"
+        ]
+      },
+      {
+        "name": "account_flat_in_snapshot",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "positions": 0,
+          "pending": 0,
+          "orders_today": 26
+        }
+      },
+      {
+        "name": "notional_under_cap",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "quantity": 2,
+          "notional_krw": 104476472,
+          "cap_krw": 200000000
+        }
+      },
+      {
+        "name": "margin_with_buffer",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "margin_usd": 4418.0,
+          "equity_usd": 100132.25
+        }
+      },
+      {
+        "name": "nh_orderable_quantity",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "orderable": 45,
+          "quantity": 2
+        }
+      },
+      {
+        "name": "worst_single_stop_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "worst_stop_usd": 98.0,
+          "limit_usd": 300.0
+        }
+      },
+      {
+        "name": "three_worst_stops_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "three_stops_usd": 294.0,
+          "limit_usd": 300.0
+        }
+      },
+      {
+        "name": "best_size_covers_quantity_in_snapshot",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "best_size_min_side": 3,
+          "quantity": 2,
+          "note": "live QUOTE_SIZE rejects the entry when best size < quantity"
+        }
+      }
+    ],
+    "snapshot_at_kst": "2026-11-12T23:25:56.026020+09:00",
+    "status": "PASS",
+    "run_commands": [
+      "python -X utf8 -m week03.competition preflight --config week03/competition/research_sizing/final/candidates/neutral_mgc2.json --clock <clock.json>",
+      "python -X utf8 -u -m week03.competition demo --config week03/competition/research_sizing/final/candidates/neutral_mgc2.json --roots MGC --edge-mode EXPERIMENTAL_DEMO --history <history> --demo-orders"
+    ]
+  },
+  {
+    "candidate": "aggressive_mgc3",
+    "config": "aggressive_mgc3.json",
+    "roots": "MGC",
+    "checks": [
+      {
+        "name": "config_loads",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "max_contracts": 3,
+          "max_gross_krw": 200000000,
+          "strategy_loss_limit_usd": 500
+        }
+      },
+      {
+        "name": "only_three_risk_keys_changed",
+        "root": null,
+        "status": "PASS",
+        "evidence": [
+          "risk.max_contracts",
+          "risk.max_gross_krw",
+          "risk.strategy_loss_limit_usd"
+        ]
+      },
+      {
+        "name": "account_flat_in_snapshot",
+        "root": null,
+        "status": "PASS",
+        "evidence": {
+          "positions": 0,
+          "pending": 0,
+          "orders_today": 26
+        }
+      },
+      {
+        "name": "notional_under_cap",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "quantity": 3,
+          "notional_krw": 156714708,
+          "cap_krw": 200000000
+        }
+      },
+      {
+        "name": "margin_with_buffer",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "margin_usd": 6627.0,
+          "equity_usd": 100132.25
+        }
+      },
+      {
+        "name": "nh_orderable_quantity",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "orderable": 45,
+          "quantity": 3
+        }
+      },
+      {
+        "name": "worst_single_stop_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "worst_stop_usd": 147.0,
+          "limit_usd": 500.0
+        }
+      },
+      {
+        "name": "three_worst_stops_within_limit",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "three_stops_usd": 441.0,
+          "limit_usd": 500.0
+        }
+      },
+      {
+        "name": "best_size_covers_quantity_in_snapshot",
+        "root": "MGC",
+        "status": "PASS",
+        "evidence": {
+          "best_size_min_side": 3,
+          "quantity": 3,
+          "note": "live QUOTE_SIZE rejects the entry when best size < quantity"
+        }
+      }
+    ],
+    "snapshot_at_kst": "2026-11-12T23:25:56.026020+09:00",
+    "status": "PASS",
+    "run_commands": [
+      "python -X utf8 -m week03.competition preflight --config week03/competition/research_sizing/final/candidates/aggressive_mgc3.json --clock <clock.json>",
+      "python -X utf8 -u -m week03.competition demo --config week03/competition/research_sizing/final/candidates/aggressive_mgc3.json --roots MGC --edge-mode EXPERIMENTAL_DEMO --history <history> --demo-orders"
+    ]
+  }
+]

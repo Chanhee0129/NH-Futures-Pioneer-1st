@@ -1,0 +1,314 @@
+{
+  "snapshot_at_kst": "2026-11-12T23:25:56.026020+09:00",
+  "equity_usd": 100132.25,
+  "usdkrw": 1336.7,
+  "margins_initial_usd": {
+    "MGC": 2209.0,
+    "MCL": 926.0
+  },
+  "margins_maintenance_usd": {
+    "MGC": 2008.0,
+    "MCL": 842.0
+  },
+  "prices_ask": {
+    "MGC": 3907.9,
+    "MCL": 85.45
+  },
+  "notional_krw_per_contract_at_limit_price": {
+    "MGC": 52238236,
+    "MCL": 11423438
+  },
+  "max_risk_ticks_oos": {
+    "MGC": 40,
+    "MCL": 32
+  },
+  "median_risk_ticks_oos": {
+    "MGC": 29,
+    "MCL": 19
+  },
+  "worst_planned_loss_per_contract_usd": {
+    "MGC": 49.0,
+    "MCL": 40.0
+  },
+  "median_planned_loss_per_contract_usd": {
+    "MGC": 38.0,
+    "MCL": 27.0
+  },
+  "adverse_moves_ticks": {
+    "MGC": {
+      "bars": 3966,
+      "one_min_p50": 12.0,
+      "one_min_p95": 30.0,
+      "one_min_p99": 44.0,
+      "one_min_max": 137.0,
+      "five_min_p99": 78.0,
+      "five_min_max": 131.0
+    },
+    "MCL": {
+      "bars": 3206,
+      "one_min_p50": 3.0,
+      "one_min_p95": 13.0,
+      "one_min_p99": 20.0,
+      "one_min_max": 62.0,
+      "five_min_p99": 50.0,
+      "five_min_max": 78.0
+    }
+  },
+  "depth_capture": {
+    "MGC": {
+      "BUY": {
+        "1": {
+          "p_best_size_ge_q": 1.0,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.0
+        },
+        "2": {
+          "p_best_size_ge_q": 0.8312,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0844,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.5
+        },
+        "3": {
+          "p_best_size_ge_q": 0.7029,
+          "p_fits_within_1_tick": 0.9919,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.158,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.6667
+        },
+        "5": {
+          "p_best_size_ge_q": 0.1997,
+          "p_fits_within_1_tick": 0.9562,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.3711,
+          "extra_ticks_median": 0.4,
+          "extra_ticks_p90": 0.8
+        },
+        "8": {
+          "p_best_size_ge_q": 0.0114,
+          "p_fits_within_1_tick": 0.6526,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.6796,
+          "extra_ticks_median": 0.625,
+          "extra_ticks_p90": 1.125
+        },
+        "10": {
+          "p_best_size_ge_q": 0.0016,
+          "p_fits_within_1_tick": 0.3149,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.8692,
+          "extra_ticks_median": 0.8,
+          "extra_ticks_p90": 1.3
+        }
+      },
+      "SELL": {
+        "1": {
+          "p_best_size_ge_q": 1.0,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.0
+        },
+        "2": {
+          "p_best_size_ge_q": 0.7987,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.1006,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.5
+        },
+        "3": {
+          "p_best_size_ge_q": 0.6364,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.1883,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.6667
+        },
+        "5": {
+          "p_best_size_ge_q": 0.2549,
+          "p_fits_within_1_tick": 0.9692,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.3737,
+          "extra_ticks_median": 0.4,
+          "extra_ticks_p90": 0.8
+        },
+        "8": {
+          "p_best_size_ge_q": 0.0455,
+          "p_fits_within_1_tick": 0.7029,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.6469,
+          "extra_ticks_median": 0.625,
+          "extra_ticks_p90": 1.125
+        },
+        "10": {
+          "p_best_size_ge_q": 0.0244,
+          "p_fits_within_1_tick": 0.4529,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.8131,
+          "extra_ticks_median": 0.8,
+          "extra_ticks_p90": 1.3
+        }
+      }
+    },
+    "MCL": {
+      "BUY": {
+        "1": {
+          "p_best_size_ge_q": 1.0,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.0
+        },
+        "2": {
+          "p_best_size_ge_q": 0.7987,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.1007,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.5
+        },
+        "3": {
+          "p_best_size_ge_q": 0.5646,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.2122,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.6667
+        },
+        "5": {
+          "p_best_size_ge_q": 0.3126,
+          "p_fits_within_1_tick": 0.9771,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.3876,
+          "extra_ticks_median": 0.4,
+          "extra_ticks_p90": 0.8
+        },
+        "8": {
+          "p_best_size_ge_q": 0.1489,
+          "p_fits_within_1_tick": 0.8953,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.5761,
+          "extra_ticks_median": 0.625,
+          "extra_ticks_p90": 0.875
+        },
+        "10": {
+          "p_best_size_ge_q": 0.0753,
+          "p_fits_within_1_tick": 0.8085,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.6776,
+          "extra_ticks_median": 0.7,
+          "extra_ticks_p90": 1.1
+        }
+      },
+      "SELL": {
+        "1": {
+          "p_best_size_ge_q": 1.0,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.0
+        },
+        "2": {
+          "p_best_size_ge_q": 0.8003,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.0998,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.5
+        },
+        "3": {
+          "p_best_size_ge_q": 0.563,
+          "p_fits_within_1_tick": 1.0,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.2122,
+          "extra_ticks_median": 0.0,
+          "extra_ticks_p90": 0.6667
+        },
+        "5": {
+          "p_best_size_ge_q": 0.3175,
+          "p_fits_within_1_tick": 0.9247,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.4056,
+          "extra_ticks_median": 0.4,
+          "extra_ticks_p90": 0.8
+        },
+        "8": {
+          "p_best_size_ge_q": 0.1702,
+          "p_fits_within_1_tick": 0.8511,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.5921,
+          "extra_ticks_median": 0.625,
+          "extra_ticks_p90": 1.0
+        },
+        "10": {
+          "p_best_size_ge_q": 0.0917,
+          "p_fits_within_1_tick": 0.7725,
+          "p_fits_in_5_levels": 1.0,
+          "extra_ticks_mean": 0.6941,
+          "extra_ticks_median": 0.7,
+          "extra_ticks_p90": 1.2
+        }
+      }
+    }
+  },
+  "depth_snapshots": {
+    "MGC": 616,
+    "MCL": 611
+  },
+  "quantities": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10
+  ],
+  "caps": {
+    "A_1e8": 100000000.0,
+    "B_2e8": 200000000.0,
+    "C_3e8": 300000000.0,
+    "D_5e8": 500000000.0,
+    "E_risk_based": null
+  },
+  "budgets": [
+    150,
+    300,
+    500,
+    750,
+    1000
+  ],
+  "seeds": 100,
+  "partial_assumption": [
+    0.2,
+    0.5
+  ],
+  "code_limits": {
+    "max_contracts": 3,
+    "strategy_loss_limit_usd": 500
+  },
+  "admitting_cap": {
+    "1": "A_1e8",
+    "2": "B_2e8",
+    "3": "B_2e8",
+    "5": "C_3e8",
+    "8": "D_5e8",
+    "10": "E_risk_based"
+  },
+  "scaled_budget": {
+    "1": 150,
+    "2": 300,
+    "3": 500,
+    "5": 750,
+    "8": 1000,
+    "10": 1000
+  }
+}

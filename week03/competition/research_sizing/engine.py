@@ -13,7 +13,7 @@ from ..common import KST, parse_hm
 from ..strategy.hypotheses import LONG, exit_levels, trail
 
 BLOCKS = ('STRATEGY_LOSS_LIMIT', 'CONSECUTIVE_LOSS_STOP', 'MAX_TRADES_PER_DAY', 'POSITION_LIMIT', 'QUOTE_SIZE',
-          'NOTIONAL_CAP', 'MARGIN_INSUFFICIENT', 'RISK_BUDGET_TOO_SMALL')
+          'NOTIONAL_CAP', 'MARGIN_INSUFFICIENT', 'RISK_BUDGET_TOO_SMALL', 'PLANNED_LOSS_OVER_LIMIT')
 
 
 class Account:
@@ -28,18 +28,26 @@ class Policy:
     """One sizing experiment. Everything that differs between experiments lives here."""
 
     def __init__(self, name, quantity, *, loss_limit_usd, intratrade_limit=False, max_gross_krw=None, max_contracts=None,
-                 margin_check=False, slip=None, quote_pass=None, seed=0, risk_per_trade_usd=None, stop_extra_ticks=0):
+                 margin_check=False, slip=None, quote_pass=None, seed=0, risk_per_trade_usd=None, stop_extra_ticks=0,
+                 max_planned_loss_usd=None, partial=None, adaptive_cap=5):
         self.name, self.quantity = name, quantity                    # quantity: int, or 'ADAPTIVE'
         self.loss_limit_usd = float(loss_limit_usd)
         self.intratrade_limit = intratrade_limit                      # machine.manage: realized + unrealized <= -limit closes the trade
         self.max_gross_krw, self.max_contracts = max_gross_krw, max_contracts
         self.margin_check, self.slip, self.quote_pass, self.seed = margin_check, slip, quote_pass, seed
         self.risk_per_trade_usd, self.stop_extra_ticks = risk_per_trade_usd, stop_extra_ticks
+        self.max_planned_loss_usd = max_planned_loss_usd                # risk-based position limit: q * (stop + costs) per trade
+        self.partial = partial                                        # (probability, fraction): entry fills only part of the order
+        self.adaptive_cap = adaptive_cap
 
     @classmethod
     def baseline(cls, config):
         """The committed 1-contract backtest: no extra checks, config slippage."""
         return cls('baseline_1', 1, loss_limit_usd=config['risk']['strategy_loss_limit_usd'])
+
+    def stop_ticks(self, root):
+        """Extra ticks lost when a stop fills late: a number, or {root: ticks}."""
+        return self.stop_extra_ticks.get(root, 0) if isinstance(self.stop_extra_ticks, dict) else self.stop_extra_ticks
 
     def slip_ticks(self, root, quantity, fill):
         return fill.slip if self.slip is None else self.slip(root, quantity)
@@ -49,6 +57,16 @@ class Policy:
             return True
         digest = hashlib.sha256(('%s|%s|%s' % (self.seed, signal_id, quantity)).encode()).digest()
         return int.from_bytes(digest[:8], 'big') / 2 ** 64 < self.quote_pass(root, side, quantity)
+
+    def filled(self, quantity, signal_id):
+        """Entry quantity actually filled (the live machine cancels the rest and manages what filled)."""
+        if self.partial is None or quantity <= 1:
+            return quantity
+        probability, fraction = self.partial
+        digest = hashlib.sha256(('partial|%s|%s|%s' % (self.seed, signal_id, quantity)).encode()).digest()
+        if int.from_bytes(digest[:8], 'big') / 2 ** 64 < probability:
+            return max(1, int(quantity * fraction))
+        return quantity
 
 
 def per_contract(signal, inst, fill, slip_ticks):
@@ -63,7 +81,7 @@ def adaptive_quantity(policy, signal, inst, fill, account, price, net_day, cap=5
     quantity, reasons = 0, []
     for candidate in range(cap, 0, -1):                              # slippage depends on quantity, so search downward
         risk, cost = per_contract(signal, inst, fill, policy.slip_ticks(inst['root'], candidate, fill))
-        if candidate * (risk + cost) <= policy.risk_per_trade_usd:
+        if candidate * (risk + cost + policy.stop_ticks(inst['root']) * inst['tick_value']) <= policy.risk_per_trade_usd:
             quantity = candidate
             break
     if not quantity:
@@ -78,7 +96,7 @@ def adaptive_quantity(policy, signal, inst, fill, account, price, net_day, cap=5
             quantity, reasons = limit, reasons + ['MARGIN']
     while quantity >= 1:                                             # remaining strategy loss budget
         risk, cost = per_contract(signal, inst, fill, policy.slip_ticks(inst['root'], quantity, fill))
-        if quantity * (risk + cost) <= policy.loss_limit_usd + net_day:
+        if quantity * (risk + cost + policy.stop_ticks(inst['root']) * inst['tick_value']) <= policy.loss_limit_usd + net_day:
             break
         quantity, reasons = quantity - 1, reasons + ['REMAINING_BUDGET']
     return max(quantity, 0), sorted(set(reasons))
@@ -122,7 +140,7 @@ def replay_day(day_signals, config, policy, account):
         base = nxt['open'] + (nxt['close'] - nxt['open']) * fill.delay / 60
         cuts = []
         if policy.quantity == 'ADAPTIVE':
-            quantity, cuts = adaptive_quantity(policy, s, inst, fill, account, base + sign * half, net_day)
+            quantity, cuts = adaptive_quantity(policy, s, inst, fill, account, base + sign * half, net_day, cap=policy.adaptive_cap)
             if quantity < 1:
                 blocked.append({**note, 'reason': 'RISK_BUDGET_TOO_SMALL', 'cuts': cuts})
                 continue
@@ -136,7 +154,13 @@ def replay_day(day_signals, config, policy, account):
         if not policy.quote_ok(s['root'], side, quantity, s['signal_id']):
             blocked.append({**note, 'reason': 'QUOTE_SIZE', 'quantity': quantity})
             continue
-        slip_ticks = policy.slip_ticks(s['root'], quantity, fill)
+        if policy.max_planned_loss_usd is not None:
+            risk_usd, cost_usd = per_contract(s, inst, fill, policy.slip_ticks(s['root'], quantity, fill))
+            if quantity * (risk_usd + cost_usd + policy.stop_ticks(s['root']) * inst['tick_value']) > policy.max_planned_loss_usd:
+                blocked.append({**note, 'reason': 'PLANNED_LOSS_OVER_LIMIT', 'quantity': quantity})
+                continue
+        ordered = quantity
+        slip_ticks = policy.slip_ticks(s['root'], ordered, fill)
         slip = slip_ticks * tick
         entry = base + sign * (half + slip)
         notional = (base + sign * half + sign * tick) * mult * quantity * account.usdkrw      # live limit price: touch plus one tick
@@ -147,6 +171,8 @@ def replay_day(day_signals, config, policy, account):
         if policy.margin_check and account.equity_usd + net_day < margin + 100:
             blocked.append({**note, 'reason': 'MARGIN_INSUFFICIENT', 'quantity': quantity})
             continue
+        quantity = policy.filled(quantity, s['signal_id'])            # checks above used the ordered quantity
+        margin = account.margins[s['root']] * quantity
         assert nxt['start'] >= s['bar_end'], 'lookahead: entry bar starts before the signal bar closed'
         # Stop and target sit where the 1-contract run puts them (from the entry at the config slippage). Extra
         # slippage for size only worsens the fill prices; otherwise tick rounding of an off-grid average entry
@@ -175,7 +201,7 @@ def replay_day(day_signals, config, policy, account):
             if (exit_side_low - stop_level) * sign <= 0:
                 worst_open = bar['open'] - sign * half
                 level = min(stop_level, worst_open) if sign == 1 else max(stop_level, worst_open)
-                reason, price, exit_time = stop_reason, level - sign * (slip + policy.stop_extra_ticks * tick), bar['t']
+                reason, price, exit_time = stop_reason, level - sign * (slip + policy.stop_ticks(s['root']) * tick), bar['t']
                 break
             if (exit_side_high - levels['target']) * sign >= 0:
                 reason, price, exit_time = 'TARGET', levels['target'] - sign * slip, bar['t']
@@ -202,7 +228,8 @@ def replay_day(day_signals, config, policy, account):
                        'signal_id': s['signal_id'], 'quantity': quantity, 'slip_ticks': round(slip_ticks, 4),
                        'notional_krw': round(notional), 'margin_usd': margin,
                        'planned_loss_usd': round(quantity * (risk_usd + cost_usd), 2),
-                       'budget_before_usd': round(policy.loss_limit_usd + net_day, 2), 'size_cuts': cuts})
+                       'budget_before_usd': round(policy.loss_limit_usd + net_day, 2), 'size_cuts': cuts,
+                       'ordered_quantity': ordered, 'realized_before_usd': round(net_day, 4)})
         net_day += net
         losses = losses + 1 if net < 0 else 0
         free_at = exit_time + timedelta(seconds=r['cooldown_seconds'])

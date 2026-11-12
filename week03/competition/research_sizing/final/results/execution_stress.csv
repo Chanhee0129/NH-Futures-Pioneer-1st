@@ -1,0 +1,181 @@
+scope,quantity,mode,slippage_ticks_per_side,stop_delay_ticks,p_entry_passes_quote_size,p_partial_fill_assumed,round_trip_cost_usd,worst_stop_loss_usd,spike_one_min_max_usd,spike_five_min_max_usd,basis,notional_cap,loss_budget_usd,net_usd_deterministic,worst_day_usd_deterministic,mc_seeds,mc_net_mean,mc_net_p05,mc_net_p50,mc_net_p95,mc_p_net_positive,mc_trades_mean,mc_mdd_p95,mc_worst_day_p05,mc_days_over_budget_mean,mc_quote_size_blocks_mean
+MGC,1,base,1.0,0,1.0,0.0,9.0,49.0,137.0,131.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,1,conservative,2.0,2,1.0,0.0,11.0,53.0,137.0,131.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,1,extreme,3.0,30.0,1.0,0.0,13.0,83.0,137.0,131.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,2,base,1.093,0,0.815,0.0,18.37,98.37,274.0,262.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,2,conservative,2.5,2,0.815,0.0,24.0,108.0,274.0,262.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,2,extreme,3.5,30.0,0.815,0.2,28.0,168.0,274.0,262.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,3,base,1.173,0,0.67,0.0,28.04,148.04,411.0,393.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,3,conservative,2.667,2,0.67,0.0,37.0,163.0,411.0,393.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,3,extreme,3.667,30.0,0.67,0.2,43.0,253.0,411.0,393.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,5,base,1.372,0,0.227,0.0,48.72,248.72,685.0,655.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,5,conservative,2.8,2,0.227,0.0,63.0,273.0,685.0,655.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,5,extreme,3.8,30.0,0.227,0.2,73.0,423.0,685.0,655.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,8,base,1.663,0,0.028,0.0,82.61,402.61,1096.0,1048.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,8,conservative,3.125,2,0.028,0.0,106.0,442.0,1096.0,1048.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,8,extreme,4.125,30.0,0.028,0.2,122.0,682.0,1096.0,1048.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,10,base,1.841,0,0.013,0.0,106.82,506.82,1370.0,1310.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,10,conservative,3.3,2,0.013,0.0,136.0,556.0,1370.0,1310.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC,10,extreme,4.3,30.0,0.013,0.2,156.0,856.0,1370.0,1310.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,1,base,1.0,0,1.0,0.0,8.0,40.0,62.0,78.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,1,conservative,2.0,2,1.0,0.0,10.0,44.0,62.0,78.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,1,extreme,3.0,13.0,1.0,0.0,12.0,57.0,62.0,78.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,2,base,1.1,0,0.799,0.0,16.4,80.4,124.0,156.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,2,conservative,2.5,2,0.799,0.0,22.0,90.0,124.0,156.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,2,extreme,3.5,13.0,0.799,0.2,26.0,116.0,124.0,156.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,3,base,1.212,0,0.564,0.0,25.27,121.27,186.0,234.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,3,conservative,2.667,2,0.564,0.0,34.0,136.0,186.0,234.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,3,extreme,3.667,13.0,0.564,0.2,40.0,175.0,186.0,234.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,5,base,1.397,0,0.315,0.0,43.97,203.97,310.0,390.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,5,conservative,2.8,2,0.315,0.0,58.0,228.0,310.0,390.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,5,extreme,3.8,13.0,0.315,0.2,68.0,293.0,310.0,390.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,8,base,1.584,0,0.16,0.0,73.35,329.35,496.0,624.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,8,conservative,2.938,2,0.16,0.0,95.0,367.0,496.0,624.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,8,extreme,3.938,13.0,0.16,0.2,111.0,471.0,496.0,624.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,10,base,1.686,0,0.084,0.0,93.72,413.72,620.0,780.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,10,conservative,3.15,2,0.084,0.0,123.0,463.0,620.0,780.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MCL,10,extreme,4.15,13.0,0.084,0.2,143.0,593.0,620.0,780.0,depth from one 303 s FB capture (ESTIMATE); stop delay from window 1-min adverse moves; partial fill is an assumption,,,,,,,,,,,,,,,
+MGC:H1,1,base_current_limits,,,,,,,,,,A_1e8,150,-200.0,-104.5,100,-200.0,-200.0,-200.0,-200.0,0.0,38.0,286.5,-104.5,0.0,0.0
+MGC:H1,1,conservative_current_limits,,,,,,,,,,A_1e8,150,-320.0,-116.5,100,-320.0,-320.0,-320.0,-320.0,0.0,38.0,378.5,-116.5,0.0,0.0
+MGC:H1,1,extreme_current_limits,,,,,,,,,,A_1e8,150,-996.5,-191.0,100,-996.5,-996.5,-996.5,-996.5,0.0,38.0,996.5,-191.0,2.0,0.0
+MGC:H1,1,base_scaled_limits,,,,,,,,,,A_1e8,150,-200.0,-104.5,100,-200.0,-200.0,-200.0,-200.0,0.0,38.0,286.5,-104.5,0.0,0.0
+MGC:H1,1,conservative_scaled_limits,,,,,,,,,,A_1e8,150,-320.0,-116.5,100,-320.0,-320.0,-320.0,-320.0,0.0,38.0,378.5,-116.5,0.0,0.0
+MGC:H1,1,extreme_scaled_limits,,,,,,,,,,A_1e8,150,-996.5,-191.0,100,-996.5,-996.5,-996.5,-996.5,0.0,38.0,996.5,-191.0,2.0,0.0
+MGC:H1,2,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.45
+MGC:H1,2,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.45
+MGC:H1,2,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.45
+MGC:H1,2,base_scaled_limits,,,,,,,,,,B_2e8,300,-414.06,-210.11,100,-388.5,-638.58,-384.58,-102.58,0.01,34.41,813.62,-220.11,0.0,7.54
+MGC:H1,2,conservative_scaled_limits,,,,,,,,,,B_2e8,300,-716.0,-239.0,100,-662.35,-914.0,-663.0,-362.0,0.0,34.41,1009.0,-249.0,0.0,7.54
+MGC:H1,2,extreme_scaled_limits,,,,,,,,,,B_2e8,300,-1981.0,-320.0,100,-1717.61,-2123.5,-1708.0,-1255.0,0.0,34.17,2136.0,-375.0,1.23,7.49
+MGC:H1,3,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,22.8
+MGC:H1,3,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,22.8
+MGC:H1,3,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,22.8
+MGC:H1,3,base_scaled_limits,,,,,,,,,,B_2e8,500,-639.48,-316.62,100,-503.17,-1093.17,-493.28,21.33,0.05,30.14,1220.43,-331.62,0.0,15.86
+MGC:H1,3,conservative_scaled_limits,,,,,,,,,,B_2e8,500,-1112.01,-361.5,100,-878.92,-1482.51,-858.01,-345.51,0.02,30.14,1570.01,-376.5,0.0,15.86
+MGC:H1,3,extreme_scaled_limits,,,,,,,,,,B_2e8,500,-3169.51,-613.0,100,-2228.11,-3158.67,-2183.51,-1463.17,0.0,30.14,3320.01,-613.0,0.59,15.86
+MGC:H1,5,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,51.43
+MGC:H1,5,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,51.43
+MGC:H1,5,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,51.43
+MGC:H1,5,base_scaled_limits,,,,,,,,,,C_3e8,750,-1141.51,-533.67,100,-582.94,-1453.31,-605.86,241.54,0.13,13.35,1588.41,-463.67,0.0,45.0
+MGC:H1,5,conservative_scaled_limits,,,,,,,,,,C_3e8,750,-1904.0,-606.5,100,-856.23,-1826.0,-860.5,44.5,0.05,13.35,1943.5,-536.5,0.01,45.0
+MGC:H1,5,extreme_scaled_limits,,,,,,,,,,C_3e8,750,-5063.5,-806.0,100,-1851.91,-3225.6,-1712.7,-519.1,0.0,13.31,3422.7,-939.0,0.3,44.93
+MGC:H1,8,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,64.8
+MGC:H1,8,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,64.8
+MGC:H1,8,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,64.8
+MGC:H1,8,base_scaled_limits,,,,,,,,,,D_5e8,1000,-2003.26,-867.84,100,-138.87,-689.06,-18.45,524.16,0.33,2.14,1026.45,-374.61,0.0,63.63
+MGC:H1,8,conservative_scaled_limits,,,,,,,,,,D_5e8,1000,-3244.0,-986.0,100,-210.2,-842.0,-148.0,468.0,0.22,2.14,1184.0,-414.0,0.0,63.63
+MGC:H1,8,extreme_scaled_limits,,,,,,,,,,D_5e8,1000,-8922.0,-1300.0,100,-519.97,-1583.0,-332.0,347.0,0.17,2.14,1921.0,-654.0,0.02,63.63
+MGC:H1,10,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,65.78
+MGC:H1,10,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,65.78
+MGC:H1,10,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,65.78
+MGC:H1,10,base_scaled_limits,,,,,,,,,,E_risk_based,1000,-1342.76,-553.65,100,-58.07,-261.82,0,0,0.01,0.26,281.82,-261.82,0.0,65.68
+MGC:H1,10,conservative_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,65.78
+MGC:H1,10,extreme_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,65.78
+COMBINED_ACCOUNT,1,base_current_limits,,,,,,,,,,A_1e8,150,-267.0,-91.5,100,-267.0,-267.0,-267.0,-267.0,0.0,53.0,311.5,-91.5,0.0,0.0
+COMBINED_ACCOUNT,1,conservative_current_limits,,,,,,,,,,A_1e8,150,-498.0,-107.5,100,-498.0,-498.0,-498.0,-498.0,0.0,50.0,532.5,-107.5,0.0,0.0
+COMBINED_ACCOUNT,1,extreme_current_limits,,,,,,,,,,A_1e8,150,-1223.0,-145.0,100,-1223.0,-1223.0,-1223.0,-1223.0,0.0,46.0,1223.0,-145.0,0.0,0.0
+COMBINED_ACCOUNT,1,base_scaled_limits,,,,,,,,,,A_1e8,150,-267.0,-91.5,100,-267.0,-267.0,-267.0,-267.0,0.0,53.0,311.5,-91.5,0.0,0.0
+COMBINED_ACCOUNT,1,conservative_scaled_limits,,,,,,,,,,A_1e8,150,-498.0,-107.5,100,-498.0,-498.0,-498.0,-498.0,0.0,50.0,532.5,-107.5,0.0,0.0
+COMBINED_ACCOUNT,1,extreme_scaled_limits,,,,,,,,,,A_1e8,150,-1223.0,-145.0,100,-1223.0,-1223.0,-1223.0,-1223.0,0.0,46.0,1223.0,-145.0,0.0,0.0
+COMBINED_ACCOUNT,2,base_current_limits,,,,,,,,,,A_1e8,150,-430.03,-127.2,100,-481.16,-649.63,-459.23,-341.23,0.0,28.05,656.43,-169.2,0.37,17.09
+COMBINED_ACCOUNT,2,conservative_current_limits,,,,,,,,,,A_1e8,150,-638.0,-156.0,100,-669.29,-863.0,-654.0,-526.0,0.0,26.98,877.0,-170.0,1.48,16.48
+COMBINED_ACCOUNT,2,extreme_current_limits,,,,,,,,,,A_1e8,150,-1123.0,-194.0,100,-1044.48,-1240.0,-1057.0,-841.0,0.0,24.6,1241.0,-214.0,3.69,15.23
+COMBINED_ACCOUNT,2,base_scaled_limits,,,,,,,,,,B_2e8,300,-554.32,-184.57,100,-656.3,-939.59,-643.52,-383.87,0.0,49.19,961.9,-215.14,0.0,11.38
+COMBINED_ACCOUNT,2,conservative_scaled_limits,,,,,,,,,,B_2e8,300,-1096.0,-223.0,100,-1133.85,-1405.0,-1136.0,-846.0,0.0,47.09,1441.0,-252.0,0.0,10.83
+COMBINED_ACCOUNT,2,extreme_scaled_limits,,,,,,,,,,B_2e8,300,-2538.0,-298.0,100,-2270.66,-2615.0,-2275.5,-1869.0,0.0,44.66,2617.0,-375.0,1.13,10.19
+COMBINED_ACCOUNT,3,base_current_limits,,,,,,,,,,A_1e8,150,-674.01,-192.82,100,-642.44,-915.01,-659.55,-282.19,0.0,22.44,916.65,-192.82,3.01,35.88
+COMBINED_ACCOUNT,3,conservative_current_limits,,,,,,,,,,A_1e8,150,-853.0,-185.0,100,-832.09,-1098.0,-857.0,-483.0,0.0,20.78,1104.0,-206.0,3.62,33.86
+COMBINED_ACCOUNT,3,extreme_current_limits,,,,,,,,,,A_1e8,150,-1410.0,-218.0,100,-1165.18,-1384.67,-1180.0,-890.67,0.0,18.21,1387.67,-221.0,4.74,30.59
+COMBINED_ACCOUNT,3,base_scaled_limits,,,,,,,,,,B_2e8,500,-861.45,-279.36,100,-1020.93,-1533.91,-1007.63,-522.78,0.0,43.72,1677.8,-324.35,0.0,27.65
+COMBINED_ACCOUNT,3,conservative_scaled_limits,,,,,,,,,,B_2e8,500,-1694.01,-338.5,100,-1638.36,-2121.51,-1659.01,-1071.51,0.0,42.36,2170.01,-370.5,0.0,27.01
+COMBINED_ACCOUNT,3,extreme_scaled_limits,,,,,,,,,,B_2e8,500,-3853.01,-451.0,100,-3106.61,-3753.51,-3054.51,-2387.67,0.0,41.16,3911.17,-588.0,0.79,26.29
+COMBINED_ACCOUNT,5,base_current_limits,,,,,,,,,,A_1e8,150,-754.24,-191.9,100,-608.32,-1143.63,-617.59,-65.78,0.03,14.08,1174.66,-192.93,3.49,71.39
+COMBINED_ACCOUNT,5,conservative_current_limits,,,,,,,,,,A_1e8,150,-1411.0,-206.0,100,-864.2,-1353.0,-852.0,-336.0,0.0,12.41,1376.0,-216.0,4.46,66.19
+COMBINED_ACCOUNT,5,extreme_current_limits,,,,,,,,,,A_1e8,150,-1726.0,-254.0,100,-1230.22,-1691.2,-1241.4,-656.0,0.0,10.74,1703.0,-271.0,5.49,60.24
+COMBINED_ACCOUNT,5,base_scaled_limits,,,,,,,,,,C_3e8,750,-1537.94,-473.12,100,-1396.71,-2387.11,-1464.56,-421.49,0.0,27.23,2446.87,-539.83,0.0,71.63
+COMBINED_ACCOUNT,5,conservative_scaled_limits,,,,,,,,,,C_3e8,750,-2890.0,-569.5,100,-1984.28,-3047.0,-2037.0,-860.0,0.0,26.96,3204.0,-619.0,0.0,70.95
+COMBINED_ACCOUNT,5,extreme_scaled_limits,,,,,,,,,,C_3e8,750,-6483.0,-757.0,100,-3451.65,-4686.5,-3433.0,-2045.3,0.0,26.61,4777.1,-939.0,0.42,69.91
+COMBINED_ACCOUNT,8,base_current_limits,,,,,,,,,,A_1e8,150,-978.75,-218.69,100,-324.03,-744.06,-341.38,177.27,0.15,3.89,808.04,-289.35,2.13,109.69
+COMBINED_ACCOUNT,8,conservative_current_limits,,,,,,,,,,A_1e8,150,-1009.5,-223.0,100,-432.35,-855.5,-442.5,60.0,0.07,3.74,937.0,-327.0,2.46,108.54
+COMBINED_ACCOUNT,8,extreme_current_limits,,,,,,,,,,A_1e8,150,-1369.5,-327.0,100,-639.97,-1225.0,-634.5,-107.5,0.01,3.58,1273.0,-431.0,2.42,107.86
+COMBINED_ACCOUNT,8,base_scaled_limits,,,,,,,,,,D_5e8,1000,-2669.31,-770.65,100,-1033.03,-2066.6,-1009.38,55.93,0.06,11.45,2090.68,-740.04,0.0,111.62
+COMBINED_ACCOUNT,8,conservative_scaled_limits,,,,,,,,,,D_5e8,1000,-4818.0,-923.0,100,-1426.1,-2561.0,-1372.0,-220.0,0.0,11.43,2622.0,-853.0,0.01,111.35
+COMBINED_ACCOUNT,8,extreme_scaled_limits,,,,,,,,,,D_5e8,1000,-10571.0,-1232.0,100,-2344.52,-3823.0,-2295.0,-879.0,0.0,11.41,3877.0,-1167.5,0.28,111.28
+COMBINED_ACCOUNT,10,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,130.04
+COMBINED_ACCOUNT,10,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,130.04
+COMBINED_ACCOUNT,10,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,130.04
+COMBINED_ACCOUNT,10,base_scaled_limits,,,,,,,,,,E_risk_based,1000,-3425.76,-671.15,100,-562.45,-1268.59,-518.59,12.57,0.05,4.71,1293.45,-607.43,0.0,124.62
+COMBINED_ACCOUNT,10,conservative_scaled_limits,,,,,,,,,,E_risk_based,1000,-2977.0,-749.0,100,-474.08,-1075.0,-409.0,0,0.04,2.66,1142.0,-526.0,0.0,127.34
+COMBINED_ACCOUNT,10,extreme_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,130.04
+REHEARSAL_20261112,1,base_current_limits,,,,,,,,,,A_1e8,150,183.0,183.0,100,183.0,183.0,183.0,183.0,1.0,5.0,19.0,183.0,0.0,0.0
+REHEARSAL_20261112,1,conservative_current_limits,,,,,,,,,,A_1e8,150,171.0,171.0,100,171.0,171.0,171.0,171.0,1.0,5.0,23.0,171.0,0.0,0.0
+REHEARSAL_20261112,1,extreme_current_limits,,,,,,,,,,A_1e8,150,150.0,150.0,100,150.0,150.0,150.0,150.0,1.0,5.0,36.0,150.0,0.0,0.0
+REHEARSAL_20261112,1,base_scaled_limits,,,,,,,,,,A_1e8,150,183.0,183.0,100,183.0,183.0,183.0,183.0,1.0,5.0,19.0,183.0,0.0,0.0
+REHEARSAL_20261112,1,conservative_scaled_limits,,,,,,,,,,A_1e8,150,171.0,171.0,100,171.0,171.0,171.0,171.0,1.0,5.0,23.0,171.0,0.0,0.0
+REHEARSAL_20261112,1,extreme_scaled_limits,,,,,,,,,,A_1e8,150,150.0,150.0,100,150.0,150.0,150.0,150.0,1.0,5.0,36.0,150.0,0.0,0.0
+REHEARSAL_20261112,2,base_current_limits,,,,,,,,,,A_1e8,150,-36.4,-36.4,100,-24.32,-36.4,-36.4,25.6,0.19,0.99,36.4,-36.4,0.0,2.25
+REHEARSAL_20261112,2,conservative_current_limits,,,,,,,,,,A_1e8,150,-46.0,-46.0,100,-33.06,-46.0,-46.0,20.0,0.19,0.99,46.0,-46.0,0.0,2.25
+REHEARSAL_20261112,2,extreme_current_limits,,,,,,,,,,A_1e8,150,-72.0,-72.0,100,-48.77,-72.0,-72.0,16.0,0.19,0.99,72.0,-72.0,0.0,2.25
+REHEARSAL_20261112,2,base_scaled_limits,,,,,,,,,,B_2e8,300,364.12,364.12,100,274.22,77.49,331.49,414.52,0.96,4.57,158.74,77.49,0.0,1.06
+REHEARSAL_20261112,2,conservative_scaled_limits,,,,,,,,,,B_2e8,300,332.0,332.0,100,243.63,47.0,309.0,392.0,0.96,4.57,178.0,47.0,0.0,1.06
+REHEARSAL_20261112,2,extreme_scaled_limits,,,,,,,,,,B_2e8,300,290.0,290.0,100,162.04,-115.0,212.5,364.0,0.8,4.55,298.0,-115.0,0.02,1.06
+REHEARSAL_20261112,3,base_current_limits,,,,,,,,,,A_1e8,150,-55.27,-55.27,100,-26.04,-58.27,-55.27,37.73,0.3,0.97,58.27,-58.27,0.0,4.37
+REHEARSAL_20261112,3,conservative_current_limits,,,,,,,,,,A_1e8,150,-70.0,-70.0,100,-38.53,-73.0,-70.0,29.0,0.3,0.97,73.0,-73.0,0.0,4.37
+REHEARSAL_20261112,3,extreme_current_limits,,,,,,,,,,A_1e8,150,-109.0,-109.0,100,-57.32,-112.0,-109.0,23.0,0.3,0.97,112.0,-112.0,0.0,4.37
+REHEARSAL_20261112,3,base_scaled_limits,,,,,,,,,,B_2e8,500,543.57,543.57,100,281.17,-286.62,329.65,601.84,0.88,3.84,289.62,-286.62,0.0,2.52
+REHEARSAL_20261112,3,conservative_scaled_limits,,,,,,,,,,B_2e8,500,493.0,493.0,100,239.35,-331.5,296.0,566.0,0.85,3.84,334.5,-331.5,0.0,2.52
+REHEARSAL_20261112,3,extreme_scaled_limits,,,,,,,,,,B_2e8,500,430.0,430.0,100,123.95,-363.17,169.33,542.0,0.72,3.84,474.0,-363.17,0.04,2.52
+REHEARSAL_20261112,5,base_current_limits,,,,,,,,,,A_1e8,150,-93.97,-93.97,100,-37.36,-98.97,0,61.03,0.17,0.67,98.97,-98.97,0.0,9.11
+REHEARSAL_20261112,5,conservative_current_limits,,,,,,,,,,A_1e8,150,-118.0,-118.0,100,-51.76,-123.0,0,47.0,0.17,0.67,123.0,-123.0,0.0,9.11
+REHEARSAL_20261112,5,extreme_current_limits,,,,,,,,,,A_1e8,150,-183.0,-183.0,100,-74.84,-188.0,0,37.0,0.17,0.67,188.0,-188.0,0.39,8.8
+REHEARSAL_20261112,5,base_scaled_limits,,,,,,,,,,C_3e8,750,896.14,896.14,100,96.06,-361.41,110.1,547.55,0.63,2.42,407.45,-361.41,0.0,7.13
+REHEARSAL_20261112,5,conservative_scaled_limits,,,,,,,,,,C_3e8,750,815.0,815.0,100,49.31,-434.0,54.0,488.0,0.6,2.42,456.0,-434.0,0.0,7.13
+REHEARSAL_20261112,5,extreme_scaled_limits,,,,,,,,,,C_3e8,750,710.0,710.0,100,-98.42,-756.0,-75.2,425.8,0.45,2.38,766.2,-756.0,0.07,7.09
+REHEARSAL_20261112,8,base_current_limits,,,,,,,,,,A_1e8,150,-153.35,-153.35,100,-31.41,-161.35,0,94.65,0.12,0.39,161.35,-161.35,0.27,11.59
+REHEARSAL_20261112,8,conservative_current_limits,,,,,,,,,,A_1e8,150,-191.0,-191.0,100,-44.17,-199.0,0,73.0,0.12,0.39,199.0,-199.0,0.27,11.59
+REHEARSAL_20261112,8,extreme_current_limits,,,,,,,,,,A_1e8,150,-295.0,-295.0,100,-69.58,-303.0,0,57.0,0.12,0.39,303.0,-303.0,0.26,11.6
+REHEARSAL_20261112,8,base_scaled_limits,,,,,,,,,,D_5e8,1000,1412.21,1412.21,100,-2.32,-366.61,0,433.39,0.23,0.77,374.61,-366.61,0.0,11.4
+REHEARSAL_20261112,8,conservative_scaled_limits,,,,,,,,,,D_5e8,1000,1281.0,1281.0,100,-26.9,-406.0,0,410.0,0.22,0.77,414.0,-406.0,0.0,11.4
+REHEARSAL_20261112,8,extreme_scaled_limits,,,,,,,,,,D_5e8,1000,1113.0,1113.0,100,-99.81,-629.0,0,394.0,0.21,0.76,646.0,-629.0,0.02,11.3
+REHEARSAL_20261112,10,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.55
+REHEARSAL_20261112,10,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.55
+REHEARSAL_20261112,10,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.55
+REHEARSAL_20261112,10,base_scaled_limits,,,,,,,,,,E_risk_based,1000,-193.72,-193.72,100,-19.11,-203.72,0,116.28,0.06,0.19,203.72,-203.72,0.0,12.42
+REHEARSAL_20261112,10,conservative_scaled_limits,,,,,,,,,,E_risk_based,1000,-243.0,-243.0,100,-27.27,-253.0,0,87.0,0.06,0.19,253.0,-253.0,0.0,12.42
+REHEARSAL_20261112,10,extreme_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,12.55
+REHEARSAL_MGC_ONLY,1,base_current_limits,,,,,,,,,,A_1e8,150,202.0,202.0,100,202.0,202.0,202.0,202.0,1.0,4.0,0.0,202.0,0.0,0.0
+REHEARSAL_MGC_ONLY,1,conservative_current_limits,,,,,,,,,,A_1e8,150,194.0,194.0,100,194.0,194.0,194.0,194.0,1.0,4.0,0.0,194.0,0.0,0.0
+REHEARSAL_MGC_ONLY,1,extreme_current_limits,,,,,,,,,,A_1e8,150,186.0,186.0,100,186.0,186.0,186.0,186.0,1.0,4.0,0.0,186.0,0.0,0.0
+REHEARSAL_MGC_ONLY,1,base_scaled_limits,,,,,,,,,,A_1e8,150,202.0,202.0,100,202.0,202.0,202.0,202.0,1.0,4.0,0.0,202.0,0.0,0.0
+REHEARSAL_MGC_ONLY,1,conservative_scaled_limits,,,,,,,,,,A_1e8,150,194.0,194.0,100,194.0,194.0,194.0,194.0,1.0,4.0,0.0,194.0,0.0,0.0
+REHEARSAL_MGC_ONLY,1,extreme_scaled_limits,,,,,,,,,,A_1e8,150,186.0,186.0,100,186.0,186.0,186.0,186.0,1.0,4.0,0.0,186.0,0.0,0.0
+REHEARSAL_MGC_ONLY,2,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,1.97
+REHEARSAL_MGC_ONLY,2,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,1.97
+REHEARSAL_MGC_ONLY,2,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,1.97
+REHEARSAL_MGC_ONLY,2,base_scaled_limits,,,,,,,,,,B_2e8,300,402.52,402.52,100,300.84,115.89,305.89,414.52,0.98,3.88,158.74,115.89,0.0,0.87
+REHEARSAL_MGC_ONLY,2,conservative_scaled_limits,,,,,,,,,,B_2e8,300,380.0,380.0,100,276.84,95.0,289.0,392.0,0.97,3.88,178.0,95.0,0.0,0.87
+REHEARSAL_MGC_ONLY,2,extreme_scaled_limits,,,,,,,,,,B_2e8,300,364.0,364.0,100,209.44,-78.0,263.0,364.0,0.87,3.86,298.0,-78.0,0.02,0.87
+REHEARSAL_MGC_ONLY,3,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,3.76
+REHEARSAL_MGC_ONLY,3,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,3.76
+REHEARSAL_MGC_ONLY,3,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,3.76
+REHEARSAL_MGC_ONLY,3,base_scaled_limits,,,,,,,,,,B_2e8,500,601.84,601.84,100,306.61,-286.62,337.84,601.84,0.92,3.48,286.62,-286.62,0.0,2.26
+REHEARSAL_MGC_ONLY,3,conservative_scaled_limits,,,,,,,,,,B_2e8,500,566.0,566.0,100,270.15,-331.5,296.0,566.0,0.9,3.48,331.5,-331.5,0.0,2.26
+REHEARSAL_MGC_ONLY,3,extreme_scaled_limits,,,,,,,,,,B_2e8,500,542.0,542.0,100,164.06,-283.17,188.0,542.0,0.8,3.48,449.0,-283.17,0.04,2.26
+REHEARSAL_MGC_ONLY,5,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,7.65
+REHEARSAL_MGC_ONLY,5,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,7.65
+REHEARSAL_MGC_ONLY,5,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,7.65
+REHEARSAL_MGC_ONLY,5,base_scaled_limits,,,,,,,,,,C_3e8,750,995.1,995.1,100,126.38,-402.45,177.55,547.55,0.71,1.98,407.45,-402.45,0.0,6.18
+REHEARSAL_MGC_ONLY,5,conservative_scaled_limits,,,,,,,,,,C_3e8,750,938.0,938.0,100,89.31,-451.0,139.0,519.0,0.64,1.98,456.0,-451.0,0.0,6.18
+REHEARSAL_MGC_ONLY,5,extreme_scaled_limits,,,,,,,,,,C_3e8,750,898.0,898.0,100,-36.89,-611.0,0,499.0,0.47,1.94,751.0,-611.0,0.05,6.16
+REHEARSAL_MGC_ONLY,8,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.56
+REHEARSAL_MGC_ONLY,8,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.56
+REHEARSAL_MGC_ONLY,8,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.56
+REHEARSAL_MGC_ONLY,8,base_scaled_limits,,,,,,,,,,D_5e8,1000,1573.55,1573.55,100,26.89,-366.61,0,433.39,0.15,0.41,374.61,-366.61,0.0,9.26
+REHEARSAL_MGC_ONLY,8,conservative_scaled_limits,,,,,,,,,,D_5e8,1000,1480.0,1480.0,100,14.1,-406.0,0,410.0,0.14,0.41,414.0,-406.0,0.0,9.26
+REHEARSAL_MGC_ONLY,8,extreme_scaled_limits,,,,,,,,,,D_5e8,1000,1416.0,1416.0,100,-35.64,-646.0,0,394.0,0.14,0.4,646.0,-646.0,0.02,9.2
+REHEARSAL_MGC_ONLY,10,base_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
+REHEARSAL_MGC_ONLY,10,conservative_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
+REHEARSAL_MGC_ONLY,10,extreme_current_limits,,,,,,,,,,A_1e8,150,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
+REHEARSAL_MGC_ONLY,10,base_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
+REHEARSAL_MGC_ONLY,10,conservative_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
+REHEARSAL_MGC_ONLY,10,extreme_scaled_limits,,,,,,,,,,E_risk_based,1000,0,0.0,100,0.0,0,0,0,0.0,0.0,0.0,0.0,0.0,9.75
