@@ -35,7 +35,7 @@ def section(day, notes=""):
     account, stages = summary["account_reconciliation"], summary["stages_completed"]
     with (EVIDENCE / "evidence_manifest.csv").open(encoding="utf-8-sig") as stream:
         manifest = [row for row in csv.DictReader(stream)]
-    raw = [row for row in manifest if row["file_exists"] == "True" and row["file_name"].startswith("close_run/")]
+    raw = [row for row in manifest if row["file_exists"] == "True" and not row["file_name"].startswith("curated/")]
     stamp = summary["date"]
     done = [name for name, value in stages.items() if value]
     lines = [START, "", f"## 19. 장 마감 운영과 증거자료 ({stamp})", "",

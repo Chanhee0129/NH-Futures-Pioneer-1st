@@ -35,13 +35,46 @@ def major_signal(state):
     return None
 
 
+def rest_signal(day, seen, now):
+    """Newest entry-band bar that only the REST minute chart delivered (websocket outage).
+
+    Reads the run folders; the bar must be at most four minutes old so the quote snapshot
+    taken for it still belongs to the same moment.
+    """
+    from week04.evidence import daydata, figures
+    rows, _ = daydata.signal_log(day, figures.cost_bp())
+    for row in reversed(rows):
+        if row["in_entry_band"] and row["z_live_engine"] is None and row["bar_end"] not in seen:
+            from datetime import datetime
+            age = (now - datetime.fromisoformat(row["bar_end"])).total_seconds()
+            if 0 <= age <= 240:
+                return row
+            return None
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="주요 신호 발생 시 대시보드 자동 캡처(브로커 호출 없음)")
     parser.add_argument("--until", default="15:32")
     parser.add_argument("--interval", type=float, default=10.0)
+    parser.add_argument("--rest-fallback", action="store_true",
+                        help="웹소켓이 비운 분의 진입 구간 봉은 REST 현재가 조회 화면으로 남김(읽기 전용 조회 2건)")
     args = parser.parse_args(argv)
-    seen, last, taken = set(), 0.0, 0
+    seen, last, taken, rest_seen, rest_last, rest_taken, rest_check = set(), 0.0, 0, set(), 0.0, 0, 0.0
     while capture.now().strftime("%H:%M") < args.until and taken < MAX_CAPTURES:
+        if args.rest_fallback and rest_taken < 10 and time.monotonic() - rest_check >= 45:
+            rest_check = time.monotonic()
+            row = rest_signal(capture.now().strftime("%Y%m%d"), rest_seen, capture.now())
+            if row and time.monotonic() - rest_last >= 300:
+                rest_seen.add(row["bar_end"])
+                text = (f"Z {row['z_recomputed']:+.2f} ({row['bar_end'][11:16]} 봉, REST 분봉 재계산) · "
+                        f"목표 도달 시 비용 차감 {row['net_if_target_bp']} bp → 진입 없음")
+                shot = capture.capture_quotes("03_signal_snapshot_rest", "shadow_signal_entry_band_rest",
+                                              "SHADOW 주요 신호(웹소켓 지연 구간) — " + text,
+                                              notes="automatic; websocket bar missing, signal from REST minute bars; no order sent")
+                print(json.dumps({"captured": shot["file_name"], "status": shot["status"], "signal": text},
+                                 ensure_ascii=False), flush=True)
+                rest_last, rest_taken = time.monotonic(), rest_taken + 1
         found = major_signal(capture.dashboard_state())
         if found and found[0] not in seen and time.monotonic() - last >= MIN_GAP_SECONDS:
             seen.add(found[0])
