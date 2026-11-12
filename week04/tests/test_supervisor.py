@@ -1,0 +1,91 @@
+"""Restart policy of the pipeline supervisor. Pure functions, no processes, no network."""
+from datetime import datetime, timedelta, timezone
+import json
+
+import pytest
+
+from week04 import supervisor
+
+KST = timezone(timedelta(hours=9))
+NOW = datetime(2026, 11, 12, 10, 0, tzinfo=KST)
+CUTOFF = datetime(2026, 11, 12, 15, 0, tzinfo=KST)
+
+
+def decide(summary, **extra):
+    values = dict(now=NOW, cutoff=CUTOFF, restarts=0, max_restarts=5, daily_pnl=0.0, daily_loss_limit=None)
+    values.update(extra)
+    return supervisor.decide(summary, **values)
+
+
+def test_stream_halt_is_restarted():
+    assert decide({"pipeline_failure_reason": "market_stream_invalid", "error": "x"}) == (True, "market_stream_invalid")
+    assert decide({"pipeline_failure_reason": "market_connection_lost"})[0] is True
+
+
+def test_recovery_required_is_never_restarted():
+    assert decide({"pipeline_failure_reason": "market_stream_invalid", "recovery_required": True}) == (False, "recovery_required")
+    assert decide({"pipeline_failure_reason": "execution_recovery_required",
+                   "execution": {"recovery_required": True}}) == (False, "recovery_required")
+
+
+def test_unknown_failures_and_missing_summary_stop():
+    assert decide(None) == (False, "summary_missing")
+    assert decide({"pipeline_failure_reason": "execution_worker_stopped"})[0] is False
+
+
+def test_normal_finish_stops():
+    assert decide({"pipeline_failure_reason": None, "error": None}) == (False, "finished")
+
+
+def test_no_restart_after_cutoff_or_too_many_restarts():
+    halted = {"pipeline_failure_reason": "market_stream_invalid"}
+    assert decide(halted, now=CUTOFF) == (False, "after_entry_cutoff")
+    assert decide(halted, restarts=5) == (False, "max_restarts_reached")
+
+
+def test_daily_loss_limit_blocks_restart():
+    halted = {"pipeline_failure_reason": "market_stream_invalid"}
+    assert decide(halted, daily_pnl=-300_001, daily_loss_limit=300_000) == (False, "daily_loss_limit_reached")
+    assert decide(halted, daily_pnl=-299_000, daily_loss_limit=300_000)[0] is True
+
+
+def test_realized_today_counts_each_closed_pair_once(tmp_path):
+    ledger = tmp_path / "ledger.jsonl"
+    rows = [
+        {"at": "2026-11-12T10:00:00+09:00", "phase": "CLOSED", "candidate_id": "a", "flat_verified": True, "net_pnl_krw": -1000.0},
+        {"at": "2026-11-12T10:00:05+09:00", "phase": "CLOSED", "candidate_id": "a", "flat_verified": True, "net_pnl_krw": -1000.0},
+        {"at": "2026-11-12T11:00:00+09:00", "phase": "CLOSED", "candidate_id": "b", "flat_verified": True, "net_pnl_krw": None},
+        {"at": "2026-11-12T11:30:00+09:00", "phase": "OPEN", "candidate_id": "c", "flat_verified": False, "net_pnl_krw": 9.0},
+        {"at": "2026-11-11T11:30:00+09:00", "phase": "CLOSED", "candidate_id": "old", "flat_verified": True, "net_pnl_krw": -50.0},
+    ]
+    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\nnot json\n", encoding="utf-8")
+    assert supervisor.realized_today(ledger, "2026-11-12") == (-1000.0, 2)
+    assert supervisor.realized_today(tmp_path / "missing.jsonl", "2026-11-12") == (0.0, 0)
+
+
+def test_demo_mode_requires_explicit_order_flag_and_real_model():
+    with pytest.raises(SystemExit):
+        supervisor.main(["--mode", "DEMO", "--config", "x.json", "--prefix", "t", "--llm-provider", "configured"])
+    with pytest.raises(SystemExit):
+        supervisor.main(["--mode", "DEMO", "--config", "x.json", "--prefix", "t", "--demo-orders"])
+    with pytest.raises(SystemExit):
+        supervisor.main(["--mode", "SHADOW", "--config", "x.json", "--prefix", "t", "--demo-orders"])
+
+
+def test_command_never_adds_order_flag_in_shadow(tmp_path):
+    args = supervisor.argparse.Namespace(mode="SHADOW", llm_provider="mock", config="c.json", env_file=".env")
+    values = supervisor.command(args, tmp_path / "out", 100)
+    assert "--demo-orders" not in values and values[values.index("--mode") + 1] == "paper"
+    args.mode, args.llm_provider = "DEMO", "configured"
+    values = supervisor.command(args, tmp_path / "out", 100, reference=tmp_path / "obs.jsonl")
+    assert "--demo-orders" in values and "--history-reference" in values
+
+
+def test_usable_reference_needs_three_bars(tmp_path):
+    path = tmp_path / "observations.jsonl"
+    line = '{"naver":{"bar_end":"2026-11-12T09:0%d:00+09:00"}}\n'
+    path.write_text(line % 1 + line % 1 + line % 2, encoding="utf-8")
+    assert supervisor.usable_reference(path) is False
+    path.write_text(line % 1 + line % 2 + line % 3, encoding="utf-8")
+    assert supervisor.usable_reference(path) is True
+    assert supervisor.usable_reference(tmp_path / "none.jsonl") is False
