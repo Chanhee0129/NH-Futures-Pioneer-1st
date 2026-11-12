@@ -90,7 +90,7 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="flex h-[58px] items-center gap-6 bg-header px-5 text-white">
+      <header className="flex min-h-[58px] flex-wrap items-center gap-x-6 gap-y-2 bg-header px-5 py-2 text-white">
         <div className="leading-tight">
           <div className="text-[10.5px] font-semibold tracking-[0.12em] text-white/55">NH FUTURES PIONEER · WEEK 03</div>
           <div className="flex items-baseline gap-2.5">

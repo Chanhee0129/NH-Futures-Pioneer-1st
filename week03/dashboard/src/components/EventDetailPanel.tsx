@@ -1077,15 +1077,15 @@ function EvidenceTraceViewer({ ctx }: { ctx: Ctx }) {
 
   return (
     <section className="card" data-testid="raw-trace">
-      <header className="flex items-center gap-1 border-b border-line px-3 pt-2">
-        <h3 className="m-0 mr-2 text-[13.5px] font-bold">Raw Trace</h3>
+      <header className="flex items-center gap-1 overflow-x-auto border-b border-line px-3 pt-2">
+        <h3 className="m-0 mr-2 shrink-0 text-[13.5px] font-bold whitespace-nowrap">Raw Trace</h3>
         {tabs.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`-mb-px border-b-2 px-2.5 py-1.5 text-[12.5px] ${tab === t.id ? "border-primary font-semibold text-primary" : "border-transparent text-mute hover:text-ink"}`}
+            className={`-mb-px shrink-0 border-b-2 px-2.5 py-1.5 text-[12.5px] whitespace-nowrap ${tab === t.id ? "border-primary font-semibold text-primary" : "border-transparent text-mute hover:text-ink"}`}
             data-testid={`trace-${t.id}`}
           >
             {t.label}

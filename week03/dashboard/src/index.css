@@ -146,6 +146,7 @@ details > summary::-webkit-details-marker {
 .app {
   display: grid;
   grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   min-height: 680px;
 }
@@ -161,6 +162,11 @@ details > summary::-webkit-details-marker {
 }
 
 /* 좁은 화면: 상세 패널은 Drawer */
+@media (max-width: 1499px) {
+  .workspace {
+    grid-template-columns: 184px minmax(0, 56fr) minmax(0, 44fr);
+  }
+}
 @media (max-width: 1279px) {
   .workspace {
     grid-template-columns: 196px minmax(0, 1fr);

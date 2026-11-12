@@ -40,6 +40,8 @@ export function ViewTabs() {
 /* ------------------------------------------------------------------ hybrid table */
 
 const QUANT_BG = "bg-[#f3f6ff]";
+/** 표 안 짧은 청산 사유 (전체 문구는 툴팁·상세) */
+const EXIT_SHORT: Record<string, string> = { stop_loss: "손절", take_profit: "익절", oil_quote_unavailable: "호가 미확인" };
 const LLM_BG = "bg-[#f6f3ff]";
 
 function decisionTone(d: string | null): "allow" | "veto" | "abstain" | "skipped" {
@@ -63,17 +65,15 @@ function LlmCell({ h }: { h: HybridRow }) {
       </span>
     );
   return (
-    <span className="flex flex-col items-start gap-0.5">
-      <span className="flex items-center gap-1">
-        <Badge tone={decisionTone(h.decision)} size="sm">
-          {h.decision}
-        </Badge>
-        {h.audit === "MISMATCH" && (
-          <span className="rounded bg-[#fbecee] px-1 text-[10.5px] font-bold text-veto" title="Policy Audit (대시보드 재검증): 프롬프트 규칙과 출력 불일치">
-            POLICY MISMATCH
-          </span>
-        )}
-      </span>
+    <span className="flex min-w-0 flex-col items-start gap-0.5">
+      <Badge tone={decisionTone(h.decision)} size="sm">
+        {h.decision}
+      </Badge>
+      {h.audit === "MISMATCH" && (
+        <span className="rounded bg-[#fbecee] px-1 text-[10.5px] leading-tight font-bold text-veto" title="Policy Audit (대시보드 재검증): 프롬프트 규칙과 출력 불일치">
+          POLICY MISMATCH
+        </span>
+      )}
       <span className="mono text-[11.5px] text-mute">응답 {kstTimeMs(h.completedMs).slice(0, 12)}</span>
     </span>
   );
@@ -84,7 +84,7 @@ function TimingCell({ h }: { h: HybridRow }) {
   if (h.timing === "NO_MODEL_OUTPUT") return <span className="text-[12.5px] text-mute">No Model Output</span>;
   const before = h.timing === "BEFORE_ORDER";
   return (
-    <span className="flex flex-col">
+    <span className="flex min-w-0 flex-col">
       <span className={`text-[12.5px] font-semibold ${before ? "text-[#7c5cd6]" : "text-abstain"}`}>{TIMING_LABEL[h.timing]}</span>
       <span className="mono text-[11.5px] text-mute">주문 대비 {h.lagMs != null ? delta(h.lagMs) : "N/A"}</span>
     </span>
@@ -93,10 +93,17 @@ function TimingCell({ h }: { h: HybridRow }) {
 
 export function HybridReviewTable({ compact = false }: { compact?: boolean }) {
   const { hybridVisible, selected, selectTrade, filters } = useStore();
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  // 선택한 거래 행이 보이도록 (가운데 열이 스크롤될 때)
+  useEffect(() => {
+    if (!selected?.tradeId) return;
+    const label = hybridVisible.find((h) => h.trade.id === selected.tradeId)?.trade.label;
+    if (label) bodyRef.current?.querySelector<HTMLElement>(`[data-trade="${label}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [selected, hybridVisible]);
   let lastDay = "";
-  const cols = "grid-cols-[96px_52px_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1fr)]";
+  const cols = "grid-cols-[minmax(68px,92px)_minmax(32px,48px)_minmax(0,1.1fr)_minmax(118px,1fr)_minmax(0,1fr)_minmax(0,1fr)]";
   return (
-    <section className="card flex min-h-0 flex-col overflow-hidden" data-testid="hybrid-table" aria-label="Hybrid Review">
+    <section className="card flex shrink-0 flex-col overflow-hidden" data-testid="hybrid-table" aria-label="Hybrid Review">
       <header className="flex items-center gap-3 border-b border-line px-4 py-2.5">
         <div>
           <h2 className="m-0 text-[15px] font-bold">Hybrid Review</h2>
@@ -105,7 +112,7 @@ export function HybridReviewTable({ compact = false }: { compact?: boolean }) {
         {compact && <DateChips />}
         {!compact && <span className="ml-auto text-[12px] text-dim">{filters.date === "ALL" ? "전체 기간" : `2026.${dayLabel(filters.date)}`} · Date 필터만 적용</span>}
       </header>
-      <div className={`grid ${cols} gap-x-3 border-b border-line px-4 py-1.5 text-[11.5px] font-semibold tracking-wide text-mute`}>
+      <div className={`grid ${cols} gap-x-2 border-b border-line px-4 py-1.5 text-[11.5px] font-semibold tracking-wide text-mute`}>
         <span>TIME (KST)</span>
         <span>TRADE</span>
         <span className="text-primary">QUANT SIGNAL</span>
@@ -113,7 +120,7 @@ export function HybridReviewTable({ compact = false }: { compact?: boolean }) {
         <span>TIMING</span>
         <span>ACTUAL RESULT</span>
       </div>
-      <div className="scroll min-h-0 flex-1" data-testid="hybrid-body">
+      <div ref={bodyRef} data-testid="hybrid-body">
         {hybridVisible.map((h) => {
           const t = h.trade;
           const head = t.day !== lastDay;
@@ -133,30 +140,30 @@ export function HybridReviewTable({ compact = false }: { compact?: boolean }) {
                 data-trade={t.label}
                 onClick={() => selectTrade(t.id)}
                 onKeyDown={(e) => e.key === "Enter" && selectTrade(t.id)}
-                className={`grid ${cols} cursor-pointer items-center gap-x-3 border-b border-line/70 px-4 ${compact ? "py-2.5" : "py-2"} ${sel ? "bg-primary-soft" : "hover:bg-soft"}`}
+                className={`grid ${cols} cursor-pointer items-center gap-x-2 border-b border-line/70 px-4 ${compact ? "py-2.5" : "py-2"} ${sel ? "bg-primary-soft" : "hover:bg-soft"}`}
                 style={sel ? { boxShadow: "inset 3px 0 0 #506cf5" } : undefined}
               >
                 <span className="mono text-[12.5px] text-mute">{kstTimeMs(t.signal.created_ms).slice(0, 8)}</span>
                 <span className="mono text-[14px] font-bold">{t.label}</span>
-                <span className={`-my-2 flex flex-col justify-center self-stretch px-2 py-2 ${QUANT_BG}`}>
-                  <span className="flex items-center gap-1.5">
+                <span className={`-my-2 flex min-w-0 flex-col justify-center self-stretch px-2 py-2 ${QUANT_BG}`}>
+                  <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                     <Badge tone={t.side === "LONG" ? "long" : "short"} size="sm">
                       {t.side}
                     </Badge>
-                    <span className="mono text-[12.5px] font-semibold text-primary">{pp(t.signal.delta_pp)}</span>
+                    <span className="mono text-[12.5px] font-semibold whitespace-nowrap text-primary">{pp(t.signal.delta_pp)}</span>
                   </span>
                   <span className="mono text-[11.5px] text-mute">
                     {pct(t.signal.reference)} → {pct(t.signal.p)}
                   </span>
                 </span>
-                <span className={`-my-2 flex flex-col justify-center self-stretch px-2 py-2 ${LLM_BG}`}>
+                <span className={`-my-2 flex min-w-0 flex-col justify-center self-stretch px-2 py-2 ${LLM_BG}`}>
                   <LlmCell h={h} />
                 </span>
                 <TimingCell h={h} />
-                <span className="flex flex-col">
+                <span className="flex min-w-0 flex-col">
                   <span className={`mono text-[13px] font-semibold ${pnlClass(t.net_usd)}`}>{usd(t.net_usd)}</span>
-                  <span className="mono text-[11.5px] text-mute">
-                    {t.entry_price.toFixed(2)}→{t.exit_price.toFixed(2)} · {EXIT_KO[t.exit_reason] ?? t.exit_reason}
+                  <span className="mono text-[11.5px] text-mute" title={`${EXIT_KO[t.exit_reason] ?? t.exit_reason} · ${t.exit_reason}`}>
+                    {t.entry_price.toFixed(2)}→{t.exit_price.toFixed(2)} · {EXIT_SHORT[t.exit_reason] ?? t.exit_reason}
                   </span>
                 </span>
               </div>
@@ -249,7 +256,7 @@ export function TwoLaneTimeline() {
   const sel = (id: string | null) => !!id && rows.some((r) => r.id === id);
 
   return (
-    <section className="card" data-testid="two-lane">
+    <section className="card shrink-0" data-testid="two-lane">
       <header className="flex items-center gap-2 border-b border-line px-4 py-2">
         <h3 className="m-0 text-[13.5px] font-bold">Decision Timeline · {t.label}</h3>
         <span className="text-[12px] text-mute">실제 타임스탬프 순서 · 두 레인은 서로 독립 (LLM → 주문 경로 없음)</span>
@@ -340,7 +347,7 @@ export function CenterPane({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex min-h-0 min-w-0 flex-col" data-testid="center">
       <ViewTabs />
-      <div className="flex min-h-0 flex-1 flex-col gap-3 pt-3">
+      <div className={`flex min-h-0 flex-1 flex-col gap-3 pt-3 ${filters.view === "hybrid" ? "scroll pr-1" : ""}`} data-testid="center-body">
         {filters.view === "hybrid" ? (
           <>
             <HybridReviewTable compact={compact} />
