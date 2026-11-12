@@ -12,7 +12,7 @@ import json
 import time as clock_time
 
 from week03.archive.src.execution.nh_demo import number, quantity, NoRedirect
-from .catalog import account_snapshot, SPECS
+from .catalog import account_snapshot, SPECS, fee_per_side_usd
 from .market import KST, session_date
 from .pair_selection import integer_allocations
 from .demo_execution import positions
@@ -31,12 +31,15 @@ def public_costs(clock):
     with opener.open(FEE_URL,timeout=15) as r:html=r.read(2_000_000)
     from bs4 import BeautifulSoup
     soup=BeautifulSoup(html,'html.parser')
-    found=[row for row in soup.select('tr') if row.find(['th','td']) and
-           row.find(['th','td']).get_text(' ',strip=True)=='온라인(E-micro)']
-    if len(found)!=1 or number(found[0].find_all(['th','td'])[1].get_text())!=2:
-        raise ValueError('PUBLIC_FEE_SCHEDULE_CHANGED')
+    def tariff(label,expected):
+        found=[row for row in soup.select('tr') if row.find(['th','td']) and
+               row.find(['th','td']).get_text(' ',strip=True)==label]
+        if len(found)!=1 or number(found[0].find_all(['th','td'])[1].get_text())!=expected:
+            raise ValueError('PUBLIC_FEE_SCHEDULE_CHANGED')
+        return expected
     return {'verified_at':clock().isoformat(),'margin_source':MARGIN_URL,'fee_source':FEE_URL,
-            'micro_fee_per_side_usd':2,'account_fee_actual':'NOT_VERIFIED',
+            'micro_fee_per_side_usd':tariff('온라인(E-micro)',2),
+            'standard_fee_per_side_usd':tariff('온라인상품',8),'account_fee_actual':'NOT_VERIFIED',
             'margins':{r['cmdtcd']:r for r in margins if r['curr_cd']=='USD'}}
 
 
@@ -60,6 +63,11 @@ def book(raw, c, received):
 
 class SmokeRisk:
     purpose='DEMO_API_SMOKE'
+    # Entry budget from plan creation to the last entry leg's wire. 30 s matched the
+    # 2026-11-10 evening session; the 2026-11-12 morning DEMO gateway answered each
+    # REST call in about one second, so the second leg missed it. The limit price
+    # envelope (10 ticks from the recorded mid) bounds fills independently of this TTL.
+    entry_ttl_seconds=30
     def __init__(self,client,discovery,selection,costs,kill_path):
         self.client,self.discovery,self.selection,self.costs=client,discovery,selection,costs
         self.kill_path=Path(kill_path);self.plan=None;self.executor=None
@@ -138,7 +146,7 @@ class SmokeRisk:
                          'anchor_mid':str((b['ask']+b['bid'])/2)})
         available=number(dep['ord_psb_amt'])
         if available<margin*2+100:raise ValueError('MARGIN_INSUFFICIENT')
-        fee=2*sum(l['quantity'] for l in legs)*number(self.costs['micro_fee_per_side_usd'])
+        fee=2*sum(l['quantity']*number(fee_per_side_usd(l['root'],self.costs)) for l in legs)
         # Fixed order-price envelope: at most 10 ticks from each pre-recorded mid.
         price_risk=sum(2*l['quantity']*number(l['tick'])*number(l['multiplier'])*10 for l in legs)
         maximum=fee+price_risk
@@ -147,8 +155,9 @@ class SmokeRisk:
         legs.sort(key=lambda l:min(quotes[l['symbol']]['bid_qty'],quotes[l['symbol']]['ask_qty'])/l['quantity'])
         plan={'purpose':'DEMO_API_SMOKE','environment':'DEMO','execution_id':execution_id,
               'candidate_id':'smoke:'+execution_id,'session':day.isoformat(),'created_at':now.isoformat(),
-              'entry_deadline':(now+timedelta(seconds=30)).isoformat(),
-              'exit_deadline':(now+timedelta(seconds=120)).isoformat(),
+              'entry_deadline':(now+timedelta(seconds=self.entry_ttl_seconds)).isoformat(),
+              'exit_deadline':(now+timedelta(seconds=max(120,self.entry_ttl_seconds+90))).isoformat(),
+              'entry_ttl_seconds':self.entry_ttl_seconds,
               'termination':'immediate close after two fills; partial/reject => cancel and flatten',
               'legs':legs,'beta':self.selection['quant']['beta'],'allocation':best,
               'hedge_basis':{'primary_symbol':items[roots[0]]['master']['code'],
@@ -165,7 +174,11 @@ class SmokeRisk:
         q=self.exit_book(leg['symbol']) if closing else self.books()[leg['symbol']]
         c=self.contracts[leg['symbol']]
         price=q['ask']+number(c['tick']) if leg['side']=='BUY' else q['bid']-number(c['tick'])
-        self._envelope(leg['symbol'],price)
+        # The entry envelope bounds where a NEW position may be opened. Flattening an
+        # existing position uses a freshly verified one-tick marketable LIMIT on the
+        # exact held quantity (same rule as StrategyRisk); refusing to close because
+        # the market left the entry box only prolongs the exposure (11/12 smoke).
+        if not closing:self._envelope(leg['symbol'],price)
         return {'symbol':leg['symbol'],'side':leg['side'],'quantity':leg['quantity'],'limit_price':str(price)}
 
     def exit_book(self,symbol):
@@ -214,7 +227,7 @@ class SmokeRisk:
         q=quotes[req['symbol']]
         if (q['ask_qty'] if req['side']=='BUY' else q['bid_qty'])<req['quantity']:raise ValueError('QUOTE_SIZE')
         price=(q['ask']+number(c['tick'])) if req['side']=='BUY' else (q['bid']-number(c['tick']))
-        self._envelope(req['symbol'],price)
+        if not closing:self._envelope(req['symbol'],price)
         if closing:return {'approved':True,'environment':'DEMO','at':self.client.clock(),'limit_price':str(price)}
         fx=float(number(snap['deposit']['ref_exrt']))
         legs=self.plan['legs']

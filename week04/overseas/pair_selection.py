@@ -11,7 +11,7 @@ from math import isfinite
 from pathlib import Path
 from statistics import mean, stdev, variance, covariance, correlation
 
-from .catalog import SPECS
+from .catalog import SPECS, MICRO_ROOTS
 from .market import KST, session_date
 
 
@@ -101,7 +101,8 @@ def analyze_discovery(directory):
     fx_at = datetime.fromisoformat(report['fx_asof'])
     decision_time = max(at, fx_at)
     roots = report['contracts']
-    requested = [('MYM','M2K'), ('MES','MYM'), ('M6E','M6B'), ('MNQ','MES'), ('MCL','QM')]
+    requested = [('MYM','M2K'), ('MES','MYM'), ('M6E','M6B'), ('MNQ','MES'), ('MCL','QM'),
+                 ('MCL','NG'), ('MCL','QG'), ('MGC','SI'), ('MGC','MHG'), ('MES','MNQ')]
     fx = [r for r in roots if r in SPECS and SPECS[r][4] == 'FG2']
     base = list(dict.fromkeys(requested+list(combinations(fx,2))))
     # Return OLS is directional. Enumerate both primary/hedge assignments before
@@ -120,6 +121,9 @@ def analyze_discovery(directory):
         if 'beta' not in d:
             r['blockers'].append('DATA_INSUFFICIENT');continue
         na, nb = [float(roots[k]['book']['last_pric'])*SPECS[k][0] for k in (a,b)]
+        if not d['beta'] > 0:
+            # A non-positive hedge ratio is not a spread pair; record it, never size it.
+            r['blockers'].append('NONPOSITIVE_BETA');continue
         allocations = integer_allocations(na, nb, d['beta'], report['usdkrw'], fx_at, decision_time)
         r['minimum_1_each_gross_krw'] = (na+nb)*report['usdkrw']
         r['allocations'] = allocations
@@ -128,7 +132,7 @@ def analyze_discovery(directory):
         if allocations:
             best = allocations[0]
             q = [best['qty_a'], best['qty_b']]
-            r['round_trip_public_tariff_usd'] = sum(2*n*(8 if k=='QM' else 2) for k,n in zip((a,b),q))
+            r['round_trip_public_tariff_usd'] = sum(2*n*(2 if k in MICRO_ROOTS else 8) for k,n in zip((a,b),q))
             r['spread_crossing_usd'] = sum(n*SPECS[k][0]*(float(roots[k]['book']['ask_pric_1'])-
                 float(roots[k]['book']['bid_pric_1'])) for k,n in zip((a,b),q))
             # Not a probability estimate: report an explicit 1% unhedged price shock.

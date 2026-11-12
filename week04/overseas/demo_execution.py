@@ -351,7 +351,10 @@ class PairExecution:
                 if not q:continue
                 req=price_request({**leg,'side':'SELL' if q>0 else 'BUY','quantity':abs(q)},True)
                 self.store.event('CLOSING')
-                o=self.submit(req,f'close-{attempt}-{index}',closing=True)
+                # A locally rejected or cancelled close must not block a fresh close of the
+                # same leg through key reuse after restart (11/12 smoke recovery).
+                prior=sum(1 for x in self.data['orders'] if x['closing'] and x['symbol']==leg['symbol'])
+                o=self.submit(req,f'close-{attempt}-{index}'+(f'-r{prior}' if prior else ''),closing=True)
                 if self.wait(o)!='FILLED':self.cancel(o)
         return self.reconcile()
 
@@ -393,5 +396,16 @@ class PairExecution:
         for o in self.data['orders']:
             if o['state']=='SUBMITTING':o['state']='UNKNOWN_ORDER_STATE'
         self.store.event('RECOVERY_REQUIRED')
-        self.refresh()
+        snap=self.refresh()
+        # NH DEMO drops cancelled overseas orders from every order-history view (audit
+        # finding F36). Absence alone never proves a cancel; it is accepted only when
+        # the cancel was actually requested, nothing is pending, and the account's
+        # positions equal exactly the fills this journal already knows about.
+        rows={r['order_id'] for r in history_rows(snap['orders'])}
+        for o in self.data['orders']:
+            if (o['state']=='UNKNOWN_ORDER_STATE' and o.get('cancel_attempted') and o.get('order_id')
+                    and o['order_id'] not in rows and not snap['pending']
+                    and positions(snap['positions'])==self.expected_positions()):
+                o['state']='CANCELLED';o['cancelled']=o['remaining'];o['remaining']=0
+                self.store.event('CANCELLED',key=o['key'],reason='VANISHED_AFTER_CANCEL_POSITIONS_CONSISTENT')
         return self.close(price_request)

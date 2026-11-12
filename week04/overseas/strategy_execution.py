@@ -18,7 +18,7 @@ from week03.archive.src.common import digest,stamp
 from week03.archive.src.execution.nh_demo import number,quantity
 from .demo_risk import SmokeRisk
 from .demo_execution import DemoOrderPort,DurableExecution,PairExecution,positions,history_rows
-from .catalog import account_snapshot
+from .catalog import account_snapshot,fee_per_side_usd
 from .market import KST,session_date,SOURCE
 from .qualification import require_qualification
 from opportunity.engine import OpportunityEngine
@@ -41,13 +41,15 @@ def exit_reason(candidate,row,config,opened,now):
     return None
 
 
-def verify_review(candidate,provider,now):
+def verify_review(candidate,provider,now,max_ttl=30):
+    """max_ttl is the configured candidate_ttl_seconds; a candidate may never outlive it."""
     if provider.synthetic or 'claude-sonnet-5-5' not in provider.model_version:raise ValueError('ACTUAL_SONNET_REQUIRED')
     if candidate.get('data_kind')!='live_market' or candidate.get('source')!=SOURCE:raise ValueError('REAL_NATIVE_CANDIDATE_REQUIRED')
     ctx=provider.approval_contexts.get(candidate['candidate_id'])
     if not ctx or ctx['response']['decision']!='ENTER':raise ValueError('PROVIDER_APPROVAL_MISSING')
     if not stamp(candidate['created_at'])<=now<stamp(candidate['expires_at']):raise ValueError('ENTRY_TTL')
-    if (stamp(candidate['expires_at'])-stamp(candidate['created_at'])).total_seconds()>30:raise ValueError('TTL_CHANGED')
+    if not 1<=max_ttl<=300:raise ValueError('TTL_LIMIT_INVALID')
+    if (stamp(candidate['expires_at'])-stamp(candidate['created_at'])).total_seconds()>max_ttl:raise ValueError('TTL_CHANGED')
     if any(candidate[k]!=ctx['original'][k] for k in ('candidate_id','created_at','expires_at','model','direction','legs','frozen_spread','risk_plan','sizing')):
         raise ValueError('APPROVED_CANDIDATE_CHANGED')
     if candidate.get('llm_decision',{}).get('decision_id')!=ctx['response']['decision_id']:
@@ -55,10 +57,23 @@ def verify_review(candidate,provider,now):
     return ctx
 
 
+def pair_roots(discovery,config):
+    """Roots of the configured contracts, resolved from the discovery's selected symbols."""
+    roots=[]
+    for symbol in (config.stock.symbol,config.index.symbol):
+        match=[r for r,item in discovery['contracts'].items() if (item.get('master') or {}).get('code')==symbol]
+        if len(match)!=1:raise ValueError('PAIR_NOT_IN_DISCOVERY')
+        roots.append(match[0])
+    return roots
+
+
+NO_OOS='COMPETITION_MODE_NO_OOS'
+
+
 class StrategyRisk(SmokeRisk):
     purpose='STRATEGY'
     def __init__(self,client,discovery,costs,kill_path,config,candidate,provider,oos,collector):
-        super().__init__(client,discovery,{'pair':['M2K','MYM']},costs,kill_path)
+        super().__init__(client,discovery,{'pair':pair_roots(discovery,config)},costs,kill_path)
         self.config,self.candidate,self.provider,self.oos,self.collector=config,candidate,provider,oos,collector
         self.closing=False;self.initial_plan_hash=None
 
@@ -82,15 +97,18 @@ class StrategyRisk(SmokeRisk):
         return PairSnapshot(now,'live_market',SOURCE,*legs)
 
     def gate(self,row,now):
-        verify_review(self.candidate,self.provider,now)
-        require_qualification(self.oos,self.config,now)
-        snapshot=self.collector.select_snapshot(now)
-        if snapshot is None or snapshot.coverage!='COMPLETE':raise ValueError('CURRENT_EVIDENCE_INCOMPLETE')
-        # New document versions after the approval require a new review, never
-        # silently use the former FOLLOW_QUANT with changed macro information.
-        old=self.collector.select_snapshot(stamp(self.candidate['created_at']))
-        if old is None or [(e.evidence_id,e.content_hash) for e in old.evidence]!=[(e.evidence_id,e.content_hash) for e in snapshot.evidence]:
-            raise ValueError('EVIDENCE_CHANGED_SINCE_REVIEW')
+        verify_review(self.candidate,self.provider,now,self.config.candidate_ttl_seconds)
+        # Competition mode (oos None, collector None) is an explicit run option recorded
+        # in the plan and summary; it never happens by a missing file.
+        if self.oos is not None:require_qualification(self.oos,self.config,now)
+        if self.collector is not None:
+            snapshot=self.collector.select_snapshot(now)
+            if snapshot is None or snapshot.coverage!='COMPLETE':raise ValueError('CURRENT_EVIDENCE_INCOMPLETE')
+            # New document versions after the approval require a new review, never
+            # silently use the former FOLLOW_QUANT with changed macro information.
+            old=self.collector.select_snapshot(stamp(self.candidate['created_at']))
+            if old is None or [(e.evidence_id,e.content_hash) for e in old.evidence]!=[(e.evidence_id,e.content_hash) for e in snapshot.evidence]:
+                raise ValueError('EVIDENCE_CHANGED_SINCE_REVIEW')
         check=OpportunityEngine(self.config)._trade_evaluation(self.candidate,row,now)
         if not check['ready']:raise ValueError('FINAL_QUANT_'+check['reason'].upper())
         if not self.provider.recheck_risk(self.candidate,row,now):raise ValueError('FINAL_POLICY_RISK')
@@ -119,7 +137,8 @@ class StrategyRisk(SmokeRisk):
             m=self.costs['margins'].get(root)
             if not m or datetime.strptime(m['apl_dt'],'%Y%m%d').date()>day or number(m['ctr_mrgn_amt'])<=0:raise ValueError('MARGIN_UNVERIFIED')
             margin+=source['quantity']*number(m['ctr_mrgn_amt'])
-            if number(self.costs['micro_fee_per_side_usd'])!=number(self.config.stock.fee_per_contract if root=='M2K' else self.config.index.fee_per_contract):
+            configured=self.config.stock.fee_per_contract if source['symbol']==self.config.stock.symbol else self.config.index.fee_per_contract
+            if number(fee_per_side_usd(root,self.costs))!=number(configured):
                 raise ValueError('FEE_CHANGED_RECONFIGURE')
             b=quotes[source['symbol']]
             if (b['ask']-b['bid'])/number(c['tick'])>3:raise ValueError('SPREAD_COST')
@@ -134,13 +153,14 @@ class StrategyRisk(SmokeRisk):
             'hedge_basis':{'primary_symbol':self.config.stock.symbol,'hedge_symbol':self.config.index.symbol},
             'margin_requirement_usd':str(margin),'max_requests':12,'price_protection_ticks':10,
             'max_position_loss_usd':150,'projected_stop_loss_usd':loss,'round_trip_cost_usd':check['round_trip_cost'],
-            'candidate_hash':digest(self.candidate),'oos_report_hash':self.oos['report_hash'],
+            'candidate_hash':digest(self.candidate),'oos_report_hash':self.oos['report_hash'] if self.oos is not None else NO_OOS,
+            'gates_disabled':[g for g,off in (('intraday_oos_qualification',self.oos is None),('macro_event_evidence',self.collector is None)) if off],
             'model_version':self.provider.model_version,'decision_id':self.candidate['llm_decision']['decision_id']}
         self.initial_plan_hash=digest(self.plan)
         return self.plan
 
     def validate_plan(self,plan):
-        return digest(plan)==self.initial_plan_hash and verify_review(self.candidate,self.provider,self.client.clock()) is not None
+        return digest(plan)==self.initial_plan_hash and verify_review(self.candidate,self.provider,self.client.clock(),self.config.candidate_ttl_seconds) is not None
 
     def _envelope(self,symbol,price):
         # Long holding periods cannot use the smoke test's fixed entry-price box
@@ -251,7 +271,8 @@ class StrategyExecutionController:
         if self.busy or self.stop.is_set():return False
         self.o1.drain(None)
         if self.o1.mismatch:raise ValueError('PREENTRY_O1_ACCOUNT_INTERFERENCE')
-        require_qualification(self.report,self.config,now);verify_review(candidate,self.provider,now)
+        if self.report is not None:require_qualification(self.report,self.config,now)
+        verify_review(candidate,self.provider,now,self.config.candidate_ttl_seconds)
         if self.demo and (not self.stream or not self.stream.connected or ('O1','') not in self.stream.acknowledged):
             raise ValueError('O1_NOT_CONNECTED')
         self.busy=True;self.engine.set_position_active(True,now)
@@ -275,10 +296,12 @@ class StrategyExecutionController:
                         ('spread_target','spread_stop','max_holding_time','session_flatten') and
                         data.get('position_monitor_ticks',0)>0 and not self.o1.mismatch and
                         {o['order_id'] for o in data['orders'] if o.get('filled')}<=self.o1.filled_orders and
-                        data['plan']['oos_report_hash']==self.report['report_hash'])
+                        data['plan']['oos_report_hash']==(self.report['report_hash'] if self.report is not None else NO_OOS))
             port.certify_strategy_completion=certify
             store=DurableExecution(self.state_dir/('execution-'+plan['execution_id']+'.json'),clock=self.client.clock)
+            from .demo_run import DEMO_FILL_WAIT_SECONDS
             executor=PairExecution(port,store,clock=self.client.clock);risk.executor=executor;self.executor=executor
+            if executor.wait_seconds:executor.wait_seconds=max(executor.wait_seconds,DEMO_FILL_WAIT_SECONDS)
             executor.start(plan);hedged=executor.enter(risk.price_request)
             opened=self.client.clock();reason='partial_hedge_recovery';epoch=self.stream.epoch if self.stream else None
             while hedged:

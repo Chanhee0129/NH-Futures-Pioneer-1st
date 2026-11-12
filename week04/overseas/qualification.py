@@ -24,19 +24,26 @@ MIN_OOS_BARS=1000
 MIN_EPISODES=30
 
 
-def config_for(discovery,fees=None):
+def config_for(discovery,fees=None,roots=('M2K','MYM'),*,entry_start='08:15',entry_cutoff='22:20',
+               flatten_time='23:20',max_holding_seconds=3600,entry_z=2.0,exit_z=0.5,stop_z=3.5,candidate_ttl_seconds=30):
     instruments=[]
-    for root in ('M2K','MYM'):
-        item=discovery['contracts'][root];c=item['master']
+    if len(roots)!=2 or roots[0]==roots[1]:raise ValueError('PAIR_ROOTS_REQUIRED')
+    for root in roots:
+        item=discovery['contracts'][root]
+        if item.get('status')!='READ_VERIFIED':raise ValueError('PRODUCT_UNVERIFIED_'+root)
+        c=item['master']
         exp=next(r['occurs1_exp_dt'] for r in item['expiry'] if r['occurs1_sym']==c['code'])
         expiry=datetime.strptime(exp,'%Y%m%d').date().isoformat()
         fee=(fees or {}).get(root)
         instruments.append(Instrument(symbol=c['code'],name=c['enam'],multiplier=c['multiplier'],
             tick_size=c['tick'],fee_per_contract=fee,fee_source='NH current tariff; estimate, not account fee certification' if fee else None,
             max_contracts=30,contract_month=expiry[:7],expiry_date=expiry))
-    # Keep the original 3,600-second holding policy, thresholds, sizing and costs.
+    # Default keeps the original 3,600-second holding policy, thresholds, sizing and costs.
+    # Window/holding/threshold overrides are explicit CLI choices recorded in the config hash.
     return EngineConfig(naver=instruments[0],index=instruments[1],max_gross_notional=100000000/discovery['usdkrw'],
-                        entry_start='08:15',entry_cutoff='22:20',flatten_time='23:20')
+                        entry_start=entry_start,entry_cutoff=entry_cutoff,flatten_time=flatten_time,
+                        max_holding_seconds=max_holding_seconds,entry_z=entry_z,exit_z=exit_z,stop_z=stop_z,
+                        candidate_ttl_seconds=candidate_ttl_seconds)
 
 
 def load_history(path,contracts,evidence):
@@ -49,7 +56,8 @@ def load_history(path,contracts,evidence):
                 first_seen=observed,historical_research=True)
             totals.update(stats)
         maps[root]=observed;counts[root]=dict(totals)
-    paired,quality=align(maps['M2K'],maps['MYM'])
+    first,second=list(contracts)[:2]
+    paired,quality=align(maps[first],maps[second])
     return paired,{**quality,'excluded':counts,'source':'NH_DEMO_historical_REST',
                    'historical_first_availability_verified':False,'historical_bid_ask_available':False}
 

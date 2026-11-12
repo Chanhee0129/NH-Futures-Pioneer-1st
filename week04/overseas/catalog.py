@@ -29,7 +29,16 @@ SPECS = {
     'MSF': (12500, .0001, 1.25, 'PHYSICAL', 'FG2'),
     'MCL': (100, .01, 1, 'CASH', 'FG6'),
     'QM': (500, .025, 12.5, 'CASH', 'FG6'),
+    # Full-size NG and SI: NH lists no micro natural gas (MNG) or micro silver (SIL).
+    # Settlement None means "record NH's dlv_div, never assert it".
+    'NG': (10000, .001, 10, 'PHYSICAL', 'FG6'),
+    'QG': (2500, .005, 12.5, 'CASH', 'FG6'),
+    'MGC': (10, .1, 1, None, None),
+    'SI': (5000, .005, 25, None, None),
+    'MHG': (2500, .0005, 1.25, None, None),
 }
+MICRO_ROOTS = frozenset({'MES', 'MNQ', 'MYM', 'M2K', 'MCL', 'MGC', 'MHG', 'M6E', 'M6B', 'M6A', 'MCD', 'MSF'})
+DEFAULT_MONTHS = ('202612', '202701', '202702', '202703')
 SPEC_SOURCES = [
     'https://www.cmegroup.com/trading/equity-index/files/cme-micro-e-mini-futures-fact-card.pdf',
     'https://www.cmegroup.com/markets/fx/fx-product-guide',
@@ -57,13 +66,58 @@ def master_contracts(raw, month='202612'):
     return rows
 
 
-def fetch_catalog():
+def master_contract_months(raw, months=DEFAULT_MONTHS):
+    """{root: {yymm: row}} for every listed month; selection happens against NH expiry."""
+    out = {}
+    for month in months:
+        for root, row in master_contracts(raw, month).items():
+            out.setdefault(root, {})[month] = row
+    return out
+
+
+def _master_raw():
     with request.build_opener(NoRedirect()).open(URL, timeout=15) as r:
         packed = r.read(10_000_001)
     if len(packed) > 10_000_000:
         raise ValueError('master_too_large')
-    raw = gzip.decompress(packed)
-    return master_contracts(raw), hashlib.sha256(raw).hexdigest()
+    return gzip.decompress(packed)
+
+
+def fetch_catalog(month='202612'):
+    raw = _master_raw()
+    return master_contracts(raw, month), hashlib.sha256(raw).hexdigest()
+
+
+def fetch_catalog_months(months=DEFAULT_MONTHS):
+    raw = _master_raw()
+    return master_contract_months(raw, months), hashlib.sha256(raw).hexdigest()
+
+
+def fee_per_side_usd(root, costs):
+    """Public NH online tariff by product class; an estimate until fills reconcile."""
+    if root in MICRO_ROOTS:
+        return costs['micro_fee_per_side_usd']
+    return costs['standard_fee_per_side_usd']
+
+
+def select_month(client, root, rows, day, min_days):
+    """First listed month whose NH expiry and first-notice are more than min_days away."""
+    rejected = []
+    for month, c in rows.items():
+        expiry = client.rows('product-expiry', {'nxt_key': '', 'fut_opt_div_cd': 'F',
+                                                'rem_dy': '999', 'sym': c['code']})
+        match = [x for x in expiry if x.get('occurs1_sym') == c['code']]
+        if len(match) != 1:
+            rejected.append({'month': month, 'symbol': c['code'], 'reason': 'EXPIRY_NOT_UNIQUE'})
+            continue
+        days = min((datetime.strptime(match[0][f], '%Y%m%d').date()-day).days
+                   for f in ('occurs1_exp_dt', 'occurs1_fst_ntf_dt'))
+        if days > min_days:
+            return c, expiry, {'selected_month': month, 'days_to_first_deadline': days,
+                               'min_days_required': min_days, 'rejected_months': rejected}
+        rejected.append({'month': month, 'symbol': c['code'], 'reason': 'EXPIRY_OR_DELIVERY_WINDOW',
+                         'days_to_first_deadline': days})
+    raise ValueError('no_month_beyond_expiry_window')
 
 
 def chart(client, contract, start, end, *, daily=False):
@@ -88,10 +142,14 @@ def account_snapshot(client):
     return {'positions': positions, 'orders': orders, 'pending': pending, 'deposit': deposit}
 
 
-def discover(client, destination):
+def discover(client, destination, *, roots=None, months=('202612',), min_days=7):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=False)
-    contracts, sha = fetch_catalog()
+    listed, sha = fetch_catalog_months(months)
+    if roots is not None:
+        if set(roots)-set(SPECS):
+            raise ValueError('unknown_root_requested')
+        listed = {r: v for r, v in listed.items() if r in roots}
     client.connect()
     if not client.authentication.get('demo_scope_confirmed'):
         raise ValueError('demo_scope_unverified')
@@ -106,22 +164,27 @@ def discover(client, destination):
                           'orders_today': len(snap['orders'])},
               'usdkrw': float(number(dep['ref_exrt'])), 'fx_asof': client.last_received.isoformat(),
               'fx_basis': 'NH_DEMO_deposit.ref_exrt; broker_reference_not_tradable_spot',
-              'margin_fields_present': [k for k in dep if 'mrgn' in k], 'orders_sent': 0}
+              'margin_fields_present': [k for k in dep if 'mrgn' in k], 'orders_sent': 0,
+              'months_considered': list(months), 'min_days_to_expiry': min_days}
     cache = {}
-    for root, c in contracts.items():
-        item = {'master': c, 'status': 'UNVERIFIED'}
+    contracts = {}
+    for root, rows in listed.items():
+        item = {'status': 'UNVERIFIED', 'month_candidates': sorted(rows)}
         report['contracts'][root] = item
         try:
+            c, expiry, roll = select_month(client, root, rows, day, min_days)
+            contracts[root] = c
+            item.update(master=c, expiry=expiry, roll=roll)
             # Query group broadly: NH returns no rows for some exact-root filters.
-            group = c['group']
+            group = c['group'] or ''
             if group not in cache:
                 params = {'nxt_key': '', 'fut_opt_div_cd': 'F', 'prd_grp_cd': group,
                           'exch_cd': '', 'cur_cd': 'USD', 'prd_cd': '', 'prd_nm': ''}
                 cache[group] = (client.rows('product-detail', {**params, 'sett_cd': ''}),
                                 client.rows('market-operations', params))
             details, hours = cache[group]
-            for label, rows in [('detail', details), ('hours', hours)]:
-                selected = [r for r in rows if r.get('occurs1_prd_cd') == root]
+            for label, rows_ in [('detail', details), ('hours', hours)]:
+                selected = [r for r in rows_ if r.get('occurs1_prd_cd') == root]
                 if len(selected) != 1:
                     raise ValueError(label + '_not_unique')
                 item[label] = selected[0]
@@ -129,10 +192,10 @@ def discover(client, destination):
             if ([number(d[k]) for k in ('occurs1_ctr_unt', 'occurs1_tick_unt', 'occurs1_tick_val')]
                     != [number(v) for v in SPECS[root][:3]] or d['occurs1_cur_cd'] != 'USD'
                     or datetime.strptime(d['occurs1_apl_dt'], '%Y%m%d').date() > day
-                    or d['occurs1_dlv_div'] != ('1' if c['settlement'] == 'CASH' else '2')):
+                    or (c['settlement'] is not None
+                        and d['occurs1_dlv_div'] != ('1' if c['settlement'] == 'CASH' else '2'))):
                 raise ValueError('live_product_specs_mismatch')
-            item['expiry'] = client.rows('product-expiry', {'nxt_key': '', 'fut_opt_div_cd': 'F',
-                                                            'rem_dy': '999', 'sym': c['code']})
+            item['nh_delivery_division'] = d.get('occurs1_dlv_div')
             item['book'] = client.read('bid-price', {'exch_cd': c['ExchName'], 'sym': c['code']})
             item['book_received_at'] = client.last_received.isoformat()
             # Market-only responses can be archived locally; account quantities are allowlisted.
@@ -148,7 +211,7 @@ def discover(client, destination):
             item['status'] = 'READ_VERIFIED'
         except Exception as exc:
             item['error'] = str(exc) if isinstance(exc, (ValueError, KeyError)) else type(exc).__name__
-    for root in SPECS.keys()-contracts.keys():
+    for root in (set(roots) if roots is not None else set(SPECS))-set(listed):
         report['contracts'][root] = {'status': 'UNSUPPORTED_MASTER'}
     (destination/'discovery.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     return report
@@ -158,9 +221,18 @@ if __name__ == '__main__':
     import argparse
     p = argparse.ArgumentParser()
     p.add_argument('--out', required=True)
+    p.add_argument('--roots', help='Comma-separated CME roots; default every known spec')
+    p.add_argument('--months', default='202612', help='Comma-separated yymm candidates in preference order')
+    p.add_argument('--min-days', type=int, default=7, help='Reject months whose expiry/first notice is within this many days')
     args = p.parse_args()
-    r = discover(ReadClient(), args.out)
+    roots = [x.strip() for x in args.roots.split(',') if x.strip()] if args.roots else None
+    r = discover(ReadClient(), args.out, roots=roots, months=tuple(args.months.split(',')), min_days=args.min_days)
     print(json.dumps({'run_id': r['run_id'], 'authentication': r['authentication'],
                       'account': r['account'], 'usdkrw': r['usdkrw'],
                       'contracts': {k: {'status': v['status'], 'error': v.get('error'),
+                          'symbol': v.get('master', {}).get('code'), 'roll': v.get('roll'),
+                          'hours': (v.get('hours') or {}).get('occurs1_trd_tm_inf'),
+                          'delivery': v.get('nh_delivery_division'),
+                          'book': {k2: v['book'].get(k2) for k2 in ('bid_pric_1','ask_pric_1','bid_qty_1','ask_qty_1','last_pric')} if v.get('book') else None,
+                          'orderable': v.get('orderable'),
                           'minute': v.get('minute'), 'daily': v.get('daily')} for k,v in r['contracts'].items()}}, indent=2))

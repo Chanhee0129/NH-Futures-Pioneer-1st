@@ -25,6 +25,7 @@ from .market import KST,SOURCE,seed,session_date
 from .market_data import normalize,align,snapshot
 from .qualification import config_for,require_qualification
 from .provider import OverseasDecisionProvider
+from .quantharness import QuantHarnessDecisionProvider
 from .strategy_events import StrategyEvents
 from .strategy_execution import StrategyExecutionController
 from .stream import DemoStream
@@ -48,15 +49,24 @@ async def run(args):
     run_id='strategy-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:6]
     out=Path(args.out)/run_id;out.mkdir(parents=True,exist_ok=False);rec=Recorder(out,run_id)
     discovery=json.loads(Path(args.discovery).read_text());clock_evidence=json.loads(Path(args.bar_clock).read_text())
-    report=json.loads(Path(args.qualification).read_text());clock=lambda:datetime.now(timezone.utc)
+    competition=bool(getattr(args,'competition_mode',False))
+    report=None if competition else json.loads(Path(args.qualification).read_text())
+    clock=lambda:datetime.now(timezone.utc)
     client=ReadClient();execution_client=ReadClient()
     await asyncio.to_thread(client.connect);await asyncio.to_thread(execution_client.connect)
-    contracts={r:discovery['contracts'][r]['master'] for r in ('M2K','MYM')}
+    roots=tuple(getattr(args,'pair','M2K/MYM').split('/'))
+    contracts={r:discovery['contracts'][r]['master'] for r in roots}
     costs=await asyncio.to_thread(public_costs,clock)
-    config=config_for(discovery,{r:costs['micro_fee_per_side_usd'] for r in contracts})
+    from .catalog import fee_per_side_usd
+    config=config_for(discovery,{r:fee_per_side_usd(r,costs) for r in contracts},roots,
+        entry_start=getattr(args,'entry_start','08:15'),entry_cutoff=getattr(args,'entry_cutoff','22:20'),
+        flatten_time=getattr(args,'flatten_time','23:20'),max_holding_seconds=getattr(args,'max_holding',3600),
+        entry_z=getattr(args,'entry_z',2.0),exit_z=getattr(args,'exit_z',0.5),stop_z=getattr(args,'stop_z',3.5),
+        candidate_ttl_seconds=getattr(args,'candidate_ttl',30))
+    llm_mode=getattr(args,'llm_mode','two-stage')
     engine=OpportunityEngine(config);counts=Counter();zs=[];cids=[];beta=None;result={}
     coordinator=provider=execution=collector=None;tasks=[];stop=asyncio.Event();error=None
-    qualification_status='NOT_VERIFIED';observations=asyncio.Queue(maxsize=2)
+    qualification_status='COMPETITION_MODE_SKIPPED' if competition else 'NOT_VERIFIED';observations=asyncio.Queue(maxsize=2)
     log=DecisionLogger(out/'evidence_store')
     with ExitStack() as stack:
         state_dir=locks_and_prior_state(execution_client,stack)
@@ -69,11 +79,16 @@ async def run(args):
             pre=await asyncio.to_thread(account_snapshot,execution_client)
             pre_at=clock()
             if positions(pre['positions']) or pre['pending']:raise ValueError('ACCOUNT_NOT_FLAT')
-            try:require_qualification(report,config,clock());qualification_status='PASS'
-            except ValueError as exc:counts[str(exc)]+=1
-            collector=StrategyEvents(log,out/'evidence.latest.json',clock=clock)
-            await asyncio.to_thread(collector.poll_once);collector.start()
-            if args.llm_env:
+            if not competition:
+                try:require_qualification(report,config,clock());qualification_status='PASS'
+                except ValueError as exc:counts[str(exc)]+=1
+            if not competition or llm_mode=='two-stage':
+                collector=StrategyEvents(log,out/'evidence.latest.json',clock=clock)
+                await asyncio.to_thread(collector.poll_once);collector.start()
+            if args.llm_env and llm_mode=='quantharness':
+                provider=QuantHarnessDecisionProvider(config,audit_dir=out/'llm_audit',env_file=args.llm_env,clock=clock,
+                    model_override=getattr(args,'llm_model',None),min_confidence=getattr(args,'min_confidence',0.0))
+            elif args.llm_env:
                 provider=OverseasDecisionProvider(config,evidence_path=out/'evidence.latest.json',collector=collector,
                     audit_dir=out/'llm_audit',env_file=args.llm_env,clock=clock,model_override=getattr(args,'llm_model',None))
             stream=DemoStream(client,[c['code'] for c in contracts.values()],lambda e:rec.emit('stream',e))
@@ -98,7 +113,7 @@ async def run(args):
                             b=book(raw,c,client.last_received)
                             books[c['code']]={'bid':float(b['bid']),'ask':float(b['ask']),'bid_qty':b['bid_qty'],
                                 'ask_qty':b['ask_qty'],'quote_time':b['at']}
-                        pairs,quality=align(bars['M2K'],bars['MYM'])
+                        pairs,quality=align(bars[roots[0]],bars[roots[1]])
                         await observations.put({'pairs':pairs,'books':books,'quality':quality})
                     except Exception as exc:
                         await observations.put({'error':str(exc) if type(exc) is ValueError else type(exc).__name__})
@@ -148,15 +163,15 @@ async def run(args):
                                     zs.append(result['metrics']['z_score']);beta=result['metrics']['beta']
                                     rec.emit('readiness',{'at':now.isoformat(),'signal_z':result['metrics']['z_score'],
                                         'signal_in_band':config.entry_z<=abs(result['metrics']['z_score'])<config.stop_z,
-                                        **readiness(config,report,now,snapshot=collector.select_snapshot(now),
+                                        **readiness(config,report,now,snapshot=collector.select_snapshot(now) if collector else None,
                                             flat=True if (now-pre_at).total_seconds()<=120 and not (execution and execution.busy) else None,
                                             quote_problem=engine._quote_problem(row,now))})
                                 if result['status']=='candidate':
                                     c=result['candidate'];cids.append(c['candidate_id']);rec.emit('candidates',c)
-                                    snap=collector.select_snapshot(stamp(c['created_at']))
+                                    snap=collector.select_snapshot(stamp(c['created_at'])) if collector else None
                                     blockers=[]
-                                    if qualification_status!='PASS':blockers.append('INTRADAY_OOS_NOT_QUALIFIED')
-                                    if snap is None or snap.coverage!='COMPLETE':blockers.append('EVENT_EVIDENCE_INCOMPLETE')
+                                    if qualification_status not in ('PASS','COMPETITION_MODE_SKIPPED'):blockers.append('INTRADAY_OOS_NOT_QUALIFIED')
+                                    if collector is not None and (snap is None or snap.coverage!='COMPLETE'):blockers.append('EVENT_EVIDENCE_INCOMPLETE')
                                     if provider is None:blockers.append('LLM_NOT_CONFIGURED')
                                     if args.demo_strategy_orders and (not stream.connected or ('O1','') not in stream.acknowledged):blockers.append('O1_NOT_CONNECTED')
                                     rec.emit('candidate_audit',{'candidate_id':c['candidate_id'],'market_data_cutoff':row.stock.bar_end.isoformat(),
@@ -175,6 +190,9 @@ async def run(args):
         except Exception as exc:
             error=str(exc) if type(exc) is ValueError else type(exc).__name__
             rec.emit('blocked_reasons',{'reason':error,'at':clock().isoformat()})
+            import traceback
+            # Local-only diagnostic (run folder is git-ignored); exception text is not sent anywhere.
+            (out/'error_traceback.txt').write_text(traceback.format_exc(),encoding='utf-8')
         finally:
             # Stop new decisions first. Keep feed and O1 alive until execution has
             # flattened or durably recorded RECOVERY_REQUIRED. No duration kill.
@@ -204,6 +222,12 @@ async def run(args):
             except Exception as exc:account={'status':'NOT_VERIFIED','error_type':type(exc).__name__}
             executions=execution.results if execution else []
             summary={'run_id':run_id,'mode':'NH_DEMO_STRATEGY' if args.demo_strategy_orders else 'PAPER_STRATEGY',
+                'pair':list(roots),'symbols':[config.stock.symbol,config.index.symbol],'llm_mode':llm_mode,
+                'competition_mode':competition,
+                'gates_disabled':(['intraday_oos_qualification']+(['macro_event_evidence'] if collector is None else [])) if competition else [],
+                'window':{'entry_start':config.entry_start,'entry_cutoff':config.entry_cutoff,'flatten_time':config.flatten_time,
+                          'max_holding_seconds':config.max_holding_seconds,'entry_z':config.entry_z,'exit_z':config.exit_z,'stop_z':config.stop_z,
+                          'candidate_ttl_seconds':config.candidate_ttl_seconds},
                 'clock_status':clock_evidence['status'],'qualification':qualification_status,'error':error,
                 'beta':beta,'z_min':min(zs) if zs else None,'z_max':max(zs) if zs else None,'z_last':zs[-1] if zs else None,
                 'z_observations':len(zs),'entry_band_observations':sum(config.entry_z<=abs(z)<config.stop_z for z in zs),
@@ -220,12 +244,24 @@ async def run(args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--discovery',required=True);p.add_argument('--bar-clock',required=True);p.add_argument('--qualification',required=True)
+    p.add_argument('--discovery',required=True);p.add_argument('--bar-clock',required=True);p.add_argument('--qualification')
     p.add_argument('--llm-env');p.add_argument('--out',default='week04/data/overseas_validation');p.add_argument('--duration',type=int,default=300)
     p.add_argument('--llm-model',choices=['claude-sonnet-5-5'],help='Explicit in-memory override; credential file is unchanged')
     p.add_argument('--demo-strategy-orders',action='store_true')
+    p.add_argument('--pair',default='M2K/MYM',help='Primary/hedge roots present in the discovery, e.g. M2K/MYM')
+    p.add_argument('--llm-mode',choices=['two-stage','quantharness'],default='two-stage',
+                   help='two-stage: legacy event-evidence validator; quantharness: single price-feature Claude call')
+    p.add_argument('--competition-mode',action='store_true',
+                   help='Explicitly disable the intraday OOS qualification gate (and, with quantharness, macro-event evidence). Recorded in plan and summary.')
+    p.add_argument('--entry-start',default='08:15');p.add_argument('--entry-cutoff',default='22:20');p.add_argument('--flatten-time',default='23:20')
+    p.add_argument('--max-holding',type=int,default=3600);p.add_argument('--entry-z',type=float,default=2.0)
+    p.add_argument('--exit-z',type=float,default=0.5);p.add_argument('--stop-z',type=float,default=3.5)
+    p.add_argument('--min-confidence',type=float,default=0.0,help='quantharness: FOLLOW_QUANT below this confidence becomes WAIT')
+    p.add_argument('--candidate-ttl',type=int,default=30,help='seconds a native candidate stays valid across Claude review, account checks and both legs (1..300)')
     args=p.parse_args()
     if args.demo_strategy_orders and not args.llm_env:p.error('DEMO strategy requires the approved actual Claude configuration')
+    if not args.competition_mode and not args.qualification:p.error('--qualification is required unless --competition-mode is set')
+    if len(args.pair.split('/'))!=2:p.error('--pair must be ROOT/ROOT')
     result=asyncio.run(run(args))
     return 0 if result.get('error') is None else 2
 

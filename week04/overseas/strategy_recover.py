@@ -20,7 +20,9 @@ def recover(discovery,enabled=False):
         if len(prior)!=1:raise ValueError('RECOVERY_STATE_NOT_UNIQUE')
         journal=DurableExecution(prior[0],clock=client.clock)
         if journal.data['plan']['purpose']!='STRATEGY':raise ValueError('USE_EXISTING_SMOKE_RECOVERY')
-        risk=StrategyRecoveryRisk(client,discovery,{'pair':['M2K','MYM']},{},STATE_ROOT/'KILL')
+        legs={l['symbol'] for l in journal.data['plan']['legs']}
+        pair=[r for r,item in discovery['contracts'].items() if (item.get('master') or {}).get('code') in legs]
+        risk=StrategyRecoveryRisk(client,discovery,{'pair':pair},{},STATE_ROOT/'KILL')
         risk.plan=journal.data['plan']
         if set(risk.contracts)!={l['symbol'] for l in risk.plan['legs']}:raise ValueError('RECOVERY_PAIR_MISMATCH')
         port=DemoOrderPort(client,risk.contracts,risk.authorize,enabled=True)

@@ -175,7 +175,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('command',choices=['calibrate','history']);p.add_argument('--out',required=True)
     p.add_argument('--capture');p.add_argument('--days',type=int,default=14)
     p.add_argument('--max-pages',type=int,default=100)
-    a=p.parse_args();catalog,_=fetch_catalog();contracts={r:catalog[r] for r in ('M2K','MYM')}
+    p.add_argument('--roots',default='M2K,MYM');p.add_argument('--discovery',help='discovery.json with the selected contract months')
+    a=p.parse_args();roots=tuple(a.roots.split(','))
+    if a.discovery:
+        discovery=json.loads(Path(a.discovery).read_text(encoding='utf-8'));contracts={r:discovery['contracts'][r]['master'] for r in roots}
+    else:catalog,_=fetch_catalog();contracts={r:catalog[r] for r in roots}
     if a.command=='history':
         client=ReadClient();client.connect();result=download_history(client,contracts,a.out,days=a.days,max_pages=a.max_pages)
     else:

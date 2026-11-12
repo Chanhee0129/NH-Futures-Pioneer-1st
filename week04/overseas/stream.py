@@ -108,15 +108,19 @@ class DemoStream:
                 except asyncio.TimeoutError: pass
 
 
-async def capture(output, duration=200):
+async def capture(output, duration=200, roots=('M2K','MYM'), discovery=None):
     from pathlib import Path
     from datetime import timedelta
     from .api import ReadClient
     from .catalog import fetch_catalog
     from .market import KST
     destination=Path(output); destination.mkdir(parents=True,exist_ok=False)
-    catalog,_=await asyncio.to_thread(fetch_catalog)
-    contracts={r:catalog[r] for r in ('M2K','MYM')}
+    if discovery is not None:
+        # Use the exact NH symbols the discovery selected (rolled months included).
+        contracts={r:discovery['contracts'][r]['master'] for r in roots}
+    else:
+        catalog,_=await asyncio.to_thread(fetch_catalog)
+        contracts={r:catalog[r] for r in roots}
     client=ReadClient(); await asyncio.to_thread(client.connect)
     records=[]
     with (destination/'capture.jsonl').open('x',encoding='utf-8') as file:
@@ -142,7 +146,12 @@ async def capture(output, duration=200):
 
 if __name__=='__main__':
     import argparse
+    import json
+    from pathlib import Path
     p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--duration',type=int,default=200)
+    p.add_argument('--roots',default='M2K,MYM',help='Comma-separated roots present in --discovery (or the master)')
+    p.add_argument('--discovery',help='discovery.json whose selected contract months are captured')
     args=p.parse_args()
     if not 180<=args.duration<=600:p.error('duration must be 180..600 seconds')
-    asyncio.run(capture(args.out,args.duration))
+    discovery=json.loads(Path(args.discovery).read_text(encoding='utf-8')) if args.discovery else None
+    asyncio.run(capture(args.out,args.duration,tuple(args.roots.split(',')),discovery))

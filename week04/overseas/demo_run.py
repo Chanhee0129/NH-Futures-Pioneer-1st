@@ -21,7 +21,22 @@ from .demo_execution import DemoOrderPort,DurableExecution,PairExecution,positio
 from .demo_risk import SmokeRisk,public_costs
 
 REPO=Path(__file__).resolve().parents[2]
-STATE_ROOT=REPO.parent/'nh-overseas-demo-state'
+
+
+def _main_repository():
+    # Worktrees share one account: anchor the shared state next to the main checkout,
+    # not next to whichever worktree folder happens to run the command.
+    try:
+        common=subprocess.run(['git','rev-parse','--path-format=absolute','--git-common-dir'],cwd=REPO,
+                              text=True,capture_output=True,check=True).stdout.strip()
+        return Path(common).resolve().parent
+    except Exception:
+        return REPO
+
+
+STATE_ROOT=_main_repository().parent/'nh-overseas-demo-state'
+# DEMO fills of marketable one-tick limits arrived 5-15 s after the ack on 2026-11-12.
+DEMO_FILL_WAIT_SECONDS=20
 
 
 def worktrees():
@@ -87,6 +102,9 @@ def run(args):
         if prior and not args.recover:raise ValueError('UNFINISHED_EXECUTION_RECOVER_FIRST')
         costs={} if args.recover else public_costs(client.clock)
         risk=SmokeRisk(client,discovery,selection,costs,STATE_ROOT/'KILL')
+        ttl=int(getattr(args,'entry_ttl',30) or 30)
+        if not 30<=ttl<=120:raise ValueError('ENTRY_TTL_30_TO_120')
+        risk.entry_ttl_seconds=ttl
         if args.recover:
             if len(prior)!=1:raise ValueError('RECOVERY_STATE_NOT_UNIQUE')
             store=DurableExecution(prior[0],clock=client.clock)
@@ -115,7 +133,7 @@ def run(args):
             from .paper_smoke import PaperSmokeBroker
             port=PaperSmokeBroker(risk)
         else:port=DemoOrderPort(client,risk.contracts,risk.authorize,enabled=args.execute)
-        executor=PairExecution(port,store,clock=client.clock);risk.executor=executor
+        executor=PairExecution(port,store,clock=client.clock,wait_seconds=DEMO_FILL_WAIT_SECONDS);risk.executor=executor
         error=None
         try:
             if args.recover:
@@ -153,6 +171,7 @@ def main():
     p.add_argument('--execute',action='store_true',help='Explicit NH DEMO smoke orders, no strategy signal')
     p.add_argument('--paper',action='store_true',help='Real quotes, isolated simulated orders only')
     p.add_argument('--recover',action='store_true',help='Resolve saved execution and flatten; never re-enter')
+    p.add_argument('--entry-ttl',type=int,default=30,help='Seconds from plan creation to the last entry leg (30..120); price envelope unchanged')
     a=p.parse_args()
     if a.paper and (a.execute or a.recover):p.error('--paper is isolated from --execute/--recover')
     if a.recover and not a.execute:p.error('--recover requires --execute to permit safe closing orders')
