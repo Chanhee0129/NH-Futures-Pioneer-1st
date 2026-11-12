@@ -1,0 +1,46 @@
+{
+ "run_id": "ca_20261112_115610",
+ "generated_at": "2026-11-12T11:56:10+09:00",
+ "git_commit": "26bec425add14ca8b75ae745cf1c84911ddb2ed2",
+ "strategy_version": "cost-aware-adaptive-1.0",
+ "dsl_version": "1.0 (coverage 0.75)",
+ "execution_mode": "BACKTEST",
+ "data_range": [
+  "2026-10-13",
+  "2026-11-11"
+ ],
+ "data_source": "NH domestic DEMO chart-minute / chart-daily (read-only)",
+ "pnl_basis": "next-minute open +/- (half quoted spread + slippage) per leg and fill; fees separate; net = frictionless - spread_slippage_cost - fees",
+ "primary_scenario": "today_tick_base",
+ "risk_limits": {
+  "max_loss_per_trade": 300000,
+  "daily_loss_limit": 600000,
+  "max_gross_notional": 100000000,
+  "max_hedge_error": 0.05,
+  "max_holding_minutes_baseline": 30
+ },
+ "model": {
+  "llm": "claude-sonnet-5-5",
+  "expectancy_estimators": [
+   "bucket",
+   "ridge",
+   "logit"
+  ],
+  "bootstrap_samples": 100,
+  "profit_buffer": 0.25
+ },
+ "replayed_from": "week04/results/cost_aware/llm_proposals_cost_aware_20261112.json",
+ "llm_requests": [],
+ "pairs": [
+  "samsung_mini",
+  "samsung_hynix",
+  "hynix_mini",
+  "kq150_mini",
+  "mini_k200",
+  "naver_mini",
+  "hanmi_mini",
+  "kbfin_mini",
+  "hanmi_hynix"
+ ],
+ "candidates_tested": 38
+}

@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-12",
+ "generated_at": "2026-11-12T11:51:16.104053+09:00",
+ "execution_mode": "DEMO",
+ "strategy_trades": 0,
+ "order_path_verification_trades": 1,
+ "orders_sent": 4,
+ "orders_filled": 4,
+ "contracts_filled": 34,
+ "round_trips_flat_verified": 1,
+ "account": {
+  "order_history_rows": 4,
+  "open_positions": 0,
+  "pending_orders": 0,
+  "first_snapshot": {
+   "checked_at": "2026-11-12T09:04:41.808683+09:00",
+   "source": "account_check_20261112_open",
+   "success": true,
+   "open_position_count": 0,
+   "pending_order_count": 0,
+   "order_history_count": 0,
+   "account_clear": true,
+   "orderable_cash_krw": "100000000.000",
+   "deposit_cash_krw": "100000000.000",
+   "fee_krw": "0.000",
+   "orderable_quantities": "A116C000:BUY:128;A116C000:SELL:128;A056C000:BUY:11;A056C000:SELL:11"
+  },
+  "last_snapshot": {
+   "checked_at": "2026-11-12T11:51:09.884044+09:00",
+   "source": "account_20261112_115114_midday",
+   "success": true,
+   "open_position_count": 0,
+   "pending_order_count": 0,
+   "order_history_count": 4,
+   "account_clear": true,
+   "orderable_cash_krw": "99886019.000",
+   "deposit_cash_krw": "100000000.000",
+   "fee_krw": "6981.000",
+   "orderable_quantities": ""
+  }
+ },
+ "pnl": {
+  "account_orderable_cash_change_krw": -113981.0,
+  "account_fee_field_krw": 6981.0,
+  "computed_net_pnl_krw": -113981.41,
+  "computed_fees_krw": 6981.41,
+  "account_minus_computed_krw": 0.41,
+  "computed_basis": "계좌 주문내역의 체결가 × 수량 × 승수, 수수료는 추정 요율",
+  "executor_net_pnl_krw": null,
+  "note": "계좌 조회값과 내부 계산이 다르면 조정하지 않고 둘 다 기록한다. 실행기는 NH 응답으로 계약당 평균체결가를 검증하지 못해 자체 손익을 null로 둔다."
+ },
+ "reconciled": true,
+ "note": "주문 경로 검증 거래는 전략 기대수익의 표본이 아니다. 전략 신호에 의한 DEMO 거래와 구분해 집계한다."
+}

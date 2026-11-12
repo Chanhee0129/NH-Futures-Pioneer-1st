@@ -1,6 +1,6 @@
 # 실행 보고 — 2026-11-12
 
-생성 시각 2026-11-12T10:43:24.408298+09:00 · 선정 전략 `baseline_zscore` · live_mode `SHADOW`
+생성 시각 2026-11-12T11:51:16.104053+09:00 · 선정 전략 `baseline_zscore` · live_mode `SHADOW`
 
 ## 1. 실시간 실행(SHADOW)
 
@@ -12,11 +12,15 @@
 | shadow_quant_20261112d_r01 | SHADOW | 0 | None | None | None | 운영자 중단(요약 없음) |
 | shadow_quant_20261112e_r01 | SHADOW | 0 | None | None | None | 운영자 중단(요약 없음) |
 | domestic_demo_smoke_20261112_dec | DEMO_ORDER_PATH_SMOKE | 0 | 1 | 4 | None | 정상 종료 |
-| shadow_quant_20261112f_r01 | SHADOW | 16 | None | None | None | 진행 중 |
+| shadow_quant_20261112f_r01 | SHADOW | 41 | 0 | 0 | 0 | market_stream_invalid |
+| shadow_quant_20261112f_r02 | SHADOW | 0 | 0 | 0 | 0 | market_stream_invalid |
+| shadow_quant_20261112f_r03 | SHADOW | 18 | 0 | 0 | 0 | market_stream_invalid |
+| shadow_quant_20261112f_r04 | SHADOW | 5 | None | None | None | 운영자 중단(요약 없음) |
+| shadow_quant_20261112g_r01 | SHADOW | 11 | None | None | None | 진행 중 |
 
-- 엔진이 받아들인 완료 분봉: 76개, Z-score가 계산된 봉: 16개
-- Z-score 범위: -0.801 ~ +2.093, 진입 구간(|Z| ≥ 2) 봉: 1개
-- 엔진 이벤트 집계(시세 갱신 제외): duplicate_trade/same_cumulative_volume 2264, volume_recovered/same_minute_cumulative_delta 588, blocked/quote_time_skew 77, warming_up/insufficient_baseline_samples 60, broker_request/None 32, broker_response/None 32, discarded_bar/partial_missing_or_empty_bar 17, observing/below_entry_threshold 15, blocked/missing_trade_ticks 5, incomplete_bar/missing_trade_ticks 5
+- 엔진이 받아들인 완료 분봉: 135개, Z-score가 계산된 봉: 75개
+- Z-score 범위: -3.248 ~ +2.093, 진입 구간(|Z| ≥ 2) 봉: 6개
+- 엔진 이벤트 집계(시세 갱신 제외): duplicate_trade/same_cumulative_volume 6445, volume_recovered/same_minute_cumulative_delta 860, blocked/quote_time_skew 424, observing/below_entry_threshold 69, warming_up/insufficient_baseline_samples 60, broker_request/None 32, broker_response/None 32, discarded_bar/partial_missing_or_empty_bar 26, blocked/stale_quote 25, blocked/missing_trade_ticks 9
 
 ## 2. NH 국내 DEMO 주문
 
@@ -49,5 +53,6 @@
 | 2026-11-12T09:04:41.808683+09:00 | account_check_20261112_open | 0 | 0 | 0 | 100000000.000 | 0.000 |
 | 2026-11-12T09:54:57.471360+09:00 | account_check_20261112_pre_smoke | 0 | 0 | 0 | 100000000.000 | 0.000 |
 | 2026-11-12T09:58:38.747892+09:00 | account_20261112_095843_after_smoke | 0 | 0 | 4 | 99886019.000 | 6981.000 |
+| 2026-11-12T11:51:09.884044+09:00 | account_20261112_115114_midday | 0 | 0 | 4 | 99886019.000 | 6981.000 |
 
 주문번호는 해시로 가렸고 계좌번호·인증값은 기록하지 않았다. 가상 체결(SHADOW)은 2절 수치에 포함하지 않는다.

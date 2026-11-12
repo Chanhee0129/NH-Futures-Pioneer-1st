@@ -1,0 +1,568 @@
+﻿run_id,pair,strategy,analysis,case,trades_or_events,net_pnl_krw,mean_net_per_trade_krw,max_drawdown_krw,mean_frictionless_krw,mean_cost_krw,mean_holding_minutes
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: base,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,18,-1536274.234717,-85348.568595,1536274.234717,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,5,-1024576.841608,-204915.368322,1024576.841608,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,8,-1740188.037512,-217523.504689,1740188.037512,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,1,-384647.182845,-384647.182845,384647.182845,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,1,-279743.762872,-279743.762872,279743.762872,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,2,-392230.262827,-196115.131413,392230.262827,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,0,0.0,,0.0,,,
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 1.5σ,843,,-157541.406715,,16475.682088,174017.088803,3.58363
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 2.0σ,843,,-155926.35997,,18087.781732,174014.141702,3.755635
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 1.5σ,843,,-157353.397394,,16665.480427,174018.877821,5.311981
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 2.0σ,843,,-156030.686186,,17985.765125,174016.45131,5.53618
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 1.5σ,843,,-157445.208095,,16571.767497,174016.975592,6.782918
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 2.0σ,843,,-155969.966805,,18043.890866,174013.85767,7.040332
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 1.5σ,843,,-156750.371962,,17274.021352,174024.393314,4.145907
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 2.0σ,843,,-154893.654238,,19131.672598,174025.326836,4.456702
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 1.5σ,843,,-156225.062116,,17797.153025,174022.215141,6.6121
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 2.0σ,843,,-154316.809753,,19706.998814,174023.808567,7.072361
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 1.5σ,843,,-155342.177861,,18678.529063,174020.706924,8.868327
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 2.0σ,843,,-153034.94652,,20985.765125,174020.711645,9.427046
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 1.5σ,843,,-154730.544694,,19291.814947,174022.359641,4.997628
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 2.0σ,843,,-151877.823862,,22148.279953,174026.103814,5.71293
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 1.5σ,843,,-152717.248409,,21300.118624,174017.367033,8.972716
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 2.0σ,843,,-149487.760965,,24533.807829,174021.568794,10.069988
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 1.5σ,843,,-151472.125165,,22543.297746,174015.422911,12.856465
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 2.0σ,843,,-147750.293347,,26272.835113,174023.12846,14.372479
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 1.5σ,843,,-154674.420451,,19344.00949,174018.429941,5.354686
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 2.0σ,843,,-152300.101356,,21720.04745,174020.148806,6.354686
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 1.5σ,843,,-154199.581284,,19812.57414,174012.155424,10.327402
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 2.0σ,843,,-151026.264729,,22988.137604,174014.402332,11.957295
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 1.5σ,843,,-155110.931539,,18907.47331,174018.404849,15.403321
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 2.0σ,843,,-151555.490118,,22469.75089,174025.241008,17.720047
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 1.5σ,843,,-154763.392814,,19253.855279,174017.248093,5.447212
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 2.0σ,843,,-151412.574269,,22606.168446,174018.742715,6.682088
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 1.5σ,843,,-155115.105048,,18897.983393,174013.088441,11.01898
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 2.0σ,843,,-150360.061141,,23654.80427,174014.865411,13.182681
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 1.5σ,843,,-156603.974869,,17404.507711,174008.482579,17.071174
+ca_20261112_115610,samsung_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 2.0σ,843,,-151558.229126,,22455.516014,174013.74514,20.282325
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 1.5σ,257,,-180176.932496,,-6319.066148,173857.866348,4.299611
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 2.0σ,257,,-178902.09696,,-5031.128405,173870.968555,5.867704
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 1.5σ,257,,-180789.459884,,-6937.743191,173851.716693,4.809339
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 2.0σ,257,,-180384.123077,,-6525.291829,173858.831248,6.490272
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 1.5σ,257,,-181412.30929,,-7564.202335,173848.106956,5.140078
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 2.0σ,257,,-181287.132188,,-7431.906615,173855.225573,6.85214
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 1.5σ,257,,-180961.198139,,-7093.385214,173867.812925,4.785992
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 2.0σ,257,,-180479.645553,,-6610.894942,173868.750611,7.128405
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 1.5σ,257,,-183060.84413,,-9202.33463,173858.5095,5.657588
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 2.0σ,257,,-184028.286743,,-10171.206226,173857.080518,8.319066
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 1.5σ,257,,-185209.183434,,-11350.194553,173858.988881,6.256809
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 2.0σ,257,,-186456.833245,,-12599.22179,173857.611456,9.007782
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 1.5σ,257,,-180859.822377,,-6984.435798,173875.386579,5.338521
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 2.0σ,257,,-180477.472638,,-6614.785992,173862.686646,8.957198
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 1.5σ,257,,-182786.536114,,-8918.287938,173868.248177,6.645914
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 2.0σ,257,,-184304.270568,,-10447.470817,173856.799751,11.136187
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 1.5σ,257,,-184930.39878,,-11062.256809,173868.14197,7.797665
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 2.0σ,257,,-186050.24515,,-12190.661479,173859.583671,12.692607
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 1.5σ,257,,-181275.497117,,-7404.669261,173870.827856,5.533074
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 2.0σ,257,,-179744.784726,,-5902.723735,173842.06099,9.937743
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 1.5σ,257,,-183229.270485,,-9357.976654,173871.293831,7.143969
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 2.0σ,257,,-185173.475233,,-11334.63035,173838.844883,12.735409
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 1.5σ,257,,-184364.838036,,-10494.163424,173870.674612,8.684825
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 2.0σ,257,,-185735.864978,,-11891.050584,173844.814394,14.848249
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 1.5σ,257,,-181019.448616,,-7147.859922,173871.588694,5.645914
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 2.0σ,257,,-180160.227095,,-6315.175097,173845.051998,10.513619
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 1.5σ,257,,-183538.266984,,-9669.2607,173869.006283,7.548638
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 2.0σ,257,,-186644.566252,,-12813.229572,173831.33668,13.859922
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 1.5σ,257,,-185179.042062,,-11319.066148,173859.975914,9.36965
+ca_20261112_115610,samsung_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 2.0σ,257,,-188671.975165,,-14844.357977,173827.617189,16.420233
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: base,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,28,-783453.376503,-27980.477732,783453.376503,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,11,-712318.050352,-64756.186396,712318.050352,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,1,-222996.57915,-222996.57915,222996.57915,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,13,-1183944.035584,-91072.618122,1183944.035584,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,1,-160751.419434,-160751.419434,160751.419434,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,3,-653615.844586,-217871.948195,704286.955504,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: beta x0.9,4,-349678.183101,-87419.545775,349678.183101,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: beta x1.1,2,-499964.748961,-249982.374481,499964.748961,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 10m,3,-497387.468488,-165795.822829,508093.153685,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 15m,3,-315509.824021,-105169.94134,349106.759145,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 30m,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 45m,3,-258730.189727,-86243.396576,309401.300644,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 60m,3,-378340.246846,-126113.415615,429011.357763,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,1,50671.110918,50671.110918,0.0,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,2,-318751.703381,-159375.851691,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,3,-268080.592464,-89360.197488,318751.703381,,,
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 1.5σ,796,,-127353.44164,,8643.21608,135996.65772,5.43593
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 2.0σ,796,,-126441.484959,,9554.020101,135995.50506,5.742462
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 1.5σ,796,,-125113.181811,,10885.678392,135998.860203,7.01005
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 2.0σ,796,,-124345.183979,,11652.01005,135997.19403,7.354271
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 1.5σ,796,,-125293.528387,,10703.517588,135997.045974,7.863065
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 2.0σ,796,,-124606.920967,,11388.190955,135995.111921,8.228643
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 1.5σ,796,,-125627.019493,,10370.603015,135997.622508,6.625628
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 2.0σ,796,,-124955.786611,,11042.713568,135998.500178,7.197236
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 1.5σ,796,,-123052.493963,,12952.261307,136004.755269,9.005025
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 2.0σ,796,,-122329.375063,,13674.623116,136003.998179,9.674623
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 1.5σ,796,,-123010.17427,,12989.949749,136000.124019,10.356784
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 2.0σ,796,,-122249.922006,,13750.0,135999.922006,11.090452
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 1.5σ,796,,-118838.99329,,17148.241206,135987.234496,8.713568
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 2.0σ,796,,-116521.221381,,19472.361809,135993.58319,9.878141
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 1.5σ,796,,-115035.275631,,20961.055276,135996.330908,12.934673
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 2.0σ,796,,-111769.713745,,24233.668342,136003.382087,14.443467
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 1.5σ,796,,-115314.08511,,20690.954774,136005.039884,15.747487
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 2.0σ,796,,-112043.793179,,23969.849246,136013.642425,17.53392
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 1.5σ,796,,-120258.573439,,15728.643216,135987.216655,9.78392
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 2.0σ,796,,-117161.824029,,18831.658291,135993.48232,11.316583
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 1.5σ,796,,-117113.749254,,18875.628141,135989.377395,15.05402
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 2.0σ,796,,-113027.212023,,22971.105528,135998.31755,17.326633
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 1.5σ,796,,-117586.502859,,18410.80402,135997.306879,19.023869
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 2.0σ,796,,-113150.996658,,22858.040201,136009.036859,21.761307
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 1.5σ,796,,-119409.742266,,16576.633166,135986.375432,10.241206
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 2.0σ,796,,-115611.824234,,20376.884422,135988.708657,12.109296
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 1.5σ,796,,-116772.096119,,19208.542714,135980.638833,16.168342
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 2.0σ,796,,-112104.697542,,23881.909548,135986.607089,19.231156
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 1.5σ,796,,-117359.33037,,18611.809045,135971.139416,21.022613
+ca_20261112_115610,samsung_hynix,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 2.0σ,796,,-112525.394105,,23454.773869,135980.167974,24.743719
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 1.5σ,242,,-140729.553184,,-3615.702479,137113.850705,5.797521
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 2.0σ,242,,-142783.963297,,-5661.157025,137122.806272,6.644628
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 1.5σ,242,,-142410.98922,,-5289.256198,137121.733022,6.615702
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 2.0σ,242,,-144052.441243,,-6921.487603,137130.95364,7.491736
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 1.5σ,242,,-144038.616651,,-6921.487603,137117.129048,6.987603
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 2.0σ,242,,-145596.951435,,-8471.07438,137125.877055,7.880165
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 1.5σ,242,,-144486.955073,,-7355.371901,137131.583172,7.169421
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 2.0σ,242,,-148559.307912,,-11425.619835,137133.688077,8.495868
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 1.5σ,242,,-147223.970049,,-10082.644628,137141.325421,8.442149
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 2.0σ,242,,-151007.224589,,-13863.636364,137143.588225,9.85124
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 1.5σ,242,,-148852.757055,,-11714.876033,137137.881022,9.194215
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 2.0σ,242,,-152182.045876,,-15041.322314,137140.723562,10.698347
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 1.5σ,242,,-144351.852674,,-7210.743802,137141.108872,9.235537
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 2.0σ,242,,-148895.846779,,-11756.198347,137139.648432,11.495868
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 1.5σ,242,,-144512.876763,,-7355.371901,137157.504862,11.603306
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 2.0σ,242,,-149737.666226,,-12582.644628,137155.021598,14.144628
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 1.5σ,242,,-147016.892373,,-9855.371901,137161.520472,13.272727
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 2.0σ,242,,-151659.875315,,-14504.132231,137155.743084,16.07438
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 1.5σ,242,,-144067.883886,,-6942.14876,137125.735126,10.210744
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 2.0σ,242,,-145134.779381,,-8016.528926,137118.250455,13.392562
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 1.5σ,242,,-144309.614414,,-7169.421488,137140.192926,12.966942
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 2.0σ,242,,-146139.120007,,-9008.264463,137130.855544,16.623967
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 1.5σ,242,,-146879.153087,,-9731.404959,137147.748128,15.508264
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 2.0σ,242,,-148579.114476,,-11446.280992,137132.833484,19.557851
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 1.5σ,242,,-144473.038556,,-7355.371901,137117.666656,10.632231
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 2.0σ,242,,-145800.831794,,-8698.347107,137102.484687,14.520661
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 1.5σ,242,,-144045.006297,,-6921.487603,137123.518694,13.739669
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 2.0σ,242,,-146712.333897,,-9607.438017,137104.89588,18.260331
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 1.5σ,242,,-146691.800025,,-9566.115702,137125.684323,16.714876
+ca_20261112_115610,samsung_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 2.0σ,242,,-149125.748053,,-12024.793388,137100.954665,21.801653
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: base,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,16,-467282.621467,-29205.163842,592560.456539,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,10,-709385.659313,-70938.565931,811449.93242,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,4,-704783.593992,-176195.898498,704783.593992,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,13,-819256.089054,-63019.699158,898106.800197,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,4,-609271.529495,-152317.882374,609271.529495,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,0,0.0,,0.0,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,16,-421769.823877,-26360.613992,421769.823877,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,6,-581276.086882,-96879.347814,646858.194659,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,6,-499048.738618,-83174.78977,564630.846395,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,6,-680151.592855,-113358.598809,745733.700632,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,6,-635081.926197,-105846.987699,700664.033974,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,4,-241319.314135,-60329.828534,306901.421913,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,2,-437797.133641,-218898.56682,437797.133641,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,hynix_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,6,-679116.447776,-113186.074629,744698.555553,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: base,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,5,-59277.1205,-11855.4241,216850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,5,-71777.1205,-14355.4241,219350.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,5,-109277.1205,-21855.4241,226850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,4,8587.601,2146.90025,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,23,-957059.833,-41611.297087,1412509.5365,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,43,-2169429.2375,-50451.842733,2510211.1175,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,0,0.0,,0.0,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,5,-84277.1205,-16855.4241,221850.613,,,
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 1.5σ,414,,-16118.400773,,3632.850242,19751.251014,7.560386
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 2.0σ,414,,-15850.227216,,3900.966184,19751.1934,7.934783
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 1.5σ,414,,-17157.276964,,2594.202899,19751.479862,8.335749
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 2.0σ,414,,-16889.103407,,2862.318841,19751.422248,8.710145
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 1.5σ,414,,-18077.713535,,1673.913043,19751.626579,8.770531
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 2.0σ,414,,-17763.644192,,1987.922705,19751.566897,9.147343
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 1.5σ,414,,-15799.537638,,3951.690821,19751.228459,9.615942
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 2.0σ,414,,-14903.299436,,4847.826087,19751.125523,10.362319
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 1.5σ,414,,-20563.183481,,-811.594203,19751.589278,11.142512
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 2.0σ,414,,-19642.797064,,108.695652,19751.492716,11.903382
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 1.5σ,414,,-23510.190626,,-3758.454106,19751.736519,11.987923
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 2.0σ,414,,-22529.396126,,-2777.777778,19751.618348,12.777778
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 1.5σ,414,,-19190.592964,,560.386473,19750.979437,13.065217
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 2.0σ,414,,-17709.753878,,2041.062802,19750.81668,15.23913
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 1.5σ,414,,-28420.703941,,-8669.082126,19751.621815,16.871981
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 2.0σ,414,,-27191.140672,,-7439.613527,19751.527145,19.21256
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 1.5σ,414,,-37517.612719,,-17765.700483,19751.912236,18.84058
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 2.0σ,414,,-36227.660559,,-16475.845411,19751.815149,21.396135
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 1.5σ,414,,-20651.949298,,-900.966184,19750.983115,14.879227
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 2.0σ,414,,-15089.052766,,4661.835749,19750.888514,18.188406
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 1.5σ,414,,-36232.077772,,-16480.676329,19751.401443,20.099034
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 2.0σ,414,,-30741.747278,,-10990.338164,19751.409114,24.048309
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 1.5σ,414,,-47249.099638,,-27497.584541,19751.515097,23.019324
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 2.0σ,414,,-43256.286719,,-23504.830918,19751.455801,27.531401
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 1.5σ,414,,-22098.739959,,-2347.826087,19750.913872,16.10628
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 2.0σ,414,,-16026.116481,,3724.637681,19750.754162,20.15942
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 1.5σ,414,,-39586.891582,,-19835.748792,19751.14279,22.369565
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 2.0σ,414,,-33886.352382,,-14135.2657,19751.086681,27.60628
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 1.5σ,414,,-51905.901679,,-32154.589372,19751.312307,26.002415
+ca_20261112_115610,kq150_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 2.0σ,414,,-48852.701901,,-29101.449275,19751.252626,32.096618
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 1.5σ,108,,-25631.78837,,-5888.888889,19742.899481,7.212963
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 2.0σ,108,,-19539.322787,,203.703704,19743.026491,7.953704
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 1.5σ,108,,-22733.81006,,-2990.740741,19743.069319,8.009259
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 2.0σ,108,,-16696.929301,,3046.296296,19743.225597,8.805556
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 1.5σ,108,,-24094.937417,,-4351.851852,19743.085565,8.481481
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 2.0σ,108,,-18058.056657,,1685.185185,19743.241843,9.277778
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 1.5σ,108,,-25326.341162,,-5583.333333,19743.007829,8.796296
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 2.0σ,108,,-17826.414468,,1916.666667,19743.081134,10.212963
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 1.5σ,108,,-22604.417264,,-2861.111111,19743.306153,10.259259
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 2.0σ,108,,-15132.329167,,4611.111111,19743.440278,11.787037
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 1.5σ,108,,-21271.017875,,-1527.777778,19743.240097,11.055556
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 2.0σ,108,,-13752.633616,,5990.740741,19743.374356,12.703704
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 1.5σ,108,,-23678.031634,,-3935.185185,19742.846449,10.953704
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 2.0σ,108,,-12965.041685,,6777.777778,19742.819463,13.481481
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 1.5σ,108,,-17326.699903,,2416.666667,19743.366569,13.62037
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 2.0σ,108,,-7271.202347,,12472.222222,19743.424569,16.416667
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 1.5σ,108,,-9410.154204,,10333.333333,19743.487537,15.324074
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 2.0σ,108,,2710.123931,,22453.703704,19743.579773,18.361111
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 1.5σ,108,,-27761.191102,,-8018.518519,19742.672583,12.277778
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 2.0σ,108,,-17242.594444,,2500.0,19742.594444,15.157407
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 1.5σ,108,,-18845.026699,,898.148148,19743.174847,15.537037
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 2.0σ,108,,-8687.569481,,11055.555556,19743.125037,18.944444
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 1.5σ,108,,-14604.643625,,5138.888889,19743.532514,17.953704
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 2.0σ,108,,-2382.405829,,17361.111111,19743.51694,21.601852
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 1.5σ,108,,-29325.845208,,-9583.333333,19742.511875,13.435185
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 2.0σ,108,,-18409.097852,,1333.333333,19742.431185,16.398148
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 1.5σ,108,,-19844.825579,,-101.851852,19742.973727,17.12037
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 2.0σ,108,,-9085.52094,,10657.407407,19742.928347,20.805556
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 1.5σ,108,,-14826.548727,,4916.666667,19743.215394,20.231481
+ca_20261112_115610,kq150_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 2.0σ,108,,-1928.37762,,17814.814815,19743.192435,24.212963
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: base,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: beta x0.9,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: beta x1.1,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: max hold 10m,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: max hold 15m,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: max hold 30m,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: max hold 45m,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: max hold 60m,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,0,0.0,,0.0,,,
+ca_20261112_115610,mini_k200,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: base,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,0,0.0,,0.0,,,
+ca_20261112_115610,naver_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,0,0.0,,0.0,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: base,47,-2152555.41353,-45799.051352,2246458.163454,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,50,-1374090.829368,-27481.816587,1524807.70058,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,49,-1595143.054289,-32553.939883,1717452.864856,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,42,-2801574.689164,-66704.159266,2838663.3178,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,49,-2583491.359459,-52724.313458,2677394.109383,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,43,-1917649.164581,-44596.4922,2011551.914505,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,42,-1778708.443299,-42350.201031,2082097.707138,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,48,-1888273.477701,-39339.030785,1982176.227625,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,47,-2152555.41353,-45799.051352,2246458.163454,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,49,-2693815.639799,-54975.829384,2777165.946013,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,45,-2021763.601334,-44928.08003,2118788.820141,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,47,-2519091.088997,-53597.682745,2548359.520899,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,47,-2917864.703225,-62082.227728,2917864.703225,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,47,-2152555.41353,-45799.051352,2246458.163454,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,44,-1914876.798861,-43519.927247,2032943.841826,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,43,-2039061.972807,-47420.045879,2132964.722731,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,42,-1704186.043997,-40575.85819,2139266.783464,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,43,-2241234.087356,-52121.722962,2335136.83728,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,41,-2121267.718269,-51738.237031,2215170.468193,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,41,-1678836.589448,-40947.233889,1772739.339372,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,40,-2242183.193717,-56054.579843,2336085.943641,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,44,-1593717.587791,-36220.854268,1687620.337714,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,43,-1993364.142397,-46357.305637,2087266.89232,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,41,-1877870.481522,-45801.719062,1971773.231445,,,
+ca_20261112_115610,hanmi_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,41,-1767783.463742,-43116.669847,1924343.13228,,,
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 1.5σ,748,,-48314.184585,,-2280.748663,46033.435922,7.187166
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 2.0σ,748,,-45135.233216,,898.395722,46033.628938,7.584225
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 1.5σ,748,,-50229.477914,,-4196.524064,46032.95385,8.102941
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 2.0σ,748,,-46822.06025,,-788.770053,46033.290196,8.533422
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 1.5σ,748,,-48931.788939,,-2899.73262,46032.056318,8.596257
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 2.0σ,748,,-45532.494093,,500.0,46032.494093,9.037433
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 1.5σ,748,,-51354.691202,,-5326.203209,46028.487993,9.092246
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 2.0σ,748,,-46263.238485,,-233.957219,46029.281266,9.894385
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 1.5σ,748,,-53280.683929,,-7254.010695,46026.673234,10.680481
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 2.0σ,748,,-48155.02775,,-2127.005348,46028.022403,11.573529
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 1.5σ,748,,-53671.047077,,-7645.721925,46025.325152,11.597594
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 2.0σ,748,,-48712.628192,,-2685.828877,46026.799315,12.532086
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 1.5σ,748,,-57213.135415,,-11193.850267,46019.285147,12.696524
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 2.0σ,748,,-54073.432719,,-8056.149733,46017.282986,14.395722
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 1.5σ,748,,-54469.471129,,-8449.197861,46020.273268,15.55615
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 2.0σ,748,,-50946.228087,,-4927.807487,46018.420601,17.520053
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 1.5σ,748,,-53662.395559,,-7641.71123,46020.684329,17.846257
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 2.0σ,748,,-50482.253466,,-4462.566845,46019.686621,19.985294
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 1.5σ,748,,-63166.81386,,-17145.721925,46021.091935,14.275401
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 2.0σ,748,,-62553.696445,,-16536.096257,46017.600188,16.748663
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 1.5σ,748,,-60065.773905,,-14041.44385,46024.330055,17.966578
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 2.0σ,748,,-57876.150673,,-11855.614973,46020.5357,20.987968
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 1.5σ,748,,-61631.778667,,-15606.951872,46024.826795,21.451872
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 2.0σ,748,,-60611.128546,,-14588.235294,46022.893252,24.784759
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 1.5σ,748,,-60567.237851,,-14542.780749,46024.457103,15.442513
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 2.0σ,748,,-60126.261315,,-14104.278075,46021.98324,18.291444
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 1.5σ,748,,-55805.06083,,-9778.074866,46026.985964,19.69385
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 2.0σ,748,,-53873.711136,,-7850.26738,46023.443756,23.38369
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 1.5σ,748,,-57571.916491,,-11545.454545,46026.461945,24.191176
+ca_20261112_115610,hanmi_mini,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 2.0σ,748,,-56950.196865,,-10925.13369,46025.063175,28.251337
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 1.5σ,183,,-47684.251205,,-1896.174863,45788.076341,6.901639
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 2.0σ,183,,-46454.026698,,-666.666667,45787.360032,7.409836
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 1.5σ,183,,-47232.621126,,-1442.622951,45789.998175,7.415301
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 2.0σ,183,,-45542.768454,,245.901639,45788.670093,7.939891
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 1.5σ,183,,-48167.036973,,-2377.04918,45789.987792,7.912568
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 2.0σ,183,,-45854.480919,,-65.57377,45788.907148,8.448087
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 1.5σ,183,,-37722.898136,,8065.57377,45788.471906,8.612022
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 2.0σ,183,,-35971.871723,,9814.20765,45786.079373,9.579235
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 1.5σ,183,,-36690.021766,,9098.360656,45788.382422,9.491803
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 2.0σ,183,,-34686.737958,,11098.360656,45785.098614,10.52459
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 1.5σ,183,,-39417.363378,,6371.584699,45788.948077,10.398907
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 2.0σ,183,,-36709.278876,,9076.502732,45785.781609,11.502732
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 1.5σ,183,,-43249.090967,,2540.983607,45790.074574,11.486339
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 2.0σ,183,,-43979.603902,,1808.743169,45788.347071,13.344262
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 1.5σ,183,,-40696.549855,,5092.896175,45789.44603,13.256831
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 2.0σ,183,,-42595.222074,,3191.256831,45786.478904,15.224044
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 1.5σ,183,,-49273.883578,,-3486.338798,45787.54478,15.245902
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 2.0σ,183,,-49038.484748,,-3251.36612,45787.118628,17.557377
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 1.5σ,183,,-45101.136536,,688.52459,45789.661127,13.52459
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 2.0σ,183,,-45352.795397,,431.693989,45784.489386,15.743169
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 1.5σ,183,,-43825.418693,,1961.748634,45787.167327,16.065574
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 2.0σ,183,,-45108.85168,,672.131148,45780.982827,18.404372
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 1.5σ,183,,-53540.808296,,-7754.098361,45786.709935,18.781421
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 2.0σ,183,,-52285.525496,,-6502.73224,45782.793256,21.639344
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 1.5σ,183,,-51437.163068,,-5644.808743,45792.354325,15.10929
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 2.0σ,183,,-50060.69229,,-4273.224044,45787.468246,17.770492
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 1.5σ,183,,-48722.692107,,-2934.42623,45788.265877,18.103825
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 2.0σ,183,,-48377.995455,,-2595.628415,45782.36704,20.885246
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 1.5σ,183,,-60334.675911,,-14546.448087,45788.227824,21.491803
+ca_20261112_115610,hanmi_mini,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 2.0σ,183,,-57129.254941,,-11344.262295,45784.992646,24.874317
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 1.0σ stop 1.5σ,748,,-48314.184585,,-2280.748663,46033.435922,7.187166
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 1.0σ stop 2.0σ,748,,-45135.233216,,898.395722,46033.628938,7.584225
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 1.5σ stop 1.5σ,748,,-50229.477914,,-4196.524064,46032.95385,8.102941
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 1.5σ stop 2.0σ,748,,-46822.06025,,-788.770053,46033.290196,8.533422
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 2.0σ stop 1.5σ,748,,-48931.788939,,-2899.73262,46032.056318,8.596257
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 10m target 2.0σ stop 2.0σ,748,,-45532.494093,,500.0,46032.494093,9.037433
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 1.0σ stop 1.5σ,748,,-51354.691202,,-5326.203209,46028.487993,9.092246
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 1.0σ stop 2.0σ,748,,-46263.238485,,-233.957219,46029.281266,9.894385
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 1.5σ stop 1.5σ,748,,-53280.683929,,-7254.010695,46026.673234,10.680481
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 1.5σ stop 2.0σ,748,,-48155.02775,,-2127.005348,46028.022403,11.573529
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 2.0σ stop 1.5σ,748,,-53671.047077,,-7645.721925,46025.325152,11.597594
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 15m target 2.0σ stop 2.0σ,748,,-48712.628192,,-2685.828877,46026.799315,12.532086
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 1.0σ stop 1.5σ,748,,-57213.135415,,-11193.850267,46019.285147,12.696524
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 1.0σ stop 2.0σ,748,,-54073.432719,,-8056.149733,46017.282986,14.395722
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 1.5σ stop 1.5σ,748,,-54469.471129,,-8449.197861,46020.273268,15.55615
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 1.5σ stop 2.0σ,748,,-50946.228087,,-4927.807487,46018.420601,17.520053
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 2.0σ stop 1.5σ,748,,-53662.395559,,-7641.71123,46020.684329,17.846257
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 30m target 2.0σ stop 2.0σ,748,,-50482.253466,,-4462.566845,46019.686621,19.985294
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 1.0σ stop 1.5σ,748,,-63166.81386,,-17145.721925,46021.091935,14.275401
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 1.0σ stop 2.0σ,748,,-62553.696445,,-16536.096257,46017.600188,16.748663
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 1.5σ stop 1.5σ,748,,-60065.773905,,-14041.44385,46024.330055,17.966578
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 1.5σ stop 2.0σ,748,,-57876.150673,,-11855.614973,46020.5357,20.987968
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 2.0σ stop 1.5σ,748,,-61631.778667,,-15606.951872,46024.826795,21.451872
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 45m target 2.0σ stop 2.0σ,748,,-60611.128546,,-14588.235294,46022.893252,24.784759
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 1.0σ stop 1.5σ,748,,-60567.237851,,-14542.780749,46024.457103,15.442513
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 1.0σ stop 2.0σ,748,,-60126.261315,,-14104.278075,46021.98324,18.291444
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 1.5σ stop 1.5σ,748,,-55805.06083,,-9778.074866,46026.985964,19.69385
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 1.5σ stop 2.0σ,748,,-53873.711136,,-7850.26738,46023.443756,23.38369
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 2.0σ stop 1.5σ,748,,-57571.916491,,-11545.454545,46026.461945,24.191176
+ca_20261112_115610,hanmi_mini,D_llm_enhanced,train_holding_time,hold 60m target 2.0σ stop 2.0σ,748,,-56950.196865,,-10925.13369,46025.063175,28.251337
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: base,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: beta x0.9,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: beta x1.1,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: max hold 10m,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: max hold 15m,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: max hold 30m,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: max hold 45m,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: max hold 60m,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,0,0.0,,0.0,,,
+ca_20261112_115610,kbfin_mini,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,0,0.0,,0.0,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: base,49,-2845941.684779,-58080.442547,2881036.529558,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 0.0 tick,55,-2005979.79147,-36472.359845,2044087.081514,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 0.25 tick,53,-2519898.09663,-47545.247106,2548546.386696,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: slippage 1.0 tick,37,-3068167.507719,-82923.446155,3068167.507719,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: cost buffer 1.0,54,-3029237.136731,-56096.984014,3048426.426819,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: cost buffer 2.0,39,-2313617.183113,-59323.517516,2313617.183113,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: entry 09:30-14:30,43,-2645694.122336,-61527.770287,2645694.122336,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: no per-trade loss limit,49,-2845941.684779,-58080.442547,2881036.529558,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: no daily loss limit,49,-2845941.684779,-58080.442547,2881036.529558,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: beta x0.9,47,-3641912.034412,-77487.490094,3666798.580522,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: beta x1.1,46,-2972422.93462,-64617.889883,3001925.025078,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 10m,51,-2706870.415125,-53075.890493,2741965.259904,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 15m,51,-2975441.777515,-58341.995638,3010536.622294,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 30m,49,-2845941.684779,-58080.442547,2881036.529558,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 45m,49,-2879989.011565,-58775.28595,2915083.856344,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: max hold 60m,48,-2535244.328697,-52817.590181,2570339.173476,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-28,44,-2774517.484711,-63057.215562,2809612.32949,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-29,45,-2509768.342,-55772.629822,2544863.186779,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-10-30,45,-2471540.609923,-54923.124665,2506635.454702,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-02,45,-2568968.964737,-57088.199216,2604063.809517,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-03,46,-2522521.75966,-54837.429558,2557616.604439,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-04,42,-3043592.121422,-72466.479081,3078686.966202,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-05,45,-2585992.793704,-57466.506527,2621087.638483,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-06,45,-2298456.333612,-51076.807414,2333551.178391,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-09,43,-2651071.312129,-61652.821212,2686166.156908,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-10,45,-2445384.600882,-54341.88002,2480479.445661,,,
+ca_20261112_115610,hanmi_hynix,A_baseline_zscore,oos_sensitivity,A: without 2026-11-11,45,-2587602.525009,-57502.278334,2587602.525009,,,
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 1.5σ,729,,-47620.240981,,5204.389575,52824.630555,7.529492
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 1.0σ stop 2.0σ,729,,-48031.184503,,4792.866941,52824.051444,7.886145
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 1.5σ,729,,-47210.798445,,5614.540466,52825.338911,8.356653
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 1.5σ stop 2.0σ,729,,-47683.308696,,5141.289438,52824.598134,8.716049
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 1.5σ,729,,-50433.875029,,2389.57476,52823.449789,9.037037
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 10m target 2.0σ stop 2.0σ,729,,-51043.542256,,1779.14952,52822.691776,9.406036
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 1.5σ,729,,-45702.060098,,7119.341564,52821.401662,9.471879
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 1.0σ stop 2.0σ,729,,-46728.737165,,6091.906722,52820.643886,10.164609
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 1.5σ,729,,-47118.852804,,5702.331962,52821.184766,10.876543
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 1.5σ stop 2.0σ,729,,-48056.50243,,4764.060357,52820.562786,11.592593
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 1.5σ,729,,-50272.524824,,2547.325103,52819.849927,12.061728
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 15m target 2.0σ stop 2.0σ,729,,-51319.903056,,1499.314129,52819.217184,12.794239
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 1.5σ,729,,-44099.70384,,8713.305898,52813.009738,12.82716
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 1.0σ stop 2.0σ,729,,-43829.452236,,8984.910837,52814.363073,14.316872
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 1.5σ,729,,-45869.324573,,6946.502058,52815.826631,15.648834
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 1.5σ stop 2.0σ,729,,-45561.773647,,7255.144033,52816.91768,17.517147
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 1.5σ,729,,-49905.052249,,2910.836763,52815.889012,18.152263
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 30m target 2.0σ stop 2.0σ,729,,-49683.775176,,3133.058985,52816.834161,20.123457
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 1.5σ,729,,-45049.615208,,7762.688615,52812.303822,14.744856
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 1.0σ stop 2.0σ,729,,-45155.976181,,7661.179698,52817.155879,16.879287
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 1.5σ,729,,-48640.352734,,4178.326475,52818.679208,18.449931
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 1.5σ stop 2.0σ,729,,-49557.786187,,3267.489712,52825.275899,21.105624
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 1.5σ,729,,-53645.635774,,-825.788752,52819.847022,21.803841
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 45m target 2.0σ stop 2.0σ,729,,-54824.087612,,-1997.256516,52826.831096,24.632373
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 1.5σ,729,,-41904.828629,,10906.721536,52811.550166,16.153635
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 1.0σ stop 2.0σ,729,,-41902.793943,,10912.208505,52815.002448,18.809328
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 1.5σ,729,,-44977.987509,,7838.134431,52816.121939,20.581619
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 1.5σ stop 2.0σ,729,,-46377.536109,,6444.444444,52821.980553,23.82716
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 1.5σ,729,,-49663.996575,,3153.635117,52817.631692,24.486968
+ca_20261112_115610,hanmi_hynix,C_cost_aware,train_holding_time,hold 60m target 2.0σ stop 2.0σ,729,,-51407.74331,,1417.009602,52824.752912,28.069959
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 1.5σ,187,,-54046.457277,,-1149.73262,52896.724657,7.342246
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.0σ stop 2.0σ,187,,-52073.888844,,818.181818,52892.070662,7.97861
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 1.5σ,187,,-55180.003606,,-2288.770053,52891.233552,8.117647
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 1.5σ stop 2.0σ,187,,-53207.435172,,-320.855615,52886.579557,8.754011
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 1.5σ,187,,-54462.868935,,-1572.192513,52890.676422,8.427807
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 10m target 2.0σ stop 2.0σ,187,,-52490.300502,,395.721925,52886.022427,9.064171
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 1.5σ,187,,-48508.050205,,4390.374332,52898.424536,9.347594
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.0σ stop 2.0σ,187,,-48595.07274,,4299.465241,52894.53798,10.395722
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 1.5σ,187,,-49675.491027,,3219.251337,52894.742364,10.540107
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 1.5σ stop 2.0σ,187,,-49762.513562,,3128.342246,52890.855808,11.59893
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 1.5σ,187,,-50536.510024,,2358.28877,52894.798794,11.112299
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 15m target 2.0σ stop 2.0σ,187,,-50623.532559,,2267.379679,52890.912238,12.171123
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 1.5σ,187,,-53573.04646,,-673.796791,52899.249669,13.224599
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.0σ stop 2.0σ,187,,-56761.842572,,-3860.962567,52900.880006,15.278075
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 1.5σ,187,,-52617.231833,,278.074866,52895.306699,15.245989
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 1.5σ stop 2.0σ,187,,-56126.891955,,-3229.946524,52896.945431,17.368984
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 1.5σ,187,,-55033.216988,,-2139.037433,52894.179555,16.508021
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 30m target 2.0σ stop 2.0σ,187,,-58542.87711,,-5647.058824,52895.818287,18.631016
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 1.5σ,187,,-56338.162146,,-3443.850267,52894.311878,15.946524
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.0σ stop 2.0σ,187,,-59363.891057,,-6470.588235,52893.302822,18.497326
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 1.5σ,187,,-55786.513369,,-2898.395722,52888.117647,18.502674
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 1.5σ stop 2.0σ,187,,-59346.955444,,-6459.893048,52887.062396,21.139037
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 1.5σ,187,,-56818.564927,,-3925.13369,52893.431237,20.262032
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 45m target 2.0σ stop 2.0σ,187,,-60593.095663,,-7700.534759,52892.560904,22.941176
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 1.5σ,187,,-57151.947795,,-4262.032086,52889.915709,18.229947
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.0σ stop 2.0σ,187,,-61262.191238,,-8374.331551,52887.859688,21.197861
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 1.5σ,187,,-57594.885172,,-4711.229947,52883.655226,21.347594
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 1.5σ stop 2.0σ,187,,-62165.482172,,-9283.42246,52882.059712,24.486631
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 1.5σ,187,,-58680.14784,,-5791.44385,52888.703989,23.283422
+ca_20261112_115610,hanmi_hynix,Cm_cost_aware_momentum,train_holding_time,hold 60m target 2.0σ stop 2.0σ,187,,-63507.800804,,-10620.320856,52887.479948,26.475936

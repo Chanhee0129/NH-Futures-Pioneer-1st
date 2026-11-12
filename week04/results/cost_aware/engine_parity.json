@@ -1,0 +1,32 @@
+{
+ "bars": 119,
+ "status": "ok",
+ "compared": 69,
+ "bars_without_signal_in_both": 50,
+ "max_abs_z_difference": 2.220446049250313e-15,
+ "verdict_mismatches": 0,
+ "mismatch_examples": [],
+ "engine_model": {
+  "beta": 1.1854054685860544,
+  "reference_time": "2026-11-12T09:17:00+09:00",
+  "reference_naver": 209000.0,
+  "reference_index": 837.52,
+  "beta_source": "daily_returns"
+ },
+ "entry_band_bars": 3,
+ "baseline_window_minutes": 60,
+ "baseline_min_coverage": 0.75,
+ "z_definition": "bar vs mean/std of the preceding window minutes (current bar excluded)",
+ "runs": [
+  "domestic_demo_smoke_20261112_dec",
+  "shadow_quant_20261112_samsung_mini",
+  "shadow_quant_20261112b_r01",
+  "shadow_quant_20261112c_r01",
+  "shadow_quant_20261112d_r01",
+  "shadow_quant_20261112e_r01",
+  "shadow_quant_20261112f_r01",
+  "shadow_quant_20261112f_r02",
+  "shadow_quant_20261112f_r03",
+  "shadow_quant_20261112f_r04"
+ ]
+}

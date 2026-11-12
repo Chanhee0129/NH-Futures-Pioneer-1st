@@ -1,0 +1,109 @@
+﻿run_id,pair,model,item,value,chosen_or_valid,train_sessions,note
+ca_20261112_115610,samsung_mini,beta_estimator,daily_ols_20,0.001904,True,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_mini,beta_estimator,m5_ols_5d,0.001921,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_mini,beta_estimator,m5_huber_5d,0.001926,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_mini,beta_estimator,m5_ewma_10d,0.001922,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_mini,ou_model,kappa_per_minute,0.111778,True,,
+ca_20261112_115610,samsung_mini,ou_model,sigma_equilibrium_bps,33.929012,True,,
+ca_20261112_115610,samsung_mini,ou_optimal_level,horizon_10m,7.308785,True,,"entry 2.5σ, exit 0.0σ, stop 4.5σ, win 0.59, visit prob 0.0124"
+ca_20261112_115610,samsung_mini,ou_optimal_level,horizon_15m,13.697451,True,,"entry 2.25σ, exit 0.0σ, stop 4.25σ, win 0.70, visit prob 0.0244"
+ca_20261112_115610,samsung_mini,ou_optimal_level,horizon_30m,13.153794,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.91, visit prob 0.0801"
+ca_20261112_115610,samsung_mini,ou_optimal_level,horizon_45m,16.471291,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.97, visit prob 0.0801"
+ca_20261112_115610,samsung_mini,ou_optimal_level,horizon_60m,17.272582,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.99, visit prob 0.0801"
+ca_20261112_115610,samsung_mini,ou_optimal_level,zero_cost_reference,40.79108,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,samsung_hynix,beta_estimator,daily_ols_20,0.002647,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_hynix,beta_estimator,m5_ols_5d,0.002546,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_hynix,beta_estimator,m5_huber_5d,0.002544,True,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_hynix,beta_estimator,m5_ewma_10d,0.002555,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,samsung_hynix,ou_model,kappa_per_minute,0.060367,True,,
+ca_20261112_115610,samsung_hynix,ou_model,sigma_equilibrium_bps,50.758478,True,,
+ca_20261112_115610,samsung_hynix,ou_optimal_level,horizon_10m,10.092553,True,,"entry 3.0σ, exit 0.0σ, stop 5.0σ, win 0.59, visit prob 0.0027"
+ca_20261112_115610,samsung_hynix,ou_optimal_level,horizon_15m,9.49757,True,,"entry 2.25σ, exit 0.0σ, stop 4.25σ, win 0.58, visit prob 0.0244"
+ca_20261112_115610,samsung_hynix,ou_optimal_level,horizon_30m,18.473416,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.76, visit prob 0.0801"
+ca_20261112_115610,samsung_hynix,ou_optimal_level,horizon_45m,29.461993,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.88, visit prob 0.0801"
+ca_20261112_115610,samsung_hynix,ou_optimal_level,horizon_60m,21.945995,True,,"entry 1.5σ, exit 0.0σ, stop 3.5σ, win 0.94, visit prob 0.1336"
+ca_20261112_115610,samsung_hynix,ou_optimal_level,zero_cost_reference,54.875032,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,hynix_mini,beta_estimator,daily_ols_20,0.001897,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hynix_mini,beta_estimator,m5_ols_5d,0.001842,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hynix_mini,beta_estimator,m5_huber_5d,0.001839,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hynix_mini,beta_estimator,m5_ewma_10d,0.001831,True,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hynix_mini,ou_model,kappa_per_minute,0.027114,True,,
+ca_20261112_115610,hynix_mini,ou_model,sigma_equilibrium_bps,42.457327,True,,
+ca_20261112_115610,hynix_mini,ou_optimal_level,horizon_10m,2.977981,True,,"entry 2.25σ, exit 0.0σ, stop 4.25σ, win 0.54, visit prob 0.0244"
+ca_20261112_115610,hynix_mini,ou_optimal_level,horizon_15m,5.102319,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.56, visit prob 0.0801"
+ca_20261112_115610,hynix_mini,ou_optimal_level,horizon_30m,10.248609,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.64, visit prob 0.2113"
+ca_20261112_115610,hynix_mini,ou_optimal_level,horizon_45m,18.61815,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.75, visit prob 0.2113"
+ca_20261112_115610,hynix_mini,ou_optimal_level,horizon_60m,24.335498,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.83, visit prob 0.2113"
+ca_20261112_115610,hynix_mini,ou_optimal_level,zero_cost_reference,35.548123,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,kq150_mini,beta_estimator,daily_ols_20,0.002122,True,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kq150_mini,beta_estimator,m5_ols_5d,0.002119,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kq150_mini,beta_estimator,m5_huber_5d,0.002123,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kq150_mini,beta_estimator,m5_ewma_10d,0.002122,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kq150_mini,ou_model,kappa_per_minute,0.0161,True,,
+ca_20261112_115610,kq150_mini,ou_model,sigma_equilibrium_bps,57.112488,True,,
+ca_20261112_115610,kq150_mini,ou_optimal_level,horizon_10m,4.337888,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.56, visit prob 0.3173"
+ca_20261112_115610,kq150_mini,ou_optimal_level,horizon_15m,8.151306,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.59, visit prob 0.3173"
+ca_20261112_115610,kq150_mini,ou_optimal_level,horizon_30m,17.932071,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.67, visit prob 0.3173"
+ca_20261112_115610,kq150_mini,ou_optimal_level,horizon_45m,25.854403,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.73, visit prob 0.3173"
+ca_20261112_115610,kq150_mini,ou_optimal_level,horizon_60m,32.037246,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.78, visit prob 0.3173"
+ca_20261112_115610,kq150_mini,ou_optimal_level,zero_cost_reference,36.217385,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,mini_k200,beta_estimator,daily_ols_20,0.000153,True,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,mini_k200,beta_estimator,m5_ols_5d,0.000152,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,mini_k200,beta_estimator,m5_huber_5d,0.000152,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,mini_k200,beta_estimator,m5_ewma_10d,0.000152,False,10,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,mini_k200,ou_model,kappa_per_minute,0.302534,True,,
+ca_20261112_115610,mini_k200,ou_model,sigma_equilibrium_bps,2.007544,True,,
+ca_20261112_115610,mini_k200,ou_optimal_level,horizon_10m,0.728642,True,,"entry 2.0σ, exit 0.0σ, stop 4.0σ, win 0.82, visit prob 0.0455"
+ca_20261112_115610,mini_k200,ou_optimal_level,horizon_15m,1.095566,True,,"entry 2.0σ, exit 0.0σ, stop 4.0σ, win 0.94, visit prob 0.0455"
+ca_20261112_115610,mini_k200,ou_optimal_level,horizon_30m,0.784862,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.98, visit prob 0.0801"
+ca_20261112_115610,mini_k200,ou_optimal_level,horizon_45m,0.793115,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.98, visit prob 0.0801"
+ca_20261112_115610,mini_k200,ou_optimal_level,horizon_60m,0.793177,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.98, visit prob 0.0801"
+ca_20261112_115610,mini_k200,ou_optimal_level,zero_cost_reference,2.736792,True,,"entry 1.0σ, exit 0.0σ, horizon 45m"
+ca_20261112_115610,naver_mini,beta_estimator,daily_ols_20,0.00209,True,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,naver_mini,beta_estimator,m5_ols_5d,0.002104,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,naver_mini,beta_estimator,m5_huber_5d,0.002105,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,naver_mini,beta_estimator,m5_ewma_10d,0.002106,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,naver_mini,ou_model,kappa_per_minute,0.017606,True,,
+ca_20261112_115610,naver_mini,ou_model,sigma_equilibrium_bps,54.428457,True,,
+ca_20261112_115610,naver_mini,ou_optimal_level,horizon_10m,3.833652,True,,"entry 2.0σ, exit 0.0σ, stop 4.0σ, win 0.55, visit prob 0.0455"
+ca_20261112_115610,naver_mini,ou_optimal_level,horizon_15m,5.166395,True,,"entry 1.5σ, exit 0.0σ, stop 3.5σ, win 0.56, visit prob 0.1336"
+ca_20261112_115610,naver_mini,ou_optimal_level,horizon_30m,14.302816,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.63, visit prob 0.2113"
+ca_20261112_115610,naver_mini,ou_optimal_level,horizon_45m,16.676203,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.70, visit prob 0.3173"
+ca_20261112_115610,naver_mini,ou_optimal_level,horizon_60m,22.704032,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.76, visit prob 0.3173"
+ca_20261112_115610,naver_mini,ou_optimal_level,zero_cost_reference,36.454468,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,hanmi_mini,beta_estimator,daily_ols_20,0.003406,True,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_mini,beta_estimator,m5_ols_5d,0.003364,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_mini,beta_estimator,m5_huber_5d,0.003358,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_mini,beta_estimator,m5_ewma_10d,0.00337,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_mini,ou_model,kappa_per_minute,0.021229,True,,
+ca_20261112_115610,hanmi_mini,ou_model,sigma_equilibrium_bps,87.486006,True,,
+ca_20261112_115610,hanmi_mini,ou_optimal_level,horizon_10m,10.661005,True,,"entry 1.5σ, exit 0.0σ, stop 3.5σ, win 0.58, visit prob 0.1336"
+ca_20261112_115610,hanmi_mini,ou_optimal_level,horizon_15m,15.517366,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.60, visit prob 0.2113"
+ca_20261112_115610,hanmi_mini,ou_optimal_level,horizon_30m,27.479614,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.67, visit prob 0.3173"
+ca_20261112_115610,hanmi_mini,ou_optimal_level,horizon_45m,40.743519,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.76, visit prob 0.3173"
+ca_20261112_115610,hanmi_mini,ou_optimal_level,horizon_60m,50.513742,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.81, visit prob 0.3173"
+ca_20261112_115610,hanmi_mini,ou_optimal_level,zero_cost_reference,64.964102,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,kbfin_mini,beta_estimator,daily_ols_20,0.002338,True,7,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kbfin_mini,beta_estimator,m5_ols_5d,0.002404,False,7,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kbfin_mini,beta_estimator,m5_huber_5d,0.002387,False,7,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kbfin_mini,beta_estimator,m5_ewma_10d,0.002378,False,7,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,kbfin_mini,ou_model,kappa_per_minute,0.016674,True,,
+ca_20261112_115610,kbfin_mini,ou_model,sigma_equilibrium_bps,62.832419,True,,
+ca_20261112_115610,kbfin_mini,ou_optimal_level,horizon_10m,3.049268,True,,"entry 2.0σ, exit 0.0σ, stop 4.0σ, win 0.54, visit prob 0.0455"
+ca_20261112_115610,kbfin_mini,ou_optimal_level,horizon_15m,8.032883,True,,"entry 1.75σ, exit 0.0σ, stop 3.75σ, win 0.58, visit prob 0.0801"
+ca_20261112_115610,kbfin_mini,ou_optimal_level,horizon_30m,14.780228,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.62, visit prob 0.2113"
+ca_20261112_115610,kbfin_mini,ou_optimal_level,horizon_45m,17.622348,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.68, visit prob 0.3173"
+ca_20261112_115610,kbfin_mini,ou_optimal_level,horizon_60m,24.501719,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.75, visit prob 0.3173"
+ca_20261112_115610,kbfin_mini,ou_optimal_level,zero_cost_reference,40.763987,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"
+ca_20261112_115610,hanmi_hynix,beta_estimator,daily_ols_20,0.00376,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_hynix,beta_estimator,m5_ols_5d,0.003537,True,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_hynix,beta_estimator,m5_huber_5d,0.003539,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_hynix,beta_estimator,m5_ewma_10d,0.003538,False,8,minimum next-session hedged 5-min residual std on train; engine estimator kept within tolerance
+ca_20261112_115610,hanmi_hynix,ou_model,kappa_per_minute,0.020367,True,,
+ca_20261112_115610,hanmi_hynix,ou_model,sigma_equilibrium_bps,95.289739,True,,
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,horizon_10m,9.174773,True,,"entry 2.0σ, exit 0.25σ, stop 4.0σ, win 0.56, visit prob 0.0455"
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,horizon_15m,11.621218,True,,"entry 1.5σ, exit 0.0σ, stop 3.5σ, win 0.57, visit prob 0.1336"
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,horizon_30m,28.991281,True,,"entry 1.25σ, exit 0.0σ, stop 3.25σ, win 0.65, visit prob 0.2113"
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,horizon_45m,32.539148,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.72, visit prob 0.3173"
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,horizon_60m,43.113749,True,,"entry 1.0σ, exit 0.0σ, stop 3.0σ, win 0.79, visit prob 0.3173"
+ca_20261112_115610,hanmi_hynix,ou_optimal_level,zero_cost_reference,69.077698,True,,"entry 1.0σ, exit 0.0σ, horizon 60m"

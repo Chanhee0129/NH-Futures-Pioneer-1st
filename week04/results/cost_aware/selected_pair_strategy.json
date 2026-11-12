@@ -1,0 +1,1701 @@
+{
+ "run_id": "ca_20261112_115610",
+ "generated_at": "2026-11-12T11:56:10+09:00",
+ "git_commit": "26bec425add14ca8b75ae745cf1c84911ddb2ed2",
+ "strategy_version": "cost-aware-adaptive-1.0",
+ "dsl_version": "1.0 (coverage 0.75)",
+ "execution_mode": "BACKTEST",
+ "data_range": [
+  "2026-10-13",
+  "2026-11-11"
+ ],
+ "data_source": "NH domestic DEMO chart-minute / chart-daily (read-only)",
+ "pnl_basis": "next-minute open +/- (half quoted spread + slippage) per leg and fill; fees separate; net = frictionless - spread_slippage_cost - fees",
+ "primary_scenario": "today_tick_base",
+ "risk_limits": {
+  "max_loss_per_trade": 300000,
+  "daily_loss_limit": 600000,
+  "max_gross_notional": 100000000,
+  "max_hedge_error": 0.05,
+  "max_holding_minutes_baseline": 30
+ },
+ "model": {
+  "llm": "claude-sonnet-5-5",
+  "expectancy_estimators": [
+   "bucket",
+   "ridge",
+   "logit"
+  ],
+  "bootstrap_samples": 100,
+  "profit_buffer": 0.25
+ },
+ "replayed_from": "week04/results/cost_aware/llm_proposals_cost_aware_20261112.json",
+ "candidates_tested": 38,
+ "gates": {
+  "gate1": "Instrument Feasibility",
+  "gate2": "Signal Validity",
+  "gate3": "Economic Viability",
+  "gate4": "Risk Feasibility",
+  "gate5": "Execution Readiness"
+ },
+ "decision": "NONE_SELECTED",
+ "live_mode": "SHADOW",
+ "selected": null,
+ "reason": "모든 상품쌍·전략이 Gate 1~4 중 하나 이상에서 탈락. 상품쌍을 확정하지 않고 SHADOW 유지",
+ "evaluations": [
+  {
+   "pair": "samsung_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 1건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -279,646원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 -279,646원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 1,
+    "net_pnl": -279645.6603454316,
+    "max_drawdown": 279645.6603454316
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "samsung_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": true
+   },
+   "reasons": {
+    "gate2": [
+     "검증 구간에서 모형 C의 예측을 개선한 LLM 팩터가 없음"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 3건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -268,081원 ≤ 0",
+     "Walk-forward 순손익 -268,081원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.749 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 3,
+    "net_pnl": -268080.59246365505,
+    "max_drawdown": 318751.7033812734
+   },
+   "bootstrap_p_mean_le_0": 0.7485
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 1건 < 8건"
+    ],
+    "gate3": [
+     "Test 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.364 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 1,
+    "net_pnl": 23460.614305062765,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": 0.3645
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate3": [
+     "표본 외 순손익 -512,638원 ≤ 0",
+     "Test 순손익 -321,523원 ≤ 0",
+     "Walk-forward 순손익 -512,638원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = 0.960 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 8,
+    "net_pnl": -512637.52565725194,
+    "max_drawdown": 397040.9110619716
+   },
+   "bootstrap_p_mean_le_0": 0.96
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "samsung_hynix",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "검증 구간에서 모형 C의 예측을 개선한 LLM 팩터가 없음"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 6건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -679,116원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 -679,116원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 6,
+    "net_pnl": -679116.4477758791,
+    "max_drawdown": 744698.5555533575
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 3건 < 8건"
+    ],
+    "gate3": [
+     "Test 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.389 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 3,
+    "net_pnl": 44564.36763680143,
+    "max_drawdown": 96555.72798869296
+   },
+   "bootstrap_p_mean_le_0": 0.3885
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": false,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 4건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -547,297원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 -547,297원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate4": [
+     "거래당 손실 한도 초과 체결 1건"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 4,
+    "net_pnl": -547297.4777381099,
+    "max_drawdown": 547297.4777381099
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hynix_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 14.9% > 5%"
+    ],
+    "gate2": [
+     "base_model_unavailable"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 5건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -84,277원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 -84,277원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 5,
+    "net_pnl": -84277.12050002272,
+    "max_drawdown": 221850.61300000318
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 2건 < 8건"
+    ],
+    "gate3": [
+     "Test 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.362 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 2,
+    "net_pnl": 117290.40749998932,
+    "max_drawdown": 92864.72150001136
+   },
+   "bootstrap_p_mean_le_0": 0.362
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 1건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -279,848원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 -279,848원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 1,
+    "net_pnl": -279848.26399999706,
+    "max_drawdown": 279848.26399999706
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kq150_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "검증 구간에서 모형 C의 예측을 개선한 LLM 팩터가 없음"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "mini_k200",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "총명목 4.24억원 > 1억원"
+    ],
+    "gate2": [
+     "base_model_unavailable"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "naver_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 472.5% > 5%"
+    ],
+    "gate2": [
+     "base_model_unavailable"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": false,
+    "gate4": false,
+    "gate5": false
+   },
+   "reasons": {
+    "gate3": [
+     "표본 외 순손익 -2,152,555원 ≤ 0",
+     "Test 순손익 -1,377,486원 ≤ 0",
+     "Walk-forward 순손익 -2,152,555원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate4": [
+     "최대낙폭이 일일 손실 한도의 2배 초과"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 47,
+    "net_pnl": -2152555.4135296764,
+    "max_drawdown": 1471388.7285923224
+   },
+   "bootstrap_p_mean_le_0": 0.9995
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate3": [
+     "표본 외 순손익 -1,237,766원 ≤ 0",
+     "Test 순손익 -576,662원 ≤ 0",
+     "Walk-forward 순손익 -1,237,766원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.978 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 29,
+    "net_pnl": -1237766.430100407,
+    "max_drawdown": 974801.7902499117
+   },
+   "bootstrap_p_mean_le_0": 0.978
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 2건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -38,089원 ≤ 0",
+     "Test 순손익 -38,089원 ≤ 0",
+     "Walk-forward 순손익 -38,089원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.644 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 2,
+    "net_pnl": -38088.714040760446,
+    "max_drawdown": 236892.90866304553
+   },
+   "bootstrap_p_mean_le_0": 0.6445
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "기준선 A 대비 표본 외 순손익 개선 없음",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "insufficient_train_events"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "kbfin_mini",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": false,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate1": [
+     "헤지 오차 257.3% > 5%"
+    ],
+    "gate2": [
+     "base_model_unavailable"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "A_baseline_zscore",
+   "gates": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": false,
+    "gate4": false,
+    "gate5": false
+   },
+   "reasons": {
+    "gate3": [
+     "표본 외 순손익 -2,845,942원 ≤ 0",
+     "Test 순손익 -1,463,550원 ≤ 0",
+     "Walk-forward 순손익 -2,845,942원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 1.000 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate4": [
+     "최대낙폭이 일일 손실 한도의 2배 초과"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 49,
+    "net_pnl": -2845941.6847788603,
+    "max_drawdown": 1715358.5349452936
+   },
+   "bootstrap_p_mean_le_0": 1.0
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "B_halflife_filtered",
+   "gates": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate3": [
+     "표본 외 순손익 -743,552원 ≤ 0",
+     "Test 순손익 -300,065원 ≤ 0",
+     "Walk-forward 순손익 -743,552원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.990 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 17,
+    "net_pnl": -743551.9491233076,
+    "max_drawdown": 443486.6221453053
+   },
+   "bootstrap_p_mean_le_0": 0.9895
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "O_ou_boundary",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": false,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 5건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 -633,898원 ≤ 0",
+     "Test 순손익 -633,898원 ≤ 0",
+     "Walk-forward 순손익 -633,898원 ≤ 0",
+     "슬리피지 1틱 스트레스에서 표본 외 순손익 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = 0.859 > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate4": [
+     "거래당 손실 한도 초과 체결 1건"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 5,
+    "net_pnl": -633898.1634455894,
+    "max_drawdown": 823036.0968485988
+   },
+   "bootstrap_p_mean_le_0": 0.859
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "C_cost_aware",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "Cm_cost_aware_momentum",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "표본 외 거래 0건 < 8건"
+    ],
+    "gate3": [
+     "표본 외 순손익 0원 ≤ 0",
+     "Test 순손익 0원 ≤ 0",
+     "Walk-forward 순손익 0원 ≤ 0",
+     "일 단위 부트스트랩 P(평균≤0) = - > 0.0013 (후보 38개 다중비교 보정)"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "max_drawdown": 0.0
+   },
+   "bootstrap_p_mean_le_0": null
+  },
+  {
+   "pair": "hanmi_hynix",
+   "strategy": "D_llm_enhanced",
+   "gates": {
+    "gate1": true,
+    "gate2": false,
+    "gate3": false,
+    "gate4": true,
+    "gate5": false
+   },
+   "reasons": {
+    "gate2": [
+     "검증 구간에서 모형 C의 예측을 개선한 LLM 팩터가 없음"
+    ],
+    "gate3": [
+     "평가할 표본 외 결과 없음"
+    ],
+    "gate5": [
+     "이 상품쌍의 NH DEMO 주문·체결·청산 경로 미검증(별도 승인 필요)"
+    ]
+   },
+   "out_of_sample": null,
+   "bootstrap_p_mean_le_0": null
+  }
+ ],
+ "board_rejects": {
+  "k200_calendar": {
+   "label": "코스피200 근월물 – 차월물",
+   "legs": [
+    "A016C000",
+    "A0173000"
+   ],
+   "reason": "차월물(2027-03) 당일 거래량 12계약, 호가폭 0.65pt(13틱): 유동성 미달"
+  }
+ }
+}

@@ -1,475 +1,341 @@
-# 4주차 · LLM Quant Researcher 기반 국내 선물 스프레드 전략
+# 4주차 · Cost-Aware Adaptive Spread Trading (국내 선물)
 
-> **요약 (2026-11-12 장중 기준)**
-> Claude가 제한된 팩터 DSL로 스프레드 팩터 20개를 제안했고, 그중 일부는 표본 외에서도 **예측력(Rank IC)** 이 유지됐다.
-> 그러나 오늘 삼성전자 주식선물이 200,000원을 넘어 호가단위가 100원 → 500원(약 24bp)으로 바뀌면서, 두 레그를 시장가로 왕복하는 비용(약 51bp)이 1분봉 스프레드의 전형적 되돌림(약 22bp)을 크게 넘는다.
-> 사전에 정한 선정 규칙에 따라 **기준선(Baseline)도 LLM 팩터도 비용 차감 검증을 통과하지 못했고, 전략은 `SHADOW`(신규 주문 중단, 실시간 신호 기록)로 고정**했다.
-> 전략 주문은 0건이다. 별도로 승인받은 **주문 경로 검증 1회**(12월물, 주문 4건·34계약 전량 체결·평탄·계좌 대사)를 실행했고 실측 순손익은 −113,981원이다.
-> 수익이 난 것처럼 보이게 하려고 비용 가정이나 임계값을 사후에 바꾸지 않았다.
+> **결론 (2026-11-12, run `ca_20261112_115610`)**
+> 기존 Z-score 스프레드 전략의 검증 오류(베타 불일치·분봉 공백·Z 정의·손실 한도)를 고치고, 상품쌍을 9개로 넓혀 **거래비용을 뺀 조건부 기대손익**으로 다시 평가했다.
+> 평가 가능한 38개 상품쌍·전략 조합 가운데 **표본 외에서 비용을 넘는 조합은 없었다.** 상품쌍을 확정하지 않고 `SHADOW`를 유지한다.
+> 개선된 것은 수익률이 아니라 **손실 위험**이다: 기존 백테스트의 표본 외 3건 −858,589원이, 엔진과 같은 정의로 맞춘 뒤에는 0건이 된다.
+> 전략 신호에 의한 DEMO 주문은 0건이다. 주문 경로는 오전에 삼성전자–미니코스피200 12월물로 1회 실증했다(전략 거래 아님, −113,981원).
 
-이전 엔진 운영 문서는 [ENGINE_OPERATIONS.md](ENGINE_OPERATIONS.md), 통합 실행 안내는 [PIPELINE_RUN.md](PIPELINE_RUN.md), 2026-11-11 DEMO 검증은 [DOMESTIC_DEMO_VALIDATION_20261111.md](DOMESTIC_DEMO_VALIDATION_20261111.md)에 있다.
+- 최종 보고: [results/cost_aware/final_report.md](results/cost_aware/final_report.md)
+- 오전 작업(LLM Quant Researcher·팩터 DSL·DEMO 주문 경로 검증) 보고서: [LLM_FACTOR_REPORT.md](LLM_FACTOR_REPORT.md)
+- 엔진 운영: [ENGINE_OPERATIONS.md](ENGINE_OPERATIONS.md) · [PIPELINE_RUN.md](PIPELINE_RUN.md)
 
 ---
 
-## 1. 프로젝트 목표
+## 1. 전략 목표
 
-1. **연구** — LLM이 선물 스프레드용 수학적 팩터 가설을 만들고, 결정론적 엔진이 미래정보 차단·거래비용·표본 외 기준으로 검증한다.
-2. **전략** — 검증을 통과한 팩터만 두 상품 스프레드 전략에 반영한다. 통과하지 못하면 기준선을 유지하고, 기준선도 실패하면 주문을 멈춘다.
-3. **실행** — NH선물 국내 DEMO에서 두 레그 주문·체결·포지션 관리·청산·계좌 대사를 수행한다. 실계좌는 대상이 아니다.
+**국내 선물 상품쌍 탐색 → 수학적 관계 분석 → 전략 후보 → 조건부 순기대손익 검증 → 상품쌍·전략 선정 → NH 국내 DEMO 주문·체결·청산 → 수익성 평가**를 한 흐름으로 구현한다.
 
-LLM은 팩터의 **가설과 수식**만 제안한다. 계약 수량·증거금·손절·주문은 결정론적 Risk Engine과 실행기가 정한다.
+고정 Z-score 임계값 대신 "지금 이 신호·시장 상태·계약 수량으로 실제로 거래하면 기대되는 원화 순손익" `E[NetPnL | x]`를 추정해, 그 값과 보수적 하한이 모두 양수일 때만 진입한다. 검증에 실패하면 주문하지 않는다.
 
-## 2. 4주차 과제 요구사항과 충족 여부
+## 2. 기존 전략 실패 원인
 
-상태 단계: `BACKTEST_VERIFIED` → `SHADOW_VERIFIED` → `DEMO_ORDER_VERIFIED` → `DEMO_FILL_VERIFIED` → `DEMO_ROUNDTRIP_VERIFIED` → `DEMO_RECONCILED`. 증거가 있는 단계까지만 표시한다.
+저장된 결과 파일에서 기준값이 그대로 재현된다(오늘 호가단위, 슬리피지 0.5틱, 표본 외).
 
-| 항목 | 완료 기준 | 상태 | 근거 |
-|---|---|---|---|
-| 국내 상품 확인 | 두 상품 유효 코드·월물 | 완료 | 12월물 `A116C000`·`A056C000`, [instrument_selection.json](results/instrument_selection.json) |
-| 국내 API | DEMO 인증·시세 수신 | 완료 | 09:00 인증·마스터·시세, 09:04 계좌 9건 조회, 웹소켓 수신 |
-| 연구 구현 | 논문 기반 팩터 생성·DSL | 완료 | [research/](research/), [factor_candidates.json](results/factor_candidates.json) |
-| 팩터 검증 | 미래정보 차단·비용·표본 외 | 완료 | [factor_validation.csv](results/factor_validation.csv), 13절 테스트 |
-| 전략 선정 | 선택 이유·비교 성과 | 완료 | [selected_strategy.json](results/selected_strategy.json), [strategy_comparison.csv](results/strategy_comparison.csv) |
-| Quant 실행 | 실시간 신호 생성 | 14절 참조 | [signals.csv](results/signals.csv) |
-| 위험관리 | 사전 검증·손절·중단 | 완료(테스트·SHADOW) | 11·13절 |
-| 주문 | NH DEMO가 실제 주문 수신 | 완료(주문 경로 검증) | 09:57 주문 4건 접수, [orders.csv](results/orders.csv) |
-| 체결 | 실제 체결내역 확인 | 완료(주문 경로 검증) | 4건·34계약 전량 체결, 계좌 주문내역의 체결가·시각 [fills.csv](results/fills.csv) |
-| 두 레그 | 두 계약 모두 체결·수량 대사 | 완료(주문 경로 검증) | 삼성전자 16 / 미니 1 진입·청산, 실행기 `positions_match` |
-| 청산 | 두 레그 청산·최종 잔고 확인 | 완료(주문 경로 검증) | 보유 0·미체결 0, [account/](results/account/) |
-| 손익 | 수수료 포함 순손익 | 완료 | −113,981원(계산 −113,981.41원과 일치), [pnl_summary.json](results/pnl_summary.json) |
-| **전략 신호에 의한 주문** | 검증된 전략의 DEMO 거래 | **없음** | 선정 결과 SHADOW — 전략 주문 0건 |
-| 재현성 | 설정·팩터 버전·데이터 범위 | 완료 | DSL 버전·팩터 해시·프롬프트 해시·분봉 원본·`--replay` |
-| 제출 | README·코드·results·screenshots | 완료 | 이 문서, [results/](results/), [screenshots/](screenshots/) |
-| GitHub | 작업 브랜치 커밋·푸시 | 완료 | `feat/week04-domestic-llm-factor-trading` |
+| 상품쌍 | 거래 수 | 비용 차감 전 | 비용 차감 후 |
+|---|---:|---:|---:|
+| 삼성전자–미니코스피200 | 3 | −322,000원 | −858,589원 |
+| 삼성전자–SK하이닉스 | 2 | −260,000원 | −649,190원 |
+| SK하이닉스–미니코스피200 | 28 | −1,565,000원 | −4,697,491원 |
 
-**`E2E PASS`는 표시하지 않는다.** 오늘 도달한 단계는 14절에 적는다.
+원인을 두 층으로 나눴다.
 
-## 3. 주 논문 및 참고 연구
+**(가) 경제적 원인 — 고쳐지지 않는 것**
+- 삼성전자 주식선물 호가단위가 20만원 위에서 500원(약 24bp). 미니 1계약 + 삼성전자 17계약 왕복비용 182,399원(50.3bp) 대 Z=2 전형적 되돌림 27bp.
+- 비용을 빼기 전에도 표본 외 손익이 음수(−322,000원). 신호 자체가 표본 외에서 약하다.
 
-| 구분 | 논문 | 가져온 방법 | 가져오지 않은 것 |
-|---|---|---|---|
-| 주 논문 | *Large Language Models and Futures Price Factors in China* ([arXiv:2509.23609](https://arxiv.org/abs/2509.23609)) | LLM의 정량 팩터 가설 생성, 가격·거래량 정보 사용, 단일·복합 팩터, **예측력(IC)과 투자 성과의 분리 보고**, Long–Short 관점 | 중국 상품선물 횡단면 유니버스, 베이시스·기간구조 팩터(두 상품 장중 스프레드에는 해당 자료가 없음), 논문의 성과 수치 |
-| 검증 방법론 | *From Hypotheses to Factors: Constrained LLM Agents in Cryptocurrency Markets* ([arXiv:2604.26747](https://arxiv.org/abs/2604.26747)) | 검증 가능한 가설, **제한된 팩터 DSL**, 결정론적 계산, 고정 Train/Validation/Test, Walk-forward, 비용 반영, **실패 가설 기록**, 반복 횟수 제한 | 암호화폐 데이터·에이전트 구조의 세부 |
+**(나) 검증 오류 — 이번에 고친 것 (P0)**
 
-- 두 논문의 방법을 **혼합해 응용**한 것이며, 어느 논문도 재현했다고 주장하지 않는다.
-- 주 논문은 중국 선물시장의 팩터 연구다. **국내 주식선물–지수선물의 장중 1분봉 스프레드에 적용한 것은 이 프로젝트의 새로운 응용**이고, 논문이 보고한 성과와 아래 우리 결과는 무관하다.
-
-## 4. 기존 전략과의 차이
-
-| | 3주차까지 / 4주차 기존 엔진 | 이번 작업 |
+| 문제 | 실측 | 수정 |
 |---|---|---|
-| 신호 | Rolling Z-score 평균회귀 1종 | 기준선 + 상대 모멘텀 대조군 + LLM 단일·복합 팩터를 **같은 데이터·체결·비용 모형**으로 비교 |
-| LLM 역할 | 장중 후보 검토(ENTER/REJECT) | **사전 팩터 연구자**(가설·수식 제안). 장중 검토는 SHADOW 기록만 |
-| 검증 | 당일 관측 | 22거래일 1분봉, 시간순 분할, Walk-forward, 비용 시나리오 4종 |
-| 전략 투입 조건 | 엔진 게이트 통과 | 게이트 + **사전 등록된 선정 정책**(표본 외 순손익·거래 수·비용 스트레스·하루 집중도) |
-| 운영 | 단일 프로세스, 시세 이상 시 종료 | 감독 프로세스(재시작·당일 분봉 이어받기), 대시보드·운영자 제어, BACKTEST/SHADOW/DEMO 모드 |
+| 베타 불일치 | 백테스트는 직전 5세션 5분 수익률(11/11 1.030), 엔진은 일별 20개 OLS(1.175) | 추정기를 [`opportunity/hedge_beta.py`](<Opportunity Engine/opportunity/hedge_beta.py>) 하나로 통합. 엔진과 백테스트가 같은 함수 사용 |
+| 분봉 공백 | 10/15·11/06 전 종목 29분 누락(395봉 중 366봉). 12월물은 거의 매일 무체결 분 누락. 기존 패널은 공백 양쪽을 연속 봉으로 처리 | 세션을 1분 격자에 올리고 누락 분은 빈 행으로 둠. 롤링 통계는 창의 75% 이상이 있을 때만 계산 |
+| Z 정의 차이 | 엔진은 현재 봉을 **직전** 60봉과 비교, 백테스트는 현재 봉을 창에 포함 | 백테스트를 엔진 정의로 통일 |
+| 엔진 기준선 | 엔진은 "최근 60개 봉"을 써서 봉이 폐기되면 창이 60분보다 길어짐 | `baseline_min_coverage` 설정 시 실제 60분 창 사용, 창이 비면 신호 없음 |
+| 손실 한도 | 백테스트에 거래당·일일 한도 없음 | 계획 손실(손절 거리 + 왕복비용)이 30만원을 넘으면 진입 거부, 일 실현손실 60만원 도달 시 신규 진입 중단. 실시간도 동일(감독 프로세스가 실행 중에도 중지) |
+| 월물 | 연구는 11월물, 주문은 12월물 | 세션별 연구 월물과 주문 월물을 [contract_map.csv](results/cost_aware/contract_map.csv)에 기록. 스프레드는 세션마다 기준을 다시 잡아 월물 교체 갭이 들어가지 않음 |
 
-기존 엔진(시세·후보·주문·체결·복구)은 그대로 쓰고, 연구·선정·운영 계층을 추가했다. 엔진 변경은 운영자 제어 연결과 재시작 이어받기 두 가지뿐이다.
+**일치 검증**: 오늘 실시간 원장 119봉을 엔진 클래스와 백테스트 코드로 각각 재생 → Z-score 최대 차이 2.2e-15, 진입 구간 판정 불일치 0건 ([engine_parity.json](results/cost_aware/engine_parity.json)).
 
-## 5. 거래 상품·거래소·월물
+비용 게이트를 풀거나 임계값을 낮춰 거래를 늘리는 방법은 쓰지 않았다. 실제로 풀면 손실이 커진다(삼성전자–미니: 비용 버퍼 1.5→1.0이면 8건 −1,740,188원, 슬리피지 0이면 18건 −1,536,274원).
 
-오늘(11/12)은 11월물 만기일이라 엔진이 11월물 신규 진입을 차단한다. NH 공개 마스터와 시세 응답으로 12월물을 확인했다(추측으로 코드를 넣지 않음).
+## 3. 선행연구 및 활용 방법
 
-| 레그 | 상품 | 코드 | 거래소 | 월물 | 최종거래일 | 확인 경로 |
-|---|---|---|---|---|---|---|
-| A (주식) | 삼성전자 주식선물 | `A116C000` | KRX | 2026-12 | 2026-12-10 | 공개 마스터 `stk_fut_opt.mst` + `/domestic/price` 교차 확인 |
-| B (지수) | 미니코스피200 선물 | `A056C000` | KRX | 2026-12 | 2026-12-10 | `/domestic/price-all-futures`(prd 05) + `/domestic/price` |
-
-후보 세 쌍을 [instruments.py](research/instruments.py)로 비교했다. 기준은 변동성이 아니라 **비용 차감 기회(전형적 되돌림 ÷ 비용 게이트 요구폭)와 체결 가능성**이다.
-
-| 후보 | 정수 헤지(오늘 가격) | 왕복비용 (A 레그 명목 대비) | 비용 게이트 요구폭 | Z=2 전형적 되돌림 | 기회/비용 | 비용 0 가정 기준선 (21일) | 판정 |
-|---|---|---|---|---|---|---|---|
-| 삼성전자–미니코스피200 | 19 : 1 (총명목 8,160만원, 오차 3.9%) | 51.2bp | 76.8bp | 22.4bp | 0.29 | 194건 +245.6만원 (건당 +1.3만원) | **선정** — 기존 엔진·주문 경로 그대로 사용 |
-| 삼성전자–SK하이닉스 | 9 : 1 (3,140만원, 3.9%) | 61.5bp | 92.2bp | 32.3bp | 0.35 | 153건 −4.6만원 (우위 없음) | 제외 — 비용 0에서도 우위 없음, DEMO 주문 경로 미검증 |
-| SK하이닉스–미니코스피200 | 현재 한도에서 **불가** (미니 1계약·1억원·오차 5%) | 19.5bp (5:2 가정) | 29.3bp | 26.2bp | 0.89 | 87건 +83.6만원 | 제외 — 한도 변경(미니 2~3계약, 총명목 1.5~2.3억원)은 승인·기록이 필요 |
-
-- 기회/비용 비율은 삼성전자–SK하이닉스(0.35)가 근소하게 높지만, 비용 0 가정에서도 평균회귀 우위가 없고(−4.6만원) 주문 경로가 검증되지 않아 **실행 재사용을 동률 판정 기준**으로 삼성전자–미니코스피200을 골랐다.
-- 실시간 호가폭 실측(오늘 12,629개 관측): 삼성전자 500원(1틱, 23.8bp), 미니코스피200 중앙값 0.08(4틱, 1.0bp). 백테스트의 호가폭 가정(1틱·4틱)과 일치한다.
-
-## 6. 계약승수·틱·증거금·거래시간
-
-| 항목 | 삼성전자 주식선물 | 미니코스피200 선물 | 출처 |
+| 연구 | 가져온 것 | 구현 | 재현 여부 |
 |---|---|---|---|
-| 계약승수 | 10주 | 50,000원 × 지수 | 마스터·시세·`product-detail` |
-| 호가단위 | 가격대별: 5만~20만원 100원, **20만~50만원 500원**, 50만원 이상 1,000원 | 0.02pt (틱가치 1,000원) | KRX 주식선물 규칙, `product-detail` |
-| 오늘 가격·틱 | 약 209,000~213,000원 → 500원 ≈ **23.9bp** | 약 840~845pt → 0.02 ≈ 0.24bp | 09:01 시세 |
-| 1계약 명목 | 약 209만원 | 약 4,200만원 | 계산 |
-| 증거금 | 주문가능수량 128계약 / 예수금 1억원 → 계약당 약 78만원(추정) | 개시 21%·유지 14%, 계약당 개시증거금 8,802,360원 | `orderable-quantity`, `product-detail` |
-| 수수료(추정) | 0.0085% | 0.00145% | NH 공개 HTS 요율(2026-09-07). 11/11 DEMO 실측 7,123원 vs 추정 7,130원 |
-| 거래시간 | 09:00~15:45 | 08:45~15:45 (동시호가 08:30~08:45, 15:35~15:45, 최종거래일 15:20 종료) | `product-detail` |
-| 전략 운영 시간 | 진입 09:00~15:00, 강제청산 15:30 | 동일 | [config/domestic_demo.yaml](config/domestic_demo.yaml) |
+| A. Stübinger & Endres (2018), *Pairs trading with a mean-reverting jump-diffusion model on high-frequency data* | 상관계수가 아니라 스프레드 자체의 평균회귀 속도·점프·안정성으로 쌍을 평가, 비용 차감 성과로 최종 선택 | [ou.py](research/ou.py) `diagnose` | 응용(점프-확산 모형 추정은 하지 않고 점프 빈도를 로버스트 척도로 계수) |
+| B. Leung & Li (2015), *Optimal mean reversion trading with transaction costs and stop-loss exit* | 비용·손절을 포함한 진입·청산 수준, 보유시간별 기대손익 | [ou.py](research/ou.py) `optimal_boundaries` | 응용(연속시간 자유경계 해가 아니라 추정한 OU 과정의 1분 이산 전이를 고정 시드로 시뮬레이션) |
+| C. Raudys et al. (2017), *Atomic order execution tactics in futures markets* | 시장가·지정가의 체결확률·대기·역선택을 포함한 실행비용 비교 | [execution_model.py](research/execution_model.py) | 응용(하루치 DEMO 틱) |
+| D. *Large Language Models and Futures Price Factors in China* | LLM의 수학적 팩터 생성, 예측력과 투자 성과 분리 | [factor_generator.py](research/factor_generator.py) (기존) | 응용 |
+| E. *From Hypotheses to Factors: Constrained LLM Agents* | 제한된 DSL, 미래정보 차단, 고정 분할, Walk-forward, 실패 가설 기록 | [factor_dsl.py](research/factor_dsl.py) (기존) | 응용 |
 
-삼성전자 주식선물 가격이 11/10(198,900원)까지 20만원 아래였다가 11/11(206,500원)부터 넘어서 **호가단위가 5배**가 됐다. 과거 표본 대부분은 100원 틱 구간이므로, 오늘 주문 여부는 "오늘 호가단위" 비용으로 다시 계산한 결과로 판단했다(9절).
+어느 연구의 성과도 국내 선물 수익률로 재현했다고 주장하지 않는다.
 
-## 7. 스프레드의 수학적 정의
+## 4. 상품쌍 후보 비교
 
-신호용 정규화 스프레드(무차원)와 화폐단위 손익을 구분한다.
+**탐색 범위는 결과를 보기 전에 고정했다** ([universe_pairs.py](research/universe_pairs.py)): 기존 3쌍, 과제가 지정한 지수 쌍, 그리고 11:11 시세판(295개 상품, [futures_board.csv](results/cost_aware/futures_board.csv))에서 "12월물 거래대금 300억원 이상·호가폭 1틱·8bp 이하"인 주식선물(SK하이닉스, NAVER, 한미반도체, KB금융)과 미니코스피200의 조합, 같은 업종 1쌍. 총 9쌍 + 시세판 단계 탈락 1쌍.
+
+| 상품쌍 (A–B) | 주문 코드 | 베타(직전 세션) | 정수 헤지 | 총명목 | 한도 내 가능 | 왕복비용 | 반감기(학습) | 30분 내 되돌림 | 기회/비용 | 판정 |
+|---|---|---:|---|---:|---|---:|---:|---:|---:|---|
+| 삼성전자–미니코스피200 | A116C000 / A056C000 | 1.175 | 17:1 | 0.79억 | 가능 | 182,399원 (50.3bp) | 6.2분 | 87% | 0.36 | 비용 초과 |
+| 삼성전자–SK하이닉스 | A116C000 / A506C000 | 0.617 | 10:1 | 0.34억 | 가능 | 125,811원 (58.9bp) | 11.5분 | 67% | 0.39 | 비용 초과 |
+| SK하이닉스–미니코스피200 | A506C000 / A056C000 | 1.437 | 2:1 | 0.68억 | **불가** (헤지 오차 14.9%) | 50,591원 (19.7bp) | 25.6분 | 49% | 0.82 | Gate 1 탈락 |
+| 코스닥150–미니코스피200 | A066C000 / A056C000 | 0.952 | 4:1 | 0.89억 | 세션의 32%만 가능 | 19,588원 (4.2bp) | 43.1분 | 28% | 3.47 | 평균회귀 약함 |
+| 미니코스피200–코스피200 | A056C000 / A016C000 | 1.003 | 5:1 | 4.24억 | **불가** (명목 한도) | 74,793원 (3.5bp) | 2.3분 | 95% | 0.39 | Gate 1 탈락 |
+| NAVER–미니코스피200 | A566C000 / A056C000 | 0.135 | – | – | **불가** (관계 없음) | – | 39.4분 | 52% | – | Gate 1 탈락 |
+| 한미반도체–미니코스피200 | A0Z6C000 / A056C000 | 1.263 | 18:1 | 0.76억 | 가능 | 47,860원 (14.5bp) | 32.7분 | 54% | 1.68 | 표본 외 손실 |
+| KB금융–미니코스피200 | A466C000 / A056C000 | 0.261 | – | – | **불가** (30계약으로도 헤지 불가) | – | 41.6분 | 39% | – | Gate 1 탈락 |
+| 한미반도체–SK하이닉스 | A0Z6C000 / A506C000 | 0.767 | 9:1 | 0.29억 | 가능 | 42,996원 (26.0bp) | 34.0분 | 47% | 1.17 | 표본 외 손실 |
+| 코스피200 근월–차월 | A016C000 / A0173000 | – | – | – | 시세판 탈락 | – | – | – | – | 차월물 거래량 12계약 |
+
+- "기회/비용" = Z=2 전형적 되돌림 ÷ (왕복비용 × 1.5). 1을 넘어도 수익을 뜻하지 않는다(한미반도체 쌍은 1.2~1.7이지만 표본 외 손실).
+- 상품별 계약승수·틱 가치·호가·잔량·거래량·증거금·DEMO 주문가능수량은 [instrument_feasibility.csv](results/cost_aware/instrument_feasibility.csv). 9개 상품 모두 DEMO 주문가능수량이 조회된다(코스닥150 40계약, 코스피200 2계약, SK하이닉스 17계약 등).
+- 평균회귀가 강한 쌍(삼성전자 계열, 같은 지수 쌍)은 비용이 크거나 명목이 한도를 넘고, 비용이 낮은 쌍(코스닥150)은 평균회귀가 약하다.
+
+## 5. 최종 상품쌍 선정 근거
+
+**선정 없음.** 5개 게이트를 모두 적용했다([selected_pair_strategy.json](results/cost_aware/selected_pair_strategy.json)에 54개 평가 전부와 탈락 사유).
+
+| 게이트 | 기준 | 결과 |
+|---|---|---|
+| 1 Instrument Feasibility | 시세판 등재·거래량·정수 헤지·명목 한도 | 5쌍 통과, 4쌍 탈락 |
+| 2 Signal Validity | 미래정보 차단, 표본 외 거래 ≥ 8건, 학습 구간 평균회귀 유효 | 5개 조합 통과 |
+| 3 Economic Viability | 표본 외·Test·Walk-forward 순손익 > 0, 슬리피지 1틱 스트레스 > 0, 기준선 대비 개선, 일 단위 부트스트랩 P(평균≤0) ≤ 0.05/38 | **0개 통과** |
+| 4 Risk Feasibility | 손실 한도 초과 체결 없음, 낙폭, 헤지 오차 | 대부분 통과 |
+| 5 Execution Readiness | 해당 쌍의 DEMO 주문·체결·청산 실증 | 삼성전자–미니만 실증 |
+
+후보를 38개 평가했으므로 유의수준을 38로 나눴다(다중비교 보정). 가장 가까운 후보는 코스닥150–미니의 반감기 필터 전략(표본 외 2건 +117,290원)이지만 거래 2건, Test 구간 0건, P = 0.362로 근거가 되지 못한다.
+
+## 6. 스프레드 수학적 정의
 
 ```text
-S(t)  = log(P_A(t)/P_A(ref)) − β · log(P_B(t)/P_B(ref))        ref = 당일 첫 분봉
-Z(t)  = (S(t) − μ_60(t)) / σ_60(t)                              t 시점까지의 60봉
-PnL   = side · [ q_A·m_A·(P_A,exit − P_A,entry) − q_B·m_B·(P_B,exit − P_B,entry) ] − 수수료     (원)
+S(t) = P_A(t)/P_A,ref − 1 − β · (P_B(t)/P_B,ref − 1)            ref = 세션 첫 분봉 (엔진과 같은 식)
+Z(t) = (S(t) − μ) / σ,   μ·σ = t 직전 60분의 평균·표본표준편차 (현재 봉 제외, 창의 75% 이상 존재)
+N_B  = β · N_A   → 정수 계약 (q_A, q_B), 헤지 오차 ≤ 5%, 총명목 ≤ 1억원
+PnL  = side · [ q_A·m_A·ΔP_A − q_B·m_B·ΔP_B ] − 수수료                                  (원)
 ```
 
-- **β**: 연구에서는 해당 세션 **이전** 최대 5거래일의 5분 로그수익률 회귀 기울기. 당일 자료는 쓰지 않는다. 실시간 엔진은 당일 이전 20개 일별 수익률 회귀(오늘 1.1854, R² 0.962)를 쓴다 — 추정 방식이 다른 점은 한계로 남긴다.
-- **헤지 수량**: `N_B = β · N_A`가 되도록 정수 계약을 고른다. 미니 1계약 기준 삼성전자 17~19계약, 헤지 오차 5% 초과 또는 총명목 1억원 초과면 거래를 거부한다. 방향 노출은 유효 베타로 상쇄되고, 잔차 노출(`residual_notional`)은 거래별로 기록한다.
-- **평균회귀 가정의 근거**: 학습 구간에서 60봉 Z와 30봉 뒤 스프레드 변화의 순위상관 −0.24(유효표본 기준 t −2.4), AR(1) 회귀속도 반감기 약 10봉. 다만 Test에서는 −0.11로 약해졌다.
-- 통계량은 봉 t까지의 자료로 만들고 주문은 **봉 t+1 시가**에 체결된다고 가정한다. 같은 봉의 과거 가격에 체결됐다고 가정하지 않는다.
+- β 추정기는 4종(일별 20개 OLS, 5분 OLS 5세션, 5분 Huber 5세션, 5분 EWMA 10세션)이며 **학습 구간에서만** 고른다. 기준은 손익이 아니라 다음 세션의 헤지 잔차 표준편차다. 엔진 추정기(일별 OLS)가 최적과 2% 이내면 엔진 것을 유지한다. 삼성전자–미니: 19.04bp(일별) 대 19.21~19.26bp → 일별 OLS 유지. 쌍별 결과는 [spread_model_comparison.csv](results/cost_aware/spread_model_comparison.csv).
+- 모든 β는 해당 세션 이전 자료로만 계산한다. 공용 추정기로 계산한 11/11 값 1.175403은 어제 엔진이 쓴 값과 같다.
 
-**기준선(Baseline)**: |Z| ≥ 2.0(3.5 미만) 진입, 진입 시점 평균·표준편차를 고정해 |Z| ≤ 0.5 목표·3.5 손절, 최대 30분 보유, |Z| ≤ 1.0에서 재준비. **상대 모멘텀(대조군)**: 10봉 스프레드 변화의 Z ≥ 1.5 + 거래량 확대(5봉/30봉 ≥ 1.2) + 방향 지속일 때 추종, 목표 1.5σ·손절 1.0σ. 대조군 파라미터는 사전에 고정했고 평균회귀 손실을 피하려고 사후에 전환하지 않는다.
+## 7. 평균회귀 반감기 및 안정성 평가
 
-## 8. LLM 팩터 생성
+OU 모형 `dS = κ(μ − S)dt + σ dW`를 연속한 분봉 전이에만 적합한다(공백은 전이로 쓰지 않음). `0 < 기울기 < 1`이고 단위근을 기각할 때만 반감기 `ln2/κ`를 보고한다. 학습 구간 결과([mean_reversion_diagnostics.csv](results/cost_aware/mean_reversion_diagnostics.csv)):
 
-구현: [factor_generator.py](research/factor_generator.py) · [factor_dsl.py](research/factor_dsl.py). 기존 Claude 전송부(`llm_decision/anthropic_provider.py`)를 재사용했다. 모델 `claude-sonnet-5-5`, 2라운드 × 10개, 추정 비용 라운드당 약 0.03달러.
+| 상품쌍 | AR(1) 기울기 | 반감기 | 평형 σ | 세션별 ADF 5% 기각 | 1분 변화 자기상관 | 점프/세션 | 베타 변동계수 | 30분 내 목표 도달 | 도달 전 최대 역행(중앙값) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 삼성전자–미니 | 0.894 | 6.2분 | 33.9bp | 9% | −0.41 | 0.3 | 0.03 | 87% | 0bp |
+| 삼성전자–SK하이닉스 | 0.941 | 11.5분 | 50.8bp | 20% | −0.33 | 1.1 | 0.04 | 67% | −8bp |
+| SK하이닉스–미니 | 0.973 | 25.6분 | 42.5bp | 40% | −0.15 | 2.4 | 0.08 | 49% | −19bp |
+| 코스닥150–미니 | 0.984 | 43.1분 | 57.1bp | 0% | 0.00 | 8.6 | 0.12 | 28% | −32bp |
+| 미니–코스피200 | 0.739 | 2.3분 | 2.0bp | 45% | −0.46 | 0.8 | 0.01 | 95% | 0bp |
+| NAVER–미니 | 0.983 | 39.4분 | 54.4bp | 30% | −0.04 | 9.1 | 0.11 | 52% | −8bp |
+| 한미반도체–미니 | 0.979 | 32.7분 | 87.5bp | 10% | −0.12 | 3.4 | 0.05 | 54% | −20bp |
+| KB금융–미니 | 0.983 | 41.6분 | 62.8bp | 11% | −0.06 | 5.7 | 0.46 | 39% | −21bp |
+| 한미반도체–SK하이닉스 | 0.980 | 34.0분 | 95.3bp | 0% | −0.11 | 4.7 | 0.11 | 47% | −28bp |
 
-**입력(학습 구간만)**: 스프레드 변화 표준편차(1·5·10·30·60봉), 자기상관, Z와 미래 변화의 상관, 두 레그 수익률 상관·변동성 비, 이전 세션 베타 목록, 시간대별 변동·거래량 분포, 무거래 봉 비율, **오늘 호가단위 기준 왕복비용과 비용 게이트 요구폭**, DSL 명세, 기존 팩터 목록. Validation/Test 자료는 넣지 않는다. 2라운드에는 **학습 구간 진단**(Train IC·거부 사유)만 되돌려 준다.
+- 삼성전자 계열의 빠른 "평균회귀"(반감기 6분, 자기상관 −0.41)는 대부분 500원 틱의 호가 왕복이다. 시장가로 건너는 순간 사라진다.
+- 세션 단위 ADF는 대부분 단위근을 기각하지 못한다(삼성전자–미니 9%). 풀링한 AR(1)은 유의하지만 세션 안의 스프레드는 정상 과정이라고 보기 어렵다. 검정 결과만으로 수익성을 주장하지 않는다.
+- 보유시간 10/15/30/45/60분 비교는 [sensitivity_analysis.csv](results/cost_aware/sensitivity_analysis.csv)의 `train_holding_time`. 코스닥150–미니 최선 조합(15분, 목표 1σ, 손절 2σ)도 사건당 비용 차감 전 +4,848원, 비용 19,751원으로 순 −14,903원이다.
 
-**제한된 Factor DSL (v1.0)** — LLM이 만든 문자열은 실행하지 않는다. 파이썬 `ast`로 구문만 읽어 자체 AST로 바꾼 뒤 검증·계산한다(`eval`/`exec` 없음).
+## 8. 거래비용 모델
 
-| 구분 | 내용 |
-|---|---|
-| 입력 열 | `a_/b_` × `open, high, low, close, volume`, `spread`, `tod` |
-| 연산 | `lag, delta, log_return, rolling_mean/std/sum/min/max/zscore, ema, rolling_corr, rolling_beta, abs, sign, log, since_open, min, max, clip, + − × ÷` |
-| 인과성 | lag·window는 **양의 정수 상수**만. 음수 lag·0·실수·열 참조 거부. 롤링은 `min_periods = window`, **세션마다 초기화**(전일·야간 갭 미사용) |
-| 타입·차원 | 가격·거래량·로그·무차원 차원 추적. 가격+거래량, 가격×가격, 로그의 로그 거부. **최종 팩터는 무차원**이어야 함 |
-| 복잡도 | 노드 ≤ 40, 깊이 ≤ 8, lookback ≤ 300봉, 연산 비용 상한 |
-| 수치 안전 | 0 나누기·비양수 로그·분산 0 → NaN (Inf 없음). NaN이면 신호 차단 |
-| 금지 | 속성 접근·인덱싱·키워드 인자·문자열·비교·조건식·람다·임의 함수(`eval`, `exec`, `__import__`, `open` 등) |
-| 식별 | 정규형(교환법칙 정렬) → `sha256("dsl1.0:" + 정규형)` 해시. 동일 수식·학습 구간 상관/순위상관 ≥ 0.95는 중복 |
+| 요소 | 모형 | 근거 |
+|---|---|---|
+| Bid/Ask | 체결가를 호가폭 절반만큼 불리하게 이동. 삼성전자 1틱, 미니 4틱(0.08), 코스닥150 2틱, 코스피200 2틱 | 오늘 실시간 호가 12,629개 관측: 삼성전자 500원, 미니 중앙값 0.08 |
+| 슬리피지 | 체결당 0.5틱(기본), 0틱·1틱 시나리오 | 09:57 실제 왕복: 삼성전자 레그 정확히 1틱(−80,000원), 미니 −27,000원 |
+| 수수료 | 주식선물 0.0085%, 지수선물 0.00145% | 계좌 수수료 6,981원 = 추정 6,981.41원 |
+| 호가단위 | 주식선물은 오늘 가격의 틱(bp)으로 과거 전체를 평가 | 삼성전자 100원 → 500원 구간 변경 |
+| 비용 중복 방지 | `frictionless`(조정 전 시가 손익)와 `cost`를 따로 기록, `net = frictionless − cost − fees` | 테스트 `test_net_equals_frictionless_minus_costs_and_costs_are_counted_once` |
 
-팩터마다 `factor_id, hypothesis, formula, input_columns, lookback, expected_direction, holding_horizon, failure_conditions, generation_model, generation_prompt_hash, generated_at, data_cutoff, dsl_version`을 [factor_candidates.json](results/factor_candidates.json)에 저장한다. 사람이 쓴 참조 팩터 8개(범주별 1개: Spread Z-score, Relative Momentum, Relative Volume Shock, Volatility Ratio, Beta Stability, Mean-Reversion Speed, Spread Volatility Expansion, Time-of-Day)는 `generation_model: seed_library`로 구분해 LLM 기여와 섞지 않는다.
+미니 1계약 + 삼성전자 17계약 왕복: 호가폭 89,000원 + 슬리피지 86,000원 + 수수료 7,399원 = 182,399원. 과거 호가 자료가 없어 호가폭은 가정이고, 실제 체결 수익과 구분한다. 중간가 체결은 쓰지 않는다.
 
-**생성 결과 (삼성전자–미니코스피200)**: 제안 20개 → 유효 14, 중복 5, DSL 거부 1(`log(a_volume + 1)`: 상수와 거래량의 덧셈). 거부·중복도 사유와 함께 기록한다.
+## 9. 조건부 순기대손익 모델
 
-LLM이 제안한 대표 팩터:
-
-| 팩터 | 수식 | 가설 | 실패 조건(LLM 기술) |
-|---|---|---|---|
-| `jump_zscore_bounce` | `-rolling_zscore(delta(spread,1),60) * clip(abs(rolling_zscore(delta(spread,1),60)),0,4)` | 큰 1봉 점프는 다음 몇 봉에 일부 되돌린다 | 추세가 음의 자기상관을 깨는 경우, 장 초·말의 넓은 호가 |
-| `short_ema_deviation_squared` | `clip(rolling_zscore(spread - ema(spread,30),120),-4,4) * abs(rolling_zscore(spread - ema(spread,30),120))` | 단기 EMA 대비 급한 이탈은 빠르게 되돌린다 | 뉴스로 재평가가 영구적인 경우 |
-| `extreme_z120_squared` | `clip(rolling_zscore(spread,120),-4,4) * abs(rolling_zscore(spread,120))` | 비용을 넘길 만큼 큰 극단 이탈만 신호로 쓴다 | 추세 세션에서 극단이 계속 확대 |
-
-## 9. 팩터 검증 방법
-
-구현: [factor_validator.py](research/factor_validator.py) · [backtest.py](research/backtest.py) · [pipeline.py](research/pipeline.py).
-
-**데이터** — NH 국내 DEMO `chart-minute` 1분봉(OHLC·거래량), 6종목 × 22거래일(2026-10-13~11-11), [data/research/minute_bars/](data/research/minute_bars/). 세션별로 근월물(11월물)을 쓰고 두 레그는 항상 같은 월물이다. 첫 세션은 베타 추정에만 쓰여 거래 가능 세션은 21일.
-
-**분할(시간순, 섞지 않음)** — Train 10일(10/14~10/27) · Validation 5일(10/28~11/03) · Test 6일(11/04~11/11). 추가로 Train 이후 11일에 대해 확장 창 Walk-forward(전일까지로 표준화·기울기 재추정, 임계값 고정).
-
-> **표본 경고**: 21거래일은 성과의 확정적 근거가 아니다. 거래 20건·거래일 20일 미만이면 Sharpe·Sortino를 계산하지 않고 승률에도 "신뢰 불가" 표시를 붙인다.
-
-**미래정보 차단**
-1. DSL이 미래 참조를 표현할 수 없다(8절).
-2. 모든 후보에 **절단 재계산 검사**를 돌린다: 임의 시점까지 자른 자료로 계산한 값이 전체 자료로 계산한 같은 시점 값과 일치해야 한다(불일치 0건이어야 유효).
-3. 표준화 평균·표준편차·기대 기울기(γ)·임계값(θ)은 Train에서만 정한다. θ는 Train 격자 {1.0, 1.5, 2.0, 2.5, 3.0}에서 고르고 Validation/Test로 다시 최적화하지 않는다.
-4. 미래 라벨 `S(t+h) − S(t)`는 평가에만 쓰고 세션을 넘지 않는다.
-
-**공정한 비교** — 모든 전략이 같은 봉·같은 체결 규칙(신호 다음 봉 시가)·같은 비용·같은 정수 헤지·같은 한도를 쓴다.
-
-**거래비용(양쪽 레그, 진입·청산 각각)**
-
-| 요소 | 모형 |
-|---|---|
-| Bid/Ask | 체결가를 호가폭의 절반만큼 불리하게 이동(삼성 1틱, 미니 4틱 폭 — 실시간 실측과 일치) |
-| 슬리피지 | 체결당 추가 0.5틱(기본). 0틱(11/11 실측 수준)·1틱(엔진 보수 가정) 시나리오 병행 |
-| 수수료 | 체결 금액 × 요율 |
-| 미체결·부분체결 | 백테스트는 전량 체결 가정(한계). 실행기는 10초 내 미헤지 해소·취소 후 체결분만 되돌림 |
-| 헤지 불일치 | 정수 계약으로 실제 손익 계산, 헤지 오차·잔차 노출 기록 |
-| 비용 게이트 | 엔진 규칙과 동일: 기대 총이익 > 왕복비용 × 1.5 일 때만 진입 |
-
-과거 호가 자료가 없으므로 호가폭은 **가정**이며 실제 체결 수익과 구분한다. 중간가 체결은 쓰지 않는다. 주 시나리오는 `today_tick_base`(오늘 호가단위 + 0.5틱)다.
-
-**평가 지표** — 순손익·계좌 수익률·거래 수·승률·평균 이익/손실·기대손익·Profit Factor·최대낙폭·평균 보유·수수료·최대 역행(MAE)·강제청산 손익·헤지 오차·하루 집중도·IC/Rank IC(유효표본 t)·Sharpe/Sortino(표본 충분 시).
-
-**선정 정책(사전 등록, [factor_selector.py](research/factor_selector.py))**
-1. LLM 전략이 기준선을 대체하려면: Validation·Test 순손익이 모두 기준선보다 크고, Test 거래 ≥ 5건, 표본 외 순손익 > 0, 슬리피지 1틱 스트레스에서도 > 0, Test 수익의 하루 집중도 ≤ 60%, Walk-forward 순손익 > 0.
-2. 아니면 기준선 유지 — 단 기준선도 표본 외 거래 ≥ 8건·순손익 > 0·Test > 0·스트레스 > 0을 만족해야 한다.
-3. 아니면 **신규 주문 중단, SHADOW**.
-후보 순위는 Validation만으로 정하고 Test는 최종 확인에 한 번만 읽는다.
-
-## 10. 선정된 최종 전략
-
-**결과: `baseline_zscore`, `live_mode = SHADOW`** — [selected_strategy.json](results/selected_strategy.json) (2026-11-12 09:36 고정, 이후 변경은 `history`에 누적).
-
-### 10.1 예측력 (Rank IC, 괄호는 유효표본 t)
-
-| 팩터 | 출처 | 보유(봉) | Train | Validation | Test | 방향 일치 |
-|---|---|---|---|---|---|---|
-| `seed_spread_z60` (기준선 신호) | 참조 | 30 | −0.237 (−2.4) | −0.232 (−1.6) | −0.111 (−0.8) | 예 |
-| `jump_zscore_bounce` | **LLM** | 5 | +0.383 (10.6) | +0.377 (7.4) | +0.225 (4.5) | 예 |
-| `short_ema_deviation_squared` | **LLM** | 10 | −0.435 (−7.3) | −0.388 (−4.5) | −0.156 (−1.8) | 예 |
-| `ema_deviation_burst` | **LLM** | 10 | −0.386 (−5.9) | −0.365 (−3.9) | −0.127 (−1.4) | 예 |
-| `extreme_z120_squared` | **LLM** | 10 | −0.237 (−3.9) | −0.260 (−3.1) | −0.188 (−2.4) | 예 |
-| `seed_relmom_10` (모멘텀 가설) | 참조 | 10 | −0.309 (−5.7) | −0.224 (−2.9) | −0.132 (−1.8) | **아니오** — 모멘텀이 아니라 반전 |
-
-LLM 팩터 여러 개가 기준선 신호보다 높은 IC를 **표본 외에서도** 유지했다. 가장 강한 `jump_zscore_bounce`는 삼성전자 500원 틱의 **호가 왕복(bid-ask bounce)** 을 잡는 신호여서, 시장가로 호가를 건너는 순간 사라진다.
-
-### 10.2 투자 성과 (주 시나리오: 오늘 호가단위 + 0.5틱, 비용 게이트 적용)
-
-| 전략 | Train | Validation | Test | Walk-forward | 판정 사유 |
-|---|---|---|---|---|---|
-| Baseline Z-score | 0건 | 1건 −35.2만원 | 2건 −50.7만원 | 3건 −85.9만원 | 표본 외 거래 3건 < 8건, 순손익 ≤ 0 |
-| Relative Momentum | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
-| LLM Single (`extreme_z120_squared`) | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
-| LLM Multi (상관 낮은 유효 팩터 최대 3개 평균) | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
-
-비용이 지배적이라는 점은 게이트를 끈 진단에서 드러난다(`today_tick_base_nogate`): 기준선 Train 101건의 비용 0 총손익은 +236.6만원(건당 +2.3만원)인데 호가·슬리피지 비용이 1,809.6만원(건당 17.9만원)이다. 슬리피지 0 시나리오에서도 기준선은 Train −82.6만원(11건)·Test −130.7만원(9건)이다. 과거(100원 틱) 호가단위 그대로 계산해도 Test 10건 −139.2만원이다.
-
-### 10.3 결론
-
-- **LLM 기여**: 예측력 측면에서는 있음(더 높은 표본 외 IC, 해석 가능한 수식), **비용 차감 투자 성과 측면에서는 확인되지 않음**.
-- 정책 3항에 따라 신규 주문을 멈추고 SHADOW로 실시간 신호만 기록한다. 장중에 새 팩터를 만들더라도 승인된 정책에 자동 반영하지 않는다.
-- 선정된 LLM 팩터가 없으므로 엔진에 팩터 게이트를 연결하지 않았다(`factor_gate: null`). 고정된 유효 팩터들의 실시간 값은 [factor_signals.csv](results/factor_signals.csv)에 `applied_to_orders=false`로 남긴다.
-- 다른 쌍도 같은 결론이다: SK하이닉스–미니코스피200은 비용이 낮아 게이트 통과 거래가 많지만 기준선 표본 외 28건 −469.7만원, 삼성전자–SK하이닉스는 표본 외 2건 −64.9만원. 세부는 `results/research_*/`.
-
-## 11. 주문·체결·위험관리 구조
+구현: [expectancy.py](research/expectancy.py), [sim.py](research/sim.py).
 
 ```text
-NH 웹소켓(KA/KB) → 1분봉·호가 → Quant 후보(Z, 정수 헤지, 비용 게이트)
-   → [선택] LLM 검토(ENTER/REJECT/WAIT) → 승인 재검사(최신 호가·비용·계좌)
-   → 두 레그 주문(PairExecutor) → 체결 확인 → 목표/손절/시간/15:30 청산 → 계좌 대사
-감독(supervisor) ── 중단 시 재시작 판단 · 일일 손실 한도 · 당일 분봉 이어받기
-대시보드 ── 읽기 전용 상태판 + 명령 파일로 중지/청산/재조회/대사 요청
+E[Net | x] = P(win | x)·E[gross gain | win] − P(loss | x)·E[gross loss | loss] − E[cost]
 ```
 
-**두 레그 상태 머신** — NH는 원자적 스프레드 주문을 주지 않으므로 두 개의 독립 주문으로 보내고 하나의 논리적 거래 ID(`candidate_id`)로 묶는다. 과제 예시 상태와의 대응:
+- **라벨(미래 경로)**: 모든 후보 신호에 대해 시뮬레이터가 실제로 했을 일을 그대로 계산한다 — 다음 분 시가 진입, 목표·손절·최대 보유·15:30 청산 중 먼저 오는 것(Triple barrier), 정수 계약, 호가·슬리피지·수수료. 미래 가격은 라벨에만 쓴다.
+- **특징(신호 시점까지)**: |Z|, 신호 반대 방향 모멘텀, 60분 σ, **비용/σ**, σ 확대, 거래량 충격, 변동성 비, 회귀 기울기, 시간대, 잔여 시간.
+- **추정기**: 구간별 경험적 평균(수축), 릿지 로지스틱 P(win) × 조건부 평균, 릿지 회귀. 학습 구간에서 적합하고 **검증 구간의 예측–실현 순위상관**으로 하나를 고른다(손익으로 고르지 않음).
+- **불확실성**: 거래일 단위 블록 부트스트랩 100회 재적합의 5% 분위를 보수적 하한으로 쓴다.
+- **진입 조건**: `E[Net] > 0.25 × 왕복비용` 그리고 `하한 > 0`. 학습 사건이 80건 미만이면 모형을 만들지 않는다.
 
-| 과제 상태 | 구현 |
-|---|---|
-| CANDIDATE / VALIDATED | 엔진 `candidate` → 승인 재검사 통과 |
-| SUBMITTING / PARTIALLY_FILLED | 실행기 `ENTERING`(주문 접수와 체결을 구분) |
-| HEDGED / OPEN | `OPEN`(두 레그 체결 수량 확인) |
-| EXITING / CLOSED | `EXITING` → `CLOSED` + `flat_verified` |
-| RECOVERY_REQUIRED / HALTED | `RECOVERY_REQUIRED`, `pipeline_halted`, 운영자 `halt_entries` |
+표본 외(Validation+Test) 사건 평균([conditional_expectancy.csv](results/cost_aware/conditional_expectancy.csv)):
 
-한쪽만 체결되면: 신규 진입 중단 → 미체결 주문 상태 재조회 → 10초 안에 해소되지 않으면 **미체결 레그 취소** → 체결분만 반대매매 → 잔고·주문 대사 → 평탄 확인 전까지 추가 거래 금지. 주문 응답 시간초과는 거절로 단정하지 않고 **재전송 없이** 주문내역을 조회하며, 결과가 불명확하면 `RECOVERY_REQUIRED`로 멈춘다. 계좌 잠금 파일과 실행 원장으로 중복 실행·중복 주문을 막는다.
+| 상품쌍 | 사건 수 | P(win) | 평균 이익 | 평균 손실 | 평균 비용 | **E[Net]** | 모형 예측 | 보수적 하한 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 삼성전자–미니 | 1,824 | 0.61 | 78,298 | 83,702 | 181,132 | **−166,859** | −163,377 | −182,922 |
+| 삼성전자–SK하이닉스 | 1,918 | 0.60 | 61,560 | 69,763 | 133,914 | **−125,163** | −125,999 | −147,265 |
+| 코스닥150–미니 | 190 | 0.30 | 101,696 | 153,535 | 19,860 | **−101,670** | −16,334 | −43,724 |
+| 한미반도체–미니 | 1,626 | 0.53 | 78,630 | 91,235 | 48,336 | **−50,271** | −43,641 | −61,158 |
+| 한미반도체–SK하이닉스 | 1,876 | 0.62 | 84,661 | 127,277 | 49,057 | **−45,163** | −50,752 | −83,495 |
 
-**위험 한도** ([config/domestic_demo.yaml](config/domestic_demo.yaml), 실행 중 변경 불가, 엔진 설정이 더 느슨하면 DEMO 시작 거부)
+(단위 원. 정수 헤지가 불가능한 4쌍은 라벨을 만들 수 없어 모형이 없다.)
 
-| 한도 | 값 | 적용 위치 |
-|---|---|---|
-| 거래당 최대 손실 | 300,000원 | 엔진 `WEEK04_MAX_POSITION_LOSS_KRW`(진입 직전 최신 호가로 재검사) |
-| 일일 최대 손실 | 600,000원 | 감독 프로세스(도달 시 재시작 금지) |
-| 최대 총명목 | 1억원 | 엔진 사이징·승인 재검사 |
-| 상품별 최대 계약·주문당 수량 | 삼성 30, 미니 1 | 엔진 사이징 |
-| 두 레그 순노출 | 헤지 오차 ≤ 5% | 엔진 사이징 |
-| 최대 미헤지 시간 | 10초 | 실행기 |
-| 최대 호가 나이·레그 간 시차 | 5초·2초 | 엔진 |
-| 슬리피지 가정·비용 버퍼 | 1틱·1.5배 | 엔진 비용 게이트 |
-| 주문 재시도 | 0회 | 실행기 |
-| 최대 보유·청산 여유 | 30분·15:30(마감 15분 전) | 실행기 |
+어느 쌍·어느 |Z| 구간에서도 기대값이 양수가 아니다. 삼성전자 계열은 승률이 60%여도 평균 이익(약 7만원)이 비용(13~18만원)의 절반이다. 코스닥150–미니는 비용이 2만원뿐이지만 표본 외 승률이 30%로 떨어졌다.
 
-손절·시간청산·강제청산은 LLM 호출과 무관하게 동작한다. 재시작하면 실행기가 원장과 실제 계좌(보유·미체결)를 먼저 대조하고, 다르면 진입하지 않는다.
+## 10. 최적 진입·청산
 
-**LLM 장중 활용(선택 기능)** — 기존 LLM Bridge의 두 단계 검토(사건 분석 → 후보 검토)를 유지한다. 결정은 `ENTER/REJECT/WAIT`(과제의 `ALLOW/VETO/DEFER`에 대응)이고 근거·유효시간·모델 버전을 검증한다. 장중 검토의 효과는 검증되지 않았으므로 설정상 `intraday_reviewer: shadow`다.
+- **기존**: `|Z| ≥ 2.0` 진입, `|Z| ≤ 0.5` 청산, 3.5 손절, 30분.
+- **OU 수준(전략 O)**: 학습 구간의 κ·σ와 왕복비용으로, 진입 d·청산 b·손절·보유시간 격자에서 기대 순이익을 계산하고 **기대 순이익 × 그 수준에 도달할 확률**이 가장 큰 수준을 고른다. 기대값이 음수인 수준은 후보가 아니다.
 
-**대시보드** — `python -X utf8 -m week04.dashboard.server`(127.0.0.1 전용) 또는 `week04.dashboard.console`. 실행 모드·연결·장 상태·상품·호가·스프레드·Z·선정 전략·최근 신호·LLM 결과·주문 상태·보유·손익·수수료·한도 잔여·마지막 오류·다음 점검 시각을 보여 준다. 제어(신규 진입 중지·재개, 긴급 청산 요청, 주문 상태 재조회, 계좌 대사)는 `control_commands.jsonl`에 **요청만 기록**하고, 매매 프로세스가 자기 주문 스레드에서 한 번씩 처리한다. 대시보드가 죽어도 매매·위험관리는 계속된다.
+  | 상품쌍 | 비용 반영 최적(30분) | OU 기대 순이익 | 비용 0일 때 |
+  |---|---|---:|---:|
+  | 삼성전자–미니 | 진입 1.75σ(약 59bp), 청산 0σ | +13.2bp | 진입 1.0σ, +40.8bp |
+  | 코스닥150–미니 | 진입 1.0σ(약 57bp) | +17.9bp | +36.2bp |
+  | 한미반도체–미니 | 진입 1.0σ(약 87bp) | +27.5bp | +65.0bp |
 
-## 12. 실행 방법
+  비용이 진입 경계를 바깥으로 민다(삼성전자–미니 1.0σ → 1.75σ). 그러나 **모형의 약속은 실현되지 않았다**: 전략 O의 표본 외 결과는 삼성전자–미니 1건 −279,646원, 삼성전자–SK하이닉스 8건 −512,638원, 한미반도체–SK하이닉스 5건 −633,898원이다. 세션 전체에 적합한 OU는 60분 이동평균 주변의 실제 되돌림을 과대평가한다.
+- **비용 인식 진입(전략 C)**: 9절의 조건. 진입 임계값이 변동성·비용·시장 상태에 따라 달라지고, 조건을 만족한 표본 외 사건은 0건이었다.
+- **청산**: 목표 도달, 손절, 최대 보유시간, 15:30, 운영자 청산. 청산 판단에 LLM을 호출하지 않는다. 장 종료까지 남은 시간이 부족하면(15:00 이후) 진입하지 않는다.
 
-Python 3.12, 프로젝트 루트에서 실행한다. 인증값은 `week04/.env`에만 둔다([.env.example](.env.example)).
+## 11. LLM Factor Researcher
+
+기존 Claude 생성기·DSL·검증기를 유지하고, **선정 기준을 IC에서 비용 차감 기대손익 기여로 바꿨다.**
+
+- 역할: 팩터 가설과 수식 제안, 실패 조건 기술. 주문·수량·증거금은 다루지 않는다. 수식은 DSL(v1.0, coverage 0.75)에서만 계산한다.
+- 새 프롬프트는 학습 구간 통계와 함께 "왕복비용 N bp, 2σ 이탈의 전형적 되돌림 M bp — 비용을 넘는 소수의 이탈을 가려내는 팩터"를 요구한다.
+- 채택 규칙(사전 고정): 팩터를 모형 C의 특징으로 추가했을 때 **검증 구간 순위상관이 0.01 넘게 오르면** "정보 추가"로 보고, 상위 3개까지 전략 D에 넣는다. Test는 마지막에 한 번만 본다.
+
+| 출처 | 평가 | DSL 거부 | 중복 | 정보 추가 없음 | 정보 추가 |
+|---|---:|---:|---:|---:|---:|
+| 오전 제안 60개 × 5쌍 | 300 | 5 | 15 | 271 | 9 |
+| 비용 인식 신규 50개 | 50 | 7 | 0 | 42 | 1 |
+
+- "정보 추가" 10건은 모두 한미반도체–미니다. 상위 3개(`open_quarter_overshoot`, `aligned_momentum_30_10`, `deviation_and_momentum_agreement`)로 전략 D를 만들었고 검증 순위상관은 0.094 → 최대 0.189로 올랐지만, **진입 조건을 통과한 사건이 없어 거래 0건**이다.
+- `z60_hinge_early_fade`는 5쌍에 다시 적용했다. 한미반도체–미니에서만 +0.011(상위 3개 밖), 나머지는 개선 없음. 우수 팩터로 지정할 근거가 없다.
+- 신규 생성은 9쌍 × 10개 = 90개였다. 기대손익 모형이 없는 4쌍의 40개는 평가 대상이 아니었고 원문을 보존하지 못했다(이후 실행에서는 모형이 없는 쌍에 요청하지 않도록 고쳤다).
+- 결과: [factor_candidates.json](results/cost_aware/factor_candidates.json), [factor_validation.csv](results/cost_aware/factor_validation.csv). 재현은 `--replay llm_proposals_cost_aware_20261112.json`.
+
+## 12. 시장가·지정가 체결 정책
+
+오늘 DEMO 웹소켓 틱(약 140분, 삼성전자 체결 16,849건·호가 23,967건)으로 오프라인 비교했다([execution_study.md](results/cost_aware/execution_study.md), [execution_cost_comparison.csv](results/cost_aware/execution_cost_comparison.csv)).
+
+| 진입 → 시장가 청산 (17:1 계약, 수수료 제외) | 엄격 | 보수적 | 낙관적 | 진입 체결확률 |
+|---|---:|---:|---:|---|
+| 시장가 | 89,472원 | – | – | 1.00 |
+| 지정가 대기 후 시장가 전환(30초) | 88,941원 | 76,179원 | 21,061원 | 1.00 |
+| 지정가 대기 후 취소(30초) | 56,522원 | 32,749원 | 8,602원 | 0.10 / 0.30 / 0.86 |
+
+- 체결 규칙: 엄격 = 지정가를 뚫은 체결량이 내 수량 이상, 보수적 = 뚫는 체결 또는 반대호가 도달, 낙관적 = 내 가격 체결 포함(대기열 무시).
+- **검증된 절감 없음(8개 전술 모두 `not_verified`)**. 대기 후 취소는 체결확률이 50% 미만이고, 대기 후 전환은 엄격 기준에서 절감이 0에 가깝다. 삼성전자 최우선 호가에는 중앙값 4,992계약이 쌓여 있고 60초 동안 그 가격에서 체결되는 수량은 291계약이다.
+- 미헤지: 삼성전자가 체결되기를 기다리는 동안 미니 가격이 평균 1.9~3.5만원 움직인다.
+- NH API는 지정가를 지원하지만 엔진 주문 경로는 시장가(`ord_tp_cd 2`)만 허용한다. 지정가 체결을 한 건도 관측하지 못했으므로 **주문 엔진을 바꾸지 않았다.**
+
+## 13. NH DEMO 주문 구조
+
+기존 주문 엔진을 그대로 쓴다(재작성 없음).
+
+```text
+웹소켓 → 1분봉·호가 → 후보(Z, 정수 헤지, 비용 게이트) → [LLM 검토] → 승인 재검사
+   → 두 레그 주문(PairExecutor) → 체결 확인 → 청산 → 계좌 대사
+감독 프로세스: 재시작 판단 · 당일 분봉 이어받기 · 일일 손실 한도(실행 중에도) · 운영자 중지 상태 유지
+```
+
+- NH는 원자적 스프레드 주문을 제공하지 않는다. 두 개의 독립 주문을 하나의 거래 ID로 묶고, 한쪽만 체결되면 10초 안에 미체결 레그를 취소하고 체결분을 되돌린다. 시간초과는 재전송 없이 주문내역을 조회한다.
+- 실행 모드([run_strategy.py](run_strategy.py)): `BACKTEST` · `SHADOW`(기본) · `DEMO` · `HALTED`(첫 순간부터 신규 진입 중단, 보유 포지션 관리만).
+- `DEMO`·`HALTED` 시작 조건: 설정의 mode와 승인 기록, 선정 전략 `DEMO_ELIGIBLE`(DEMO만), 엔진 한도가 위험 한도 이내, `--confirm-demo-orders`, `.env`의 거래당 손실 한도가 설정과 같음, 엔진이 백테스트와 같은 기준선 정의 사용. **현재는 선정 결과가 SHADOW라 주문 없이 거부된다.**
 
 ```powershell
-py -3.12 -m venv week04/.venv
-& "week04/.venv/Scripts/python.exe" -m pip install -r "week04/Opportunity Engine/requirements.txt" numpy pandas tzdata
+python -X utf8 week04/run_strategy.py --mode SHADOW                        # 실제 시세, 주문 없음
+python -X utf8 -m week04.research.adaptive_report --replay week04/results/cost_aware/llm_proposals_cost_aware_20261112.json
+python -X utf8 -m week04.research.parity --config <config.prepared.json> --runs "shadow_quant_20261112*"
+python -X utf8 week04/run_strategy.py --mode DEMO --confirm-demo-orders    # 현재는 거부됨
 ```
 
-**BACKTEST — 저장 자료만 사용(네트워크·주문 없음)**
+신규 상품쌍의 주문 경로(코스닥150 등)는 검증하지 않았다. 선정된 쌍이 없으므로 주문을 만들지 않았고, 오전의 1회 승인을 새 주문 승인으로 쓰지 않았다.
 
-```powershell
-# 저장된 LLM 제안을 API 호출 없이 그대로 재검증(오늘 결과 재현)
-python -X utf8 week04/run_strategy.py --mode BACKTEST
-# 새 LLM 제안으로 다시 연구(Claude API 비용 발생)
-python -X utf8 -m week04.research.pipeline research --pair samsung_mini --a-price-today 209000 --llm --rounds 2
-python -X utf8 -m week04.research.pipeline promote --pair samsung_mini
-```
+## 14. 위험관리
 
-**당일 준비(읽기 전용 NH 호출)**
+[config/domestic_demo.yaml](config/domestic_demo.yaml)이 정본이며 백테스트와 실시간에 같은 값을 쓴다.
 
-```powershell
-cd "week04/Opportunity Engine"
-python -X utf8 run.py check-api --config config.local.json
-python -X utf8 run.py compare-stocks --config config.local.json --output results/compare_YYYYMMDD
-python -X utf8 run.py prepare-stock --config config.local.json --report results/compare_YYYYMMDD/stock_comparison_report.json --stock samsung --output results/prepare_YYYYMMDD
-python -X utf8 run.py check-account --config results/prepare_YYYYMMDD/config.prepared.json --timeout 10
-```
+| 한도 | 값 | 백테스트 | 실시간 |
+|---|---|---|---|
+| 거래당 최대 손실 | 300,000원 | 계획 손실(손절 거리 + 왕복비용) 초과 시 진입 거부 | 엔진 `WEEK04_MAX_POSITION_LOSS_KRW` 동일 규칙 |
+| 일일 최대 손실 | 600,000원 | 도달 후 당일 진입 없음 | 감독 프로세스가 실행 중 `halt_entries`, 재시작 금지 |
+| 총 명목노출 | 1억원 | 사이징 | 사이징·승인 재검사 |
+| 헤지 오차 | 5% | 사이징 | 사이징 |
+| 최대 보유 | 30분(기준선) | 실제 경과 분 | 실제 경과 초 |
+| 진입 시간 | 09:00~15:00, 15:30 청산 | 동일 | 동일 |
 
-**SHADOW — 실제 시세·가상 체결(NH 주문 없음)**
+손절은 원하는 가격에 체결된다고 가정하지 않는다: 백테스트의 손절·청산은 다음 분 시가에 불리한 방향으로 체결되고, 자료 공백 중에는 체결되지 않는다(공백 뒤 첫 봉까지 지연). 한도를 넘는 실현손실은 `loss_limit_breaches`로 센다.
 
-```powershell
-python -X utf8 week04/run_strategy.py --mode SHADOW
-python -X utf8 -m week04.dashboard.server      # http://127.0.0.1:8765
-```
+## 15. 백테스트 비교 결과
 
-**DEMO — NH 국내 모의계좌 주문**
+같은 자료·월물·공백 처리·계좌·한도·수량·비용·체결 모형에서 비교했다. 분할: Train 10~11일 / Validation 5~6일 / Test 5~6일(시간순). 표본 외 = Validation + Test, 오늘 호가단위·슬리피지 0.5틱([strategy_comparison.csv](results/cost_aware/strategy_comparison.csv), [walk_forward_results.csv](results/cost_aware/walk_forward_results.csv)).
 
-```powershell
-python -X utf8 week04/run_strategy.py --mode DEMO --confirm-demo-orders
-```
-
-DEMO는 ① 설정 `mode: DEMO`와 `demo.orders_approved` 승인 기록(승인자·시각·범위), ② 선정 전략 `live_mode = DEMO_ELIGIBLE`, ③ 엔진 설정이 위험 한도 이내, ④ `--confirm-demo-orders`가 모두 있어야 시작한다. **현재 선정 결과가 SHADOW이므로 이 명령은 주문 없이 거부된다.**
-
-**결과 정리**
-
-```powershell
-python -X utf8 -m week04.reporting --date 2026-11-12 --runs "shadow_quant_20261112*"
-```
-
-## 13. 테스트 결과
-
-`week04/tests` + `week04/Opportunity Engine/tests` **1,029건 통과, 실패 0건**(하위 검사 491건 포함, 2026-11-12 09:44, Python 3.12). 테스트별 PASS 목록은 [results/tests/pytest_full.log](results/tests/pytest_full.log), JUnit은 [results/tests/junit.xml](results/tests/junit.xml). 모두 외부 접속 없는 단위·통합 테스트이며 **실제 DEMO 주문 검증과는 별개**다(14절).
-
-| 요구 항목 | 테스트 |
-|---|---|
-| 현재 시점 이후 데이터 사용 방지 | `test_factor_dsl.py::test_values_do_not_change_when_future_bars_are_removed`, `::test_changing_future_bars_does_not_change_past_values`, `::test_sessions_are_independent` |
-| 음수 lag 차단 | `::test_negative_or_invalid_lag_and_window_rejected` (10개 수식) |
-| 0 나누기·NaN·Inf | `::test_division_by_zero_gives_nan_not_inf`, `::test_zero_variance_gives_nan`, `::test_nan_and_inf_inputs_never_produce_inf` |
-| 중복 팩터 탐지 | `::test_canonical_form_and_hash`, `::test_duplicate_factors_detected` |
-| 잘못된 DSL 거부 | `::test_invalid_expressions_rejected` (26개), `::test_dimension_errors_rejected` (11개), `::test_complexity_limits` |
-| 데이터 부족 시 신호 차단 | `::test_insufficient_history_blocks_the_signal` |
-| 결정론적 계산 | `::test_evaluation_is_deterministic` |
-| 스프레드·헤지 비율·승수·정수 계약 | `test_spread_backtest.py::test_spread_is_beta_hedged_log_return`, `::test_hedge_ratio_uses_multipliers_and_integer_contracts`, `::test_infeasible_hedge_is_refused`, `::test_tick_rule_changes_at_200k` |
-| 평균회귀·모멘텀 신호, 진입 후 청산 | `::test_mean_reversion_signal_direction`, `::test_momentum_signal_follows_the_move`, `::test_entry_then_exit_and_fills_use_next_bar_open`, `::test_no_position_left_open_at_session_end` |
-| 거래비용 반영·비용 초과 시 진입 거부 | `::test_costs_are_charged_on_both_legs_entry_and_exit`, `::test_entry_refused_when_cost_exceeds_expected_profit` |
-| 표본 외 데이터 누출 방지 | `::test_fitted_parameters_ignore_validation_and_test_data`, `::test_forward_label_never_crosses_sessions`, `::test_chronological_split_has_no_overlap`, `::test_prior_beta_uses_earlier_sessions_only` |
-| 선정 정책 | `::test_selection_keeps_baseline_unless_llm_adds_value`, `::test_selection_goes_shadow_when_baseline_fails_costs`, `::test_selection_rejects_concentrated_or_cost_fragile_strategies` |
-| 정상 두 레그 체결 | `test_two_leg_scenarios.py::test_normal_two_leg_fill_then_exit_ends_flat`, `test_execution.py::test_filled_pair_force_exit_and_verified_pnl` |
-| 첫 번째 레그만 체결 | `test_execution.py::test_second_leg_rejected_flattens_first_filled_leg` |
-| 두 번째 레그만 체결 | `test_two_leg_scenarios.py::test_only_second_leg_filled_is_unwound_without_new_entry` |
-| 부분체결 | `::test_partial_entry_is_cancelled_then_actual_fills_closed`, `::test_fill_during_cancel_uses_final_filled_quantity`, `::test_partial_exit_recovery_is_bounded` |
-| 주문 거절 | `::test_rejected_first_leg_has_no_second_entry` |
-| 주문 응답 타임아웃·중복 주문 방지 | `::test_unknown_send_is_never_retried`, `::test_ack_without_order_id_blocks_all_further_sends`, `::test_account_lock_blocks_second_executor` |
-| 정정·취소 실패 | `::test_cancel_ack_without_original_terminal_status_does_not_close` |
-| 연결 끊김·재연결 | `test_nh_websocket.py`(29건), `test_streaming.py`(28건), `test_supervisor.py::test_stream_halt_is_restarted` |
-| 프로그램 재시작 | `test_execution.py::test_restart_incomplete_journal_requires_recovery`, `test_bootstrap.py::LiveResumeTests`(5건), `test_supervisor.py`(14건) |
-| 외부에서 포지션 변경 | `::test_account_interference_never_liquidates_unowned_position`, `::test_existing_position_and_margin_shortfall_block_without_order` |
-| 청산 후 잔고 불일치 | `::test_flat_cannot_be_claimed_with_unsettled_order` |
-| 운영자 제어·대시보드 | `test_operator_control.py`(16건), `test_dashboard.py`(23건) |
-| DEMO 시작 조건 | `test_run_strategy.py`(13건) |
-
-## 14. 실제 국내 DEMO 거래 결과
-
-> 이 절은 장 종료 후 최종 수치로 갱신한다. 현재 값은 2026-11-12 10:00 기준이다.
-
-오늘 DEMO 주문은 두 종류로 나눠 보고한다. **전략 신호에 의한 주문은 0건**이고, 사용자 승인을 받아 **전략과 분리된 주문 경로 검증(smoke) 1회**를 12월물로 실행했다.
-
-| 항목 | 값 |
-|---|---|
-| 선택 상품·월물 | 삼성전자 주식선물 `A116C000` – 미니코스피200 선물 `A056C000`, 2026-12 |
-| 국내 DEMO 계좌 | 09:04·09:54 조회 성공: 보유 0·미체결 0·주문내역 0, 주문가능현금 1억원, 주문가능수량 삼성 128 / 미니 11 |
-| 프로그램 가동 | 09:04 SHADOW 시작(Quant Only, 실제 시세·가상 체결) |
-| 전략 DEMO 주문 | **0건** — 선정 결과가 SHADOW라 전략 주문 경로를 열지 않음 |
-| 주문 경로 검증 | **주문 4건, 체결 4건(34계약), 왕복 1회** — 09:57:13 시작, 09:57:25 평탄 확인 |
-| 실현손익 | 총손익 −107,000원, 수수료 6,981원, **순손익 −113,981원** (계좌 주문가능현금 100,000,000 → 99,886,019원) |
-| 미청산 포지션·미체결 | 0 · 0 (09:58 계좌 조회) |
-| 도달 단계(주문 경로) | `DEMO_ORDER_VERIFIED` · `DEMO_FILL_VERIFIED` · `DEMO_ROUNDTRIP_VERIFIED` · `DEMO_RECONCILED` |
-| 도달 단계(전략) | `BACKTEST_VERIFIED`, SHADOW 실행 중. **전략 거래의 DEMO 검증은 없음** |
-
-### 주문 경로 검증 1회 (2026-11-12, 승인 범위: 1회·4건·즉시 청산)
-
-전략 신호·수익성 게이트는 쓰지 않고, 전략과 같은 정수 헤지 사이징·호가 신선도·잔량·총명목 한도·계좌 사전검사·두 레그 체결 추적·평탄 확인을 그대로 거친다. 체결가와 시각은 **계좌 주문내역 조회**에서 가져왔다.
-
-| 순서 | 거래소 체결시각 | 종목 | 방향 | 수량 | 체결가 | 구분 |
+| 상품쌍 | A 기준선 Z | B 반감기 필터 | O OU 수준 | C 비용 인식 | C′ 모멘텀 | D LLM 추가 |
 |---|---|---|---|---|---|---|
-| 1 | 09:57:15.201 | A116C000 | 매도 | 16 | 211,500 | 진입 |
-| 2 | 09:57:17.377 | A056C000 | 매수 | 1 | 842.90 | 진입 |
-| 3 | 09:57:22.789 | A116C000 | 매수 | 16 | 212,000 | 청산 |
-| 4 | 09:57:23.938 | A056C000 | 매도 | 1 | 842.36 | 청산 |
+| 삼성전자–미니 | 0건 | 0건 | 1건 −279,646 | 0건 | 0건 | 추가 팩터 없음 |
+| 삼성전자–SK하이닉스 | 3건 −268,081 | 1건 +23,461 | 8건 −512,638 | 0건 | 0건 | 추가 팩터 없음 |
+| SK하이닉스–미니 | 6건 −679,116 | 3건 +44,564 | 4건 −547,297 | 모형 없음 | 모형 없음 | – |
+| 코스닥150–미니 | 5건 −84,277 | 2건 +117,290 | 1건 −279,848 | 0건 | 0건 | 추가 팩터 없음 |
+| 한미반도체–미니 | 47건 −2,152,555 | 29건 −1,237,766 | 2건 −38,089 | 0건 | 0건 | 0건 |
+| 한미반도체–SK하이닉스 | 49건 −2,845,942 | 17건 −743,552 | 5건 −633,898 | 0건 | 0건 | 추가 팩터 없음 |
 
-- 헤지: 미니 1계약(약 4,214만원) 대 삼성전자 16계약(약 3,384만원), 총명목 7,609만원(한도 1억원), 유효 베타 1.2445로 베타 1.1854 대비 오차 4.99%(한도 5%). 사이징 규칙이 한도 안에서 총명목이 가장 작은 조합을 고르기 때문에 오차가 한도에 붙었다. 첫 레그 체결부터 두 번째 레그 체결까지 약 2.2초 동안 미헤지였다(원자적 체결이 아님).
-- 손익 분해: 삼성전자 16 × 10 × (211,500 − 212,000) = −80,000원(호가 1틱), 미니 50,000 × (842.36 − 842.90) = −27,000원(호가폭 + 6초간 가격 이동), 수수료 6,981원.
-- **대사**: 체결가로 계산한 순손익 −113,981.41원, 계좌 주문가능현금 변동 −113,981원(차이 0.41원은 수수료 반올림). 계좌 수수료 항목 6,981원은 공개 요율 추정 6,981.41원과 일치한다. 실행기 자체 손익은 NH 응답에서 계약당 평균체결가를 검증하지 못해 null이며, 그 값을 채워 넣지 않았다.
-- 승인 요청 때 예상 손실을 약 8~10만원으로 안내했으나 실제는 11.4만원이었다(미니 레그의 6초간 가격 이동 2.7만원이 예상보다 컸다). 수량도 약 17계약이 아니라 16계약이었다(당시 가격 기준 정수 헤지).
-- 이 결과는 "12월물 주문 API 경로가 DEMO 서버에서 접수·체결·청산·대사까지 동작한다"는 증거이며 **전략 수익 검증이 아니다**.
+(SK하이닉스–미니는 과거 일부 세션에서만 정수 헤지가 가능했고 오늘 가격으로는 불가능하다. 미니–코스피200, NAVER–미니, KB금융–미니는 전 전략 0건.)
 
-**오늘 운영 기록**
-- 09:04 첫 SHADOW 실행은 09:11에 DEMO 웹소켓 호가 1건이 허용 지연(2초)을 넘겨 도착해 엔진이 스스로 멈췄다(`delayed_stream_message`, fail-stop). 허용 지연을 11/11과 같은 5초로 두고 감독 프로세스로 재가동했다.
-- NH DEMO REST 분봉(`chart-minute`)이 **오늘자 삼성전자 12월물에 대해 09:39까지 5행만** 돌려줘(미니는 40행) 과거 분봉 초기 공급이 실패했다. 그래서 재시작 때 같은 파이프라인이 당일 웹소켓으로 만든 완료 분봉을 이어받는 대체 경로를 추가했다(09:46 재시작에서 27봉 이어받음).
-- DEMO 피드에서 미니코스피200 체결 틱이 간헐적으로 빠져 완료 분봉의 약 30%가 폐기된다(기존 무결성 규칙 유지). 기준선 60봉을 채우는 데 시간이 걸린다.
-- 실행별 신호는 [signals.csv](results/signals.csv), 계좌 스냅샷은 [account_snapshots.csv](results/account_snapshots.csv), 주문·체결·거래는 [orders.csv](results/orders.csv)·[fills.csv](results/fills.csv)·[trades.csv](results/trades.csv)(DEMO 원장만, 가상 체결은 섞지 않음)에 있다.
+- **A → B**: 반감기 필터는 손실을 줄인다(한미반도체–미니 −215만 → −124만원, 한미반도체–SK하이닉스 −285만 → −74만원). 양수가 된 세 경우는 거래 1~3건이다.
+- **A → C**: 비용 인식 진입은 거래를 하지 않아 손실이 0이 된다. 수익을 만들지는 못한다.
+- **민감도**([sensitivity_analysis.csv](results/cost_aware/sensitivity_analysis.csv)): 슬리피지 0/0.25/1틱, 비용 버퍼 1.0/2.0, 베타 ±10%, 진입 시간 09:30~14:30, 보유 10~60분, 손실 한도 해제, 거래일 하나씩 제외. 한미반도체–미니 기준선은 어느 경우에도 −137만 ~ −292만원이다. 코스닥150–미니는 베타를 ±10% 흔들면 거래가 23~43건으로 늘고 −96만 ~ −217만원이 된다.
+- 거래 수가 적어 Sharpe·Sortino는 계산하지 않았다(`sharpe_reliable = False`).
 
-**참고 — 2026-11-11(11월물) 실증 범위**: 주문 경로 스모크로 NH DEMO 주문 4건(삼성전자 17계약 매도·미니 1계약 매수 → 반대매매) 전량 체결, 평탄 확인, 장 마감 대사 완료. 계좌 실측 손익 −79,123원(수수료 7,123원 포함). 전략 주문은 0건이었다. 상세는 [DOMESTIC_DEMO_VALIDATION_20261111.md](DOMESTIC_DEMO_VALIDATION_20261111.md).
+## 16. 실제 DEMO 실행 결과
 
-## 15. 수익률·거래비용·손익 분석
+| 항목 | 값 (2026-11-12 12:00 기준) |
+|---|---|
+| NH DEMO 인증·계좌 조회 | 성공 |
+| 전략 신호에 의한 주문 | **0건** (선정 전략 없음, SHADOW) |
+| 주문 경로 검증 | 09:57 1회(오전 작업, 사용자 승인): 삼성전자 16계약·미니 1계약 진입·청산, 4건 34계약 전량 체결 |
+| 실현 순손익 | 전략 0원 / 주문 경로 검증 −113,981원(수수료 6,981원 포함) |
+| 계좌 대사 | 계산 −113,981.41원 = 계좌 −113,981원, 보유 0·미체결 0 ([account_reconciliation.json](results/cost_aware/account_reconciliation.json)) |
+| SHADOW | 09:04부터 가동. 실시간 봉 135개, Z 계산 75봉, 범위 −3.25 ~ +2.09, 진입 구간 6봉 모두 엔진 게이트에서 차단, 가상 주문 0건 |
+| 엔진 설정 | 11:39부터 시간 창 기준선(`baseline_min_coverage 0.75`)으로 가동 |
 
-**실거래(오늘)**: 전략 주문 0건. 주문 경로 검증 왕복 1회의 계좌 실측 순손익 −113,981원(계좌 수익률 −0.114%), 그중 수수료 6,981원. 이 왕복 1회의 실측 비용은 삼성전자 레그 명목(약 3,384만원) 대비 약 34bp로, 아래 모형의 "호가폭 교차" 25bp와 "0.5틱 슬리피지 포함" 51bp 사이에 있다.
+주문 경로 검증 1회의 손익은 전략 기대수익의 표본이 아니다. DEMO 원장은 [demo_orders.csv](results/cost_aware/demo_orders.csv)·[demo_fills.csv](results/cost_aware/demo_fills.csv)·[demo_trades.csv](results/cost_aware/demo_trades.csv)에 `purpose = order_path_verification`으로 구분해 두었다. 장 마감 후 수치는 [results/execution_report.md](results/execution_report.md)에서 갱신한다.
 
-**백테스트(삼성전자–미니코스피200, 21거래일, 오늘 호가단위)** — 미니 1계약 + 삼성전자 약 19계약(총명목 약 8,160만원) 1회 왕복 기준:
+## 17. 성과·실패 사례
 
-| 비용 요소 | 금액 | A 레그 명목 대비 |
-|---|---|---|
-| 호가폭 교차(삼성 1틱 × 190주분 + 미니 4틱) | 약 9.9만원 | 약 25bp |
-| 슬리피지(체결당 0.5틱 × 4회) | 약 9.6만원 | 약 24bp |
-| 수수료(4회) | 약 0.8만원 | 약 2bp |
-| **왕복 합계** | **약 20.3만원** | **약 51bp** |
-| 비용 게이트 요구 기대이익(× 1.5) | 약 30.5만원 | 약 77bp |
-| Z=2에서 목표까지 전형적 되돌림(1.5σ) | 약 8.9만원 | 약 22bp |
-
-- 60분 스프레드 표준편차는 중앙값 15bp, 상위 10% 25bp다. 요구폭 77bp에 닿으려면 표준편차가 약 51bp여야 하므로 게이트를 통과하는 봉은 전체의 0.07%뿐이다.
-- 비용 0 가정에서 기준선은 21일 194건 +245.6만원(승률 60%, 건당 +1.3만원)이다. **총 우위는 왕복 비용의 약 6%** 다.
-- 11/11 DEMO 실측(17계약, 틱 500원)은 왕복 −72,000원 + 수수료 7,123원으로, "호가폭 교차만" 모형(약 9만원)과 같은 크기다. 슬리피지 0 시나리오가 DEMO 체결에 가깝고, 0.5틱·1틱은 보수 가정이다. 어느 시나리오에서도 결론은 같다.
-- 수익이 특정 하루에 몰렸는지(하루 집중도), 최대낙폭, 강제청산 손익은 [strategy_comparison.csv](results/strategy_comparison.csv)에 전략·분할·시나리오별로 있다. 거래 수가 적어 Sharpe·승률은 성능 증거로 쓰지 않는다.
-
-## 16. LLM 사용에 따른 추가 가치
-
-| 비교 | 결과 | 근거 |
-|---|---|---|
-| 팩터 예측력(IC) | **있음** — 기준선 신호 Test −0.11 대비 LLM 팩터 절댓값 0.13~0.23, Validation에서도 방향 일치 | 10.1절 |
-| 비용 차감 투자 성과 | **확인되지 않음** — LLM 단일·복합 모두 표본 외 거래 0건(비용 게이트) | 10.2절 |
-| 기준선 대체 | 없음(기준선도 실패 → SHADOW) | `selected_strategy.json` |
-| Quant Only vs Quant + LLM VETO (장중 검토) | 차이 없음 — 11/11 진입 구간 9봉을 읽기 전용 재생한 결과 9/9 `FOLLOW_QUANT`, 어느 쪽이든 주문 0건. VETO 분기는 실제 모델로 관측되지 않음 | [reports/llm_shadow_20261111/](reports/llm_shadow_20261111/README.md) |
-| 연구 생산성 | 2라운드 약 36초·약 0.06달러로 서로 다른 기제 14개의 유효 수식. 1라운드 실패(차원 오류)·중복을 2라운드에서 줄임 | `factor_candidates.json`의 `llm_rounds` |
-
-팩터 생성 효과(사전 연구)와 장중 위험 검토 효과(VETO)는 따로 측정했고 섞지 않았다. LLM이 준 것은 "수익"이 아니라 **검증 가능한 가설의 폭과, 그 가설이 왜 비용 앞에서 무너지는지에 대한 설명 가능한 증거**다.
-
-## 17. 실패 사례·한계·개선 방향
+**성과**
+- 검증 오류 5건을 고치고 엔진·백테스트 판정 일치를 실제 원장으로 확인했다.
+- 손실 거래를 걸러 냈다: 삼성전자–미니 표본 외 −858,589원(3건) → 0원(0건).
+- 9쌍에 대해 "왜 안 되는지"를 수치로 분리했다: 비용 초과(삼성전자 계열), 약한 평균회귀(코스닥150), 헤지 불가(NAVER·KB금융·SK하이닉스–미니), 명목 한도(코스피200).
+- 운영: 실행 중 일일 손실 한도, 재시작 뒤 운영자 중지 유지, HALTED 모드.
 
 **실패 사례**
-- 모멘텀 가설(`seed_relmom_10`)은 방향이 반대였다(반전). LLM도 2라운드에서 이를 반영해 반전형으로 고쳤고, 순위가 같은 변형은 중복으로 걸러졌다.
-- IC가 가장 높은 팩터가 호가 왕복 효과였다. IC만으로 팩터를 고르면 체결 불가능한 신호를 고르게 된다.
-- 기준선 평균회귀는 게이트를 통과한 표본 외 3건이 모두 손실이었다(변동성이 큰 구간은 되돌림이 아니라 추세였다).
-- 첫 SHADOW 실행은 지연 틱 1건으로 7분 만에 멈췄고, REST 분봉 초기 공급은 NH 응답 문제로 실패했다.
+- 조건부 기대손익이 양수인 조건을 찾지 못했다. 전략 C·C′·D는 전부 무거래다.
+- OU 최적 수준은 양의 기대이익을 예측했지만 표본 외에서 손실이었다.
+- 기회/비용 비율이 1을 넘는 한미반도체 쌍도 손실이었다. 비율은 필요조건일 뿐이다.
+- 패시브 지정가의 비용 절감은 검증되지 않았다.
+- LLM 팩터는 한 쌍에서만 예측을 개선했고 손익에는 기여하지 못했다.
+
+## 18. 한계 및 향후 연구
 
 **한계**
-- 표본 21거래일. 최근 급등락 구간(코스피200 선물 일 3~5% 변동)에 치우쳐 있다.
-- 과거 호가·체결 자료가 없어 호가폭·슬리피지는 가정이다. 백테스트는 전량 체결을 가정한다.
-- 과거 대부분은 삼성전자 100원 틱 구간이다. 오늘 비용은 bp로 환산해 적용했지만 500원 틱에서의 가격 이산화는 재현하지 못한다.
-- 연구 베타(이전 5세션 5분 수익률)와 실시간 엔진 베타(20일 일별 수익률)가 다르다.
-- 실시간 분봉은 종가·거래량만 있어 OHLC를 쓰는 팩터는 SHADOW 기록에서 종가로 대체된다.
-- 실행기는 NH 응답에서 계약당 평균체결가를 검증하지 못하면 손익을 null로 둔다. 손익은 계좌 예수금 변동으로 확인한다.
-- 운영자 제어는 가상 브로커로만 검증했다. 신규 진입 중지는 감독 프로세스가 재시작 직후 새 실행에 다시 전달하지만, 새 프로세스가 명령 채널을 열기 전 몇 초 동안은 적용되지 않는다.
-- 선정된 LLM 팩터가 없어 "검증된 팩터의 실거래 반영"은 SHADOW 기록까지만 구현했다.
+- 표본 22거래일, 최근 급등락 구간. 표본 외 11일은 유의성을 말하기에 부족하다.
+- 과거 호가 자료가 없다. 호가폭·슬리피지는 가정이며 전량 체결을 가정한다.
+- 연구는 11월물(지수 분기물은 12월물), 주문은 12월물이다. 12월물이 근월물이 된 뒤의 미시구조는 다를 수 있다.
+- 체결 연구는 하루치 DEMO 틱이며 실제 지정가 체결을 관측하지 못했다.
+- 신규 후보 상품의 웹소켓 구독·주문 접수는 검증하지 않았다.
+- 실행기는 평균체결가를 검증하지 못하면 손익을 null로 둔다(계좌 조회로 확인).
+- 엔진 변경(시간 창 기준선)은 SHADOW에서만 가동했다.
 
-**개선 방향**
-1. 삼성전자 레그를 지정가(수동 호가)로 바꿔 틱 비용을 지불하지 않는 체결 모형 — 부분체결·미체결 위험과 함께 검증.
-2. 비용이 낮은 SK하이닉스–미니코스피200(왕복 약 20bp)을 한도 변경 승인 후 재검토. 다만 기준선은 이 쌍에서도 표본 외 손실이었다.
-3. 5분·15분 봉과 더 긴 보유로 신호 크기를 비용 위로 올리는 방향의 LLM 탐색.
-4. 표본 60거래일 이상 확보 후 Block Bootstrap으로 유의성 재평가.
-5. 실시간 호가를 계속 저장해 비용 가정을 실측으로 교체.
+**향후 연구**
+1. 실시간 호가·체결을 계속 저장해 지정가 체결확률을 여러 날에 걸쳐 추정하고, 엄격 기준에서 절감이 확인되면 삼성전자 레그의 지정가 실행을 DEMO로 검증.
+2. 코스닥150–미니: 헤지 입도 문제(미니 1계약)를 풀 수 있는 한도 설정을 사용자 승인 하에 재검토. 평균회귀가 약하므로 모멘텀·체제 전환 가설 위주.
+3. 5분·15분 봉으로 신호 크기를 비용 위로 올리는 방향.
+4. 60거래일 이상 표본으로 조건부 기대손익 모형 재추정.
 
 ---
 
-## 폴더 구성
+## 결과 파일
 
-```text
-week04/
-├── README.md                     이 문서
-├── run_strategy.py               BACKTEST / SHADOW / DEMO 진입점
-├── supervisor.py                 재시작 감독(재시작 조건·일일 손실 한도·분봉 이어받기)
-├── reporting.py                  실행 근거 → results/ 정리
-├── config/domestic_demo.yaml     모드·월물·위험 한도·승인 기록
-├── research/                     factor_dsl · factor_generator · factor_validator · factor_selector
-│                                 backtest · data · pipeline · instruments · collect_bars
-├── dashboard/                    state · console · server · control · page.html
-├── Opportunity Engine/           기존 엔진(시세·후보·LLM 검토·주문·체결·복구) + operator_control
-├── data/research/minute_bars/    NH 1분봉 원본(6종목 × 22거래일)
-├── results/                      instrument_selection · factor_candidates · factor_validation
-│                                 strategy_comparison · selected_strategy · signals · factor_signals
-│                                 orders · fills · trades · account_snapshots · pnl_summary
-│                                 execution_report · research_<pair>/ · tests/
-├── screenshots/                  실제 대시보드 화면
-└── tests/                        연구·감독·대시보드·모드 테스트
-```
+모두 [results/cost_aware/](results/cost_aware/)에 있으며 `run_id`·코드 커밋·자료 범위·비용 가정은 [run_metadata.json](results/cost_aware/run_metadata.json)에 있다. 오전 결과(`results/*.json|csv`, `results/research_*/`)는 그대로 두었다.
 
-실행 폴더(`Opportunity Engine/results/…`)의 원시 웹소켓·원장은 Git에 넣지 않는다. 결과 파일의 주문번호는 해시로 가리고 계좌번호·인증값은 기록하지 않는다.
+| 파일 | 내용 |
+|---|---|
+| candidate_pairs.csv · instrument_feasibility.csv · futures_board.csv | 후보 쌍, 상품별 실행 가능성, 시세판 스캔 |
+| market_data_quality.csv · contract_map.csv | 종목·세션별 누락 분·공백, 연구 월물과 주문 월물 |
+| spread_model_comparison.csv · mean_reversion_diagnostics.csv | 베타 추정기 비교·OU 수준, 평균회귀 진단 |
+| conditional_expectancy.csv | |Z| 구간별 승률·이익·손실·비용·기대값·하한 |
+| execution_cost_comparison.csv · execution_study.md | 시장가·지정가 비교 |
+| factor_candidates.json · factor_validation.csv · llm_proposals_cost_aware_20261112.json | LLM 팩터 |
+| strategy_comparison.csv · walk_forward_results.csv · sensitivity_analysis.csv · backtest_trades.csv | 전략 비교 |
+| selected_pair_strategy.json | 게이트 평가와 판정 |
+| engine_parity.json | 엔진·백테스트 일치 |
+| demo_orders.csv · demo_fills.csv · demo_trades.csv · account_reconciliation.json | DEMO 원장(주문 경로 검증) |
+| final_report.md · tests/ | 최종 보고, 테스트 로그(1,099건 통과) |
