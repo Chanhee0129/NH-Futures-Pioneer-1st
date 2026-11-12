@@ -100,7 +100,6 @@ export function AppHeader() {
         <div className="flex items-center gap-2 text-[12px]">
           <span className="rounded-full bg-white/12 px-2.5 py-[3px] text-white/90">Historical Replay</span>
           <span className="rounded-full bg-white/12 px-2.5 py-[3px] text-white/90">Shadow Mode</span>
-          <span className="mono text-white/70">2026.11.03 — 2026.11.04</span>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <span className="mono rounded-md border border-white/15 px-2.5 py-[5px] text-[12px] text-white/85" title={`digest ${shortHash(llm.model_digest, 16)}… · Ollama ${llm.runtime_version} · temperature ${String(llm.options?.temperature)} · seed ${String(llm.options?.seed)} · ${llm.prompt_version}`}>
