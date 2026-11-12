@@ -130,6 +130,45 @@ def merge_live_bars(observations, merged):
         return 0
 
 
+def operator_halt_active(run_dir, summary=None):
+    """True when the operator had halted new entries in that run and had not resumed them.
+
+    The engine's own summary wins; without one (killed process) the last halt/resume/flatten
+    request in the command file decides, so an unanswered halt request still counts.
+    """
+    state = ((summary or {}).get("execution") or {}).get("entries_halted")
+    if isinstance(state, bool):
+        return state
+    halted = False
+    try:
+        with (Path(run_dir) / "control_commands.jsonl").open(encoding="utf-8") as stream:
+            for line in stream:
+                try:
+                    name = json.loads(line).get("command")
+                except (ValueError, AttributeError):
+                    continue
+                if name in ("halt_entries", "flatten"):
+                    halted = True
+                elif name == "resume_entries":
+                    halted = False
+    except OSError:
+        return False
+    return halted
+
+
+def reissue_halt(run_dir, process, *, timeout=180.0, poll=1.0, sleep=time.sleep, monotonic=time.monotonic):
+    """Write halt_entries into the new run as soon as its command channel is open."""
+    from week04.dashboard.control import ControlError, submit_command
+    deadline = monotonic() + timeout
+    while monotonic() < deadline and process.poll() is None:
+        try:
+            submit_command(run_dir, "halt_entries", source="supervisor")
+            return True
+        except ControlError:
+            sleep(poll)
+    return False
+
+
 def command(args, output, duration, reference=None):
     values = [sys.executable, "-X", "utf8", str(ENGINE / "run.py"), "run",
               "--mode", "demo" if args.mode == "DEMO" else "paper",
@@ -174,7 +213,7 @@ def main(argv=None):
             stream.write(json.dumps(event, ensure_ascii=False) + "\n")
         print(json.dumps(event, ensure_ascii=False), flush=True)
 
-    restarts, recent_failures = 0, []
+    restarts, recent_failures, carry_halt = 0, [], False
     merged = results / f"{args.prefix}_live_bars.jsonl"
     for earlier in args.history_reference or []:
         merge_live_bars(earlier, merged)
@@ -190,14 +229,23 @@ def main(argv=None):
             restarts += 1
             continue
         log(event="run_started", output=output.name, attempt=restarts + 1,
-            orders_enabled=args.mode == "DEMO", history_reference=bool(reference))
+            orders_enabled=args.mode == "DEMO", history_reference=bool(reference),
+            operator_halt_carried=carry_halt)
         with (results / f"{output.name}.log").open("w", encoding="utf-8") as out:
-            code = subprocess.call(command(args, output, (end - now).total_seconds(), reference),
-                                   stdout=out, stderr=subprocess.STDOUT, cwd=str(WEEK04.parent))
+            process = subprocess.Popen(command(args, output, (end - now).total_seconds(), reference),
+                                       stdout=out, stderr=subprocess.STDOUT, cwd=str(WEEK04.parent))
+            if carry_halt:
+                # An operator's halt must survive a restart: re-issue it as soon as the new
+                # process listens. Until it is acknowledged the engine may still admit entries,
+                # so a failure to deliver it is logged loudly.
+                log(event="operator_halt_reissued", output=output.name,
+                    delivered=reissue_halt(output, process))
+            code = process.wait()
         try:
             summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             summary = None
+        carry_halt = operator_halt_active(output, summary)
         merge_live_bars(output / "observations.jsonl", merged)
         if usable_reference(merged):
             reference = merged

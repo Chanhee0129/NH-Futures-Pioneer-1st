@@ -98,6 +98,53 @@ def test_merge_live_bars_keeps_one_line_per_bar_and_skips_truncated_tail(tmp_pat
     assert supervisor.usable_reference(merged) is True
 
 
+def test_operator_halt_is_read_from_summary_or_command_file(tmp_path):
+    assert supervisor.operator_halt_active(tmp_path, {"execution": {"entries_halted": True}}) is True
+    assert supervisor.operator_halt_active(tmp_path, {"execution": {"entries_halted": False}}) is False
+    assert supervisor.operator_halt_active(tmp_path, None) is False            # no command file
+    commands = tmp_path / "control_commands.jsonl"
+    commands.write_text('{"command":"halt_entries","id":"a"}' + chr(10), encoding="utf-8")
+    assert supervisor.operator_halt_active(tmp_path, None) is True
+    commands.write_text('{"command":"halt_entries"}' + chr(10) + 'garbage' + chr(10)
+                        + '{"command":"resume_entries"}' + chr(10), encoding="utf-8")
+    assert supervisor.operator_halt_active(tmp_path, None) is False
+    commands.write_text('{"command":"resume_entries"}' + chr(10) + '{"command":"flatten"}' + chr(10),
+                        encoding="utf-8")
+    assert supervisor.operator_halt_active(tmp_path, None) is True
+    # the engine's own state wins over an unanswered request
+    assert supervisor.operator_halt_active(tmp_path, {"execution": {"entries_halted": False}}) is False
+
+
+def test_halt_is_reissued_once_the_new_run_listens(tmp_path):
+    class Process:
+        def poll(self):
+            return None
+
+    run = tmp_path / "run"
+    run.mkdir()
+    events = run / "events.jsonl"
+    ticks = []
+
+    def sleep(_seconds):
+        ticks.append(1)
+        if len(ticks) == 2:      # the engine opens its command channel a moment later
+            events.write_text('{"status":"operator_control_ready"}' + chr(10), encoding="utf-8")
+
+    assert supervisor.reissue_halt(run, Process(), sleep=sleep) is True
+    rows = [json.loads(line) for line in (run / "control_commands.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [row["command"] for row in rows] == ["halt_entries"] and len(ticks) == 2
+    assert supervisor.operator_halt_active(run, None) is True
+
+
+def test_halt_reissue_gives_up_when_the_process_exits(tmp_path):
+    class Dead:
+        def poll(self):
+            return 1
+
+    assert supervisor.reissue_halt(tmp_path, Dead(), sleep=lambda _s: None) is False
+    assert not (tmp_path / "control_commands.jsonl").exists()
+
+
 def test_usable_reference_needs_three_bars(tmp_path):
     path = tmp_path / "observations.jsonl"
     line = '{"naver":{"bar_end":"2026-11-12T09:0%d:00+09:00"}}\n'

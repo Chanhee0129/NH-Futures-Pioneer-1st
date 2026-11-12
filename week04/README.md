@@ -342,7 +342,7 @@ python -X utf8 -m week04.reporting --date 2026-11-12 --runs "shadow_quant_202611
 | 주문 응답 타임아웃·중복 주문 방지 | `::test_unknown_send_is_never_retried`, `::test_ack_without_order_id_blocks_all_further_sends`, `::test_account_lock_blocks_second_executor` |
 | 정정·취소 실패 | `::test_cancel_ack_without_original_terminal_status_does_not_close` |
 | 연결 끊김·재연결 | `test_nh_websocket.py`(29건), `test_streaming.py`(28건), `test_supervisor.py::test_stream_halt_is_restarted` |
-| 프로그램 재시작 | `test_execution.py::test_restart_incomplete_journal_requires_recovery`, `test_bootstrap.py::LiveResumeTests`(5건), `test_supervisor.py`(11건) |
+| 프로그램 재시작 | `test_execution.py::test_restart_incomplete_journal_requires_recovery`, `test_bootstrap.py::LiveResumeTests`(5건), `test_supervisor.py`(14건) |
 | 외부에서 포지션 변경 | `::test_account_interference_never_liquidates_unowned_position`, `::test_existing_position_and_margin_shortfall_block_without_order` |
 | 청산 후 잔고 불일치 | `::test_flat_cannot_be_claimed_with_unsettled_order` |
 | 운영자 제어·대시보드 | `test_operator_control.py`(16건), `test_dashboard.py`(23건) |
@@ -438,7 +438,7 @@ python -X utf8 -m week04.reporting --date 2026-11-12 --runs "shadow_quant_202611
 - 연구 베타(이전 5세션 5분 수익률)와 실시간 엔진 베타(20일 일별 수익률)가 다르다.
 - 실시간 분봉은 종가·거래량만 있어 OHLC를 쓰는 팩터는 SHADOW 기록에서 종가로 대체된다.
 - 실행기는 NH 응답에서 계약당 평균체결가를 검증하지 못하면 손익을 null로 둔다. 손익은 계좌 예수금 변동으로 확인한다.
-- 운영자 제어는 가상 브로커로만 검증했다. 신규 진입 중지 상태는 재시작 시 유지되지 않는다.
+- 운영자 제어는 가상 브로커로만 검증했다. 신규 진입 중지는 감독 프로세스가 재시작 직후 새 실행에 다시 전달하지만, 새 프로세스가 명령 채널을 열기 전 몇 초 동안은 적용되지 않는다.
 - 선정된 LLM 팩터가 없어 "검증된 팩터의 실거래 반영"은 SHADOW 기록까지만 구현했다.
 
 **개선 방향**
