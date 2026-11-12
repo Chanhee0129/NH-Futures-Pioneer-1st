@@ -1,0 +1,70 @@
+{
+  "account_equity_usd": 100000.0,
+  "usdkrw": 1336.7,
+  "margins_usd": {
+    "MGC": 2209.0,
+    "MCL": 926.0
+  },
+  "notional_cap_krw": 100000000,
+  "strategy_loss_limit_usd": 150,
+  "max_contracts_config": 1,
+  "reference_prices": {
+    "MGC": 3984.2,
+    "MCL": 85.17
+  },
+  "max_risk_ticks_in_oos": {
+    "MGC": 40,
+    "MCL": 32
+  },
+  "edge_scores": {
+    "MGC": -16.484,
+    "MCL": -15.505
+  },
+  "instruments": {
+    "MGC": {
+      "symbol": "MGCZ26",
+      "tick": 0.1,
+      "tick_value": 1.0,
+      "multiplier": 10.0
+    },
+    "MCL": {
+      "symbol": "MCLF27",
+      "tick": 0.01,
+      "tick_value": 1.0,
+      "multiplier": 100.0
+    }
+  },
+  "costs": {
+    "fee_per_side_usd": 2.0,
+    "slippage_ticks": 1,
+    "spread_ticks": {
+      "MGC": 3,
+      "MCL": 2
+    },
+    "note": "fee is the public NH online E-micro tariff, re-verified by preflight; spread_ticks are the 2026-11-12 15:05 KST observed top-of-book spreads used only by the backtest fill model"
+  },
+  "quantities": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "monte_carlo_seeds": 300,
+  "data_basis": {
+    "measured": [
+      "tick, multiplier (NH master)",
+      "margin per contract (NH published table)",
+      "usdkrw (NH deposit ref_exrt)",
+      "fees 2 USD per side (deposit delta, MGC and MCL)",
+      "notional cap and loss limit (config/default.json)",
+      "2026-11-12 fills (masked DEMO ledger)",
+      "1-minute OHLCV bars (NH chart-minute)"
+    ],
+    "estimated": [
+      "book depth and quote-size pass rates (one 303 s FB capture)",
+      "slippage for more than 1 contract (depth walk)",
+      "intrabar order of stop and target (stop first)",
+      "spread per root (fixed from the 2026-11-12 observation)"
+    ]
+  }
+}

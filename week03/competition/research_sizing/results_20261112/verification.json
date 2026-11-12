@@ -1,0 +1,57 @@
+{
+  "MGC:H1": {
+    "committed_trades": 38,
+    "committed_net_usd": -200.0,
+    "recomputed_equals_committed": true,
+    "sizing_engine_equals_committed": true,
+    "sizing_engine_net_usd": -200.0,
+    "oos_days": 14
+  },
+  "MCL:H1": {
+    "committed_trades": 30,
+    "committed_net_usd": -209.0,
+    "recomputed_equals_committed": true,
+    "sizing_engine_equals_committed": true,
+    "sizing_engine_net_usd": -209.0,
+    "oos_days": 9
+  },
+  "rehearsal_20261112": {
+    "reproduced_net_usd_from_fills": 197.0,
+    "expected_net_usd": 197.0,
+    "match": true,
+    "bar_replay": {
+      "MGC": {
+        "signals_from_1542": 10,
+        "revised_bars_between_files": 0,
+        "params": {
+          "h": {
+            "rsi_max": 68,
+            "vol_min": 0.5,
+            "gap_min": 0.3
+          },
+          "exit": {
+            "stop_atr": 2.5,
+            "target_r": 1.5
+          },
+          "in_sample_score": -7.575
+        }
+      },
+      "MCL": {
+        "signals_from_1542": 3,
+        "revised_bars_between_files": 0,
+        "params": {
+          "h": {
+            "rsi_max": 75,
+            "vol_min": 0.7,
+            "gap_min": 0.3
+          },
+          "exit": {
+            "stop_atr": 1.5,
+            "target_r": 1.5
+          },
+          "in_sample_score": -8.778
+        }
+      }
+    }
+  }
+}
