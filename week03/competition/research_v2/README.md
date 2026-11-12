@@ -168,8 +168,10 @@ OFI는 같은 구간의 가격 변화와 강하게 같이 움직이지만(알려
 
 ## 8. Polymarket 확률 기록 (2026-11-12 17:05 KST 시작)
 
-`clob.polymarket.com`(가격 이력)과 `data-api.polymarket.com`은 이 네트워크에서 HTTP 451(지역 차단, Cloudflare 1026)이라 선행성 검정용 이력을 받을 수 없다.
-우회하지 않고, 정상 응답하는 `gamma-api.polymarket.com`에서 현재 확률을 1분마다 직접 기록한다(`research/gamma_collector.py`).
+`clob.polymarket.com`(가격 이력)과 `data-api.polymarket.com`은 이 네트워크에서 HTTP 451(`error code: 1026`)이라 선행성 검정용 이력을 받을 수 없다.
+진단 결과 Cloudflare는 이 접속을 한국(KR)으로 판정하고, 공식 문서상 한국은 API 제한이 없는데도 Cloudflare를 거치는 Polymarket 호스트 전부가 451이다
+(공식 국가 확인 엔드포인트 포함). 원인이 한국 전체 규칙인지 이 IP 대역 규칙인지는 아직 가리지 못했다. 상세: `results/20261112/polymarket_access_diagnosis.md`.
+우회하지 않고, AWS CloudFront를 거쳐 정상 응답하는 `gamma-api.polymarket.com`에서 현재 확률을 1분마다 직접 기록한다(`research/gamma_collector.py`).
 
 - 대상: `polymarket.match_topics`로 고른 13개 시장(금: 연준 12월 금리·추가 인상, 이란·대만 지정학 / 원유: 이란 봉쇄·호르무즈·휴전·원유 신고가). 6시간마다 재선정하며 추가만 하고 빼지 않는다.
 - 기록: 매 분 정각 + 2초에 요청 1회. 요청·수신 시각, 결과 확률, 최우선 매수·매도 호가, 최근 체결가, 스프레드, 24시간 거래량, 유동성, Gamma `updatedAt`. 실패는 오류 줄로만 남기고 값을 채우지 않는다.
