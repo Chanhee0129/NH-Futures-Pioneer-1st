@@ -29,7 +29,7 @@ class Policy:
 
     def __init__(self, name, quantity, *, loss_limit_usd, intratrade_limit=False, max_gross_krw=None, max_contracts=None,
                  margin_check=False, slip=None, quote_pass=None, seed=0, risk_per_trade_usd=None, stop_extra_ticks=0,
-                 max_planned_loss_usd=None, partial=None, adaptive_cap=5):
+                 max_planned_loss_usd=None, partial=None, adaptive_cap=5, fill_fn=None):
         self.name, self.quantity = name, quantity                    # quantity: int, or 'ADAPTIVE'
         self.loss_limit_usd = float(loss_limit_usd)
         self.intratrade_limit = intratrade_limit                      # machine.manage: realized + unrealized <= -limit closes the trade
@@ -39,6 +39,9 @@ class Policy:
         self.max_planned_loss_usd = max_planned_loss_usd                # risk-based position limit: q * (stop + costs) per trade
         self.partial = partial                                        # (probability, fraction): entry fills only part of the order
         self.adaptive_cap = adaptive_cap
+        # fill_fn(root, side, quantity, signal_id, seed) -> (filled, extra_ticks, children[(bar_offset, qty, extra_ticks)]):
+        # an execution model for large orders (partial fills, several book levels, child orders over later bars)
+        self.fill_fn = fill_fn
 
     @classmethod
     def baseline(cls, config):
@@ -138,8 +141,15 @@ def replay_day(day_signals, config, policy, account):
         side = 'BUY' if sign == 1 else 'SELL'
         half = fill.spread / 2 * tick
         base = nxt['open'] + (nxt['close'] - nxt['open']) * fill.delay / 60
-        cuts = []
-        if policy.quantity == 'ADAPTIVE':
+        cuts, decision = [], None
+        if callable(policy.quantity):                               # a sizing policy decides per signal
+            quantity, decision = policy.quantity({'item': item, 'signal': s, 'inst': inst, 'fill': fill, 'account': account,
+                                                  'price': base + sign * half, 'net_day': net_day, 'losses': losses,
+                                                  'trades_today': len(trades), 'policy': policy})
+            if quantity < 1:
+                blocked.append({**note, 'reason': decision.get('block', 'SIZE_ZERO'), 'decision': decision})
+                continue
+        elif policy.quantity == 'ADAPTIVE':
             quantity, cuts = adaptive_quantity(policy, s, inst, fill, account, base + sign * half, net_day, cap=policy.adaptive_cap)
             if quantity < 1:
                 blocked.append({**note, 'reason': 'RISK_BUDGET_TOO_SMALL', 'cuts': cuts})
@@ -172,6 +182,18 @@ def replay_day(day_signals, config, policy, account):
             blocked.append({**note, 'reason': 'MARGIN_INSUFFICIENT', 'quantity': quantity})
             continue
         quantity = policy.filled(quantity, s['signal_id'])            # checks above used the ordered quantity
+        children = None
+        if policy.fill_fn is not None:
+            quantity, extra, children = policy.fill_fn(s['root'], side, ordered, s['signal_id'], policy.seed)
+            if quantity < 1:
+                blocked.append({**note, 'reason': 'NOT_FILLED', 'quantity': ordered})
+                continue
+            slip_ticks = fill.slip + extra
+            slip = slip_ticks * tick
+            entry = base + sign * (half + slip)
+            if children and any(off for off, _, _ in children):     # child orders on later bars: volume-weighted entry
+                legs = [(rows[min(i + 1 + off, len(rows) - 1)]['open'] + sign * (half + (fill.slip + x) * tick), qty) for off, qty, x in children]
+                entry = sum(px * qty for px, qty in legs) / sum(qty for _, qty in legs)
         margin = account.margins[s['root']] * quantity
         assert nxt['start'] >= s['bar_end'], 'lookahead: entry bar starts before the signal bar closed'
         # Stop and target sit where the 1-contract run puts them (from the entry at the config slippage). Extra
@@ -229,7 +251,8 @@ def replay_day(day_signals, config, policy, account):
                        'notional_krw': round(notional), 'margin_usd': margin,
                        'planned_loss_usd': round(quantity * (risk_usd + cost_usd), 2),
                        'budget_before_usd': round(policy.loss_limit_usd + net_day, 2), 'size_cuts': cuts,
-                       'ordered_quantity': ordered, 'realized_before_usd': round(net_day, 4)})
+                       'ordered_quantity': ordered, 'realized_before_usd': round(net_day, 4),
+                       'decision': decision, 'children': children})
         net_day += net
         losses = losses + 1 if net < 0 else 0
         free_at = exit_time + timedelta(seconds=r['cooldown_seconds'])

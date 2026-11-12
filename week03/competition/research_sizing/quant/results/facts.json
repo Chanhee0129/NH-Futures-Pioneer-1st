@@ -1,0 +1,52 @@
+{
+  "equity": 100132.25,
+  "usdkrw": 1336.7,
+  "margins": {
+    "MGC": 2209.0,
+    "MCL": 926.0
+  },
+  "maintenance": {
+    "MGC": 2008.0,
+    "MCL": 842.0
+  },
+  "orderable": {
+    "MGC": 45,
+    "MCL": 107
+  },
+  "symbols": {
+    "MGC": "MGCZ26",
+    "MCL": "MCLF27"
+  },
+  "ticks": {
+    "MGCZ26": 0.1,
+    "MCLF27": 0.01
+  },
+  "snapshot_at_kst": "2026-11-12T23:25:56.026020+09:00",
+  "sources": {
+    "AFTERNOON": "clock_20261112_mgcmcl/capture.jsonl",
+    "MORNING": "clock_20261112_a/capture.jsonl",
+    "NIGHT": "clock_20261113_night/capture.jsonl"
+  },
+  "budgets": [
+    150,
+    300,
+    500,
+    750,
+    1000,
+    1500,
+    2000
+  ],
+  "fixed": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    15,
+    20
+  ],
+  "realistic_execution": "LIMIT_1TICK_PARTIAL_CANCEL",
+  "bootstrap": 2000,
+  "permutations": 2000,
+  "audit_overall": "PASS"
+}
