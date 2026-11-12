@@ -3,6 +3,11 @@
 #   .\week03\competition\scripts\competition_day.ps1                 # prepare everything, then OBSERVE (no orders)
 #   .\week03\competition\scripts\competition_day.ps1 -Orders         # ... then run with NH DEMO orders
 #   .\week03\competition\scripts\competition_day.ps1 -Orders -SkipPrep -Label 20261113   # reuse today's prepared files
+#   .\week03\competition\scripts\competition_day.ps1 -Orders -H3  # separate executor: H1 + Polymarket H3 (event/runner.py)
+#   ... -Python D:\path\to\week04\.venv\Scripts\python.exe     # when this checkout has no venv of its own
+#
+# -H3 needs the Gamma recorder (research/gamma_collector.py) running; the script stops if its last
+# poll is older than 3 minutes. H3's edge is UNVERIFIED; only one order owner may run at a time.
 #
 # Start it by 14:20 KST: discovery, the 300 s bar-clock capture, history download, preflight and
 # research take about ten minutes. The live loop then warms up and trades only 15:00-17:50 KST,
@@ -12,11 +17,13 @@ param(
     [switch]$SkipPrep,
     [string]$Label = (Get-Date -Format yyyyMMdd),
     [ValidateSet('VERIFIED_ONLY', 'EXPERIMENTAL_DEMO')][string]$EdgeMode = 'EXPERIMENTAL_DEMO',
-    [string]$LlmEnv = 'week04/.env'
+    [string]$LlmEnv = 'week04/.env',
+    [switch]$H3,
+    [string]$Python = 'week04/.venv/Scripts/python.exe'
 )
 $ErrorActionPreference = 'Stop'
 $env:NH_ENV = 'DEMO'
-$py = 'week04/.venv/Scripts/python.exe'
+$py = $Python
 $d = 'week04/data/overseas_validation'
 $discovery = "$d/discovery_${Label}_mgcmcl"
 $clock = "$d/clock_${Label}_mgcmcl"
@@ -38,10 +45,17 @@ if (-not $SkipPrep) {
 }
 Step 'preflight (signed readiness, zero orders)' { & $py -X utf8 -m week03.competition preflight --clock "$clock/clock.json" }
 
-$live = @('-X', 'utf8', '-u', '-m', 'week03.competition', 'demo', '--edge-mode', $EdgeMode, '--history', $history)
+if ($H3) {
+    Step 'Gamma recorder alive' { & $py -X utf8 -m week03.competition.research.gamma_collector status }
+    $status = & $py -X utf8 -c "import json,datetime,sys;from week03.competition.research.gamma_collector import default_out;p=default_out()/'status.json';d=json.loads(p.read_text());age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d['last_ok'])).total_seconds();print(int(age))"
+    if ([int]$status -gt 180) { throw "Gamma recorder last poll is $status s old: restart it with research.gamma_collector run before using -H3" }
+    $live = @('-X', 'utf8', '-u', '-m', 'week03.competition.event.runner', '--edge-mode', $EdgeMode, '--hypotheses', 'H1,H3', '--history', $history)
+} else {
+    $live = @('-X', 'utf8', '-u', '-m', 'week03.competition', 'demo', '--edge-mode', $EdgeMode, '--history', $history)
+}
 if (Test-Path $LlmEnv) { $live += @('--llm-env', $LlmEnv) }
 if ($Orders) { $live += '--demo-orders' }
-Write-Host "== live loop: $(if ($Orders) { 'NH DEMO ORDERS, 1 contract' } else { 'OBSERVE, no orders' }), edge mode $EdgeMode"
+Write-Host "== live loop ($(if ($H3) { 'H1 + H3 executor' } else { 'H1 runner' })): $(if ($Orders) { 'NH DEMO ORDERS, 1 contract' } else { 'OBSERVE, no orders' }), edge mode $EdgeMode"
 & $py @live
 $code = $LASTEXITCODE
 Write-Host "== live loop exit code $code (0 completed, 2 blocked/error, 3 RECOVERY_REQUIRED)"
