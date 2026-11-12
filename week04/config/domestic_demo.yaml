@@ -41,7 +41,14 @@ llm:
   intraday_reviewer: shadow             # off | shadow | gate. 검증 전에는 shadow 기록만
 
 demo:                        # 사용자 승인 기록. 승인 없이는 DEMO 모드를 시작하지 않는다
-  orders_approved: false
+  orders_approved: false     # 전략 DEMO 주문: 미승인(선정 결과 SHADOW)
   approved_by: null
   approved_at: null
   approved_scope: null
+  order_path_verification:   # 전략과 분리된 주문 경로 검증(smoke-demo). 전략 주문 승인이 아니다
+    approved: true
+    approved_by: user (chat)
+    approved_at: "2026-11-12T09:54:00+09:00"
+    approved_scope: >-
+      1회 한정. 삼성전자 A116C000 약 17계약 매도 + 미니코스피200 A056C000 1계약 매수(시장가),
+      체결 확인 후 즉시 반대매매. 총 4건, 최대 4분, 예상 손실 약 8~10만원(모의자금).

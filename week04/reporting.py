@@ -172,45 +172,95 @@ def factor_signals(bars, candidates, pair_key):
 
 # ---------------------------------------------------------------- DEMO ledger
 
-def ledger_tables(ledger, day):
+def account_history(day, directory=None):
+    """Latest read-only account snapshot of the day (week04/account_snapshot.py output).
+
+    Returns ({order_id_masked: order row}, snapshot) - the account's own record of fills.
+    """
+    directory = Path(directory or RESULTS / "account")
+    files = sorted(directory.glob(f"account_{day.replace('-', '')}_*.json"))
+    if not files:
+        return {}, None
+    latest = _json(files[-1]) or {}
+    return {row.get("order_id_masked"): row for row in latest.get("order_history", [])}, latest
+
+
+def _float(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def ledger_tables(ledger, day, *, history=None, multipliers=None, fee_rates=None):
+    """orders / fills / trades from the DEMO executor ledger, enriched with the account's
+    order history when a snapshot exists. Paper (simulated) runs never reach this ledger."""
+    history, multipliers, fee_rates = history or {}, multipliers or {}, fee_rates or {}
     events = [row for row in read_jsonl(ledger) if str(row.get("at", "")).startswith(day)
               and row.get("execution_mode") == "domestic_demo"]
-    orders, fills, trades, final = [], [], [], {}
+    orders, fills, trades, final, pending_intent = [], [], [], {}, {}
     for row in events:
         trade_id = row.get("candidate_id")
-        if row.get("event") in {"order_intent", "order_acknowledged", "order_rejected", "order_timeout",
-                                "cancel_sent", "cancel_acknowledged"}:
-            order = row.get("order") or {}
-            orders.append([row.get("at"), trade_id, row.get("event"), order.get("symbol") or row.get("symbol"),
-                           order.get("side") or row.get("side"), order.get("quantity") or row.get("quantity"),
-                           order.get("scope") or row.get("scope"), mask_id(order.get("id") or row.get("order_id")),
-                           row.get("client_order_key") or order.get("client_key"), row.get("reason")])
+        kind = row.get("event")
+        if kind == "order_intent":
+            pending_intent[trade_id] = row.get("intent") or {}
+            intent = pending_intent[trade_id]
+            orders.append([row.get("at"), trade_id, kind, intent.get("symbol"), intent.get("side"),
+                           intent.get("quantity"), intent.get("scope"), None, row.get("phase"), None])
+        elif kind in {"order_acknowledged", "order_rejected", "order_unknown", "cancel_requested",
+                      "cancel_acknowledged"}:
+            intent = pending_intent.get(trade_id, {})
+            orders.append([row.get("at"), trade_id, kind, intent.get("symbol"), intent.get("side"),
+                           intent.get("quantity"), intent.get("scope"), mask_id(row.get("order_id")),
+                           row.get("phase"), row.get("reason") if kind != "order_acknowledged" else None])
         if trade_id and row.get("orders"):
             final[trade_id] = row
     for trade_id, row in final.items():
+        gross, fees, priced, first_fill, last_fill = 0.0, 0.0, True, None, None
         for order in row["orders"]:
-            fills.append([row.get("at"), trade_id, mask_id(order.get("id")), order.get("symbol"), order.get("side"),
-                          order.get("scope"), order.get("quantity"), order.get("filled"), order.get("remaining"),
-                          order.get("cancelled"), order.get("observed"), order.get("verified_price")])
-        legs = {(o.get("scope"), o.get("symbol")): o for o in row["orders"]}
-        trades.append([trade_id, row.get("strategy_id", "baseline_zscore"), row.get("at"), row.get("phase"),
-                       row.get("reason"), row.get("flat_verified"), row.get("recovery_required"),
-                       row.get("orders_sent"), row.get("fills_observed"),
-                       ";".join(f"{scope}:{symbol}:{o.get('side')}:{o.get('filled')}/{o.get('quantity')}"
-                                for (scope, symbol), o in legs.items()),
+            masked = mask_id(order.get("id"))
+            account = history.get(masked, {})
+            price = _float(account.get("fill_price")) or _float(order.get("verified_price"))
+            filled = order.get("filled") or 0
+            fills.append([account.get("exchange_filled_time"), trade_id, masked, order.get("symbol"),
+                          order.get("side"), order.get("scope"), order.get("quantity"), filled,
+                          order.get("remaining"), order.get("cancelled"), order.get("observed"), price,
+                          account.get("price_source"), "account_order_history" if account else "executor_ledger"])
+            multiplier = multipliers.get(order.get("symbol"))
+            if price is None or multiplier is None:
+                priced = False
+                continue
+            notional = filled * multiplier * price
+            gross += notional if order.get("side") == "SELL" else -notional
+            fees += notional * fee_rates.get(order.get("symbol"), 0.0)
+            stamp = account.get("exchange_filled_time")
+            if stamp:
+                first_fill = min(first_fill or stamp, stamp)
+                last_fill = max(last_fill or stamp, stamp)
+        legs = [f"{o.get('scope')}:{o.get('symbol')}:{o.get('side')}:{o.get('filled')}/{o.get('quantity')}"
+                for o in row["orders"]]
+        trades.append([trade_id, "order_path_smoke" if str(trade_id).startswith("smoke-") else "baseline_zscore",
+                       None if str(trade_id).startswith("smoke-") else "baseline_zscore/dsl1.0",
+                       row.get("at"), first_fill, last_fill, row.get("phase"), row.get("reason"),
+                       row.get("flat_verified"), row.get("recovery_required"), row.get("orders_sent"),
+                       row.get("fills_observed"), ";".join(legs),
                        ";".join(str(mask_id(o.get("id"))) for o in row["orders"]),
-                       row.get("gross_pnl_krw"), row.get("fees_krw"), row.get("net_pnl_krw"),
-                       row.get("fees_estimated"), row.get("pnl_price_verified")])
+                       round(gross, 2) if priced else None, round(fees, 2) if priced else None,
+                       round(gross - fees, 2) if priced else None,
+                       "account_fill_prices_x_estimated_fee_rate" if priced else "unavailable",
+                       row.get("net_pnl_krw")])
     return events, orders, fills, trades
 
 
 ORDER_HEADER = ["at", "trade_id", "event", "symbol", "side", "quantity", "scope", "order_id_masked",
-                "client_order_key", "reason"]
-FILL_HEADER = ["as_of", "trade_id", "order_id_masked", "symbol", "side", "scope", "ordered_quantity",
-               "filled_quantity", "remaining", "cancelled", "observed_in_account", "verified_fill_price"]
-TRADE_HEADER = ["trade_id", "strategy_id", "last_event_at", "phase", "exit_reason", "flat_verified",
-                "recovery_required", "orders_sent", "fills_observed", "legs", "order_ids_masked",
-                "gross_pnl_krw", "fees_krw", "net_pnl_krw", "fees_estimated", "pnl_price_verified"]
+                "executor_phase", "reason"]
+FILL_HEADER = ["exchange_filled_time", "trade_id", "order_id_masked", "symbol", "side", "scope", "ordered_quantity",
+               "filled_quantity", "remaining", "cancelled", "observed_in_account", "fill_price", "price_source",
+               "source"]
+TRADE_HEADER = ["trade_id", "strategy_id", "factor_version", "last_event_at", "first_fill_time", "last_fill_time",
+                "phase", "exit_reason", "flat_verified", "recovery_required", "orders_sent", "fills_observed",
+                "legs", "order_ids_masked", "gross_pnl_krw", "fees_krw", "net_pnl_krw", "pnl_basis",
+                "executor_net_pnl_krw"]
 
 
 # ---------------------------------------------------------------- account snapshots
@@ -234,6 +284,13 @@ def account_snapshots(day):
                      report.get("account_clear"), deposit.get("ord_psb_tot_amt"), deposit.get("dps_csh_amt"),
                      deposit.get("fee"),
                      ";".join(f"{r.get('symbol')}:{r.get('side')}:{r.get('quantity')}" for r in report.get("orderable", []))])
+    for path in sorted((RESULTS / "account").glob(f"account_{compact}_*.json")):
+        report = _json(path) or {}
+        deposit = report.get("deposit") or {}
+        clear = report.get("open_position_count") == 0 and report.get("pending_order_count") == 0
+        rows.append([report.get("taken_at"), path.stem, True, report.get("open_position_count"),
+                     report.get("pending_order_count"), report.get("order_history_count"), clear,
+                     deposit.get("ord_psb_tot_amt"), deposit.get("dps_csh_amt"), deposit.get("fee"), ""])
     return sorted(rows, key=lambda row: row[0] or "")
 
 
@@ -263,7 +320,17 @@ def export(day, patterns, out=RESULTS):
     bars = live_bars(run_dirs)
     header, rows = factor_signals(bars, candidates, strategy.get("pair", "samsung_mini")) if bars else ([], [])
     n_factor = write_csv(out / "factor_signals.csv", header, rows) if header else 0
-    events, orders, fills, trades = ledger_tables(LEDGER, day)
+    history, account = account_history(day)
+    multipliers, fee_rates = {}, {}
+    for run_dir in run_dirs:
+        config = (_json(run_dir / "settings_used.json") or {})
+        config = config.get("config", config)
+        for leg in (config.get("naver") or config.get("stock"), config.get("index")):
+            if isinstance(leg, dict) and leg.get("symbol"):
+                multipliers[leg["symbol"]] = leg.get("multiplier")
+                fee_rates[leg["symbol"]] = leg.get("fee_rate") or 0.0
+    events, orders, fills, trades = ledger_tables(LEDGER, day, history=history, multipliers=multipliers,
+                                                  fee_rates=fee_rates)
     write_csv(out / "orders.csv", ORDER_HEADER, orders)
     write_csv(out / "fills.csv", FILL_HEADER, fills)
     write_csv(out / "trades.csv", TRADE_HEADER, trades)
@@ -279,7 +346,10 @@ def export(day, patterns, out=RESULTS):
     first, last = (snapshots[0], snapshots[-1]) if snapshots else (None, None)
     cash_change = (None if not snapshots or number(first[7]) is None or number(last[7]) is None
                    else number(last[7]) - number(first[7]))
-    internal = [t[13] for t in trades if isinstance(t[13], (int, float))]
+    trade_rows = [dict(zip(TRADE_HEADER, t)) for t in trades]
+    computed = [t["net_pnl_krw"] for t in trade_rows if isinstance(t["net_pnl_krw"], (int, float))]
+    computed_fees = [t["fees_krw"] for t in trade_rows if isinstance(t["fees_krw"], (int, float))]
+    difference = (None if cash_change is None or not computed else round(cash_change - sum(computed), 2))
     z_values = [row[12] for row in signals if isinstance(row[12], (int, float))]
     summary = {
         "date": day, "generated_at": datetime.now(KST).isoformat(),
@@ -289,14 +359,27 @@ def export(day, patterns, out=RESULTS):
         "z_score_range": [min(z_values), max(z_values)] if z_values else None,
         "entry_band_bars": sum(1 for z in z_values if abs(z) >= 2.0),
         "demo_orders": {"ledger_events": len(events), "order_events": len(orders),
-                        "orders_sent": sum(t[7] or 0 for t in trades), "trades": len(trades),
-                        "round_trips_flat_verified": sum(1 for t in trades if t[5] and t[3] == "CLOSED"),
-                        "recovery_required": any(t[6] for t in trades)},
+                        "orders_sent": sum(t["orders_sent"] or 0 for t in trade_rows),
+                        "orders_filled": sum(1 for f in fills if f[7] and f[7] == f[6]),
+                        "contracts_filled": sum(f[7] or 0 for f in fills),
+                        "trades": len(trades),
+                        "strategy_trades": sum(1 for t in trade_rows if t["strategy_id"] != "order_path_smoke"),
+                        "order_path_smoke_trades": sum(1 for t in trade_rows if t["strategy_id"] == "order_path_smoke"),
+                        "round_trips_flat_verified": sum(1 for t in trade_rows
+                                                         if t["flat_verified"] and t["phase"] == "CLOSED"),
+                        "recovery_required": any(t["recovery_required"] for t in trade_rows),
+                        "account_order_history_rows": None if account is None else account.get("order_history_count"),
+                        "account_open_positions": None if account is None else account.get("open_position_count"),
+                        "account_pending_orders": None if account is None else account.get("pending_order_count")},
         "pnl": {"account_orderable_cash_change_krw": cash_change,
                 "account_fee_field_krw": None if not snapshots else number(last[9]),
-                "internal_net_pnl_krw": sum(internal) if internal else None,
+                "computed_net_pnl_krw": sum(computed) if computed else None,
+                "computed_fees_krw": sum(computed_fees) if computed_fees else None,
+                "account_minus_computed_krw": difference,
+                "computed_basis": "계좌 주문내역의 체결가 × 수량 × 승수, 수수료는 추정 요율",
+                "executor_net_pnl_krw": None,
                 "note": "계좌 조회값과 내부 계산이 다르면 조정하지 않고 둘 다 기록한다. "
-                        "실행기는 체결가를 검증하지 못하면 손익을 null로 둔다."},
+                        "실행기는 NH 응답으로 계약당 평균체결가를 검증하지 못해 자체 손익을 null로 둔다."},
         "account": {"first_snapshot": dict(zip(SNAPSHOT_HEADER, first)) if first else None,
                     "last_snapshot": dict(zip(SNAPSHOT_HEADER, last)) if last else None},
     }

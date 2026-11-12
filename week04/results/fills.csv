@@ -1,1 +1,5 @@
-﻿as_of,trade_id,order_id_masked,symbol,side,scope,ordered_quantity,filled_quantity,remaining,cancelled,observed_in_account,verified_fill_price
+﻿exchange_filled_time,trade_id,order_id_masked,symbol,side,scope,ordered_quantity,filled_quantity,remaining,cancelled,observed_in_account,fill_price,price_source,source
+09:57:15.201,smoke-a5adc96de085347b8800,ord_f5c3d492f8,A116C000,SELL,entry,16,16,0,0,True,211500.0,reported_execution,account_order_history
+09:57:17.377,smoke-a5adc96de085347b8800,ord_f940aabc34,A056C000,BUY,entry,1,1,0,0,True,842.9,single_execution,account_order_history
+09:57:22.789,smoke-a5adc96de085347b8800,ord_da40d715b2,A116C000,BUY,exit,16,16,0,0,True,212000.0,reported_execution,account_order_history
+09:57:23.938,smoke-a5adc96de085347b8800,ord_74bead704c,A056C000,SELL,exit,1,1,0,0,True,842.36,single_execution,account_order_history

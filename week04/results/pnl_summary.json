@@ -1,6 +1,6 @@
 {
  "date": "2026-11-12",
- "generated_at": "2026-11-12T09:52:49.200824+09:00",
+ "generated_at": "2026-11-12T10:00:08.035883+09:00",
  "strategy_id": "baseline_zscore",
  "live_mode": "SHADOW",
  "runs": [
@@ -73,20 +73,52 @@
    "error": null,
    "pipeline_failure_reason": null,
    "finished": false
+  },
+  {
+   "run": "domestic_demo_smoke_20261112_dec",
+   "mode": "SHADOW",
+   "stock": "A116C000",
+   "index": "A056C000",
+   "bars_with_signal": 0,
+   "candidates": 1,
+   "orders_sent": 4,
+   "simulated_orders": null,
+   "llm_calls": 0,
+   "error": null,
+   "pipeline_failure_reason": null,
+   "finished": true
+  },
+  {
+   "run": "shadow_quant_20261112f_r01",
+   "mode": "SHADOW",
+   "stock": "A116C000",
+   "index": "A056C000",
+   "bars_with_signal": 0,
+   "candidates": null,
+   "orders_sent": null,
+   "simulated_orders": null,
+   "llm_calls": null,
+   "error": null,
+   "pipeline_failure_reason": null,
+   "finished": false
   }
  ],
- "live_bars": 32,
+ "live_bars": 37,
  "signal_rows": 0,
- "factor_signal_rows": 32,
+ "factor_signal_rows": 37,
  "engine_event_counts": {
-  "volume_recovered/same_minute_cumulative_delta": 337,
-  "warming_up/insufficient_baseline_samples": 32,
-  "blocked/quote_time_skew": 19,
-  "discarded_bar/partial_missing_or_empty_bar": 11,
+  "volume_recovered/same_minute_cumulative_delta": 358,
+  "warming_up/insufficient_baseline_samples": 37,
+  "broker_request/None": 32,
+  "broker_response/None": 32,
+  "blocked/quote_time_skew": 21,
+  "discarded_bar/partial_missing_or_empty_bar": 13,
   "history_unavailable/websocket_reference_unavailable": 3,
+  "operator_control_ready/None": 3,
   "blocked/missing_trade_ticks": 3,
   "incomplete_bar/missing_trade_ticks": 3,
-  "operator_control_ready/None": 2,
+  "history_seeded/historical_bars_loaded": 2,
+  "broker_token_obtained/None": 2,
   "blocked/invalid_stream_data": 1,
   "stream_reset/invalid_stream_data": 1,
   "pipeline_halted/market_stream_invalid": 1,
@@ -97,24 +129,34 @@
   "stream_reset/feed_disconnected": 1,
   "execution_worker_stopped/worker_finished": 1,
   "stream_stopped/failed_run_stopped": 1,
-  "history_unavailable/chart_count_mismatch": 1,
-  "history_seeded/historical_bars_loaded": 1
+  "history_unavailable/chart_count_mismatch": 1
  },
  "z_score_range": null,
  "entry_band_bars": 0,
  "demo_orders": {
-  "ledger_events": 0,
-  "order_events": 0,
-  "orders_sent": 0,
-  "trades": 0,
-  "round_trips_flat_verified": 0,
-  "recovery_required": false
+  "ledger_events": 16,
+  "order_events": 8,
+  "orders_sent": 4,
+  "orders_filled": 4,
+  "contracts_filled": 34,
+  "trades": 1,
+  "strategy_trades": 0,
+  "order_path_smoke_trades": 1,
+  "round_trips_flat_verified": 1,
+  "recovery_required": false,
+  "account_order_history_rows": 4,
+  "account_open_positions": 0,
+  "account_pending_orders": 0
  },
  "pnl": {
-  "account_orderable_cash_change_krw": 0.0,
-  "account_fee_field_krw": 0.0,
-  "internal_net_pnl_krw": null,
-  "note": "계좌 조회값과 내부 계산이 다르면 조정하지 않고 둘 다 기록한다. 실행기는 체결가를 검증하지 못하면 손익을 null로 둔다."
+  "account_orderable_cash_change_krw": -113981.0,
+  "account_fee_field_krw": 6981.0,
+  "computed_net_pnl_krw": -113981.41,
+  "computed_fees_krw": 6981.41,
+  "account_minus_computed_krw": 0.41,
+  "computed_basis": "계좌 주문내역의 체결가 × 수량 × 승수, 수수료는 추정 요율",
+  "executor_net_pnl_krw": null,
+  "note": "계좌 조회값과 내부 계산이 다르면 조정하지 않고 둘 다 기록한다. 실행기는 NH 응답으로 계약당 평균체결가를 검증하지 못해 자체 손익을 null로 둔다."
  },
  "account": {
   "first_snapshot": {
@@ -131,17 +173,17 @@
    "orderable_quantities": "A116C000:BUY:128;A116C000:SELL:128;A056C000:BUY:11;A056C000:SELL:11"
   },
   "last_snapshot": {
-   "checked_at": "2026-11-12T09:04:41.808683+09:00",
-   "source": "account_check_20261112_open",
+   "checked_at": "2026-11-12T09:58:38.747892+09:00",
+   "source": "account_20261112_095843_after_smoke",
    "success": true,
    "open_position_count": 0,
    "pending_order_count": 0,
-   "order_history_count": 0,
+   "order_history_count": 4,
    "account_clear": true,
-   "orderable_cash_krw": "100000000.000",
+   "orderable_cash_krw": "99886019.000",
    "deposit_cash_krw": "100000000.000",
-   "fee_krw": "0.000",
-   "orderable_quantities": "A116C000:BUY:128;A116C000:SELL:128;A056C000:BUY:11;A056C000:SELL:11"
+   "fee_krw": "6981.000",
+   "orderable_quantities": ""
   }
  }
 }
