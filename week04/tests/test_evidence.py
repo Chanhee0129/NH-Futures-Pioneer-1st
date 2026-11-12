@@ -205,6 +205,37 @@ def test_signal_time_is_the_evaluated_bar_not_the_last_baseline_bar(tmp_path):
     assert reporting.signal_rows(bare, {})[0][0][0] == "2026-11-12T10:28:00+09:00"
 
 
+def test_major_signal_needs_fresh_data_and_an_entry_band_bar_or_a_candidate():
+    from week04.evidence.signal_watch import major_signal
+    state = {"data_as_of": {"stale": False, "latest_event_at": "2026-11-12T11:36:06+09:00"}, "run": {"name": "r"},
+             "spread": {"z_score": -3.2, "entry_z": 2.0, "engine_status": "blocked", "engine_reason": "cost_exceeds_opportunity"},
+             "signals": {}}
+    key, text = major_signal(state)
+    assert key == ("r", "entry_band", "2026-11-12T11:36") and "cost_exceeds_opportunity" in text
+    assert major_signal({**state, "spread": {"z_score": 1.9, "entry_z": 2.0}}) is None
+    assert major_signal({**state, "data_as_of": {"stale": True}}) is None
+    assert major_signal({**state, "signals": {"last_candidate": {"candidate_id": "c1"}}})[0] == ("r", "candidate", "c1")
+    assert major_signal(None) is None
+
+
+def test_market_data_rendering_drops_account_like_fields():
+    cleaned = capture._public({"last_pric": "1", "ac_no": "123", "Occurs1": [{"bid_pric": "2", "Token": "x"}]})
+    assert cleaned == {"last_pric": "1", "Occurs1": [{"bid_pric": "2"}]}
+
+
+def test_trades_of_two_categories_are_never_added_together():
+    from week04.evidence.summary import split_pnl
+    rows = [{"trade_id": "smoke-1", "trade_category": "validation", "net_computed_krw": -100.0, "orders_sent": 4},
+            {"trade_id": "cand-1", "trade_category": "strategy", "net_computed_krw": 30.0, "orders_sent": 4},
+            {"trade_id": "smoke-2", "trade_category": "validation", "net_computed_krw": -50.0, "orders_sent": 4}]
+    split = split_pnl(rows)
+    assert split["validation"]["net_krw"] == -150.0 and split["strategy"]["net_krw"] == 30.0
+    assert split["validation"]["counts_for_strategy_performance"] is False
+    assert "total" not in split and set(split) == {"strategy", "validation"}
+    unknown = split_pnl([{"trade_id": "smoke-3", "trade_category": "validation", "net_computed_krw": None, "orders_sent": 4}])
+    assert unknown["validation"]["net_krw"] is None  # an unpriced trade is not reported as zero
+
+
 def test_chart_breaks_the_line_at_missing_minutes_and_reports_missing_data():
     base = datetime(2026, 11, 12, 9, 0, tzinfo=KST)
     data = [(base + timedelta(minutes=m), float(m)) for m in (0, 1, 2, 10, 11)]

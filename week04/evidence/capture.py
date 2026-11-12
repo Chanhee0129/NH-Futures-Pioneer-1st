@@ -185,6 +185,94 @@ def capture_account(name, event, caption, snapshot_path=None, **extra):
                    "status": "captured" if ok else "capture_failed"})
 
 
+SENSITIVE = ("ac_no", "ac_nm", "acnt", "token", "secret", "appkey", "ord_id", "ip")
+
+
+def _public(value):
+    """Drop any field whose name looks like an account or credential field (market data has none)."""
+    if isinstance(value, dict):
+        return {key: _public(item) for key, item in value.items()
+                if not any(mark in str(key).lower() for mark in SENSITIVE)}
+    if isinstance(value, list):
+        return [_public(item) for item in value]
+    return value
+
+
+def _response_tables(response):
+    scalars = [{"필드": key, "값": value} for key, value in response.items() if not isinstance(value, (dict, list))]
+    parts = [_table(scalars, ["필드", "값"])] if scalars else []
+    for key, value in response.items():
+        rows = value if isinstance(value, list) else [value] if isinstance(value, dict) else []
+        rows = [row for row in rows if isinstance(row, dict)]
+        if rows:
+            columns = list(dict.fromkeys(column for row in rows for column in row))
+            if len(rows) == 1:
+                parts.append(f"<h2>{html.escape(str(key))}</h2>" + _table(
+                    [{"필드": column, "값": rows[0].get(column)} for column in columns], ["필드", "값"]))
+            else:
+                parts.append(f"<h2>{html.escape(str(key))}</h2>" + _table(rows[:12], columns[:12]))
+    return "".join(parts)
+
+
+def quote_page(snapshot):
+    blocks = []
+    for item in snapshot["quotes"]:
+        body = (_response_tables(item["response"]) if isinstance(item.get("response"), dict)
+                else f"<p class='warn'>조회 실패: {html.escape(str(item.get('error')))}</p>")
+        blocks.append(f"<div><h2 style='font-size:17px'>{html.escape(item['symbol'])} · {html.escape(item['name'])} · "
+                      f"{html.escape(item['path'])} · 응답 수신 {html.escape(item['received_at'][11:23])}</h2>{body}</div>")
+    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{PAGE_STYLE}
+main{{display:grid;grid-template-columns:1fr 1fr;gap:24px}}</style></head><body>
+<header><h1>시세·호가 스냅샷 — NH 국내 DEMO REST 응답</h1>
+<p>조회 {html.escape(snapshot['taken_at'])} · 읽기 전용 시세 API(price) 응답의 필드를 이름 그대로 옮긴 화면 ·
+주문 전송 0건 · 증권사 HTS 화면이 아님 · 원본 results/evidence/quotes/{html.escape(snapshot['file'])}</p></header>
+<main>{''.join(blocks)}</main></body></html>"""
+
+
+def capture_quotes(name, event, caption, **extra):
+    """Ask the read-only market-data API for price and order book of both legs and screenshot the answer."""
+    from week04.research.nh_readonly import NHReadOnly, ReadOnlyError
+    stamp = now()
+    snapshot = {"taken_at": stamp.isoformat(timespec="seconds"), "environment": "DEMO", "orders_sent": 0, "quotes": []}
+    try:
+        client = NHReadOnly()
+    except Exception as exc:
+        client, snapshot["error"] = None, type(exc).__name__
+    names = {INSTRUMENT_A: "삼성전자 주식선물 2026-12", INSTRUMENT_B: "미니코스피200 선물 2026-12"}
+    for symbol in (INSTRUMENT_A, INSTRUMENT_B) if client else ():
+        # price-bid answered HTTP 400 to {"sym": ...} on 2026-11-12 (request format unknown), so only
+        # the current-price call is made; it carries the best bid and ask.
+        for path in ("/trade/v1/domestic/price",):
+            item = {"symbol": symbol, "name": names[symbol], "path": path}
+            try:
+                item["response"] = _public(client.call(path, {"sym": symbol}))
+            except ReadOnlyError as exc:
+                item["error"] = f"{exc.category} {exc.http_status or ''}".strip()
+            item["received_at"] = now().isoformat()
+            snapshot["quotes"].append(item)
+    folder = EVIDENCE / "quotes"
+    folder.mkdir(parents=True, exist_ok=True)
+    snapshot["file"] = f"quote_{stamp.strftime('%Y%m%d_%H%M%S')}.json"
+    (folder / snapshot["file"]).write_text(json.dumps(snapshot, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    file_name = f"{name}_{stamp.strftime('%Y%m%d_%H%M%S')}.png"
+    answered = [item for item in snapshot["quotes"] if "response" in item]
+    ok = False
+    if answered:
+        page = EVIDENCE / "pages" / (Path(file_name).stem + ".html")
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(quote_page(snapshot), encoding="utf-8")
+        rows = max(len(item["response"]) for item in answered)
+        ok = screenshot(page, RAW / file_name, width=1500, height=min(2600, 260 + 35 * rows), wait_ms=1500)
+    return record({"file_name": f"close_run/{file_name}" if ok else "", "captured_at": stamp.isoformat(timespec="seconds"),
+                   "instrument_a": INSTRUMENT_A, "instrument_b": INSTRUMENT_B, "month": MONTH, "event_type": event,
+                   "source_kind": "rendering of read-only NH DEMO market-data REST responses (price)",
+                   "strategy_trade": False,
+                   "operator_approved_demo_validation": extra.get("operator_approved_demo_validation", False),
+                   "caption": caption, "related_trade_id": extra.get("related_trade_id", ""),
+                   "notes": f"raw responses quotes/{snapshot['file']}; answered {len(answered)}/{len(snapshot['quotes'])}; " + extra.get("notes", ""),
+                   "status": "captured" if ok else "capture_failed"})
+
+
 def run_status(label):
     """One JSON with the account, the SHADOW run and the frozen strategy at this moment."""
     EVIDENCE.mkdir(parents=True, exist_ok=True)
@@ -223,7 +311,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     status = sub.add_parser("status")
     status.add_argument("--label", required=True)
-    for name in ("dashboard", "account"):
+    for name in ("dashboard", "account", "quotes"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--name", required=True)
         cmd.add_argument("--event", required=True)
@@ -245,6 +333,8 @@ def main(argv=None):
              "related_trade_id": args.trade_id, "notes": args.notes}
     if args.command == "dashboard":
         row = capture_dashboard(args.name, args.event, args.caption, **extra)
+    elif args.command == "quotes":
+        row = capture_quotes(args.name, args.event, args.caption, **extra)
     else:
         if args.title:
             extra["title"] = args.title
