@@ -1,0 +1,440 @@
+{
+  "run_id": "preflight-20261112T061548",
+  "at": {
+    "utc": "2026-11-12T06:15:57+00:00",
+    "kst": "2026-11-12T15:15:57+09:00"
+  },
+  "kst_date": "2026-11-12",
+  "environment": "DEMO",
+  "orders_sent": 0,
+  "status": "PASS",
+  "tradable_roots": [
+    "MGC",
+    "MCL"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "name": "real_account_path_blocked",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "fixed_host": "https://apidemo.futures.co.kr",
+        "nh_env": "DEMO",
+        "order_port_real": "REAL_FORBIDDEN",
+        "transport_real": "ExecutionError",
+        "env_real": "REAL_FORBIDDEN",
+        "redirects": "NoRedirect handler on every NH request"
+      }
+    },
+    {
+      "name": "demo_authentication",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "environment": "DEMO",
+        "credential_scope": "paper.overseas",
+        "bearer_confirmed": true,
+        "demo_scope_confirmed": true
+      }
+    },
+    {
+      "name": "account_flat",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "positions": 0,
+        "pending": 0,
+        "orders_today": 6
+      }
+    },
+    {
+      "name": "public_fee_tariff",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "micro_fee_per_side_usd": 2,
+        "source": "https://www.futures.co.kr/content/Getcontent.do?content=3000167",
+        "account_fee_actual": "NOT_VERIFIED"
+      }
+    },
+    {
+      "name": "bar_clock_file",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "path": "week04\\data\\overseas_validation\\clock_20261112_mgcmcl\\clock.json",
+        "hint": "run week04.overseas.stream + market_data calibrate for MGC,MCL"
+      }
+    },
+    {
+      "name": "contract_resolved_from_nh_master",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "symbol": "MGCZ26",
+        "month": "202612",
+        "exchange_code": "FCME"
+      }
+    },
+    {
+      "name": "expiry_and_first_notice",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "expiry": "2026-11-30",
+        "first_notice": "2026-11-30",
+        "days_to_first_deadline": 18,
+        "delivery": "PHYSICAL",
+        "note": "PHYSICAL delivery: never hold into the first-notice window"
+      }
+    },
+    {
+      "name": "fresh_book_on_tick_grid",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "bid": "3984.0",
+        "ask": "3984.2",
+        "bid_qty": 3,
+        "ask_qty": 2,
+        "quote_time_kst": "2026-11-12T15:15:57+09:00",
+        "received_at": "2026-11-12T06:15:57.393607+00:00",
+        "spread_ticks": 2.0,
+        "exchange_in_response": "CME"
+      }
+    },
+    {
+      "name": "spread_within_limit",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "spread_ticks": 2.0
+      }
+    },
+    {
+      "name": "orderable_both_sides",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "new_buy_ord_psb_qty": 45,
+        "new_sel_ord_psb_qty": 45
+      }
+    },
+    {
+      "name": "notional_under_cap",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "notional_krw": 53256801
+      }
+    },
+    {
+      "name": "margin_published",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "ctr_mrgn_amt": "2209",
+        "apl_dt": "20261111",
+        "source": "https://www.futures.co.kr/DepositOsFutures/api/SGBS7108Q01.do"
+      }
+    },
+    {
+      "name": "bar_clock_verified_start_kst",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "verified_at": "2026-11-12T06:12:37.210974+00:00",
+        "FA_matches": 318
+      }
+    },
+    {
+      "name": "minute_bars_fresh",
+      "root": "MGC",
+      "status": "PASS",
+      "evidence": {
+        "completed": 494,
+        "last_bar_end_kst": "2026-11-12T15:15:00+09:00",
+        "age_seconds": 58.2,
+        "in_progress": 1,
+        "future": 0,
+        "zero_volume": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "name": "contract_resolved_from_nh_master",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "symbol": "MCLF27",
+        "month": "202701",
+        "exchange_code": "FCME"
+      }
+    },
+    {
+      "name": "expiry_and_first_notice",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "expiry": "2026-12-18",
+        "first_notice": "2026-12-18",
+        "days_to_first_deadline": 36,
+        "delivery": "CASH",
+        "note": null
+      }
+    },
+    {
+      "name": "fresh_book_on_tick_grid",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "bid": "85.15",
+        "ask": "85.17",
+        "bid_qty": 4,
+        "ask_qty": 5,
+        "quote_time_kst": "2026-11-12T15:15:58+09:00",
+        "received_at": "2026-11-12T06:15:58.572605+00:00",
+        "spread_ticks": 2.0,
+        "exchange_in_response": "CME"
+      }
+    },
+    {
+      "name": "spread_within_limit",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "spread_ticks": 2.0
+      }
+    },
+    {
+      "name": "orderable_both_sides",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "new_buy_ord_psb_qty": 107,
+        "new_sel_ord_psb_qty": 107
+      }
+    },
+    {
+      "name": "notional_under_cap",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "notional_krw": 11384674
+      }
+    },
+    {
+      "name": "margin_published",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "ctr_mrgn_amt": "926",
+        "apl_dt": "20261111",
+        "source": "https://www.futures.co.kr/DepositOsFutures/api/SGBS7108Q01.do"
+      }
+    },
+    {
+      "name": "bar_clock_verified_start_kst",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "verified_at": "2026-11-12T06:12:37.210974+00:00",
+        "FA_matches": 105
+      }
+    },
+    {
+      "name": "minute_bars_fresh",
+      "root": "MCL",
+      "status": "PASS",
+      "evidence": {
+        "completed": 494,
+        "last_bar_end_kst": "2026-11-12T15:15:00+09:00",
+        "age_seconds": 59.4,
+        "in_progress": 1,
+        "future": 0,
+        "zero_volume": 0,
+        "duplicate": 0
+      }
+    },
+    {
+      "name": "no_unreconciled_week04_execution",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "count": 0
+      }
+    },
+    {
+      "name": "no_unfinished_competition_run",
+      "root": null,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "name": "kill_switch_absent",
+      "root": null,
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\PycharmProjects\\nh-overseas-demo-state\\KILL"
+      }
+    }
+  ],
+  "instruments": {
+    "MGC": {
+      "expected_symbol": "MGCZ26",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "exchange_code": "FCME",
+      "month": "202612",
+      "tick": 0.1,
+      "tick_value": 1.0,
+      "multiplier": 10.0,
+      "expiry": "2026-11-30",
+      "first_notice": "2026-11-30",
+      "deadline": "2026-11-30",
+      "delivery": "PHYSICAL",
+      "hours_kst": "08:00 ~ 07:00",
+      "role": "primary",
+      "venue": "COMEX",
+      "unit": "10 troy oz",
+      "book": {
+        "bid": "3984.0",
+        "ask": "3984.2",
+        "bid_qty": 3,
+        "ask_qty": 2,
+        "quote_time_kst": "2026-11-12T15:15:57+09:00",
+        "received_at": "2026-11-12T06:15:57.393607+00:00",
+        "spread_ticks": 2.0,
+        "exchange_in_response": "CME"
+      },
+      "orderable": {
+        "new_buy_ord_psb_qty": 45,
+        "new_sel_ord_psb_qty": 45
+      },
+      "notional_krw": 53256801,
+      "margin_usd": "2209",
+      "fee_per_side_usd": 2,
+      "bars": {
+        "completed": 494,
+        "last_bar_end_kst": "2026-11-12T15:15:00+09:00",
+        "age_seconds": 58.2,
+        "in_progress": 1,
+        "future": 0,
+        "zero_volume": 0,
+        "duplicate": 0
+      }
+    },
+    "MCL": {
+      "expected_symbol": "MCLF27",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "exchange_code": "FCME",
+      "month": "202701",
+      "tick": 0.01,
+      "tick_value": 1.0,
+      "multiplier": 100.0,
+      "expiry": "2026-12-18",
+      "first_notice": "2026-12-18",
+      "deadline": "2026-12-18",
+      "delivery": "CASH",
+      "hours_kst": "08:00 ~ 07:00",
+      "role": "secondary",
+      "venue": "NYMEX",
+      "unit": "100 bbl",
+      "book": {
+        "bid": "85.15",
+        "ask": "85.17",
+        "bid_qty": 4,
+        "ask_qty": 5,
+        "quote_time_kst": "2026-11-12T15:15:58+09:00",
+        "received_at": "2026-11-12T06:15:58.572605+00:00",
+        "spread_ticks": 2.0,
+        "exchange_in_response": "CME"
+      },
+      "orderable": {
+        "new_buy_ord_psb_qty": 107,
+        "new_sel_ord_psb_qty": 107
+      },
+      "notional_krw": 11384674,
+      "margin_usd": "926",
+      "fee_per_side_usd": 2,
+      "bars": {
+        "completed": 494,
+        "last_bar_end_kst": "2026-11-12T15:15:00+09:00",
+        "age_seconds": 59.4,
+        "in_progress": 1,
+        "future": 0,
+        "zero_volume": 0,
+        "duplicate": 0
+      }
+    }
+  },
+  "usdkrw": 1336.7,
+  "fx_basis": "NH_DEMO_deposit.ref_exrt; broker_reference_not_tradable_spot",
+  "account": "masked:b5ade5c1",
+  "deposit": {
+    "cur_cd": "USD",
+    "biz_dt": "20261112",
+    "fut_cls_pl_amt": "-4.750",
+    "pstn_mrgn": "0.000",
+    "fee": "40.000",
+    "aff_mrgn_amt": "0.000",
+    "td_ck_dps_amt": "0.000",
+    "strt_dps_sbst_amt": "0.000",
+    "opt_ord_mrgn": "0.000",
+    "opt_sel_amt": "0.000",
+    "td_rnd_amt": "0.000",
+    "dps_tot_amt": "100000.000",
+    "cls_pl_amt": "-4.750",
+    "nxd_stl_pla_amt": "0.000",
+    "fut_opint_pl_amt": "0.000",
+    "tot_acc_aset_wth_amt": "99955.250",
+    "opt_mkt_val_amt": "0.000",
+    "nxd_dpg_csh_amt": "99955.250",
+    "td_csh_dps_amt": "0.000",
+    "mtn_mrgn": "0.000",
+    "wdw_psb_amt": "99955.250",
+    "fx_psb_amt": "99955.250",
+    "pl_amt": "0.000",
+    "init_mrgn": "0.000",
+    "pv_typ_amt": "0.000",
+    "adt_mrgn": "0.000",
+    "strt_dps_tot_amt": "100000.000",
+    "etc_fee": "0.000",
+    "dps_sbst_amt": "0.000",
+    "td_ck_wdw_amt": "0.000",
+    "strt_dps_csh_amt": "100000.000",
+    "etc_out_amt": "0.000",
+    "dps_aset_amt": "99955.250",
+    "opt_trd_amt": "0.000",
+    "dps_fcur_amt": "0.000",
+    "ord_mrgn": "0.000",
+    "fut_ord_mrgn": "0.000",
+    "fut_tp_opt_opint_pl_amt": "0.000",
+    "opt_buy_mkt_val_amt": "0.000",
+    "strt_dps_fcur_blc_amt": "0.000",
+    "dps_csh_amt": "100000.000",
+    "rnd_amt": "0.000",
+    "ord_psb_amt": "99955.250",
+    "ftr_drw_pla_amt": "0.000",
+    "opt_sel_mkt_val_amt": "0.000",
+    "fut_tp_opt_opint_cls_amt": "0.000",
+    "urv_amt": "0.000",
+    "opt_pl_amt": "0.000",
+    "td_csh_wdw_amt": "0.000",
+    "ref_exrt": "1336.7000000000",
+    "etc_rnd_amt": "0.000",
+    "mgg_incd_tot_acc_aset_wth_amt": "99955.250",
+    "opt_buy_amt": "0.000"
+  },
+  "discovery_path": "D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\quantharness-llm-spread-strategy-f3c35e\\week03\\competition\\runtime\\preflight-20261112T061548\\discovery\\discovery.json",
+  "clock_path": "week04\\data\\overseas_validation\\clock_20261112_mgcmcl\\clock.json",
+  "margins": {
+    "MGC": "2209",
+    "MCL": "926"
+  },
+  "rest_calls": 27,
+  "config_hash": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+  "signature": "1b70e5f42d97f82ff14de084f88de90d87d4e6ce1613f69d52765bea46950eaf"
+}

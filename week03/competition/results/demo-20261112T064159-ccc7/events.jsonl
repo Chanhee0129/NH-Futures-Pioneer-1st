@@ -1,0 +1,62 @@
+{"at": "2026-11-12T06:42:01.181150+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY", "positions": 0, "pending": 0}
+{"at": "2026-11-12T06:42:03.848379+00:00", "state": "WARMUP", "bars": {"MGC": 31184, "MCL": 24912}, "last_bar_end": {"MGC": "2026-11-12 15:41:00+09:00", "MCL": "2026-11-12 15:42:00+09:00"}, "ready": {"MGC": true, "MCL": true}}
+{"at": "2026-11-12T06:50:05.156208+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T1-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T06:50:07.533229+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T1-entry", "final_limit_price": "3975.9"}
+{"at": "2026-11-12T06:50:07.956713+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T1-entry"}
+{"at": "2026-11-12T06:50:09.563790+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T1-entry", "filled": 1}
+{"at": "2026-11-12T06:50:11.173095+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "MANAGE", "trade_id": "demo-20261112T064159-ccc7-T1", "quantity": 1, "entry_price": 3976.1, "levels": {"stop": 3979.3, "target": 3971.3, "initial_stop": 3979.3}}
+{"at": "2026-11-12T06:53:10.777203+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "EXIT", "trade_id": "demo-20261112T064159-ccc7-T1", "reason": "TARGET"}
+{"at": "2026-11-12T06:53:12.453551+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T1-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T06:53:14.409346+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T1-close-1", "final_limit_price": "3971.4"}
+{"at": "2026-11-12T06:53:14.867768+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T1-close-1"}
+{"at": "2026-11-12T06:53:18.802627+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T1-close-1", "filled": 1}
+{"at": "2026-11-12T06:53:21.993562+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "BROKER_RECONCILED_FLAT", "trade_id": "demo-20261112T064159-ccc7-T1", "reason": "TARGET", "net_usd": 43.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T06:53:21.996561+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY"}
+{"at": "2026-11-12T07:11:05.637472+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T2-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T07:11:07.998801+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T2-entry", "final_limit_price": "3970.0"}
+{"at": "2026-11-12T07:11:08.417391+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T2-entry"}
+{"at": "2026-11-12T07:11:12.309273+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T2-entry", "filled": 1}
+{"at": "2026-11-12T07:11:13.896565+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "MANAGE", "trade_id": "demo-20261112T064159-ccc7-T2", "quantity": 1, "entry_price": 3970.1, "levels": {"stop": 3974.1, "target": 3964.1, "initial_stop": 3974.1}}
+{"at": "2026-11-12T07:32:21.264361+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "EXIT", "trade_id": "demo-20261112T064159-ccc7-T2", "reason": "TARGET"}
+{"at": "2026-11-12T07:32:22.925280+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T2-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T07:32:24.910674+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T2-close-1", "final_limit_price": "3963.4"}
+{"at": "2026-11-12T07:32:25.329416+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T2-close-1"}
+{"at": "2026-11-12T07:32:29.242737+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T2-close-1", "filled": 1}
+{"at": "2026-11-12T07:32:32.497655+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "BROKER_RECONCILED_FLAT", "trade_id": "demo-20261112T064159-ccc7-T2", "reason": "TARGET", "net_usd": 66.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T07:32:32.500653+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY"}
+{"at": "2026-11-12T08:12:05.466787+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T3-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:12:07.831248+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T3-entry", "final_limit_price": "3963.5"}
+{"at": "2026-11-12T08:12:08.252103+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T3-entry"}
+{"at": "2026-11-12T08:12:12.143687+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T3-entry", "filled": 1}
+{"at": "2026-11-12T08:12:13.740225+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "MANAGE", "trade_id": "demo-20261112T064159-ccc7-T3", "quantity": 1, "entry_price": 3963.7, "levels": {"stop": 3967.3, "target": 3958.3, "initial_stop": 3967.3}}
+{"at": "2026-11-12T08:21:38.042142+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "EXIT", "trade_id": "demo-20261112T064159-ccc7-T3", "reason": "TARGET"}
+{"at": "2026-11-12T08:21:39.737563+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T3-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:21:41.675085+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T3-close-1", "final_limit_price": "3958.8"}
+{"at": "2026-11-12T08:21:42.144709+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T3-close-1"}
+{"at": "2026-11-12T08:21:46.100997+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T3-close-1", "filled": 1}
+{"at": "2026-11-12T08:21:49.246212+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "BROKER_RECONCILED_FLAT", "trade_id": "demo-20261112T064159-ccc7-T3", "reason": "TARGET", "net_usd": 48.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:21:49.250215+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY"}
+{"at": "2026-11-12T08:30:06.897184+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T4-entry", "closing": false, "symbol": "MCLF27", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:30:09.259308+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T4-entry", "final_limit_price": "86.40"}
+{"at": "2026-11-12T08:30:09.681041+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T4-entry"}
+{"at": "2026-11-12T08:30:11.250417+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T4-entry", "filled": 1}
+{"at": "2026-11-12T08:30:12.849339+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "MANAGE", "trade_id": "demo-20261112T064159-ccc7-T4", "quantity": 1, "entry_price": 86.35, "levels": {"stop": 86.21, "target": 86.56, "initial_stop": 86.21}}
+{"at": "2026-11-12T08:30:15.407895+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "EXIT", "trade_id": "demo-20261112T064159-ccc7-T4", "reason": "STOP"}
+{"at": "2026-11-12T08:30:17.066596+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T4-close-1", "closing": true, "symbol": "MCLF27", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:30:19.028849+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T4-close-1", "final_limit_price": "86.21"}
+{"at": "2026-11-12T08:30:19.461913+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T4-close-1"}
+{"at": "2026-11-12T08:30:21.057890+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T4-close-1", "filled": 1}
+{"at": "2026-11-12T08:30:24.272879+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "BROKER_RECONCILED_FLAT", "trade_id": "demo-20261112T064159-ccc7-T4", "reason": "STOP", "net_usd": -18.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:30:24.275882+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY"}
+{"at": "2026-11-12T08:41:04.763141+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T5-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:41:07.176371+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T5-entry", "final_limit_price": "3951.5"}
+{"at": "2026-11-12T08:41:07.574625+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T5-entry"}
+{"at": "2026-11-12T08:41:11.464591+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T5-entry", "filled": 1}
+{"at": "2026-11-12T08:41:13.055593+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "MANAGE", "trade_id": "demo-20261112T064159-ccc7-T5", "quantity": 1, "entry_price": 3951.7, "levels": {"stop": 3955.7, "target": 3945.7, "initial_stop": 3955.7}}
+{"at": "2026-11-12T08:47:09.521475+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "EXIT", "trade_id": "demo-20261112T064159-ccc7-T5", "reason": "TARGET"}
+{"at": "2026-11-12T08:47:11.168004+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "INTENT", "key": "demo-20261112T064159-ccc7-T5-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:47:13.118378+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "SUBMITTED", "key": "demo-20261112T064159-ccc7-T5-close-1", "final_limit_price": "3945.7"}
+{"at": "2026-11-12T08:47:13.553594+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "ACK", "key": "demo-20261112T064159-ccc7-T5-close-1"}
+{"at": "2026-11-12T08:47:17.498634+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "FILLED", "key": "demo-20261112T064159-ccc7-T5-close-1", "filled": 1}
+{"at": "2026-11-12T08:47:20.668482+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "BROKER_RECONCILED_FLAT", "trade_id": "demo-20261112T064159-ccc7-T5", "reason": "TARGET", "net_usd": 58.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:47:20.672485+00:00", "run_id": "demo-20261112T064159-ccc7", "state": "READY"}

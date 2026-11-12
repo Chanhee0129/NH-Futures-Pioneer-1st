@@ -1,0 +1,78 @@
+{
+  "run_id": "demo-20261112T064159-ccc7",
+  "mode": "NH_DEMO_ORDERS",
+  "strategy_mode": "EXPERIMENTAL_DEMO",
+  "edge_status": "INSUFFICIENT",
+  "started": {
+    "utc": "2026-11-12T06:41:59+00:00",
+    "kst": "2026-11-12T15:41:59+09:00"
+  },
+  "roots": [
+    "MGC",
+    "MCL"
+  ],
+  "symbols": {
+    "MGC": "MGCZ26",
+    "MCL": "MCLF27"
+  },
+  "readiness_run": "preflight-20261112T061548",
+  "config_hash": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+  "orders_enabled": true,
+  "edge_file": "D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\quantharness-llm-spread-strategy-f3c35e\\week03\\competition\\results\\research_20261112\\edge.json",
+  "edge_cells": {
+    "MGC:H1": "INSUFFICIENT",
+    "MGC:H2": "FAIL",
+    "MCL:H1": "INSUFFICIENT",
+    "MCL:H2": "FAIL"
+  },
+  "live_params": {
+    "MGC:H1": {
+      "h": {
+        "rsi_max": 68,
+        "vol_min": 0.5,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 2.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -7.575
+    },
+    "MGC:H2": {
+      "h": {
+        "brk_vol": 0.8,
+        "continuation_bars": 2,
+        "retest_atr": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -13.651
+    },
+    "MCL:H1": {
+      "h": {
+        "rsi_max": 75,
+        "vol_min": 0.7,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -8.778
+    },
+    "MCL:H2": {
+      "h": {
+        "brk_vol": 0.6,
+        "continuation_bars": 3,
+        "retest_atr": 0.6
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 2.5
+      },
+      "in_sample_score": -11.963
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "at": {
+    "utc": "2026-11-12T09:00:03+00:00",
+    "kst": "2026-11-12T18:00:03+09:00"
+  },
+  "run_id": "demo-20261112T064159-ccc7",
+  "mode": "NH_DEMO_ORDERS",
+  "phase": "CLOSED",
+  "state": "READY",
+  "order_monitor_alive": true,
+  "account_monitor_alive": true,
+  "loops": 3937,
+  "last_bar_end": {
+    "MGC": "2026-11-12 17:59:00+09:00",
+    "MCL": "2026-11-12 17:59:00+09:00"
+  },
+  "last_quote": "2026-11-12T08:47:09.521475+00:00",
+  "signals": 40,
+  "actionable": 11,
+  "blocked": {
+    "SIGNAL_WHILE_MANAGE": 10,
+    "COOLDOWN": 6,
+    "SIGNAL_NOT_TRADED": 19
+  },
+  "trades": 5,
+  "realized_net_usd": 197.0,
+  "llm": {
+    "calls": 19,
+    "failures": 0,
+    "usage": {
+      "reported_calls": 19,
+      "input_tokens": 80038,
+      "output_tokens": 32803,
+      "estimated_cost_usd": 0.488106,
+      "unpriced_calls": 0,
+      "scope": "reported_anthropic_responses",
+      "currency": "USD",
+      "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+    },
+    "rows": 19
+  },
+  "event": {
+    "status": "EVENT_API_UNAVAILABLE",
+    "as_of": "2026-11-12T08:57:02.014764+00:00",
+    "errors": 6
+  },
+  "nh_order_requests": 10
+}
