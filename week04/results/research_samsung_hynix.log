@@ -1,0 +1,8 @@
+[samsung_hynix] sessions=21 train=['2026-10-14', '2026-10-15', '2026-10-16', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-23', '2026-10-26', '2026-10-27'] val=['2026-10-28', '2026-10-29', '2026-10-30', '2026-11-02', '2026-11-03'] test=['2026-11-04', '2026-11-05', '2026-11-06', '2026-11-09', '2026-11-10', '2026-11-11']
+  LLM round 1: 10 proposals -> valid 9, invalid 0, duplicate 1
+  LLM round 2: 10 proposals -> valid 6, invalid 0, duplicate 4
+[samsung_hynix] selected=baseline_zscore live_mode=SHADOW :: Baseline이 비용·위험 검증을 통과하지 못해 신규 주문 중단, SHADOW 관측만 수행
+  baseline_zscore                    val   2 trades     -649,190 | test   0 trades            0
+  relative_momentum                  val   0 trades            0 | test   0 trades            0
+  single:F0c035d0bd2                 val   0 trades            0 | test   0 trades            0
+  llm_multi_factor                   val   0 trades            0 | test   0 trades            0

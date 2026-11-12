@@ -1,226 +1,450 @@
-# 4주차 · 복수상품·스프레드 전략
+# 4주차 · LLM Quant Researcher 기반 국내 선물 스프레드 전략
 
-2026-11-11 실제 NH DEMO 검증은 [국내 DEMO 검증 보고서](DOMESTIC_DEMO_VALIDATION_20261111.md)를 따른다. 주문 경로 스모크(4건 주문·전량 체결·평탄 확인)로 **DEMO_API_E2E_SUCCESS**를 확인했고, 기존 게이트를 유지한 전략 실행은 Z −3.01~+1.21 범위에서 진입 구간 9건이 모두 게이트에서 탈락해 **STRATEGY_E2E_SUCCESS는 미검증**이다. NH 일봉 종료일 배타 처리와 웹소켓 지연 허용(`max_stream_delay_seconds`)을 수정했고, 비용 게이트 탈락 분해는 [게이트 분석](reports/gate_analysis_20261111/README.md)에 있다.
+> **요약 (2026-11-12 장중 기준)**
+> Claude가 제한된 팩터 DSL로 스프레드 팩터 20개를 제안했고, 그중 일부는 표본 외에서도 **예측력(Rank IC)** 이 유지됐다.
+> 그러나 오늘 삼성전자 주식선물이 200,000원을 넘어 호가단위가 100원 → 500원(약 24bp)으로 바뀌면서, 두 레그를 시장가로 왕복하는 비용(약 51bp)이 1분봉 스프레드의 전형적 되돌림(약 22bp)을 크게 넘는다.
+> 사전에 정한 선정 규칙에 따라 **기준선(Baseline)도 LLM 팩터도 비용 차감 검증을 통과하지 못했고, 전략은 `SHADOW`(신규 주문 중단, 실시간 신호 기록)로 고정**했다.
+> 수익이 난 것처럼 보이게 하려고 비용 가정이나 임계값을 사후에 바꾸지 않았다.
 
-2026-11-10 2차 검증은 [후보 0건·인증·일봉 신선도 보고서](PHASE2_READINESS_20261110.md)를 따른다. 자동 발급 DEMO 계좌 조회와 합성 삼성 후보의 실제 Claude→Paper는 성공했지만, 현재 일봉은 11/06까지만 반환되어 최신 베타 준비를 차단한다. 실제 시장 후보의 NH 주문·체결·청산은 미검증이다. `diagnose-candidates`는 저장 원장만 분석하며, `llm-paper-rehearsal`은 NH 통신 없이 합성 후보를 가상 체결까지 검사한다.
+이전 엔진 운영 문서는 [ENGINE_OPERATIONS.md](ENGINE_OPERATIONS.md), 통합 실행 안내는 [PIPELINE_RUN.md](PIPELINE_RUN.md), 2026-11-11 DEMO 검증은 [DOMESTIC_DEMO_VALIDATION_20261111.md](DOMESTIC_DEMO_VALIDATION_20261111.md)에 있다.
 
-2026-11-11 DEMO 실행에서 진입 구간에 들어왔지만 게이트에 차단된 9봉은 `shadow-llm`으로 두 단계 Claude 검토를 읽기 전용 재생했고, 결과는 [LLM 그림자 평가 보고서](reports/llm_shadow_20261111/README.md)에 있다.
+---
 
-2026-11-10 RSS 시간대 오류 수정과 실제 HTTP·Claude·NH 검증 결과는 [RSS 검증 기록](RSS_FIX_VALIDATION_20261110.md)에 구분해 기록한다. 과거 계좌 조회 성공은 현재 토큰의 유효성을 보장하지 않는다. 실행·회귀 검사는 Python 3.11 이상을 사용한다.
+## 1. 프로젝트 목표
 
-**삼성전자 주식선물–미니코스피200 선물의 베타 조정 스프레드**를 먼저 구현하고, 이후 SK하이닉스로 확장합니다. 실행은 **[삼성전자 실행 안내](<Opportunity Engine/SAMSUNG_SETUP.md>)**를 먼저 참고합니다.
+1. **연구** — LLM이 선물 스프레드용 수학적 팩터 가설을 만들고, 결정론적 엔진이 미래정보 차단·거래비용·표본 외 기준으로 검증한다.
+2. **전략** — 검증을 통과한 팩터만 두 상품 스프레드 전략에 반영한다. 통과하지 못하면 기준선을 유지하고, 기준선도 실패하면 주문을 멈춘다.
+3. **실행** — NH선물 국내 DEMO에서 두 레그 주문·체결·포지션 관리·청산·계좌 대사를 수행한다. 실계좌는 대상이 아니다.
 
-현재 [Opportunity Engine](<Opportunity Engine/README.md>)은 **시세 → 규칙 후보 → Claude 판단 → 승인 → 최신 가격·계좌 재검사 → 주문·청산**을 연결합니다. NH 인증과 Claude 설정을 같은 `week04/.env`에 작성한 뒤 `python -X utf8 week04/run.py`로 실제 시세·모델과 가상 주문을 실행합니다. NH 모의계좌 주문에는 `--demo-orders`를 추가합니다. 동시에 한 페어만 보유하고 정상 청산 확인 후 다음 후보의 새 승인을 거쳐 자동 재진입합니다. 기존 `live` 관측과 `trade-demo --quant-only` 경로도 유지합니다. 설정과 자동 수집 범위는 [통합 실행 안내](PIPELINE_RUN.md)를 따릅니다. 실제 Claude API 응답은 확인했으며, 실제 삼성전자 뉴스와 장중 시세를 사용한 주문·체결·청산의 종단 검증은 남아 있습니다.
+LLM은 팩터의 **가설과 수식**만 제안한다. 계약 수량·증거금·손절·주문은 결정론적 Risk Engine과 실행기가 정한다.
 
-2026-11-09 삼성전자 설정은 최근 **20개 일별 수익률의 베타 1.1736664199, R² 0.9671546044**를 당일 고정합니다. 사용한 가격 기간은 10월 8일~11월 6일입니다. 장중 Z점수는 현재 봉을 제외한 최근 완료 1분봉 60개로 계산합니다. 비교 보고서의 원 수익률로 다시 계산한 값이며, 높은 R²만으로 당일 수렴·수익성을 보장하지 않습니다.
+## 2. 4주차 과제 요구사항과 충족 여부
 
-| 확인 항목 | 현재 상태 |
-| --- | --- |
-| 주식선물 | 삼성전자 2026-11, `A116B000`, 승수 10 |
-| 지수선물 | 미니코스피200 2026-11, `A056B000`, 승수 50,000 |
-| 계약 수 | 미니코스피200 1계약 고정, 삼성전자 선물은 베타에 맞춘 정수 계약 수. 삼성 최대 30계약·헤지 오차 5% 이내이며 충족하는 조합이 없으면 진입하지 않음 |
-| 명목금액 | 양쪽 합산 총명목금액 1억원 이하. 실제 납부 증거금·계좌 잔고와는 다름 |
-| 진입·청산 | 신규 진입은 15:00 전, 설정된 최대 보유시간과 당일 15:30 중 먼저 오는 시각에 청산. 11/10 검증에 사용한 삼성 설정은 `max_holding_seconds=1800`(30분). 수렴 목표 Z 절댓값 0.5·손절 3.5는 유지 |
-| 만기 | 두 종목 모두 11/12. 만기 당일 진입 차단, 새 월물은 별도 선정·재보정 |
-| 비용 | 공개 HTS 기본 정률(주식 0.0085%, 미니 0.00145%)로 예상 비용 계산. 개인 모의계좌 실제 요율 미확인 |
-| 장중 검증 | 삼성전자 WS 참조 확보 → 같은 두 코드의 REST 분봉 검증 → Z점수 관측 순서 |
-| LLM | Sonnet 5.5의 두 단계 실제 API 응답 확인. 시험 입력은 합성 NAVER 자료이며 삼성전자 장중 판단·매매 검증은 별도. 기본 자동 자료는 삼성 공식 뉴스룸이고 공시·전체 언론 수집은 아님 |
+상태 단계: `BACKTEST_VERIFIED` → `SHADOW_VERIFIED` → `DEMO_ORDER_VERIFIED` → `DEMO_FILL_VERIFIED` → `DEMO_ROUNDTRIP_VERIFIED` → `DEMO_RECONCILED`. 증거가 있는 단계까지만 표시한다.
 
-새 실행·계좌 코드의 오프라인 검사와 합성 진입→청산 리허설은 통과했습니다. 실계좌는 지원하지 않으며, 실제 체결 평균가격이 확인되지 않으면 손익을 임의 복원하지 않습니다. 명령어와 미종결 거래 기록 처리는 [삼성전자 실행 안내](<Opportunity Engine/SAMSUNG_SETUP.md>)를 따릅니다.
+| 항목 | 완료 기준 | 상태 | 근거 |
+|---|---|---|---|
+| 국내 상품 확인 | 두 상품 유효 코드·월물 | 완료 | 12월물 `A116C000`·`A056C000`, [instrument_selection.json](results/instrument_selection.json) |
+| 국내 API | DEMO 인증·시세 수신 | 완료 | 09:00 인증·마스터·시세, 09:04 계좌 9건 조회, 웹소켓 수신 |
+| 연구 구현 | 논문 기반 팩터 생성·DSL | 완료 | [research/](research/), [factor_candidates.json](results/factor_candidates.json) |
+| 팩터 검증 | 미래정보 차단·비용·표본 외 | 완료 | [factor_validation.csv](results/factor_validation.csv), 13절 테스트 |
+| 전략 선정 | 선택 이유·비교 성과 | 완료 | [selected_strategy.json](results/selected_strategy.json), [strategy_comparison.csv](results/strategy_comparison.csv) |
+| Quant 실행 | 실시간 신호 생성 | 14절 참조 | [signals.csv](results/signals.csv) |
+| 위험관리 | 사전 검증·손절·중단 | 완료(테스트·SHADOW) | 11·13절 |
+| 주문 / 체결 / 두 레그 / 청산 | NH DEMO 실제 수신·체결·대사 | 14절 참조 | 오늘 12월물 기준 결과는 14절. 11/11 11월물 주문 경로 4건 체결·평탄은 실증됨 |
+| 손익 | 수수료 포함 순손익 | 14·15절 | [pnl_summary.json](results/pnl_summary.json) |
+| 재현성 | 설정·팩터 버전·데이터 범위 | 완료 | DSL 버전·팩터 해시·프롬프트 해시·분봉 원본·`--replay` |
+| 제출 | README·코드·results·screenshots | 완료 | 이 문서, [results/](results/), [screenshots/](screenshots/) |
+| GitHub | 작업 브랜치 커밋·푸시 | 완료 | `feat/week04-domestic-llm-factor-trading` |
 
-2026-11-09 실제 Claude 연결 시험은 **합성 NAVER 자료**로 Sonnet 5.5를 2회 호출했습니다. 사건 분석 6.65초·후보 검토 7.05초로 합계 13.70초였고, 입력 8,923·출력 1,122토큰을 사용했습니다. 토큰 기준 추정 비용은 **0.029066달러**이며 확정 청구액이 아닙니다. 결과는 `FOLLOW_QUANT`였지만 최신 호가 검사에서 오래된 호가로 차단되어 **승인 적용·주문은 0건**입니다. 이 결과는 API 연결·응답 검증이며 삼성전자 전략의 수익성이나 실제 체결 검증이 아닙니다.
+**`E2E PASS`는 표시하지 않는다.** 오늘 도달한 단계는 14절에 적는다.
+
+## 3. 주 논문 및 참고 연구
+
+| 구분 | 논문 | 가져온 방법 | 가져오지 않은 것 |
+|---|---|---|---|
+| 주 논문 | *Large Language Models and Futures Price Factors in China* ([arXiv:2509.23609](https://arxiv.org/abs/2509.23609)) | LLM의 정량 팩터 가설 생성, 가격·거래량 정보 사용, 단일·복합 팩터, **예측력(IC)과 투자 성과의 분리 보고**, Long–Short 관점 | 중국 상품선물 횡단면 유니버스, 베이시스·기간구조 팩터(두 상품 장중 스프레드에는 해당 자료가 없음), 논문의 성과 수치 |
+| 검증 방법론 | *From Hypotheses to Factors: Constrained LLM Agents in Cryptocurrency Markets* ([arXiv:2604.26747](https://arxiv.org/abs/2604.26747)) | 검증 가능한 가설, **제한된 팩터 DSL**, 결정론적 계산, 고정 Train/Validation/Test, Walk-forward, 비용 반영, **실패 가설 기록**, 반복 횟수 제한 | 암호화폐 데이터·에이전트 구조의 세부 |
+
+- 두 논문의 방법을 **혼합해 응용**한 것이며, 어느 논문도 재현했다고 주장하지 않는다.
+- 주 논문은 중국 선물시장의 팩터 연구다. **국내 주식선물–지수선물의 장중 1분봉 스프레드에 적용한 것은 이 프로젝트의 새로운 응용**이고, 논문이 보고한 성과와 아래 우리 결과는 무관하다.
+
+## 4. 기존 전략과의 차이
+
+| | 3주차까지 / 4주차 기존 엔진 | 이번 작업 |
+|---|---|---|
+| 신호 | Rolling Z-score 평균회귀 1종 | 기준선 + 상대 모멘텀 대조군 + LLM 단일·복합 팩터를 **같은 데이터·체결·비용 모형**으로 비교 |
+| LLM 역할 | 장중 후보 검토(ENTER/REJECT) | **사전 팩터 연구자**(가설·수식 제안). 장중 검토는 SHADOW 기록만 |
+| 검증 | 당일 관측 | 22거래일 1분봉, 시간순 분할, Walk-forward, 비용 시나리오 4종 |
+| 전략 투입 조건 | 엔진 게이트 통과 | 게이트 + **사전 등록된 선정 정책**(표본 외 순손익·거래 수·비용 스트레스·하루 집중도) |
+| 운영 | 단일 프로세스, 시세 이상 시 종료 | 감독 프로세스(재시작·당일 분봉 이어받기), 대시보드·운영자 제어, BACKTEST/SHADOW/DEMO 모드 |
+
+기존 엔진(시세·후보·주문·체결·복구)은 그대로 쓰고, 연구·선정·운영 계층을 추가했다. 엔진 변경은 운영자 제어 연결과 재시작 이어받기 두 가지뿐이다.
+
+## 5. 거래 상품·거래소·월물
+
+오늘(11/12)은 11월물 만기일이라 엔진이 11월물 신규 진입을 차단한다. NH 공개 마스터와 시세 응답으로 12월물을 확인했다(추측으로 코드를 넣지 않음).
+
+| 레그 | 상품 | 코드 | 거래소 | 월물 | 최종거래일 | 확인 경로 |
+|---|---|---|---|---|---|---|
+| A (주식) | 삼성전자 주식선물 | `A116C000` | KRX | 2026-12 | 2026-12-10 | 공개 마스터 `stk_fut_opt.mst` + `/domestic/price` 교차 확인 |
+| B (지수) | 미니코스피200 선물 | `A056C000` | KRX | 2026-12 | 2026-12-10 | `/domestic/price-all-futures`(prd 05) + `/domestic/price` |
+
+후보 세 쌍을 [instruments.py](research/instruments.py)로 비교했다. 기준은 변동성이 아니라 **비용 차감 기회(전형적 되돌림 ÷ 비용 게이트 요구폭)와 체결 가능성**이다.
+
+| 후보 | 정수 헤지(오늘 가격) | 왕복비용 (A 레그 명목 대비) | 비용 게이트 요구폭 | Z=2 전형적 되돌림 | 기회/비용 | 비용 0 가정 기준선 (21일) | 판정 |
+|---|---|---|---|---|---|---|---|
+| 삼성전자–미니코스피200 | 19 : 1 (총명목 8,160만원, 오차 3.9%) | 51.2bp | 76.8bp | 22.4bp | 0.29 | 194건 +245.6만원 (건당 +1.3만원) | **선정** — 기존 엔진·주문 경로 그대로 사용 |
+| 삼성전자–SK하이닉스 | 9 : 1 (3,140만원, 3.9%) | 61.5bp | 92.2bp | 32.3bp | 0.35 | 153건 −4.6만원 (우위 없음) | 제외 — 비용 0에서도 우위 없음, DEMO 주문 경로 미검증 |
+| SK하이닉스–미니코스피200 | 현재 한도에서 **불가** (미니 1계약·1억원·오차 5%) | 19.5bp (5:2 가정) | 29.3bp | 26.2bp | 0.89 | 87건 +83.6만원 | 제외 — 한도 변경(미니 2~3계약, 총명목 1.5~2.3억원)은 승인·기록이 필요 |
+
+- 기회/비용 비율은 삼성전자–SK하이닉스(0.35)가 근소하게 높지만, 비용 0 가정에서도 평균회귀 우위가 없고(−4.6만원) 주문 경로가 검증되지 않아 **실행 재사용을 동률 판정 기준**으로 삼성전자–미니코스피200을 골랐다.
+- 실시간 호가폭 실측(오늘 12,629개 관측): 삼성전자 500원(1틱, 23.8bp), 미니코스피200 중앙값 0.08(4틱, 1.0bp). 백테스트의 호가폭 가정(1틱·4틱)과 일치한다.
+
+## 6. 계약승수·틱·증거금·거래시간
+
+| 항목 | 삼성전자 주식선물 | 미니코스피200 선물 | 출처 |
+|---|---|---|---|
+| 계약승수 | 10주 | 50,000원 × 지수 | 마스터·시세·`product-detail` |
+| 호가단위 | 가격대별: 5만~20만원 100원, **20만~50만원 500원**, 50만원 이상 1,000원 | 0.02pt (틱가치 1,000원) | KRX 주식선물 규칙, `product-detail` |
+| 오늘 가격·틱 | 약 209,000~213,000원 → 500원 ≈ **23.9bp** | 약 840~845pt → 0.02 ≈ 0.24bp | 09:01 시세 |
+| 1계약 명목 | 약 209만원 | 약 4,200만원 | 계산 |
+| 증거금 | 주문가능수량 128계약 / 예수금 1억원 → 계약당 약 78만원(추정) | 개시 21%·유지 14%, 계약당 개시증거금 8,802,360원 | `orderable-quantity`, `product-detail` |
+| 수수료(추정) | 0.0085% | 0.00145% | NH 공개 HTS 요율(2026-09-07). 11/11 DEMO 실측 7,123원 vs 추정 7,130원 |
+| 거래시간 | 09:00~15:45 | 08:45~15:45 (동시호가 08:30~08:45, 15:35~15:45, 최종거래일 15:20 종료) | `product-detail` |
+| 전략 운영 시간 | 진입 09:00~15:00, 강제청산 15:30 | 동일 | [config/domestic_demo.yaml](config/domestic_demo.yaml) |
+
+삼성전자 주식선물 가격이 11/10(198,900원)까지 20만원 아래였다가 11/11(206,500원)부터 넘어서 **호가단위가 5배**가 됐다. 과거 표본 대부분은 100원 틱 구간이므로, 오늘 주문 여부는 "오늘 호가단위" 비용으로 다시 계산한 결과로 판단했다(9절).
+
+## 7. 스프레드의 수학적 정의
+
+신호용 정규화 스프레드(무차원)와 화폐단위 손익을 구분한다.
+
+```text
+S(t)  = log(P_A(t)/P_A(ref)) − β · log(P_B(t)/P_B(ref))        ref = 당일 첫 분봉
+Z(t)  = (S(t) − μ_60(t)) / σ_60(t)                              t 시점까지의 60봉
+PnL   = side · [ q_A·m_A·(P_A,exit − P_A,entry) − q_B·m_B·(P_B,exit − P_B,entry) ] − 수수료     (원)
+```
+
+- **β**: 연구에서는 해당 세션 **이전** 최대 5거래일의 5분 로그수익률 회귀 기울기. 당일 자료는 쓰지 않는다. 실시간 엔진은 당일 이전 20개 일별 수익률 회귀(오늘 1.1854, R² 0.962)를 쓴다 — 추정 방식이 다른 점은 한계로 남긴다.
+- **헤지 수량**: `N_B = β · N_A`가 되도록 정수 계약을 고른다. 미니 1계약 기준 삼성전자 17~19계약, 헤지 오차 5% 초과 또는 총명목 1억원 초과면 거래를 거부한다. 방향 노출은 유효 베타로 상쇄되고, 잔차 노출(`residual_notional`)은 거래별로 기록한다.
+- **평균회귀 가정의 근거**: 학습 구간에서 60봉 Z와 30봉 뒤 스프레드 변화의 순위상관 −0.24(유효표본 기준 t −2.4), AR(1) 회귀속도 반감기 약 10봉. 다만 Test에서는 −0.11로 약해졌다.
+- 통계량은 봉 t까지의 자료로 만들고 주문은 **봉 t+1 시가**에 체결된다고 가정한다. 같은 봉의 과거 가격에 체결됐다고 가정하지 않는다.
+
+**기준선(Baseline)**: |Z| ≥ 2.0(3.5 미만) 진입, 진입 시점 평균·표준편차를 고정해 |Z| ≤ 0.5 목표·3.5 손절, 최대 30분 보유, |Z| ≤ 1.0에서 재준비. **상대 모멘텀(대조군)**: 10봉 스프레드 변화의 Z ≥ 1.5 + 거래량 확대(5봉/30봉 ≥ 1.2) + 방향 지속일 때 추종, 목표 1.5σ·손절 1.0σ. 대조군 파라미터는 사전에 고정했고 평균회귀 손실을 피하려고 사후에 전환하지 않는다.
+
+## 8. LLM 팩터 생성
+
+구현: [factor_generator.py](research/factor_generator.py) · [factor_dsl.py](research/factor_dsl.py). 기존 Claude 전송부(`llm_decision/anthropic_provider.py`)를 재사용했다. 모델 `claude-sonnet-5-5`, 2라운드 × 10개, 추정 비용 라운드당 약 0.03달러.
+
+**입력(학습 구간만)**: 스프레드 변화 표준편차(1·5·10·30·60봉), 자기상관, Z와 미래 변화의 상관, 두 레그 수익률 상관·변동성 비, 이전 세션 베타 목록, 시간대별 변동·거래량 분포, 무거래 봉 비율, **오늘 호가단위 기준 왕복비용과 비용 게이트 요구폭**, DSL 명세, 기존 팩터 목록. Validation/Test 자료는 넣지 않는다. 2라운드에는 **학습 구간 진단**(Train IC·거부 사유)만 되돌려 준다.
+
+**제한된 Factor DSL (v1.0)** — LLM이 만든 문자열은 실행하지 않는다. 파이썬 `ast`로 구문만 읽어 자체 AST로 바꾼 뒤 검증·계산한다(`eval`/`exec` 없음).
+
+| 구분 | 내용 |
+|---|---|
+| 입력 열 | `a_/b_` × `open, high, low, close, volume`, `spread`, `tod` |
+| 연산 | `lag, delta, log_return, rolling_mean/std/sum/min/max/zscore, ema, rolling_corr, rolling_beta, abs, sign, log, since_open, min, max, clip, + − × ÷` |
+| 인과성 | lag·window는 **양의 정수 상수**만. 음수 lag·0·실수·열 참조 거부. 롤링은 `min_periods = window`, **세션마다 초기화**(전일·야간 갭 미사용) |
+| 타입·차원 | 가격·거래량·로그·무차원 차원 추적. 가격+거래량, 가격×가격, 로그의 로그 거부. **최종 팩터는 무차원**이어야 함 |
+| 복잡도 | 노드 ≤ 40, 깊이 ≤ 8, lookback ≤ 300봉, 연산 비용 상한 |
+| 수치 안전 | 0 나누기·비양수 로그·분산 0 → NaN (Inf 없음). NaN이면 신호 차단 |
+| 금지 | 속성 접근·인덱싱·키워드 인자·문자열·비교·조건식·람다·임의 함수(`eval`, `exec`, `__import__`, `open` 등) |
+| 식별 | 정규형(교환법칙 정렬) → `sha256("dsl1.0:" + 정규형)` 해시. 동일 수식·학습 구간 상관/순위상관 ≥ 0.95는 중복 |
+
+팩터마다 `factor_id, hypothesis, formula, input_columns, lookback, expected_direction, holding_horizon, failure_conditions, generation_model, generation_prompt_hash, generated_at, data_cutoff, dsl_version`을 [factor_candidates.json](results/factor_candidates.json)에 저장한다. 사람이 쓴 참조 팩터 8개(범주별 1개: Spread Z-score, Relative Momentum, Relative Volume Shock, Volatility Ratio, Beta Stability, Mean-Reversion Speed, Spread Volatility Expansion, Time-of-Day)는 `generation_model: seed_library`로 구분해 LLM 기여와 섞지 않는다.
+
+**생성 결과 (삼성전자–미니코스피200)**: 제안 20개 → 유효 14, 중복 5, DSL 거부 1(`log(a_volume + 1)`: 상수와 거래량의 덧셈). 거부·중복도 사유와 함께 기록한다.
+
+LLM이 제안한 대표 팩터:
+
+| 팩터 | 수식 | 가설 | 실패 조건(LLM 기술) |
+|---|---|---|---|
+| `jump_zscore_bounce` | `-rolling_zscore(delta(spread,1),60) * clip(abs(rolling_zscore(delta(spread,1),60)),0,4)` | 큰 1봉 점프는 다음 몇 봉에 일부 되돌린다 | 추세가 음의 자기상관을 깨는 경우, 장 초·말의 넓은 호가 |
+| `short_ema_deviation_squared` | `clip(rolling_zscore(spread - ema(spread,30),120),-4,4) * abs(rolling_zscore(spread - ema(spread,30),120))` | 단기 EMA 대비 급한 이탈은 빠르게 되돌린다 | 뉴스로 재평가가 영구적인 경우 |
+| `extreme_z120_squared` | `clip(rolling_zscore(spread,120),-4,4) * abs(rolling_zscore(spread,120))` | 비용을 넘길 만큼 큰 극단 이탈만 신호로 쓴다 | 추세 세션에서 극단이 계속 확대 |
+
+## 9. 팩터 검증 방법
+
+구현: [factor_validator.py](research/factor_validator.py) · [backtest.py](research/backtest.py) · [pipeline.py](research/pipeline.py).
+
+**데이터** — NH 국내 DEMO `chart-minute` 1분봉(OHLC·거래량), 6종목 × 22거래일(2026-10-13~11-11), [data/research/minute_bars/](data/research/minute_bars/). 세션별로 근월물(11월물)을 쓰고 두 레그는 항상 같은 월물이다. 첫 세션은 베타 추정에만 쓰여 거래 가능 세션은 21일.
+
+**분할(시간순, 섞지 않음)** — Train 10일(10/14~10/27) · Validation 5일(10/28~11/03) · Test 6일(11/04~11/11). 추가로 Train 이후 11일에 대해 확장 창 Walk-forward(전일까지로 표준화·기울기 재추정, 임계값 고정).
+
+> **표본 경고**: 21거래일은 성과의 확정적 근거가 아니다. 거래 20건·거래일 20일 미만이면 Sharpe·Sortino를 계산하지 않고 승률에도 "신뢰 불가" 표시를 붙인다.
+
+**미래정보 차단**
+1. DSL이 미래 참조를 표현할 수 없다(8절).
+2. 모든 후보에 **절단 재계산 검사**를 돌린다: 임의 시점까지 자른 자료로 계산한 값이 전체 자료로 계산한 같은 시점 값과 일치해야 한다(불일치 0건이어야 유효).
+3. 표준화 평균·표준편차·기대 기울기(γ)·임계값(θ)은 Train에서만 정한다. θ는 Train 격자 {1.0, 1.5, 2.0, 2.5, 3.0}에서 고르고 Validation/Test로 다시 최적화하지 않는다.
+4. 미래 라벨 `S(t+h) − S(t)`는 평가에만 쓰고 세션을 넘지 않는다.
+
+**공정한 비교** — 모든 전략이 같은 봉·같은 체결 규칙(신호 다음 봉 시가)·같은 비용·같은 정수 헤지·같은 한도를 쓴다.
+
+**거래비용(양쪽 레그, 진입·청산 각각)**
+
+| 요소 | 모형 |
+|---|---|
+| Bid/Ask | 체결가를 호가폭의 절반만큼 불리하게 이동(삼성 1틱, 미니 4틱 폭 — 실시간 실측과 일치) |
+| 슬리피지 | 체결당 추가 0.5틱(기본). 0틱(11/11 실측 수준)·1틱(엔진 보수 가정) 시나리오 병행 |
+| 수수료 | 체결 금액 × 요율 |
+| 미체결·부분체결 | 백테스트는 전량 체결 가정(한계). 실행기는 10초 내 미헤지 해소·취소 후 체결분만 되돌림 |
+| 헤지 불일치 | 정수 계약으로 실제 손익 계산, 헤지 오차·잔차 노출 기록 |
+| 비용 게이트 | 엔진 규칙과 동일: 기대 총이익 > 왕복비용 × 1.5 일 때만 진입 |
+
+과거 호가 자료가 없으므로 호가폭은 **가정**이며 실제 체결 수익과 구분한다. 중간가 체결은 쓰지 않는다. 주 시나리오는 `today_tick_base`(오늘 호가단위 + 0.5틱)다.
+
+**평가 지표** — 순손익·계좌 수익률·거래 수·승률·평균 이익/손실·기대손익·Profit Factor·최대낙폭·평균 보유·수수료·최대 역행(MAE)·강제청산 손익·헤지 오차·하루 집중도·IC/Rank IC(유효표본 t)·Sharpe/Sortino(표본 충분 시).
+
+**선정 정책(사전 등록, [factor_selector.py](research/factor_selector.py))**
+1. LLM 전략이 기준선을 대체하려면: Validation·Test 순손익이 모두 기준선보다 크고, Test 거래 ≥ 5건, 표본 외 순손익 > 0, 슬리피지 1틱 스트레스에서도 > 0, Test 수익의 하루 집중도 ≤ 60%, Walk-forward 순손익 > 0.
+2. 아니면 기준선 유지 — 단 기준선도 표본 외 거래 ≥ 8건·순손익 > 0·Test > 0·스트레스 > 0을 만족해야 한다.
+3. 아니면 **신규 주문 중단, SHADOW**.
+후보 순위는 Validation만으로 정하고 Test는 최종 확인에 한 번만 읽는다.
+
+## 10. 선정된 최종 전략
+
+**결과: `baseline_zscore`, `live_mode = SHADOW`** — [selected_strategy.json](results/selected_strategy.json) (2026-11-12 09:36 고정, 이후 변경은 `history`에 누적).
+
+### 10.1 예측력 (Rank IC, 괄호는 유효표본 t)
+
+| 팩터 | 출처 | 보유(봉) | Train | Validation | Test | 방향 일치 |
+|---|---|---|---|---|---|---|
+| `seed_spread_z60` (기준선 신호) | 참조 | 30 | −0.237 (−2.4) | −0.232 (−1.6) | −0.111 (−0.8) | 예 |
+| `jump_zscore_bounce` | **LLM** | 5 | +0.383 (10.6) | +0.377 (7.4) | +0.225 (4.5) | 예 |
+| `short_ema_deviation_squared` | **LLM** | 10 | −0.435 (−7.3) | −0.388 (−4.5) | −0.156 (−1.8) | 예 |
+| `ema_deviation_burst` | **LLM** | 10 | −0.386 (−5.9) | −0.365 (−3.9) | −0.127 (−1.4) | 예 |
+| `extreme_z120_squared` | **LLM** | 10 | −0.237 (−3.9) | −0.260 (−3.1) | −0.188 (−2.4) | 예 |
+| `seed_relmom_10` (모멘텀 가설) | 참조 | 10 | −0.309 (−5.7) | −0.224 (−2.9) | −0.132 (−1.8) | **아니오** — 모멘텀이 아니라 반전 |
+
+LLM 팩터 여러 개가 기준선 신호보다 높은 IC를 **표본 외에서도** 유지했다. 가장 강한 `jump_zscore_bounce`는 삼성전자 500원 틱의 **호가 왕복(bid-ask bounce)** 을 잡는 신호여서, 시장가로 호가를 건너는 순간 사라진다.
+
+### 10.2 투자 성과 (주 시나리오: 오늘 호가단위 + 0.5틱, 비용 게이트 적용)
+
+| 전략 | Train | Validation | Test | Walk-forward | 판정 사유 |
+|---|---|---|---|---|---|
+| Baseline Z-score | 0건 | 1건 −35.2만원 | 2건 −50.7만원 | 3건 −85.9만원 | 표본 외 거래 3건 < 8건, 순손익 ≤ 0 |
+| Relative Momentum | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
+| LLM Single (`extreme_z120_squared`) | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
+| LLM Multi (상관 낮은 유효 팩터 최대 3개 평균) | 0건 | 0건 | 0건 | 0건 | 비용 게이트 통과 0건 |
+
+비용이 지배적이라는 점은 게이트를 끈 진단에서 드러난다(`today_tick_base_nogate`): 기준선 Train 101건의 비용 0 총손익은 +236.6만원(건당 +2.3만원)인데 호가·슬리피지 비용이 1,809.6만원(건당 17.9만원)이다. 슬리피지 0 시나리오에서도 기준선은 Train −82.6만원(11건)·Test −130.7만원(9건)이다. 과거(100원 틱) 호가단위 그대로 계산해도 Test 10건 −139.2만원이다.
+
+### 10.3 결론
+
+- **LLM 기여**: 예측력 측면에서는 있음(더 높은 표본 외 IC, 해석 가능한 수식), **비용 차감 투자 성과 측면에서는 확인되지 않음**.
+- 정책 3항에 따라 신규 주문을 멈추고 SHADOW로 실시간 신호만 기록한다. 장중에 새 팩터를 만들더라도 승인된 정책에 자동 반영하지 않는다.
+- 선정된 LLM 팩터가 없으므로 엔진에 팩터 게이트를 연결하지 않았다(`factor_gate: null`). 고정된 유효 팩터들의 실시간 값은 [factor_signals.csv](results/factor_signals.csv)에 `applied_to_orders=false`로 남긴다.
+- 다른 쌍도 같은 결론이다: SK하이닉스–미니코스피200은 비용이 낮아 게이트 통과 거래가 많지만 기준선 표본 외 28건 −469.7만원, 삼성전자–SK하이닉스는 표본 외 2건 −64.9만원. 세부는 `results/research_*/`.
+
+## 11. 주문·체결·위험관리 구조
+
+```text
+NH 웹소켓(KA/KB) → 1분봉·호가 → Quant 후보(Z, 정수 헤지, 비용 게이트)
+   → [선택] LLM 검토(ENTER/REJECT/WAIT) → 승인 재검사(최신 호가·비용·계좌)
+   → 두 레그 주문(PairExecutor) → 체결 확인 → 목표/손절/시간/15:30 청산 → 계좌 대사
+감독(supervisor) ── 중단 시 재시작 판단 · 일일 손실 한도 · 당일 분봉 이어받기
+대시보드 ── 읽기 전용 상태판 + 명령 파일로 중지/청산/재조회/대사 요청
+```
+
+**두 레그 상태 머신** — NH는 원자적 스프레드 주문을 주지 않으므로 두 개의 독립 주문으로 보내고 하나의 논리적 거래 ID(`candidate_id`)로 묶는다. 과제 예시 상태와의 대응:
+
+| 과제 상태 | 구현 |
+|---|---|
+| CANDIDATE / VALIDATED | 엔진 `candidate` → 승인 재검사 통과 |
+| SUBMITTING / PARTIALLY_FILLED | 실행기 `ENTERING`(주문 접수와 체결을 구분) |
+| HEDGED / OPEN | `OPEN`(두 레그 체결 수량 확인) |
+| EXITING / CLOSED | `EXITING` → `CLOSED` + `flat_verified` |
+| RECOVERY_REQUIRED / HALTED | `RECOVERY_REQUIRED`, `pipeline_halted`, 운영자 `halt_entries` |
+
+한쪽만 체결되면: 신규 진입 중단 → 미체결 주문 상태 재조회 → 10초 안에 해소되지 않으면 **미체결 레그 취소** → 체결분만 반대매매 → 잔고·주문 대사 → 평탄 확인 전까지 추가 거래 금지. 주문 응답 시간초과는 거절로 단정하지 않고 **재전송 없이** 주문내역을 조회하며, 결과가 불명확하면 `RECOVERY_REQUIRED`로 멈춘다. 계좌 잠금 파일과 실행 원장으로 중복 실행·중복 주문을 막는다.
+
+**위험 한도** ([config/domestic_demo.yaml](config/domestic_demo.yaml), 실행 중 변경 불가, 엔진 설정이 더 느슨하면 DEMO 시작 거부)
+
+| 한도 | 값 | 적용 위치 |
+|---|---|---|
+| 거래당 최대 손실 | 300,000원 | 엔진 `WEEK04_MAX_POSITION_LOSS_KRW`(진입 직전 최신 호가로 재검사) |
+| 일일 최대 손실 | 600,000원 | 감독 프로세스(도달 시 재시작 금지) |
+| 최대 총명목 | 1억원 | 엔진 사이징·승인 재검사 |
+| 상품별 최대 계약·주문당 수량 | 삼성 30, 미니 1 | 엔진 사이징 |
+| 두 레그 순노출 | 헤지 오차 ≤ 5% | 엔진 사이징 |
+| 최대 미헤지 시간 | 10초 | 실행기 |
+| 최대 호가 나이·레그 간 시차 | 5초·2초 | 엔진 |
+| 슬리피지 가정·비용 버퍼 | 1틱·1.5배 | 엔진 비용 게이트 |
+| 주문 재시도 | 0회 | 실행기 |
+| 최대 보유·청산 여유 | 30분·15:30(마감 15분 전) | 실행기 |
+
+손절·시간청산·강제청산은 LLM 호출과 무관하게 동작한다. 재시작하면 실행기가 원장과 실제 계좌(보유·미체결)를 먼저 대조하고, 다르면 진입하지 않는다.
+
+**LLM 장중 활용(선택 기능)** — 기존 LLM Bridge의 두 단계 검토(사건 분석 → 후보 검토)를 유지한다. 결정은 `ENTER/REJECT/WAIT`(과제의 `ALLOW/VETO/DEFER`에 대응)이고 근거·유효시간·모델 버전을 검증한다. 장중 검토의 효과는 검증되지 않았으므로 설정상 `intraday_reviewer: shadow`다.
+
+**대시보드** — `python -X utf8 -m week04.dashboard.server`(127.0.0.1 전용) 또는 `week04.dashboard.console`. 실행 모드·연결·장 상태·상품·호가·스프레드·Z·선정 전략·최근 신호·LLM 결과·주문 상태·보유·손익·수수료·한도 잔여·마지막 오류·다음 점검 시각을 보여 준다. 제어(신규 진입 중지·재개, 긴급 청산 요청, 주문 상태 재조회, 계좌 대사)는 `control_commands.jsonl`에 **요청만 기록**하고, 매매 프로세스가 자기 주문 스레드에서 한 번씩 처리한다. 대시보드가 죽어도 매매·위험관리는 계속된다.
+
+## 12. 실행 방법
+
+Python 3.12, 프로젝트 루트에서 실행한다. 인증값은 `week04/.env`에만 둔다([.env.example](.env.example)).
+
+```powershell
+py -3.12 -m venv week04/.venv
+& "week04/.venv/Scripts/python.exe" -m pip install -r "week04/Opportunity Engine/requirements.txt" numpy pandas tzdata
+```
+
+**BACKTEST — 저장 자료만 사용(네트워크·주문 없음)**
+
+```powershell
+# 저장된 LLM 제안을 API 호출 없이 그대로 재검증(오늘 결과 재현)
+python -X utf8 week04/run_strategy.py --mode BACKTEST
+# 새 LLM 제안으로 다시 연구(Claude API 비용 발생)
+python -X utf8 -m week04.research.pipeline research --pair samsung_mini --a-price-today 209000 --llm --rounds 2
+python -X utf8 -m week04.research.pipeline promote --pair samsung_mini
+```
+
+**당일 준비(읽기 전용 NH 호출)**
+
+```powershell
+cd "week04/Opportunity Engine"
+python -X utf8 run.py check-api --config config.local.json
+python -X utf8 run.py compare-stocks --config config.local.json --output results/compare_YYYYMMDD
+python -X utf8 run.py prepare-stock --config config.local.json --report results/compare_YYYYMMDD/stock_comparison_report.json --stock samsung --output results/prepare_YYYYMMDD
+python -X utf8 run.py check-account --config results/prepare_YYYYMMDD/config.prepared.json --timeout 10
+```
+
+**SHADOW — 실제 시세·가상 체결(NH 주문 없음)**
+
+```powershell
+python -X utf8 week04/run_strategy.py --mode SHADOW
+python -X utf8 -m week04.dashboard.server      # http://127.0.0.1:8765
+```
+
+**DEMO — NH 국내 모의계좌 주문**
+
+```powershell
+python -X utf8 week04/run_strategy.py --mode DEMO --confirm-demo-orders
+```
+
+DEMO는 ① 설정 `mode: DEMO`와 `demo.orders_approved` 승인 기록(승인자·시각·범위), ② 선정 전략 `live_mode = DEMO_ELIGIBLE`, ③ 엔진 설정이 위험 한도 이내, ④ `--confirm-demo-orders`가 모두 있어야 시작한다. **현재 선정 결과가 SHADOW이므로 이 명령은 주문 없이 거부된다.**
+
+**결과 정리**
+
+```powershell
+python -X utf8 -m week04.reporting --date 2026-11-12 --runs "shadow_quant_20261112*"
+```
+
+## 13. 테스트 결과
+
+`week04/tests` + `week04/Opportunity Engine/tests` **1,029건 통과, 실패 0건**(하위 검사 491건 포함, 2026-11-12 09:44, Python 3.12). 테스트별 PASS 목록은 [results/tests/pytest_full.log](results/tests/pytest_full.log), JUnit은 [results/tests/junit.xml](results/tests/junit.xml). 모두 외부 접속 없는 단위·통합 테스트이며 **실제 DEMO 주문 검증과는 별개**다(14절).
+
+| 요구 항목 | 테스트 |
+|---|---|
+| 현재 시점 이후 데이터 사용 방지 | `test_factor_dsl.py::test_values_do_not_change_when_future_bars_are_removed`, `::test_changing_future_bars_does_not_change_past_values`, `::test_sessions_are_independent` |
+| 음수 lag 차단 | `::test_negative_or_invalid_lag_and_window_rejected` (10개 수식) |
+| 0 나누기·NaN·Inf | `::test_division_by_zero_gives_nan_not_inf`, `::test_zero_variance_gives_nan`, `::test_nan_and_inf_inputs_never_produce_inf` |
+| 중복 팩터 탐지 | `::test_canonical_form_and_hash`, `::test_duplicate_factors_detected` |
+| 잘못된 DSL 거부 | `::test_invalid_expressions_rejected` (26개), `::test_dimension_errors_rejected` (11개), `::test_complexity_limits` |
+| 데이터 부족 시 신호 차단 | `::test_insufficient_history_blocks_the_signal` |
+| 결정론적 계산 | `::test_evaluation_is_deterministic` |
+| 스프레드·헤지 비율·승수·정수 계약 | `test_spread_backtest.py::test_spread_is_beta_hedged_log_return`, `::test_hedge_ratio_uses_multipliers_and_integer_contracts`, `::test_infeasible_hedge_is_refused`, `::test_tick_rule_changes_at_200k` |
+| 평균회귀·모멘텀 신호, 진입 후 청산 | `::test_mean_reversion_signal_direction`, `::test_momentum_signal_follows_the_move`, `::test_entry_then_exit_and_fills_use_next_bar_open`, `::test_no_position_left_open_at_session_end` |
+| 거래비용 반영·비용 초과 시 진입 거부 | `::test_costs_are_charged_on_both_legs_entry_and_exit`, `::test_entry_refused_when_cost_exceeds_expected_profit` |
+| 표본 외 데이터 누출 방지 | `::test_fitted_parameters_ignore_validation_and_test_data`, `::test_forward_label_never_crosses_sessions`, `::test_chronological_split_has_no_overlap`, `::test_prior_beta_uses_earlier_sessions_only` |
+| 선정 정책 | `::test_selection_keeps_baseline_unless_llm_adds_value`, `::test_selection_goes_shadow_when_baseline_fails_costs`, `::test_selection_rejects_concentrated_or_cost_fragile_strategies` |
+| 정상 두 레그 체결 | `test_two_leg_scenarios.py::test_normal_two_leg_fill_then_exit_ends_flat`, `test_execution.py::test_filled_pair_force_exit_and_verified_pnl` |
+| 첫 번째 레그만 체결 | `test_execution.py::test_second_leg_rejected_flattens_first_filled_leg` |
+| 두 번째 레그만 체결 | `test_two_leg_scenarios.py::test_only_second_leg_filled_is_unwound_without_new_entry` |
+| 부분체결 | `::test_partial_entry_is_cancelled_then_actual_fills_closed`, `::test_fill_during_cancel_uses_final_filled_quantity`, `::test_partial_exit_recovery_is_bounded` |
+| 주문 거절 | `::test_rejected_first_leg_has_no_second_entry` |
+| 주문 응답 타임아웃·중복 주문 방지 | `::test_unknown_send_is_never_retried`, `::test_ack_without_order_id_blocks_all_further_sends`, `::test_account_lock_blocks_second_executor` |
+| 정정·취소 실패 | `::test_cancel_ack_without_original_terminal_status_does_not_close` |
+| 연결 끊김·재연결 | `test_nh_websocket.py`(29건), `test_streaming.py`(28건), `test_supervisor.py::test_stream_halt_is_restarted` |
+| 프로그램 재시작 | `test_execution.py::test_restart_incomplete_journal_requires_recovery`, `test_bootstrap.py::LiveResumeTests`(5건), `test_supervisor.py`(11건) |
+| 외부에서 포지션 변경 | `::test_account_interference_never_liquidates_unowned_position`, `::test_existing_position_and_margin_shortfall_block_without_order` |
+| 청산 후 잔고 불일치 | `::test_flat_cannot_be_claimed_with_unsettled_order` |
+| 운영자 제어·대시보드 | `test_operator_control.py`(16건), `test_dashboard.py`(23건) |
+| DEMO 시작 조건 | `test_run_strategy.py`(13건) |
+
+## 14. 실제 국내 DEMO 거래 결과
+
+> 이 절은 장 종료 후 최종 수치로 갱신한다. 현재 값은 2026-11-12 09:50 기준이다.
+
+| 항목 | 값 |
+|---|---|
+| 선택 상품·월물 | 삼성전자 주식선물 `A116C000` – 미니코스피200 선물 `A056C000`, 2026-12 |
+| 국내 DEMO 계좌 | 09:04 조회 성공(9건 HTTP 200): 보유 0·미체결 0·주문내역 0, 주문가능현금 1억원, 주문가능수량 삼성 128 / 미니 11 |
+| 프로그램 가동 | 09:04 SHADOW 시작(Quant Only, 실제 시세·가상 체결) |
+| 전략 DEMO 주문 | **0건** — 선정 결과가 SHADOW라 주문 경로를 열지 않음 |
+| 체결·왕복 거래 | 0건 |
+| 실현손익·순손익 | 0원 (계좌 주문가능현금 변동 0원, 수수료 0원) |
+| 미청산 포지션 | 없음 |
+| 도달 단계 | `BACKTEST_VERIFIED`. `SHADOW_VERIFIED`와 `DEMO_*`는 아래 실측에 따라 갱신 |
+
+**오늘 운영 기록**
+- 09:04 첫 SHADOW 실행은 09:11에 DEMO 웹소켓 호가 1건이 허용 지연(2초)을 넘겨 도착해 엔진이 스스로 멈췄다(`delayed_stream_message`, fail-stop). 허용 지연을 11/11과 같은 5초로 두고 감독 프로세스로 재가동했다.
+- NH DEMO REST 분봉(`chart-minute`)이 **오늘자 삼성전자 12월물에 대해 09:39까지 5행만** 돌려줘(미니는 40행) 과거 분봉 초기 공급이 실패했다. 그래서 재시작 때 같은 파이프라인이 당일 웹소켓으로 만든 완료 분봉을 이어받는 대체 경로를 추가했다(09:46 재시작에서 27봉 이어받음).
+- DEMO 피드에서 미니코스피200 체결 틱이 간헐적으로 빠져 완료 분봉의 약 30%가 폐기된다(기존 무결성 규칙 유지). 기준선 60봉을 채우는 데 시간이 걸린다.
+- 실행별 신호는 [signals.csv](results/signals.csv), 계좌 스냅샷은 [account_snapshots.csv](results/account_snapshots.csv), 주문·체결·거래는 [orders.csv](results/orders.csv)·[fills.csv](results/fills.csv)·[trades.csv](results/trades.csv)(DEMO 원장만, 가상 체결은 섞지 않음)에 있다.
+
+**참고 — 2026-11-11(11월물) 실증 범위**: 주문 경로 스모크로 NH DEMO 주문 4건(삼성전자 17계약 매도·미니 1계약 매수 → 반대매매) 전량 체결, 평탄 확인, 장 마감 대사 완료. 계좌 실측 손익 −79,123원(수수료 7,123원 포함). 전략 주문은 0건이었다. 상세는 [DOMESTIC_DEMO_VALIDATION_20261111.md](DOMESTIC_DEMO_VALIDATION_20261111.md).
+
+## 15. 수익률·거래비용·손익 분석
+
+**실거래(오늘)**: 주문 0건, 순손익 0원, 계좌 수익률 0%.
+
+**백테스트(삼성전자–미니코스피200, 21거래일, 오늘 호가단위)** — 미니 1계약 + 삼성전자 약 19계약(총명목 약 8,160만원) 1회 왕복 기준:
+
+| 비용 요소 | 금액 | A 레그 명목 대비 |
+|---|---|---|
+| 호가폭 교차(삼성 1틱 × 190주분 + 미니 4틱) | 약 9.9만원 | 약 25bp |
+| 슬리피지(체결당 0.5틱 × 4회) | 약 9.6만원 | 약 24bp |
+| 수수료(4회) | 약 0.8만원 | 약 2bp |
+| **왕복 합계** | **약 20.3만원** | **약 51bp** |
+| 비용 게이트 요구 기대이익(× 1.5) | 약 30.5만원 | 약 77bp |
+| Z=2에서 목표까지 전형적 되돌림(1.5σ) | 약 8.9만원 | 약 22bp |
+
+- 60분 스프레드 표준편차는 중앙값 15bp, 상위 10% 25bp다. 요구폭 77bp에 닿으려면 표준편차가 약 51bp여야 하므로 게이트를 통과하는 봉은 전체의 0.07%뿐이다.
+- 비용 0 가정에서 기준선은 21일 194건 +245.6만원(승률 60%, 건당 +1.3만원)이다. **총 우위는 왕복 비용의 약 6%** 다.
+- 11/11 DEMO 실측(17계약, 틱 500원)은 왕복 −72,000원 + 수수료 7,123원으로, "호가폭 교차만" 모형(약 9만원)과 같은 크기다. 슬리피지 0 시나리오가 DEMO 체결에 가깝고, 0.5틱·1틱은 보수 가정이다. 어느 시나리오에서도 결론은 같다.
+- 수익이 특정 하루에 몰렸는지(하루 집중도), 최대낙폭, 강제청산 손익은 [strategy_comparison.csv](results/strategy_comparison.csv)에 전략·분할·시나리오별로 있다. 거래 수가 적어 Sharpe·승률은 성능 증거로 쓰지 않는다.
+
+## 16. LLM 사용에 따른 추가 가치
+
+| 비교 | 결과 | 근거 |
+|---|---|---|
+| 팩터 예측력(IC) | **있음** — 기준선 신호 Test −0.11 대비 LLM 팩터 절댓값 0.13~0.23, Validation에서도 방향 일치 | 10.1절 |
+| 비용 차감 투자 성과 | **확인되지 않음** — LLM 단일·복합 모두 표본 외 거래 0건(비용 게이트) | 10.2절 |
+| 기준선 대체 | 없음(기준선도 실패 → SHADOW) | `selected_strategy.json` |
+| Quant Only vs Quant + LLM VETO (장중 검토) | 차이 없음 — 11/11 진입 구간 9봉을 읽기 전용 재생한 결과 9/9 `FOLLOW_QUANT`, 어느 쪽이든 주문 0건. VETO 분기는 실제 모델로 관측되지 않음 | [reports/llm_shadow_20261111/](reports/llm_shadow_20261111/README.md) |
+| 연구 생산성 | 2라운드 약 36초·약 0.06달러로 서로 다른 기제 14개의 유효 수식. 1라운드 실패(차원 오류)·중복을 2라운드에서 줄임 | `factor_candidates.json`의 `llm_rounds` |
+
+팩터 생성 효과(사전 연구)와 장중 위험 검토 효과(VETO)는 따로 측정했고 섞지 않았다. LLM이 준 것은 "수익"이 아니라 **검증 가능한 가설의 폭과, 그 가설이 왜 비용 앞에서 무너지는지에 대한 설명 가능한 증거**다.
+
+## 17. 실패 사례·한계·개선 방향
+
+**실패 사례**
+- 모멘텀 가설(`seed_relmom_10`)은 방향이 반대였다(반전). LLM도 2라운드에서 이를 반영해 반전형으로 고쳤고, 순위가 같은 변형은 중복으로 걸러졌다.
+- IC가 가장 높은 팩터가 호가 왕복 효과였다. IC만으로 팩터를 고르면 체결 불가능한 신호를 고르게 된다.
+- 기준선 평균회귀는 게이트를 통과한 표본 외 3건이 모두 손실이었다(변동성이 큰 구간은 되돌림이 아니라 추세였다).
+- 첫 SHADOW 실행은 지연 틱 1건으로 7분 만에 멈췄고, REST 분봉 초기 공급은 NH 응답 문제로 실패했다.
+
+**한계**
+- 표본 21거래일. 최근 급등락 구간(코스피200 선물 일 3~5% 변동)에 치우쳐 있다.
+- 과거 호가·체결 자료가 없어 호가폭·슬리피지는 가정이다. 백테스트는 전량 체결을 가정한다.
+- 과거 대부분은 삼성전자 100원 틱 구간이다. 오늘 비용은 bp로 환산해 적용했지만 500원 틱에서의 가격 이산화는 재현하지 못한다.
+- 연구 베타(이전 5세션 5분 수익률)와 실시간 엔진 베타(20일 일별 수익률)가 다르다.
+- 실시간 분봉은 종가·거래량만 있어 OHLC를 쓰는 팩터는 SHADOW 기록에서 종가로 대체된다.
+- 실행기는 NH 응답에서 계약당 평균체결가를 검증하지 못하면 손익을 null로 둔다. 손익은 계좌 예수금 변동으로 확인한다.
+- 운영자 제어는 가상 브로커로만 검증했다. 신규 진입 중지 상태는 재시작 시 유지되지 않는다.
+- 선정된 LLM 팩터가 없어 "검증된 팩터의 실거래 반영"은 SHADOW 기록까지만 구현했다.
+
+**개선 방향**
+1. 삼성전자 레그를 지정가(수동 호가)로 바꿔 틱 비용을 지불하지 않는 체결 모형 — 부분체결·미체결 위험과 함께 검증.
+2. 비용이 낮은 SK하이닉스–미니코스피200(왕복 약 20bp)을 한도 변경 승인 후 재검토. 다만 기준선은 이 쌍에서도 표본 외 손실이었다.
+3. 5분·15분 봉과 더 긴 보유로 신호 크기를 비용 위로 올리는 방향의 LLM 탐색.
+4. 표본 60거래일 이상 확보 후 Block Bootstrap으로 유의성 재평가.
+5. 실시간 호가를 계속 저장해 비용 가정을 실측으로 교체.
+
+---
 
 ## 폴더 구성
 
-| 경로 | 역할 |
-| --- | --- |
-| `week04/Opportunity Engine/` | 시세·정량 후보·위험 재검사·주문·체결·청산과 통합 실행 |
-| `week04/llm_decision/` | 기업 자료 수집·증거 스키마·실제 모델 API 전송·검토 기록 지원 |
-| `week04/riskcollector/` | 공용 위험 검토 지원 코드·저장소·기존 모델 연결 호환 모듈 |
-| `week04/data/` | LLM 실행·감사 기록. 실행 코드는 포함하지 않음 |
-| `week04/reports/` | 분석 보고서와 공유 자료 |
-
-기존 저장소 루트의 `riskcollector/`와 `data/`는 위 4주차 경로로 모았습니다. NH·Claude 인증 설정은 모두 `week04/.env`를 사용합니다.
-
-### 기존 NAVER 구현·검증 이력
-
-아래 기록은 삼성전자 전환 전에 확보한 NAVER·미니코스피200 자료입니다. 삼성전자 실측 결과로 해석하지 않습니다.
-
-2026-11-09 국내 모의 인증·종목 조회와 두 상품의 실제 체결·호가·분봉 수신을 확인했습니다. 과거 초기 공급은 10:24 참조 구간 누락·시간초과, 10:41 추가 페이지 HTTP 401, 10:53 좁은 시간창 응답의 개수 검증에서 실패했습니다. 이후 **저장된 10:53 응답을 이전 웹소켓 기록들과 함께 대조해 공통 67개 분봉 검증·초기 공급·베타 계산을 확인**했습니다. 새 API 호출 없이 실제 저장자료를 재검증한 결과입니다.
-
-11:06의 수정 후 실제 `check-history` 실행은 조회 2건으로 공통 94개 분봉 초기 공급에 성공했습니다. 09:01~10:34 봉을 확보했으며, 마지막 60개 1분 수익률로 계산한 베타는 0.3611815, R²는 0.1560037입니다. 표본 확보·계산 성공이며, 여러 거래일 관계나 평균회귀 수익성 검증 완료는 아닙니다. 과거 분봉 진단 확대를 멈추고 일별 종가를 확인했으며, **12:07 일봉 조회는 공통 37개 가격 확보에 성공**했습니다. 이를 이용한 36개 수익률의 예비 베타는 0.116258, R²는 0.031946입니다. 상세 한계는 [일별 종가 예비 분석](reports/daily_beta_review_20261109.md)에 정리했습니다. 당시 NAVER 엔진의 베타는 분봉 기준이었으며, 현재 삼성전자 설정은 위의 일봉 고정 방식으로 전환했습니다. 시장 관계·장시간 안정성·실제 LLM 판단·주문·청산 통합 검증은 남아 있습니다.
-
-실제 저장자료의 공통 봉 종료 시각은 09:01~10:07이며, 마지막 60개 1분 수익률(종료 시각 09:08~10:07)의 베타는 0.3383556, R²는 0.1221431입니다. 과거 자료 반영 지연이 있으므로 현재 시점의 베타나 전략 수익성으로 해석하지 않습니다. 상세 기록은 `Opportunity Engine/results/history_validation_replay_20261109_110146_6cf078/report.json`에 있습니다.
-
-상세 구현 현황, LLM 입력·응답 형식, 남은 작업은 [Opportunity Engine 설명](<Opportunity Engine/README.md>)을 참고합니다. 아래의 API 오류 감사는 별도로 진행했던 작업입니다.
-
-저장 자료를 이용한 **[장중 수렴 탐색](reports/intraday_spread_20261109/report.md)**도 구현·실행했습니다. 평가일 이전 일봉으로 베타를 고정하고, 연속된 이전 60분의 평균·표준편차로 괴리를 찾은 뒤 신호 당시 기준을 고정해 추적합니다. 11월 6일 잠정 분봉의 3건은 목표 1·손절 1·30분 종료 1건이었고, 11월 9일 오전 1건은 자료 종료로 결과 미관측입니다. 이 30분은 당시 연구 조건이며 현재 운용의 최대 보유 60분과 구분합니다. 수익률·체결 검증이 아니며, 분석 당시 운용 조건과 엔진을 변경하지 않았습니다. 분석 중 API 요청·주문은 0회입니다.
-
-## 인증 설정
-
-`week04/README.md`와 같은 폴더에 **`.env` 파일을 직접 만들고 UTF-8로 저장**합니다. 위치는 `week04/.env`이며, 파일 이름이 `.env.txt`가 되지 않도록 합니다. 이미 파일이 있다면 다시 만들거나 덮어쓰지 않습니다.
-
-**NH 국내 모의 인증과 Claude API 키·모델 설정을 모두 이 파일 하나에 작성**합니다. 기존 NH 값은 그대로 두고 빠진 Claude 항목만 추가합니다. 아래 키 문자열은 자리표시자이므로 본인 값으로 바꾸며, 이 예시로 기존 파일 전체를 덮어쓰지 않습니다.
-
-```dotenv
-NH_ENV=DEMO
-NH_APP_KEY=발급받은_국내_모의_APP_KEY
-NH_APP_SECRET=발급받은_국내_모의_APP_SECRET
-
-WEEK04_LLM_PROVIDER=anthropic
-ANTHROPIC_API_KEY=발급받은_CLAUDE_API_KEY
-ANTHROPIC_MODEL=claude-sonnet-5-5
-ANTHROPIC_EFFORT=low
-ANTHROPIC_MAX_OUTPUT_TOKENS=4096
+```text
+week04/
+├── README.md                     이 문서
+├── run_strategy.py               BACKTEST / SHADOW / DEMO 진입점
+├── supervisor.py                 재시작 감독(재시작 조건·일일 손실 한도·분봉 이어받기)
+├── reporting.py                  실행 근거 → results/ 정리
+├── config/domestic_demo.yaml     모드·월물·위험 한도·승인 기록
+├── research/                     factor_dsl · factor_generator · factor_validator · factor_selector
+│                                 backtest · data · pipeline · instruments · collect_bars
+├── dashboard/                    state · console · server · control · page.html
+├── Opportunity Engine/           기존 엔진(시세·후보·LLM 검토·주문·체결·복구) + operator_control
+├── data/research/minute_bars/    NH 1분봉 원본(6종목 × 22거래일)
+├── results/                      instrument_selection · factor_candidates · factor_validation
+│                                 strategy_comparison · selected_strategy · signals · factor_signals
+│                                 orders · fills · trades · account_snapshots · pnl_summary
+│                                 execution_report · research_<pair>/ · tests/
+├── screenshots/                  실제 대시보드 화면
+└── tests/                        연구·감독·대시보드·모드 테스트
 ```
 
-`ANTHROPIC_MAX_OUTPUT_TOKENS`는 응답 출력 상한이며 매번 사용하는 토큰 수가 아닙니다. 빈 설정 틀은 [.env.example](.env.example)에 있습니다.
-
-- `week04/run.py`와 `live`, `check-api`, `check-history`, `check-history-range`, `check-history-windows`, `check-history-daily`, `compare-stocks`는 현재 터미널 위치와 무관하게 기본 `week04/.env`를 자동으로 읽습니다.
-- 파일이 있으면 해당 파일의 인증정보만 사용합니다. 빠진 값이나 오류를 다른 환경변수로 보충하지 않습니다. 기존 NH 조회 명령은 기본 파일이 없을 때만 환경변수를 사용하지만, `week04/run.py`는 지정한 `.env` 파일이 필요합니다.
-- 이미 발급한 국내 모의 토큰을 쓰려면 `NH_ACCESS_TOKEN`을 추가할 수 있습니다. 이 값이 있으면 키·시크릿보다 우선하므로, 키로 새 토큰을 발급받을 때는 해당 항목을 비워 두거나 제거합니다.
-- 별도 인증 파일을 쓰려면 해당 명령에 `--env-file "인증파일경로"`를 지정합니다.
-- `.env`는 기존 Git 제외 규칙에 포함됩니다. 실제 키는 README나 공유 파일에 작성하지 않습니다. 팀원도 이 안내에 따라 자신의 `.env`를 만듭니다.
-- `demo`, `replay`, `ws-replay`, `prepare-stock`은 인증 파일을 읽거나 API에 접속하지 않습니다. LLM 설정도 기본 `week04/.env`를 사용하며 다른 주차의 파일을 자동으로 읽지 않습니다.
-
-## 실행
-
-2026-11-10 앱에 저장된 국내 모의 토큰으로 계좌 조회 9건이 모두 성공했다. 같은 인증 경로를 통합 실행에 사용하려면 `python -X utf8 week04/run.py --demo-orders --use-app-token`을 사용한다. 베타 준비·분봉·웹소켓·계좌·주문에서 같은 인증 객체를 공유하며, 앱 토큰 오류 시 자체 발급으로 대체하지 않는다. 이 계좌 검사는 실제 매매·체결·청산의 성공을 뜻하지 않는다.
-
-아래 명령은 프로젝트 루트에서 실행합니다. 현재 통합 경로는 다음과 같습니다.
-
-```powershell
-python -X utf8 week04/run.py --check-config
-python -X utf8 week04/run.py
-```
-
-`--check-config`는 외부 접속 없이 키·설정 파일의 유무만 검사하며 인증 성공을 검증하지 않습니다. 기본 실행은 실제 시세·실제 Claude 판단·가상 주문입니다. **NH 국내 모의계좌 주문**까지 연결하려면 `python -X utf8 week04/run.py --demo-orders`를 사용합니다. 기업 자료·위험 정책의 자동 준비와 한계는 [통합 실행 안내](PIPELINE_RUN.md)에 있습니다.
-
-`week04/run.py`의 기본 실행 시간은 23,400초(6시간 30분)입니다. 동시에 한 페어만 보유하며, 청산 후 잔고·미체결이 없는 상태가 확인되면 60초 대기와 `|Z| ≤ 1` 재준비 조건을 거쳐 다음 후보를 기다립니다. 재진입도 새 후보마다 LLM 승인과 최신 시세·계좌 재검사를 받아야 합니다. 신규 진입은 15:00 전, 당일 청산은 15:30까지이며 복구 필요·시세 단절·종료 상태에서는 재진입하지 않습니다. `--duration`으로 더 짧게 지정하면 최대 보유 60분에 도달하기 전이라도 실행 종료 시 포지션 청산을 시도합니다.
-
-기존 가상 시세로 후보 생성 흐름만 확인할 때는 인증정보 없이 실행할 수 있습니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" demo
-```
-
-실제 웹소켓 수신 전에는 다음 진단으로 국내 모의 인증과 실제 종목 자료부터 확인합니다. 추가 패키지 설치 없이 실행할 수 있으며 주문은 하지 않습니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" check-api --config "week04/Opportunity Engine/config.local.json"
-```
-
-결과는 `Opportunity Engine/results/api_check_.../report.json`에 저장됩니다. 그 결과와 `Opportunity Engine/config.example.json`을 참고해 **실제 종목코드·월물 등 상품 설정을 담은 `config.local.json`**을 준비해야 합니다. 예시 파일은 삼성전자용 설정 틀이며 실제 종목·월물과 수수료는 확인해야 합니다. 11월 9일 로컬 설정에는 위 표의 삼성전자·미니 코드와 당일 일봉 베타를 반영했습니다. 진단·웹소켓 명령의 자세한 범위는 [Opportunity Engine 설명](<Opportunity Engine/README.md>)에 있습니다.
-
-```powershell
-python -X utf8 -m pip install -r "week04/Opportunity Engine/requirements.txt"
-python "week04/Opportunity Engine/run.py" live --config "week04/Opportunity Engine/config.local.json" --duration 300
-```
-
-`live`는 국내 모의 API에 접속하여 시세를 수집하고 후보를 기록합니다. 현재 주문·체결·자동 청산은 실행하지 않습니다.
-
-기존 정상 수집 기록이 있다면 먼저 다음 명령으로 과거 분봉 조회와 통계 준비 상태만 확인합니다. 접근토큰과 REST만 사용하며 웹소켓 접속키 발급·실시간 수신 대기·주문은 하지 않습니다. 별도 패키지 설치 없이 실행할 수 있습니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" check-history `
-  --config "week04/Opportunity Engine/config.local.json"
-```
-
-결과는 `results/domestic_demo_history_check_.../history_check_summary.json`과 `warmup_report.json`에 저장됩니다. `history_loaded`, `sufficient_samples`, `calibration_ready`와 `reason`을 먼저 확인합니다. HTTP 오류가 나면 `http_status`·`api_error_codes`도 표시하며 인증정보·서버 메시지 원문은 기록하지 않습니다. 응답 형식 오류는 보고서 각 요청의 `response_shape`에 자료형·선언 개수·실제 배열 길이를 남깁니다. 준비되면 `beta`, `r_squared`도 표시되지만 수익성이 검증됐다는 의미는 아닙니다. `--history-reference "기준관측파일/observations.jsonl"`로 대조할 기존 자료를 지정할 수도 있습니다.
-
-조회·검증이 성공한 뒤 다음 `live --warmup`으로 과거 표본과 실시간 수신을 연결합니다. `--warmup`을 생략하면 기존의 실시간 수집 동작을 유지합니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" live `
-  --config "week04/Opportunity Engine/config.local.json" `
-  --warmup --duration 300
-```
-
-두 명령은 최근 20개 웹소켓 파일 중 두 종목의 유효한 완료 봉이 3개 이상인 기록들을 함께 사용해 REST 분봉의 종가·거래량·시각을 검증합니다. 최근 7일 이내 자료만 사용하고 파일별 마지막 40개 봉까지 사용하며, 중복은 제거하고 같은 봉의 가격·거래량 충돌은 차단합니다. 기준 기록이 없을 때만 먼저 위의 5분 `live` 수집을 진행합니다. `--history-reference`를 지정하면 해당 파일만 사용하며, `live`에서는 `--warmup`과 함께 지정합니다. 선택 파일들은 `reference_files`에 기록됩니다. 초기 공급에 실패하면 이유를 `warmup_report.json`에 남기고 일반 웹소켓 표본 준비를 계속합니다. 성공한 초기 자료는 `warmup_history.jsonl`과 재생용 `ws_messages.jsonl`에 기록됩니다.
-
-현재 삼성전자 설정은 일봉 베타를 별도로 고정하므로 장중 기준용 완료 분봉 60개가 필요합니다. `beta_calibration=null`인 이전 분봉 베타 모드만 60개 수익률에 최소 61개 과거 가격이 필요합니다. 초기 자료를 넣는 순간 후보·호가·LLM 판단을 만들지 않으며, 첫 실시간 완료 봉부터 평가합니다. 추가 페이지를 생략하고 필요한 시간창으로 조회하며 과거 조회 시작 사이에 최소 0.25초 간격을 두도록 보완했습니다. 이는 초기 자료 일괄 조회의 속도 조절이며 실시간 시세 폴링은 아닙니다. 11:06 실제 초기 공급은 성공했지만, 여러 날의 조회 범위·상품 정보·수수료 확정과 수익성 검증은 남아 있습니다. 조회 제한·검증 조건·재생 방법은 [상세 설명](<Opportunity Engine/README.md#과거-분봉으로-초기-표본-공급>)에 있습니다.
-
-### 이전 여러 날의 자료 확보 여부
-
-`check-history`는 필요한 표본이 모이면 조회를 멈춥니다. 여러 날의 자료가 있는지 확인할 때는 다음 명령을 사용합니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" check-history-range --config "week04/Opportunity Engine/config.local.json" --weekdays 20
-```
-
-오늘을 제외한 최근 20개 평일을 두 종목 각각 1회씩 조회합니다. 2026-11-09 실행 기준 대상은 10월 12일~11월 6일이며, 주말은 제외하고 공휴일 여부는 별도로 확정하지 않습니다. 같은 월물만 조회하고 다른 월물로 자동 연결하지 않습니다. 웹소켓·주문·베타 계산 없이, 차트 최대 40회와 아래 조건의 인증 비교 최대 1회를 조회하며 기존 0.25초 간격 제한을 적용합니다.
-
-차트 점검 시작 후 60초가 지나면 새 요청을 중단합니다. 진행 중 요청과 사전 인증은 각각 최대 10초가 추가될 수 있습니다. HTTP 401·403·429 또는 연속 2건의 통신·서버 오류가 발생하면 중단하고 미조회 날짜를 구분합니다.
-
-`401 / EGW023`에만 시간 예산 안에서 동일 토큰으로 미니선물 현재가 경로를 1회 비교하고 `auth_control`에 기록합니다. 분봉 재시도·토큰 재발급 없이 원래 실패와 수집 중단 상태를 유지합니다. `request_auth`는 클라이언트 요청 객체의 인증 헤더·Bearer 토큰 유무만 기록하며, 토큰 값이나 서버 수신 여부를 저장하지 않습니다.
-
-결과는 `results/domestic_demo_history_range_check_.../history_range_report.json`과 `history_range_summary.json`에 저장됩니다. `weekdays_with_both_legs`는 두 종목에서 같은 시각의 양수 거래량 자료를 함께 확보한 날짜 수이며 `common_bars`는 그 공통 봉 수입니다. 상세 보고서에서 날짜별 반환 시간 범위·누락 시간·0 거래량·응답 형식 오류를 확인할 수 있습니다. 빈 결과만으로 휴장·무체결·자료 미제공을 구분하지 않습니다.
-
-날짜별 첫 페이지의 확보 범위를 보는 진단이므로 하루 전체가 수집됐다는 뜻은 아닙니다. 과거 날짜별 시각·거래량의 독립 대조와 매매용 표본 검증은 별도이며, `history_loaded=false`·`time_label=unverified`는 이 진단의 정상 표기입니다. 기존 베타 추정 기간·매매 설정은 변경하지 않습니다.
-
-11:29 실제 점검에서는 20개 평일 중 6개를 조회한 뒤 60초 예산으로 중단됐습니다. 11월 6일 NAVER 362개·미니 366개 중 공통 362개(라벨 09:00~15:34)를 확보했습니다. 11월 5일·4일·3일·2일·10월 30일은 미니가 각 395개를 반환했지만 NAVER는 모두 10초 시간초과였습니다. 나머지 14일은 미조회입니다. 따라서 NAVER의 더 오래된 자료 부재나 보존기간 제한으로 단정할 수 없습니다.
-
-### 시간초과 날짜의 작은 구간 점검
-
-다음 명령은 **현재 설정의 주식선물만** 11월 5일 09:40~09:59와 13:00~13:19의 두 20분 구간으로 나눠 조회합니다. 현재 삼성전자 설정에서는 삼성전자를 조회하며, 아래 NAVER 결과는 전환 전 이력입니다. 미니와 이미 성공한 날짜를 재조회하지 않습니다.
-
-```powershell
-python "week04/Opportunity Engine/run.py" check-history-windows --config "week04/Opportunity Engine/config.local.json" --date 2026-11-05 --leg stock
-```
-
-명시한 과거 평일·선택 레그의 두 시간창만 조회하며 각 요청은 최대 10초입니다. 결과는 `results/domestic_demo_history_windows_check_.../history_windows_report.json`에 저장합니다. `windows`의 개별 성공·빈 응답·실패와 `outside_time_rows`를 함께 확인합니다. 서버가 시간조건을 무시하면 범위 밖 행은 제외하고 기록합니다. 두 창에서 자료가 확보되어도 전일 수집이나 여러 날 베타 검증 완료를 뜻하지 않습니다. 날짜는 오늘 이전 최근 60일 이내 평일만 지정할 수 있습니다.
-
-11:39 실제 실행에서는 11월 5일 NAVER 09:40~09:58의 19개 봉을 약 7.1초에 받았습니다. 오후 13:00~13:19 요청은 10초 시간초과였습니다. 해당 날짜의 과거 자료 존재는 확인됐지만 오후 자료 부재나 서버 내부 원인은 확정할 수 없습니다. 09:59가 빠진 이유도 무체결·시간조건 경계·응답 누락 중 무엇인지 미확정입니다.
-
-### 베타 추정용 일별 종가 확보 여부
-
-```powershell
-python "week04/Opportunity Engine/run.py" check-history-daily --config "week04/Opportunity Engine/config.local.json"
-```
-
-오늘을 제외한 과거 180달력일 범위에서 **현재 설정된 두 선물의 동일 월물 일봉**을 각각 1회 조회합니다. `/trade/v1/domestic/chart-daily`를 사용하며, 종목별 요청 건수는 300개·요청 제한시간은 10초입니다. 응답 필드의 종가를 사용하고 정산가로 간주하지 않습니다. 다른 월물·현물·연결선물로 자동 전환하지 않습니다.
-
-`common_close_count`는 같은 날짜에 두 종목 모두 양수 종가·거래량을 가진 일봉 수입니다. 60개 일간 수익률에는 최소 61개 가격이 필요하므로 `close_count_sufficient`로 개수만 점검합니다. 오늘·미래·주말·요청 범위 밖 자료와 충돌 자료는 사용하지 않습니다. 거래일 누락 여부와 일간 베타의 장중 적용성은 별도 검증이며, `calibration_ready=false`·`history_loaded=false`는 정상입니다. 이 조회 진단 자체는 현재 베타와 매매 설정을 변경하지 않습니다.
-
-결과는 `results/domestic_demo_daily_history_check_.../daily_history_report.json`과 `daily_history_summary.json`에 저장됩니다. `legs`에서 각 종목의 확보 개수·기간·오류를, `common_close_count`와 `first_common_date`·`last_common_date`에서 공통 범위를 확인합니다. 현재 월물의 거래 이력이 부족하면 180일을 요청해도 61개 가격을 확보하지 못할 수 있습니다.
-
-11:57 첫 실행은 NAVER 요청이 HTTP 401·`EGW023`으로 거절돼 종가를 확보하지 못했습니다. 공식 오류표상 “Authorization 헤더 누락”이며 원인은 아직 미확정입니다. 같은 명령을 다시 실행하면 헤더 구성 여부를 비밀 값 없이 기록하고, 같은 오류일 때만 동일 토큰으로 미니 선물 목록을 한 번 비교해 `auth_control`에 남깁니다. 비교 성공만으로 일봉 문제 해결이나 서버 결함을 확정하지 않습니다. 재인증·일봉 재시도·주문은 추가하지 않았습니다.
-
-12:07 재실행에서는 두 일봉 조회 모두 성공해 비교 조회를 하지 않았습니다. NAVER 56개 중 앞부분 19개는 거래량 0이었고, 양수 거래량 공통 종가 37개(9월 11일~11월 6일)를 확보했습니다. 기존 61개 가격 조건은 미충족입니다. 저장 자료만으로 전체 36개 수익률과 최근 20개 수익률을 예비 계산했지만, 당시에는 거래일 목록의 독립 검증·운용 베타 전환·장중 평균회귀 검증이 남아 있었습니다. 현재 삼성전자 베타 전환은 별도의 13:34 비교 보고서를 사용했습니다. [분석 보고서](reports/daily_beta_review_20261109.md)를 참고합니다.
-
-### NAVER·삼성전자·SK하이닉스 비교
-
-```powershell
-python "week04/Opportunity Engine/run.py" compare-stocks --config "week04/Opportunity Engine/config.local.json"
-```
-
-`week04/.env`로 인증하고 공개 마스터에서 **설정과 같은 월물**의 세 주식선물을 찾습니다. 현재가 응답의 종목코드·이름·만기·승수를 대조하고, 미니코스피200을 포함한 네 종목의 과거 일봉을 각각 한 번 조회합니다. 현재 설정은 2026년 11월물이며 다른 월물로 자동 변경하지 않습니다.
-
-- **베타·R²:** 네 종목 모두 자료가 있는 같은 날짜쌍의 일별 수익률로 10·20·30·60개 표본을 비교합니다. 부족한 기간은 추정 불가로 표시하고, 전체 가용 표본의 탐색치도 별도로 제공합니다.
-- **유동성:** 조회 시 누적 거래량·미결제약정·매수/매도 호가 차이와 최근 최대 20개 공통 날짜의 거래량 중앙값을 표시합니다. 계약 수 기준 거래량은 종목별 거래대금과 다릅니다.
-- **조회 범위:** 공개 마스터 1회, 현재가 최대 4회, 일봉 최대 4회와 필요한 인증 1회입니다. 일봉은 오늘을 제외한 과거 180달력일의 첫 페이지이며, 수신 행 중 거래량 0·누락 날짜를 건너뛰어 수익률을 만들지 않습니다. 요청 시작 간격은 최소 0.25초, 요청별 제한은 10초이며 401·403·429 이후에는 추가 시세 조회를 중단합니다.
-
-결과는 `results/domestic_demo_stock_comparison_.../stock_comparison.md` 표와 `stock_comparison_report.json` 상세 자료에 저장합니다. `stock_comparison_summary.json`은 콘솔과 같은 요약입니다. R²가 높아도 당일 수렴·수익성이 검증된 것은 아니며, 다음 단계에서 장중 수렴과 비용·정수 계약 헤지를 확인해야 합니다. 현재가는 순차 스냅샷으로 호가 잔량·거래소 갱신시각을 검증하지 않습니다. **기존 엔진의 선택 종목·베타·임계치 설정은 변경하지 않으며 주문하지 않습니다.** 비교 코드의 오프라인 검증과 실제 API 실행 여부를 구분합니다.
-
-## 기존 API 오류 감사
-
-4주차 과제(복수상품·스프레드 전략)에 앞서 수행한 **API·공식 문서·공개 SDK 오류 제보용 감사**입니다. 결과 전체는 [error_audit/](error_audit/README.md) 에 있고, 팀원이 바로 읽을 문서는 [error_audit/reports/NOTION_ERROR_REPORT.md](error_audit/reports/NOTION_ERROR_REPORT.md) 입니다.
-
-### 결과 한눈에 (2026-11-06)
-
-| 구분 | 건수 |
-| --- | --- |
-| 확인된 독립 오류 | 24 (SDK 버그 1, 문서 오류 9, 명세≠실응답 14) |
-| 제출 추천 | 24 |
-| 서버 의심 / 정책 확인 / 미재현 | 2 / 5 / 1 |
-| 기존 제보 중복(제외) | 3 |
-
-제보 가치 상위: 해외 현재가 다종목 요청 시 빈 본문(F24), 해외 주문 성공코드 `00000` vs 문서 `0`(F08), 국내 주문상태 코드 3 다의미(F32), 해외 정정·취소 이력 소멸(F36), 국내 차트 페이징 미작동(F16).
-
-### 검증 범위
-
-- 정적: 개발자센터 명세 49개 + 백엔드 IO 포맷, 오류코드 문서 3종, 공식 Java SDK(jar 바이트코드 포함)
-- 로그 재생: week02·week03 DEMO 응답 25,000행 이상, 제3자 캡처 152건
-- 모의서버 실측: 읽기 전용 87회 + WebSocket 2세션, 모의주문 10건(국내 10KTB, 해외 MCL) — 모두 잔고 0·미체결 0 확인, 실계좌 0회
-
-제출 전 남은 일: 팀 오류-문의 채널 최신 글과 중복 대조.
+실행 폴더(`Opportunity Engine/results/…`)의 원시 웹소켓·원장은 Git에 넣지 않는다. 결과 파일의 주문번호는 해시로 가리고 계좌번호·인증값은 기록하지 않는다.
