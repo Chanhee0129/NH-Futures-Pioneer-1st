@@ -1,0 +1,2008 @@
+{
+  "generated": {
+    "utc": "2026-11-12T07:54:44+00:00",
+    "kst": "2026-11-12T16:54:44+09:00"
+  },
+  "min_train_days": 8,
+  "config_logical_hash": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+  "inputs": {
+    "history": {
+      "MGC": "7df6223c3d4939d1944cd5e2e90bed352019fbcf6ea03c9a728b5ebaf3684a55",
+      "MCL": "ebf441e0ab11f56dff8103c73a496c73a50aa44a2d0b4fbe86d588015194ae73"
+    },
+    "capture_sha256": "00adeeee33a65c3c2d460899744cee48b871445c91ecc3d1b86aa35453e90ad3"
+  },
+  "roots": {
+    "MGC": {
+      "days": 22,
+      "oos_days": 14,
+      "oos_first": "2026-10-23",
+      "oos_last": "2026-11-11",
+      "round_trip_cost_usd": 9.0,
+      "h1_reproduction": {
+        "status": "IDENTICAL",
+        "stored_trades": 38,
+        "regenerated_trades": 38,
+        "stored_net_usd": -200.0,
+        "regenerated_net_usd": -200.0,
+        "compared_fields": [
+          "signal_bar_end",
+          "entry_time",
+          "exit_time",
+          "direction",
+          "entry",
+          "exit",
+          "reason",
+          "net_usd"
+        ],
+        "first_difference": null,
+        "stored_file": "oos_trades_MGC_H1.jsonl"
+      },
+      "strategies": {
+        "H0_no_trade": {
+          "days": 14,
+          "trades": 0,
+          "net_usd": 0.0,
+          "mean_net_usd": null,
+          "max_drawdown_usd": 0.0
+        },
+        "H1_live_walk_forward": {
+          "days": 14,
+          "trades": 38,
+          "trades_per_day": 2.71,
+          "win_rate": 0.3947,
+          "mean_net_usd": -5.263,
+          "ci95_per_trade_normal": [
+            -16.484,
+            5.958
+          ],
+          "net_usd": -200.0,
+          "max_drawdown_usd": 286.5,
+          "gross_usd": -48.0,
+          "ci95_total_net_day_bootstrap": [
+            -587.013,
+            229.025
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -16.278,
+            5.768
+          ],
+          "long": {
+            "trades": 14,
+            "net_usd": -81.0
+          },
+          "short": {
+            "trades": 24,
+            "net_usd": -119.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false
+        },
+        "H1_default_params": {
+          "days": 14,
+          "trades": 42,
+          "trades_per_day": 3.0,
+          "win_rate": 0.381,
+          "mean_net_usd": -6.048,
+          "ci95_per_trade_normal": [
+            -17.272,
+            5.177
+          ],
+          "net_usd": -254.0,
+          "max_drawdown_usd": 274.0,
+          "gross_usd": -86.0,
+          "ci95_total_net_day_bootstrap": [
+            -681.0,
+            215.012
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -17.441,
+            4.908
+          ],
+          "long": {
+            "trades": 15,
+            "net_usd": -142.0
+          },
+          "short": {
+            "trades": 27,
+            "net_usd": -112.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -54.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -243.0,
+            143.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "A_bvc_proxy_forced": {
+          "days": 14,
+          "trades": 61,
+          "trades_per_day": 4.36,
+          "win_rate": 0.2623,
+          "mean_net_usd": -13.434,
+          "ci95_per_trade_normal": [
+            -18.906,
+            -7.963
+          ],
+          "net_usd": -819.5,
+          "max_drawdown_usd": 839.5,
+          "gross_usd": -575.5,
+          "ci95_total_net_day_bootstrap": [
+            -1073.513,
+            -561.975
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -19.791,
+            -8.173
+          ],
+          "long": {
+            "trades": 35,
+            "net_usd": -658.5
+          },
+          "short": {
+            "trades": 26,
+            "net_usd": -161.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -619.5,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -1111.537,
+            -157.5
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "label": "BAR_VOLUME_PROXY_NOT_OFI"
+        },
+        "A_bvc_proxy_gated": {
+          "days": 14,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 200.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -229.025,
+            587.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "label": "BAR_VOLUME_PROXY_NOT_OFI"
+        },
+        "B5_logit_forced": {
+          "days": 14,
+          "trades": 24,
+          "trades_per_day": 1.71,
+          "win_rate": 0.4167,
+          "mean_net_usd": -8.25,
+          "ci95_per_trade_normal": [
+            -19.596,
+            3.096
+          ],
+          "net_usd": -198.0,
+          "max_drawdown_usd": 210.0,
+          "gross_usd": -102.0,
+          "ci95_total_net_day_bootstrap": [
+            -433.5,
+            6.512
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -23.602,
+            0.279
+          ],
+          "long": {
+            "trades": 23,
+            "net_usd": -157.5
+          },
+          "short": {
+            "trades": 1,
+            "net_usd": -40.5
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 2.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -576.05,
+            478.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B5_logit_gated": {
+          "days": 14,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 200.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -229.025,
+            587.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 2
+        },
+        "B10_logit_forced": {
+          "days": 14,
+          "trades": 17,
+          "trades_per_day": 1.21,
+          "win_rate": 0.1176,
+          "mean_net_usd": -22.206,
+          "ci95_per_trade_normal": [
+            -32.499,
+            -11.913
+          ],
+          "net_usd": -377.5,
+          "max_drawdown_usd": 396.5,
+          "gross_usd": -309.5,
+          "ci95_total_net_day_bootstrap": [
+            -706.513,
+            -84.5
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -33.552,
+            -8.375
+          ],
+          "long": {
+            "trades": 8,
+            "net_usd": -165.0
+          },
+          "short": {
+            "trades": 9,
+            "net_usd": -212.5
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -177.5,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -817.513,
+            415.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B10_logit_gated": {
+          "days": 14,
+          "trades": 4,
+          "trades_per_day": 0.29,
+          "win_rate": 0.25,
+          "mean_net_usd": -8.75,
+          "ci95_per_trade_normal": [
+            -27.108,
+            9.608
+          ],
+          "net_usd": -35.0,
+          "max_drawdown_usd": 54.0,
+          "gross_usd": -19.0,
+          "ci95_total_net_day_bootstrap": [
+            -162.0,
+            57.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -18.0,
+            19.0
+          ],
+          "long": {
+            "trades": 4,
+            "net_usd": -35.0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 165.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -265.512,
+            571.512
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 2
+        },
+        "B20_logit_forced": {
+          "days": 14,
+          "trades": 24,
+          "trades_per_day": 1.71,
+          "win_rate": 0.3333,
+          "mean_net_usd": -14.604,
+          "ci95_per_trade_normal": [
+            -29.455,
+            0.246
+          ],
+          "net_usd": -350.5,
+          "max_drawdown_usd": 397.5,
+          "gross_usd": -254.5,
+          "ci95_total_net_day_bootstrap": [
+            -736.55,
+            44.512
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -26.326,
+            2.679
+          ],
+          "long": {
+            "trades": 18,
+            "net_usd": -189.0
+          },
+          "short": {
+            "trades": 6,
+            "net_usd": -161.5
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -150.5,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -783.513,
+            405.025
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B20_logit_gated": {
+          "days": 14,
+          "trades": 9,
+          "trades_per_day": 0.64,
+          "win_rate": 0.3333,
+          "mean_net_usd": -14.389,
+          "ci95_per_trade_normal": [
+            -42.116,
+            13.338
+          ],
+          "net_usd": -129.5,
+          "max_drawdown_usd": 181.0,
+          "gross_usd": -93.5,
+          "ci95_total_net_day_bootstrap": [
+            -429.025,
+            94.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -45.5,
+            47.0
+          ],
+          "long": {
+            "trades": 5,
+            "net_usd": -45.0
+          },
+          "short": {
+            "trades": 4,
+            "net_usd": -84.5
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 70.5,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -597.538,
+            615.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 7
+        },
+        "C_HMM_h1_forced": {
+          "days": 14,
+          "trades": 26,
+          "trades_per_day": 1.86,
+          "win_rate": 0.2692,
+          "mean_net_usd": -12.731,
+          "ci95_per_trade_normal": [
+            -25.83,
+            0.368
+          ],
+          "net_usd": -331.0,
+          "max_drawdown_usd": 331.0,
+          "gross_usd": -227.0,
+          "ci95_total_net_day_bootstrap": [
+            -618.013,
+            -62.463
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -25.554,
+            -2.575
+          ],
+          "long": {
+            "trades": 7,
+            "net_usd": 10.0
+          },
+          "short": {
+            "trades": 19,
+            "net_usd": -341.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -131.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -502.525,
+            217.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "C_HMM_h1_gated": {
+          "days": 14,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 200.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -229.025,
+            587.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 0
+        },
+        "C_SIMPLE_ER_h1_forced": {
+          "days": 14,
+          "trades": 20,
+          "trades_per_day": 1.43,
+          "win_rate": 0.35,
+          "mean_net_usd": -8.575,
+          "ci95_per_trade_normal": [
+            -22.522,
+            5.372
+          ],
+          "net_usd": -171.5,
+          "max_drawdown_usd": 202.5,
+          "gross_usd": -91.5,
+          "ci95_total_net_day_bootstrap": [
+            -442.5,
+            100.5
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -20.294,
+            6.308
+          ],
+          "long": {
+            "trades": 6,
+            "net_usd": 21.5
+          },
+          "short": {
+            "trades": 14,
+            "net_usd": -193.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 28.5,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -287.537,
+            365.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "C_SIMPLE_ER_h1_gated": {
+          "days": 14,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 200.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -229.025,
+            587.012
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 0
+        },
+        "D_meta_h1": {
+          "days": 14,
+          "trades": 2,
+          "trades_per_day": 0.14,
+          "win_rate": 0.0,
+          "mean_net_usd": -17.5,
+          "ci95_per_trade_normal": [
+            -48.86,
+            13.86
+          ],
+          "net_usd": -35.0,
+          "max_drawdown_usd": 35.0,
+          "gross_usd": -27.0,
+          "ci95_total_net_day_bootstrap": [
+            -102.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -33.5,
+            -1.5
+          ],
+          "long": {
+            "trades": 1,
+            "net_usd": -1.5
+          },
+          "short": {
+            "trades": 1,
+            "net_usd": -33.5
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 165.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -251.5,
+            549.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "primary_signals_oos": 79,
+          "accepted_signals_oos": 3
+        }
+      },
+      "classification": {
+        "B5": {
+          "n": 2313,
+          "base_rate_up": 0.4976,
+          "accuracy": 0.4626,
+          "balanced_accuracy": 0.4634,
+          "precision_up": 0.4701,
+          "precision_down": 0.4479,
+          "brier": 0.25198,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.0079,
+          "accuracy_ci95_day_bootstrap": [
+            0.435,
+            0.492
+          ],
+          "mean_abs_move_usd": 20.77,
+          "break_even_accuracy_at_costs": 0.7166,
+          "round_trip_cost_usd": 9.0,
+          "mean_training_accuracy": 0.5269,
+          "mean_abs_p_minus_half": 0.0177,
+          "accuracy_of_training_majority_class": 0.4751,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 3146,
+              "l2": 1000.0,
+              "cv_brier": 0.2506240964483415,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -9.125,
+              "gate": "H0_NO_TRADE",
+              "signals": 71
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 3313,
+              "l2": 1000.0,
+              "cv_brier": 0.2506871411126843,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": 2.192,
+              "gate": "TRADE",
+              "signals": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 3480,
+              "l2": 1000.0,
+              "cv_brier": 0.25053770812424836,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -3.848,
+              "gate": "H0_NO_TRADE",
+              "signals": 1
+            }
+          ]
+        },
+        "B10": {
+          "n": 2279,
+          "base_rate_up": 0.4888,
+          "accuracy": 0.4577,
+          "balanced_accuracy": 0.4609,
+          "precision_up": 0.4586,
+          "precision_down": 0.456,
+          "brier": 0.25691,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.02764,
+          "accuracy_ci95_day_bootstrap": [
+            0.41,
+            0.509
+          ],
+          "mean_abs_move_usd": 28.61,
+          "break_even_accuracy_at_costs": 0.6573,
+          "round_trip_cost_usd": 9.0,
+          "mean_training_accuracy": 0.5421,
+          "mean_abs_p_minus_half": 0.0298,
+          "accuracy_of_training_majority_class": 0.4638,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 3092,
+              "l2": 1000.0,
+              "cv_brier": 0.25191644079971975,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -7.0,
+              "gate": "H0_NO_TRADE",
+              "signals": 2
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 3257,
+              "l2": 1000.0,
+              "cv_brier": 0.25233914852844835,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -6.735,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 3420,
+              "l2": 1000.0,
+              "cv_brier": 0.2529023535446481,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -11.049,
+              "gate": "H0_NO_TRADE",
+              "signals": 48
+            }
+          ]
+        },
+        "B20": {
+          "n": 2155,
+          "base_rate_up": 0.5044,
+          "accuracy": 0.4497,
+          "balanced_accuracy": 0.4477,
+          "precision_up": 0.468,
+          "precision_down": 0.4026,
+          "brier": 0.25983,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.0393,
+          "accuracy_ci95_day_bootstrap": [
+            0.385,
+            0.519
+          ],
+          "mean_abs_move_usd": 39.22,
+          "break_even_accuracy_at_costs": 0.6147,
+          "round_trip_cost_usd": 9.0,
+          "mean_training_accuracy": 0.5643,
+          "mean_abs_p_minus_half": 0.048,
+          "accuracy_of_training_majority_class": 0.5044,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 2927,
+              "l2": 1000.0,
+              "cv_brier": 0.25341847915294324,
+              "delta": 0.1,
+              "cv_proxy_mean_net_usd": 6.741,
+              "gate": "TRADE",
+              "signals": 3
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 3082,
+              "l2": 1000.0,
+              "cv_brier": 0.2542818527464011,
+              "delta": 0.1,
+              "cv_proxy_mean_net_usd": -1.955,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 3233,
+              "l2": 1000.0,
+              "cv_brier": 0.2547036203209943,
+              "delta": 0.1,
+              "cv_proxy_mean_net_usd": -10.71,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            }
+          ]
+        },
+        "C_HMM": {
+          "momentum_diagnostics": {
+            "trend": {
+              "bars": 1335,
+              "momentum_accuracy_next_10min": 0.5296,
+              "ci95_day_bootstrap": [
+                0.474,
+                0.588
+              ]
+            },
+            "other": {
+              "bars": 915,
+              "momentum_accuracy_next_10min": 0.5093,
+              "ci95_day_bootstrap": [
+                0.453,
+                0.572
+              ]
+            }
+          },
+          "state_estimate": "filtered P(state | data up to t)",
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -9.811,
+                "other": -12.993
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 8,
+              "kept": 2
+            },
+            {
+              "day": "2026-11-10",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -10.062,
+                "other": -8.192
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 4,
+              "kept": 2
+            },
+            {
+              "day": "2026-11-11",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -10.512,
+                "other": -8.933
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 5,
+              "kept": 3
+            }
+          ]
+        },
+        "C_SIMPLE_ER": {
+          "momentum_diagnostics": {
+            "trend": {
+              "bars": 1039,
+              "momentum_accuracy_next_10min": 0.514,
+              "ci95_day_bootstrap": [
+                0.453,
+                0.569
+              ]
+            },
+            "other": {
+              "bars": 1211,
+              "momentum_accuracy_next_10min": 0.5277,
+              "ci95_day_bootstrap": [
+                0.48,
+                0.58
+              ]
+            }
+          },
+          "state_estimate": "efficiency ratio >= training median",
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -14.082,
+                "other": -5.154
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 8,
+              "kept": 1
+            },
+            {
+              "day": "2026-11-10",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -10.547,
+                "other": -3.463
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 4,
+              "kept": 3
+            },
+            {
+              "day": "2026-11-11",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -10.547,
+                "other": -6.467
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 5,
+              "kept": 1
+            }
+          ]
+        },
+        "D_META": {
+          "n": 79,
+          "base_rate_up": 0.3544,
+          "accuracy": 0.6203,
+          "balanced_accuracy": 0.4884,
+          "precision_up": 0.25,
+          "precision_down": 0.64,
+          "brier": 0.2458,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": 0.01682,
+          "accuracy_ci95_day_bootstrap": [
+            0.511,
+            0.7
+          ],
+          "note": "meta label = H1 signal profitable after costs; precision_up = share of accepted signals that were profitable standalone",
+          "primary_signals_all_days": 121,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_signals": 105,
+              "l2": 30.0,
+              "mean_win_usd": 32.1,
+              "mean_loss_usd": 33.86,
+              "threshold_p": 0.5133,
+              "test_signals": 8,
+              "accepted": 0
+            },
+            {
+              "day": "2026-11-10",
+              "train_signals": 113,
+              "l2": 100.0,
+              "mean_win_usd": 34.55,
+              "mean_loss_usd": 33.57,
+              "threshold_p": 0.4928,
+              "test_signals": 3,
+              "accepted": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_signals": 116,
+              "l2": 100.0,
+              "mean_win_usd": 34.55,
+              "mean_loss_usd": 33.57,
+              "threshold_p": 0.4928,
+              "test_signals": 5,
+              "accepted": 0
+            }
+          ]
+        }
+      }
+    },
+    "MCL": {
+      "days": 17,
+      "oos_days": 9,
+      "oos_first": "2026-10-30",
+      "oos_last": "2026-11-11",
+      "round_trip_cost_usd": 8.0,
+      "h1_reproduction": {
+        "status": "IDENTICAL",
+        "stored_trades": 30,
+        "regenerated_trades": 30,
+        "stored_net_usd": -209.0,
+        "regenerated_net_usd": -209.0,
+        "compared_fields": [
+          "signal_bar_end",
+          "entry_time",
+          "exit_time",
+          "direction",
+          "entry",
+          "exit",
+          "reason",
+          "net_usd"
+        ],
+        "first_difference": null,
+        "stored_file": "oos_trades_MCL_H1.jsonl"
+      },
+      "strategies": {
+        "H0_no_trade": {
+          "days": 9,
+          "trades": 0,
+          "net_usd": 0.0,
+          "mean_net_usd": null,
+          "max_drawdown_usd": 0.0
+        },
+        "H1_live_walk_forward": {
+          "days": 9,
+          "trades": 30,
+          "trades_per_day": 3.33,
+          "win_rate": 0.3,
+          "mean_net_usd": -6.967,
+          "ci95_per_trade_normal": [
+            -15.505,
+            1.572
+          ],
+          "net_usd": -209.0,
+          "max_drawdown_usd": 209.0,
+          "gross_usd": -89.0,
+          "ci95_total_net_day_bootstrap": [
+            -391.0,
+            -22.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -13.634,
+            -0.676
+          ],
+          "long": {
+            "trades": 12,
+            "net_usd": -18.0
+          },
+          "short": {
+            "trades": 18,
+            "net_usd": -191.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false
+        },
+        "H1_default_params": {
+          "days": 9,
+          "trades": 38,
+          "trades_per_day": 4.22,
+          "win_rate": 0.3158,
+          "mean_net_usd": -8.553,
+          "ci95_per_trade_normal": [
+            -14.682,
+            -2.423
+          ],
+          "net_usd": -325.0,
+          "max_drawdown_usd": 325.0,
+          "gross_usd": -173.0,
+          "ci95_total_net_day_bootstrap": [
+            -551.0,
+            -116.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -14.417,
+            -3.171
+          ],
+          "long": {
+            "trades": 16,
+            "net_usd": -175.0
+          },
+          "short": {
+            "trades": 22,
+            "net_usd": -150.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -116.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -278.025,
+            52.025
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "A_bvc_proxy_forced": {
+          "days": 9,
+          "trades": 38,
+          "trades_per_day": 4.22,
+          "win_rate": 0.1579,
+          "mean_net_usd": -9.526,
+          "ci95_per_trade_normal": [
+            -13.554,
+            -5.499
+          ],
+          "net_usd": -362.0,
+          "max_drawdown_usd": 362.0,
+          "gross_usd": -210.0,
+          "ci95_total_net_day_bootstrap": [
+            -455.0,
+            -261.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -12.969,
+            -6.431
+          ],
+          "long": {
+            "trades": 14,
+            "net_usd": -135.0
+          },
+          "short": {
+            "trades": 24,
+            "net_usd": -227.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -153.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -387.0,
+            87.025
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "label": "BAR_VOLUME_PROXY_NOT_OFI"
+        },
+        "A_bvc_proxy_gated": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "label": "BAR_VOLUME_PROXY_NOT_OFI"
+        },
+        "B5_logit_forced": {
+          "days": 9,
+          "trades": 32,
+          "trades_per_day": 3.56,
+          "win_rate": 0.2188,
+          "mean_net_usd": -9.156,
+          "ci95_per_trade_normal": [
+            -13.216,
+            -5.096
+          ],
+          "net_usd": -293.0,
+          "max_drawdown_usd": 293.0,
+          "gross_usd": -165.0,
+          "ci95_total_net_day_bootstrap": [
+            -405.025,
+            -178.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -12.001,
+            -6.25
+          ],
+          "long": {
+            "trades": 30,
+            "net_usd": -271.0
+          },
+          "short": {
+            "trades": 2,
+            "net_usd": -22.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -84.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -301.0,
+            146.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B5_logit_gated": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "gate_days_traded": 0
+        },
+        "B10_logit_forced": {
+          "days": 9,
+          "trades": 34,
+          "trades_per_day": 3.78,
+          "win_rate": 0.2647,
+          "mean_net_usd": -10.706,
+          "ci95_per_trade_normal": [
+            -16.765,
+            -4.647
+          ],
+          "net_usd": -364.0,
+          "max_drawdown_usd": 376.0,
+          "gross_usd": -228.0,
+          "ci95_total_net_day_bootstrap": [
+            -588.0,
+            -137.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -17.546,
+            -4.172
+          ],
+          "long": {
+            "trades": 33,
+            "net_usd": -384.0
+          },
+          "short": {
+            "trades": 1,
+            "net_usd": 20.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -155.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -524.025,
+            212.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B10_logit_gated": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "gate_days_traded": 0
+        },
+        "B20_logit_forced": {
+          "days": 9,
+          "trades": 19,
+          "trades_per_day": 2.11,
+          "win_rate": 0.2632,
+          "mean_net_usd": -12.947,
+          "ci95_per_trade_normal": [
+            -21.67,
+            -4.225
+          ],
+          "net_usd": -246.0,
+          "max_drawdown_usd": 282.0,
+          "gross_usd": -170.0,
+          "ci95_total_net_day_bootstrap": [
+            -437.0,
+            -59.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -22.545,
+            -3.104
+          ],
+          "long": {
+            "trades": 5,
+            "net_usd": -125.0
+          },
+          "short": {
+            "trades": 14,
+            "net_usd": -121.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -37.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -389.025,
+            295.025
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "B20_logit_gated": {
+          "days": 9,
+          "trades": 9,
+          "trades_per_day": 1.0,
+          "win_rate": 0.1111,
+          "mean_net_usd": -20.0,
+          "ci95_per_trade_normal": [
+            -25.724,
+            -14.276
+          ],
+          "net_usd": -180.0,
+          "max_drawdown_usd": 180.0,
+          "gross_usd": -144.0,
+          "ci95_total_net_day_bootstrap": [
+            -360.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -24.0,
+            -13.333
+          ],
+          "long": {
+            "trades": 4,
+            "net_usd": -98.0
+          },
+          "short": {
+            "trades": 5,
+            "net_usd": -82.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": 29.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -327.0,
+            356.025
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false,
+          "gate_days_traded": 3
+        },
+        "C_HMM_h1_forced": {
+          "days": 9,
+          "trades": 24,
+          "trades_per_day": 2.67,
+          "win_rate": 0.25,
+          "mean_net_usd": -11.25,
+          "ci95_per_trade_normal": [
+            -17.882,
+            -4.618
+          ],
+          "net_usd": -270.0,
+          "max_drawdown_usd": 273.0,
+          "gross_usd": -174.0,
+          "ci95_total_net_day_bootstrap": [
+            -420.025,
+            -124.95
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -18.155,
+            -7.091
+          ],
+          "long": {
+            "trades": 12,
+            "net_usd": -163.0
+          },
+          "short": {
+            "trades": 12,
+            "net_usd": -107.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -61.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -232.025,
+            92.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "C_HMM_h1_gated": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "gate_days_traded": 0
+        },
+        "C_SIMPLE_ER_h1_forced": {
+          "days": 9,
+          "trades": 23,
+          "trades_per_day": 2.56,
+          "win_rate": 0.2174,
+          "mean_net_usd": -13.696,
+          "ci95_per_trade_normal": [
+            -20.674,
+            -6.717
+          ],
+          "net_usd": -315.0,
+          "max_drawdown_usd": 315.0,
+          "gross_usd": -223.0,
+          "ci95_total_net_day_bootstrap": [
+            -472.0,
+            -146.975
+          ],
+          "ci95_per_trade_day_bootstrap": [
+            -19.75,
+            -8.15
+          ],
+          "long": {
+            "trades": 10,
+            "net_usd": -128.0
+          },
+          "short": {
+            "trades": 13,
+            "net_usd": -187.0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": false,
+          "net_minus_H1_usd": -106.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            -242.0,
+            7.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": false
+        },
+        "C_SIMPLE_ER_h1_gated": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "gate_days_traded": 0
+        },
+        "D_meta_h1": {
+          "days": 9,
+          "trades": 0,
+          "trades_per_day": 0.0,
+          "win_rate": null,
+          "mean_net_usd": null,
+          "ci95_per_trade_normal": null,
+          "net_usd": 0,
+          "max_drawdown_usd": 0.0,
+          "gross_usd": 0,
+          "ci95_total_net_day_bootstrap": [
+            0.0,
+            0.0
+          ],
+          "ci95_per_trade_day_bootstrap": null,
+          "long": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "short": {
+            "trades": 0,
+            "net_usd": 0
+          },
+          "better_than_H0": false,
+          "equals_H0_no_trades": true,
+          "net_minus_H1_usd": 209.0,
+          "ci95_net_minus_H1_day_bootstrap": [
+            22.0,
+            391.0
+          ],
+          "better_than_H1": false,
+          "H0_better_than_H1": true,
+          "primary_signals_oos": 70,
+          "accepted_signals_oos": 0
+        }
+      },
+      "classification": {
+        "B5": {
+          "n": 1084,
+          "base_rate_up": 0.4613,
+          "accuracy": 0.4779,
+          "balanced_accuracy": 0.5114,
+          "precision_up": 0.4673,
+          "precision_down": 0.6216,
+          "brier": 0.25446,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.01782,
+          "accuracy_ci95_day_bootstrap": [
+            0.421,
+            0.528
+          ],
+          "mean_abs_move_usd": 13.55,
+          "break_even_accuracy_at_costs": 0.7952,
+          "round_trip_cost_usd": 8.0,
+          "mean_training_accuracy": 0.553,
+          "mean_abs_p_minus_half": 0.0411,
+          "accuracy_of_training_majority_class": 0.4613,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 1432,
+              "l2": 1000.0,
+              "cv_brier": 0.25291344008732086,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -8.451,
+              "gate": "H0_NO_TRADE",
+              "signals": 96
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 1580,
+              "l2": 1000.0,
+              "cv_brier": 0.2541837303716223,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -8.878,
+              "gate": "H0_NO_TRADE",
+              "signals": 46
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 1704,
+              "l2": 1000.0,
+              "cv_brier": 0.2550550794137544,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -8.155,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            }
+          ]
+        },
+        "B10": {
+          "n": 850,
+          "base_rate_up": 0.4671,
+          "accuracy": 0.4847,
+          "balanced_accuracy": 0.5092,
+          "precision_up": 0.4723,
+          "precision_down": 0.5688,
+          "brier": 0.25705,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.0282,
+          "accuracy_ci95_day_bootstrap": [
+            0.405,
+            0.556
+          ],
+          "mean_abs_move_usd": 18.9,
+          "break_even_accuracy_at_costs": 0.7117,
+          "round_trip_cost_usd": 8.0,
+          "mean_training_accuracy": 0.5573,
+          "mean_abs_p_minus_half": 0.0419,
+          "accuracy_of_training_majority_class": 0.4671,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 1038,
+              "l2": 1000.0,
+              "cv_brier": 0.25533391349910634,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -9.062,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 1167,
+              "l2": 1000.0,
+              "cv_brier": 0.2545190432450753,
+              "delta": 0.04,
+              "cv_proxy_mean_net_usd": -9.013,
+              "gate": "H0_NO_TRADE",
+              "signals": 5
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 1255,
+              "l2": 1000.0,
+              "cv_brier": 0.2542471243220452,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -9.507,
+              "gate": "H0_NO_TRADE",
+              "signals": 15
+            }
+          ]
+        },
+        "B20": {
+          "n": 562,
+          "base_rate_up": 0.4128,
+          "accuracy": 0.4502,
+          "balanced_accuracy": 0.4045,
+          "precision_up": 0.2308,
+          "precision_down": 0.5251,
+          "brier": 0.2761,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": -0.10441,
+          "accuracy_ci95_day_bootstrap": [
+            0.294,
+            0.597
+          ],
+          "mean_abs_move_usd": 27.01,
+          "break_even_accuracy_at_costs": 0.6481,
+          "round_trip_cost_usd": 8.0,
+          "mean_training_accuracy": 0.5862,
+          "mean_abs_p_minus_half": 0.0567,
+          "accuracy_of_training_majority_class": 0.4573,
+          "skill": false,
+          "clears_cost_break_even": false,
+          "purged_training_samples": 0,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_samples": 617,
+              "l2": 1000.0,
+              "cv_brier": 0.2632566835383468,
+              "delta": 0.02,
+              "cv_proxy_mean_net_usd": -12.765,
+              "gate": "H0_NO_TRADE",
+              "signals": 81
+            },
+            {
+              "day": "2026-11-10",
+              "train_samples": 728,
+              "l2": 1000.0,
+              "cv_brier": 0.2574004832569343,
+              "delta": 0.1,
+              "cv_proxy_mean_net_usd": -6.606,
+              "gate": "H0_NO_TRADE",
+              "signals": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_samples": 769,
+              "l2": 1000.0,
+              "cv_brier": 0.25805205202088133,
+              "delta": 0.06,
+              "cv_proxy_mean_net_usd": -4.915,
+              "gate": "H0_NO_TRADE",
+              "signals": 11
+            }
+          ]
+        },
+        "C_HMM": {
+          "momentum_diagnostics": {
+            "trend": {
+              "bars": 593,
+              "momentum_accuracy_next_10min": 0.4688,
+              "ci95_day_bootstrap": [
+                0.389,
+                0.56
+              ]
+            },
+            "other": {
+              "bars": 246,
+              "momentum_accuracy_next_10min": 0.5894,
+              "ci95_day_bootstrap": [
+                0.509,
+                0.655
+              ]
+            }
+          },
+          "state_estimate": "filtered P(state | data up to t)",
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -8.673,
+                "other": -11.259
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 13,
+              "kept": 10
+            },
+            {
+              "day": "2026-11-10",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -9.017,
+                "other": -10.353
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 11,
+              "kept": 10
+            },
+            {
+              "day": "2026-11-11",
+              "allowed_state": "other",
+              "train_mean_net_usd": {
+                "trend": -10.09,
+                "other": -9.6
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 4,
+              "kept": 0
+            }
+          ]
+        },
+        "C_SIMPLE_ER": {
+          "momentum_diagnostics": {
+            "trend": {
+              "bars": 529,
+              "momentum_accuracy_next_10min": 0.4991,
+              "ci95_day_bootstrap": [
+                0.413,
+                0.585
+              ]
+            },
+            "other": {
+              "bars": 310,
+              "momentum_accuracy_next_10min": 0.5129,
+              "ci95_day_bootstrap": [
+                0.449,
+                0.575
+              ]
+            }
+          },
+          "state_estimate": "efficiency ratio >= training median",
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -8.807,
+                "other": -11.5
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 13,
+              "kept": 12
+            },
+            {
+              "day": "2026-11-10",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -9.014,
+                "other": -11.0
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 11,
+              "kept": 5
+            },
+            {
+              "day": "2026-11-11",
+              "allowed_state": "trend",
+              "train_mean_net_usd": {
+                "trend": -9.662,
+                "other": -10.607
+              },
+              "gate": "H0_NO_TRADE",
+              "h1_signals": 4,
+              "kept": 1
+            }
+          ]
+        },
+        "D_META": {
+          "n": 70,
+          "base_rate_up": 0.2571,
+          "accuracy": 0.7429,
+          "balanced_accuracy": 0.5,
+          "precision_up": null,
+          "precision_down": 0.7429,
+          "brier": 0.20037,
+          "brier_of_constant_0.5": 0.25,
+          "brier_skill_vs_0.5": 0.19851,
+          "accuracy_ci95_day_bootstrap": [
+            0.639,
+            0.869
+          ],
+          "note": "meta label = H1 signal profitable after costs; precision_up = share of accepted signals that were profitable standalone",
+          "primary_signals_all_days": 106,
+          "choices_tail": [
+            {
+              "day": "2026-11-09",
+              "train_signals": 79,
+              "l2": 100.0,
+              "mean_win_usd": 18.25,
+              "mean_loss_usd": 18.98,
+              "threshold_p": 0.5098,
+              "test_signals": 13,
+              "accepted": 0
+            },
+            {
+              "day": "2026-11-10",
+              "train_signals": 92,
+              "l2": 100.0,
+              "mean_win_usd": 17.92,
+              "mean_loss_usd": 19.19,
+              "threshold_p": 0.5172,
+              "test_signals": 10,
+              "accepted": 0
+            },
+            {
+              "day": "2026-11-11",
+              "train_signals": 102,
+              "l2": 100.0,
+              "mean_win_usd": 17.26,
+              "mean_loss_usd": 19.71,
+              "threshold_p": 0.5331,
+              "test_signals": 4,
+              "accepted": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "A_order_flow": {
+    "MGC": {
+      "symbol": "MGCZ26",
+      "log_start": "2026-11-12T06:07:34.050839+00:00",
+      "log_end": "2026-11-12T06:12:36.729405+00:00",
+      "log_seconds": 302.7,
+      "book_updates": 616,
+      "trades": 351,
+      "bucket_seconds": 10,
+      "buckets": 30,
+      "spread_ticks_median": 2.0000000000027285,
+      "l1_size_median": {
+        "bid": 3.0,
+        "ask": 3.0
+      },
+      "descriptive_only": {
+        "ofi_vs_same_bucket_mid_change": {
+          "n": 30,
+          "corr": 0.79,
+          "t": 6.82
+        },
+        "ofi_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": 0.079,
+          "t": 0.41
+        },
+        "qi_l1_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": -0.012,
+          "t": -0.06
+        },
+        "qi_depth5_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": 0.04,
+          "t": 0.21
+        },
+        "signed_trade_volume_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": 0.038,
+          "t": 0.2
+        },
+        "warning": "one 303-second window, in-sample, overlapping microstructure effects; not a forecast test"
+      },
+      "ofi_status": "COMPUTED_ON_CAPTURE_ONLY",
+      "qi_status": "COMPUTED_ON_CAPTURE_ONLY (L1 sizes; five-level depth also present)",
+      "predictive_validation": "UNAVAILABLE",
+      "predictive_validation_reason": "no quote history for the 15-18 KST research days; 303 s of quotes on one day cannot support a walk-forward, a purge/embargo split or a trading-day bootstrap",
+      "what_would_make_it_testable": "record FB/FA for whole 15:00-18:00 sessions on >= 20 trading days (the running loop does not persist quotes)"
+    },
+    "MCL": {
+      "symbol": "MCLF27",
+      "log_start": "2026-11-12T06:07:33.744240+00:00",
+      "log_end": "2026-11-12T06:12:36.231780+00:00",
+      "log_seconds": 302.5,
+      "book_updates": 611,
+      "trades": 116,
+      "bucket_seconds": 10,
+      "buckets": 30,
+      "spread_ticks_median": 1.999999999999602,
+      "l1_size_median": {
+        "bid": 3.0,
+        "ask": 3.0
+      },
+      "descriptive_only": {
+        "ofi_vs_same_bucket_mid_change": {
+          "n": 30,
+          "corr": 0.748,
+          "t": 5.96
+        },
+        "ofi_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": -0.018,
+          "t": -0.09
+        },
+        "qi_l1_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": -0.083,
+          "t": -0.43
+        },
+        "qi_depth5_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": -0.22,
+          "t": -1.17
+        },
+        "signed_trade_volume_vs_next_bucket_mid_change": {
+          "n": 29,
+          "corr": -0.237,
+          "t": -1.27
+        },
+        "warning": "one 302-second window, in-sample, overlapping microstructure effects; not a forecast test"
+      },
+      "ofi_status": "COMPUTED_ON_CAPTURE_ONLY",
+      "qi_status": "COMPUTED_ON_CAPTURE_ONLY (L1 sizes; five-level depth also present)",
+      "predictive_validation": "UNAVAILABLE",
+      "predictive_validation_reason": "no quote history for the 15-18 KST research days; 302 s of quotes on one day cannot support a walk-forward, a purge/embargo split or a trading-day bootstrap",
+      "what_would_make_it_testable": "record FB/FA for whole 15:00-18:00 sessions on >= 20 trading days (the running loop does not persist quotes)"
+    }
+  },
+  "A_history_status": {
+    "ofi_over_research_days": "UNAVAILABLE",
+    "quote_imbalance_over_research_days": "UNAVAILABLE",
+    "reason": "the minute history is OHLCV only; no bid/ask prices or sizes were recorded for those days"
+  },
+  "limitations": [
+    "The test days (MGC 14, MCL 9) were already used to judge H1 and four entry candidates; they are development data, not a pristine holdout.",
+    "No untouched holdout exists: NH returned 22/17 window days in total. A real test needs new sessions (2026-11-13 onward).",
+    "Many variants were tried on the same days (3 horizons x forced/gated, 2 regime models, meta-labelling, a proxy); the intervals are not corrected for that.",
+    "Spread is a fixed assumption (MGC 3 ticks, MCL 2 ticks) because no historical quotes exist; slippage is 1 tick per side.",
+    "Meta-labelling trains on a few dozen to ~110 H1 signals; the estimates are noisy by construction.",
+    "OFI/QI cannot be validated: one 300-second quote capture exists."
+  ],
+  "runner_integrity": {
+    "same_process_and_start_time": true,
+    "process_before": [
+      {
+        "pid": "24884",
+        "parent_pid": "9744",
+        "created": "2026-11-12T15:41:58.9535060+09:00"
+      },
+      {
+        "pid": "4500",
+        "parent_pid": "24884",
+        "created": "2026-11-12T15:41:59.0045420+09:00"
+      }
+    ],
+    "process_after": [
+      {
+        "pid": "24884",
+        "parent_pid": "9744",
+        "created": "2026-11-12T15:41:58.9535060+09:00"
+      },
+      {
+        "pid": "4500",
+        "parent_pid": "24884",
+        "created": "2026-11-12T15:41:59.0045420+09:00"
+      }
+    ],
+    "static_files_unchanged": true,
+    "run_config_hash_unchanged": true,
+    "runner_files_still_being_written": [
+      "state.json"
+    ],
+    "append_only_logs_shrunk": [],
+    "same_run_dir": true
+  }
+}

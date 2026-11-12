@@ -1,0 +1,99 @@
+{
+  "at": {
+    "utc": "2026-11-12T07:54:44+00:00",
+    "kst": "2026-11-12T16:54:44+09:00"
+  },
+  "live_root": "D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\quantharness-llm-spread-strategy-f3c35e",
+  "processes": [
+    {
+      "pid": "24884",
+      "parent_pid": "9744",
+      "created": "2026-11-12T15:41:58.9535060+09:00"
+    },
+    {
+      "pid": "4500",
+      "parent_pid": "24884",
+      "created": "2026-11-12T15:41:59.0045420+09:00"
+    }
+  ],
+  "static_file_sha256": {
+    "week03/competition/config/default.json": "67430df452ac9e230123a2a127fb8422665a9586d6ee630de8487ae8b90d76e2",
+    "week03/competition/strategy/hypotheses.py": "689203b1d2606d4c0f6942e28c7427711f2c9395352fc62a956f8efed0ecdb63",
+    "week03/competition/execution/runner.py": "730d1e0fbee70ff4871f4fb5a56101d7bf9412fc91166df880f954bb74125efe",
+    "week03/competition/execution/machine.py": "4f818158e4b9e2f1faa31b3fdf0e4caca130fa6258f45c947d261cc17e41677c",
+    "week03/competition/execution/broker.py": "d58b6011ee77e4601c00a6fcb4dda8a8fb54c4564421f60d88b42af142c19ccd",
+    "week03/competition/research/backtest.py": "6afdf2fd39301eab102f44db0dca40e2cd10de5c62eb72492dc2163bdaca298d"
+  },
+  "run_dir": "demo-20261112T064159-ccc7",
+  "run_files": {
+    "events.jsonl": {
+      "bytes": 4677,
+      "modified": "2026-11-12T07:32:32+00:00"
+    },
+    "fills.jsonl": {
+      "bytes": 1330,
+      "modified": "2026-11-12T07:32:29+00:00"
+    },
+    "health.json": {
+      "bytes": 1224,
+      "modified": "2026-11-12T07:54:29+00:00"
+    },
+    "llm_reviews.jsonl": {
+      "bytes": 43761,
+      "modified": "2026-11-12T07:42:24+00:00"
+    },
+    "orders.jsonl": {
+      "bytes": 4936,
+      "modified": "2026-11-12T07:32:29+00:00"
+    },
+    "positions.jsonl": {
+      "bytes": 840,
+      "modified": "2026-11-12T07:32:32+00:00"
+    },
+    "risk.jsonl": {
+      "bytes": 1738,
+      "modified": "2026-11-12T07:35:04+00:00"
+    },
+    "run.json": {
+      "bytes": 1739,
+      "modified": "2026-11-12T06:41:59+00:00"
+    },
+    "signals.jsonl": {
+      "bytes": 50836,
+      "modified": "2026-11-12T07:54:06+00:00"
+    },
+    "state.json": {
+      "bytes": 13863,
+      "modified": "2026-11-12T07:54:14+00:00"
+    },
+    "valuation_start.json": {
+      "bytes": 351,
+      "modified": "2026-11-12T06:42:05+00:00"
+    }
+  },
+  "run_json": {
+    "run_id": "demo-20261112T064159-ccc7",
+    "mode": "NH_DEMO_ORDERS",
+    "strategy_mode": "EXPERIMENTAL_DEMO",
+    "config_hash": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+    "orders_enabled": true
+  },
+  "live_logs": {
+    "live_20261112.err.log": {
+      "bytes": 0,
+      "modified": "2026-11-12T06:28:23+00:00"
+    },
+    "live_20261112.log": {
+      "bytes": 9280,
+      "modified": "2026-11-12T06:41:08+00:00"
+    },
+    "live_20261112_b.err.log": {
+      "bytes": 0,
+      "modified": "2026-11-12T06:41:58+00:00"
+    },
+    "live_20261112_b.log": {
+      "bytes": 27592,
+      "modified": "2026-11-12T07:54:29+00:00"
+    }
+  }
+}
