@@ -140,6 +140,20 @@ def _slippage(order, quotes, tick):
     return round(diff / tick, 2), side_price
 
 
+def signal_shots():
+    """Dashboard captures the manifest currently labels as SHADOW signals (latest label per file)."""
+    path, labels = EVIDENCE / "screenshots_manifest.jsonl", {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        labels[row.get("file_name")] = row.get("event_type") or ""
+    files = [WEEK04 / "screenshots" / name for name, event in labels.items()
+             if name and event.startswith("shadow_signal_") and not event.endswith("_rest")]
+    return sorted(file for file in files if file.is_file())
+
+
 def build(day, trade_id=None):
     """Write the six panels. Returns [(file name, caption, ok)]."""
     dirs = daydata.run_dirs(day)
@@ -367,7 +381,7 @@ def build(day, trade_id=None):
     # ---- figure 6: SHADOW signals that did not trade
     if rows:
         band = [r for r in rows if r["in_entry_band"]]
-        shots = sorted(RAW.glob("03_signal_snapshot_*.png")) or sorted((WEEK04 / "screenshots").glob("dashboard_shadow_*zscore*.png"))
+        shots = signal_shots() or sorted((WEEK04 / "screenshots").glob("dashboard_shadow_*zscore*.png"))
         marks = [(_stamp(r["bar_end"]), r["z_live_engine"] if r["z_live_engine"] is not None else r["z_recomputed"],
                   "#b3541e", "") for r in band]
         left = _card("당일 스프레드 Z와 진입 구간 진입 봉", chart([("스프레드 Z", "#1f5fbf", z_points)], hlines=z_lines, points=marks, height=320),
