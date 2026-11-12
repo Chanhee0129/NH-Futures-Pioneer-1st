@@ -59,9 +59,13 @@ def parse_ts(value):
     return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
 
 
+EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
 def ms(value):
+    """epoch ms — 마이크로초는 버린다 (화면 시각이 원본 문자열의 앞자리와 같도록, 반올림하지 않음)."""
     at = parse_ts(value)
-    return None if at is None else int(round(at.timestamp() * 1000))
+    return None if at is None else (at - EPOCH) // timedelta(milliseconds=1)
 
 
 def utc_iso(value):
@@ -142,6 +146,35 @@ def git_head():
         return out.stdout.decode().strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
+
+
+_code_index = None
+
+
+def find_code(sha):
+    """manifest 의 code_sha256 과 같은 실행 코드가 저장소 이력에 있는지 찾는다 (없으면 None)."""
+    global _code_index
+    if not sha:
+        return None
+    if _code_index is None:
+        _code_index = {}
+        try:
+            revs = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--format=%H", "--", "week03/run.py", "week03/run_new.py"],
+                                  capture_output=True, text=True, check=True).stdout.split()
+            seen = set()
+            for rev in revs:
+                for path in ("week03/run.py", "week03/run_new.py"):
+                    out = subprocess.run(["git", "-C", str(REPO), "rev-parse", f"{rev}:{path}"], capture_output=True, text=True)
+                    blob = out.stdout.strip()
+                    if out.returncode or blob in seen:
+                        continue
+                    seen.add(blob)
+                    raw = subprocess.run(["git", "-C", str(REPO), "cat-file", "-p", blob], capture_output=True).stdout
+                    for variant in (raw, raw.replace(b"\r\n", b"\n"), raw.replace(b"\n", b"\r\n")):
+                        _code_index.setdefault(hashlib.sha256(variant).hexdigest(), {"path": path, "commit": rev[:8]})
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pass
+    return _code_index.get(sha)
 
 
 # ---------------------------------------------------------------- build
@@ -453,13 +486,14 @@ for run in RUNS:
             "threshold_pp", "rearm_pp", "pm_interval", "signal_ttl_min", "cooldown_min", "stop_ticks", "take_ticks",
             "hold_min", "max_spread_ticks", "risk_interval", "market_id", "symbol", "quantity", "signal_policy",
             "hypothesis", "execution_gate_policy", "llm_policy", "election_interval", "election_max_age",
-            "llm_prompt_version", "llm_max_calls")},
+            "llm_prompt_version", "llm_max_calls", "quote_max_age_seconds", "quote_outage_seconds")},
         "llm": ({"policy": cfg.get("llm_policy"), "prompt_version": cfg.get("llm_prompt_version"),
                  "prompt_sha256": cfg.get("llm_prompt_sha256"), "schema_sha256": cfg.get("llm_schema_sha256"),
                  "model_digest": cfg.get("llm_model_digest"), "options": manifest.get("llm_options"),
                  "prompt": manifest.get("llm_prompt"), "comparison_note": manifest.get("comparison_note"),
                  "summary": llm_summary} if cfg.get("llm_policy") else None),
-        "code_sha256": manifest.get("code_sha256"), "source": manifest.get("source"),
+        "code_sha256": manifest.get("code_sha256"), "code_source": find_code(manifest.get("code_sha256")),
+        "source": manifest.get("source"),
         "threshold_status": manifest.get("threshold_status"), "rules": manifest.get("rules"),
         "limitations": summary.get("limitations"), "completed_trades": summary["completed_trades"],
         "gross_usd": summary["gross_pnl_usd_known_sum"],
@@ -700,6 +734,21 @@ for t in nov4:
     t["link"]["decision_timing_recomputed"] = computed
     timing_ok += computed == t["link"]["decision_timing"]
 check("timing", "decision_timing recomputed == recorded (5/5)", len(nov4), timing_ok, "llm_cases + trade_links.json")
+cand_ok = 0
+for t in nov4:
+    j = next((x for x in live if x["id"] == t["judgment_id"]), None)
+    c = (j or {}).get("input") or {}
+    pol = c.get("political") or {}
+    if j and abs(pol.get("current", -1) - t["signal"]["p"]) < 1e-12 and abs(pol.get("reference", -1) - t["signal"]["reference"]) < 1e-12 \
+            and ms(pol.get("observed_at")) == t["signal"]["created_ms"] and c.get("proposed_side") == t["side"]:
+        cand_ok += 1
+check("llm_candidate", "LLM input candidate == S1 signal (p, reference, time, side) 5/5", len(nov4), cand_ok, "llm_cases payload + trade_completed")
+res_ok = 0
+for e in events:
+    if e["type"] == "LLM_RESPONSE":
+        j = next((x for x in live if x["id"] == e["judgment_id"]), None)
+        res_ok += bool(j) and e["ts_ms"] == j["completed_ms"] and e["status"] == j["semantic_decision"]
+check("llm_result_time", "llm_result event time/decision == llm_cases (4/4)", len(live_ok), res_ok, "events.jsonl + llm_cases")
 check("nov3_llm", "11/03 per-trade LLM records", 0,
       sum(bool(t["judgment_id"]) for t in trades if t["day"] == "2026-11-03"), "single_run manifest (no llm_policy)")
 if frozen["available"]:
@@ -733,6 +782,10 @@ registry = [
     {"dataset": "Mock S1/S2 scenarios", "provenance": "SYNTHETIC_TEST",
      "detail": (" · ".join(synthetic_dirs) or "n/a") + " — excluded from replay",
      "source": f"{SCREENING_PATH}/synthetic_mock@{SCREENING_COMMIT}"},
+    *[{"dataset": f"Runner code for run {s['label']}", "provenance": "RECORDED" if s["code_source"] else "NOT_AVAILABLE",
+       "detail": (f"{s['code_source']['path']}@{s['code_source']['commit']} matches code_sha256" if s["code_source"]
+                  else f"code_sha256 {str(s['code_sha256'])[:12]}… not found in git history"),
+       "source": s["source_files"]["manifest"]} for s in sessions],
     {"dataset": "LLM reasoning / thinking trace", "provenance": "NOT_AVAILABLE",
      "detail": "runtime.think=false — only structured output stored", "source": "llm_cases/*.json"},
     {"dataset": "News in LLM input", "provenance": "NOT_AVAILABLE",

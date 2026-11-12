@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { useStore, type Filters } from "../state/store";
-import { GROUP_LABEL, type Group, type LlmResult, type Source } from "../lib/events";
+import { matchesLlm, useStore, type Filters } from "../state/store";
+import { GROUP_LABEL, type Group, type LlmKind, type LlmResult, type Source } from "../lib/events";
 import { dayLabel } from "../lib/format";
 
 function NavGroup({ title, children }: { title: string; children: ReactNode }) {
@@ -34,8 +34,13 @@ export function SideNav() {
         (f.system || !r.system) &&
         (f.source === "ALL" || r.source === f.source) &&
         (f.type === "ALL" || r.group === f.type) &&
-        (f.llm === "ALL" || r.llmResult === f.llm),
+        matchesLlm(r, f),
     ).length;
+  };
+  // LLM 기록·판단 건수는 날짜 필터만 적용한 원래 집계 (다른 필터에 따라 바뀌지 않게)
+  const llmCount = (patch: Partial<Filters>) => {
+    const f = { ...filters, ...patch };
+    return rows.filter((r) => (f.date === "ALL" || r.day === f.date) && matchesLlm(r, f)).length;
   };
   const sources: (Source | "ALL")[] = ["ALL", "QUANT", "LLM", "SHADOW", "NH_DEMO", "SYSTEM"];
   const groups: (Group | "ALL")[] = ["ALL", "signal", "inference", "decision", "order", "exit"];
@@ -44,9 +49,17 @@ export function SideNav() {
     { id: "ALLOW", color: "#158766" },
     { id: "VETO", color: "#d34c56" },
     { id: "ABSTAIN", color: "#a46d14" },
-    { id: "SKIPPED", color: "#8993a5" },
-    { id: "ERROR", color: "#d34c56" },
   ];
+  const kinds: { id: LlmKind | "ALL"; label: string; sub?: string }[] = [
+    { id: "ALL", label: "All" },
+    { id: "live", label: "실시간 모델 응답" },
+    { id: "request", label: "요청 전송" },
+    { id: "skipped", label: "실행 안 됨 (SKIPPED)" },
+    { id: "screening", label: "사전심사", sub: "판단 2 · 호출 6" },
+    { id: "posthoc", label: "사후 평가" },
+    { id: "screening_error", label: "기술 오류 (ERROR)" },
+  ];
+  const kindName = kinds.find((k) => k.id === filters.llmKind)?.label ?? "";
 
   return (
     <nav className="card scroll flex flex-col p-2.5" aria-label="필터" data-testid="sidenav">
@@ -55,18 +68,31 @@ export function SideNav() {
           <Item key={d} active={filters.date === d} onClick={() => setFilters({ date: d })} label={d === "ALL" ? "전체 (11.03–11.04)" : `2026.${dayLabel(d)}`} count={count({ date: d })} testId={`date-${d}`} />
         ))}
       </NavGroup>
-      <NavGroup title="View">
-        <Item active={filters.view === "event"} onClick={() => setFilters({ view: "event" })} label="Event View · 시간순" testId="view-event" />
-        <Item active={filters.view === "trade"} onClick={() => setFilters({ view: "trade" })} label="Trade View · 거래별" testId="view-trade" />
-      </NavGroup>
+      {filters.view === "hybrid" && (
+        <div className="mb-3 rounded-lg bg-soft px-2.5 py-2 text-[11.5px] leading-snug text-mute">
+          Hybrid Review에는 Date만 적용됩니다. 아래 필터는 Event Log·Trade Events 탭에 적용됩니다.
+        </div>
+      )}
       <NavGroup title="Source">
         {sources.map((s) => (
           <Item key={s} active={filters.source === s} onClick={() => setFilters({ source: s })} label={s === "ALL" ? "All" : s} count={count({ source: s })} testId={`source-${s}`} />
         ))}
       </NavGroup>
-      <NavGroup title="LLM Result">
+      <NavGroup title="LLM Records">
+        {kinds.map((k) => (
+          <Item
+            key={k.id}
+            active={filters.llmKind === k.id}
+            onClick={() => setFilters({ llmKind: k.id, llm: "ALL" })}
+            label={k.sub ? <>{k.label} <span className="text-[11.5px] text-dim">{k.sub}</span></> : k.label}
+            count={k.id === "ALL" ? undefined : k.id === "screening" ? llmCount({ llmKind: "screening", llm: "ALL" }) - llmCount({ llmKind: "screening_call", llm: "ALL" }) : llmCount({ llmKind: k.id, llm: "ALL" })}
+            testId={`kind-${k.id}`}
+          />
+        ))}
+      </NavGroup>
+      <NavGroup title={filters.llmKind === "ALL" ? "Judgment · 실시간 응답 기준" : `Judgment · ${kindName}`}>
         {results.map((r) => (
-          <Item key={r.id} active={filters.llm === r.id} onClick={() => setFilters({ llm: r.id })} label={r.id === "ALL" ? "All" : r.id} dot={r.color} count={r.id === "ALL" ? undefined : count({ llm: r.id })} testId={`llm-${r.id}`} />
+          <Item key={r.id} active={filters.llm === r.id} onClick={() => setFilters({ llm: r.id })} label={r.id === "ALL" ? "All" : r.id} dot={r.color} count={r.id === "ALL" ? undefined : llmCount({ llm: r.id })} testId={`llm-${r.id}`} />
         ))}
       </NavGroup>
       <NavGroup title="Event Type">

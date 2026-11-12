@@ -42,7 +42,7 @@ function useWidth() {
 const LABEL_W = 92;
 const LANE_H = 14;
 
-function DayStrip({ day }: { day: string }) {
+function DayStrip({ day, compact }: { day: string; compact: boolean }) {
   const { rows, data, selected, select } = useStore();
   const [ref, width] = useWidth();
   const sessions = data.sessions.filter((s) => s.day === day);
@@ -52,16 +52,17 @@ function DayStrip({ day }: { day: string }) {
   const x = (ms: number) => LABEL_W + 6 + ((ms - t0) / (t1 - t0 || 1)) * (width - LABEL_W - 14);
   const hours: number[] = [];
   for (let t = Math.ceil(t0 / 3_600_000) * 3_600_000; t <= t1; t += 3_600_000) hours.push(t);
-  const H = LANES.length * LANE_H + 16;
+  const lanes = compact ? LANES.filter((l) => l.id === "quant" || l.id === "llm") : LANES;
+  const H = lanes.length * LANE_H + 16;
 
   return (
     <div ref={ref} className="min-w-0 flex-1" data-testid={`timeline-${day}`}>
       <div className="mb-0.5 text-[12px] font-semibold text-ink">{`2026.${dayLabel(day)}`}</div>
       <svg width={width} height={H} className="block">
         {sessions.map((s) => (
-          <rect key={s.id} x={x(s.start_ms)} y={0} width={Math.max(1, x(s.end_ms) - x(s.start_ms))} height={LANES.length * LANE_H} fill="#eef1f6" rx="3" />
+          <rect key={s.id} x={x(s.start_ms)} y={0} width={Math.max(1, x(s.end_ms) - x(s.start_ms))} height={lanes.length * LANE_H} fill="#eef1f6" rx="3" />
         ))}
-        {LANES.map((lane, i) => (
+        {lanes.map((lane, i) => (
           <g key={lane.id}>
             <text x={0} y={i * LANE_H + 11} fontSize="11" fill="#64748b">
               {lane.label}
@@ -74,8 +75,8 @@ function DayStrip({ day }: { day: string }) {
             {kstHm(h)}
           </text>
         ))}
-        {selected && selected.day === day && <line x1={x(selected.ts_ms)} x2={x(selected.ts_ms)} y1={-2} y2={LANES.length * LANE_H} stroke="#506cf5" strokeWidth="1.5" data-testid="timeline-cursor" />}
-        {LANES.map((lane, i) =>
+        {selected && selected.day === day && <line x1={x(selected.ts_ms)} x2={x(selected.ts_ms)} y1={-2} y2={lanes.length * LANE_H} stroke="#506cf5" strokeWidth="1.5" data-testid="timeline-cursor" />}
+        {lanes.map((lane, i) =>
           dayRows.filter(lane.test).map((r) => {
             const cx = x(r.ts_ms);
             const cy = i * LANE_H + 7.5;
@@ -102,7 +103,7 @@ function DayStrip({ day }: { day: string }) {
   );
 }
 
-export function ActivityTimeline() {
+export function ActivityTimeline({ compact = false }: { compact?: boolean }) {
   const { days, filters, step, playing, setPlaying, visible, selected } = useStore();
   const shown = filters.date === "ALL" ? days : [filters.date];
   const pos = selected ? visible.findIndex((r) => r.id === selected.id) + 1 : 0;
@@ -110,7 +111,7 @@ export function ActivityTimeline() {
     <div className="card mb-2.5 flex items-stretch gap-4 px-4 py-2" data-testid="activity">
       <div className="flex min-w-0 flex-1 gap-6">
         {shown.map((d) => (
-          <DayStrip key={d} day={d} />
+          <DayStrip key={d} day={d} compact={compact} />
         ))}
       </div>
       <div className="flex w-[150px] shrink-0 flex-col justify-center gap-1.5 border-l border-line pl-4">

@@ -1,12 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ReplayData } from "../data/schema";
-import { buildLogRows, representativeEventId, type Group, type LlmResult, type LogRow, type Source } from "../lib/events";
+import { buildLogRows, representativeEventId, type Group, type LlmKind, type LlmResult, type LogRow, type Source } from "../lib/events";
+import { buildHybridRows, type HybridRow } from "../lib/hybrid";
 
 export interface Filters {
   date: "ALL" | string;
-  view: "event" | "trade";
+  /** hybrid = 거래별 Quant×LLM 비교(기본) · event = 시간순 로그 · trade = 거래별 이벤트 묶음 */
+  view: "hybrid" | "event" | "trade";
   source: "ALL" | Source;
   type: "ALL" | Group;
+  /** LLM 기록 종류 (screening 은 고정 판단 + 반복 호출을 함께 보여 줌) */
+  llmKind: "ALL" | LlmKind;
+  /** 판단 결과 — llmKind 가 ALL 이면 실시간 모델 응답만 대상 */
   llm: "ALL" | LlmResult;
   query: string;
   system: boolean;
@@ -28,17 +33,34 @@ interface Store {
   playing: boolean;
   setPlaying: (v: boolean) => void;
   presentation: boolean;
+  hybrid: HybridRow[];
+  /** 날짜 필터를 적용한 Hybrid Review 행 */
+  hybridVisible: HybridRow[];
+  selectedHybrid: HybridRow | null;
+  selectTrade: (tradeId: string) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
 export const STEP_MS = 1200;
+
+export function matchesLlm(r: LogRow, f: Pick<Filters, "llmKind" | "llm">): boolean {
+  if (f.llmKind !== "ALL") {
+    const kinds: LlmKind[] = f.llmKind === "screening" ? ["screening", "screening_call"] : [f.llmKind];
+    if (!r.llmKind || !kinds.includes(r.llmKind)) return false;
+  }
+  if (f.llm !== "ALL") {
+    if (r.llmResult !== f.llm) return false;
+    if (f.llmKind === "ALL" && r.llmKind !== "live") return false;
+  }
+  return true;
+}
 
 function matches(r: LogRow, f: Filters): boolean {
   if (f.date !== "ALL" && r.day !== f.date) return false;
   if (!f.system && r.system) return false;
   if (f.source !== "ALL" && r.source !== f.source) return false;
   if (f.type !== "ALL" && r.group !== f.type) return false;
-  if (f.llm !== "ALL" && r.llmResult !== f.llm) return false;
+  if (!matchesLlm(r, f)) return false;
   const q = f.query.trim().toLowerCase();
   if (q) {
     const hay = `${r.id} ${r.event.ts_kst} ${r.source} ${r.kind} ${r.result} ${r.context} ${r.tradeLabel ?? ""} ${r.tradeId ?? ""} ${r.judgmentId ?? ""} ${r.event.summary}`.toLowerCase();
@@ -67,14 +89,20 @@ export function StoreProvider({ data, presentation = false, children }: { data: 
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const days = useMemo(() => [...new Set(data.trades.map((t) => t.day))].sort(), [data]);
 
+  const hybrid = useMemo(() => buildHybridRows(data, rows), [data, rows]);
+  const repDay = data.trades.find((t) => t.id === data.meta.representative_trade_id)?.day ?? "ALL";
+
   const [filters, setFilterState] = useState<Filters>(() => {
     const p = readUrl();
     const date = p.get("date");
+    const view = p.get("view");
     return {
-      date: date && days.includes(date) ? date : "ALL",
-      view: p.get("view") === "trade" ? "trade" : "event",
+      // 기본: 대표 사례(T8)가 있는 11월 4일
+      date: date === "all" ? "ALL" : date && days.includes(date) ? date : repDay,
+      view: view === "trade" || view === "event" ? view : "hybrid",
       source: "ALL",
       type: "ALL",
+      llmKind: "ALL",
       llm: "ALL",
       query: "",
       system: false,
@@ -92,8 +120,25 @@ export function StoreProvider({ data, presentation = false, children }: { data: 
   }, [rows, filters, data]);
 
   const select = useCallback((id: string) => setSelectedId(id), []);
+  const hybridVisible = useMemo(() => hybrid.filter((h) => filters.date === "ALL" || h.trade.day === filters.date), [hybrid, filters.date]);
+  const selectTrade = useCallback(
+    (tradeId: string) => {
+      const h = hybrid.find((x) => x.trade.id === tradeId);
+      if (h) setSelectedId(h.anchorEventId);
+    },
+    [hybrid],
+  );
   const step = useCallback(
     (dir: 1 | -1) => {
+      if (filters.view === "hybrid") {
+        // Hybrid Review: 거래 단위로 이동
+        if (!hybridVisible.length) return;
+        const cur = selectedId ? byId.get(selectedId) : null;
+        const i = hybridVisible.findIndex((h) => h.trade.id === cur?.tradeId);
+        const next = i < 0 ? 0 : Math.min(hybridVisible.length - 1, Math.max(0, i + dir));
+        setSelectedId(hybridVisible[next].anchorEventId);
+        return;
+      }
       if (!visible.length) return;
       const i = visible.findIndex((r) => r.id === selectedId);
       if (i < 0) {
@@ -106,19 +151,19 @@ export function StoreProvider({ data, presentation = false, children }: { data: 
       }
       setSelectedId(visible[Math.min(visible.length - 1, Math.max(0, i + dir))].id);
     },
-    [visible, selectedId, byId],
+    [visible, selectedId, byId, filters.view, hybridVisible],
   );
 
   const setFilters = useCallback(
     (patch: Partial<Filters>) => {
       setFilterState((f) => {
         const next = { ...f, ...patch };
-        // 날짜를 바꿨는데 선택이 다른 날짜면, 그 날짜의 첫 실제 LLM 응답(없으면 첫 행)으로 이동
+        // 날짜를 바꿨는데 선택이 다른 날짜면, 그 날짜의 첫 실시간 LLM 응답(없으면 첫 행)으로 이동
         if (patch.date && patch.date !== "ALL") {
           const cur = selectedId ? byId.get(selectedId) : null;
           if (!cur || cur.day !== patch.date) {
             const inDay = rows.filter((r) => r.day === patch.date && !r.system);
-            const pick = inDay.find((r) => r.event.type === "LLM_RESPONSE" && r.modelOutput && !r.tag) ?? inDay[0];
+            const pick = inDay.find((r) => r.llmKind === "live") ?? inDay[0];
             if (pick) setSelectedId(pick.id);
           }
         }
@@ -128,26 +173,27 @@ export function StoreProvider({ data, presentation = false, children }: { data: 
     [rows, byId, selectedId],
   );
 
-  // 자동 재생: 표시된 다음 행으로 이동 (부가 기능)
+  // 자동 재생: 표시된 다음 행(Hybrid Review 에서는 다음 거래)으로 이동 (부가 기능)
   useEffect(() => {
     if (!playing) return;
-    const i = visible.findIndex((r) => r.id === selectedId);
-    if (i >= visible.length - 1) {
+    const order = filters.view === "hybrid" ? hybridVisible.map((h) => h.anchorEventId) : visible.map((r) => r.id);
+    const cur = selectedId ? byId.get(selectedId) : null;
+    const i = filters.view === "hybrid" ? hybridVisible.findIndex((h) => h.trade.id === cur?.tradeId) : order.indexOf(selectedId ?? "");
+    if (i >= order.length - 1) {
       setPlaying(false);
       return;
     }
-    const timer = window.setTimeout(() => setSelectedId(visible[i + 1].id), STEP_MS);
+    const timer = window.setTimeout(() => setSelectedId(order[i + 1]), STEP_MS);
     return () => window.clearTimeout(timer);
-  }, [playing, visible, selectedId]);
+  }, [playing, visible, hybridVisible, selectedId, filters.view, byId]);
 
   // URL 동기화: ?date=…&event=E00123&view=trade
   useEffect(() => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
     if (selectedId) url.searchParams.set("event", selectedId);
-    if (filters.date !== "ALL") url.searchParams.set("date", filters.date);
-    else url.searchParams.delete("date");
-    if (filters.view === "trade") url.searchParams.set("view", "trade");
+    url.searchParams.set("date", filters.date === "ALL" ? "all" : filters.date);
+    if (filters.view !== "hybrid") url.searchParams.set("view", filters.view);
     else url.searchParams.delete("view");
     window.history.replaceState(null, "", url.toString());
   }, [selectedId, filters.date, filters.view]);
@@ -169,8 +215,12 @@ export function StoreProvider({ data, presentation = false, children }: { data: 
       playing,
       setPlaying,
       presentation,
+      hybrid,
+      hybridVisible,
+      selectedHybrid: selected?.tradeId ? (hybrid.find((h) => h.trade.id === selected.tradeId) ?? null) : null,
+      selectTrade,
     }),
-    [data, rows, byId, visible, selected, select, step, filters, setFilters, days, playing, presentation],
+    [data, rows, byId, visible, selected, select, step, filters, setFilters, days, playing, presentation, hybrid, hybridVisible, selectTrade],
   );
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

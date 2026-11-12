@@ -34,7 +34,7 @@ page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 page.on("pageerror", (e) => errors.push(String(e)));
 
 await page.goto(`${base}/?${query}`, { waitUntil: "networkidle" });
-await page.waitForSelector('[data-testid="event-log"]');
+await page.waitForSelector('[data-testid="center"]');
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(300);
 
@@ -42,7 +42,8 @@ const layout = await page.evaluate(() => {
   const issues = [];
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  for (const id of ["kpi", "activity", "sidenav", "event-log", "detail"]) {
+  const presentation = !!document.querySelector('[data-testid="stage"]');
+  for (const id of ["kpi", "activity", "center", "detail", ...(presentation ? [] : ["sidenav"])]) {
     const el = document.querySelector(`[data-testid="${id}"]`);
     if (!el) {
       issues.push(`${id} missing`);
@@ -54,7 +55,8 @@ const layout = await page.evaluate(() => {
   // 첫 화면에서 판단 근거 핵심 영역이 스크롤 없이 보여야 한다
   const detail = document.querySelector('[data-testid="detail"]');
   const dr = detail?.getBoundingClientRect();
-  for (const id of ["detail-header", "decision-flow", "why"]) {
+  // 발표 화면: Hybrid 표 · Quant/LLM 비교 · 판단 근거(최종 판정·사유·가설)가 첫 화면에 보여야 함
+  for (const id of ["detail-header", "paired", "primary-reason", "hypotheses"]) {
     const el = document.querySelector(`[data-testid="${id}"]`);
     if (!el || !dr) continue;
     const r = el.getBoundingClientRect();
@@ -69,9 +71,9 @@ const layout = await page.evaluate(() => {
     if (fs < 10 && r.width > 0 && r.bottom < vh) tiny++;
   }
   if (tiny) issues.push(`${tiny} text nodes under 10px`);
-  const rows = document.querySelectorAll('[data-testid="log-body"] [data-row]');
+  const rows = document.querySelectorAll('[data-testid="hybrid-body"] [data-trade], [data-testid="log-body"] [data-row]');
   let visibleRows = 0;
-  const body = document.querySelector('[data-testid="log-body"]')?.getBoundingClientRect();
+  const body = (document.querySelector('[data-testid="hybrid-body"]') ?? document.querySelector('[data-testid="log-body"]'))?.getBoundingClientRect();
   for (const r of rows) {
     const b = r.getBoundingClientRect();
     if (body && b.top >= body.top && b.bottom <= body.bottom) visibleRows++;
@@ -89,7 +91,7 @@ if (clipDir) {
 await browser.close();
 
 console.log("saved", out);
-console.log("visible log rows:", layout.visibleRows);
+console.log("visible table rows:", layout.visibleRows);
 console.log("console errors:", errors.length, errors.slice(0, 5));
 console.log("layout issues:", layout.issues.length, layout.issues);
 if (errors.length || layout.issues.length) process.exit(1);

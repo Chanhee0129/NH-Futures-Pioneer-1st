@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-12T12:17:54Z",
-  "source_commit": "2a6e8292eb24a0e226ccd6166d3ec184e8115597",
+  "generated_at": "2026-11-12T12:39:54Z",
+  "source_commit": "7a434ae0e31f4a79d773b63da5165edc1ece93a0",
   "checks": [
     {
       "id": "round_trips",
@@ -261,6 +261,24 @@
       "actual": 5,
       "pass": true,
       "source": "llm_cases + trade_links.json",
+      "note": null
+    },
+    {
+      "id": "llm_candidate",
+      "label": "LLM input candidate == S1 signal (p, reference, time, side) 5/5",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "llm_cases payload + trade_completed",
+      "note": null
+    },
+    {
+      "id": "llm_result_time",
+      "label": "llm_result event time/decision == llm_cases (4/4)",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "source": "events.jsonl + llm_cases",
       "note": null
     },
     {

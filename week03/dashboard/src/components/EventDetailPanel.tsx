@@ -3,6 +3,7 @@ import { ArrowRight, X } from "lucide-react";
 import { useStore } from "../state/store";
 import type { Judgment, Trade } from "../data/schema";
 import type { LogRow, Tone } from "../lib/events";
+import { TIMING_LABEL, integrationStatus, type HybridRow } from "../lib/hybrid";
 import { EXIT_KO, dig, electionSummary, entryWhy, exitWhy, llmWhy, skipReason, type Check } from "../lib/explain";
 import { delta, duration, kstDateTime, kstTimeMs, pct, pnlClass, pp, usd } from "../lib/format";
 import { Badge, Card, CopyButton, JsonView, KV, NA, Prov, SourceChip } from "./ui";
@@ -77,8 +78,34 @@ function ChecksTable({ title, checks, mode }: { title: string; checks: Check[]; 
 
 /* ================================================================== A. header */
 
-function EventHeader({ row }: { row: LogRow }) {
+function EventHeader({ row, compact = false }: { row: LogRow; compact?: boolean }) {
   const e = row.event;
+  if (compact)
+    return (
+      <div className="card flex flex-wrap items-center gap-2 px-4 py-2" data-testid="detail-header">
+        <span className="eyebrow">Selected</span>
+        <span className="mono text-[13.5px] font-bold">
+          {kstDateTime(e.ts_ms)}.{kstTimeMs(e.ts_ms).slice(9)}
+        </span>
+        <SourceChip source={row.source} />
+        <Badge tone="neutral" size="sm">
+          {row.kind}
+        </Badge>
+        <Badge tone={row.tone} size="sm" dashed={!!row.tag}>
+          {row.result}
+        </Badge>
+        {row.tag && (
+          <Badge tone="abstain" size="sm" dashed>
+            {row.tag}
+          </Badge>
+        )}
+        <span className="mono text-[12px] text-mute">{e.id}</span>
+        <CopyButton text={e.id} label="ID" />
+        <span className="ml-auto">
+          <Prov p={e.provenance} />
+        </span>
+      </div>
+    );
   return (
     <div className="card px-4 py-3" data-testid="detail-header">
       <div className="flex items-center gap-2">
@@ -104,6 +131,11 @@ function EventHeader({ row }: { row: LogRow }) {
         {row.tag && (
           <Badge tone="abstain" size="sm" dashed>
             {row.tag}
+          </Badge>
+        )}
+        {row.audit === "MISMATCH" && (
+          <Badge tone="veto" size="sm" title="Policy Audit 결과 — 대시보드 재검증">
+            POLICY MISMATCH
           </Badge>
         )}
       </div>
@@ -178,6 +210,7 @@ function QuantDecisionDetail({ trade }: { trade: Trade }) {
 function ExecutionDetail({ trade, row }: { trade: Trade; row: LogRow }) {
   const { data } = useStore();
   const x = exitWhy(data, trade);
+  const session = data.sessions.find((s) => s.id === trade.session_id);
   const isExit = row.group === "exit";
   const priceRule = x && (x.reason === "stop_loss" || x.reason === "take_profit");
   return (
@@ -186,7 +219,7 @@ function ExecutionDetail({ trade, row }: { trade: Trade; row: LogRow }) {
         <Flow
           steps={[
             { k: "Input", v: `진입 ${trade.entry_price.toFixed(2)} ${trade.side}` },
-            { k: "Evidence", v: priceRule && x.markPrice != null ? `${x.markSide} ${x.markPrice.toFixed(2)} (${x.markTicks! > 0 ? "+" : ""}${x.markTicks}틱)` : x.staleQuote ? "호가 갱신 없음" : `호가 장애 ${x.outageEvents.length}건` },
+            { k: "Evidence", v: priceRule && x.markPrice != null ? `${x.markSide} ${x.markPrice.toFixed(2)} (${x.markTicks! > 0 ? "+" : ""}${x.markTicks}틱)` : `장애 기록 ${x.outageEvents.length}건 · 갱신 지연 ${x.staleQuote ? "관측" : "없음"}` },
             { k: "Rule", v: priceRule ? (x.reason === "stop_loss" ? `≤ −${x.stopTicks}틱 손절` : `≥ +${x.takeTicks}틱 익절`) : EXIT_KO[x.reason] ?? x.reason },
             { k: "Result", v: <span className={pnlClass(trade.net_usd)}>{trade.exit_price.toFixed(2)} · {usd(trade.net_usd)}</span>, tone: "neutral" },
           ]}
@@ -236,22 +269,49 @@ function ExecutionDetail({ trade, row }: { trade: Trade; row: LogRow }) {
               </>
             ) : (
               <>
-                <div className="mb-1 text-[13px]">
-                  기록된 청산 사유: <span className="mono font-semibold">{x.reason}</span>
-                </div>
-                {x.quote && (
-                  <div className="mono text-[12px]">
-                    직전 호가 수신 {kstTimeMs(x.quote.ms)} · 호가 시각 {x.quote.observedMs ? kstTimeMs(x.quote.observedMs) : "N/A"}
-                    {x.staleQuote && <span className="text-veto"> — 그 전 기록과 같은 시각 (갱신 없음)</span>}
-                  </div>
-                )}
-                {x.outageEvents.map((o) => (
-                  <div key={o.id} className="mono text-[12px] text-veto">
-                    {kstTimeMs(o.ts_ms)} quote_unavailable · {o.summary}
-                  </div>
-                ))}
-                {!x.outageEvents.length && <div className="mono text-[12px] text-mute">quote_unavailable 이벤트 기록 없음</div>}
-                <div className="mt-1 text-[11.5px] text-dim">당시 실행 코드는 현재 run.py와 해시가 다름 — 사유 코드와 장애 기록만 표시</div>
+                <KV
+                  cols="132px"
+                  rows={[
+                    [
+                      "확정된 장애",
+                      x.outageEvents.length ? (
+                        <span className="text-veto">
+                          실행기 quote_unavailable {x.outageEvents.length}건
+                          {x.outageEvents.map((o) => (
+                            <span key={o.id} className="mono block text-[12px]">
+                              {kstTimeMs(o.ts_ms)} · {String(dig(o.payload, "error") ?? o.summary)}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="text-mute">장애 이벤트 기록 없음</span>
+                      ),
+                    ],
+                    [
+                      "호가 갱신 지연",
+                      x.quote ? (
+                        <span>
+                          {x.staleQuote ? "관측됨" : "관측 안 됨"}
+                          <span className="mono block text-[12px] text-mute">
+                            직전 수신 {kstTimeMs(x.quote.ms)} · 호가 시각 {x.quote.observedMs ? kstTimeMs(x.quote.observedMs) : "N/A"}
+                            {x.staleQuote ? " (이전 기록과 같음)" : ""}
+                            {x.staleAgeSec != null ? ` · 트리거 시점 ${x.staleAgeSec.toFixed(1)}초 경과` : ""}
+                          </span>
+                        </span>
+                      ) : (
+                        <NA />
+                      ),
+                    ],
+                    ["기록된 사유 코드", <span className="mono">{x.reason}</span>],
+                    [
+                      "판정 조건",
+                      <span className="text-[12.5px] text-mute">
+                        {session?.code_source ? `실행 코드 보존: ${session.code_source.path}@${session.code_source.commit}` : `이 세션 실행 코드(code_sha ${session?.code_sha256?.slice(0, 8) ?? "?"}) 미보존 — 정확한 조건 확인 불가`}
+                        {session?.config.quote_outage_seconds == null ? " · 호가 공백 허용 설정 없음 (다음 세션 manifest부터 quote_outage_seconds=300)" : ""}
+                      </span>,
+                    ],
+                  ]}
+                />
               </>
             )
           ) : (
@@ -356,7 +416,7 @@ function LLMDecisionDetail({ j, trade }: { j: Judgment; trade: Trade | null }) {
     );
   }
 
-  const expectedOk = why.consistent;
+  const raw = parseRaw(j.raw_response);
   return (
     <>
       <Flow
@@ -370,20 +430,29 @@ function LLMDecisionDetail({ j, trade }: { j: Judgment; trade: Trade | null }) {
           },
           { k: "Evidence", v: `H+ ${h?.H_PLUS.assessment ?? "N/A"} · H− ${h?.H_MINUS.assessment ?? "N/A"}` },
           { k: "LLM Assessment", v: `${j.transmission_direction} · ${j.horizon_assessment}` },
-          { k: "Decision", v: <Badge tone={decisionTone(j.semantic_decision)}>{j.semantic_decision}</Badge>, tone: "neutral" },
+          { k: "Model Output", v: <Badge tone={decisionTone(j.semantic_decision)}>{j.semantic_decision}</Badge>, tone: "neutral" },
         ]}
       />
       <div className="grid grid-cols-2 gap-3">
         <Card title="Input Context" aside={j.input_hash_verified ? "입력 해시 재계산 ✓" : undefined} testId="input-context">
           <InputContextLLM j={j} />
         </Card>
-        <Card title="Why This Decision?" aside="모델 출력 원문" testId="why">
+        <Card
+          title={
+            <>
+              Model Output <span className="ml-1 text-[11.5px] font-normal text-mute">모델이 실제 출력한 값</span>
+            </>
+          }
+          aside={<Prov p={j.provenance} />}
+          testId="why"
+        >
           <div className="flex items-center gap-2">
             <span className="eyebrow">Decision</span>
             <Badge tone={decisionTone(j.semantic_decision)} size="lg">
               {j.semantic_decision}
             </Badge>
           </div>
+          <OpinionNote j={j} promptText={why.promptText} />
           <div className="mt-2">
             <div className="eyebrow">Primary Reason</div>
             <p className="m-0 text-[13.5px] leading-snug" data-testid="primary-reason">
@@ -422,8 +491,11 @@ function LLMDecisionDetail({ j, trade }: { j: Judgment; trade: Trade | null }) {
       </div>
 
       <Card
-        title="Hypothesis Assessment"
-        aside={<span>클릭하면 모델 근거 원문과 입력 가설을 비교</span>}
+        title={
+          <>
+            Hypothesis Assessment <span className="ml-1 text-[11.5px] font-normal text-mute">모델 출력 · 클릭하면 입력 가설과 비교</span>
+          </>
+        }
         testId="hypotheses"
       >
         <table className="w-full border-collapse text-[13px]">
@@ -449,22 +521,368 @@ function LLMDecisionDetail({ j, trade }: { j: Judgment; trade: Trade | null }) {
             })}
           </tbody>
         </table>
-        <div className={`mt-2 rounded-lg px-3 py-2 text-[12.5px] ${expectedOk === false ? "bg-[#fff8e6] text-abstain" : "bg-soft text-[#334155]"}`} data-testid="rule-summary">
-          <b>프롬프트 규칙 대조:</b>{" "}
+      </Card>
+
+      <PolicyAudit j={j} why={why} raw={raw} />
+    </>
+  );
+}
+
+function parseRaw(text: string | null | undefined): Record<string, unknown> | null {
+  if (!text) return null;
+  try {
+    return JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+/** 모델 의견의 성격 — ALLOW 가 수익성·인과 검증처럼 보이지 않도록 */
+function OpinionNote({ j, promptText }: { j: Judgment; promptText: string | null }) {
+  const alpha = promptText?.match(/[^.]*(?:not alpha or profitability|NOT validated alpha)[^.]*\./i)?.[0]?.trim();
+  const scope =
+    j.kind === "FROZEN_SCREENING"
+      ? "사전심사 의견 · 실거래와 연결된 기록 없음"
+      : j.kind === "RETROSPECTIVE_REPLAY"
+        ? "사후 평가 · 거래 당시 판단 아님 · 주문 0건"
+        : "모델 의견 · 주문에 사용되지 않음 (shadow, ORDER CONTROL: QUANT ONLY)";
+  return (
+    <div className="mt-1.5 rounded-md border border-line bg-soft px-2.5 py-1.5 text-[12px] leading-snug text-[#3e4c63]" data-testid="opinion-note">
+      {scope}
+      {j.semantic_decision === "ALLOW" && (
+        <span className="block">
+          ALLOW = 제안된 전달 경로가 <b>조건부로 가능</b>하다는 개연성 판단. 경제적 인과나 거래 수익성을 검증한 결과가 아님
+          {alpha && <span className="text-mute"> — 프롬프트 원문: “{alpha}”</span>}
+        </span>
+      )}
+      {j.semantic_decision === "ABSTAIN" && <span className="block">ABSTAIN = 판단 유보</span>}
+    </div>
+  );
+}
+
+/** Policy Audit — 대시보드가 프롬프트 규칙을 모델 출력 원문에 적용해 재검증한 결과 (모델 출력 아님) */
+function PolicyAudit({ j, why, raw }: { j: Judgment; why: ReturnType<typeof llmWhy>; raw: Record<string, unknown> | null }) {
+  const status = why.consistent === false ? "MISMATCH" : why.consistent === true ? "CONSISTENT" : "UNDETERMINED";
+  const failedAllow = why.allow.filter((c) => !c.pass);
+  const vetoHits = why.veto.filter((c) => c.pass);
+  const abstainHits = why.abstain.filter((c) => c.pass);
+  // 원본(raw_text)에서 다시 읽은 값 — 저장된 decision 이 아니라 모델 응답 문자열 기준
+  const rawFields = ["semantic_decision", "transmission_direction", "horizon_assessment", "economic_plausibility"].map((k) => [k, raw ? String(raw[k] ?? "N/A") : "N/A"]);
+  const relevant =
+    status === "MISMATCH" && why.expected === "VETO"
+      ? why.ruleSentences.filter((s) => /VETO for|VETO requires|ALLOW requires/.test(s))
+      : why.ruleSentences;
+  return (
+    <section className="rounded-[10px] border border-dashed border-line-strong bg-[#fbfcfe]" data-testid="policy-audit">
+      <header className="flex items-center gap-2 border-b border-dashed border-line-strong px-4 py-2.5">
+        <h3 className="m-0 text-[13.5px] font-bold">Policy Audit</h3>
+        <span className="text-[11.5px] text-mute">대시보드 재검증 · 모델 출력 아님</span>
+        <span className="ml-auto">
+          {status === "MISMATCH" ? (
+            <Badge tone="veto">POLICY MISMATCH</Badge>
+          ) : status === "CONSISTENT" ? (
+            <Badge tone="neutral">POLICY CONSISTENT</Badge>
+          ) : (
+            <Badge tone="skipped" dashed>
+              NOT DETERMINED
+            </Badge>
+          )}
+        </span>
+      </header>
+      <div className="flex flex-col gap-1.5 px-4 py-3 text-[12.5px]">
+        <div data-testid="rule-summary" className={status === "MISMATCH" ? "font-semibold text-veto" : "font-semibold text-ink"}>
           {why.expected === "NOT_DETERMINED"
             ? `규칙 문장만으로 결론이 정해지지 않음 — ${why.expectedNote}`
-            : `규칙상 ${why.expected} · 모델 출력 ${j.semantic_decision} → ${expectedOk ? "일치" : "불일치"}${why.expectedNote ? ` (${why.expectedNote})` : ""}`}
-          {why.flags.length > 0 && (
-            <ul className="m-0 mt-1 pl-4 text-[12px] text-mute">
+            : `규칙상 ${why.expected} · 모델 출력 ${j.semantic_decision} → ${status === "MISMATCH" ? "불일치" : "일치"}${why.expectedNote ? ` (${why.expectedNote})` : ""}`}
+        </div>
+        <div className="text-[#334155]">
+          ALLOW 조건 {why.allow.length - failedAllow.length}/{why.allow.length} 충족
+          {failedAllow.length > 0 && <span className="text-mute"> — 미충족: {failedAllow.map((c) => `${c.label}(${c.got})`).join(", ")}</span>}
+          {why.veto.length > 0 && <span> · VETO 사유 {vetoHits.length ? vetoHits.map((c) => `${c.label}(${c.got})`).join(", ") : "해당 없음"}</span>}
+          {why.abstain.length > 0 && <span> · ABSTAIN 사유 {abstainHits.length ? abstainHits.map((c) => `${c.label}(${c.got})`).join(", ") : "해당 없음"}</span>}
+        </div>
+        {relevant.length > 0 && (
+          <blockquote className="mono m-0 rounded-md border-l-2 border-primary bg-soft px-2.5 py-1 text-[11.5px] leading-relaxed text-[#334155]">
+            {relevant.map((s) => (
+              <div key={s}>{s}</div>
+            ))}
+          </blockquote>
+        )}
+        <div className="mono text-[11.5px] text-mute" data-testid="raw-check">
+          원본 확인 · raw_text: {rawFields.map(([k, v]) => `${k}=${v}`).join(", ")}
+          {j.raw_matches_decision ? " (저장된 decision과 일치 ✓)" : ""} · 프롬프트 해시 {why.promptVerified ? "일치 ✓" : "확인 불가"}
+        </div>
+        {why.flags.length > 0 && (
+          <div>
+            <span className="text-[11.5px] font-semibold text-mute">출력 메모</span>
+            <ul className="m-0 pl-4 text-[12px] text-mute">
               {why.flags.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-          )}
-          <div className="mt-0.5 text-[11px] text-dim">대시보드가 프롬프트 문장을 출력 필드에 적용한 계산입니다. 모델의 사고 과정이 아니며, 추론 텍스트는 저장되지 않았습니다(think=false). 상세는 Raw Trace › Rule Evaluation.</div>
+          </div>
+        )}
+        <div className="text-[11px] text-dim">프롬프트 문장을 모델 출력 필드에 적용한 계산이며 모델의 사고 과정이 아닙니다. 추론 텍스트는 저장되지 않았습니다(think=false).</div>
+      </div>
+    </section>
+  );
+}
+
+
+/* ================================================================== Paired decision (Hybrid Review) */
+
+function PairRow({ k, children }: { k: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[108px_minmax(0,1fr)] gap-2 py-[3px]">
+      <span className="text-[12px] text-mute">{k}</span>
+      <span className="min-w-0 text-[13px]">{children}</span>
+    </div>
+  );
+}
+
+/** QUANT ENGINE | LLM REVIEW — 같은 거래 후보에 대한 두 판단을 동등한 크기로 */
+function PairedDecisionPanel({ h }: { h: HybridRow }) {
+  const { setFilters, select } = useStore();
+  const t = h.trade;
+  const j = h.judgment;
+  const ok = h.status === "REVIEWED";
+  const status = integrationStatus(h);
+  return (
+    <section data-testid="paired">
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-[10px] border border-[#c9d2fc] bg-[#f5f7ff] px-4 py-3" data-testid="quant-card">
+          <div className="mb-1 flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="text-[12px] font-bold tracking-[0.06em] text-primary">QUANT ENGINE</span>
+            <span className="ml-auto text-[11.5px] text-mute">규칙 S1 · 실제 주문 경로</span>
+          </div>
+          <PairRow k="Signal">
+            <span className="flex items-center gap-1.5">
+              <Badge tone={t.side === "LONG" ? "long" : "short"} size="sm">
+                {t.side}
+              </Badge>
+              <span className="mono text-[12px] text-mute">
+                #{t.signal.id} · {kstTimeMs(t.signal.created_ms).slice(0, 12)}
+              </span>
+            </span>
+          </PairRow>
+          <PairRow k="Probability Δ">
+            <span className="mono">
+              {pct(t.signal.reference)} → {pct(t.signal.p)} <b>({pp(t.signal.delta_pp)})</b>
+            </span>
+          </PairRow>
+          <PairRow k="Rule Threshold">
+            <span className="mono">
+              |Δ| ≥ {t.signal.threshold_pp}%p {Math.abs(t.signal.delta_pp) >= t.signal.threshold_pp - 1e-9 ? "✓" : "✗"}
+            </span>
+          </PairRow>
+          <PairRow k="Trade Direction">{t.side === "LONG" ? "확률 상승 → 매수" : "확률 하락 → 매도"}</PairRow>
+          <PairRow k="Order Time">
+            <span className="mono">{kstTimeMs(t.entry.submitted_ms)}</span>
+          </PairRow>
+          <PairRow k="Actual Execution">
+            <span className="mono">
+              {t.entry_price.toFixed(2)} → {t.exit_price.toFixed(2)} · {EXIT_KO[t.exit_reason] ?? t.exit_reason} ·{" "}
+              <b className={pnlClass(t.net_usd)}>{usd(t.net_usd)}</b>
+            </span>
+          </PairRow>
         </div>
-      </Card>
-    </>
+        <div className="rounded-[10px] border border-[#ddd3fb] bg-[#f8f6ff] px-4 py-3" data-testid="llm-card">
+          <div className="mb-1 flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#7c5cd6]" />
+            <span className="text-[12px] font-bold tracking-[0.06em] text-[#7c5cd6]">LLM REVIEW</span>
+            <span className="ml-auto text-[11.5px] text-mute">Parallel Review · Shadow Assessment</span>
+          </div>
+          {h.status === "NOT_RUN" ? (
+            <div className="py-2 text-[13px] text-mute">
+              <Badge tone="skipped" dashed>
+                LLM NOT RUN
+              </Badge>
+              <div className="mt-2">{t.day.slice(5).replace("-", ".")} 실행 manifest에 llm_policy 없음 — 이 거래 후보에는 LLM 검토가 없었습니다.</div>
+            </div>
+          ) : (
+            <>
+              <PairRow k="Model">
+                <span className="mono text-[12.5px]">{j?.model ?? "qwen3:8b-q4_K_M"}</span>
+              </PairRow>
+              <PairRow k="Decision">
+                {ok ? (
+                  <span className="flex items-center gap-1.5">
+                    <Badge tone={decisionTone(h.decision)} size="sm">
+                      {h.decision}
+                    </Badge>
+                    {h.audit === "MISMATCH" && (
+                      <Badge tone="veto" size="sm" title="Policy Audit — 대시보드 재검증">
+                        POLICY MISMATCH
+                      </Badge>
+                    )}
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-1.5">
+                    <Badge tone="skipped" size="sm">
+                      {j?.status}
+                    </Badge>
+                    <span className="text-[12px] text-mute">모델 출력 없음 · 판단 수 미포함</span>
+                  </span>
+                )}
+              </PairRow>
+              <PairRow k="Completed Time">
+                <span className="mono">{ok ? kstTimeMs(h.completedMs) : "N/A (추론 요청 안 함)"}</span>
+              </PairRow>
+              <PairRow k="Hypotheses">
+                {ok && j?.hypotheses ? (
+                  <span className="mono text-[12px]">
+                    H+ {j.hypotheses.H_PLUS.assessment} · H− {j.hypotheses.H_MINUS.assessment} · H0 {j.hypotheses.H_ZERO.assessment}
+                  </span>
+                ) : (
+                  <NA />
+                )}
+              </PairRow>
+              <PairRow k="Primary Reason">
+                {ok ? <span className="line-clamp-2 text-[12.5px]">“{j?.reason}”</span> : <span className="text-[12.5px] text-mute">{j ? skipReason(j) : "N/A"}</span>}
+              </PairRow>
+              <PairRow k="Timing">
+                <span className={`font-semibold ${h.timing === "BEFORE_ORDER" ? "text-[#7c5cd6]" : h.timing === "AFTER_ORDER" ? "text-abstain" : "text-mute"}`}>
+                  {TIMING_LABEL[h.timing]}
+                  {h.lagMs != null && <span className="mono font-normal text-mute"> · 주문 대비 {delta(h.lagMs)}</span>}
+                </span>
+              </PairRow>
+            </>
+          )}
+        </div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5" data-testid="integration-status">
+        <span className="eyebrow">Integration Status</span>
+        {status.map((x, i) => (
+          <span key={x} className={`mono rounded-md px-2 py-[2px] text-[12px] font-semibold ${i === 0 ? "bg-[#f1edff] text-[#5b3fc4]" : "bg-primary-soft text-primary"}`}>
+            {x}
+          </span>
+        ))}
+        <button
+          className="ml-auto text-[12px] text-primary underline"
+          onClick={() => {
+            select(h.anchorEventId);
+            setFilters({ view: "event" });
+          }}
+          data-testid="open-in-log"
+        >
+          Event Log에서 보기
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** Why LLM Decided This — 모델 출력 원문 우선, 상세·규칙 감사는 펼침 */
+function WhyLLMDecided({ j }: { j: Judgment }) {
+  const { data } = useStore();
+  const [openH, setOpenH] = useState<string | null>(null);
+  const why = llmWhy(data, j);
+  const h = j.hypotheses;
+  const raw = parseRaw(j.raw_response);
+  const audit = why.consistent === false ? "MISMATCH" : why.consistent === true ? "CONSISTENT" : "UNDETERMINED";
+  return (
+    <section className="card" data-testid="why">
+      <header className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+        <h3 className="m-0 text-[13.5px] font-bold">Why LLM Decided This</h3>
+        <span className="text-[11.5px] text-mute">모델 출력 원문 · 추론 텍스트는 저장되지 않음</span>
+        <span className="ml-auto">
+          <Prov p={j.provenance} />
+        </span>
+      </header>
+      <div className="px-4 py-3">
+        <div className="flex items-start gap-3">
+          <div>
+            <div className="eyebrow">Final Verdict</div>
+            <Badge tone={decisionTone(j.semantic_decision)} size="lg">
+              {j.semantic_decision}
+            </Badge>
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="eyebrow">Primary Reason</div>
+            <p className="m-0 text-[14px] leading-snug font-medium" data-testid="primary-reason">
+              “{j.reason}”
+            </p>
+          </div>
+        </div>
+        <OpinionNote j={j} promptText={why.promptText} />
+        <table className="mt-2 w-full border-collapse text-[13px]" data-testid="hypotheses">
+          <tbody>
+            {(["H_PLUS", "H_MINUS", "H_ZERO"] as const).map((k, i) => (
+              <tr key={k} className="cursor-pointer border-t border-line align-top first:border-0 hover:bg-soft" onClick={() => setOpenH(openH === k ? null : k)} title="클릭하면 입력으로 준 가설 문장과 비교" data-testid={`hyp-${k}`}>
+                <td className="mono w-[30px] py-1 font-bold text-mute">{["H+", "H−", "H0"][i]}</td>
+                <td className="w-[124px] py-1">{h?.[k] ? <Badge tone={assessTone(h[k].assessment)} size="sm">{h[k].assessment}</Badge> : <NA />}</td>
+                <td className="py-1 text-[#334155]">
+                  {h?.[k]?.reason ?? "N/A"}
+                  {openH === k && (
+                    <div className="mt-1 rounded-md bg-soft p-2 text-[12px] text-mute">
+                      <span className="font-semibold">입력으로 준 가설 문장:</span> {String(dig(j.input, "oil", "hypothesis") ?? dig(j.input, "hypotheses", k) ?? "N/A")}
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <span className="eyebrow mr-1">Transmission</span>
+          <Badge tone={assessTone(j.transmission_direction)} size="sm">
+            {j.transmission_direction}
+          </Badge>
+          <span className="eyebrow mr-1 ml-2">Horizon</span>
+          <Badge tone={assessTone(j.horizon_assessment)} size="sm">
+            {j.horizon_assessment}
+          </Badge>
+          <span className="eyebrow mr-1 ml-2">Plausibility</span>
+          <Badge tone={assessTone(j.economic_plausibility)} size="sm">
+            {j.economic_plausibility}
+          </Badge>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-1">
+          <span className="eyebrow mr-1">Uncertainties</span>
+          {(j.main_uncertainties ?? []).map((u) => (
+            <span key={u} className="rounded-md bg-soft px-1.5 py-[1px] text-[12px] text-[#3e4c63]">
+              {u.replace(/_/g, " ")}
+            </span>
+          ))}
+        </div>
+        <details className="mt-3 rounded-lg border border-dashed border-line-strong" data-testid="audit-expander">
+          <summary className="flex items-center gap-2 px-3 py-2 text-[12.5px]">
+            <span className="font-semibold">Policy Audit</span>
+            <span className="text-mute">대시보드 재검증 · 모델 출력 아님</span>
+            <span className="ml-auto">
+              {audit === "MISMATCH" ? (
+                <Badge tone="veto" size="sm">
+                  POLICY MISMATCH
+                </Badge>
+              ) : audit === "CONSISTENT" ? (
+                <Badge tone="neutral" size="sm">
+                  POLICY CONSISTENT
+                </Badge>
+              ) : (
+                <Badge tone="skipped" size="sm" dashed>
+                  NOT DETERMINED
+                </Badge>
+              )}
+            </span>
+            <span className="text-primary">펼치기</span>
+          </summary>
+          <div className="px-1 pb-1">
+            <PolicyAudit j={j} why={why} raw={raw} />
+          </div>
+        </details>
+        <details className="mt-2 rounded-lg border border-line" data-testid="input-expander">
+          <summary className="flex items-center gap-2 px-3 py-2 text-[12.5px]">
+            <span className="font-semibold">Input Context</span>
+            <span className="text-mute">모델이 받은 입력 · 입력 해시 {j.input_hash_verified ? "재계산 일치 ✓" : "N/A"}</span>
+            <span className="ml-auto text-primary">펼치기</span>
+          </summary>
+          <div className="px-3 pb-3">
+            <InputContextLLM j={j} />
+          </div>
+        </details>
+      </div>
+    </section>
   );
 }
 
@@ -684,7 +1102,16 @@ function EvidenceTraceViewer({ ctx }: { ctx: Ctx }) {
 
 /* ================================================================== panel */
 
-export function EventDetailPanel({ onClose }: { onClose?: () => void }) {
+/** 발표 모드: 로그 아래에 놓는 실제 실행·Shadow 관계 카드 */
+export function SelectedRelation() {
+  const { selected } = useStore();
+  return selected ? <RelationFor row={selected} /> : null;
+}
+function RelationFor({ row }: { row: LogRow }) {
+  return <RelationPanel ctx={useCtx(row)} />;
+}
+
+export function EventDetailPanel({ onClose, variant = "full" }: { onClose?: () => void; variant?: "full" | "presentation" }) {
   const { selected } = useStore();
   if (!selected)
     return (
@@ -692,17 +1119,19 @@ export function EventDetailPanel({ onClose }: { onClose?: () => void }) {
         이벤트를 선택하세요.
       </aside>
     );
-  return <DetailBody row={selected} onClose={onClose} />;
+  return <DetailBody row={selected} onClose={onClose} variant={variant} />;
 }
 
-function DetailBody({ row, onClose }: { row: LogRow; onClose?: () => void }) {
+function DetailBody({ row, onClose, variant }: { row: LogRow; onClose?: () => void; variant: "full" | "presentation" }) {
   const ctx = useCtx(row);
   const { trade, judgment } = ctx;
+  const { selectedHybrid } = useStore();
   const llmEvent = ["LLM", "SHADOW"].includes(row.source) && !!judgment;
   const e = row.event.type;
 
   let main: ReactNode;
-  if (llmEvent && judgment) main = <LLMDecisionDetail j={judgment} trade={trade} />;
+  if (llmEvent && judgment && trade && judgment.status === "OK") main = <WhyLLMDecided j={judgment} />;
+  else if (llmEvent && judgment) main = <LLMDecisionDetail j={judgment} trade={trade} />;
   else if ((e === "QUANT_SIGNAL" || e === "ENTRY_ASSESSMENT") && trade) main = <QuantDecisionDetail trade={trade} />;
   else if (trade) main = <ExecutionDetail trade={trade} row={row} />;
   else
@@ -732,10 +1161,11 @@ function DetailBody({ row, onClose }: { row: LogRow; onClose?: () => void }) {
           <X size={14} /> 닫기
         </button>
       )}
-      <EventHeader row={row} />
+      <EventHeader row={row} compact={!!selectedHybrid} />
+      {selectedHybrid && <PairedDecisionPanel h={selectedHybrid} />}
       {main}
-      <RelationPanel ctx={ctx} />
-      <EvidenceTraceViewer key={row.id} ctx={ctx} />
+      {variant === "full" && <RelationPanel ctx={ctx} />}
+      {variant === "full" && <EvidenceTraceViewer key={row.id} ctx={ctx} />}
     </aside>
   );
 }

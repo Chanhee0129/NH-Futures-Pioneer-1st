@@ -25,7 +25,7 @@ export function dig(obj: unknown, ...path: string[]): unknown {
 export const EXIT_KO: Record<string, string> = {
   stop_loss: "손절",
   take_profit: "익절",
-  oil_quote_unavailable: "호가 수신 장애 청산",
+  oil_quote_unavailable: "호가 미확인 청산 (사유 코드)",
   maximum_holding: "최대 보유시간",
   political_probability_returned_to_reference: "확률 기준 복귀",
   session_end_or_stop: "종료·중단",
@@ -123,6 +123,8 @@ export interface ExitWhy {
   outageEvents: ReplayEvent[];
   /** 트리거 직전 호가의 observed_at 이 그 전 기록과 같음 (갱신 없음) */
   staleQuote: boolean;
+  /** 트리거 시점 기준 직전 호가 observed_at 경과 초 */
+  staleAgeSec: number | null;
   holdMs: number;
 }
 
@@ -149,6 +151,7 @@ export function exitWhy(data: ReplayData, trade: Trade): ExitWhy | null {
     realizedTicks: ticks((trade.exit_price - trade.entry_price) * sideSign),
     outageEvents,
     staleQuote: !!q && q.observedMs != null && q.observedMs === q.prevObservedMs,
+    staleAgeSec: q?.observedMs != null ? (triggerMs - q.observedMs) / 1000 : null,
     holdMs: trade.exit.fill_ms - trade.entry.fill_ms,
   };
 }

@@ -192,6 +192,7 @@ export const SessionSchema = z.object({
     })
     .nullable(),
   code_sha256: nstr.optional(),
+  code_source: z.object({ path: z.string(), commit: z.string() }).nullable().optional(),
   limitations: z.array(z.string()).nullable().optional(),
   completed_trades: z.number(),
   nh_api_calls: z.number(),

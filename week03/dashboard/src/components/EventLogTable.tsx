@@ -7,6 +7,7 @@ import { dayLabel, kstTimeMs, usd } from "../lib/format";
 import { Badge, SourceChip } from "./ui";
 
 const COLS = "grid-cols-[118px_92px_132px_128px_minmax(0,1fr)]";
+const COLS_COMPACT = "grid-cols-[112px_74px_124px_104px_minmax(0,1fr)]";
 
 function TradeHeader({ trade, rows }: { trade: Trade | null; rows: LogRow[] }) {
   const { data } = useStore();
@@ -29,8 +30,9 @@ function TradeHeader({ trade, rows }: { trade: Trade | null; rows: LogRow[] }) {
   );
 }
 
-export function EventLogTable() {
-  const { visible, selected, select, step, filters, setFilters, data, selectedHidden } = useStore();
+/** compact: 발표 모드 — 날짜 칩, 큰 행, 8행 고정 높이 */
+export function EventLogTable({ compact = false }: { compact?: boolean }) {
+  const { visible, selected, select, step, filters, setFilters, data, selectedHidden, days } = useStore();
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const trades = new Map(data.trades.map((t) => [t.id, t]));
 
@@ -48,7 +50,7 @@ export function EventLogTable() {
 
   return (
     <section
-      className="card flex min-h-0 flex-col overflow-hidden"
+      className={`card flex min-h-0 flex-col overflow-hidden ${compact ? "shrink-0" : ""}`}
       tabIndex={0}
       aria-label="Event Log"
       data-testid="event-log"
@@ -61,9 +63,18 @@ export function EventLogTable() {
       <header className="flex items-center gap-3 border-b border-line px-4 py-2.5">
         <div>
           <h2 className="m-0 text-[15px] font-bold">Event Log</h2>
-          <div className="text-[12px] text-mute">{filters.view === "trade" ? "거래별로 묶음" : "시간순 정렬"} · 이벤트를 클릭하면 우측 상세 정보가 바뀝니다 · ↑↓ 이동</div>
+          <div className="text-[12px] text-mute">{filters.view === "trade" ? "거래별로 묶음" : "시간순 정렬"} · 이벤트를 클릭하면 {compact ? "오른쪽" : "우측"} 상세 정보가 바뀝니다 · ↑↓ 이동</div>
         </div>
-        <label className="ml-auto flex h-[32px] items-center gap-1.5 rounded-lg border border-line bg-soft px-2.5">
+        {compact && (
+          <div className="ml-auto flex items-center gap-1" role="group" aria-label="날짜">
+            {["ALL", ...days].map((d) => (
+              <button key={d} className="btn !h-[28px] !text-[12.5px]" aria-pressed={filters.date === d} onClick={() => setFilters({ date: d })} data-testid={`date-${d}`}>
+                {d === "ALL" ? "전체" : `${dayLabel(d)}`}
+              </button>
+            ))}
+          </div>
+        )}
+        <label className={`${compact ? "hidden" : "ml-auto flex"} h-[32px] items-center gap-1.5 rounded-lg border border-line bg-soft px-2.5`}>
           <Search size={14} className="text-dim" />
           <input
             aria-label="이벤트 검색"
@@ -80,19 +91,19 @@ export function EventLogTable() {
       {selectedHidden && selected && (
         <div className="flex items-center gap-2 border-b border-line bg-[#fff8e6] px-4 py-1.5 text-[12.5px] text-abstain">
           선택한 이벤트 {selected.id}는 현재 필터에 보이지 않습니다.
-          <button className="underline" onClick={() => setFilters({ source: "ALL", type: "ALL", llm: "ALL", query: "", system: selected.system || filters.system, date: "ALL" })}>
+          <button className="underline" onClick={() => setFilters({ source: "ALL", type: "ALL", llmKind: "ALL", llm: "ALL", query: "", system: selected.system || filters.system, date: "ALL" })}>
             필터 해제
           </button>
         </div>
       )}
-      <div className={`grid ${COLS} gap-x-3 border-b border-line bg-soft px-4 py-1.5 text-[11.5px] font-semibold tracking-wide text-mute`}>
+      <div className={`grid ${compact ? COLS_COMPACT : COLS} gap-x-3 border-b border-line bg-soft px-4 py-1.5 text-[11.5px] font-semibold tracking-wide text-mute`}>
         <span>TIME (KST)</span>
         <span>SOURCE</span>
         <span>EVENT</span>
         <span>RESULT</span>
         <span>CONTEXT</span>
       </div>
-      <div ref={bodyRef} className="scroll min-h-0 flex-1" data-testid="log-body">
+      <div ref={bodyRef} className={`scroll min-h-0 ${compact ? "" : "flex-1"}`} style={compact ? { height: 8 * 44 + 27 } : undefined} data-testid="log-body">
         {visible.length === 0 && <div className="px-4 py-12 text-center text-[13px] text-mute">조건에 맞는 이벤트가 없습니다.</div>}
         {visible.map((r) => {
           const key = groupKey(r);
@@ -116,7 +127,7 @@ export function EventLogTable() {
                 data-row={r.id}
                 aria-selected={sel}
                 onClick={() => select(r.id)}
-                className={`grid ${COLS} cursor-pointer items-center gap-x-3 border-b border-line/70 px-4 ${r.system ? "py-[4px] text-[12.5px]" : "py-[7px]"} ${sel ? "bg-primary-soft" : r.modelOutput ? "bg-[#fbfaff] hover:bg-[#f3f1ff]" : "hover:bg-soft"}`}
+                className={`grid ${compact ? COLS_COMPACT : COLS} cursor-pointer items-center gap-x-3 border-b border-line/70 px-4 ${compact ? "h-[44px] text-[14px]" : r.system ? "py-[4px] text-[12.5px]" : "py-[7px]"} ${sel ? "bg-primary-soft" : r.modelOutput ? "bg-[#fbfaff] hover:bg-[#f3f1ff]" : "hover:bg-soft"}`}
                 style={sel ? { boxShadow: "inset 3px 0 0 #506cf5" } : undefined}
               >
                 <span className="mono text-[12.5px] text-mute">{kstTimeMs(r.ts_ms)}</span>
@@ -132,6 +143,7 @@ export function EventLogTable() {
                 <span className="clamp-1 text-[13px] text-[#334155]" title={r.context}>
                   {trade && <span className="mono mr-1.5 rounded bg-[#eef1f6] px-1 text-[11.5px] text-mute">{trade.label}</span>}
                   {r.tag && <span className="mr-1.5 text-[11.5px] font-semibold text-abstain">{r.tag}</span>}
+                  {r.audit === "MISMATCH" && <span className="mr-1.5 rounded bg-[#fbecee] px-1 text-[11px] font-bold text-veto" title="Policy Audit: 프롬프트 규칙과 모델 출력 불일치 (대시보드 재검증)">POLICY MISMATCH</span>}
                   {r.context}
                 </span>
               </div>

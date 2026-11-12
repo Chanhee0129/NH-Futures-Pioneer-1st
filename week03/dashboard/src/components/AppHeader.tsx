@@ -2,6 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { Database, Monitor, RefreshCw, X } from "lucide-react";
 import { useStore } from "../state/store";
 import { dayLabel, pnlClass, shortHash } from "../lib/format";
+import { llmCounts } from "../lib/events";
 import { Prov } from "./ui";
 
 export const ReloadContext = createContext<{ reload: () => void; loading: boolean }>({ reload: () => undefined, loading: false });
@@ -74,11 +75,11 @@ function Kpi({ label, value, valueClass = "", sub, testId }: { label: string; va
 }
 
 export function AppHeader() {
-  const { data, presentation } = useStore();
+  const { data, presentation, rows } = useStore();
   const { reload, loading } = useContext(ReloadContext);
   const { totals, llm } = data.meta;
   const days = Object.keys(totals.trades_by_day).sort();
-  const responses = data.events.filter((e) => e.type === "LLM_RESPONSE").length;
+  const c = llmCounts(rows);
 
   const togglePresentation = () => {
     const url = new URL(window.location.href);
@@ -119,13 +120,16 @@ export function AppHeader() {
         <Kpi testId="kpi-pnl" label="Net P&L" value={`${totals.net_usd > 0 ? "+" : totals.net_usd < 0 ? "−" : ""}${Math.abs(totals.net_usd)} USD`} valueClass={pnlClass(totals.net_usd)} sub={`매매 ${totals.gross_usd} · 수수료 ${totals.fees_usd} (체결·수수료 검증 9/9)`} />
         <Kpi
           testId="kpi-llm"
-          label="Recorded LLM Decisions"
-          value={llm.live_judgments}
+          label="LLM Judgments · 실시간 응답"
+          value={c.live}
           valueClass="text-[#7c5cd6]"
           sub={
-            <>
-              11.04 후보 {llm.live_candidates} → 요청 {llm.live_candidates - llm.live_skipped} → 응답 {responses} → 유효 {llm.live_judgments} · 생략 {llm.live_skipped}
-            </>
+            <span title={`사전심사 판단 ${c.screening} (호출 ${c.screeningCalls}, 기술 오류 ${c.screeningErrors}) · 사후 평가 ${c.posthoc} — 모두 별도 집계`}>
+              ALLOW {c.liveResults.ALLOW} · ABSTAIN {c.liveResults.ABSTAIN} · VETO {c.liveResults.VETO} · 요청 {c.request} · 실행 안 됨 {c.skipped}
+              <span className="block text-[11.5px] text-dim">
+                별도: 사전심사 {c.screening} · 사후 {c.posthoc}
+              </span>
+            </span>
           }
         />
         <Kpi

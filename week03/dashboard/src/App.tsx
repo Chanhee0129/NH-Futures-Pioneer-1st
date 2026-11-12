@@ -4,8 +4,8 @@ import { StoreProvider, useStore } from "./state/store";
 import { AppHeader, ReloadContext } from "./components/AppHeader";
 import { SideNav } from "./components/SideNav";
 import { ActivityTimeline } from "./components/ActivityTimeline";
-import { EventLogTable } from "./components/EventLogTable";
 import { EventDetailPanel } from "./components/EventDetailPanel";
+import { CenterPane } from "./components/HybridReview";
 
 function useMediaQuery(query: string) {
   const get = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(query).matches;
@@ -29,6 +29,21 @@ export function EventExplorerPage() {
     if (narrow && selected) setDrawer(true);
   }, [narrow, selected]);
 
+  if (presentation)
+    // 발표 모드: 필터·타임라인 축소, 로그 8행 + 실제 실행 관계 | 판단 근거
+    return (
+      <div className="app">
+        <AppHeader />
+        <div className="px-4">
+          <ActivityTimeline compact />
+        </div>
+        <div className="grid min-h-0 grid-cols-[minmax(0,47fr)_minmax(0,53fr)] gap-3 px-4 pb-3" data-testid="presentation-layout">
+          <CenterPane compact />
+          <EventDetailPanel variant="presentation" />
+        </div>
+      </div>
+    );
+
   return (
     <div className="app">
       <AppHeader />
@@ -37,7 +52,7 @@ export function EventExplorerPage() {
       </div>
       <div className="workspace">
         <SideNav />
-        <EventLogTable />
+        <CenterPane />
         {!narrow && <EventDetailPanel />}
       </div>
       {narrow && drawer && (
