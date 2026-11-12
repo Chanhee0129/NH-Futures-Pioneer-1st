@@ -8,14 +8,15 @@
   "reason": "모든 상품쌍·전략이 Gate 1~4 중 하나 이상에서 탈락. 상품쌍을 확정하지 않고 SHADOW 유지"
  },
  "operation": {
-  "supervised_runs": 55,
-  "runs_with_live_observations": 4,
+  "supervised_runs": 57,
+  "runs_with_live_observations": 6,
   "runs_without_live_observations": 51,
-  "live_observation_minutes": 132.9,
+  "live_observation_minutes": 243.5,
   "stop_reasons": {
    "market_stream_invalid": 53,
-   "market_connection_lost": 1,
-   "summary_missing": 1
+   "market_connection_lost": 2,
+   "summary_missing": 1,
+   "finished": 1
   },
   "orders_sent_by_shadow": 0,
   "operator_halt_carried_into_restarts": [
@@ -29,21 +30,21 @@
    }
   ],
   "first_run_started": "2026-11-12T09:57:59.167250+09:00",
-  "last_run_finished": "2026-11-12T13:29:26.667736+09:00"
+  "last_run_finished": "2026-11-12T15:32:01.066701+09:00"
  },
  "signals": {
-  "bars": 281,
-  "ws_bars": 159,
-  "rest_only_bars": 122,
-  "bars_with_live_decision": 98,
-  "entry_band_bars": 14,
-  "entry_band_bars_live": 7,
+  "bars": 374,
+  "ws_bars": 247,
+  "rest_only_bars": 127,
+  "bars_with_live_decision": 186,
+  "entry_band_bars": 24,
+  "entry_band_bars_live": 17,
   "positive_net_if_target_bars": 0,
   "candidates": 0,
   "z_min": -3.2482692036639684,
-  "z_max": 2.132518,
+  "z_max": 2.961029883304157,
   "recomputed_vs_live_max_abs_z_diff": 0.4271541555236442,
-  "recomputed_vs_live_compared_bars": 98,
+  "recomputed_vs_live_compared_bars": 186,
   "settings": {
    "beta": 1.1854054685860544,
    "window": 60,
@@ -156,9 +157,9 @@
  "account_reconciliation": {
   "date": "2026-11-12",
   "start_snapshot": "account_20261112_095457_pre_smoke_check.json",
-  "end_snapshot": "account_20261112_134103_validation_post_20261112_133800.json",
+  "end_snapshot": "account_20261112_153436_close_run_end.json",
   "start_taken_at": "2026-11-12T09:54:57.471360+09:00",
-  "end_taken_at": "2026-11-12T13:40:58.577764+09:00",
+  "end_taken_at": "2026-11-12T15:34:35.847661+09:00",
   "open_positions_at_end": 0,
   "pending_orders_at_end": 0,
   "order_history_count_at_end": 8,
@@ -181,11 +182,11 @@
   "halt_carried_across_restarts": true,
   "reissue_delivered": true
  },
- "evidence_files": 36,
+ "evidence_files": 47,
  "stages_completed": {
   "SHADOW_EVIDENCE_COLLECTED": true,
   "DEMO_VALIDATION_EVIDENCE_COLLECTED": true,
   "STRATEGY_TRADE_EXECUTED": false,
-  "END_OF_DAY_RECONCILED": false
+  "END_OF_DAY_RECONCILED": true
  }
 }

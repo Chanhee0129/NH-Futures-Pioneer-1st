@@ -357,8 +357,11 @@ def build(day, trade_id=None):
         left += '<div style="height:12px"></div>' + _card(
             "거래별 손익 대사", _table(per_trade, ["거래 ID", "구분", "진입", "주문", "순손익 계산(원)", "계좌 현금 변화(원)", "차이(원)", "평탄"]))
         right = _card(f"당일 주문·체결 내역 — order-history 응답 {str(last.get('taken_at'))[11:19]}",
-                      _table(last.get("order_history", []), ["exchange_filled_time", "symbol", "side", "quantity", "filled",
-                                                             "remaining", "fill_price", "order_id_masked"]),
+                      _table([{"체결시각": o.get("exchange_filled_time"), "종목": o.get("symbol"), "매매": SIDE.get(o.get("side"), o.get("side")),
+                               "수량": o.get("quantity"), "체결": o.get("filled"), "미체결": o.get("remaining"),
+                               "체결가": _fmt(o.get("fill_price"), "{:,.2f}") if o.get("fill_price") not in (None, "") else "",
+                               "주문번호(해시)": o.get("order_id_masked")} for o in last.get("order_history", [])],
+                             ["체결시각", "종목", "매매", "수량", "체결", "미체결", "체결가", "주문번호(해시)"]),
                       "주문번호는 해시")
         start_cash, end_cash = value(first, "ord_psb_tot_amt"), value(last, "ord_psb_tot_amt")
         change = None if start_cash is None or end_cash is None else float(end_cash) - float(start_cash)

@@ -350,7 +350,7 @@ python -X utf8 -m week04.reporting --date 2026-11-12 --runs "shadow_quant_202611
 
 ## 14. 실제 국내 DEMO 거래 결과
 
-> 이 절은 장 종료 후 최종 수치로 갱신한다. 현재 값은 2026-11-12 10:00 기준이다.
+> 이 절의 값은 2026-11-12 10:00 기준이다. 장 마감까지의 최종 수치(SHADOW 15:32 종료, 검증 거래 2건·주문 8건, 15:34 계좌 대사)는 [README 19장](README.md#19-장-마감-운영과-증거자료-2026-11-12)과 [results/evidence/close_run_summary.md](results/evidence/close_run_summary.md)에 있다.
 
 오늘 DEMO 주문은 두 종류로 나눠 보고한다. **전략 신호에 의한 주문은 0건**이고, 사용자 승인을 받아 **전략과 분리된 주문 경로 검증(smoke) 1회**를 12월물로 실행했다.
 

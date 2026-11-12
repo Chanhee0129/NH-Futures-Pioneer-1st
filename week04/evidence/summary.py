@@ -222,7 +222,7 @@ def build(day):
 
     a = [("운영일 / 대상", f"{stamp} · 삼성전자 주식선물 12월(A116C000) – 미니코스피200 선물 12월(A056C000)"),
          ("기본 운용 상태", "SHADOW (선정 전략 없음 → 자동 주문 없음)"),
-         ("감독 구간", f"{str(ops['first_run_started'])[11:19]} ~ {str(ops['last_run_finished'])[11:19]}"),
+         ("감독 구간 (감독 프로세스 기록 기준)", f"{str(ops['first_run_started'])[11:19]} ~ {str(ops['last_run_finished'])[11:19]}"),
          ("감독 실행 수 (실시간 수신 있음 / 없음)", f"{ops['supervised_runs']} ({ops['runs_with_live_observations']} / {ops['runs_without_live_observations']})"),
          ("실시간 수신 운영 시간", f"{ops['live_observation_minutes']}분"),
          ("중단 사유", ", ".join(f"{k} {v}회" for k, v in sorted(ops["stop_reasons"].items(), key=lambda kv: -kv[1]))),

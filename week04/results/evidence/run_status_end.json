@@ -1,0 +1,188 @@
+{
+ "label": "end",
+ "captured_at": "2026-11-12T15:34:40+09:00",
+ "execution_mode": "SHADOW",
+ "real_broker_orders_enabled": false,
+ "shadow_run": {
+  "directory": "D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\nh-domestic-futures-llm-spread-ffdfc0\\week04\\Opportunity Engine\\results\\shadow_quant_20261112j_r02",
+  "name": "shadow_quant_20261112j_r02",
+  "status": "finished",
+  "label": "종료된 실행",
+  "last_write_age_seconds": 159.5,
+  "error": null,
+  "success": true,
+  "pipeline_failure_reason": null
+ },
+ "session": {
+  "state": "FLATTEN_ONLY",
+  "label": "당일 청산 구간 (신규 진입 불가)",
+  "now_kst": "2026-11-12T15:34:40+09:00",
+  "regular_session": "09:00-15:45",
+  "entry_start": "09:00",
+  "entry_cutoff": "15:00",
+  "flatten_time": "15:30",
+  "next_boundary": {
+   "name": "session_close",
+   "at": "2026-11-12T15:45:00+09:00",
+   "in_seconds": 620
+  },
+  "holiday_calendar_checked": false
+ },
+ "connection": {
+  "websocket": {
+   "state": "STOPPED",
+   "label": "수신 종료",
+   "last_message_at": "2026-11-12T15:32:00.956744+09:00",
+   "last_message_age_seconds": 159.532,
+   "last_failure": null,
+   "pipeline_halted": null
+  },
+  "rest_api": {
+   "state": "NOT_USED",
+   "label": "가상 브로커 (NH 계좌 API 미사용)",
+   "last_event": null
+  }
+ },
+ "instruments": {
+  "stock": {
+   "symbol": "A116C000",
+   "name": "삼성전자 주식선물 2026-12",
+   "contract_month": "2026-12",
+   "expiry_date": "2026-12-10",
+   "multiplier": 10.0,
+   "max_contracts": 30,
+   "tick_size": 500.0,
+   "fee_rate": 8.5e-05,
+   "fee_per_contract": null
+  },
+  "index": {
+   "symbol": "A056C000",
+   "name": "미니코스피200 선물 2026-12",
+   "contract_month": "2026-12",
+   "expiry_date": "2026-12-10",
+   "multiplier": 50000.0,
+   "max_contracts": 1,
+   "tick_size": 0.02,
+   "fee_rate": 1.45e-05,
+   "fee_per_contract": null
+  },
+  "contract_month": "2026-12"
+ },
+ "quotes": {
+  "observed_at": "2026-11-12T15:32:00.956744+09:00",
+  "observed_age_seconds": 159.532,
+  "data_kind": "live_market",
+  "source": "NH_DOMESTIC_DEMO_WS",
+  "stock": {
+   "symbol": "A116C000",
+   "last": 208000.0,
+   "bid": 208000.0,
+   "ask": 208500.0,
+   "bid_qty": 19432,
+   "ask_qty": 9249,
+   "bar_end": "2026-11-12T15:31:00+09:00",
+   "quote_time": "2026-11-12T15:32:00.956744+09:00",
+   "quote_age_seconds": 159.532
+  },
+  "index": {
+   "symbol": "A056C000",
+   "last": 832.18,
+   "bid": 832.16,
+   "ask": 832.62,
+   "bid_qty": 3,
+   "ask_qty": 1,
+   "bar_end": "2026-11-12T15:31:00+09:00",
+   "quote_time": "2026-11-12T15:32:00.848656+09:00",
+   "quote_age_seconds": 159.64
+  }
+ },
+ "spread": {
+  "at": "2026-11-12T15:31:10.008720+09:00",
+  "age_seconds": 210.48,
+  "spread": -0.003406181166888334,
+  "z_score": -1.6580552034807186,
+  "beta": 1.1854054685860544,
+  "r_squared": 0.9617734842480367,
+  "beta_source": "daily_returns",
+  "baseline_mean": 0.00013020441587984313,
+  "baseline_std": 0.002132851533136123,
+  "baseline_samples": 49,
+  "entry_z": 2.0,
+  "exit_z": 0.5,
+  "stop_z": 3.5,
+  "engine_status": "blocked",
+  "engine_reason": "outside_entry_window"
+ },
+ "engine": {
+  "at": "2026-11-12T15:31:10.008720+09:00",
+  "status": "blocked",
+  "reason": "outside_entry_window",
+  "gate": "entry_window",
+  "candidate_id": null,
+  "z_score": -1.6580552034807186
+ },
+ "selected_strategy_dashboard": {
+  "selected": true,
+  "label": "Baseline Z-score",
+  "path": "D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\nh-domestic-futures-llm-spread-ffdfc0\\week04\\results\\selected_strategy.json",
+  "strategy_id": "baseline_zscore",
+  "strategy_name": "Baseline Z-score",
+  "live_mode": "SHADOW",
+  "factor_gate": null,
+  "parameters": {
+   "baseline": {
+    "window": 60,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "stop_z": 3.5,
+    "rearm_z": 1.0,
+    "max_hold_bars": 30
+   },
+   "theta": null,
+   "horizon": null
+  }
+ },
+ "cost_aware_selection": {
+  "run_id": "ca_20261112_115610",
+  "decision": "NONE_SELECTED",
+  "live_mode": "SHADOW",
+  "reason": "모든 상품쌍·전략이 Gate 1~4 중 하나 이상에서 탈락. 상품쌍을 확정하지 않고 SHADOW 유지",
+  "candidates_tested": 38
+ },
+ "executor": {
+  "phase": "IDLE",
+  "state": "IDLE",
+  "reason": "ready",
+  "position_active": false,
+  "recovery_required": false,
+  "candidate_id": null,
+  "order_attempts": 0,
+  "orders_sent": 0,
+  "cancel_attempts": 0,
+  "flat_verified": false,
+  "fills_observed": 0,
+  "execution_mode": "simulated_broker",
+  "last_event": "executor_closed",
+  "at": "2026-11-12T15:32:00.985350+09:00",
+  "age_seconds": 159.504,
+  "opened_at": null,
+  "last_account_reconciled": null,
+  "orders": []
+ },
+ "new_entries_allowed": true,
+ "account": {
+  "taken_at": "2026-11-12T15:34:35.847661+09:00",
+  "open_position_count": 0,
+  "pending_order_count": 0,
+  "order_history_count": 8,
+  "deposit": {
+   "business_date": "20261112",
+   "ord_psb_tot_amt": "99803762.000",
+   "ord_psb_csh_amt": "99803762.000",
+   "fee": "14238.000",
+   "dps_csh_amt": "100000000.000"
+  },
+  "source_file": "account_20261112_153436_close_run_end.json"
+ },
+ "note": "기대손익 평가는 results/evidence/shadow_signal_log.csv 참조. 전략 선정이 없어 기본 상태는 SHADOW."
+}

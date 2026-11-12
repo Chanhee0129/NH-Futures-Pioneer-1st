@@ -52,8 +52,9 @@ def section(day, notes=""):
                      f"{split['strategy']['trades']}건 (주문 {split['strategy']['orders']}건)", money(split["strategy"]["net_krw"]) + "원", "예"),
                     ("B. 운영자 승인 검증 거래 (`trade_category=validation`)", "주문·체결·청산 경로와 증거 확보용, 최소 수량·즉시 청산",
                      f"{split['validation']['trades']}건 (주문 {split['validation']['orders']}건)", money(split["validation"]["net_krw"]) + "원", "**아니오**")]), "",
-             "결과 파일의 모든 거래 행에는 `trade_category`, `counts_for_strategy_performance`, `counts_for_execution_evidence`가 있다"
-             "(`results/evidence/trade_log_enriched.csv`). 두 손익은 어디에서도 합산하지 않는다.", "",
+             "`results/evidence/trade_log_enriched.csv`와 `trades/<거래 ID>/trade.json`의 모든 거래에는 `trade_category`, "
+             "`counts_for_strategy_performance`, `counts_for_execution_evidence`가 있다. 기존 `results/cost_aware/demo_trades.csv`는 "
+             "같은 거래를 `purpose = order_path_verification`으로 구분한다. 두 손익은 어디에서도 합산하지 않는다.", "",
              "### 19.2 표 A. 일일 운영 요약", ""]
     md = (EVIDENCE / "close_run_summary.md").read_text(encoding="utf-8")
     grab = lambda title: md.split(title, 1)[1].split("## ", 1)[0].strip() if title in md else ""

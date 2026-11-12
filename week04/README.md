@@ -5,6 +5,7 @@
 > 평가 가능한 38개 상품쌍·전략 조합 가운데 **표본 외에서 비용을 넘는 조합은 없었다.** 상품쌍을 확정하지 않고 `SHADOW`를 유지한다.
 > 개선된 것은 수익률이 아니라 **손실 위험**이다: 기존 백테스트의 표본 외 3건 −858,589원이, 엔진과 같은 정의로 맞춘 뒤에는 0건이 된다.
 > 전략 신호에 의한 DEMO 주문은 0건이다. 주문 경로는 오전에 삼성전자–미니코스피200 12월물로 1회 실증했다(전략 거래 아님, −113,981원).
+> **장 마감까지의 운영(19장):** `SHADOW`로 15:32까지 운영했고 전략 주문은 끝까지 0건이다. 13:40에 운영자 승인 검증 거래를 1회 더 실행해(−82,257원, 전략 성과 제외) 주문·체결·보유·청산·계좌 대사의 증거를 남겼다. 15:34 계좌 조회에서 보유 0·미체결 0, 계좌 현금 변화 −196,238원과 계산 손익 −196,239.11원이 일치한다.
 
 - 최종 보고: [results/cost_aware/final_report.md](results/cost_aware/final_report.md)
 - 오전 작업(LLM Quant Researcher·팩터 DSL·DEMO 주문 경로 검증) 보고서: [LLM_FACTOR_REPORT.md](LLM_FACTOR_REPORT.md)
@@ -288,6 +289,8 @@ python -X utf8 week04/run_strategy.py --mode DEMO --confirm-demo-orders    # 현
 
 주문 경로 검증 1회의 손익은 전략 기대수익의 표본이 아니다. DEMO 원장은 [demo_orders.csv](results/cost_aware/demo_orders.csv)·[demo_fills.csv](results/cost_aware/demo_fills.csv)·[demo_trades.csv](results/cost_aware/demo_trades.csv)에 `purpose = order_path_verification`으로 구분해 두었다. 장 마감 후 수치는 [results/execution_report.md](results/execution_report.md)에서 갱신한다.
 
+위 표는 12:00 기준이다. 그 뒤 장 마감까지의 운영, 13:40의 두 번째 검증 거래, 15:34 계좌 대사는 [19장](#19-장-마감-운영과-증거자료-2026-11-12)에 있으며, 위 DEMO 원장 파일들도 장 마감 뒤 두 거래(주문 8건)를 모두 담도록 다시 썼다.
+
 ## 17. 성과·실패 사례
 
 **성과**
@@ -321,6 +324,212 @@ python -X utf8 week04/run_strategy.py --mode DEMO --confirm-demo-orders    # 현
 4. 60거래일 이상 표본으로 조건부 기대손익 모형 재추정.
 
 ---
+
+<!-- close-run:start -->
+
+## 19. 장 마감 운영과 증거자료 (2026-11-12)
+
+> 전략은 구현·검증을 마쳤지만 **자동매매 전략으로 선정된 것은 없다**(18장까지의 결론 그대로). 그래도 이 시스템은 NH 국내 DEMO에서 **주문 → 체결 → 청산 → 계좌 대사**를 끝까지 수행할 수 있다. 이를 장중 `SHADOW` 운영과 **운영자 승인 검증 거래 2건**으로 확인했고, 근거는 실제 화면 캡처·실제 API 응답·계좌 대사다. 완료 단계: `SHADOW_EVIDENCE_COLLECTED`, `DEMO_VALIDATION_EVIDENCE_COLLECTED`, `END_OF_DAY_RECONCILED`.
+
+이 장의 수치는 모두 `python -X utf8 -m week04.evidence.summary --day 20261112` 가 기록 파일에서 계산한 값이다. 가짜 화면·주문·체결은 만들지 않았다. ‘화면’은 두 종류뿐이다: (1) 자체 운영 대시보드의 실제 캡처, (2) 읽기 전용 API 응답·실행 원장을 표로 옮긴 화면(머리말에 증권사 HTS 화면이 아님을 명시).
+
+### 19.1 거래를 두 종류로 구분
+
+| 구분 | 뜻 | 오늘 | 순손익 | 전략 성과 포함 |
+|---|---|---|---|---|
+| A. 전략 신호 거래 (`trade_category=strategy`) | 선정 게이트를 통과한 전략이 낸 주문 | 0건 (주문 0건) | 0원 | 예 |
+| B. 운영자 승인 검증 거래 (`trade_category=validation`) | 주문·체결·청산 경로와 증거 확보용, 최소 수량·즉시 청산 | 2건 (주문 8건) | -196,239원 | **아니오** |
+
+`results/evidence/trade_log_enriched.csv`와 `trades/<거래 ID>/trade.json`의 모든 거래에는 `trade_category`, `counts_for_strategy_performance`, `counts_for_execution_evidence`가 있다. 기존 `results/cost_aware/demo_trades.csv`는 같은 거래를 `purpose = order_path_verification`으로 구분한다. 두 손익은 어디에서도 합산하지 않는다.
+
+### 19.2 표 A. 일일 운영 요약
+
+| 항목 | 값 |
+|---|---|
+| 운영일 / 대상 | 2026-11-12 · 삼성전자 주식선물 12월(A116C000) – 미니코스피200 선물 12월(A056C000) |
+| 기본 운용 상태 | SHADOW (선정 전략 없음 → 자동 주문 없음) |
+| 감독 구간 (감독 프로세스 기록 기준) | 09:57:59 ~ 15:32:01 |
+| 감독 실행 수 (실시간 수신 있음 / 없음) | 57 (6 / 51) |
+| 실시간 수신 운영 시간 | 243.5분 |
+| 중단 사유 | market_stream_invalid 53회, market_connection_lost 2회, summary_missing 1회, finished 1회 |
+| 기록 분봉 (웹소켓 / REST 보충) | 374 (247 / 127) |
+| 엔진 실시간 판정 봉 | 186 |
+| Z 범위 | -3.25 ~ +2.96 |
+| 진입 구간 봉 / 비용 차감 후 남는 봉 | 24 / 0 |
+| 전략 후보 / 전략 주문 | 0 / 0 |
+| 운영자 승인 검증 거래 | 2건 · 주문 8건 · 손익 -196,239원 (전략 성과 제외) |
+| 전략 신호 거래 | 0건 · 손익 0원 |
+| 종료 시 보유 / 미체결 | 0 / 0 |
+| 계좌 현금 변화 / 원장 계산 / 차이 | -196,238 / -196,239 / 1.11원 |
+| 신규 진입 중지의 재시작 후 유지 | 확인 |
+
+### 19.3 그림
+
+![그림 1.](screenshots/curated/figure_01_instrument_overview.png)
+
+*그림 1. 삼성전자 주식선물 12월물과 미니코스피200 선물 12월물의 당일 1분봉(기록 자료)과 상품 사양. 왕복 거래비용은 레그 A 명목 대비 50.25 bp다.*
+
+![그림 2.](screenshots/curated/figure_02_pre_entry_signal.png)
+
+*그림 2. 운영자 승인 DEMO 검증 거래 직전의 스프레드 Z와 호가. 진입 직전 Z는 +0.02로 전략 진입 조건을 충족하지 않았으며, 이 거래는 주문 경로 확인용이다.*
+
+![그림 3.](screenshots/curated/figure_03_order_and_fill.png)
+
+*그림 3. 검증 거래의 두 레그 시장가 진입 주문과 체결. 체결가와 거래소 체결시각은 계좌 주문내역 응답이고 주문 요청·접수 시각은 실행 원장 기록이다.*
+
+![그림 4.](screenshots/curated/figure_04_position_and_exit.png)
+
+*그림 4. 검증 거래의 보유 구간과 두 레그 청산. 순손익 -82,258원은 주문 경로를 확인한 비용이며 전략 성과에 넣지 않는다.*
+
+![그림 5.](screenshots/curated/figure_05_account_reconciliation.png)
+
+*그림 5. 당일 계좌 시작·종료 상태와 거래별 손익 대사. 종료 시점 보유 0·미체결 0이며 계좌 현금 변화와 원장 계산 손익의 차이는 +1.11원이다.*
+
+![그림 6.](screenshots/curated/figure_06_shadow_signal_no_trade.png)
+
+*그림 6. SHADOW 운영 중 스프레드 Z와 진입 구간에 든 24개 봉. 왕복 비용 50.25 bp를 빼면 남는 봉이 0개여서 전략 주문은 0건이다.*
+
+패널은 `week04/evidence/figures.py`가 기록 자료만으로 만든다. 차트는 기록된 1분봉으로 그린 것이며 증권사 화면을 흉내 내지 않는다.
+
+### 19.4 표 B. 이벤트 증거 목록 (원본 캡처)
+
+| 이벤트 시각 | 캡처 시각 | 이벤트 | 파일 | 구분 | 설명 |
+|---|---|---|---|---|---|
+| 09:41:15 | 09:41:15 | shadow_dashboard_morning | [dashboard_shadow_20261112_0941.png](screenshots/dashboard_shadow_20261112_0941.png) | 운영 | 오전 SHADOW 대시보드 — 실시간 시세 수신 중 |
+| 09:57:13 | 12:33:52 | order_entry_legA | [04_order_entry_legA_20261112_095713.png](screenshots/close_run/04_order_entry_legA_20261112_095713.png) | 검증 | 진입 주문 — 레그 A 삼성전자 주식선물 2026-12 |
+| 09:57:15 | 12:33:53 | order_entry_legB | [05_order_entry_legB_20261112_095715.png](screenshots/close_run/05_order_entry_legB_20261112_095715.png) | 검증 | 진입 주문 — 레그 B 미니코스피200 선물 2026-12 |
+| 09:57:19 | 12:33:53 | fill_confirmation | [06_fill_confirmation_20261112_095719.png](screenshots/close_run/06_fill_confirmation_20261112_095719.png) | 검증 | 진입 체결 확인 — 두 레그 |
+| 09:57:19 | 12:33:54 | exit_order | [08_exit_order_20261112_095719.png](screenshots/close_run/08_exit_order_20261112_095719.png) | 검증 | 청산 주문 — 두 레그 |
+| 09:57:25 | 12:33:55 | exit_fill | [09_exit_fill_20261112_095725.png](screenshots/close_run/09_exit_fill_20261112_095725.png) | 검증 | 청산 체결·평탄 확인·손익 대사 |
+| 10:43:25 | 10:43:25 | shadow_dashboard_zscore | [dashboard_shadow_20261112_1043_zscore.png](screenshots/dashboard_shadow_20261112_1043_zscore.png) | 운영 | 오전 SHADOW 대시보드 — 스프레드 Z와 최근 탈락 사유(10:37 executable_signal_not_valid) |
+| 12:21:06 | 12:21:06 | account_snapshot_start | [01_account_start.png](screenshots/close_run/01_account_start.png) | 운영 | 장중 운영 시작 시점 계좌 조회: 보유 0·미체결 0, 오전 주문 경로 검증 4건 체결 내역 |
+| 12:21:07 | 12:21:07 | shadow_dashboard_start | [02_shadow_dashboard_start.png](screenshots/close_run/02_shadow_dashboard_start.png) | 운영 | 장중 운영 시작 시점 SHADOW 대시보드 |
+| 12:35:00 | 12:35:00 | stream_degraded | [03_stream_degraded_dashboard_20261112_123500.png](screenshots/close_run/03_stream_degraded_dashboard_20261112_123500.png) | 운영 | 시세 수신 지연(이 PC 회선의 패킷 손실)으로 SHADOW가 fail-stop·재시작을 반복하는 구간의 대시보드 |
+| 12:47:22 | 12:47:22 | operator_halt_active | [03_operator_halt_dashboard_20261112_124717.png](screenshots/close_run/03_operator_halt_dashboard_20261112_124717.png) | 운영 | 운영자 신규 진입 중지가 감독 재시작 뒤에도 유지된 상태의 대시보드 |
+| 12:55:35 | 12:55:35 | quote_snapshot | [03_quote_snapshot_rest_20261112_125535.png](screenshots/close_run/03_quote_snapshot_rest_20261112_125535.png) | 운영 | 두 종목 현재가·호가 스냅샷 (REST 조회 응답) |
+| 12:56:51 | 12:56:51 | quote_snapshot | [03_quote_snapshot_rest_20261112_125651.png](screenshots/close_run/03_quote_snapshot_rest_20261112_125651.png) | 운영 | 두 종목 현재가·최우선 호가 스냅샷 (REST 조회 응답) |
+| 12:58:04 | 12:58:04 | account_snapshot_mid | [03_account_mid_20261112_125803.png](screenshots/close_run/03_account_mid_20261112_125803.png) | 운영 | 장중 중간 계좌 점검 — 보유 0·미체결 0 |
+| 12:58:05 | 12:58:05 | shadow_dashboard_mid | [03_shadow_dashboard_mid_20261112_125804.png](screenshots/close_run/03_shadow_dashboard_mid_20261112_125804.png) | 운영 | 장중 중간 SHADOW 대시보드 (시세 수신 지연 구간) |
+| 13:36:47 | 13:36:47 | quote_snapshot | [03_quote_snapshot_rest_20261112_133647.png](screenshots/close_run/03_quote_snapshot_rest_20261112_133647.png) | 운영 | 두 종목 현재가·최우선 호가 스냅샷 (REST 조회 응답) |
+| 13:36:47 | 13:36:47 | shadow_dashboard_live | [03_shadow_dashboard_live_20261112_133645.png](screenshots/close_run/03_shadow_dashboard_live_20261112_133645.png) | 운영 | 시세 복구 후 SHADOW 대시보드 — 실시간 호가·Z 표시 |
+| 13:38:06 | 13:38:06 | pre_trade_account_check | [03_pre_trade_account_20261112_133800.png](screenshots/close_run/03_pre_trade_account_20261112_133800.png) | 검증 | 검증 거래 직전 계좌 — 보유 0·미체결 0 확인 |
+| 13:40:11 | 13:40:11 | validation_candidate_dashboard | [03_signal_snapshot_20261112_134011.png](screenshots/close_run/03_signal_snapshot_20261112_134011.png) | 검증 | 검증 거래 후보 생성 시점의 운영 대시보드 (전략 신호 아님) |
+| 13:40:13 | 13:41:04 | order_entry_legA | [04_order_entry_legA_20261112_134013.png](screenshots/close_run/04_order_entry_legA_20261112_134013.png) | 검증 | 진입 주문 — 레그 A 삼성전자 주식선물 2026-12 |
+| 13:40:14 | 13:40:14 | order_entry_dashboard | [04_order_entry_dashboard_20261112_134014.png](screenshots/close_run/04_order_entry_dashboard_20261112_134014.png) | 검증 | 진입 주문 접수 시점의 운영 대시보드 |
+| 13:40:15 | 13:41:04 | order_entry_legB | [05_order_entry_legB_20261112_134015.png](screenshots/close_run/05_order_entry_legB_20261112_134015.png) | 검증 | 진입 주문 — 레그 B 미니코스피200 선물 2026-12 |
+| 13:40:19 | 13:41:05 | fill_confirmation | [06_fill_confirmation_20261112_134019.png](screenshots/close_run/06_fill_confirmation_20261112_134019.png) | 검증 | 진입 체결 확인 — 두 레그 |
+| 13:40:21 | 13:41:06 | position_open | [07_position_open_20261112_134021.png](screenshots/close_run/07_position_open_20261112_134021.png) | 검증 | 포지션 보유 — 진입 후 청산 전 계좌 잔고 |
+| 13:40:22 | 13:40:22 | position_open_dashboard | [07_position_open_dashboard_20261112_134022.png](screenshots/close_run/07_position_open_dashboard_20261112_134022.png) | 검증 | 두 레그 체결·포지션 보유 시점의 운영 대시보드 |
+| 13:40:38 | 13:41:07 | exit_order | [08_exit_order_20261112_134038.png](screenshots/close_run/08_exit_order_20261112_134038.png) | 검증 | 청산 주문 — 두 레그 |
+| 13:40:41 | 13:40:41 | exit_order_dashboard | [08_exit_order_dashboard_20261112_134041.png](screenshots/close_run/08_exit_order_dashboard_20261112_134041.png) | 검증 | 청산 주문 접수 시점의 운영 대시보드 |
+| 13:40:44 | 13:41:07 | exit_fill | [09_exit_fill_20261112_134044.png](screenshots/close_run/09_exit_fill_20261112_134044.png) | 검증 | 청산 체결·평탄 확인·손익 대사 |
+| 13:40:47 | 13:40:47 | exit_fill_dashboard | [09_exit_fill_dashboard_20261112_134047.png](screenshots/close_run/09_exit_fill_dashboard_20261112_134047.png) | 검증 | 청산 체결·평탄 확인 시점의 운영 대시보드 |
+| 13:41:08 | 13:41:08 | post_trade_account_check | [09b_post_trade_account_20261112_133800.png](screenshots/close_run/09b_post_trade_account_20261112_133800.png) | 검증 | 검증 거래 직후 계좌 — 보유 0·미체결 0, 주문내역 반영 |
+| 14:10:31 | 14:10:31 | shadow_dashboard_live | [03_shadow_dashboard_live_20261112_141031.png](screenshots/close_run/03_shadow_dashboard_live_20261112_141031.png) | 운영 | VPN 해제 후 SHADOW 대시보드 — 실시간 호가·Z |
+| 14:18:26 | 14:18:26 | shadow_signal_entry_band | [03_signal_snapshot_20261112_141826.png](screenshots/close_run/03_signal_snapshot_20261112_141826.png) | 운영 | SHADOW 주요 신호 — Z +2.27 (진입 기준 2) · 엔진 판정 blocked/executable_signal_not_valid |
+| 14:32:19 | 14:32:19 | shadow_signal_entry_band | [03_signal_snapshot_20261112_143219.png](screenshots/close_run/03_signal_snapshot_20261112_143219.png) | 운영 | SHADOW 주요 신호 — Z +2.31 (진입 기준 2) · 엔진 판정 blocked/cost_exceeds_opportunity |
+| 14:38:12 | 14:38:12 | shadow_signal_entry_band | [03_signal_snapshot_20261112_143812.png](screenshots/close_run/03_signal_snapshot_20261112_143812.png) | 운영 | SHADOW 주요 신호 — Z +2.71 (진입 기준 2) · 엔진 판정 blocked/cost_exceeds_opportunity |
+| 15:16:16 | 15:16:16 | shadow_signal_entry_band | [03_signal_snapshot_20261112_151616.png](screenshots/close_run/03_signal_snapshot_20261112_151616.png) | 운영 | SHADOW 주요 신호 — Z -2.55 (진입 기준 2) · 엔진 판정 blocked/outside_entry_window |
+| 15:19:24 | 15:19:24 | shadow_signal_entry_band | [03_signal_snapshot_20261112_151924.png](screenshots/close_run/03_signal_snapshot_20261112_151924.png) | 운영 | SHADOW 주요 신호 — Z -2.55 (진입 기준 2) · 엔진 판정 blocked/outside_entry_window |
+| 15:19:26 | 15:19:26 | entries_halted_before_close | [03_entries_halted_dashboard_20261112_151926.png](screenshots/close_run/03_entries_halted_dashboard_20261112_151926.png) | 운영 | 15:19 신규 진입 중지 후 SHADOW 대시보드 (장 마감 전) |
+| 15:23:12 | 15:23:12 | shadow_signal_entry_band | [03_signal_snapshot_20261112_152312.png](screenshots/close_run/03_signal_snapshot_20261112_152312.png) | 운영 | SHADOW 주요 신호 — Z -2.42 (진입 기준 2) · 엔진 판정 blocked/outside_entry_window |
+| 15:34:37 | 15:34:37 | shadow_dashboard_end | [10_shadow_dashboard_end.png](screenshots/close_run/10_shadow_dashboard_end.png) | 운영 | 장 마감 후 SHADOW 대시보드 — 실행 종료 상태 |
+| 15:34:38 | 15:34:38 | quote_snapshot_end | [10_quote_snapshot_end_20261112_153438.png](screenshots/close_run/10_quote_snapshot_end_20261112_153438.png) | 운영 | 장 마감 무렵 두 종목 현재가·최우선 호가 (REST 조회 응답) |
+| 15:34:50 | 15:34:50 | account_reconciliation_end | [10_account_reconciliation_end.png](screenshots/close_run/10_account_reconciliation_end.png) | 운영 | 장 마감 계좌 대사 — 보유 0·미체결 0, 당일 주문 8건(검증 거래 2건) 전량 체결 |
+
+이벤트 시각과 캡처 시각이 다른 행은 저장된 실행 원장·계좌 응답으로 그 이벤트의 화면을 나중에 만든 것이다(오전 검증 거래). 전체 목록(정리 패널 포함, 필드: file_name, captured_at, instrument_a, instrument_b, month, event_type, strategy_trade, operator_approved_demo_validation, caption, related_order_id, related_trade_id, notes): [results/evidence/evidence_manifest.csv](results/evidence/evidence_manifest.csv).
+
+### 19.5 표 C. 거래 상세
+
+| 거래 | 구분 | 단계 | 종목 | 매매 | 수량 | 유형 | 거래소 체결시각 | 체결가 | 미체결 | 주문번호(해시) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| smoke-a5adc96d… | 검증 | 진입 | A116C000 | SELL | 16 | 시장가 | 09:57:15.201 | 211500.0 | 0 | ord_f5c3d492f8 |
+| smoke-a5adc96d… | 검증 | 진입 | A056C000 | BUY | 1 | 시장가 | 09:57:17.377 | 842.9 | 0 | ord_f940aabc34 |
+| smoke-a5adc96d… | 검증 | 청산 | A116C000 | BUY | 16 | 시장가 | 09:57:22.789 | 212000.0 | 0 | ord_da40d715b2 |
+| smoke-a5adc96d… | 검증 | 청산 | A056C000 | SELL | 1 | 시장가 | 09:57:23.938 | 842.36 | 0 | ord_74bead704c |
+| smoke-a671dccb… | 검증 | 진입 | A116C000 | SELL | 17 | 시장가 | 13:40:14.354 | 209000.0 | 0 | ord_b2f41ed599 |
+| smoke-a671dccb… | 검증 | 진입 | A056C000 | BUY | 1 | 시장가 | 13:40:17.638 | 834.64 | 0 | ord_8502e7746f |
+| smoke-a671dccb… | 검증 | 청산 | A116C000 | BUY | 17 | 시장가 | 13:40:41.802 | 209500.0 | 0 | ord_c3fcd2137d |
+| smoke-a671dccb… | 검증 | 청산 | A056C000 | SELL | 1 | 시장가 | 13:40:42.862 | 834.84 | 0 | ord_d774a7f604 |
+
+### 19.6 손익과 계좌 대사
+
+| 항목 | 값 |
+|---|---|
+| 시작 ↔ 종료 조회 | 2026-11-12T09:54:57 ↔ 2026-11-12T15:34:35 |
+| 종료 시 보유 / 미체결 | 0 / 0 |
+| 계좌 주문내역 건수 / 실행 원장 주문 수 | 8 / 8 |
+| 계좌 현금 변화 | -196,238원 |
+| 원장 체결가로 계산한 순손익 | -196,239원 |
+| 차이 | 1.11원 |
+| 전략 손익 / 검증 거래 손익 | 0원 / -196,239원 |
+| 대사 결과 | 일치 |
+
+원본: [results/evidence/account_reconciliation_end.json](results/evidence/account_reconciliation_end.json).
+
+### 19.7 실운영 경험과 한계
+
+**검증 거래 2건 (전략 거래 아님)**
+
+| | 09:57 거래 | 13:40 거래 |
+|---|---|---|
+| 승인 근거 | 09:54 사용자 승인(주문 경로 검증 1회) | 장 마감 운영 브리프의 제한적 검증 거래 허용(왕복 2회 이내) |
+| 수량 | 삼성전자 선물 16계약 매도 + 미니코스피200 1계약 매수 | 17계약 매도 + 1계약 매수 |
+| 보유 | 체결 확인 즉시 청산 (첫 체결→마지막 체결 8.7초) | 15초 보유 요청 (첫 체결→마지막 체결 28.5초) |
+| 보유 중 계좌 잔고 증거 | 없음(원장의 잔고 대사 기록만) | 있음 — 13:40:21 open-interest 응답에 매도 17·매수 1 |
+| 순손익(계산 / 계좌) | −113,981.41원 / −113,981원 | −82,257.70원 / −82,257원 |
+
+두 거래 모두 진입 직전 Z가 진입 기준 안쪽이었다. 즉 전략이 낸 주문이 아니며, 손익은 호가 스프레드와 수수료로 이루어진 **경로 확인 비용**이다. 13:40 거래에는 스모크 실행기에 `--hold-seconds`를 추가해, 보유 중 계좌 잔고를 같은 세션으로 읽기만 하는 조회를 넣었다(별도 프로세스로 조회하면 토큰을 다시 발급하게 되므로 피했다).
+
+**시세 스트림 지연과 fail-stop (12:19 ~ 13:30)**
+
+- 12:19:02에 웹소켓이 끊긴 뒤 13:30:26까지 71분 동안, 다시 연결해도 메시지가 5~58초 늦게 도착했다. 엔진은 거래소 시각 대비 지연이 한도를 넘는 메시지를 받으면 판단을 멈추도록 되어 있어(`delayed_stream_message`), 그동안의 실행은 모두 주문 0건으로 중단됐고 감독 프로세스가 재시작을 반복했다.
+- 같은 시간대에 이 PC에서 측정한 값: NH 호스트 TCP 연결 10회 중 2~3회가 1.1초 이상(SYN 재전송), ping 손실 16%(1회 측정). 복구 후(13:35)에는 10회 모두 143~162ms였다. 활성 어댑터에 VPN 터널이 있었고 왕복 지연은 전후 모두 약 145ms였다. 손실의 원인 자체는 확인하지 못했다 — 확인한 것은 **서버가 아니라 이 PC의 회선 쪽에서 패킷 손실이 있었다**는 점까지다.
+- 14:00에 운영자가 VPN을 껐다(웹소켓이 한 번 끊기고 5초 뒤 재접속). 그 뒤 측정은 TCP 연결 6~27ms, 시세 수신 지연 중앙값 0.32초·99% 1.06초로, VPN 경유 때(연결 약 145ms, 지연 중앙값 0.6초)보다 짧다.
+- 그 사이 분봉은 재시작 때마다 REST 분봉으로 받아 신호 기록을 이었다. 다만 그 분들은 엔진이 실시간으로 판정하지 못했으므로 `shadow_signal_log.csv`에 `not_observed_live`로 구분해 두었다(Z는 같은 식으로 재계산, 호가 반영 판정은 없음).
+- 12:26부터 SHADOW 전용 설정의 지연 한도를 5초 → 10초(허용 최대)로 올렸지만 이 구간의 지연은 그보다 컸다. 주문을 내는 경로(스모크·DEMO)는 5초를 유지했다.
+- 손실이 있는 회선에서는 "즉시 청산 가능" 조건을 보장할 수 없어, 두 번째 검증 거래는 시세가 5분 넘게 정상인 것을 확인한 뒤(13:30 복구 → 13:38 시작) 실행했다.
+
+**신규 진입 중지의 유지**
+
+12:44:33에 운영자 명령으로 신규 진입을 중지했고, 그 뒤 감독 프로세스의 재시작 두 번(12:46, 12:48)에서 중지가 다시 전달됐다(`operator_halt_carried: true`, `operator_halt_reissued`). 12:48:39에 재개한 뒤의 재시작에는 중지가 이어지지 않았다. 한계: 명령 파일 기록부터 엔진 반영까지 24~42초가 걸렸다(시세 지연 구간). 그 사이에는 엔진이 진입을 막지 않으므로, 주문 모드에서는 `--halt-entries`로 시작하는 편이 안전하다. 시세가 정상이던 15:19:11의 마감 전 중지는 1초 만에 반영됐다(15:19:12). 엔진의 신규 진입 시간은 설정상 15:00에 이미 끝나 있었고, 이 중지는 그 위에 운영자가 명시적으로 건 것이다.
+
+**증거 화면의 성격**
+
+- 증권사 HTS 화면은 없다. 화면은 (1) 자체 운영 대시보드의 실제 캡처, (2) 읽기 전용 API 응답·실행 원장을 표로 옮긴 화면 두 종류이고, (2)는 머리말에 그 사실을 적었다. 오전 거래의 주문·체결 화면은 저장된 원장과 계좌 응답으로 12:33에 만든 것이라 표 B에 이벤트 시각과 캡처 시각을 따로 적었다.
+- 운영 대시보드는 검증 거래 실행 폴더의 모드를 인식하지 못해 그 구간 캡처에 "모드 미확인"으로 나온다. 시세·후보·수량은 표시되지만 실행기 상태는 표시되지 않으므로, 주문·체결의 근거는 계좌 응답 화면이다.
+- 자동 신호 캡처가 13:40:11에 검증 거래의 후보를 SHADOW 후보로 잘못 분류했다. 그림은 그대로 두고 목록의 분류만 `validation_candidate_dashboard`로 바로잡았으며, 감시기가 검증 후보를 무시하도록 고쳤다.
+- 호가는 최우선 호가만 있다. 호가창 조회(`price-bid`)는 요청 형식이 달라 HTTP 400이 나와 추측 호출 없이 제외했다.
+
+**그 밖에 드러난 것**
+
+- 기존 `signals.csv`는 신호 시각으로 기준선의 마지막 봉을 쓰고 있어 한 봉 일렀다. 판정한 봉의 시각으로 고쳤다.
+- 장중에 시스템 드라이브(C:)의 여유 공간이 0이 됐다. 실행 기록은 다른 드라이브에 있어 영향이 없었고, 캡처용 브라우저 프로필을 그쪽으로 옮겼다. 14:05에 운영자 확인을 받아 패키지 캐시 등을 지워 공간을 확보했다.
+- 수수료는 공개 요율 추정이다. 계좌는 거래마다 원 단위로 끊어 기록하므로 계산값과의 차이는 거래당 1원 미만이다.
+- 하루 운영이다. DEMO의 시장가 체결은 실거래의 체결 품질을 대표하지 않으며, 전략 선정 결론(선정 없음)은 이 장의 운영 결과로 바뀌지 않는다.
+
+### 19.8 산출물과 재현
+
+| 파일 | 내용 |
+|---|---|
+| `results/evidence/close_run_summary.json` · `.md` | 일일 운영 요약, 표 A–C |
+| `results/evidence/trade_log_enriched.csv` | 거래별 구분 플래그·체결가·손익·대사 |
+| `results/evidence/shadow_signal_log.csv` | 분봉별 Z, 엔진 판정, 비용 차감 값 |
+| `results/evidence/evidence_manifest.csv` · `screenshots_manifest.jsonl` | 증거 파일 목록 |
+| `results/evidence/account_reconciliation_end.json` | 장 마감 계좌 대사 |
+| `results/evidence/run_status_{start,mid,end}.json` | 시작·중간·종료 상태 |
+| `results/evidence/operator_halt_persistence.json` | 신규 진입 중지의 재시작 후 유지 기록 |
+| `results/evidence/trades/<거래 ID>/trade.json` | 거래 1건의 증거 묶음 |
+| `results/evidence/README_figure_captions.md` | 그림 캡션 초안 |
+| `screenshots/close_run/` · `screenshots/curated/` | 원본 캡처 · 정리 패널 |
+
+```bash
+python -X utf8 -m week04.evidence.summary --day 20261112        # 요약·거래 로그·증거 목록 (오프라인)
+python -X utf8 -m week04.evidence.figures --day 20261112        # 정리 패널 6장 (오프라인)
+python -X utf8 -m week04.evidence.readme_section --day 20261112 # 이 장 다시 쓰기
+```
+
+<!-- close-run:end -->
 
 ## 결과 파일
 
