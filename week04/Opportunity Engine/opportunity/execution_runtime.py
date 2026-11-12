@@ -61,6 +61,9 @@ class TradeCoordinator:
         self._fault = None
         self._engine_locked = False
         self._executor_summary = {}
+        # 운영자 제어: 신규 진입 중지 표시와 주문 작업자에서만 실행할 요청 목록.
+        self._entry_halt = False
+        self._tasks = []
         # 어떤 emit 함수가 주입되어 있었든 작업 스레드에서 기록기를 호출하지 않는다.
         self.executor.emit = self._queue_executor_event
         broker = getattr(self.executor, "broker", None)
@@ -106,7 +109,42 @@ class TradeCoordinator:
     def entry_guard(self):
         """계좌 조회가 진행되는 동안 발생한 종료·수신 단절도 신규 주문에 반영한다."""
         with self._lock:
-            return not self._stopping and self._feed_valid and not self._done
+            return (not self._stopping and self._feed_valid and not self._done
+                    and not self._entry_halt)
+
+    def set_entry_halt(self, active):
+        """운영자의 신규 진입 중지·재개. 보유 포지션의 관리와 청산에는 영향을 주지 않는다."""
+        self._assert_owner()
+        if type(active) is not bool:
+            raise ValueError("신규 진입 중지 여부는 bool이어야 합니다.")
+        with self._lock:
+            self._entry_halt = active
+
+    def submit_operator_task(self, task):
+        """task(executor, now)를 주문 작업자에서 한 번 실행한다. 반환한 dict는 이벤트로 기록된다.
+
+        실행기·브로커는 주문 작업자만 사용하므로 운영자 요청도 같은 스레드에서 순서대로 처리한다.
+        작업자가 없거나 끝났으면 False를 반환하고 실행하지 않는다.
+        """
+        self._assert_owner()
+        if not callable(task):
+            raise ValueError("운영자 작업은 호출 가능해야 합니다.")
+        with self._lock:
+            if self._thread is None or self._done:
+                return False
+            self._tasks.append(task)
+        self._wake.set()
+        return True
+
+    def _run_operator_task(self, task, executor):
+        # 운영자 요청의 실패는 기록만 하고 체결 관리·청산 루프를 중단하지 않는다.
+        try:
+            event = task(executor, self._now())
+        except Exception as exc:
+            event = {"status": "operator_task_failed", "error_type": type(exc).__name__,
+                     "observed_at": self._now().isoformat()}
+        if isinstance(event, dict):
+            self._events.put(event)
 
     def update_snapshot(self, snapshot):
         self._assert_owner()
@@ -223,6 +261,10 @@ class TradeCoordinator:
             self._event("execution_candidate_blocked", "llm_approval_required",
                         candidate_id=candidate.get("candidate_id"))
             return False
+        if self._entry_halt:
+            self._event("execution_candidate_blocked", "operator_halt",
+                        candidate_id=candidate.get("candidate_id"))
+            return False
         with self._lock:
             if (self._thread is None or self._stopping or self._done or self._unfinished or
                     self._admitted or not self._feed_valid):
@@ -326,7 +368,7 @@ class TradeCoordinator:
                     row, at = self.latest_snapshot(), self._now()
                     problem = self._snapshot_problem(candidate, row, at)
                     if not self.entry_guard():
-                        problem = "execution_stopping"
+                        problem = "operator_halt" if self._entry_halt else "execution_stopping"
                     if problem:
                         self._event("execution_candidate_blocked", problem,
                                     candidate_id=candidate.get("candidate_id"))
@@ -342,6 +384,16 @@ class TradeCoordinator:
                 else:
                     with self._lock:
                         state = deepcopy(self._executor_summary)
+                with self._lock:
+                    tasks, self._tasks = self._tasks, []
+                if tasks:
+                    phase = state.get("phase")
+                    for task in tasks:
+                        self._run_operator_task(task, self.executor)
+                    state = self._save_summary()
+                    if state.get("phase") != phase:
+                        # 운영자 청산 주문 뒤에도 기존 종료 경로와 같은 조회 간격을 둔다.
+                        next_poll = time.monotonic() + self.poll_interval
                 if state.get("recovery_required"):
                     break
                 if stopping and not self._active(state):
@@ -389,6 +441,10 @@ class TradeCoordinator:
                             error_type=type(exc).__name__)
             with self._lock:
                 self._done = True
+                tasks, self._tasks = self._tasks, []
+            for task in tasks:
+                # 실행기를 닫은 뒤 남은 운영자 요청은 실행하지 않고 미처리로만 응답한다.
+                self._run_operator_task(task, None)
             self._event("execution_worker_stopped", "worker_finished")
 
     def drain(self):
@@ -452,6 +508,7 @@ class TradeCoordinator:
                           candidate_attempts=self._candidate_attempts,
                           completed_pairs=self._completed_pairs,
                           repeat_after_close=self.repeat_after_close,
+                          entries_halted=self._entry_halt,
                           worker_finished=self._done, stop_requested=self._stopping,
                           stop_reason=self._stop_reason, worker_error=self._fault,
                           account_poll_interval_seconds=self.poll_interval)

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NH 페어 운영 대시보드</title>
+<style>
+:root {
+  --bg: #f4f5f7; --card: #ffffff; --ink: #16191f; --muted: #5d6675; --line: #dfe3ea;
+  --good: #0f7b4f; --warn: #a15c00; --bad: #b3261e; --accent: #5d6675; --accent-ink: #ffffff;
+  --warn-bg: #fff4d6; --bad-bg: #fde7e5; --chip: #eceff4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --card: #1a1f26; --ink: #e8ebf0; --muted: #9aa4b2; --line: #2b323c;
+    --good: #4cc38a; --warn: #f0b142; --bad: #ff8a80; --warn-bg: #3a2e10; --bad-bg: #43201d; --chip: #252b34; }
+}
+body[data-mode="SHADOW"] { --accent: #2457c5; }
+body[data-mode="DEMO"] { --accent: #c2410c; }
+body[data-mode="BACKTEST"] { --accent: #6d3fc0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; }
+header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line);
+  border-top: 6px solid var(--accent); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+#mode { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 18px; letter-spacing: .04em;
+  padding: 4px 14px; border-radius: 6px; }
+#modeNote { font-weight: 600; color: var(--accent); }
+.spacer { flex: 1; }
+.chip { background: var(--chip); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.chip.good { color: var(--good); } .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); }
+#alerts { padding: 0 16px; }
+.alert { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-weight: 600; background: var(--warn-bg); color: var(--warn);
+  border: 1px solid currentColor; }
+.alert.bad { background: var(--bad-bg); color: var(--bad); }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; padding: 12px 16px 28px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+section.wide { grid-column: 1 / -1; }
+h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; }
+dt { color: var(--muted); } dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.big { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.sub { color: var(--muted); font-size: 12px; }
+.good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+th:first-child, td:first-child { text-align: left; }
+td.text { text-align: left; white-space: normal; min-width: 9em; overflow-wrap: break-word; }
+.scroll { overflow-x: auto; }
+.gauge { position: relative; height: 14px; border-radius: 7px; background: var(--chip); margin: 10px 0 4px; }
+.gauge .zone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--warn) 30%, transparent); }
+.gauge .mark { position: absolute; top: -4px; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+button { font: inherit; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--chip);
+  color: var(--ink); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.danger { background: var(--bad); border-color: var(--bad); color: #fff; font-weight: 700; }
+#controlMessage { min-height: 1.4em; font-weight: 600; }
+</style>
+</head>
+<body data-mode="">
+<header>
+  <span id="mode">연결 중</span>
+  <span id="modeNote"></span>
+  <span class="spacer"></span>
+  <span class="chip" id="runChip">실행 -</span>
+  <span class="chip" id="sessionChip">세션 -</span>
+  <span class="chip" id="freshChip">자료 -</span>
+  <span class="chip" id="clock">-</span>
+</header>
+<div id="alerts"></div>
+<main id="cards"></main>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+let current = null, failures = 0, lastOk = 0, controlNote = "";
+
+function h(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (key === "class") node.className = value; else if (key === "onclick") node.onclick = value;
+    else if (value !== null && value !== undefined && value !== false) node.setAttribute(key, value === true ? "" : value);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false)
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return node;
+}
+const num = (value, digits = 0) => (typeof value === "number" && isFinite(value))
+  ? value.toLocaleString("ko-KR", {minimumFractionDigits: digits, maximumFractionDigits: digits}) : "-";
+const won = (value) => (typeof value === "number") ? num(value) + "원" : "미확인";
+const text = (value) => (value === null || value === undefined || value === "") ? "-" : String(value);
+const yesno = (value) => value === true ? "예" : value === false ? "아니오" : "미확인";
+const clock = (value) => (typeof value === "string" && value.length >= 19) ? value.slice(11, 19) : "-";
+function ago(seconds) {
+  if (typeof seconds !== "number") return "시각 미확인";
+  if (seconds > -2 && seconds < 0.05) return "방금";
+  if (seconds < 0) return num(-seconds) + "초 후";
+  if (seconds < 120) return num(seconds, 1) + "초 전";
+  if (seconds < 7200) return num(seconds / 60) + "분 전";
+  return num(seconds / 3600, 1) + "시간 전";
+}
+const rows = (pairs) => h("dl", null, pairs.filter(Boolean).map(([k, v, cls]) => [h("dt", null, k), h("dd", {class: cls || ""}, v)]));
+const card = (title, ...body) => h("section", null, h("h2", null, title), ...body);
+const table = (head, body) => h("div", {class: "scroll"}, h("table", null,
+  h("thead", null, h("tr", null, head.map((name) => h("th", null, name)))),
+  h("tbody", null, body.map((cells) => h("tr", null, cells.map((cell) =>
+    (cell && cell.text !== undefined) ? h("td", {class: "text " + (cell.cls || "")}, cell.text) : h("td", null, cell)))))));
+const COMMAND_LABELS = {halt_entries: "신규 진입 중지", resume_entries: "신규 진입 재개", requery_orders: "주문 상태 재조회",
+  reconcile: "계좌 대사 실행", flatten: "긴급 청산 요청"};
+const controlButtons = {};
+for (const command of Object.keys(COMMAND_LABELS))
+  controlButtons[command] = h("button", {class: command === "flatten" ? "danger" : "", disabled: true, onclick: () => send(command)}, COMMAND_LABELS[command]);
+const controlMessage = h("div", {id: "controlMessage", class: "sub"}), commandLog = h("div", {id: "commandLog"});
+const controlCard = card("운영자 제어 (요청만 기록 — 처리는 매매 프로세스가 수행)",
+  h("div", {class: "buttons"}, Object.values(controlButtons)), controlMessage, commandLog);
+const KIND = {next_bar_evaluation: "다음 분봉 평가", candidate_expiry: "후보 만료", holding_limit: "최대 보유시간",
+  entry_cutoff: "신규 진입 마감", flatten_time: "당일 청산", session_open: "장 시작", session_close: "정규장 종료"};
+
+function alerts(s) {
+  const list = [];
+  const run = s.run || {}, fresh = s.data_as_of || {}, exec = s.executor || {}, ctl = s.controls || {};
+  if (run.status === "missing") list.push(["bad", "실행 폴더를 찾지 못했습니다: " + text(run.directory)]);
+  else if (run.status === "finished") list.push(["warn", "종료된 실행입니다. 아래 값은 마지막 기록이며 실시간이 아닙니다."
+    + (run.error ? " 종료 사유: " + run.error : "")]);
+  else if (fresh.stale) list.push(["bad", "자료 갱신이 멈췄습니다 (마지막 기록 " + ago(run.last_write_age_seconds)
+    + "). 매매 프로세스가 중단되었을 수 있습니다. 화면의 값을 현재 값으로 믿지 마세요."]);
+  if (exec.recovery_required) list.push(["bad", "실행기 상태 RECOVERY_REQUIRED: 주문·잔고를 직접 확인해야 합니다. 자동 재진입·자동 청산이 중단되어 있습니다."]);
+  if (ctl.entries_halted) list.push(["warn", "신규 진입 중지 상태입니다. 보유 포지션의 관리·청산은 계속됩니다."]);
+  const ws = (s.connection || {}).websocket || {};
+  if (run.status === "active" && ["DISCONNECTED", "SILENT", "DELAYED"].includes(ws.state))
+    list.push([ws.state === "DELAYED" ? "warn" : "bad", "웹소켓 " + ws.label + " (마지막 수신 " + ago(ws.last_message_age_seconds) + ")"]);
+  return list;
+}
+
+function zGauge(sp) {
+  const stop = sp.stop_z, entry = sp.entry_z, z = sp.z_score;
+  if (![stop, entry, z].every((v) => typeof v === "number") || stop <= 0) return null;
+  const span = stop * 1.15, pos = (v) => Math.max(0, Math.min(100, (v + span) / (2 * span) * 100));
+  return h("div", {class: "gauge", title: "Z 위치 (진입 ±" + entry + ", 손절 ±" + stop + ")"},
+    h("div", {class: "zone", style: "left:" + pos(-stop) + "%;width:" + (pos(-entry) - pos(-stop)) + "%"}),
+    h("div", {class: "zone", style: "left:" + pos(entry) + "%;width:" + (pos(stop) - pos(entry)) + "%"}),
+    h("div", {class: "mark", style: "left:" + pos(z) + "%"}));
+}
+
+function render(s) {
+  current = s;
+  const mode = s.mode || {}, run = s.run || {}, session = s.session || {}, fresh = s.data_as_of || {};
+  document.body.dataset.mode = mode.label || "";
+  $("mode").textContent = mode.label || "모드 미확인";
+  $("modeNote").textContent = mode.label === "DEMO" ? "NH 국내 모의계좌에 주문이 나가는 실행입니다"
+    : mode.label === "SHADOW" ? "실제 시세 · 가상 주문 — NH 계좌 주문 없음"
+    : mode.label === "BACKTEST" ? "합성 시세 리허설 — NH 접속 없음" : "실행 모드를 확인하지 못했습니다";
+  $("runChip").textContent = "실행 " + text(run.name) + " · " + text(run.label);
+  $("runChip").className = "chip " + (run.status === "active" ? "good" : run.status === "finished" ? "warn" : "bad");
+  $("sessionChip").textContent = text(session.label);
+  $("freshChip").textContent = "마지막 기록 " + ago(run.last_write_age_seconds);
+  $("freshChip").className = "chip " + (run.status === "active" ? "good" : "warn");
+  $("clock").textContent = text(session.now_kst).replace("T", " ").slice(0, 19) + " KST";
+  $("alerts").replaceChildren(...alerts(s).map(([cls, message]) => h("div", {class: "alert " + (cls === "bad" ? "bad" : "")}, message)));
+
+  const cards = [];
+  const conn = s.connection || {}, ws = conn.websocket || {}, rest = conn.rest_api || {};
+  const boundary = session.next_boundary;
+  cards.push(card("연결 · 세션", rows([
+    ["웹소켓", text(ws.label), ws.state === "CONNECTED" ? "good" : ["DISCONNECTED", "SILENT"].includes(ws.state) ? "bad" : ""],
+    ["마지막 수신", ws.last_message_at ? clock(ws.last_message_at) + " (" + ago(ws.last_message_age_seconds) + ")" : "-"],
+    ["계좌 API", text(rest.label), rest.state === "ERROR" ? "bad" : rest.state === "OK" ? "good" : ""],
+    ["장 상태", text(session.label)],
+    ["진입 / 마감 / 청산", [session.entry_start, session.entry_cutoff, session.flatten_time].map(text).join(" / ")],
+    boundary && ["다음 경계", (KIND[boundary.name] || boundary.name) + " " + clock(boundary.at)],
+    ["다음 확인", (s.next_check && s.next_check.at) ? (KIND[s.next_check.kind] || s.next_check.kind) + " " + clock(s.next_check.at)
+      + " (" + num(s.next_check.in_seconds) + "초 후)" : "예정 없음"],
+  ])));
+
+  const sp = s.spread;
+  cards.push(card("스프레드 · Z-score", sp ? [
+    h("div", {class: "big " + (Math.abs(sp.z_score) >= sp.stop_z ? "bad" : Math.abs(sp.z_score) >= sp.entry_z ? "warn" : "")},
+      "Z " + (sp.z_score > 0 ? "+" : "") + num(sp.z_score, 2)),
+    zGauge(sp),
+    h("div", {class: "sub"}, "진입 ±" + num(sp.entry_z, 1) + " · 목표 ±" + num(sp.exit_z, 1) + " · 손절 ±" + num(sp.stop_z, 1)
+      + " · 계산 " + clock(sp.at) + " (" + ago(sp.age_seconds) + ")"),
+    rows([["스프레드", num(sp.spread, 5)], ["β / R²", num(sp.beta, 3) + " / " + num(sp.r_squared, 2) + " (" + text(sp.beta_source) + ")"],
+      ["기준 평균 / 표준편차", num(sp.baseline_mean, 5) + " / " + num(sp.baseline_std, 5) + " (n=" + text(sp.baseline_samples) + ")"],
+      ["엔진 상태", text((s.engine || {}).status) + " / " + text((s.engine || {}).reason)],
+      (s.engine || {}).gate && ["최초 탈락 게이트", s.engine.gate]])
+  ] : [h("div", {class: "big"}, "Z -"), h("div", {class: "sub"}, "아직 계산된 값이 없습니다 (" + text((s.engine || {}).status) + " / "
+      + text((s.engine || {}).reason) + ")")]));
+
+  const ins = s.instruments || {}, q = s.quotes || {};
+  const legRow = (meta, leg) => [text(meta && meta.symbol), {text: text(meta && meta.name)}, num(leg && leg.last, 2), num(leg && leg.bid, 2),
+    num(leg && leg.ask, 2), leg ? ago(leg.quote_age_seconds) : "-"];
+  cards.push(card("종목 · 시세 (월물 " + text(ins.contract_month) + ")",
+    table(["코드", "종목", "현재가", "매수호가", "매도호가", "호가 나이"], [legRow(ins.stock, q.stock), legRow(ins.index, q.index)]),
+    h("div", {class: "sub"}, q.observed_at ? "관측 " + clock(q.observed_at) + " · " + text(q.source) + " · 만기 " + text(ins.stock && ins.stock.expiry_date)
+      : "관측 기록 없음")));
+
+  const st = s.strategy || {};
+  cards.push(card("선정 전략", st.selected ? rows([["전략", text(st.strategy_name || st.strategy_id)], ["ID", text(st.strategy_id)],
+      ["live_mode", text(st.live_mode)], ["factor_gate", typeof st.factor_gate === "object" ? JSON.stringify(st.factor_gate) : text(st.factor_gate)],
+      ["parameters", st.parameters ? JSON.stringify(st.parameters) : "-"]])
+    : [h("div", {class: "big"}, "미선정"), h("div", {class: "sub"}, "week04/results/selected_strategy.json 없음")]));
+
+  const sig = s.signals || {}, cand = sig.last_candidate;
+  cards.push(card("신호 · 후보", rows(cand ? [["최근 후보", clock(cand.created_at) + " · " + text(cand.direction)],
+      ["후보 Z / ID", num(cand.z_score, 2) + " / " + text(cand.candidate_id)],
+      ["수량", (cand.legs || []).map((l) => l.symbol + " " + l.side + " " + l.quantity).join(", ")],
+      ["총명목 / 왕복비용", num(cand.gross_notional) + " / " + num(cand.round_trip_cost)]] : [["최근 후보", "없음"]]),
+    h("h2", {style: "margin-top:10px"}, "최근 탈락 사유"),
+    (sig.recent_rejections || []).length ? table(["시각", "단계", "사유", "게이트", "Z"], sig.recent_rejections.slice().reverse().map((r) =>
+      [clock(r.at), text(r.status), {text: text(r.reason)}, text(r.gate), num(r.z_score, 2)])) : h("div", {class: "sub"}, "기록 없음")));
+
+  const llm = s.llm || {}, d = llm.last_decision, le = llm.last_event;
+  cards.push(card("LLM 검토", d ? rows([["판단", text(d.decision) + (d.synthetic ? " (가상 응답)" : ""), d.decision === "ENTER" ? "good" : ""],
+      ["모델", text(d.model_version)], ["수신", clock(d.received_at) + " (" + ago(d.age_seconds) + ")"],
+      ["후보 ID", text(d.candidate_id)], ["근거 수", text(d.evidence_count)]]) : h("div", {class: "big"}, "결과 없음"),
+    d && h("div", {class: "sub", style: "margin-top:6px"}, text(d.reason)),
+    le && h("div", {class: "sub", style: "margin-top:6px"}, "마지막 검토 이벤트: " + clock(le.at) + " " + le.status + " / " + text(le.reason))));
+
+  const ex = s.executor, ctl = s.controls || {};
+  cards.push(card("주문 · 실행기", ex ? [rows([
+      ["상태(phase)", text(ex.phase) + " · " + text(ex.reason), ex.recovery_required ? "bad" : ex.position_active ? "warn" : ""],
+      ["신규 진입", ctl.entries_halted === true ? "중지됨" : ctl.entries_halted === false ? "허용" : "미확인", ctl.entries_halted ? "warn" : ""],
+      ["복구 필요", yesno(ex.recovery_required), ex.recovery_required ? "bad" : ""],
+      ["주문 시도 / 접수 / 취소", [ex.order_attempts, ex.orders_sent, ex.cancel_attempts].map(text).join(" / ")],
+      ["마지막 기록", clock(ex.at) + " " + text(ex.last_event) + " (" + ago(ex.age_seconds) + ")"]]),
+    (ex.orders || []).length ? table(["주문", "종목", "구분", "방향", "수량", "체결", "잔량", "취소", "확인가"], ex.orders.map((o) =>
+      [text(o.id), text(o.symbol), o.scope === "entry" ? "진입" : "청산", text(o.side), text(o.quantity), text(o.filled), text(o.remaining),
+       text(o.cancelled), num(o.verified_price, 2)])) : null] : h("div", {class: "sub"}, "실행기 원장 기록 없음")));
+
+  const pos = s.positions, pnl = s.pnl || {}, check = (pos && pos.last_account_reconciled) || {};
+  cards.push(card("보유 · 손익" + (pnl.simulated ? " (가상 체결)" : ""), pos ? table(["종목", "순보유", "평균 진입가", "평가가", "미실현(총)"],
+      (pos.legs || []).map((l) => [text(l.symbol), (l.net_quantity > 0 ? "+" : "") + l.net_quantity, num(l.average_entry_price, 2),
+        num(l.mark_price, 2), typeof l.unrealized_gross_krw === "number" ? num(l.unrealized_gross_krw) : "-"])) : h("div", {class: "sub"}, "보유 기록 없음"),
+    h("div", {class: "sub"}, pos ? "실행기 원장 체결 기준 · 마지막 계좌 대조 " + clock(check.at) + " "
+      + (check.positions_match === true ? "일치" : check.positions_match === false ? "불일치" : "기록 없음") : ""),
+    rows([["미실현 손익(수수료 차감 추정)", won(pnl.unrealized_net_krw), pnl.unrealized_net_krw < 0 ? "bad" : ""],
+      ["실현 손익", won(pnl.realized_net_krw), pnl.realized_net_krw < 0 ? "bad" : ""],
+      ["수수료(추정)", won(pnl.fees_krw)], ["청산 완료", text(pnl.closed_trades) + "건" + (pnl.unverified_closed_trades ? " (가격 미확인 " + pnl.unverified_closed_trades + "건)" : "")],
+      ["일 누적 순손익 (" + text(pnl.session_date) + ")", won(pnl.daily_net_krw), pnl.daily_net_krw < 0 ? "bad" : "good"]])));
+
+  const risk = s.risk || {};
+  cards.push(card("위험 한도 잔여", rows([
+    ["총명목 사용 / 한도", num(risk.gross_notional_in_use) + " / " + num(risk.max_gross_notional)],
+    ["총명목 잔여", won(risk.gross_notional_remaining)],
+    ...(risk.legs || []).map((l) => ["계약 " + l.symbol, text(l.held) + " / " + text(l.max_contracts) + " (잔여 " + text(l.remaining) + ")"]),
+    ["포지션 손실 한도", risk.max_position_loss_krw ? won(risk.max_position_loss_krw) + " (잔여 " + won(risk.position_loss_remaining_krw) + ")" : "미확인"],
+    ["보유 시간 / 최대", (typeof risk.holding_elapsed_seconds === "number" ? num(risk.holding_elapsed_seconds) + "초" : "-") + " / " + num(risk.max_holding_seconds) + "초"],
+    ["당일 청산 시각", text(risk.flatten_time)]]),
+    risk.max_position_loss_note && h("div", {class: "sub"}, risk.max_position_loss_note)));
+
+  const labels = (s.dashboard || {}).command_labels || COMMAND_LABELS;
+  for (const [command, node] of Object.entries(controlButtons)) {
+    node.disabled = !ctl.channel_available;
+    node.textContent = labels[command] || command;
+  }
+  controlMessage.textContent = ctl.channel_available ? controlNote : text(ctl.channel_note);
+  commandLog.replaceChildren((ctl.commands || []).length ? table(["요청", "명령", "출처", "결과", "상세"], ctl.commands.slice().reverse().map((c) =>
+      [clock(c.requested_at), labels[c.command] || text(c.command), text(c.source),
+       c.status === "answered" ? text(c.result) + (c.reason ? " (" + c.reason + ")" : "") : "응답 대기 (" + ago(c.age_seconds) + " 요청)",
+       {text: c.detail ? Object.entries(c.detail).filter(([k]) => !["positions", "open_orders", "tracked_orders"].includes(k))
+          .map(([k, v]) => k + "=" + (typeof v === "object" ? JSON.stringify(v) : v)).join(" · ") : "-"}]))
+      : h("div", {class: "sub"}, "기록된 명령 없음"));
+  cards.push(controlCard);  // 버튼은 다시 만들지 않는다 (갱신 중 클릭이 사라지지 않게).
+
+  const err = s.last_error, c = s.counts || {};
+  cards.push(card("마지막 오류 · 카운트", rows([
+    ["마지막 오류", err ? clock(err.at) + " " + text(err.status) + " / " + text(err.reason) : "없음", err ? "bad" : "good"],
+    ["분봉", text(c.bars)], ["후보", text(c.candidates)], ["LLM 검토 요청 / 판단", text(c.llm_reviews_requested) + " / " + text(c.llm_decisions)],
+    ["LLM 호출(종료 요약)", text(c.llm_calls)], ["주문 접수 / 체결 수량", text(c.orders_sent) + " / " + text(c.fills_observed)],
+    ["이벤트 줄 수", num(c.events) + (c.index_complete ? "" : " (색인 진행 중)")]])));
+
+  const files = fresh.files || {};
+  cards.push(card("자료 기준 시각", table(["파일", "수정 시각", "나이", "크기"], Object.entries(files).filter(([, f]) => f.exists).map(([name, f]) =>
+      [name, clock(f.modified_at), ago(f.age_seconds), num(f.size)])),
+    h("div", {class: "sub"}, "마지막 이벤트 " + text(fresh.latest_event_at) + " · 화면 생성 " + text(s.generated_at)
+      + ((s.dashboard || {}).following_latest_run ? " · 최근 실행 폴더 자동 추적" : ""))));
+  $("cards").replaceChildren(...cards);
+}
+
+async function send(command) {
+  if (!current || !current.run) return;
+  const label = COMMAND_LABELS[command] || command;
+  const body = {command, run: current.run.name};
+  if (command === "flatten") {
+    const ok = window.confirm("긴급 청산을 요청합니다.\n\n대상 실행: " + current.run.name + "\n모드: " + ((current.mode || {}).label || "미확인")
+      + "\n\n신규 진입을 중지하고 보유 포지션을 청산하도록 매매 프로세스에 요청합니다. 계속할까요?");
+    if (!ok) return;
+    body.confirm = true;
+  }
+  try {
+    const response = await fetch("/api/control", {method: "POST", headers: {"Content-Type": "application/json", "X-Dashboard-Token": TOKEN},
+      body: JSON.stringify(body)});
+    const result = await response.json();
+    controlNote = label + ": " + (result.message || result.error || "");
+  } catch (error) {
+    controlNote = label + ": 대시보드 서버에 요청하지 못했습니다.";
+  }
+  controlMessage.textContent = controlNote;
+  refresh();
+}
+
+async function refresh() {
+  try {
+    const response = await fetch("/api/state", {cache: "no-store"});
+    if (!response.ok) throw new Error("http " + response.status);
+    render(await response.json());
+    failures = 0; lastOk = Date.now();
+  } catch (error) {
+    failures += 1;
+    if (failures >= 2) {
+      const since = lastOk ? " (마지막 성공 " + Math.round((Date.now() - lastOk) / 1000) + "초 전)" : "";
+      $("alerts").replaceChildren(h("div", {class: "alert bad"}, "대시보드 서버에서 상태를 가져오지 못했습니다" + since
+        + ". 아래 값은 갱신되지 않고 있습니다. 매매 프로세스와는 별개의 문제일 수 있습니다."));
+      $("freshChip").textContent = "화면 갱신 중단"; $("freshChip").className = "chip bad";
+    }
+  }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

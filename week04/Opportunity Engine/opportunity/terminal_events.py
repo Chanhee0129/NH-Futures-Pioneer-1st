@@ -36,7 +36,12 @@ _MESSAGES = {
     "market_connection_failed": "웹소켓 연결·초기화 실패 · 신규 진입 중단",
     "stream_reset": "시세 처리 상태 초기화",
     "invalid_stream_record": "시세 메시지 검증 실패 · 신규 진입 중단",
+    "operator_command": "운영자 명령 처리",
 }
+_OPERATOR_WORDS = frozenset("""
+halt_entries resume_entries flatten requery_orders reconcile
+halted resumed exit_requested no_position ok mismatch rejected failed ignored recovery_required
+""".split())
 _PHASES = {
     "IDLE": "신규 주문 대기",
     "ENTERING": "페어 진입 진행",
@@ -82,6 +87,9 @@ dns_error timeout tls_error network_error http_error redirect_refused invalid_js
 invalid_response_structure response_too_large transport_error invalid_status
 """.split())
 _REASONS = _REASONS | DISCONNECT_REASONS | {"market_connection_lost"}
+_REASONS = _REASONS | {"operator_halt", "operator_flatten", "recovery_required", "flatten_in_progress",
+                       "rate_limited", "execution_worker_not_running", "execution_worker_stopped",
+                       "malformed_command", "unknown_command", "invalid_command_id", "duplicate_command_id"}
 _APIS = frozenset({"access_token", "open-interest", "order-history", "orderable-quantity",
                    "deposit", "price", "order", "cancel"})
 _TRANSPORT = frozenset({"dns_error", "timeout", "tls_error", "network_error", "http_error",
@@ -136,6 +144,10 @@ def terminal_event(event):
     result = {"status": name, "level": level, "message": message}
     if isinstance(phase, str) and phase in _PHASES:
         result["phase"] = phase
+    if name == "operator_command":
+        for key in ("command", "result"):
+            if isinstance(event.get(key), str) and event[key] in _OPERATOR_WORDS:
+                result[key] = event[key]
     connection_phase = event.get("connection_phase")
     if isinstance(connection_phase, str) and connection_phase in CONNECTION_PHASES:
         result["connection_phase"] = connection_phase

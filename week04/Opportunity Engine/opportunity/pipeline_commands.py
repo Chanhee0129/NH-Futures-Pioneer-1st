@@ -37,7 +37,7 @@ class PipelineSession:
         self.executor = PairExecutor(config, broker, state_path, now=clock, lock_path=lock_path)
         if callable(getattr(provider, "recheck_risk", None)):
             self.executor.entry_risk_check = provider.recheck_risk
-        self.execution = self.decisions = None
+        self.execution = self.decisions = self.operator = None
         self.started = False
         self.closed = False
         self.execution_joined = self.decision_joined = True
@@ -53,6 +53,19 @@ class PipelineSession:
         except BaseException:
             self.executor.close()
             raise
+        try:
+            # 운영자 명령 채널의 준비 실패가 매매 실행을 막지 않게 한다.
+            from .operator_control import OperatorControl
+            self.operator = OperatorControl(recorder.directory, self.execution,
+                                            lambda event: recorder.emit("events", event),
+                                            clock=clock, mode=mode)
+        except Exception as exc:
+            self.operator = None
+            try:
+                recorder.emit("events", {"status": "operator_control_unavailable",
+                                         "error_type": type(exc).__name__})
+            except Exception:
+                pass
 
     def start(self):
         self.execution.start()
@@ -77,6 +90,8 @@ class PipelineSession:
         if event.get("status") in {"stream_reset", "invalid_stream_record"}:
             self._record_failure("market_stream_invalid")
             self.decisions.request_stop("market_stream_invalid")
+        if self.operator is not None and self.operator.blocks(event):
+            return  # 신규 진입 중지 중: 후보는 operator_halt로 기록하고 모델 검토를 요청하지 않는다.
         self.decisions.capture(event)
 
     def _record_failure(self, reason):
@@ -91,6 +106,8 @@ class PipelineSession:
             raise RuntimeError("pipeline_halted_" + self._failure_reason)
 
     def poll(self):
+        if self.operator is not None:
+            self.operator.poll()  # 약 1초에 한 번만 파일을 확인하며 예외를 전달하지 않는다.
         events = self.decisions.poll() + self.execution.drain()
         state = self.execution.summary()
         if state.get("worker_finished") or state.get("recovery_required"):
@@ -137,6 +154,7 @@ class PipelineSession:
                 "llm_usage": self.provider.usage_summary() if hasattr(self.provider, "usage_summary") else None,
                 "llm_context": self.provider.context_summary() if hasattr(self.provider, "context_summary") else None,
                 "llm_calls": decisions.get("llm_calls", 0), "decision_flow": decisions,
+                "operator_control": self.operator.summary() if self.operator is not None else None,
                 "execution": execution, "execution_worker_joined": self.execution_joined,
                 "pipeline_failure_reason": self._failure_reason,
                 "decision_worker_joined": self.decision_joined,
