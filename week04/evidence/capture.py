@@ -59,7 +59,9 @@ def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     url = target if str(target).startswith("http") else Path(target).resolve().as_uri()
-    profile = Path(tempfile.gettempdir()) / "claude_evidence_browser_profile"
+    # The profile lives next to the run folders (untracked) rather than in the system temp
+    # folder: the system drive ran out of space during the 2026-11-12 close run.
+    profile = WEEK04 / "Opportunity Engine" / "results" / ".evidence_browser_profile"
     try:
         subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         f"--window-size={width},{height}", f"--virtual-time-budget={wait_ms}",
