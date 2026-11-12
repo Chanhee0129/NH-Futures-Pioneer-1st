@@ -184,6 +184,7 @@ export const SessionSchema = z.object({
     .object({
       policy: nstr,
       prompt_version: nstr,
+      prompt_sha256: nstr.optional(),
       model_digest: nstr,
       options: z.record(z.string(), json).nullable().optional(),
       prompt: nstr.optional(),
@@ -257,6 +258,9 @@ export const ReplayDataSchema = z.object({
     technical_v1_invalid_requests: nnum.optional(),
     performance: nstr.optional(),
     source: z.string().optional(),
+    prompt: nstr.optional(),
+    prompt_source: z.string().optional(),
+    prompt_hash_verified: z.boolean().optional(),
   }),
   sessions: z.array(SessionSchema),
   trades: z.array(TradeSchema),
@@ -266,7 +270,7 @@ export const ReplayDataSchema = z.object({
     z.string(),
     z.object({
       prob: z.array(z.tuple([z.number(), z.number()])),
-      quotes: z.array(z.tuple([z.number(), z.number(), z.number()])),
+      quotes: z.array(z.tuple([z.number(), z.number(), z.number(), z.number().nullable()])),
       prob_source: z.string(),
       quotes_source: z.string(),
     }),

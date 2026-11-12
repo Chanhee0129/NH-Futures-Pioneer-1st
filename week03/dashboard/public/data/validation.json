@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-12T11:10:20Z",
-  "source_commit": "4778704f0f357b433c5b9263c721ac144b444588",
+  "generated_at": "2026-11-12T12:17:54Z",
+  "source_commit": "2a6e8292eb24a0e226ccd6166d3ec184e8115597",
   "checks": [
     {
       "id": "round_trips",
@@ -192,6 +192,15 @@
       "note": null
     },
     {
+      "id": "llm_prompt_hash",
+      "label": "Live prompt text == recorded prompt hash (3 manifests with LLM: 2)",
+      "expected": 2,
+      "actual": 2,
+      "pass": true,
+      "source": "manifest.json",
+      "note": null
+    },
+    {
       "id": "llm_think",
       "label": "Reasoning trace stored (think=false ⇒ 0)",
       "expected": 0,
@@ -270,6 +279,15 @@
       "actual": 6,
       "pass": true,
       "source": "week03/results/peco_semantic_20261103/screening_summary.json@236c5ac",
+      "note": null
+    },
+    {
+      "id": "frozen_prompt_hash",
+      "label": "Frozen prompt text == recorded prompt hash",
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "source": "week03/config/peco_screening_prompt.txt@236c5ac",
       "note": null
     },
     {

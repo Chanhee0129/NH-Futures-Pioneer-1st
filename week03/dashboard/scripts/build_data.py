@@ -437,7 +437,7 @@ for run in RUNS:
     quotes = []
     for r in read_csv(rdir / "quotes.csv"):
         try:
-            quotes.append([ms(r["received_at"]), float(r["bid"]), float(r["ask"])])
+            quotes.append([ms(r["received_at"]), float(r["bid"]), float(r["ask"]), ms(r.get("observed_at") or None)])
         except (TypeError, ValueError):
             continue
     series[sid] = {"prob": prob, "quotes": quotes,
@@ -530,6 +530,7 @@ if summary_text:
     model_validation = json.loads(git_show(f"{SCREENING_PATH}/model_validation.json"))
     observed = json.loads(git_show(f"{SCREENING_PATH}/observed_collect/validation_summary.json"))
     observed_manifest = json.loads(git_show(f"{SCREENING_PATH}/observed_collect/run_manifest.json"))
+    prompt_text = git_show("week03/config/peco_screening_prompt.txt")
     v1_text = git_show(f"{SCREENING_PATH}/technical_v1/screening_summary.json")
     v1 = json.loads(v1_text) if v1_text else None
     src = f"{SCREENING_PATH}/screening_summary.json@{SCREENING_COMMIT}"
@@ -544,6 +545,8 @@ if summary_text:
         "technical_v1_invalid_requests": model_validation.get("technical_v1_invalid_requests"),
         "frozen_reuse_new_calls": model_validation.get("frozen_reuse_new_calls"),
         "performance": ss.get("performance"), "consistency_scope": ss.get("consistency_scope"),
+        "prompt": prompt_text, "prompt_source": f"week03/config/peco_screening_prompt.txt@{SCREENING_COMMIT}",
+        "prompt_hash_verified": bool(prompt_text) and digest(prompt_text) == ss["frozen_relationships"][0]["prompt_hash"],
         "observed_collect": {"candidate_count": observed.get("candidate_count"),
                              "s1_completed_trades": observed.get("s1_completed_trades"),
                              "performance_status": observed.get("performance_status"),
@@ -672,6 +675,9 @@ check("llm_attempts", "Live inference attempts (llm_summary == cases)", attempts
 check("llm_valid", "Valid live judgments (status OK)", 4, len(live_ok), "llm_cases")
 check("llm_input_hash", "input_sha256 recomputed (5/5)", len(live), sum(bool(j["input_hash_verified"]) for j in live), "llm_cases")
 check("llm_raw", "raw_text == stored decision (4/4)", len(live_ok), sum(bool(j["raw_matches_decision"]) for j in live_ok), "llm_cases")
+check("llm_prompt_hash", "Live prompt text == recorded prompt hash (3 manifests with LLM: 2)",
+      sum(bool(s["llm"]) for s in sessions),
+      sum(bool(s["llm"]) and digest(s["llm"]["prompt"]) == s["llm"]["prompt_sha256"] for s in sessions), "manifest.json")
 check("llm_think", "Reasoning trace stored (think=false ⇒ 0)", 0,
       sum(bool(j["think"]) or bool(j["reasoning_trace"]) for j in judgments), "llm_cases.runtime.think")
 check("llm_news", "News items in LLM input", 0, sum(bool(j["news_in_input"]) for j in judgments), "llm_cases.payload")
@@ -698,6 +704,7 @@ check("nov3_llm", "11/03 per-trade LLM records", 0,
       sum(bool(t["judgment_id"]) for t in trades if t["day"] == "2026-11-03"), "single_run manifest (no llm_policy)")
 if frozen["available"]:
     check("frozen_valid", "Frozen screening valid outputs (v2)", 6, frozen["valid_model_outputs"], frozen["source"])
+    check("frozen_prompt_hash", "Frozen prompt text == recorded prompt hash", True, frozen["prompt_hash_verified"], frozen["prompt_source"])
     check("frozen_mapping", "Frozen screening ↔ S1 candidates mapped (observed_collect)", 0,
           frozen["observed_collect"]["candidate_count"], frozen["source"],
           note="collect sample only; performance " + str(frozen["observed_collect"]["performance_status"]))
