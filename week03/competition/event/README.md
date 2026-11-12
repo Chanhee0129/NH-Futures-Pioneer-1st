@@ -83,6 +83,9 @@ New-Item -ItemType File week03/competition/runtime/STOP
 유일하게 A~D를 통과한 사례: 18:13–18:14 "US-Iran Hormuz Agreement by December 31?" YES 확률이 2%p 하락. Claude는 이 시장의 YES 상승을 MCL SHORT로
 봤으므로 기대 방향은 MCL LONG이었지만, 같은 창의 MCL 완료 봉이 오르지 않아 E에서 멈췄고 다음 분에는 변화가 5분보다 오래되어 A에서 멈췄다.
 
+운영 주의: Claude 호출 예산 `llm.max_calls` 60은 18:56 KST(시작 44분 뒤)에 바닥났다. 견해는 Claude가 정한 유효시간이 지나면 다시 요청하기 때문이다.
+그 뒤로는 새 견해가 없어서 유효시간이 지난 시장은 CD에서 WAIT한다. 15:00–18:00 하루를 덮으려면 약 240회(약 2.5 USD)가 필요하다.
+
 평가액 연쇄: 100,149.25 → +10 → 100,159.25 → −7 → 100,152.25 → −20 → 100,132.25 (모든 단계 REST 평가액과 일치).
 
 **판정.** 주문 경로·소유권·청산·대사는 실제 DEMO에서 동작했다. H3가 실제 Polymarket 신호로 DEMO 주문을 낸 적은 아직 없다. 이날 관측한 13개 시장은
