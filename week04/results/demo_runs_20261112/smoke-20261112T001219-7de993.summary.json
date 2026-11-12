@@ -1,0 +1,30 @@
+{
+  "execution_id": "smoke-20261112T001006-5659f2",
+  "candidate_id": "smoke:smoke-20261112T001006-5659f2",
+  "purpose": "DEMO_API_SMOKE",
+  "state": "RECOVERY_REQUIRED",
+  "error": "CANCEL_NOT_CONFIRMED",
+  "nh_order_request_count": 2,
+  "nh_ack_count": 2,
+  "entry_filled_quantity": 3,
+  "close_filled_quantity": 0,
+  "entry_filled_orders": 2,
+  "close_filled_orders": 0,
+  "partial_fill_count": 0,
+  "rejections": [
+    "LOCAL_PRECHECK_PRICE_PROTECTION_ENVELOPE"
+  ],
+  "reconciliation": null,
+  "llm_calls": 0,
+  "natural_candidates": 0,
+  "DEMO_API_E2E_SUCCESS": false,
+  "STRATEGY_E2E_SUCCESS": false,
+  "mode": "NH_DEMO_SMOKE",
+  "paper_e2e_complete": false,
+  "account_after": {
+    "open_quantity": 3,
+    "pending_orders": 0,
+    "read_success": true
+  },
+  "run_id": "smoke-20261112T001219-7de993"
+}

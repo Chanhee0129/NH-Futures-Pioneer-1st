@@ -28,7 +28,7 @@ from opportunity.models import PairSnapshot, parse_time
 from opportunity.statistics import spread_value
 from week03.archive.src.common import digest
 
-PROMPT_VERSION = 'quantharness-v1'
+PROMPT_VERSION = 'quantharness-v2'
 SYSTEM = '''You are the QuantHarness review for a two-leg futures spread (mean-reversion of a
 beta-hedged cash spread). A deterministic Quant engine already computed every number in
 the payload from completed one-minute bars: the entry signal (z-score of the spread
@@ -46,12 +46,16 @@ interpret the table like four QuantHarness agents and return ONE structured revi
 Rules: use only the payload; do not invent news, prices, sizes or probabilities beyond
 the features. Monetary values are USD. "SHORT_SPREAD" means the primary leg is sold and
 the hedge leg bought because the spread is above baseline; "LONG_SPREAD" is the reverse.
-Verdict FOLLOW_QUANT only when indicator/pattern/trend do not clearly contradict
-reversion; VETO when the table shows a strong, consistent move against reversion
-(for example accelerating momentum, fresh breakout and strong trend all aligned
-with the excursion); WAIT when the picture is mixed or a reversal has not yet
-started. Keep notes short and specific to the numbers. Never output anything but
-the JSON object.'''
+Decision ALLOW only when indicator/pattern/trend do not clearly contradict the
+candidate strategy; VETO when the table shows a strong, consistent move against it
+(for mean reversion: accelerating momentum, fresh breakout and strong trend all
+aligned with the excursion); DEFER when the picture is mixed or a reversal has not
+yet started. You never create trades: the only question is whether this Quant
+candidate may proceed. market_regime classifies the spread over the lookback as
+MEAN_REVERTING, TRENDING, UNSTABLE or UNKNOWN. evidence and counter_evidence list
+the specific feature values you relied on; evidence_timestamp is the last_bar_end
+of the feature table; review_valid_until must not exceed the candidate expires_at.
+Keep text short and specific to the numbers. Never output anything but the JSON object.'''
 
 
 class AgentView(BaseModel):
@@ -67,15 +71,21 @@ class RiskView(BaseModel):
 
 
 class QuantHarnessReview(BaseModel):
+    """Required contract (brief section 5) plus the four QuantHarness agent views."""
     model_config = ConfigDict(extra='forbid')
     candidate_id: str = Field(max_length=256)
+    decision: Literal['ALLOW', 'VETO', 'DEFER']
+    market_regime: Literal['MEAN_REVERTING', 'TRENDING', 'UNSTABLE', 'UNKNOWN']
+    reason: str = Field(max_length=800)
+    evidence: list[str] = Field(max_length=8)
+    counter_evidence: list[str] = Field(max_length=8)
+    evidence_timestamp: str = Field(max_length=64)
+    confidence: float = Field(ge=0, le=1)
+    review_valid_until: str = Field(max_length=64)
     indicator: AgentView
     pattern: AgentView
     trend: AgentView
     risk: RiskView
-    verdict: Literal['FOLLOW_QUANT', 'WAIT', 'VETO']
-    confidence: float = Field(ge=0, le=1)
-    rationale: str = Field(max_length=800)
 
 
 # ---------------------------------------------------------------- indicators
@@ -193,7 +203,19 @@ def price_features(history_rows, candidate, config):
         v = [getattr(r, key).volume for r in rows]
         base = mean(v[-60:]) if len(v) >= 60 else mean(v)
         vols[name] = {'last_5_bars_vs_60_bar_average': (mean(v[-5:]) / base) if base else None}
+    half_life = None; phi = None
+    if len(spread) >= 30:
+        xs, ys = spread[-61:-1], spread[-60:]
+        xs = xs[-len(ys):]
+        mx, my = mean(xs), mean(ys)
+        sxx = sum((x - mx) ** 2 for x in xs)
+        if sxx > 0:
+            phi = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx
+            if 0 < phi < 1:
+                from math import log
+                half_life = -log(2) / log(phi)
     features = {
+        'convergence': {'ar1_phi': phi, 'half_life_bars': half_life},
         'bars_used': len(rows), 'bar_seconds': config.bar_seconds,
         'last_bar_end': rows[-1].stock.bar_end.isoformat(),
         'direction': candidate['direction'],
@@ -241,17 +263,20 @@ class FixtureTransport:
     name = 'fixture'
     model_version = 'mock:quantharness-fixture'
 
-    def __init__(self, verdict='FOLLOW_QUANT', risk='LOW', confidence=.8):
+    def __init__(self, verdict='ALLOW', risk='LOW', confidence=.8):
         self.verdict, self.risk, self.confidence, self.calls = verdict, risk, confidence, []
 
     def complete(self, stage, system, payload, output_model, *, timeout=None):
         self.calls.append((stage, deepcopy(payload)))
         view = {'assessment': 'NEUTRAL', 'note': 'fixture'}
         return output_model.model_validate({'candidate_id': payload['candidate']['candidate_id'],
+            'decision': self.verdict, 'market_regime': 'UNKNOWN',
+            'reason': 'Synthetic fixture review; not a model judgement.',
+            'evidence': ['fixture'], 'counter_evidence': [],
+            'evidence_timestamp': payload['features']['last_bar_end'],
+            'confidence': self.confidence, 'review_valid_until': payload['candidate']['expires_at'],
             'indicator': view, 'pattern': view, 'trend': view,
-            'risk': {'failure_likelihood': self.risk, 'main_risk': 'fixture'},
-            'verdict': self.verdict, 'confidence': self.confidence,
-            'rationale': 'Synthetic fixture review; not a model judgement.'}).model_dump(mode='json')
+            'risk': {'failure_likelihood': self.risk, 'main_risk': 'fixture'}}).model_dump(mode='json')
 
     def usage_summary(self):
         return {'reported_calls': len(self.calls), 'estimated_cost_usd': 0.0, 'scope': 'fixture'}
@@ -306,7 +331,21 @@ class QuantHarnessDecisionProvider:
         c = value['candidate']
         features = price_features(value['history'], c, self.config)
         est = c.get('trade_estimate', {})
-        return {'as_of': now.isoformat(), 'candidate': {
+        flatten = parse_time(c['risk_plan']['flatten_at'])
+        remaining = max(0.0, (flatten - now).total_seconds())
+        return {'as_of': now.isoformat(), 'strategy': 'SPREAD_MEAN_REVERSION',
+                'convergence': {**features.pop('convergence'),
+                                'remaining_trading_seconds': remaining,
+                                'holding_limit_seconds': c['risk_plan']['max_holding_seconds'],
+                                'note': 'half-life from AR(1) of the spread over the lookback; None when not mean-reverting in sample'},
+                'costs_usd': {'round_trip_total': est.get('round_trip_cost'), 'components': est.get('cost_components'),
+                              'fees_per_side_per_contract': [self.config.stock.fee_per_contract, self.config.index.fee_per_contract],
+                              'basis': 'public NH tariff + bid/ask + 1 tick slippage per fill; account fees reconcile after fills'},
+                'position_and_risk': {'position_active': bool(getattr(self, 'position_active', False)),
+                                      'max_position_loss_usd': 150, 'stop_z': self.config.stop_z,
+                                      'realized_net_usd_today': getattr(self, 'realized_net_usd', None)},
+                'events': {'provided': False, 'note': 'no news or macro events are supplied in price-only mode; do not assume any'},
+                'candidate': {
                     'candidate_id': c['candidate_id'], 'created_at': c['created_at'], 'expires_at': c['expires_at'],
                     'direction': c['direction'],
                     'legs': [{k: l[k] for k in ('symbol', 'name', 'side', 'quantity', 'multiplier')} for l in c['legs']],
@@ -339,15 +378,25 @@ class QuantHarnessDecisionProvider:
             review = QuantHarnessReview.model_validate(raw)
             if review.candidate_id != value['candidate_id']:
                 raise DecisionProviderError('review_identity_mismatch', failure_reason='llm_review_validation_failed')
+            try:
+                valid_until = min(parse_time(review.review_valid_until), expires)
+                evidence_at = parse_time(review.evidence_timestamp)
+            except Exception:
+                raise DecisionProviderError('review_time_fields_invalid', failure_reason='llm_review_validation_failed') from None
+            if evidence_at > now or evidence_at != parse_time(features['last_bar_end']):
+                raise DecisionProviderError('review_evidence_timestamp_mismatch', failure_reason='llm_review_validation_failed')
+            if valid_until <= now:
+                raise DecisionProviderError('review_already_expired', failure_reason='llm_review_expired')
             decision, policy = self._map(review)
             decision_id = 'qh_' + uuid4().hex
             evidence = [{'source': 'quantharness://price-features/' + features['feature_hash'],
                          'published_at': features['last_bar_end'], 'collected_at': now.isoformat()}]
-            reason = (f"{review.verdict}->{decision} ({policy}); risk={review.risk.failure_likelihood}; "
+            reason = (f"{review.decision}->{decision} ({policy}); regime={review.market_regime}; risk={review.risk.failure_likelihood}; "
                       f"indicator={review.indicator.assessment}; pattern={review.pattern.assessment}; "
-                      f"trend={review.trend.assessment}; confidence={review.confidence:.2f}. {review.rationale}")[:4000]
+                      f"trend={review.trend.assessment}; confidence={review.confidence:.2f}. {review.reason}")[:4000]
             response = _response(value, decision_id=decision_id, decision=decision, reason=reason,
                                  model_version=self.model_version, evidence=evidence)
+            response['valid_until'] = valid_until.isoformat()
             if decision == 'ENTER':
                 self.approval_contexts[value['candidate_id']] = {
                     'original': deepcopy(value['candidate']), 'response': deepcopy(response),
@@ -368,16 +417,16 @@ class QuantHarnessDecisionProvider:
                                         failure_reason='llm_review_unavailable') from None
 
     def _map(self, review):
-        """Deterministic verdict policy; the model never bypasses it."""
-        if review.verdict == 'VETO':
+        """Deterministic decision policy; the model never bypasses it."""
+        if review.decision == 'VETO':
             return 'REJECT', 'veto'
-        if review.verdict == 'WAIT':
-            return 'WAIT', 'wait'
+        if review.decision == 'DEFER':
+            return 'WAIT', 'defer'
         if self.veto_on_high_risk and review.risk.failure_likelihood == 'HIGH':
-            return 'WAIT', 'follow_quant_but_high_risk'
+            return 'WAIT', 'allow_but_high_risk'
         if review.confidence < self.min_confidence:
             return 'WAIT', 'confidence_below_minimum'
-        return 'ENTER', 'follow_quant'
+        return 'ENTER', 'allow'
 
     def recheck_risk(self, candidate, snapshot, now):
         """Re-run the native trade evaluation on the latest quotes for the approved candidate."""

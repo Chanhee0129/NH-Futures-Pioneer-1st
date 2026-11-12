@@ -63,7 +63,7 @@ async def run(args):
         flatten_time=getattr(args,'flatten_time','23:20'),max_holding_seconds=getattr(args,'max_holding',3600),
         entry_z=getattr(args,'entry_z',2.0),exit_z=getattr(args,'exit_z',0.5),stop_z=getattr(args,'stop_z',3.5),
         candidate_ttl_seconds=getattr(args,'candidate_ttl',30))
-    llm_mode=getattr(args,'llm_mode','two-stage')
+    llm_mode=getattr(args,'llm_mode','two-stage');loss_limit=float(getattr(args,'daily_loss_limit',150.0))
     engine=OpportunityEngine(config);counts=Counter();zs=[];cids=[];beta=None;result={}
     coordinator=provider=execution=collector=None;tasks=[];stop=asyncio.Event();error=None
     qualification_status='COMPETITION_MODE_SKIPPED' if competition else 'NOT_VERIFIED';observations=asyncio.Queue(maxsize=2)
@@ -163,7 +163,7 @@ async def run(args):
                                     zs.append(result['metrics']['z_score']);beta=result['metrics']['beta']
                                     rec.emit('readiness',{'at':now.isoformat(),'signal_z':result['metrics']['z_score'],
                                         'signal_in_band':config.entry_z<=abs(result['metrics']['z_score'])<config.stop_z,
-                                        **readiness(config,report,now,snapshot=collector.select_snapshot(now) if collector else None,
+                                        **readiness(config,report,now,snapshot=collector.select_snapshot(now) if collector else None,evidence_required=collector is not None,
                                             flat=True if (now-pre_at).total_seconds()<=120 and not (execution and execution.busy) else None,
                                             quote_problem=engine._quote_problem(row,now))})
                                 if result['status']=='candidate':
@@ -185,7 +185,16 @@ async def run(args):
                                 counts[str(exc)]+=1;rec.emit('blocked_reasons',{'reason':str(exc),'at':now.isoformat()})
                                 engine.invalidate_feed(now,str(exc))
                 if coordinator:coordinator.poll()
-                if execution:execution.poll(clock())
+                if execution:
+                    execution.poll(clock())
+                    # Daily loss limit (brief section 8): realised net of RECONCILED executions.
+                    realised=sum(float(r['reconciliation']['net_usd']) for r in execution.results
+                                 if r.get('reconciliation') and r['reconciliation'].get('net_usd') is not None)
+                    if provider is not None:provider.realized_net_usd=realised
+                    if realised<=-abs(loss_limit) and not execution.stop.is_set():
+                        execution.stop.set();coordinator.request_stop('daily_loss_limit')
+                        counts['DAILY_LOSS_LIMIT_REACHED']+=1
+                        rec.emit('blocked_reasons',{'reason':'DAILY_LOSS_LIMIT_REACHED','realised_net_usd':realised,'limit_usd':loss_limit,'at':clock().isoformat()})
                 await asyncio.sleep(.05)
         except Exception as exc:
             error=str(exc) if type(exc) is ValueError else type(exc).__name__
@@ -227,7 +236,7 @@ async def run(args):
                 'gates_disabled':(['intraday_oos_qualification']+(['macro_event_evidence'] if collector is None else [])) if competition else [],
                 'window':{'entry_start':config.entry_start,'entry_cutoff':config.entry_cutoff,'flatten_time':config.flatten_time,
                           'max_holding_seconds':config.max_holding_seconds,'entry_z':config.entry_z,'exit_z':config.exit_z,'stop_z':config.stop_z,
-                          'candidate_ttl_seconds':config.candidate_ttl_seconds},
+                          'candidate_ttl_seconds':config.candidate_ttl_seconds,'daily_loss_limit_usd':loss_limit},
                 'clock_status':clock_evidence['status'],'qualification':qualification_status,'error':error,
                 'beta':beta,'z_min':min(zs) if zs else None,'z_max':max(zs) if zs else None,'z_last':zs[-1] if zs else None,
                 'z_observations':len(zs),'entry_band_observations':sum(config.entry_z<=abs(z)<config.stop_z for z in zs),
@@ -258,6 +267,7 @@ def main():
     p.add_argument('--exit-z',type=float,default=0.5);p.add_argument('--stop-z',type=float,default=3.5)
     p.add_argument('--min-confidence',type=float,default=0.0,help='quantharness: FOLLOW_QUANT below this confidence becomes WAIT')
     p.add_argument('--candidate-ttl',type=int,default=30,help='seconds a native candidate stays valid across Claude review, account checks and both legs (1..300)')
+    p.add_argument('--daily-loss-limit',type=float,default=150.0,help='stop new entries once realised net PnL of this run reaches -limit USD; open positions still exit by the strategy rules')
     args=p.parse_args()
     if args.demo_strategy_orders and not args.llm_env:p.error('DEMO strategy requires the approved actual Claude configuration')
     if not args.competition_mode and not args.qualification:p.error('--qualification is required unless --competition-mode is set')

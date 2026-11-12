@@ -1,0 +1,85 @@
+{
+  "run_id": "strategy-20261112T001956-8bc171",
+  "mode": "PAPER_STRATEGY",
+  "pair": [
+    "M2K",
+    "MYM"
+  ],
+  "symbols": [
+    "M2KZ26",
+    "MYMZ26"
+  ],
+  "llm_mode": "quantharness",
+  "competition_mode": true,
+  "gates_disabled": [
+    "intraday_oos_qualification",
+    "macro_event_evidence"
+  ],
+  "window": {
+    "entry_start": "08:15",
+    "entry_cutoff": "22:20",
+    "flatten_time": "23:20",
+    "max_holding_seconds": 1800,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "stop_z": 3.5,
+    "candidate_ttl_seconds": 90
+  },
+  "clock_status": "VERIFIED_START_KST",
+  "qualification": "COMPETITION_MODE_SKIPPED",
+  "error": null,
+  "beta": 0.8134122864220453,
+  "z_min": -0.17984329579377856,
+  "z_max": 0.7750743042290015,
+  "z_last": 0.3800044442306174,
+  "z_observations": 10,
+  "entry_band_observations": 0,
+  "natural_candidates": 0,
+  "candidate_ids": [],
+  "gates": {
+    "below_entry_threshold": 10,
+    "QUOTE_TTL": 23,
+    "latest_quotes_updated": 62,
+    "quote_time_skew": 4
+  },
+  "evidence": {},
+  "decisions": {
+    "requests_submitted": 0,
+    "provider_calls": 0,
+    "mock_decisions": 0,
+    "decisions_applied": 0,
+    "approvals_submitted": 0,
+    "responses_blocked": 0,
+    "llm_calls": 0,
+    "model_version": "anthropic:claude-sonnet-5-5:quantharness-v1",
+    "synthetic": false,
+    "decision_pending": false,
+    "decision_stopped": true,
+    "decision_stop_reason": "observation_end",
+    "decision_worker_running": false
+  },
+  "llm_usage": {
+    "reported_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "unpriced_calls": 0,
+    "scope": "reported_anthropic_responses",
+    "currency": "USD",
+    "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+  },
+  "executions": [],
+  "nh_order_requests": 0,
+  "stream_counts": {
+    "FB": 2063,
+    "FA": 236
+  },
+  "account_after": {
+    "positions": 0,
+    "pending": 0,
+    "orders_today": 6,
+    "verified_at": "2026-11-12T00:30:11.788508+00:00",
+    "status": "PASS"
+  },
+  "STRATEGY_E2E_SUCCESS": false
+}

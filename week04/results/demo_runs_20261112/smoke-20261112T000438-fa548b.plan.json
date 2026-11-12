@@ -1,0 +1,52 @@
+{
+  "purpose": "DEMO_API_SMOKE",
+  "environment": "DEMO",
+  "execution_id": "smoke-20261112T000438-fa548b",
+  "candidate_id": "smoke:smoke-20261112T000438-fa548b",
+  "session": "2026-11-12",
+  "created_at": "2026-11-12T00:04:43.012753+00:00",
+  "entry_deadline": "2026-11-12T00:05:13.012753+00:00",
+  "exit_deadline": "2026-11-12T00:06:43.012753+00:00",
+  "termination": "immediate close after two fills; partial/reject => cancel and flatten",
+  "legs": [
+    {
+      "root": "M2K",
+      "symbol": "M2KZ26",
+      "side": "BUY",
+      "quantity": 2,
+      "multiplier": 5,
+      "tick": 0.1,
+      "anchor_mid": "2849.30"
+    },
+    {
+      "root": "MYM",
+      "symbol": "MYMZ26",
+      "side": "SELL",
+      "quantity": 1,
+      "multiplier": 0.5,
+      "tick": 1,
+      "anchor_mid": "52561.5"
+    }
+  ],
+  "beta": 0.9079504278099736,
+  "allocation": {
+    "qty_a": 2,
+    "qty_b": 1,
+    "effective_beta": 0.9223520741208675,
+    "hedge_error": 0.015861709923559897,
+    "gross_notional_krw": 73218410.85000001
+  },
+  "hedge_basis": {
+    "primary_symbol": "M2KZ26",
+    "hedge_symbol": "MYMZ26"
+  },
+  "usdkrw": 1336.7,
+  "fx_at": "2026-11-12T00:04:47.285235+00:00",
+  "margin_requirement_usd": "4190",
+  "public_tariff_round_trip_usd": "12",
+  "max_order_envelope_loss_usd": "42.0",
+  "max_requests": 12,
+  "price_protection_ticks": 10,
+  "strategy_status": "NOT_AUTHORIZED",
+  "risk_note": "Limit prices bound fills, not gap losses on unfilled positions. Unknown state stops new entry."
+}

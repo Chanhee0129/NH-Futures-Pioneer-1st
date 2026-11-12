@@ -1,0 +1,19 @@
+{
+  "mode": "FIXTURE_ONLY",
+  "candidate_id": "f86c74af07b4c6cb284f",
+  "direction": "SHORT_SPREAD",
+  "signal_z": 2.1731044307033116,
+  "model_version": "mock:quantharness-fixture:quantharness-v1",
+  "decision": "ENTER",
+  "reason": "FOLLOW_QUANT->ENTER (follow_quant); risk=LOW; indicator=NEUTRAL; pattern=NEUTRAL; trend=NEUTRAL; confidence=0.80. Synthetic fixture review; not a model judgement.",
+  "llm_calls": 1,
+  "wall_latency_seconds": 0.005,
+  "usage": {
+    "reported_calls": 1,
+    "estimated_cost_usd": 0.0,
+    "scope": "fixture"
+  },
+  "native_recheck": "reviewed_candidate",
+  "nh_order_requests": 0,
+  "STRATEGY_E2E_SUCCESS": false
+}

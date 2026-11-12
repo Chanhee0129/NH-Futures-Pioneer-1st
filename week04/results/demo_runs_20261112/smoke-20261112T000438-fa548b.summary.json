@@ -1,0 +1,39 @@
+{
+  "execution_id": "smoke-20261112T000438-fa548b",
+  "candidate_id": "smoke:smoke-20261112T000438-fa548b",
+  "purpose": "DEMO_API_SMOKE",
+  "state": "RECONCILED",
+  "error": null,
+  "nh_order_request_count": 2,
+  "nh_ack_count": 2,
+  "entry_filled_quantity": 2,
+  "close_filled_quantity": 2,
+  "entry_filled_orders": 1,
+  "close_filled_orders": 1,
+  "partial_fill_count": 0,
+  "rejections": [
+    "LOCAL_PRECHECK_KILL_OR_ENTRY_TTL"
+  ],
+  "reconciliation": {
+    "positions": 0,
+    "pending": 0,
+    "fill_quantity_balanced": true,
+    "scope": "NH_DEMO",
+    "pnl_verified": true,
+    "gross_usd": "-1.00",
+    "fees_usd": "8.000",
+    "net_usd": "-9.000"
+  },
+  "llm_calls": 0,
+  "natural_candidates": 0,
+  "DEMO_API_E2E_SUCCESS": false,
+  "STRATEGY_E2E_SUCCESS": false,
+  "mode": "NH_DEMO_SMOKE",
+  "paper_e2e_complete": false,
+  "account_after": {
+    "open_quantity": 0,
+    "pending_orders": 0,
+    "read_success": true
+  },
+  "run_id": "smoke-20261112T000438-fa548b"
+}

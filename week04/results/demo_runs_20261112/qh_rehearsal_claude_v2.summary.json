@@ -1,0 +1,24 @@
+{
+  "mode": "ACTUAL_CLAUDE_SYNTHETIC_CANDIDATE",
+  "candidate_id": "f86c74af07b4c6cb284f",
+  "direction": "SHORT_SPREAD",
+  "signal_z": 2.1731044307033116,
+  "model_version": "anthropic:claude-sonnet-5-5:quantharness-v2",
+  "decision": "WAIT",
+  "reason": "DEFER->WAIT (defer); regime=MEAN_REVERTING; risk=MEDIUM; indicator=NEUTRAL; pattern=AGAINST_REVERSION; trend=SUPPORTS_REVERSION; confidence=0.72. Statistics favor reversion (half-life 24 bars, no persistent trend, stable beta), but the excursion is a fresh 5-bar breakout with accelerating momentum and no reversal bar. Entering before the turn risks adverse extension toward the 3.5 stop; wait for a reversal bar.",
+  "llm_calls": 1,
+  "wall_latency_seconds": 8.817,
+  "usage": {
+    "reported_calls": 1,
+    "input_tokens": 4042,
+    "output_tokens": 818,
+    "estimated_cost_usd": 0.016264,
+    "unpriced_calls": 0,
+    "scope": "reported_anthropic_responses",
+    "currency": "USD",
+    "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+  },
+  "native_recheck": "waiting",
+  "nh_order_requests": 0,
+  "STRATEGY_E2E_SUCCESS": false
+}

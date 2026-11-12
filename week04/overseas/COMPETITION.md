@@ -13,7 +13,9 @@ Claude 검토만 **가격 기반 QuantHarness 단일 호출**(`quantharness.py`)
 | 신호 | 완료 1분봉 60개 OLS 베타, 과거 60봉 baseline Z, entry 2.0 / target 0.5 / stop 3.5 | 기존 4주차 전략 그대로 |
 | 창 | 진입 15:00~17:25, 최대 보유 1,800초, 강제 청산 17:55 | 대회 시간 안에 반드시 평탄화 |
 | 후보 TTL | 90초 (`--candidate-ttl 90`) | Claude 지연(실측 14초) + 계좌 조회 + 순차 두 레그가 30초 안에 끝나지 않음 (11/12 스모크 실측) |
-| LLM | `claude-sonnet-5-5`, 후보당 1회, 약 3.1k 입력/0.6k 출력 토큰, 약 0.012 USD | `quantharness_rehearsal.py --llm-env` 실측 |
+| LLM | `claude-sonnet-5-5`, 후보당 1회, 약 3~4k 입력/0.6~0.8k 출력 토큰, 0.012~0.016 USD, 9~14초 | `quantharness_rehearsal.py --llm-env`·백테스트 5회 실측 |
+| LLM 출력 | `decision ALLOW/VETO/DEFER`, `market_regime`, `reason`, `evidence`, `counter_evidence`, `evidence_timestamp`, `confidence`, `review_valid_until` | 브리프 5절; ALLOW→ENTER, DEFER→WAIT, VETO→REJECT, risk HIGH→WAIT |
+| 손실 한도 | 실행 내 실현 순손익 −150 USD에서 신규 진입 중단 (`--daily-loss-limit`) | 브리프 8절 |
 | 비활성 게이트 | intraday OOS 자격, 거시 이벤트 증거 (`--competition-mode`) | 11/10 보고서의 `DATA_INSUFFICIENT`는 하루 안에 충족 불가. 비활성 사실은 plan/summary에 기록 |
 | 유지 게이트 | 봉 시각 검증(24h), 호가 TTL 5초/skew 2초, 실행 Z 재검사, 비용·명목·헤지 오차, 증거금, 손실 150 USD 상한, O1 연결, KILL 파일 | 기존 그대로 |
 
@@ -40,7 +42,7 @@ $env:NH_ENV = 'DEMO'
 $env:NH_ENV = 'DEMO'
 # Paper (주문 없음)
 & $py -X utf8 -m week04.overseas.competition --llm-env week04/.env --duration 7200
-# NH DEMO 실주문 허용: 자연 후보 + Claude FOLLOW_QUANT + 엔진/실행기 재검사 전부 통과한 후보만 주문
+# NH DEMO 실주문 허용(사용자가 승인한 범위에서만): 자연 후보 + Claude ALLOW + 엔진/실행기 재검사 전부 통과한 후보만 주문
 & $py -X utf8 -m week04.overseas.competition --llm-env week04/.env --duration 7200 --demo-strategy-orders
 ```
 
@@ -54,6 +56,14 @@ $env:NH_ENV = 'DEMO'
   --pair M2K/MYM --llm-mode quantharness --competition-mode --entry-start 15:00 --entry-cutoff 17:25 --flatten-time 17:55 `
   --max-holding 1800 --candidate-ttl 90 --duration 7200 [--demo-strategy-orders]
 ```
+
+## 15:00 이전 점검 목록 (11/13)
+
+1. `demo_run --discovery <today> --pair M2K/MYM`(주문 없음)으로 계좌 포지션 0·미체결 0·증거금·주문가능수량 확인.
+2. 당일 `catalog` 탐색과 300초 캡처가 24시간 안에 있고 두 상품 모두 `verified: true`.
+3. `week04/.env`의 Claude 키 유무: `quantharness_rehearsal.py --out <new> --llm-env week04/.env`로 1회 호출 확인.
+4. `nh-overseas-demo-state/<id>/`에 `RECONCILED`가 아닌 execution 원장이 없음(있으면 `strategy_recover --demo-close-only` 또는 `demo_run --execute --recover`).
+5. 14:45 `competition.py` 시작(Paper). 실주문은 승인된 계약 수·손실 한도를 확인한 뒤에만 `--demo-strategy-orders`.
 
 ## 중단·복구
 

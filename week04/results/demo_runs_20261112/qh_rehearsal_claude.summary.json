@@ -1,0 +1,24 @@
+{
+  "mode": "ACTUAL_CLAUDE_SYNTHETIC_CANDIDATE",
+  "candidate_id": "f86c74af07b4c6cb284f",
+  "direction": "SHORT_SPREAD",
+  "signal_z": 2.1731044307033116,
+  "model_version": "anthropic:claude-sonnet-5-5:quantharness-v1",
+  "decision": "WAIT",
+  "reason": "WAIT->WAIT (wait); risk=MEDIUM; indicator=AGAINST_REVERSION; pattern=AGAINST_REVERSION; trend=NEUTRAL; confidence=0.72. The excursion is fresh and still accelerating: z climbed from about 0 to 2.17 in 5 bars, with a breakout, no reversal bar, and rising MACD histogram. Trend evidence is weak (slope R2 0.01, slope slightly negative), so this is not a persistent trend, and economics are fine (net +$34 vs $12 cost). Since no reversal has begun and z peaked exactly at the latest bar, wait for the first reversal confirmation rather than enter at the leading edge.",
+  "llm_calls": 1,
+  "wall_latency_seconds": 14.326,
+  "usage": {
+    "reported_calls": 1,
+    "input_tokens": 3122,
+    "output_tokens": 617,
+    "estimated_cost_usd": 0.012414,
+    "unpriced_calls": 0,
+    "scope": "reported_anthropic_responses",
+    "currency": "USD",
+    "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+  },
+  "native_recheck": "waiting",
+  "nh_order_requests": 0,
+  "STRATEGY_E2E_SUCCESS": false
+}

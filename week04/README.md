@@ -1,10 +1,68 @@
 # 4주차 · 복수상품·스프레드 전략
 
+## 최종 구성 (2026-11-12 갱신, 해외 DEMO · 2026-11-13 KST 15~18시 대회용)
+
+상세 검증 기록은 [QUANTHARNESS_INTRADAY_20261112.md](QUANTHARNESS_INTRADAY_20261112.md), 실행 명령은 [overseas/COMPETITION.md](overseas/COMPETITION.md),
+산출물은 `results/`(백테스트·DEMO 실행 원장 집계)와 `screenshots/`(렌더링한 실행 요약·차트)에 있다.
+
+### 전략
+
+- **상품**: CME Micro E-mini Russell 2000 `M2KZ26`(기준) / Micro E-mini Dow `MYMZ26`(헤지), NH 라우팅 `FCME`, 만기 2026-12-18. 정수 헤지 **M2K 2 : MYM 1**.
+- **A. Spread Mean Reversion (채택, 기존 4주차 전략)**. 완료 1분봉 수익률로 60개 OLS 베타 $\beta$를 추정하고, 기준가 $P^A_0, P^B_0$에 대한 누적수익률 스프레드
+  $s_t = \dfrac{P^A_t}{P^A_0}-1-\beta\left(\dfrac{P^B_t}{P^B_0}-1\right)$ 의 과거 60봉 평균·표준편차로 $z_t=(s_t-\mu)/\sigma$를 만든다.
+  $2.0\le|z_t|<3.5$ 에서 진입($z>0$: M2K 매도·MYM 매수 = SHORT_SPREAD, $z<0$: 반대), 진입 시 고정한 $\mu,\sigma,\beta_{eff}$로
+  $z$가 0.5 이하로 돌아오면 목표 청산, 3.5 이상이면 손절, 1,800초 보유 또는 17:55 강제 청산. 재무장 $|z|\le1.0$, 쿨다운 60초.
+  진입 조건에 **기대이익 > 1.5 × (왕복 수수료 + 호가차 + 1틱 슬리피지)** 비용 필터가 포함된다.
+- **B. Relative Momentum (비교만, 미채택)**. $m_t=(s_t-s_{t-10})/\sigma$, $|m_t|\ge1.0$이고 $|z_t|\ge0.5$이며 부호가 같을 때 괴리 방향으로 진입,
+  $m_t$ 부호 반전·1σ 역행·보유 한도·강제 청산으로 종료. 14거래일 15~18시 백테스트에서 비용·사이징 게이트를 통과한 진입이 0건이라 성능을 측정하지 못했다.
+  두 전략은 LLM 판단으로 전환하지 않으며 각각 독립적으로 검증한다.
+- **LLM(Claude Sonnet 5.5)의 역할**: 정량 후보가 생긴 뒤 **후보당 1회** 호출되는 QuantHarness형 검토(`overseas/quantharness.py`).
+  입력은 엔진이 계산한 지표표(RSI·MACD·모멘텀·추세·돌파/반전·변동성·거래량·반감기)·후보 방향/수량·실행 Z·실제 비용·남은 거래시간·포지션/위험 상태이고,
+  출력은 `decision(ALLOW|VETO|DEFER)`, `market_regime`, `reason`, `evidence`, `counter_evidence`, `evidence_timestamp`, `confidence`, `review_valid_until` JSON이다.
+  ALLOW만 엔진 재검사로 넘어가며 모델은 거래를 만들거나 가격·수량·목표·손절을 바꾸지 못한다. 호출 실패·시간 초과는 후보 포기로 처리되고 기존 포지션 청산은 영향을 받지 않는다.
+
+### 선행연구
+
+- QuantHarness (arXiv:2509.09995, [코드](https://github.com/Y-Research-SBU/QuantHarness)): 지표·패턴·추세·위험 에이전트를 분리한 LLM 가격 분석. 여기서는 네 관점을 한 번의 구조화 호출로 압축하고 수치 계산은 전부 결정적 코드가 맡는다.
+- QuantRocket calspread ([코드](https://github.com/quantrocket-codeload/calspread)): 스프레드 정의·베타 헤지·비용 차감 평가의 참고.
+- 팀 4주차 Opportunity Engine / LLM Bridge / 해외 두 레그 실행기(11/10 M2K/MYM DEMO E2E)와 11/11 국내 검증 결과를 그대로 재사용했다.
+
+### 상품 특성 (2026-11-12 NH DEMO 실측)
+
+| 상품 | 승수 | 틱/틱가치 | 통화·인도 | 증거금(USD) | 수수료(편도, 공개요율) | 15~18시 KST 호가 잔량 |
+| --- | ---: | --- | --- | ---: | ---: | --- |
+| M2KZ26 | 5 USD/pt | 0.1 / 0.5 USD | USD·현금 | 1,249 | 2 USD | 2~6계약 |
+| MYMZ26 | 0.5 USD/pt | 1 / 0.5 USD | USD·현금 | 1,692 | 2 USD | 2~6계약 |
+
+거래시간은 NH 응답 08:00~07:00 KST(Globex). 15~18시는 시카고 00~03시로 가장 얇은 시간대라 마켓어블 지정가도 5~20초 뒤에 체결되거나 미체결될 수 있다.
+MCL–NG(일별 베타 −0.05, NG는 full-size·실물인도), MGC–SIL(SIL 미상장), MNQ–MES(1억원 명목 한도 초과)는 탈락했다.
+
+### 실행 방법
+
+```powershell
+$py = 'week04/.venv/Scripts/python.exe'   # Python 3.12, pip install -r week04/overseas/requirements.txt
+$env:NH_ENV = 'DEMO'                       # NH 인증: ~/NHFutures/config/config.yaml paper.overseas / Claude: week04/.env
+# Paper(주문 없음): 당일 탐색 → 시각 검증 → 15:00~17:55 전략 실행
+& $py -X utf8 -m week04.overseas.competition --llm-env week04/.env --duration 7200
+# 승인된 범위에서만: NH DEMO 주문 허용
+& $py -X utf8 -m week04.overseas.competition --llm-env week04/.env --duration 7200 --demo-strategy-orders
+# 백테스트 재현 (최근 14거래일 15~18시)
+& $py -X utf8 -m week04.overseas.window_backtest --history <history_dir> --discovery <discovery.json> --clock <clock.json> --out <out> [--llm-env week04/.env]
+& $py -X utf8 -m pytest -q week04/tests 'week04/Opportunity Engine/tests'
+```
+
+### 2026-11-12 검증 결과 요약
+
+- DEMO 두 레그 신규주문·체결·청산·손익 대사: **성공**(M2K 2·MYM 1 진입 후 청산, 순 −8.5 USD). 30초 TTL·청산 envelope·복구 키 결함을 수정했다.
+- 14거래일 15~18시 워크포워드: Mean Reversion(비용 필터) 5거래 승률 20% 순 **−52.5 USD**, 비용 필터 해제 22거래 **−358 USD**, Momentum 0거래,
+  Quant+LLM VETO는 5건 모두 VETO(회피 손실 57 USD, 포기 이익 4.5 USD). **어느 변형도 양(+)의 기대치가 검증되지 않았다.**
+- 자연 후보→Claude→NH 전략 주문 경로는 Paper로만 검증(11/12 09:20 관측 Z −0.18~0.78, 후보 0). 실제 전략 주문은 승인 범위가 없어 제출하지 않았다.
+
+---
+
 **어제 하루 고정 5거래일 분석:** [일회성 수집·분석 명령](PIPELINE_RUN.md#고정-5거래일-기준으로-어제-하루-분석)을 사용한다. `--evaluation-date 2026-11-10`은 11/3·4·5·6·9를 기준으로 11/10을 평가하며, 60봉 비교·실시간 반복 관측·LLM·주문은 실행하지 않는다. 현재 매매 설정과 별도의 과거 가격 분석이다.
 
 **현재 국내 운용 설정(2026-11-11):** 삼성전자 `A116C000`·미니코스피200 `A056C000`의 **2026년 12월물**을 사용한다. 만기는 두 종목 모두 12월 10일이다. Z 기준은 이전 완료 1분봉 **60개**, 최대 보유는 **60분**이며, **LLM 검토를 켜고 기본 자동 위험 정책의 비용·수익성 필터를 끈다.** `daily_beta_window: 20`으로 12월물의 일별 수익률 베타를 준비하며 11월물 베타는 재사용하지 않는다. 실행과 5거래일 분봉 병행 분석 명령은 [통합 실행 안내](PIPELINE_RUN.md#12월물-60봉-운용과-병행-분석)를 따른다.
-
-**2026-11-13 수익률 대회(KST 15~18시) 구성:** [QuantHarness 단기 스프레드 검증 보고서](QUANTHARNESS_INTRADAY_20261112.md)와 [대회 실행 안내](overseas/COMPETITION.md)를 따른다. 11/12 DEMO 실측에서 MCL–NG(베타 −0.05), MGC–SIL(미상장), MNQ–MES(1억원 한도)는 탈락하고 **M2K/MYM 2:1**만 남았다. Claude 검토는 가격 지표표 기반 **단일 호출**(`overseas/quantharness.py`)이며 가격·수량·증거금·목표·손절은 기존 엔진이 통제한다. 같은 날 DEMO 두 레그 진입·청산·손익 대사를 다시 확인했고, 그 과정에서 30초 TTL·청산 envelope·복구 키 문제를 수정했다. OOS 자격·거시 증거 게이트는 `--competition-mode`로 명시적으로 끈 상태라 수익성은 미검증이다.
 
 M2K/MYM 재보정은 [2026-11-10 재보정 결과](M2K_MYM_RECALIBRATION_20261110.md)와 [재현 명령](overseas/RECALIBRATION.md)을 따른다. 실제 정렬 분봉 58,284개·216개 설정을 비교했지만 충분한 독립 OOS 표본을 확보하지 못했다. **Z=2.0·lookback 60·목표 0.5·손절 3.5를 유지하며 전략 주문 자격은 부여하지 않는다.** 실제 Paper 관측은 후보 0건, Claude 호출 0건, NH 신규 주문 0건이다.
 

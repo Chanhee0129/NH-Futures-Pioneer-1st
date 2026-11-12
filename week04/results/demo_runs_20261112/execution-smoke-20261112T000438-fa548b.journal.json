@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "execution_id": "smoke-20261112T000438-fa548b",
+  "candidate_id": "smoke:smoke-20261112T000438-fa548b",
+  "plan": {
+    "purpose": "DEMO_API_SMOKE",
+    "environment": "DEMO",
+    "execution_id": "smoke-20261112T000438-fa548b",
+    "candidate_id": "smoke:smoke-20261112T000438-fa548b",
+    "session": "2026-11-12",
+    "created_at": "2026-11-12T00:04:43.012753+00:00",
+    "entry_deadline": "2026-11-12T00:05:13.012753+00:00",
+    "exit_deadline": "2026-11-12T00:06:43.012753+00:00",
+    "termination": "immediate close after two fills; partial/reject => cancel and flatten",
+    "legs": [
+      {
+        "root": "M2K",
+        "symbol": "M2KZ26",
+        "side": "BUY",
+        "quantity": 2,
+        "multiplier": 5,
+        "tick": 0.1,
+        "anchor_mid": "2849.30"
+      },
+      {
+        "root": "MYM",
+        "symbol": "MYMZ26",
+        "side": "SELL",
+        "quantity": 1,
+        "multiplier": 0.5,
+        "tick": 1,
+        "anchor_mid": "52561.5"
+      }
+    ],
+    "beta": 0.9079504278099736,
+    "allocation": {
+      "qty_a": 2,
+      "qty_b": 1,
+      "effective_beta": 0.9223520741208675,
+      "hedge_error": 0.015861709923559897,
+      "gross_notional_krw": 73218410.85000001
+    },
+    "hedge_basis": {
+      "primary_symbol": "M2KZ26",
+      "hedge_symbol": "MYMZ26"
+    },
+    "usdkrw": 1336.7,
+    "fx_at": "2026-11-12T00:04:47.285235+00:00",
+    "margin_requirement_usd": "4190",
+    "public_tariff_round_trip_usd": "12",
+    "max_order_envelope_loss_usd": "42.0",
+    "max_requests": 12,
+    "price_protection_ticks": 10,
+    "strategy_status": "NOT_AUTHORIZED",
+    "risk_note": "Limit prices bound fills, not gap losses on unfilled positions. Unknown state stops new entry."
+  },
+  "state": "RECONCILED",
+  "orders": [
+    {
+      "symbol": "M2KZ26",
+      "side": "BUY",
+      "quantity": 2,
+      "limit_price": "2849.80",
+      "key": "entry-0",
+      "closing": false,
+      "state": "FILLED",
+      "filled": 2,
+      "remaining": 0,
+      "cancelled": 0,
+      "sent_at": "2026-11-12T00:04:58.302920+00:00",
+      "sent_kst": "20261112090458",
+      "average_price": "2849.50",
+      "server_received_at": "20261112090508",
+      "server_filled_at": "20261112090509"
+    },
+    {
+      "symbol": "MYMZ26",
+      "side": "SELL",
+      "quantity": 1,
+      "limit_price": "52564",
+      "key": "entry-1",
+      "closing": false,
+      "state": "REJECTED",
+      "filled": 0,
+      "remaining": 0,
+      "cancelled": 0,
+      "sent_at": "2026-11-12T00:05:19.942644+00:00",
+      "sent_kst": "20261112090519",
+      "reject_reason": "LOCAL_PRECHECK_KILL_OR_ENTRY_TTL"
+    },
+    {
+      "symbol": "M2KZ26",
+      "side": "SELL",
+      "quantity": 2,
+      "limit_price": "2849.30",
+      "key": "close-0-0",
+      "closing": true,
+      "state": "FILLED",
+      "filled": 2,
+      "remaining": 0,
+      "cancelled": 0,
+      "sent_at": "2026-11-12T00:05:30.198410+00:00",
+      "sent_kst": "20261112090530",
+      "average_price": "2849.40",
+      "server_received_at": "20261112090538",
+      "server_filled_at": "20261112090539"
+    }
+  ],
+  "transitions": [
+    {
+      "at": "2026-11-12T00:04:56.131118+00:00",
+      "state": "CREATED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "purpose": "DEMO_API_SMOKE"
+    },
+    {
+      "at": "2026-11-12T00:04:56.134582+00:00",
+      "state": "PRECHECK_PASSED",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:04:58.302920+00:00",
+      "state": "SUBMITTING",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-0",
+      "closing": false
+    },
+    {
+      "at": "2026-11-12T00:05:07.494407+00:00",
+      "state": "SUBMITTING",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-0",
+      "final_limit_price": "2849.80"
+    },
+    {
+      "at": "2026-11-12T00:05:08.656406+00:00",
+      "state": "SUBMITTED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-0"
+    },
+    {
+      "at": "2026-11-12T00:05:08.659406+00:00",
+      "state": "ACKNOWLEDGED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-0"
+    },
+    {
+      "at": "2026-11-12T00:05:13.333038+00:00",
+      "state": "FILLED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-0",
+      "filled": 2
+    },
+    {
+      "at": "2026-11-12T00:05:17.761600+00:00",
+      "state": "HEDGE_PENDING",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:05:19.942644+00:00",
+      "state": "SUBMITTING",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-1",
+      "closing": false
+    },
+    {
+      "at": "2026-11-12T00:05:19.946119+00:00",
+      "state": "REJECTED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "entry-1",
+      "reason": "LOCAL_PRECHECK_KILL_OR_ENTRY_TTL"
+    },
+    {
+      "at": "2026-11-12T00:05:24.538828+00:00",
+      "state": "PARTIAL_HEDGE",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:05:24.540873+00:00",
+      "state": "EXIT_REQUESTED",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:05:30.195078+00:00",
+      "state": "CLOSING",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:05:30.198410+00:00",
+      "state": "SUBMITTING",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "close-0-0",
+      "closing": true
+    },
+    {
+      "at": "2026-11-12T00:05:37.043908+00:00",
+      "state": "SUBMITTING",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "close-0-0",
+      "final_limit_price": "2849.30"
+    },
+    {
+      "at": "2026-11-12T00:05:38.179438+00:00",
+      "state": "SUBMITTED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "close-0-0"
+    },
+    {
+      "at": "2026-11-12T00:05:38.183316+00:00",
+      "state": "ACKNOWLEDGED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "close-0-0"
+    },
+    {
+      "at": "2026-11-12T00:05:42.850750+00:00",
+      "state": "FILLED",
+      "execution_id": "smoke-20261112T000438-fa548b",
+      "key": "close-0-0",
+      "filled": 2
+    },
+    {
+      "at": "2026-11-12T00:05:51.924152+00:00",
+      "state": "CLOSED",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    },
+    {
+      "at": "2026-11-12T00:05:51.926291+00:00",
+      "state": "RECONCILED",
+      "execution_id": "smoke-20261112T000438-fa548b"
+    }
+  ],
+  "max_requests": 12,
+  "request_count": 3,
+  "demo_api_e2e_success": false,
+  "strategy_e2e_success": false,
+  "reconciliation": {
+    "positions": 0,
+    "pending": 0,
+    "fill_quantity_balanced": true,
+    "scope": "NH_DEMO",
+    "pnl_verified": true,
+    "gross_usd": "-1.00",
+    "fees_usd": "8.000",
+    "net_usd": "-9.000"
+  },
+  "execution_e2e_complete": false
+}

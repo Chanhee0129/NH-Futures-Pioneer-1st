@@ -1,0 +1,5 @@
+variant,strategy,cost_filter,trades,win_rate,net_pnl_usd,gross_pnl_usd,fees_usd,max_drawdown_usd,expectancy_usd,avg_hold_s,forced_flatten_trades,forced_flatten_pnl_usd,llm_decisions
+MR_quant_only,MR,True,5,0.2,-52.5,7.5,60.0,-57.0,-10.5,972.0,0,0,
+MR_quant_llm_veto,MR,True,0,,0,0,0,0,,,0,0,{"REJECT": 5}
+MR_no_cost_filter,MR,False,22,0.09090909090909091,-358.0,-78.0,280.0,-358.0,-16.27,613.6,0,0,
+MOM_relative,MOM,True,0,,0,0,0,0,,,0,0,

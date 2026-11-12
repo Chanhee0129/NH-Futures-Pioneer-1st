@@ -46,6 +46,7 @@ def main():
     p.add_argument('--entry-z', type=float, default=2.0); p.add_argument('--exit-z', type=float, default=0.5)
     p.add_argument('--stop-z', type=float, default=3.5); p.add_argument('--min-confidence', type=float, default=0.0)
     p.add_argument('--candidate-ttl', type=int, default=90, help='candidate validity in seconds; must cover Claude latency + account checks + two sequential legs')
+    p.add_argument('--daily-loss-limit', type=float, default=150.0, help='USD; new entries stop at -limit realised net for the run')
     p.add_argument('--min-days', type=int, default=7)
     p.add_argument('--reuse-discovery', help='existing discovery.json (<24h) instead of a new read-only discovery')
     p.add_argument('--reuse-clock', help='existing clock.json (<24h) instead of a new capture')
@@ -88,7 +89,7 @@ def main():
                            competition_mode=not a.no_competition_mode, entry_start=a.entry_start,
                            entry_cutoff=a.entry_cutoff, flatten_time=a.flatten_time, max_holding=a.max_holding,
                            entry_z=a.entry_z, exit_z=a.exit_z, stop_z=a.stop_z, min_confidence=a.min_confidence,
-                           candidate_ttl=a.candidate_ttl)
+                           candidate_ttl=a.candidate_ttl, daily_loss_limit=a.daily_loss_limit)
     if a.no_competition_mode and not a.qualification:
         raise SystemExit('QUALIFICATION_REQUIRED_WITHOUT_COMPETITION_MODE')
     result = asyncio.run(strategy_run.run(args))

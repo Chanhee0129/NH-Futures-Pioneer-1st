@@ -15,7 +15,7 @@ from .strategy_rehearsal import candidate_fixture
 from opportunity.decision_contract import build_decision_request, validate_decision_response
 
 
-def run(out, llm_env=None, verdict='FOLLOW_QUANT'):
+def run(out, llm_env=None, verdict='ALLOW'):
     out = Path(out); out.mkdir(parents=True, exist_ok=False)
     engine, candidate, now = candidate_fixture()
     clock = lambda: now+timedelta(seconds=1)
@@ -46,6 +46,6 @@ def run(out, llm_env=None, verdict='FOLLOW_QUANT'):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', required=True); p.add_argument('--llm-env', help='approved local .env with the Claude key; one real call')
-    p.add_argument('--verdict', default='FOLLOW_QUANT', choices=['FOLLOW_QUANT', 'WAIT', 'VETO'], help='fixture verdict when --llm-env is absent')
+    p.add_argument('--verdict', default='ALLOW', choices=['ALLOW', 'DEFER', 'VETO'], help='fixture verdict when --llm-env is absent')
     a = p.parse_args()
     print(json.dumps(run(a.out, a.llm_env, a.verdict), indent=2, ensure_ascii=False))

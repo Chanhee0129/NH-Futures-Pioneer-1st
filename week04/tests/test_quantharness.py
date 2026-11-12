@@ -59,9 +59,9 @@ def test_price_features_match_native_signal_and_hash():
 
 
 @pytest.mark.parametrize('verdict,risk,expected,policy', [
-    ('FOLLOW_QUANT', 'LOW', 'ENTER', 'follow_quant'),
-    ('FOLLOW_QUANT', 'HIGH', 'WAIT', 'follow_quant_but_high_risk'),
-    ('WAIT', 'LOW', 'WAIT', 'wait'),
+    ('ALLOW', 'LOW', 'ENTER', 'allow'),
+    ('ALLOW', 'HIGH', 'WAIT', 'allow_but_high_risk'),
+    ('DEFER', 'LOW', 'WAIT', 'defer'),
     ('VETO', 'LOW', 'REJECT', 'veto'),
 ])
 def test_verdict_mapping_is_deterministic(tmp_path, verdict, risk, expected, policy):
@@ -76,7 +76,7 @@ def test_verdict_mapping_is_deterministic(tmp_path, verdict, risk, expected, pol
 
 
 def test_low_confidence_follow_quant_waits(tmp_path):
-    engine, c, now, p, request = provider_fixture(tmp_path, FixtureTransport('FOLLOW_QUANT', 'LOW', .3), min_confidence=.6)
+    engine, c, now, p, request = provider_fixture(tmp_path, FixtureTransport('ALLOW', 'LOW', .3), min_confidence=.6)
     assert p.review(request)['decision'] == 'WAIT'
 
 
@@ -86,7 +86,7 @@ def test_model_call_receives_only_computed_numbers(tmp_path):
     p.review(request)
     stage, payload = t.calls[0]
     assert stage == 'quantharness_review'
-    assert set(payload) == {'as_of', 'candidate', 'features', 'prompt_version'}
+    assert set(payload) == {'as_of', 'strategy', 'convergence', 'costs_usd', 'position_and_risk', 'events', 'candidate', 'features', 'prompt_version'}
     assert 'snapshot' not in payload['candidate'] and 'frozen_spread' not in payload['candidate']
     assert payload['candidate']['legs'][0]['quantity'] == c['legs'][0]['quantity']
 
@@ -158,14 +158,14 @@ def test_actual_model_version_satisfies_execution_binding(tmp_path):
     live['llm_decision'] = {'decision_id': response['decision_id']}
     p.approval_contexts[c['candidate_id']]['original'] = deepcopy(live)
     assert verify_review(live, p, now+timedelta(seconds=2))
-    assert p.model_version == 'anthropic:claude-sonnet-5-5:quantharness-v1'
+    assert p.model_version == 'anthropic:claude-sonnet-5-5:quantharness-v2'
 
 
 def test_review_schema_is_strict_json_schema_compatible():
     from week04.llm_decision.decision_schema import strict_json_schema
     from week04.llm_decision.anthropic_provider import prepare_schema
     schema = prepare_schema(strict_json_schema(QuantHarnessReview))
-    assert schema['additionalProperties'] is False and 'verdict' in schema['required']
+    assert schema['additionalProperties'] is False and {'decision','market_regime','evidence_timestamp','review_valid_until'} <= set(schema['required'])
 
 
 # ----------------------------------------------------------------- generalization
@@ -207,7 +207,7 @@ def test_config_for_accepts_pair_and_window_overrides():
 def test_competition_plan_records_disabled_gates(tmp_path):
     engine, c, now = candidate_fixture(); c = deepcopy(c)
     c['data_kind'] = 'live_market'; c['source'] = SOURCE; c['llm_decision'] = {'decision_id': 'fx'}
-    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v1',
+    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v2',
                         approval_contexts={c['candidate_id']: {'original': deepcopy(c), 'response': {'decision': 'ENTER', 'decision_id': 'fx'}}})
     d = discovery_fixture(engine, at=now-timedelta(hours=1))
     costs = {'verified_at': now.isoformat(), 'micro_fee_per_side_usd': 2, 'standard_fee_per_side_usd': 8,
@@ -226,7 +226,7 @@ def test_competition_plan_records_disabled_gates(tmp_path):
 
 def test_strategy_gate_still_requires_review_without_oos(tmp_path):
     engine, c, now = candidate_fixture(); c = deepcopy(c)
-    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v1', approval_contexts={})
+    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v2', approval_contexts={})
     d = discovery_fixture(engine)
     client = SimpleNamespace(clock=lambda: now, authentication={'demo_scope_confirmed': True})
     risk = StrategyRisk(client, d, {}, tmp_path/'KILL', engine.config, c, p, None, None)
@@ -258,7 +258,7 @@ def test_candidate_ttl_is_configured_not_hardcoded():
     engine, c, now = candidate_fixture(); c = deepcopy(c)
     c['data_kind'] = 'live_market'; c['source'] = SOURCE; c['llm_decision'] = {'decision_id': 'fx'}
     c['expires_at'] = (now+timedelta(seconds=90)).isoformat()
-    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v1',
+    p = SimpleNamespace(synthetic=False, model_version='anthropic:claude-sonnet-5-5:quantharness-v2',
                         approval_contexts={c['candidate_id']: {'original': deepcopy(c), 'response': {'decision': 'ENTER', 'decision_id': 'fx'}}})
     with pytest.raises(ValueError, match='TTL_CHANGED'):
         verify_review(c, p, now+timedelta(seconds=1))

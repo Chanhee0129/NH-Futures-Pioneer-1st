@@ -1,0 +1,31 @@
+{
+  "status": "PRECHECK_PASSED",
+  "orders_sent": 0,
+  "run_id": "smoke-20261112T000358-79a25f",
+  "pair": [
+    "M2K",
+    "MYM"
+  ],
+  "legs": [
+    {
+      "symbol": "MYMZ26",
+      "side": "SELL",
+      "quantity": 1
+    },
+    {
+      "symbol": "M2KZ26",
+      "side": "BUY",
+      "quantity": 2
+    }
+  ],
+  "allocation": {
+    "qty_a": 2,
+    "qty_b": 1,
+    "effective_beta": 0.9222791562839996,
+    "hedge_error": 0.015781399551281317,
+    "gross_notional_krw": 73213064.05
+  },
+  "margin_usd": "4190",
+  "fee_estimate_usd": "12",
+  "max_order_envelope_loss_usd": "42.0"
+}
