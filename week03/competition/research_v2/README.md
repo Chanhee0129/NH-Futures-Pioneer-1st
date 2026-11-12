@@ -166,7 +166,27 @@ OFI는 같은 구간의 가격 변화와 강하게 같이 움직이지만(알려
 - 스프레드는 과거 호가가 없어 고정 가정(MGC 3틱, MCL 2틱)이다.
 - 리플레이는 전부 오프라인이며 실시간 Paper는 돌리지 않았다(추가 로그인 금지).
 
-## 8. 재현
+## 8. Polymarket 확률 기록 (2026-11-12 17:05 KST 시작)
+
+`clob.polymarket.com`(가격 이력)과 `data-api.polymarket.com`은 이 네트워크에서 HTTP 451(지역 차단, Cloudflare 1026)이라 선행성 검정용 이력을 받을 수 없다.
+우회하지 않고, 정상 응답하는 `gamma-api.polymarket.com`에서 현재 확률을 1분마다 직접 기록한다(`research/gamma_collector.py`).
+
+- 대상: `polymarket.match_topics`로 고른 13개 시장(금: 연준 12월 금리·추가 인상, 이란·대만 지정학 / 원유: 이란 봉쇄·호르무즈·휴전·원유 신고가). 6시간마다 재선정하며 추가만 하고 빼지 않는다.
+- 기록: 매 분 정각 + 2초에 요청 1회. 요청·수신 시각, 결과 확률, 최우선 매수·매도 호가, 최근 체결가, 스프레드, 24시간 거래량, 유동성, Gamma `updatedAt`. 실패는 오류 줄로만 남기고 값을 채우지 않는다.
+- 시각 기준: 나중 검정은 Gamma의 `updatedAt`이 아니라 **우리 쪽 수신 시각**을 쓴다. 그때 실제로 알 수 있었던 값만 쓰기 위해서다. Gamma 자체 갱신 주기는 약 1~2분으로 보인다.
+- 저장 위치: `D:\PycharmProjects\nh-polymarket-gamma\` (작업 트리 밖, 정리돼도 남음). NH 접속·계좌·주문 경로 없음. DEMO 러너와 무관.
+- 한계: 오늘부터 쌓이므로 내일 대회 시점에는 하루 남짓뿐이라 선행성 검정은 불가능하다. 15~18시 KST는 미국 새벽이라 확률이 분 단위로 거의 안 움직일 수 있다.
+
+```powershell
+& $py -X utf8 -m week03.competition.research.gamma_collector status     # 심박·조회 수·오류
+& $py -X utf8 -m week03.competition.research.gamma_collector stop       # STOP 파일 생성 → 다음 분에 종료
+& $py -X utf8 -m week03.competition.research.gamma_collector run        # 다시 시작 (폴더당 1개만 실행됨)
+& $py -X utf8 -m week03.competition.research.gamma_collector analyze --history <NH 분봉> --discovery <discovery.json>
+```
+
+`analyze`는 시장별 기록 수·변화 빈도·변화 크기를 내고, 기록 기간과 겹치는 NH 분봉을 주면 `polymarket.lead_lag`(Bonferroni 보정, 미래값 미사용)를 돌린다.
+
+## 9. 재현
 
 ```powershell
 $py  = '<원 작업 트리>/week04/.venv/Scripts/python.exe'      # 읽기 전용으로 사용, 패키지 설치 없음
