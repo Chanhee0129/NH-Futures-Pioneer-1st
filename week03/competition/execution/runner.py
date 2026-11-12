@@ -234,16 +234,17 @@ def _loop(args, config, client, demo, broker, machine, insts, cells, edge_mode, 
     except Exception as exc:
         transport, llm_error = None, type(exc).__name__ + ':' + str(exc)[:80]
     reviewer = review.Reviewer(config, transport, clock=clock)
-    events = EventFeed(config, directory, lambda: {r: [{'start': b['start'].isoformat(), 'close': b['close']} for b in bars[r][-1500:]]
+    events = EventFeed(config, directory / 'event_research', lambda: {r: [{'start': b['start'].isoformat(), 'close': b['close']} for b in bars[r][-1500:]]
                                                    for r in bars}, enabled=not getattr(args, 'no_events', False))
     summary.update(llm={'mode': config['llm']['mode'], 'model': reviewer.model_version, 'unavailable': llm_error},
                    valuation_start=None, window={k: v.isoformat() for k, v in w.items()})
     state = {'next_bars': 0.0, 'next_account': 0.0, 'next_health': 0.0, 'next_context': 0.0, 'quote_fail_since': None,
              'signals': 0, 'actionable': 0, 'blocked': {}, 'llm_rows': 0, 'bar_errors': 0, 'loops': 0, 'last_quote': None}
 
-    def block(reason, **fields):
-        state['blocked'][reason] = state['blocked'].get(reason, 0) + 1
-        append_jsonl(directory / 'risk.jsonl', {'at': clock().isoformat(), 'blocked': reason, **fields})
+    def block(code, /, **fields):
+        # positional-only: callers pass detail fields such as reason=... as keywords
+        state['blocked'][code] = state['blocked'].get(code, 0) + 1
+        append_jsonl(directory / 'risk.jsonl', {'at': clock().isoformat(), 'blocked': code, **fields})
 
     def poll_bars(now):
         fresh = []
