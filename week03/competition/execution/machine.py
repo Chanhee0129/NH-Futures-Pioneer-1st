@@ -18,10 +18,9 @@ from datetime import datetime
 from decimal import Decimal
 import time
 
-from week03.run import atomic_json
 from week03.archive.src.execution.nh_demo import Rejected, UnknownOrder
 
-from ..common import KST, append_jsonl, sha
+from ..common import KST, append_jsonl, durable_json as atomic_json, sha
 from ..strategy.hypotheses import LONG, exit_levels, trail
 
 FINAL = ('FILLED', 'CANCELLED', 'REJECTED')

@@ -1,0 +1,147 @@
+{
+  "day": "2026-11-09",
+  "engine": [
+    "H1"
+  ],
+  "roots": [
+    "MGC",
+    "MCL"
+  ],
+  "status": "COMPLETED",
+  "reason": null,
+  "signals": 19,
+  "actionable_signals": 13,
+  "blocked": {
+    "SIGNAL_WHILE_MANAGE": 6,
+    "COOLDOWN": 4,
+    "MAX_TRADES_PER_DAY": 3
+  },
+  "filled_trades": 6,
+  "realized_net_usd_replay_not_evidence": 66.0,
+  "invariants": {
+    "unique_order_keys": true,
+    "max_one_contract_per_order": true,
+    "never_more_than_one_contract_held": true,
+    "entries_inside_15_00_to_17_50": true,
+    "every_trade_closed_by_17_56": true,
+    "flat_at_end": true,
+    "no_entry_after_loss_limit": true,
+    "daily_trade_cap": true,
+    "every_filled_entry_has_a_filled_exit": true
+  },
+  "all_invariants_hold": true,
+  "signal_parity": {
+    "loop_signals": 19,
+    "offline_generator_signals": 21,
+    "common": 17,
+    "only_in_loop": [
+      [
+        "MCL",
+        "2026-11-09 16:41",
+        "H1",
+        "SHORT"
+      ],
+      [
+        "MGC",
+        "2026-11-09 16:13",
+        "H1",
+        "SHORT"
+      ]
+    ],
+    "only_offline": [
+      [
+        "MCL",
+        "2026-11-09 16:45",
+        "H1",
+        "SHORT"
+      ],
+      [
+        "MGC",
+        "2026-11-09 16:12",
+        "H1",
+        "SHORT"
+      ],
+      [
+        "MGC",
+        "2026-11-09 16:37",
+        "H1",
+        "SHORT"
+      ],
+      [
+        "MGC",
+        "2026-11-09 16:56",
+        "H1",
+        "SHORT"
+      ]
+    ]
+  },
+  "trades": [
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 88.89,
+      "exit_price": 89.05,
+      "exit_reason": "STOP",
+      "net_usd": -20.0,
+      "opened_at": "2026-11-09T06:02:03+00:00",
+      "closed_at": "2026-11-09T06:04:00+00:00"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 88.68,
+      "exit_price": 88.46,
+      "exit_reason": "TARGET",
+      "net_usd": 18.0,
+      "opened_at": "2026-11-09T06:20:03+00:00",
+      "closed_at": "2026-11-09T06:40:00+00:00"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 88.37,
+      "exit_price": 88.37,
+      "exit_reason": "TRAILING_STOP",
+      "net_usd": -4.0,
+      "opened_at": "2026-11-09T06:47:03+00:00",
+      "closed_at": "2026-11-09T06:50:54+00:00"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 4114.1,
+      "exit_price": 4108.1,
+      "exit_reason": "TARGET",
+      "net_usd": 56.0,
+      "opened_at": "2026-11-09T07:05:03+00:00",
+      "closed_at": "2026-11-09T07:24:26+00:00"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 88.53,
+      "exit_price": 88.32,
+      "exit_reason": "TARGET",
+      "net_usd": 17.0,
+      "opened_at": "2026-11-09T07:30:05+00:00",
+      "closed_at": "2026-11-09T07:39:00+00:00"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 4098.3,
+      "exit_price": 4098.0,
+      "exit_reason": "TRAILING_STOP",
+      "net_usd": -1.0,
+      "opened_at": "2026-11-09T07:50:03+00:00",
+      "closed_at": "2026-11-09T08:00:50+00:00"
+    }
+  ],
+  "EXECUTION_TEST_PASS": true
+}

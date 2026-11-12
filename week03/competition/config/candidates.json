@@ -1,0 +1,34 @@
+{
+  "note": "Research candidates only. None of these is read by the live runner; default.json and the running DEMO rules are unchanged.",
+  "core": {
+    "long": "ema9 > ema21 and ema9_5m > ema21_5m",
+    "short": "ema9 < ema21 and ema9_5m < ema21_5m"
+  },
+  "aux": {
+    "long": ["ret5 > 0", "ret15 > 0", "macd_hist > 0", "close > vwap", "rsi >= 50 and rsi <= rsi_max", "vol_q >= vol_min",
+             "ema_gap_atr >= gap_min", "rv15 >= rv60 * vol_ratio"],
+    "short": ["ret5 < 0", "ret15 < 0", "macd_hist < 0", "close < vwap", "rsi <= 50 and rsi >= 100 - rsi_max", "vol_q >= vol_min",
+              "ema_gap_atr <= -gap_min", "rv15 >= rv60 * vol_ratio"],
+    "params": {"rsi_max": 72, "vol_min": 0.5, "gap_min": 0.3, "vol_ratio": 0.9}
+  },
+  "H1S": {
+    "description": "mandatory trend core + auxiliary score; fires when (core and score >= min_score) first becomes true",
+    "params": {"min_score": 6},
+    "grid": {"min_score": [5, 6, 7]}
+  },
+  "H1C": {
+    "description": "re-entries while the trend core holds: pullback to the EMA9 zone that resumes, or a new 15-bar extreme close on volume",
+    "params": {"pullback_atr": 0.25, "pullback_window": 6, "expansion_vol": 0.7, "min_gap_bars": 5, "min_trend_bars": 3, "triggers": 3},
+    "grid": {"pullback_atr": [0.25, 0.5], "expansion_vol": [0.6, 0.8], "triggers": [1, 2, 3]}
+  },
+  "H1SC": {
+    "description": "H1C triggers that additionally need the auxiliary score",
+    "params": {"min_score": 5, "pullback_atr": 0.25, "pullback_window": 6, "expansion_vol": 0.7, "min_gap_bars": 5, "min_trend_bars": 3, "triggers": 3},
+    "grid": {"min_score": [4, 5, 6], "pullback_atr": [0.25, 0.5]}
+  },
+  "H2R": {
+    "description": "breakout with re-confirmation, research only: break must agree with the 5-minute trend and VWAP side, must not be over-extended, the retest must hold above the level and the confirmation bar must close beyond the breakout close on volume",
+    "params": {"brk_vol": 0.7, "max_extension_atr": 1.0, "hold_atr": 0.25, "confirm_vol": 0.5, "min_wait_bars": 2, "max_wait_bars": 12},
+    "grid": {"max_extension_atr": [1.0, 1.5], "hold_atr": [0.25, 0.5], "confirm_vol": [0.5, 0.7]}
+  }
+}

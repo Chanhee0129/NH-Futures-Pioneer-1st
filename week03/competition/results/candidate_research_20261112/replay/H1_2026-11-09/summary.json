@@ -1,0 +1,191 @@
+{
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "edge_status": "REPLAY",
+  "live_params": null,
+  "started": {
+    "kst": "2026-11-09",
+    "utc": "2026-11-09"
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "model": "none:saed-review-v1",
+    "unavailable": "LLM_ENV_NOT_GIVEN"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-09T06:00:00+00:00",
+      "kst": "2026-11-09T15:00:00+09:00"
+    },
+    "basis": "NH DEMO deposit inquiry (direct)"
+  },
+  "window": {
+    "start": "2026-11-09T15:00:00+09:00",
+    "entry_cutoff": "2026-11-09T17:50:00+09:00",
+    "flatten": "2026-11-09T17:55:00+09:00",
+    "end": "2026-11-09T18:00:00+09:00"
+  },
+  "account_after": {
+    "scope": "PAPER",
+    "positions": {},
+    "pending": 0,
+    "flat": true,
+    "at": {
+      "utc": "2026-11-09T09:00:02+00:00",
+      "kst": "2026-11-09T18:00:02+09:00"
+    },
+    "valuation": {},
+    "note": "real DEMO account read; paper fills never touch it"
+  },
+  "status": "COMPLETED",
+  "signals": 19,
+  "actionable_signals": 13,
+  "blocked": {
+    "SIGNAL_WHILE_MANAGE": 6,
+    "COOLDOWN": 4,
+    "MAX_TRADES_PER_DAY": 3
+  },
+  "llm_usage": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null
+  },
+  "llm_rows": 0,
+  "event_feed": {
+    "status": "NOT_RUN"
+  },
+  "bar_errors": 0,
+  "state": "READY",
+  "finished": {
+    "utc": "2026-11-12T07:07:18+00:00",
+    "kst": "2026-11-12T16:07:18+09:00"
+  },
+  "nh_order_requests": 0,
+  "nh_order_acks": 0,
+  "simulated_orders": 12,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 88.89,
+      "exit_price": 89.05,
+      "exit_reason": "STOP",
+      "gross_usd": -16.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -20.0,
+      "opened_at": "2026-11-09T06:02:03+00:00",
+      "closed_at": "2026-11-09T06:04:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T2",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 88.68,
+      "exit_price": 88.46,
+      "exit_reason": "TARGET",
+      "gross_usd": 22.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 18.0,
+      "opened_at": "2026-11-09T06:20:03+00:00",
+      "closed_at": "2026-11-09T06:40:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T3",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 88.37,
+      "exit_price": 88.37,
+      "exit_reason": "TRAILING_STOP",
+      "gross_usd": 0.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -4.0,
+      "opened_at": "2026-11-09T06:47:03+00:00",
+      "closed_at": "2026-11-09T06:50:54+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T4",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 4114.1,
+      "exit_price": 4108.1,
+      "exit_reason": "TARGET",
+      "gross_usd": 60.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 56.0,
+      "opened_at": "2026-11-09T07:05:03+00:00",
+      "closed_at": "2026-11-09T07:24:26+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T5",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 88.53,
+      "exit_price": 88.32,
+      "exit_reason": "TARGET",
+      "gross_usd": 21.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 17.0,
+      "opened_at": "2026-11-09T07:30:05+00:00",
+      "closed_at": "2026-11-09T07:39:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T6",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 4098.3,
+      "exit_price": 4098.0,
+      "exit_reason": "TRAILING_STOP",
+      "gross_usd": 3.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -1.0,
+      "opened_at": "2026-11-09T07:50:03+00:00",
+      "closed_at": "2026-11-09T08:00:50+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 6,
+  "realized_net_usd": 66.0,
+  "open_trade": false,
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-09T09:00:02+00:00",
+      "kst": "2026-11-09T18:00:02+09:00"
+    }
+  }
+}

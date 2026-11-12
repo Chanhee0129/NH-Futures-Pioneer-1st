@@ -17,11 +17,10 @@ import time
 import traceback
 import uuid
 
-from week03.run import atomic_json
 from week04.overseas.api import ReadClient
 from week04.overseas.demo_run import STATE_ROOT, locks_and_prior_state
 
-from ..common import KST, RESULTS, RUNTIME, UTC, append_jsonl, demo_only, kst, load_config, phase, sha, stamp, window
+from ..common import KST, RESULTS, RUNTIME, UTC, append_jsonl, demo_only, durable_json as atomic_json, kst, load_config, phase, sha, stamp, window
 from ..market import bars as bars_mod
 from ..market.contracts import instruments as resolve
 from ..market.features import FeatureBuilder, public

@@ -231,3 +231,22 @@ def test_cli_exposes_every_documented_command():
     assert args.demo_orders is False and args.edge_mode == 'VERIFIED_ONLY'       # defaults never send orders
     with pytest.raises(SystemExit):
         cli.parser().parse_args(['demo', '--real'])
+
+
+def test_state_write_retries_a_transient_windows_sharing_violation(tmp_path, monkeypatch):
+    """os.replace can fail for a moment while another process holds the file; that must not end a run."""
+    import week03.run as legacy
+    from week03.competition import common
+    real, calls = legacy.atomic_json, {'n': 0}
+
+    def flaky(path, data):
+        calls['n'] += 1
+        if calls['n'] <= 3:
+            raise PermissionError(5, 'access denied')
+        return real(path, data)
+    monkeypatch.setattr(legacy, 'atomic_json', flaky)
+    common.durable_json(tmp_path / 'state.json', {'a': 1}, delay=0)
+    assert calls['n'] == 4 and json.loads((tmp_path / 'state.json').read_text()) == {'a': 1}
+    monkeypatch.setattr(legacy, 'atomic_json', lambda path, data: (_ for _ in ()).throw(PermissionError(5, 'locked')))
+    with pytest.raises(PermissionError):
+        common.durable_json(tmp_path / 'state.json', {'a': 2}, attempts=3, delay=0)      # a persistent failure is not hidden

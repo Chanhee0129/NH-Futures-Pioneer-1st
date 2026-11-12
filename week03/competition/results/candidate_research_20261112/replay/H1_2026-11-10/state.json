@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "run_id": "replay",
+  "scope": "PAPER",
+  "state": "READY",
+  "trade": null,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "signal_id": "MCL-20261110T1528-H1-413",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "plan": {
+        "risk_ticks": 14,
+        "risk_usd": 22.0,
+        "reward_usd": 21.0,
+        "cost_usd": 8.0,
+        "target_ticks": 21,
+        "reward_to_cost": 2.625,
+        "stop_basis": "ATR"
+      },
+      "intended_quantity": 1,
+      "orders": [
+        {
+          "symbol": "MCLF27",
+          "side": "SELL",
+          "quantity": 1,
+          "limit_price": "84.35",
+          "anchor_price": "84.38",
+          "key": "replay-T1-entry",
+          "trade_id": "replay-T1",
+          "closing": false,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T06:28:03+00:00",
+          "sent_kst": "20261110152803",
+          "order_id": "P1",
+          "average_price": "84.36",
+          "server_received_at": "062803",
+          "server_filled_at": "062803",
+          "fill_ids": [
+            "P1"
+          ]
+        },
+        {
+          "symbol": "MCLF27",
+          "side": "BUY",
+          "quantity": 1,
+          "limit_price": "84.33",
+          "anchor_price": "84.36",
+          "key": "replay-T1-close-1",
+          "trade_id": "replay-T1",
+          "closing": true,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T06:37:23+00:00",
+          "sent_kst": "20261110153723",
+          "order_id": "P2",
+          "average_price": "84.32",
+          "server_received_at": "063723",
+          "server_filled_at": "063723",
+          "fill_ids": [
+            "P2"
+          ]
+        }
+      ],
+      "exit": {
+        "trail_after_r": 1.0,
+        "trail_atr": 2.0,
+        "max_holding_seconds": 2400
+      },
+      "opened_at": "2026-11-10T06:28:03+00:00",
+      "signal_bar_end": "2026-11-10 15:28:00+09:00",
+      "quantity": 1,
+      "entry_price": 84.36,
+      "entry_filled_at": "2026-11-10T06:28:03+00:00",
+      "levels": {
+        "stop": 84.32,
+        "target": 84.15,
+        "initial_stop": 84.5,
+        "trailing": true
+      },
+      "partial_entry": false,
+      "best_price": 84.16,
+      "worst_price": 84.41,
+      "trailed_bar": "2026-11-10T15:37:00+09:00",
+      "exit_reason": "TRAILING_STOP",
+      "state": "BROKER_RECONCILED_FLAT",
+      "closed_at": "2026-11-10T06:37:23+00:00",
+      "gross_usd": 4.0,
+      "fee_estimate_usd": 4.0,
+      "net_usd": 0.0,
+      "exit_price": 84.32,
+      "fee_basis": "public NH E-micro tariff x filled contracts (estimate; deposit fee delta recorded separately)",
+      "deposit_after": {
+        "cur_cd": "USD",
+        "ref_exrt": "0",
+        "simulated": true
+      }
+    },
+    {
+      "trade_id": "replay-T2",
+      "purpose": "STRATEGY",
+      "signal_id": "MCL-20261110T1545-H1-414",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "plan": {
+        "risk_ticks": 17,
+        "risk_usd": 25.0,
+        "reward_usd": 25.5,
+        "cost_usd": 8.0,
+        "target_ticks": 26,
+        "reward_to_cost": 3.1875,
+        "stop_basis": "ATR"
+      },
+      "intended_quantity": 1,
+      "orders": [
+        {
+          "symbol": "MCLF27",
+          "side": "SELL",
+          "quantity": 1,
+          "limit_price": "84.04",
+          "anchor_price": "84.07",
+          "key": "replay-T2-entry",
+          "trade_id": "replay-T2",
+          "closing": false,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T06:45:05+00:00",
+          "sent_kst": "20261110154505",
+          "order_id": "P3",
+          "average_price": "84.05",
+          "server_received_at": "064505",
+          "server_filled_at": "064505",
+          "fill_ids": [
+            "P3"
+          ]
+        },
+        {
+          "symbol": "MCLF27",
+          "side": "BUY",
+          "quantity": 1,
+          "limit_price": "84.25",
+          "anchor_price": "84.05",
+          "key": "replay-T2-close-1",
+          "trade_id": "replay-T2",
+          "closing": true,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T06:56:00+00:00",
+          "sent_kst": "20261110155600",
+          "order_id": "P4",
+          "average_price": "84.24",
+          "server_received_at": "065600",
+          "server_filled_at": "065600",
+          "fill_ids": [
+            "P4"
+          ]
+        }
+      ],
+      "exit": {
+        "trail_after_r": 1.0,
+        "trail_atr": 2.0,
+        "max_holding_seconds": 2400
+      },
+      "opened_at": "2026-11-10T06:45:05+00:00",
+      "signal_bar_end": "2026-11-10 15:45:00+09:00",
+      "quantity": 1,
+      "entry_price": 84.05,
+      "entry_filled_at": "2026-11-10T06:45:05+00:00",
+      "levels": {
+        "stop": 84.22,
+        "target": 83.79,
+        "initial_stop": 84.22
+      },
+      "partial_entry": false,
+      "best_price": 84.0,
+      "worst_price": 84.24,
+      "trailed_bar": "2026-11-10T15:55:00+09:00",
+      "exit_reason": "STOP",
+      "state": "BROKER_RECONCILED_FLAT",
+      "closed_at": "2026-11-10T06:56:00+00:00",
+      "gross_usd": -19.0,
+      "fee_estimate_usd": 4.0,
+      "net_usd": -23.0,
+      "exit_price": 84.24,
+      "fee_basis": "public NH E-micro tariff x filled contracts (estimate; deposit fee delta recorded separately)",
+      "deposit_after": {
+        "cur_cd": "USD",
+        "ref_exrt": "0",
+        "simulated": true
+      }
+    },
+    {
+      "trade_id": "replay-T3",
+      "purpose": "STRATEGY",
+      "signal_id": "MGC-20261110T1635-H1-370",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "plan": {
+        "risk_ticks": 36,
+        "risk_usd": 45.0,
+        "reward_usd": 54.0,
+        "cost_usd": 9.0,
+        "target_ticks": 54,
+        "reward_to_cost": 6.0,
+        "stop_basis": "STRUCTURE"
+      },
+      "intended_quantity": 1,
+      "orders": [
+        {
+          "symbol": "MGCZ26",
+          "side": "SELL",
+          "quantity": 1,
+          "limit_price": "4123.0",
+          "anchor_price": "4123.2",
+          "key": "replay-T3-entry",
+          "trade_id": "replay-T3",
+          "closing": false,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T07:35:03+00:00",
+          "sent_kst": "20261110163503",
+          "order_id": "P5",
+          "average_price": "4123.1",
+          "server_received_at": "073503",
+          "server_filled_at": "073503",
+          "fill_ids": [
+            "P5"
+          ]
+        },
+        {
+          "symbol": "MGCZ26",
+          "side": "BUY",
+          "quantity": 1,
+          "limit_price": "4126.8",
+          "anchor_price": "4123.1",
+          "key": "replay-T3-close-1",
+          "trade_id": "replay-T3",
+          "closing": true,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T07:42:00+00:00",
+          "sent_kst": "20261110164200",
+          "order_id": "P6",
+          "average_price": "4126.7",
+          "server_received_at": "074200",
+          "server_filled_at": "074200",
+          "fill_ids": [
+            "P6"
+          ]
+        }
+      ],
+      "exit": {
+        "trail_after_r": 1.0,
+        "trail_atr": 2.0,
+        "max_holding_seconds": 2400
+      },
+      "opened_at": "2026-11-10T07:35:03+00:00",
+      "signal_bar_end": "2026-11-10 16:35:00+09:00",
+      "quantity": 1,
+      "entry_price": 4123.1,
+      "entry_filled_at": "2026-11-10T07:35:03+00:00",
+      "levels": {
+        "stop": 4126.7,
+        "target": 4117.7,
+        "initial_stop": 4126.7
+      },
+      "partial_entry": false,
+      "best_price": 4122.8,
+      "worst_price": 4126.7,
+      "trailed_bar": "2026-11-10T16:41:00+09:00",
+      "exit_reason": "STOP",
+      "state": "BROKER_RECONCILED_FLAT",
+      "closed_at": "2026-11-10T07:42:00+00:00",
+      "gross_usd": -36.0,
+      "fee_estimate_usd": 4.0,
+      "net_usd": -40.0,
+      "exit_price": 4126.7,
+      "fee_basis": "public NH E-micro tariff x filled contracts (estimate; deposit fee delta recorded separately)",
+      "deposit_after": {
+        "cur_cd": "USD",
+        "ref_exrt": "0",
+        "simulated": true
+      }
+    },
+    {
+      "trade_id": "replay-T4",
+      "purpose": "STRATEGY",
+      "signal_id": "MGC-20261110T1648-H1-371",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "plan": {
+        "risk_ticks": 27,
+        "risk_usd": 36.0,
+        "reward_usd": 40.5,
+        "cost_usd": 9.0,
+        "target_ticks": 40,
+        "reward_to_cost": 4.5,
+        "stop_basis": "STRUCTURE"
+      },
+      "intended_quantity": 1,
+      "orders": [
+        {
+          "symbol": "MGCZ26",
+          "side": "SELL",
+          "quantity": 1,
+          "limit_price": "4122.6",
+          "anchor_price": "4122.6",
+          "key": "replay-T4-entry",
+          "trade_id": "replay-T4",
+          "closing": false,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T07:48:03+00:00",
+          "sent_kst": "20261110164803",
+          "order_id": "P7",
+          "average_price": "4122.7",
+          "server_received_at": "074803",
+          "server_filled_at": "074803",
+          "fill_ids": [
+            "P7"
+          ]
+        },
+        {
+          "symbol": "MGCZ26",
+          "side": "BUY",
+          "quantity": 1,
+          "limit_price": "4125.5",
+          "anchor_price": "4122.7",
+          "key": "replay-T4-close-1",
+          "trade_id": "replay-T4",
+          "closing": true,
+          "state": "FILLED",
+          "filled": 1,
+          "remaining": 0,
+          "cancelled": 0,
+          "sent_at": "2026-11-10T08:04:56+00:00",
+          "sent_kst": "20261110170456",
+          "order_id": "P8",
+          "average_price": "4125.4",
+          "server_received_at": "080456",
+          "server_filled_at": "080456",
+          "fill_ids": [
+            "P8"
+          ]
+        }
+      ],
+      "exit": {
+        "trail_after_r": 1.0,
+        "trail_atr": 2.0,
+        "max_holding_seconds": 2400
+      },
+      "opened_at": "2026-11-10T07:48:03+00:00",
+      "signal_bar_end": "2026-11-10 16:48:00+09:00",
+      "quantity": 1,
+      "entry_price": 4122.7,
+      "entry_filled_at": "2026-11-10T07:48:03+00:00",
+      "levels": {
+        "stop": 4125.4,
+        "target": 4118.7,
+        "initial_stop": 4125.4
+      },
+      "partial_entry": false,
+      "best_price": 4120.9,
+      "worst_price": 4125.4,
+      "trailed_bar": "2026-11-10T17:04:00+09:00",
+      "exit_reason": "STOP",
+      "state": "BROKER_RECONCILED_FLAT",
+      "closed_at": "2026-11-10T08:04:56+00:00",
+      "gross_usd": -27.0,
+      "fee_estimate_usd": 4.0,
+      "net_usd": -31.0,
+      "exit_price": 4125.4,
+      "fee_basis": "public NH E-micro tariff x filled contracts (estimate; deposit fee delta recorded separately)",
+      "deposit_after": {
+        "cur_cd": "USD",
+        "ref_exrt": "0",
+        "simulated": true
+      }
+    }
+  ],
+  "realized_net_usd": -94.0,
+  "consecutive_losses": 3,
+  "last_exit_at": "2026-11-10T08:04:56+00:00",
+  "request_count": 8,
+  "baseline_order_ids": [],
+  "deposit_at_start": {
+    "cur_cd": "USD",
+    "ref_exrt": "0",
+    "simulated": true
+  },
+  "last_deposit": {
+    "cur_cd": "USD",
+    "ref_exrt": "0",
+    "simulated": true
+  },
+  "checksum": "9f8cac1930b0cd7315c4d1e633fad015f541c93240c6e68715e9452176602a96"
+}

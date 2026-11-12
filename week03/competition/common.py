@@ -85,6 +85,25 @@ def phase(config, at):
     return 'CLOSED'
 
 
+def durable_json(path, data, *, attempts=40, delay=0.05):
+    """Atomic JSON write that survives a transient Windows sharing violation.
+
+    os.replace raises PermissionError while another process (antivirus, search indexer, an
+    editor) briefly holds the destination. Found by the replay test on 2026-11-12: without a
+    retry that transient error ended the run with a position still open. Up to 2 s of retries;
+    a persistent failure is still raised.
+    """
+    import time
+    from week03.run import atomic_json
+    for attempt in range(attempts):
+        try:
+            return atomic_json(path, data)
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(delay)
+
+
 def append_jsonl(path, row):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

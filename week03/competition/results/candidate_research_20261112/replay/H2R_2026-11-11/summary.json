@@ -1,0 +1,94 @@
+{
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "edge_status": "REPLAY",
+  "live_params": null,
+  "started": {
+    "kst": "2026-11-11",
+    "utc": "2026-11-11"
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "model": "none:saed-review-v1",
+    "unavailable": "LLM_ENV_NOT_GIVEN"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-11T06:00:00+00:00",
+      "kst": "2026-11-11T15:00:00+09:00"
+    },
+    "basis": "NH DEMO deposit inquiry (direct)"
+  },
+  "window": {
+    "start": "2026-11-11T15:00:00+09:00",
+    "entry_cutoff": "2026-11-11T17:50:00+09:00",
+    "flatten": "2026-11-11T17:55:00+09:00",
+    "end": "2026-11-11T18:00:00+09:00"
+  },
+  "account_after": {
+    "scope": "PAPER",
+    "positions": {},
+    "pending": 0,
+    "flat": true,
+    "at": {
+      "utc": "2026-11-11T09:00:00+00:00",
+      "kst": "2026-11-11T18:00:00+09:00"
+    },
+    "valuation": {},
+    "note": "real DEMO account read; paper fills never touch it"
+  },
+  "status": "COMPLETED",
+  "signals": 2,
+  "actionable_signals": 1,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 1
+  },
+  "llm_usage": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null
+  },
+  "llm_rows": 0,
+  "event_feed": {
+    "status": "NOT_RUN"
+  },
+  "bar_errors": 0,
+  "state": "READY",
+  "finished": {
+    "utc": "2026-11-12T07:10:11+00:00",
+    "kst": "2026-11-12T16:10:11+09:00"
+  },
+  "nh_order_requests": 0,
+  "nh_order_acks": 0,
+  "simulated_orders": 2,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "LONG",
+      "hypothesis": "H2R",
+      "quantity": 1,
+      "entry_price": 4069.9,
+      "exit_price": 4070.2,
+      "exit_reason": "TRAILING_STOP",
+      "gross_usd": 3.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -1.0,
+      "opened_at": "2026-11-11T06:58:03+00:00",
+      "closed_at": "2026-11-11T07:31:30+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 1,
+  "realized_net_usd": -1.0,
+  "open_trade": false,
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-11T09:00:00+00:00",
+      "kst": "2026-11-11T18:00:00+09:00"
+    }
+  }
+}

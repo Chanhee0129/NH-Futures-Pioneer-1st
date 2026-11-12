@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\PycharmProjects\nhrestapipionner\.claude\worktrees\quantharness-llm-spread-strategy-f3c35e\week03\competition\execution\runner.py", line 355, in _loop
+    reason = machine.manage(b, clock(), latest.get(t['root']))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PycharmProjects\nhrestapipionner\.claude\worktrees\quantharness-llm-spread-strategy-f3c35e\week03\competition\execution\machine.py", line 343, in manage
+    self.save()
+  File "D:\PycharmProjects\nhrestapipionner\.claude\worktrees\quantharness-llm-spread-strategy-f3c35e\week03\competition\execution\machine.py", line 56, in save
+    atomic_json(self.path, {**self.data, 'checksum': sha(self.data)})
+  File "D:\PycharmProjects\nhrestapipionner\.claude\worktrees\quantharness-llm-spread-strategy-f3c35e\week03\run.py", line 478, in atomic_json
+    os.replace(pending, path)
+PermissionError: [WinError 5] 액세스가 거부되었습니다: 'D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\quantharness-llm-spread-strategy-f3c35e\\week03\\competition\\results\\candidate_research_replay\\H1SC_2026-11-10\\state.json.pending' -> 'D:\\PycharmProjects\\nhrestapipionner\\.claude\\worktrees\\quantharness-llm-spread-strategy-f3c35e\\week03\\competition\\results\\candidate_research_replay\\H1SC_2026-11-10\\state.json'

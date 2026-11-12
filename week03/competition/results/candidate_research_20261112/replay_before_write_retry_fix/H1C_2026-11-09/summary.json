@@ -1,0 +1,176 @@
+{
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "edge_status": "REPLAY",
+  "live_params": null,
+  "started": {
+    "kst": "2026-11-09",
+    "utc": "2026-11-09"
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "model": "none:saed-review-v1",
+    "unavailable": "LLM_ENV_NOT_GIVEN"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-09T06:00:00+00:00",
+      "kst": "2026-11-09T15:00:00+09:00"
+    },
+    "basis": "NH DEMO deposit inquiry (direct)"
+  },
+  "window": {
+    "start": "2026-11-09T15:00:00+09:00",
+    "entry_cutoff": "2026-11-09T17:50:00+09:00",
+    "flatten": "2026-11-09T17:55:00+09:00",
+    "end": "2026-11-09T18:00:00+09:00"
+  },
+  "reason": "FLATTEN_FAILED:PermissionError",
+  "manual": "RECOVERY_REQUIRED: the DEMO account does not match the ledger. Stop the runner, open the NH DEMO HTS, cancel every working order and close the listed position manually, then run `recover`.",
+  "account_after": {
+    "scope": "PAPER",
+    "positions": {
+      "MGCZ26": -1
+    },
+    "pending": 0,
+    "flat": false,
+    "at": {
+      "utc": "2026-11-09T07:53:55+00:00",
+      "kst": "2026-11-09T16:53:55+09:00"
+    },
+    "valuation": {},
+    "note": "real DEMO account read; paper fills never touch it"
+  },
+  "status": "RECOVERY_REQUIRED",
+  "signals": 23,
+  "actionable_signals": 11,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 2,
+    "SIGNAL_WHILE_MANAGE": 10,
+    "COOLDOWN": 5
+  },
+  "llm_usage": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null
+  },
+  "llm_rows": 0,
+  "event_feed": {
+    "status": "NOT_RUN"
+  },
+  "bar_errors": 0,
+  "state": "EXIT",
+  "finished": {
+    "utc": "2026-11-12T07:05:08+00:00",
+    "kst": "2026-11-12T16:05:08+09:00"
+  },
+  "nh_order_requests": 0,
+  "nh_order_acks": 0,
+  "simulated_orders": 11,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1C",
+      "quantity": 1,
+      "entry_price": 88.89,
+      "exit_price": 89.05,
+      "exit_reason": "STOP",
+      "gross_usd": -16.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -20.0,
+      "opened_at": "2026-11-09T06:02:03+00:00",
+      "closed_at": "2026-11-09T06:04:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T2",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1C",
+      "quantity": 1,
+      "entry_price": 4126.9,
+      "exit_price": 4122.3,
+      "exit_reason": "TARGET",
+      "gross_usd": 46.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 42.0,
+      "opened_at": "2026-11-09T06:18:03+00:00",
+      "closed_at": "2026-11-09T06:29:43+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T3",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1C",
+      "quantity": 1,
+      "entry_price": 4118.0,
+      "exit_price": 4121.4,
+      "exit_reason": "STOP",
+      "gross_usd": -34.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -38.0,
+      "opened_at": "2026-11-09T06:40:04+00:00",
+      "closed_at": "2026-11-09T06:46:23+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T4",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1C",
+      "quantity": 1,
+      "entry_price": 4117.2,
+      "exit_price": 4111.8,
+      "exit_reason": "TARGET",
+      "gross_usd": 54.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 50.0,
+      "opened_at": "2026-11-09T06:55:05+00:00",
+      "closed_at": "2026-11-09T07:14:42+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T5",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1C",
+      "quantity": 1,
+      "entry_price": 4106.3,
+      "exit_price": 4100.6,
+      "exit_reason": "TARGET",
+      "gross_usd": 57.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 53.0,
+      "opened_at": "2026-11-09T07:25:03+00:00",
+      "closed_at": "2026-11-09T07:43:54+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 5,
+  "realized_net_usd": 87.0,
+  "open_trade": true,
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-09T07:53:55+00:00",
+      "kst": "2026-11-09T16:53:55+09:00"
+    }
+  }
+}

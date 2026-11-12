@@ -47,7 +47,7 @@ week03/competition/
   review/llm.py            비동기 자문형 LLM 검토(Indicator/Pattern/Trend/Risk + 가설 생성 + 이벤트 + 결정 검토)
   execution/               broker(DEMO·Paper 어댑터) · machine(주문 상태기계·복구) · runner(실시간 루프)
   preflight.py, cli.py     읽기 전용 점검과 서명된 readiness, 9개 명령
-  tests/                   88개 오프라인 테스트(가짜 브로커 장애 주입 포함)
+  tests/                   오프라인 테스트(가짜 브로커 장애 주입, 가짜 시계 루프 통합, 후보 엔진 포함)
   results/, screenshots/   마스킹한 증거. 원시 주문번호·시세·상태는 runtime/(git 제외)에만 남는다
 ```
 
@@ -171,7 +171,21 @@ Gamma API는 정상(활성 시장 884개 중 MGC 관련 352, MCL 관련 259개 �
 HTTP 451로 차단되어 분 단위 이력을 받을 수 없었고, 우회하지 않았다. 선행성 검정을 할 수 없으므로 상태는 `EVENT_API_UNAVAILABLE` → H3는 `EVENT_UNVERIFIED`이며
 어떤 신호도 바꾸지 않았다. 2026 상원·하원 선거 시장은 배제 목록으로 걸러낸다.
 
-## 8. 한계
+## 8. 거래 빈도 분석과 진입 구조 후보 (연구 전용)
+
+상세: [results/candidate_research_20261112/README.md](results/candidate_research_20261112/README.md).
+
+- H1의 조건별 통과율·단독 차단 봉 수·시간대별 분포·매수/매도 비대칭·신호 누락 사유를 `research/frequency.py`로 측정했다. H1은 과거 기준 하루 5.5건(MGC)·8.1건(MCL) 발화하고 2.8건·3.4건이 거래된다. 최초 진입 제한은 빈도 저하의 주원인이 아니다(조건 지속 평균 1.7~2.2봉).
+- 후보 4종은 `config/candidates.json`·`strategy/candidates.py`에만 있고 실시간 러너는 읽지 않는다: H1S(필수 추세 + 보조 점수), H1C(눌림목·모멘텀 확장 재진입), H1SC(재진입 + 점수), H2R(돌파 후 재확인 개선형).
+- 같은 기간·비용·워크포워드 비교(`research/candidates_eval.py`)에서 **어느 후보도 현행 H1을 이기지 못했다.** 거래는 늘지만 거래당 손실이 −9 ~ −13.6 USD로 커진다(현행 −5.3 / −7.0). DEMO 적용 후보 없음.
+- 독립 실행 테스트(`execution/replay.py`): 기록된 하루를 실제 러너 루프에 흘려 1계약·단일 포지션·주문 키 유일·15:00~17:50 진입·17:55 청산·손실 한도·평탄 종료를 원장으로 확인한다. NH 접속·계좌 잠금 없이 돌며 실행 중인 러너와 무관하다.
+
+```powershell
+& $py -X utf8 -m week03.competition.research.candidates_eval --history "$d/history_${day}_mgcmcl" --discovery "$d/discovery_${day}_mgcmcl/discovery.json"
+& $py -X utf8 -m week03.competition.execution.replay --history "$d/history_${day}_mgcmcl" --discovery "$d/discovery_${day}_mgcmcl/discovery.json" --day 2026-11-11 --engine H1C
+```
+
+## 9. 한계
 
 - 표본은 NH가 제공한 22/17거래일뿐이다. 과거 호가가 없어 스프레드는 2026-11-12 관측값(중앙 2틱, 90% 3틱)을 고정 적용했다.
 - 1분봉으로는 초 단위 지연을 정확히 재현할 수 없어 지연 스트레스는 다음 봉 내 선형 보간 근사다.

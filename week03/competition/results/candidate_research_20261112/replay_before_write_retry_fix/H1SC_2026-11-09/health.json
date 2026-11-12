@@ -1,0 +1,37 @@
+{
+  "at": {
+    "utc": "2026-11-09T07:39:33+00:00",
+    "kst": "2026-11-09T16:39:33+09:00"
+  },
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "phase": "ENTRY_ALLOWED",
+  "state": "MANAGE",
+  "order_monitor_alive": true,
+  "account_monitor_alive": true,
+  "loops": 4316,
+  "last_bar_end": {
+    "MGC": "2026-11-09 16:39:00+09:00",
+    "MCL": "2026-11-09 16:39:00+09:00"
+  },
+  "last_quote": "2026-11-09T07:39:33+00:00",
+  "signals": 20,
+  "actionable": 9,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 2,
+    "SIGNAL_WHILE_MANAGE": 9,
+    "COOLDOWN": 4
+  },
+  "trades": 4,
+  "realized_net_usd": 40.0,
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null,
+    "rows": 0
+  },
+  "event": {
+    "status": "NOT_RUN"
+  },
+  "nh_order_requests": 0
+}

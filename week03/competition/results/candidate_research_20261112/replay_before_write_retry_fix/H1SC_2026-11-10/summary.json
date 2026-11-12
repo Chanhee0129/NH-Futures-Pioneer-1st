@@ -1,0 +1,119 @@
+{
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "edge_status": "REPLAY",
+  "live_params": null,
+  "started": {
+    "kst": "2026-11-10",
+    "utc": "2026-11-10"
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "model": "none:saed-review-v1",
+    "unavailable": "LLM_ENV_NOT_GIVEN"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-10T06:00:00+00:00",
+      "kst": "2026-11-10T15:00:00+09:00"
+    },
+    "basis": "NH DEMO deposit inquiry (direct)"
+  },
+  "window": {
+    "start": "2026-11-10T15:00:00+09:00",
+    "entry_cutoff": "2026-11-10T17:50:00+09:00",
+    "flatten": "2026-11-10T17:55:00+09:00",
+    "end": "2026-11-10T18:00:00+09:00"
+  },
+  "reason": "FLATTEN_FAILED:PermissionError",
+  "manual": "RECOVERY_REQUIRED: the DEMO account does not match the ledger. Stop the runner, open the NH DEMO HTS, cancel every working order and close the listed position manually, then run `recover`.",
+  "account_after": {
+    "scope": "PAPER",
+    "positions": {
+      "MGCZ26": -1
+    },
+    "pending": 0,
+    "flat": false,
+    "at": {
+      "utc": "2026-11-10T07:54:03+00:00",
+      "kst": "2026-11-10T16:54:03+09:00"
+    },
+    "valuation": {},
+    "note": "real DEMO account read; paper fills never touch it"
+  },
+  "status": "RECOVERY_REQUIRED",
+  "signals": 8,
+  "actionable_signals": 4,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 2,
+    "COOLDOWN": 1,
+    "SIGNAL_WHILE_MANAGE": 2
+  },
+  "llm_usage": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null
+  },
+  "llm_rows": 0,
+  "event_feed": {
+    "status": "NOT_RUN"
+  },
+  "bar_errors": 0,
+  "state": "EXIT",
+  "finished": {
+    "utc": "2026-11-12T07:05:39+00:00",
+    "kst": "2026-11-12T16:05:39+09:00"
+  },
+  "nh_order_requests": 0,
+  "nh_order_acks": 0,
+  "simulated_orders": 5,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1SC",
+      "quantity": 1,
+      "entry_price": 84.5,
+      "exit_price": 84.3,
+      "exit_reason": "TARGET",
+      "gross_usd": 20.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 16.0,
+      "opened_at": "2026-11-10T06:27:03+00:00",
+      "closed_at": "2026-11-10T06:30:33+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "replay-T2",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "SHORT",
+      "hypothesis": "H1SC",
+      "quantity": 1,
+      "entry_price": 83.98,
+      "exit_price": 84.17,
+      "exit_reason": "STOP",
+      "gross_usd": -19.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -23.0,
+      "opened_at": "2026-11-10T06:51:03+00:00",
+      "closed_at": "2026-11-10T06:54:58+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 2,
+  "realized_net_usd": -7.0,
+  "open_trade": true,
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-10T07:54:03+00:00",
+      "kst": "2026-11-10T16:54:03+09:00"
+    }
+  }
+}

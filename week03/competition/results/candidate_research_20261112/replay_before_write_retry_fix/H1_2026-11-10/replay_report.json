@@ -1,0 +1,102 @@
+{
+  "day": "2026-11-10",
+  "engine": [
+    "H1"
+  ],
+  "roots": [
+    "MGC",
+    "MCL"
+  ],
+  "status": "COMPLETED",
+  "reason": null,
+  "signals": 14,
+  "actionable_signals": 12,
+  "blocked": {
+    "SIGNAL_WHILE_MANAGE": 1,
+    "COOLDOWN": 1,
+    "CONSECUTIVE_LOSS_STOP": 6,
+    "SIGNAL_NOT_TRADED": 1,
+    "ENTRY_WINDOW_NO_NEW_ENTRY": 1
+  },
+  "filled_trades": 4,
+  "realized_net_usd_replay_not_evidence": -94.0,
+  "invariants": {
+    "unique_order_keys": true,
+    "max_one_contract_per_order": true,
+    "never_more_than_one_contract_held": true,
+    "entries_inside_15_00_to_17_50": true,
+    "every_trade_closed_by_17_56": true,
+    "flat_at_end": true,
+    "no_entry_after_loss_limit": true,
+    "daily_trade_cap": true,
+    "every_filled_entry_has_a_filled_exit": true
+  },
+  "all_invariants_hold": true,
+  "signal_parity": {
+    "loop_signals": 13,
+    "offline_generator_signals": 15,
+    "common": 13,
+    "only_in_loop": [],
+    "only_offline": [
+      [
+        "MGC",
+        "2026-11-10 16:50",
+        "H1",
+        "SHORT"
+      ],
+      [
+        "MGC",
+        "2026-11-10 18:00",
+        "H1",
+        "SHORT"
+      ]
+    ]
+  },
+  "trades": [
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 84.36,
+      "exit_price": 84.32,
+      "exit_reason": "TRAILING_STOP",
+      "net_usd": 0.0,
+      "opened_at": "2026-11-10T06:28:03+00:00",
+      "closed_at": "2026-11-10T06:37:23+00:00"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 84.05,
+      "exit_price": 84.24,
+      "exit_reason": "STOP",
+      "net_usd": -23.0,
+      "opened_at": "2026-11-10T06:45:05+00:00",
+      "closed_at": "2026-11-10T06:56:00+00:00"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 4123.1,
+      "exit_price": 4126.7,
+      "exit_reason": "STOP",
+      "net_usd": -40.0,
+      "opened_at": "2026-11-10T07:35:03+00:00",
+      "closed_at": "2026-11-10T07:42:00+00:00"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "direction": "SHORT",
+      "entry_price": 4122.7,
+      "exit_price": 4125.4,
+      "exit_reason": "STOP",
+      "net_usd": -31.0,
+      "opened_at": "2026-11-10T07:48:03+00:00",
+      "closed_at": "2026-11-10T08:04:56+00:00"
+    }
+  ],
+  "EXECUTION_TEST_PASS": true
+}

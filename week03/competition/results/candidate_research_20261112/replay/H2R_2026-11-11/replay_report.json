@@ -1,0 +1,52 @@
+{
+  "day": "2026-11-11",
+  "engine": [
+    "H2R"
+  ],
+  "roots": [
+    "MGC",
+    "MCL"
+  ],
+  "status": "COMPLETED",
+  "reason": null,
+  "signals": 2,
+  "actionable_signals": 1,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 1
+  },
+  "filled_trades": 1,
+  "realized_net_usd_replay_not_evidence": -1.0,
+  "invariants": {
+    "unique_order_keys": true,
+    "max_one_contract_per_order": true,
+    "never_more_than_one_contract_held": true,
+    "entries_inside_15_00_to_17_50": true,
+    "every_trade_closed_by_17_56": true,
+    "flat_at_end": true,
+    "no_entry_after_loss_limit": true,
+    "daily_trade_cap": true,
+    "every_filled_entry_has_a_filled_exit": true
+  },
+  "all_invariants_hold": true,
+  "signal_parity": {
+    "loop_signals": 1,
+    "offline_generator_signals": 1,
+    "common": 1,
+    "only_in_loop": [],
+    "only_offline": []
+  },
+  "trades": [
+    {
+      "root": "MGC",
+      "hypothesis": "H2R",
+      "direction": "LONG",
+      "entry_price": 4069.9,
+      "exit_price": 4070.2,
+      "exit_reason": "TRAILING_STOP",
+      "net_usd": -1.0,
+      "opened_at": "2026-11-11T06:58:03+00:00",
+      "closed_at": "2026-11-11T07:31:30+00:00"
+    }
+  ],
+  "EXECUTION_TEST_PASS": true
+}

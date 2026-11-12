@@ -1,0 +1,62 @@
+{"at": "2026-11-11T05:55:00+00:00", "run_id": "replay", "state": "READY", "positions": 0, "pending": 0}
+{"at": "2026-11-11T05:55:00+00:00", "state": "WARMUP", "bars": {"MGC": 11998, "MCL": 11998}, "last_bar_end": {"MGC": "2026-11-11 14:54:00+09:00", "MCL": "2026-11-11 14:54:00+09:00"}, "ready": {"MGC": true, "MCL": true}}
+{"at": "2026-11-11T06:23:03+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T1-entry", "closing": false, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-11T06:23:03+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T1-entry", "final_limit_price": "4067.7"}
+{"at": "2026-11-11T06:23:03+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T1-entry"}
+{"at": "2026-11-11T06:23:03+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T1-entry", "filled": 1}
+{"at": "2026-11-11T06:23:03+00:00", "run_id": "replay", "state": "MANAGE", "trade_id": "replay-T1", "quantity": 1, "entry_price": 4067.6, "levels": {"stop": 4064.8, "target": 4071.8, "initial_stop": 4064.8}}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "EXIT", "trade_id": "replay-T1", "reason": "STOP"}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T1-close-1", "closing": true, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T1-close-1", "final_limit_price": "4064.7"}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T1-close-1"}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T1-close-1", "filled": 1}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "BROKER_RECONCILED_FLAT", "trade_id": "replay-T1", "reason": "STOP", "net_usd": -32.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-11T06:24:08+00:00", "run_id": "replay", "state": "READY"}
+{"at": "2026-11-11T06:50:05+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T2-entry", "closing": false, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-11T06:50:05+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T2-entry", "final_limit_price": "4067.3"}
+{"at": "2026-11-11T06:50:05+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T2-entry"}
+{"at": "2026-11-11T06:50:05+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T2-entry", "filled": 1}
+{"at": "2026-11-11T06:50:05+00:00", "run_id": "replay", "state": "MANAGE", "trade_id": "replay-T2", "quantity": 1, "entry_price": 4067.2, "levels": {"stop": 4064.2, "target": 4071.7, "initial_stop": 4064.2}}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "EXIT", "trade_id": "replay-T2", "reason": "TARGET"}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T2-close-1", "closing": true, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T2-close-1", "final_limit_price": "4071.6"}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T2-close-1"}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T2-close-1", "filled": 1}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "BROKER_RECONCILED_FLAT", "trade_id": "replay-T2", "reason": "TARGET", "net_usd": 41.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-11T07:03:56+00:00", "run_id": "replay", "state": "READY"}
+{"at": "2026-11-11T07:18:05+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T3-entry", "closing": false, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-11T07:18:05+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T3-entry", "final_limit_price": "4071.7"}
+{"at": "2026-11-11T07:18:05+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T3-entry"}
+{"at": "2026-11-11T07:18:05+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T3-entry", "filled": 1}
+{"at": "2026-11-11T07:18:05+00:00", "run_id": "replay", "state": "MANAGE", "trade_id": "replay-T3", "quantity": 1, "entry_price": 4071.6, "levels": {"stop": 4069.3, "target": 4075.0, "initial_stop": 4069.3}}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "EXIT", "trade_id": "replay-T3", "reason": "STOP"}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T3-close-1", "closing": true, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T3-close-1", "final_limit_price": "4069.2"}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T3-close-1"}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T3-close-1", "filled": 1}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "BROKER_RECONCILED_FLAT", "trade_id": "replay-T3", "reason": "STOP", "net_usd": -27.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-11T07:41:24+00:00", "run_id": "replay", "state": "READY"}
+{"at": "2026-11-11T08:00:03+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T4-entry", "closing": false, "symbol": "MCLF27", "side": "SELL", "quantity": 1}
+{"at": "2026-11-11T08:00:03+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T4-entry", "final_limit_price": "85.01"}
+{"at": "2026-11-11T08:00:03+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T4-entry"}
+{"at": "2026-11-11T08:00:03+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T4-entry", "filled": 1}
+{"at": "2026-11-11T08:00:03+00:00", "run_id": "replay", "state": "MANAGE", "trade_id": "replay-T4", "quantity": 1, "entry_price": 85.02, "levels": {"stop": 85.14, "target": 84.84, "initial_stop": 85.14}}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "EXIT", "trade_id": "replay-T4", "reason": "STOP"}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T4-close-1", "closing": true, "symbol": "MCLF27", "side": "BUY", "quantity": 1}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T4-close-1", "final_limit_price": "85.22"}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T4-close-1"}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T4-close-1", "filled": 1}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "BROKER_RECONCILED_FLAT", "trade_id": "replay-T4", "reason": "STOP", "net_usd": -23.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-11T08:01:00+00:00", "run_id": "replay", "state": "READY"}
+{"at": "2026-11-11T08:37:03+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T5-entry", "closing": false, "symbol": "MCLF27", "side": "SELL", "quantity": 1}
+{"at": "2026-11-11T08:37:03+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T5-entry", "final_limit_price": "84.91"}
+{"at": "2026-11-11T08:37:03+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T5-entry"}
+{"at": "2026-11-11T08:37:03+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T5-entry", "filled": 1}
+{"at": "2026-11-11T08:37:03+00:00", "run_id": "replay", "state": "MANAGE", "trade_id": "replay-T5", "quantity": 1, "entry_price": 84.92, "levels": {"stop": 85.08, "target": 84.68, "initial_stop": 85.08}}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "EXIT", "trade_id": "replay-T5", "reason": "STOP"}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "INTENT", "key": "replay-T5-close-1", "closing": true, "symbol": "MCLF27", "side": "BUY", "quantity": 1}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "SUBMITTED", "key": "replay-T5-close-1", "final_limit_price": "85.09"}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "ACK", "key": "replay-T5-close-1"}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "FILLED", "key": "replay-T5-close-1", "filled": 1}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "BROKER_RECONCILED_FLAT", "trade_id": "replay-T5", "reason": "STOP", "net_usd": -20.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-11T08:46:26+00:00", "run_id": "replay", "state": "READY"}

@@ -1,0 +1,98 @@
+{
+  "run_id": "replay",
+  "mode": "REPLAY_SIMULATED_FILLS",
+  "edge_status": "REPLAY",
+  "live_params": null,
+  "started": {
+    "kst": "2026-11-11",
+    "utc": "2026-11-11"
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "model": "none:saed-review-v1",
+    "unavailable": "LLM_ENV_NOT_GIVEN"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-11T06:00:00+00:00",
+      "kst": "2026-11-11T15:00:00+09:00"
+    },
+    "basis": "NH DEMO deposit inquiry (direct)"
+  },
+  "window": {
+    "start": "2026-11-11T15:00:00+09:00",
+    "entry_cutoff": "2026-11-11T17:50:00+09:00",
+    "flatten": "2026-11-11T17:55:00+09:00",
+    "end": "2026-11-11T18:00:00+09:00"
+  },
+  "reason": "FLATTEN_FAILED:PermissionError",
+  "manual": "RECOVERY_REQUIRED: the DEMO account does not match the ledger. Stop the runner, open the NH DEMO HTS, cancel every working order and close the listed position manually, then run `recover`.",
+  "account_after": {
+    "scope": "PAPER",
+    "positions": {
+      "MGCZ26": 1
+    },
+    "pending": 0,
+    "flat": false,
+    "at": {
+      "utc": "2026-11-11T07:00:58+00:00",
+      "kst": "2026-11-11T16:00:58+09:00"
+    },
+    "valuation": {},
+    "note": "real DEMO account read; paper fills never touch it"
+  },
+  "status": "RECOVERY_REQUIRED",
+  "signals": 4,
+  "actionable_signals": 2,
+  "blocked": {
+    "SIGNAL_NOT_TRADED": 2
+  },
+  "llm_usage": {
+    "calls": 0,
+    "failures": 0,
+    "usage": null
+  },
+  "llm_rows": 0,
+  "event_feed": {
+    "status": "NOT_RUN"
+  },
+  "bar_errors": 0,
+  "state": "EXIT",
+  "finished": {
+    "utc": "2026-11-12T07:04:56+00:00",
+    "kst": "2026-11-12T16:04:56+09:00"
+  },
+  "nh_order_requests": 0,
+  "nh_order_acks": 0,
+  "simulated_orders": 3,
+  "trades": [
+    {
+      "trade_id": "replay-T1",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "LONG",
+      "hypothesis": "H1S",
+      "quantity": 1,
+      "entry_price": 4067.6,
+      "exit_price": 4064.8,
+      "exit_reason": "STOP",
+      "gross_usd": -28.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -32.0,
+      "opened_at": "2026-11-11T06:23:03+00:00",
+      "closed_at": "2026-11-11T06:24:08+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 1,
+  "realized_net_usd": -32.0,
+  "open_trade": true,
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-11T07:00:58+00:00",
+      "kst": "2026-11-11T16:00:58+09:00"
+    }
+  }
+}
