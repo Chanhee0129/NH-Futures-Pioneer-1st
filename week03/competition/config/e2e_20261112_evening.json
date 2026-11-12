@@ -1,0 +1,115 @@
+{
+  "strategy_id": "week03-competition-saed-mgc-mcl",
+  "timezone": "Asia/Seoul",
+  "universe": {
+    "MGC": {
+      "expected_symbol": "MGCZ26",
+      "role": "primary",
+      "exchange": "COMEX",
+      "unit": "10 troy oz",
+      "min_tick": 0.1,
+      "tick_usd": 1.0
+    },
+    "MCL": {
+      "expected_symbol": "MCLF27",
+      "role": "secondary",
+      "exchange": "NYMEX",
+      "unit": "100 bbl",
+      "min_tick": 0.01,
+      "tick_usd": 1.0
+    }
+  },
+  "excluded_roots": [
+    "HTI",
+    "FDXS",
+    "MHI"
+  ],
+  "months": [
+    "202612",
+    "202701",
+    "202702"
+  ],
+  "min_days_to_deadline": 7,
+  "window": {
+    "warmup_from": "13:30",
+    "start": "18:12",
+    "entry_cutoff": "19:10",
+    "flatten": "19:15",
+    "end": "19:20"
+  },
+  "risk": {
+    "max_contracts": 1,
+    "strategy_loss_limit_usd": 150,
+    "max_gross_krw": 100000000,
+    "max_spread_ticks": 4,
+    "quote_ttl_seconds": 5,
+    "bar_ttl_seconds": 150,
+    "max_consecutive_losses": 3,
+    "cooldown_seconds": 300,
+    "max_trades_per_day": 6,
+    "fill_wait_seconds": 20,
+    "close_attempts": 4,
+    "account_poll_seconds": 30,
+    "price_protection_ticks": 15
+  },
+  "costs": {
+    "fee_per_side_usd": 2.0,
+    "slippage_ticks": 1,
+    "spread_ticks": {
+      "MGC": 3,
+      "MCL": 2
+    },
+    "note": "fee is the public NH online E-micro tariff, re-verified by preflight; spread_ticks are the 2026-11-12 15:05 KST observed top-of-book spreads used only by the backtest fill model"
+  },
+  "strategy": {
+    "H1": {
+      "long": "ema9 > ema21 and ema9_5m > ema21_5m and ret5 > 0 and ret15 > 0 and macd_hist > 0 and close > vwap and rsi >= 50 and rsi <= rsi_max and vol_q >= vol_min and ema_gap_atr >= gap_min and rv15 >= rv60 * vol_ratio",
+      "short": "ema9 < ema21 and ema9_5m < ema21_5m and ret5 < 0 and ret15 < 0 and macd_hist < 0 and close < vwap and rsi <= 50 and rsi >= 100 - rsi_max and vol_q >= vol_min and ema_gap_atr <= -gap_min and rv15 >= rv60 * vol_ratio",
+      "params": {
+        "rsi_max": 72,
+        "vol_min": 0.5,
+        "gap_min": 0.3,
+        "vol_ratio": 0.9
+      }
+    },
+    "H2": {
+      "break_long": "close > hh30 and vol_q >= brk_vol",
+      "break_short": "close < ll30 and vol_q >= brk_vol",
+      "params": {
+        "brk_vol": 0.7,
+        "retest_atr": 0.5,
+        "invalid_atr": 0.75,
+        "max_wait_bars": 10,
+        "continuation_bars": 3
+      }
+    },
+    "exit": {
+      "stop_atr": 2.0,
+      "min_stop_ticks": 8,
+      "max_stop_ticks": 40,
+      "target_r": 1.5,
+      "trail_after_r": 1.0,
+      "trail_atr": 2.0,
+      "max_holding_seconds": 2400,
+      "min_reward_to_cost": 2.0
+    }
+  },
+  "llm": {
+    "mode": "SHADOW",
+    "timeout_seconds": 30,
+    "min_interval_seconds": 45,
+    "cache_ttl_seconds": 300,
+    "max_calls": 40,
+    "context_review_seconds": 900
+  },
+  "events": {
+    "ttl_seconds": 900,
+    "refresh_seconds": 600
+  },
+  "edge": {
+    "min_oos_trades_verified": 30,
+    "min_oos_trades_fail": 10,
+    "confidence_z": 1.96
+  },
+  "note_e2e": "DEMO E2E TEST WINDOW 2026-11-12 evening only. Not the competition window (15:00/17:50/17:55/18:00). Every other limit is identical to default.json."
+}
