@@ -325,11 +325,13 @@ def study(key, pair, days, prices, *, llm_factors=None, log=print):
         cost_spread = feasibility["round_trip_cost_bps"] / 1e4
         ou_rows, best_by_horizon = ou.optimal_boundaries(params["kappa"], params["sigma_equilibrium"], cost_spread)
         candidates = [row for row in best_by_horizon.values() if row is not None]
-        ou_best = max(candidates, key=lambda row: row["expected_net_spread"]) if candidates else None
+        ou_best = max(candidates, key=lambda row: row["value_rate"]) if candidates else None
+        profitable = sorted(row["entry_sigma"] for row in ou_rows if row["expected_net_spread"] > 0)
         result["ou_model"] = {"params": params, "cost_spread_bps": cost_spread * 1e4,
                               "best_by_horizon": best_by_horizon, "best": ou_best,
+                              "min_profitable_entry_sigma": profitable[0] if profitable else None,
                               "zero_cost_best": max(ou.optimal_boundaries(params["kappa"], params["sigma_equilibrium"], 0.0)[0],
-                                                    key=lambda row: row["expected_net_spread"])}
+                                                    key=lambda row: row["value_rate"])}
     else:
         result["ou_model"] = {"params": None, "reason": "학습 구간에서 유효한 평균회귀(AR(1) 기울기 0~1, 단위근 기각)가 추정되지 않음"}
 
@@ -384,14 +386,17 @@ def study(key, pair, days, prices, *, llm_factors=None, log=print):
     # LLM factors: an extra feature only if it adds validation information to model C
     llm_report = []
     if callable(llm_factors):      # generator that sees the train window only
-        llm_factors = llm_factors(panel, splits, result)
+        # no request is made for a pair that has no expectancy model to improve
+        llm_factors = llm_factors(panel, splits, result) if "C_cost_aware" in contexts else []
     if llm_factors and "C_cost_aware" in contexts:
         base_context = contexts["C_cost_aware"]
         base_score = (strategies["C_cost_aware"]["estimator_selection"]["candidates"]
                       [base_context["estimator"]].get("rank_corr") or -1.0)
         accepted, extra_formulas = [], {}
         for factor in llm_factors:
-            entry = {"name": factor["name"], "formula": factor["formula"], "generation_model": factor.get("generation_model")}
+            entry = {key: factor.get(key) for key in ("name", "formula", "hypothesis", "failure_conditions",
+                                                      "generation_model", "origin", "generation_prompt_hash",
+                                                      "data_cutoff")}
             try:
                 node = dsl.parse(factor["formula"])
                 values = dsl.evaluate(node, panel, coverage=COVERAGE)

@@ -1,6 +1,6 @@
 # Week04 국내 DEMO 실행 설정. 인증값은 여기에 쓰지 않는다(week04/.env).
 # 실행: python -X utf8 week04/run_strategy.py --mode SHADOW
-mode: SHADOW                 # BACKTEST | SHADOW | DEMO  (DEMO는 이 값도 DEMO여야 시작)
+mode: SHADOW                 # BACKTEST | SHADOW | DEMO | HALTED  (DEMO·HALTED는 이 값도 같아야 시작)
 environment: DEMO            # 실계좌 환경은 실행 대상이 아니다
 pair: samsung_mini           # week04/results/instrument_selection.json의 선정 결과
 contracts:                   # 2026-11-12 NH 마스터·시세 응답으로 확인한 12월물
@@ -8,7 +8,7 @@ contracts:                   # 2026-11-12 NH 마스터·시세 응답으로 확�
   index: {symbol: A056C000, name: 미니코스피200 선물 2026-12, expiry: 2026-12-10, multiplier: 50000}
 
 # 당일 일봉 베타가 들어간 엔진 설정(매일 prepare-stock으로 생성, Git 미추적)
-engine_config: "Opportunity Engine/results/prepare_20261112_dec_delay5/config.prepared.json"
+engine_config: "Opportunity Engine/results/prepare_20261112_dec_cov75/config.prepared.json"
 selected_strategy: results/selected_strategy.json   # live_mode가 DEMO_ELIGIBLE일 때만 DEMO 허용
 
 session:

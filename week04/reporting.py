@@ -299,7 +299,7 @@ def account_snapshots(day):
 
 # ---------------------------------------------------------------- main
 
-def export(day, patterns, out=RESULTS):
+def export(day, patterns, out=RESULTS, demo_out=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     strategy = _json(out / "selected_strategy.json") or {}
@@ -392,6 +392,37 @@ def export(day, patterns, out=RESULTS):
     (out / "pnl_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "execution_report.md").write_text(execution_report(summary, trade_rows, fills, snapshots),
                                              encoding="utf-8")
+    if demo_out is not None and events:      # written only when DEMO orders really exist for the day
+        demo_out = Path(demo_out)
+        demo_out.mkdir(parents=True, exist_ok=True)
+        tag = lambda trade_id: ("order_path_verification" if str(trade_id).startswith("smoke-")  # noqa: E731
+                                else "strategy")
+        write_csv(demo_out / "demo_orders.csv", ["date", "execution_mode", "purpose", *ORDER_HEADER],
+                  [[day, "DEMO", tag(row[1]), *row] for row in orders])
+        write_csv(demo_out / "demo_fills.csv", ["date", "execution_mode", "purpose", *FILL_HEADER],
+                  [[day, "DEMO", tag(row[1]), *row] for row in fills])
+        write_csv(demo_out / "demo_trades.csv", ["date", "execution_mode", "purpose", *TRADE_HEADER],
+                  [[day, "DEMO", tag(row[0]), *row] for row in trades])
+        reconciliation = {
+            "date": day, "generated_at": summary["generated_at"], "execution_mode": "DEMO",
+            "strategy_trades": summary["demo_orders"]["strategy_trades"],
+            "order_path_verification_trades": summary["demo_orders"]["order_path_smoke_trades"],
+            "orders_sent": summary["demo_orders"]["orders_sent"], "orders_filled": summary["demo_orders"]["orders_filled"],
+            "contracts_filled": summary["demo_orders"]["contracts_filled"],
+            "round_trips_flat_verified": summary["demo_orders"]["round_trips_flat_verified"],
+            "account": {"order_history_rows": summary["demo_orders"]["account_order_history_rows"],
+                        "open_positions": summary["demo_orders"]["account_open_positions"],
+                        "pending_orders": summary["demo_orders"]["account_pending_orders"],
+                        "first_snapshot": summary["account"]["first_snapshot"],
+                        "last_snapshot": summary["account"]["last_snapshot"]},
+            "pnl": summary["pnl"],
+            "reconciled": bool(summary["pnl"]["account_minus_computed_krw"] is not None
+                               and abs(summary["pnl"]["account_minus_computed_krw"]) < 1.0
+                               and summary["demo_orders"]["account_open_positions"] == 0
+                               and summary["demo_orders"]["account_pending_orders"] == 0),
+            "note": "주문 경로 검증 거래는 전략 기대수익의 표본이 아니다. 전략 신호에 의한 DEMO 거래와 구분해 집계한다."}
+        (demo_out / "account_reconciliation.json").write_text(
+            json.dumps(reconciliation, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
 
 
@@ -452,8 +483,9 @@ def main(argv=None):
     parser.add_argument("--date", required=True, help="YYYY-MM-DD")
     parser.add_argument("--runs", nargs="+", required=True, help="Opportunity Engine/results 아래 실행 폴더 glob")
     parser.add_argument("--out", default=str(RESULTS))
+    parser.add_argument("--demo-out", help="demo_orders/fills/trades.csv와 account_reconciliation.json을 쓸 폴더")
     args = parser.parse_args(argv)
-    summary = export(args.date, args.runs, args.out)
+    summary = export(args.date, args.runs, args.out, args.demo_out)
     print(json.dumps({key: summary[key] for key in ("live_bars", "signal_rows", "factor_signal_rows",
                                                     "z_score_range", "entry_band_bars", "demo_orders", "pnl")},
                      ensure_ascii=False, indent=1))

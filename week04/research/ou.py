@@ -216,13 +216,17 @@ def optimal_boundaries(kappa, sigma_eq, cost, *, horizons=HORIZONS, entries=None
                         value = np.where(alive, x, exit_value)
                         gain = (value + d) * sigma_eq - cost
                         snapshots[t] = (float(gain.mean()), float((gain > 0).mean()), float(1 - alive.mean()))
+                visit = math.erfc(float(d) / math.sqrt(2))      # stationary P(|deviation| >= d sigma)
                 for horizon, (mean, win, closed) in snapshots.items():
                     rows.append({"entry_sigma": float(d), "exit_sigma": float(b), "stop_sigma": float(d + extra),
                                  "horizon_minutes": horizon, "expected_net_spread": mean,
-                                 "win_probability": win, "closed_by_barrier_share": closed})
+                                 "win_probability": win, "closed_by_barrier_share": closed,
+                                 "visit_probability": visit, "value_rate": mean * visit})
+    # A far entry earns more per trade but is almost never reached. As in the optimal-entry
+    # problem, the level is chosen by expected net profit weighted by how often the spread
+    # gets there; levels with a negative expectation are never eligible.
     best = {}
     for horizon in horizons:
-        candidates = [r for r in rows if r["horizon_minutes"] == horizon]
-        top = max(candidates, key=lambda r: r["expected_net_spread"])
-        best[horizon] = top if top["expected_net_spread"] > 0 else None
+        candidates = [r for r in rows if r["horizon_minutes"] == horizon and r["expected_net_spread"] > 0]
+        best[horizon] = max(candidates, key=lambda r: r["value_rate"]) if candidates else None
     return rows, best

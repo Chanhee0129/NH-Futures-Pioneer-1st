@@ -217,6 +217,8 @@ def main(argv=None):
     parser.add_argument("--daily-loss-limit", type=float, help="당일 실현 순손실 한도(원). 도달 시 재시작 금지")
     parser.add_argument("--history-reference", nargs="*",
                         help="이어받을 당일 이전 실행의 observations.jsonl (여러 개 가능)")
+    parser.add_argument("--halt-entries", action="store_true",
+                        help="HALTED: 첫 실행부터 신규 진입을 막고 보유 포지션 관리·청산만 수행")
     parser.add_argument("--prefix", required=True, help="결과 폴더 접두사 (Opportunity Engine/results 아래)")
     args = parser.parse_args(argv)
     if args.mode == "DEMO" and not args.demo_orders:
@@ -235,7 +237,7 @@ def main(argv=None):
             stream.write(json.dumps(event, ensure_ascii=False) + "\n")
         print(json.dumps(event, ensure_ascii=False), flush=True)
 
-    restarts, recent_failures, carry_halt = 0, [], False
+    restarts, recent_failures, carry_halt = 0, [], bool(args.halt_entries)
     merged = results / f"{args.prefix}_live_bars.jsonl"
     for earlier in args.history_reference or []:
         merge_live_bars(earlier, merged)
@@ -272,7 +274,7 @@ def main(argv=None):
             summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             summary = None
-        carry_halt = operator_halt_active(output, summary)
+        carry_halt = bool(args.halt_entries) or operator_halt_active(output, summary)
         merge_live_bars(output / "observations.jsonl", merged)
         if usable_reference(merged):
             reference = merged

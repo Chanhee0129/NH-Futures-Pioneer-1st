@@ -85,7 +85,13 @@ def llm_provider(key, pair, *, use_llm, env_file, replay, llm_log, log):
     def provide(panel, splits, result):
         factors = stored_factors()
         if replay is not None:
-            factors += [f for f in replay.get(key, []) if f.get("origin") == "cost_aware_round"]
+            known = {f["formula"] for f in factors}
+            for stored in replay.get(key, []):      # proposals made for this pair in the recorded run
+                if stored["formula"] not in known:
+                    known.add(stored["formula"])
+                    factors.append({**{k: stored.get(k) for k in ("name", "formula", "hypothesis", "failure_conditions",
+                                                                 "generation_model", "generation_prompt_hash",
+                                                                 "data_cutoff")}, "origin": "cost_aware_round"})
             return factors
         if not use_llm:
             return factors
@@ -337,7 +343,7 @@ def run(out=OUT, *, use_llm=False, env_file=None, replay=None, board_path=None, 
                                None if level is None else level["expected_net_spread"] * 1e4, level is not None, None,
                                "비용을 넘는 진입 수준 없음" if level is None else
                                f"entry {level['entry_sigma']}σ, exit {level['exit_sigma']}σ, stop {level['stop_sigma']}σ, "
-                               f"win {level['win_probability']:.2f}"]))
+                               f"win {level['win_probability']:.2f}, visit prob {level['visit_probability']:.4f}"]))
         zero = model.get("zero_cost_best")
         if zero:
             rows.append(stamp([key, "ou_optimal_level", "zero_cost_reference", zero["expected_net_spread"] * 1e4, True, None,

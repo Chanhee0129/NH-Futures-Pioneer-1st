@@ -1,4 +1,4 @@
-"""Week04 실행 진입점: BACKTEST / SHADOW / DEMO.
+"""Week04 실행 진입점: BACKTEST / SHADOW / DEMO / HALTED.
 
     python -X utf8 week04/run_strategy.py --mode BACKTEST
     python -X utf8 week04/run_strategy.py --mode SHADOW
@@ -11,6 +11,9 @@ DEMO      NH 국내 모의계좌에 주문한다. 아래 조건을 모두 만족
           2) 선정 전략(selected_strategy.json)의 live_mode가 DEMO_ELIGIBLE
           3) 엔진 설정의 한도가 risk 한도 이내
           4) --confirm-demo-orders
+          5) week04/.env의 WEEK04_MAX_POSITION_LOSS_KRW가 risk.max_loss_per_trade_krw와 같음
+HALTED    DEMO와 같은 조건으로 시작하되 첫 순간부터 신규 진입을 막는다. 보유 포지션의
+          손절·시간청산·운영자 청산만 수행한다(청산 주문도 주문이므로 승인 기록이 필요하다).
 실계좌 환경은 지원하지 않는다.
 """
 from __future__ import annotations
@@ -29,8 +32,8 @@ if str(WEEK04.parent) not in sys.path:
 
 def load_config(path):
     config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(config, dict) or config.get("mode") not in ("BACKTEST", "SHADOW", "DEMO"):
-        raise ValueError("설정의 mode는 BACKTEST, SHADOW, DEMO 중 하나여야 합니다.")
+    if not isinstance(config, dict) or config.get("mode") not in ("BACKTEST", "SHADOW", "DEMO", "HALTED"):
+        raise ValueError("설정의 mode는 BACKTEST, SHADOW, DEMO, HALTED 중 하나여야 합니다.")
     if config.get("environment") != "DEMO":
         raise ValueError("environment는 DEMO만 허용합니다. 실계좌는 실행 대상이 아닙니다.")
     return config
@@ -62,11 +65,31 @@ def limit_violations(engine, risk):
     return problems
 
 
-def demo_blockers(config, selected, engine, confirmed):
-    """DEMO 주문을 막는 사유 목록. 비어 있어야 시작한다."""
+def env_value(path, key):
+    """KEY=VALUE 형식 환경 파일에서 비밀이 아닌 한 항목만 읽는다. 없으면 None."""
+    try:
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == key and value.strip():
+                return value.strip()
+    except OSError:
+        pass
+    return None
+
+
+def demo_blockers(config, selected, engine, confirmed, *, mode="DEMO", position_loss_limit=None):
+    """DEMO(또는 HALTED) 주문을 막는 사유 목록. 비어 있어야 시작한다."""
     blockers = []
-    if config["mode"] != "DEMO":
-        blockers.append("설정 파일의 mode가 DEMO가 아닙니다")
+    if config["mode"] != mode:
+        blockers.append(f"설정 파일의 mode가 {mode}가 아닙니다")
+    try:
+        loss_limit = None if position_loss_limit is None else float(position_loss_limit)
+    except ValueError:
+        loss_limit = None
+    if loss_limit != float(config["risk"]["max_loss_per_trade_krw"]):
+        blockers.append("week04/.env의 WEEK04_MAX_POSITION_LOSS_KRW가 risk.max_loss_per_trade_krw와 다릅니다")
+    if engine.get("baseline_min_coverage") is None:
+        blockers.append("엔진 설정에 baseline_min_coverage가 없습니다(백테스트와 다른 기준선 정의)")
     approval = config.get("demo") or {}
     if approval.get("orders_approved") is not True or not approval.get("approved_by") \
             or not approval.get("approved_at") or not approval.get("approved_scope"):
@@ -75,9 +98,9 @@ def demo_blockers(config, selected, engine, confirmed):
         blockers.append("--confirm-demo-orders가 없습니다")
     if selected is None:
         blockers.append("selected_strategy.json이 없습니다")
-    elif selected.get("live_mode") != "DEMO_ELIGIBLE":
+    elif mode == "DEMO" and selected.get("live_mode") != "DEMO_ELIGIBLE":
         blockers.append(f"선정 전략의 live_mode가 {selected.get('live_mode')}입니다: {selected.get('reason')}")
-    elif selected.get("strategy_id") != "baseline_zscore":
+    elif mode == "DEMO" and selected.get("strategy_id") != "baseline_zscore":
         blockers.append("엔진에 연결된 전략은 baseline_zscore뿐입니다. 선정된 팩터 전략은 SHADOW 기록만 지원합니다")
     blockers.extend(limit_violations(engine, config["risk"]))
     return blockers
@@ -85,7 +108,7 @@ def demo_blockers(config, selected, engine, confirmed):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Week04 국내 스프레드 전략 실행 (BACKTEST/SHADOW/DEMO)")
-    parser.add_argument("--mode", choices=("BACKTEST", "SHADOW", "DEMO"), required=True)
+    parser.add_argument("--mode", choices=("BACKTEST", "SHADOW", "DEMO", "HALTED"), required=True)
     parser.add_argument("--config", default=str(WEEK04 / "config" / "domestic_demo.yaml"))
     parser.add_argument("--confirm-demo-orders", action="store_true")
     parser.add_argument("--llm-reviewer", choices=("mock", "configured"),
@@ -97,8 +120,8 @@ def main(argv=None):
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"설정 오류: {exc}", file=sys.stderr)
         return 2
-    if args.mode == "DEMO" and config["mode"] != "DEMO":
-        print("설정 파일의 mode가 DEMO가 아니므로 DEMO 주문을 시작하지 않습니다.", file=sys.stderr)
+    if args.mode in ("DEMO", "HALTED") and config["mode"] != args.mode:
+        print(f"설정 파일의 mode가 {args.mode}가 아니므로 DEMO 주문 경로를 시작하지 않습니다.", file=sys.stderr)
         return 2
     selected_path = WEEK04 / config["selected_strategy"]
     selected = json.loads(selected_path.read_text(encoding="utf-8")) if selected_path.exists() else None
@@ -127,13 +150,15 @@ def main(argv=None):
             print("경고: 엔진 설정이 위험 한도와 다릅니다(SHADOW는 주문하지 않으므로 계속):", *problems, sep="\n  ")
         return supervisor.main(["--mode", "SHADOW", "--llm-provider", args.llm_reviewer or "mock",
                                 "--prefix", args.prefix or "shadow", *common])
-    blockers = demo_blockers(config, selected, engine, args.confirm_demo_orders)
+    blockers = demo_blockers(config, selected, engine, args.confirm_demo_orders, mode=args.mode,
+                             position_loss_limit=env_value(WEEK04 / ".env", "WEEK04_MAX_POSITION_LOSS_KRW"))
     if blockers:
         print("DEMO 주문을 시작하지 않습니다:", *blockers, sep="\n  - ", file=sys.stderr)
         return 3
+    extra = ["--halt-entries"] if args.mode == "HALTED" else []
     return supervisor.main(["--mode", "DEMO", "--demo-orders", "--llm-provider", "configured",
                             "--daily-loss-limit", str(risk["daily_loss_limit_krw"]),
-                            "--prefix", args.prefix or "demo", *common])
+                            "--prefix", args.prefix or args.mode.lower(), *extra, *common])
 
 
 if __name__ == "__main__":
