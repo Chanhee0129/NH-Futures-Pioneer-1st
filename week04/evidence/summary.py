@@ -140,8 +140,12 @@ def final_manifest():
         file = SCREENSHOTS / row["file_name"] if row.get("file_name") else None
         row["file_exists"] = bool(file and file.is_file())
         row["file_bytes"] = file.stat().st_size if file and file.is_file() else 0
+        # A page rendered after the fact keeps the time of the event it shows in its notes.
+        notes = str(row.get("notes") or "")
+        row["event_at"] = (notes.split("event time ", 1)[1].split(";", 1)[0].strip()[:19]
+                           if "event time " in notes else str(row.get("captured_at") or "")[:19])
         out.append(row)
-    return out
+    return sorted(out, key=lambda item: (item["event_at"], item.get("file_name") or ""))
 
 
 def table(header, rows):
@@ -167,7 +171,7 @@ def build(day):
     split = split_pnl(rows)
     manifest = final_manifest()
     with (EVIDENCE / "evidence_manifest.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS + ["file_exists", "file_bytes"], extrasaction="ignore")
+        writer = csv.DictWriter(stream, fieldnames=FIELDS + ["event_at", "file_exists", "file_bytes"], extrasaction="ignore")
         writer.writeheader()
         writer.writerows(manifest)
     accounts = sorted(ACCOUNT.glob(f"account_{day}_*.json"))
@@ -229,7 +233,7 @@ def build(day):
          ("종료 시 보유 / 미체결", f"{reconciliation['open_positions_at_end']} / {reconciliation['pending_orders_at_end']}"),
          ("계좌 현금 변화 / 원장 계산 / 차이", f"{money(change)} / {money(total)} / {reconciliation['account_minus_computed_krw']}원"),
          ("신규 진입 중지의 재시작 후 유지", "확인" if (halt.get("finding") or {}).get("halt_carried_across_restarts") else "기록 없음")]
-    b = [(str(r.get("captured_at"))[11:19], r.get("event_type"),
+    b = [(r["event_at"][11:19], str(r.get("captured_at"))[11:19], r.get("event_type"),
           f"`week04/screenshots/{r['file_name']}`" if r.get("file_name") else "(파일 없음)",
           "검증" if str(r.get("operator_approved_demo_validation")) == "True" else ("전략" if str(r.get("strategy_trade")) == "True" else "운영"),
           r.get("caption")) for r in manifest if r.get("file_exists") or not r.get("file_name")]
@@ -242,7 +246,7 @@ def build(day):
     text = [f"# 장 마감 운영 요약 — {stamp}", "",
             "모든 값은 기록 파일에서 계산했다(`week04/evidence/summary.py`). 전략 성과와 주문 경로 검증 거래의 손익은 합치지 않는다.", "",
             "## 표 A. 일일 운영 요약", "", table(["항목", "값"], a), "",
-            "## 표 B. 이벤트 증거 목록", "", table(["캡처 시각", "이벤트", "파일", "구분", "설명"], b), "",
+            "## 표 B. 이벤트 증거 목록", "", table(["이벤트 시각", "캡처 시각", "이벤트", "파일", "구분", "설명"], b), "",
             "## 표 C. 거래 상세", "",
             table(["거래", "구분", "단계", "종목", "매매", "수량", "유형", "거래소 체결시각", "체결가", "미체결", "주문번호(해시)"], c) if c else "거래 없음", "",
             "## 손익 분리", "",
