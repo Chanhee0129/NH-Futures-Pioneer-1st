@@ -1,0 +1,734 @@
+{
+ "selected_at": "2026-11-12T09:35:36.179399+09:00",
+ "pair": "hynix_mini",
+ "pair_description": "SK하이닉스 주식선물(A) vs 미니코스피200 선물(B) — 현재 한도에서는 주문 불가",
+ "live_symbols": {
+  "leg_a": "A506C000",
+  "leg_b": "A056C000"
+ },
+ "strategy_id": "baseline_zscore",
+ "strategy_name": "Baseline Z-score",
+ "kind": "baseline",
+ "live_mode": "SHADOW",
+ "llm_contribution": false,
+ "reason": "Baseline이 비용·위험 검증을 통과하지 못해 신규 주문 중단, SHADOW 관측만 수행",
+ "baseline_check": {
+  "passed": false,
+  "reasons": [
+   "표본 외 비용 차감 순손익 -4,697,491원 ≤ 0",
+   "Test 순손익 -3,821,274원 ≤ 0",
+   "비용 스트레스(슬리피지 1틱) Test 순손익 -2,706,853원 ≤ 0"
+  ]
+ },
+ "challengers": [
+  {
+   "strategy": "single:F71991caf89",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 3건 < 8건",
+    "Test 수익의 492%가 하루에 집중",
+    "Test 거래 2건 < 5건"
+   ]
+  },
+  {
+   "strategy": "single:Fb7b837f286",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건"
+   ]
+  },
+  {
+   "strategy": "single:F2a2149fb67",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 3건 < 8건",
+    "표본 외 비용 차감 순손익 -107,313원 ≤ 0",
+    "Test 순손익 -119,257원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F75e732bc62",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ff52bdf20de",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F7dc3f11527",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ffec2a9b0d9",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F6634670a47",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F089c4e119d",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F55da239cfe",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F21f908fb26",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ffd579ca31e",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ff96803142b",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 수익의 100%가 하루에 집중",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F7c3a1c799b",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 4건 < 8건",
+    "표본 외 비용 차감 순손익 -860,547원 ≤ 0",
+    "Test 순손익 -847,270원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 3건 < 5건",
+    "Walk-forward 순손익 -882,565원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Fc41ec1072c",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 6건 < 8건",
+    "표본 외 비용 차감 순손익 -278,116원 ≤ 0",
+    "Test 순손익 -257,217원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F21f908fb26",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -1,711,383원 ≤ 0",
+    "Test 순손익 -1,682,240원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -398,964원 ≤ 0",
+    "Walk-forward 순손익 -1,711,383원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F2a2149fb67",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,121,279원 ≤ 0",
+    "Test 순손익 -2,053,736원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,529,398원 ≤ 0",
+    "Walk-forward 순손익 -2,121,279원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ff52bdf20de",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,994,019원 ≤ 0",
+    "Test 순손익 -2,920,777원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,876,229원 ≤ 0",
+    "Walk-forward 순손익 -3,064,155원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ffec2a9b0d9",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -756,656원 ≤ 0",
+    "Test 순손익 -675,793원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -392,701원 ≤ 0",
+    "Walk-forward 순손익 -756,656원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fc41ec1072c",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,171,369원 ≤ 0",
+    "Test 순손익 -2,061,885원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,474,199원 ≤ 0",
+    "Walk-forward 순손익 -2,171,369원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "llm_multi_factor",
+   "kind": "llm_multi",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 2건 < 8건",
+    "표본 외 비용 차감 순손익 -411,005원 ≤ 0",
+    "Test 순손익 -300,568원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -226,061원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F089c4e119d",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -1,909,053원 ≤ 0",
+    "Test 순손익 -1,774,806원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,386,181원 ≤ 0",
+    "Walk-forward 순손익 -1,909,053원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F55da239cfe",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,541,942원 ≤ 0",
+    "Test 순손익 -2,403,819원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,745,524원 ≤ 0",
+    "Walk-forward 순손익 -2,541,942원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ffcabe386eb",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 3건 < 8건",
+    "표본 외 비용 차감 순손익 -957,651원 ≤ 0",
+    "Test 순손익 -810,159원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 2건 < 5건",
+    "Walk-forward 순손익 -151,674원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F00afebdb46",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 4건 < 8건",
+    "표본 외 비용 차감 순손익 -652,509원 ≤ 0",
+    "Test 순손익 -503,618원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 2건 < 5건",
+    "Walk-forward 순손익 -491,929원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ffd579ca31e",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,297,541원 ≤ 0",
+    "Test 순손익 -2,145,585원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,234,913원 ≤ 0",
+    "Walk-forward 순손익 -2,044,801원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fb7b837f286",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -1,711,344원 ≤ 0",
+    "Test 순손익 -1,548,861원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -920,084원 ≤ 0",
+    "Walk-forward 순손익 -1,786,573원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F6634670a47",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,357,700원 ≤ 0",
+    "Test 순손익 -2,094,443원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,613,014원 ≤ 0",
+    "Walk-forward 순손익 -2,357,700원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ffcabe386eb",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -2,931,935원 ≤ 0",
+    "Test 순손익 -2,652,557원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,876,229원 ≤ 0",
+    "Walk-forward 순손익 -2,931,935원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F00afebdb46",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -3,200,155원 ≤ 0",
+    "Test 순손익 -2,920,777원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,876,229원 ≤ 0",
+    "Walk-forward 순손익 -3,200,155원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F7dc3f11527",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -4,291,022원 ≤ 0",
+    "Test 순손익 -3,468,646원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -2,318,692원 ≤ 0",
+    "Walk-forward 순손익 -4,291,022원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F75e732bc62",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -3,429,010원 ≤ 0",
+    "Test 순손익 -2,594,458원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -1,968,976원 ≤ 0",
+    "Walk-forward 순손익 -3,591,243원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F7c3a1c799b",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -4,256,003원 ≤ 0",
+    "Test 순손익 -3,390,135원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -2,584,613원 ≤ 0",
+    "Walk-forward 순손익 -3,379,185원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F71991caf89",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -4,697,491원 ≤ 0",
+    "Test 순손익 -3,821,274원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -2,706,853원 ≤ 0",
+    "Validation 순손익이 Baseline 이하",
+    "Test 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -4,697,491원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ff96803142b",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 비용 차감 순손익 -3,551,520원 ≤ 0",
+    "Test 순손익 -2,675,303원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 -2,216,804원 ≤ 0",
+    "Validation 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -3,551,520원 ≤ 0"
+   ]
+  }
+ ],
+ "policy": {
+  "min_test_trades": 5,
+  "min_oos_trades": 8,
+  "max_best_day_share": 0.6,
+  "theta_grid": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "ranking": "validation net PnL only; test is read once for the final check"
+ },
+ "parameters": {
+  "baseline": {
+   "window": 60,
+   "entry_z": 2.0,
+   "exit_z": 0.5,
+   "stop_z": 3.5,
+   "rearm_z": 1.0,
+   "max_hold_bars": 30
+  },
+  "theta": null,
+  "horizon": null
+ },
+ "factor_gate": null,
+ "factors": [],
+ "cost_model": {
+  "primary_scenario": "today_tick_base",
+  "slippage_ticks_per_fill": 0.5,
+  "cost_buffer": 1.5,
+  "cost_gate": true,
+  "leg_a_tick_bps_today": 7.92,
+  "leg_a_spread_ticks": 1.0,
+  "leg_b_spread_ticks": 4.0,
+  "fees": {
+   "leg_a_rate": 8.5e-05,
+   "leg_b_rate": 1.45e-05,
+   "source": "NH public HTS schedule 2026-09-07, account rate unverified"
+  },
+  "quotes": "no historical quotes: spread width is an assumption checked against live observations"
+ },
+ "data": {
+  "sessions": [
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11"
+  ],
+  "splits": {
+   "train": [
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27"
+   ],
+   "validation": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03"
+   ],
+   "test": [
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11"
+   ]
+  },
+  "bars": 8631,
+  "bar": "1 minute",
+  "contracts_by_session": {
+   "2026-10-13": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-14": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-15": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-16": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-19": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-20": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-21": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-22": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-23": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-26": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-27": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-28": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-29": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-10-30": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-02": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-03": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-04": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-05": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-06": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-09": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-10": [
+    "A506B000",
+    "A056B000"
+   ],
+   "2026-11-11": [
+    "A506B000",
+    "A056B000"
+   ]
+  },
+  "sample_warning": "거래일 21일. 10~20거래일 표본은 성과의 확정적 근거가 아님"
+ },
+ "performance": {
+  "baseline_zscore": {
+   "train": {
+    "trades": 23,
+    "net_pnl": -2826385.312606,
+    "win_rate": 0.304348,
+    "max_drawdown": 3344611.959106
+   },
+   "validation": {
+    "trades": 8,
+    "net_pnl": -876216.752259,
+    "win_rate": 0.125,
+    "max_drawdown": 876216.752259
+   },
+   "test": {
+    "trades": 20,
+    "net_pnl": -3821274.142771,
+    "win_rate": 0.2,
+    "max_drawdown": 3857464.189662
+   },
+   "walk_forward": {
+    "trades": 28,
+    "net_pnl": -4697490.895029
+   }
+  },
+  "relative_momentum": {
+   "train": {
+    "trades": 11,
+    "net_pnl": -1561263.895994,
+    "win_rate": 0.090909,
+    "max_drawdown": 1561263.895994
+   },
+   "validation": {
+    "trades": 1,
+    "net_pnl": -98779.462251,
+    "win_rate": 0.0,
+    "max_drawdown": 98779.462251
+   },
+   "test": {
+    "trades": 6,
+    "net_pnl": -978727.600691,
+    "win_rate": 0.333333,
+    "max_drawdown": 1011795.214479
+   },
+   "walk_forward": {
+    "trades": 7,
+    "net_pnl": -1077507.062943
+   }
+  },
+  "single:F71991caf89": {
+   "train": {
+    "trades": 4,
+    "net_pnl": -275002.398497,
+    "win_rate": 0.5,
+    "max_drawdown": 482096.178411
+   },
+   "validation": {
+    "trades": 1,
+    "net_pnl": 43617.092959,
+    "win_rate": 1.0,
+    "max_drawdown": 0.0
+   },
+   "test": {
+    "trades": 2,
+    "net_pnl": 21917.285928,
+    "win_rate": 0.5,
+    "max_drawdown": 85941.724398
+   },
+   "walk_forward": {
+    "trades": 1,
+    "net_pnl": 107859.010326
+   }
+  },
+  "llm_multi_factor": {
+   "train": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "validation": {
+    "trades": 1,
+    "net_pnl": -110437.142115,
+    "win_rate": 0.0,
+    "max_drawdown": 110437.142115
+   },
+   "test": {
+    "trades": 1,
+    "net_pnl": -300568.354081,
+    "win_rate": 0.0,
+    "max_drawdown": 300568.354081
+   },
+   "walk_forward": {
+    "trades": 2,
+    "net_pnl": -226060.548596
+   }
+  }
+ },
+ "headline": {
+  "Baseline Z-score": "baseline_zscore",
+  "Relative Momentum": "relative_momentum",
+  "LLM-generated Single Factor": "single:F71991caf89",
+  "LLM-generated Multi Factor": "llm_multi_factor"
+ },
+ "dsl_version": "1.0"
+}

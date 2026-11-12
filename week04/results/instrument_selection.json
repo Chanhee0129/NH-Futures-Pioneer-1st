@@ -1,0 +1,412 @@
+{
+ "selected_at": "2026-11-12T09:35:38.049438+09:00",
+ "source": {
+  "contracts": "NH public master stk_fut_opt.mst + /domestic/price + /domestic/price-all-futures(prd 05)",
+  "daily": "NH /domestic/chart-daily (same contract month, no roll)",
+  "intraday": "NH /domestic/chart-minute 1-minute bars (week04/data/research/minute_bars)",
+  "account": "NH DEMO orderable-quantity / deposit (read-only)"
+ },
+ "criteria": [
+  "both legs orderable in NH domestic DEMO",
+  "valid contract month",
+  "quote width and volume",
+  "stability of the price relationship",
+  "integer hedge within limits",
+  "cost-adjusted opportunity (typical reversion / cost-gate requirement)",
+  "execution engine reuse"
+ ],
+ "selected_pair": "samsung_mini",
+ "selected_legs": [
+  {
+   "name": "삼성전자",
+   "symbol": "A116C000",
+   "contract_month": "2026-12",
+   "expiry_date": "2026-12-10",
+   "multiplier": 10.0,
+   "last_price": 208500.0,
+   "bid_ask_spread_bps_snapshot": 23.952095808383234,
+   "volume_today_at_check": 40143,
+   "open_interest": 3687676,
+   "identity_verified_by_price_response": true,
+   "demo_orderable_quantity": {
+    "BUY": 128,
+    "SELL": 128
+   },
+   "live_quote_width": {
+    "samples": 12629,
+    "median_width": 500.0,
+    "p90_width": 500.0,
+    "median_width_bps": 23.72479240806643
+   }
+  },
+  {
+   "name": "미니코스피200",
+   "symbol": "A056C000",
+   "contract_month": "2026-12",
+   "expiry_date": "2026-12-10",
+   "multiplier": 50000.0,
+   "last_price": 839.88,
+   "bid_ask_spread_bps_snapshot": 1.1905470563724032,
+   "volume_today_at_check": 2221,
+   "open_interest": 53104,
+   "identity_verified_by_price_response": true,
+   "demo_orderable_quantity": {
+    "BUY": 11,
+    "SELL": 11
+   },
+   "live_quote_width": {
+    "samples": 12629,
+    "median_width": 0.08000000000004093,
+    "p90_width": 0.13999999999998636,
+    "median_width_bps": 0.9553835865091148
+   }
+  }
+ ],
+ "decision_basis": {
+  "opportunity_to_cost_ratio": {
+   "samsung_hynix": 0.35011258235989684,
+   "samsung_mini": 0.29115618359840906,
+   "hynix_mini": 0.8940306158179678
+  },
+  "note": "변동성이 아니라 비용 차감 기대손익(비용 게이트 통과 가능성)과 체결 가능성으로 결정"
+ },
+ "candidates": {
+  "samsung_hynix": {
+   "description": "삼성전자 주식선물(A) vs SK하이닉스 주식선물(B)",
+   "legs": [
+    {
+     "name": "삼성전자",
+     "symbol": "A116C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 10.0,
+     "last_price": 208500.0,
+     "bid_ask_spread_bps_snapshot": 23.952095808383234,
+     "volume_today_at_check": 40143,
+     "open_interest": 3687676,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": 128,
+      "SELL": 128
+     },
+     "live_quote_width": {
+      "samples": 12629,
+      "median_width": 500.0,
+      "p90_width": 500.0,
+      "median_width_bps": 23.72479240806643
+     }
+    },
+    {
+     "name": "SK하이닉스",
+     "symbol": "A506C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 10.0,
+     "last_price": 1263000.0,
+     "bid_ask_spread_bps_snapshot": 7.914523149980214,
+     "volume_today_at_check": 10321,
+     "open_interest": 797150,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": null,
+      "SELL": null
+     },
+     "live_quote_width": null
+    }
+   ],
+   "daily_relationship_20d": {
+    "ready": true,
+    "beta": 0.7543459367832044,
+    "r_squared": 0.8634460711037354,
+    "samples": 20,
+    "first": "2026-10-14",
+    "last": "2026-11-11"
+   },
+   "intraday": {
+    "sessions": 21,
+    "first_session": "2026-10-14",
+    "last_session": "2026-11-11",
+    "prior_beta_last": 0.6624753954472248,
+    "prior_beta_std": 0.03220740994977988,
+    "prior_beta_min": 0.6624753954472248,
+    "prior_beta_max": 0.8029819793605522,
+    "spread_sigma60_bps_median": 21.51931117960606,
+    "spread_sigma60_bps_p90": 37.42769989438301,
+    "entry_band_bar_share": 0.08969210174029452,
+    "stale_bar_share": 0.0,
+    "integer_hedge": {
+     "qa": 9,
+     "qb": 1,
+     "effective_beta": 0.6730615507593924,
+     "hedge_error": 0.01597969582707459,
+     "gross_notional": 31395000.0
+    },
+    "ar1_reversion_per_bar": 0.040357067292390365,
+    "half_life_bars": 16.82640754477762,
+    "round_trip_cost_krw": {
+     "bid_ask": 55000.0,
+     "slippage": 55000.0,
+     "fees": 5337.150000000001,
+     "total": 115337.15
+    },
+    "round_trip_cost_bps_of_leg_a": 61.46397548627765,
+    "required_move_bps_for_cost_gate": 92.19596322941646,
+    "typical_reversion_bps_at_z2": 32.27896676940909,
+    "opportunity_to_cost_ratio": 0.35011258235989684,
+    "share_of_bars_passing_cost_gate": 0.004016064257028112,
+    "baseline_gate_on_base": {
+     "trades": 5,
+     "net_pnl": -603119.935611509,
+     "win_rate": 0.4,
+     "expectancy": -120623.9871223018
+    },
+    "baseline_gate_off_base": {
+     "trades": 153,
+     "net_pnl": -19137614.634220637,
+     "win_rate": 0.013071895424836602,
+     "expectancy": -125082.44858967737
+    },
+    "baseline_gate_off_frictionless": {
+     "trades": 153,
+     "net_pnl": -46000.0,
+     "win_rate": 0.5424836601307189,
+     "expectancy": -300.65359477124184
+    }
+   },
+   "engine_reuse": "주식선물–주식선물 조합은 엔진 설정으로 표현 가능하나 DEMO 주문 경로 미검증",
+   "tradable_under_current_limits": true,
+   "requires_limit_change": null
+  },
+  "samsung_mini": {
+   "description": "삼성전자 주식선물(A) vs 미니코스피200 선물(B)",
+   "legs": [
+    {
+     "name": "삼성전자",
+     "symbol": "A116C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 10.0,
+     "last_price": 208500.0,
+     "bid_ask_spread_bps_snapshot": 23.952095808383234,
+     "volume_today_at_check": 40143,
+     "open_interest": 3687676,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": 128,
+      "SELL": 128
+     },
+     "live_quote_width": {
+      "samples": 12629,
+      "median_width": 500.0,
+      "p90_width": 500.0,
+      "median_width_bps": 23.72479240806643
+     }
+    },
+    {
+     "name": "미니코스피200",
+     "symbol": "A056C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 50000.0,
+     "last_price": 839.88,
+     "bid_ask_spread_bps_snapshot": 1.1905470563724032,
+     "volume_today_at_check": 2221,
+     "open_interest": 53104,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": 11,
+      "SELL": 11
+     },
+     "live_quote_width": {
+      "samples": 12629,
+      "median_width": 0.08000000000004093,
+      "p90_width": 0.13999999999998636,
+      "median_width_bps": 0.9553835865091148
+     }
+    }
+   ],
+   "daily_relationship_20d": {
+    "ready": true,
+    "beta": 1.18459156609706,
+    "r_squared": 0.9608944754594887,
+    "samples": 20,
+    "first": "2026-10-14",
+    "last": "2026-11-11"
+   },
+   "intraday": {
+    "sessions": 21,
+    "first_session": "2026-10-14",
+    "last_session": "2026-11-11",
+    "prior_beta_last": 1.0421985426690252,
+    "prior_beta_std": 0.07625721477667496,
+    "prior_beta_min": 1.0421985426690252,
+    "prior_beta_max": 1.2967171369459793,
+    "spread_sigma60_bps_median": 14.916278997447773,
+    "spread_sigma60_bps_p90": 25.17768912880433,
+    "entry_band_bar_share": 0.080798247748844,
+    "stale_bar_share": 0.0,
+    "integer_hedge": {
+     "qa": 19,
+     "qb": 1,
+     "effective_beta": 1.0600530102234003,
+     "hedge_error": 0.01713154147064011,
+     "gross_notional": 81609000.0
+    },
+    "ar1_reversion_per_bar": 0.06719331129538501,
+    "half_life_bars": 9.965125901396602,
+    "round_trip_cost_krw": {
+     "bid_ask": 99000.0,
+     "slippage": 96000.0,
+     "fees": 7952.376,
+     "total": 202952.376
+    },
+    "round_trip_cost_bps_of_leg_a": 51.23119424460431,
+    "required_move_bps_for_cost_gate": 76.84679136690649,
+    "typical_reversion_bps_at_z2": 22.374418496171657,
+    "opportunity_to_cost_ratio": 0.29115618359840906,
+    "share_of_bars_passing_cost_gate": 0.0007301046483329277,
+    "baseline_gate_on_base": {
+     "trades": 3,
+     "net_pnl": -859787.6485491458,
+     "win_rate": 0.0,
+     "expectancy": -286595.88284971524
+    },
+    "baseline_gate_off_base": {
+     "trades": 194,
+     "net_pnl": -33495007.24452426,
+     "win_rate": 0.0,
+     "expectancy": -172654.6765181663
+    },
+    "baseline_gate_off_frictionless": {
+     "trades": 194,
+     "net_pnl": 2455999.999999991,
+     "win_rate": 0.5979381443298969,
+     "expectancy": 12659.793814432944
+    }
+   },
+   "engine_reuse": "기존 엔진·주문 경로 그대로 사용(2026-11-11 동일 구조로 DEMO 4건 체결 실증)",
+   "tradable_under_current_limits": true,
+   "requires_limit_change": null
+  },
+  "hynix_mini": {
+   "description": "SK하이닉스 주식선물(A) vs 미니코스피200 선물(B) — 현재 한도에서는 주문 불가",
+   "legs": [
+    {
+     "name": "SK하이닉스",
+     "symbol": "A506C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 10.0,
+     "last_price": 1263000.0,
+     "bid_ask_spread_bps_snapshot": 7.914523149980214,
+     "volume_today_at_check": 10321,
+     "open_interest": 797150,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": null,
+      "SELL": null
+     },
+     "live_quote_width": null
+    },
+    {
+     "name": "미니코스피200",
+     "symbol": "A056C000",
+     "contract_month": "2026-12",
+     "expiry_date": "2026-12-10",
+     "multiplier": 50000.0,
+     "last_price": 839.88,
+     "bid_ask_spread_bps_snapshot": 1.1905470563724032,
+     "volume_today_at_check": 2221,
+     "open_interest": 53104,
+     "identity_verified_by_price_response": true,
+     "demo_orderable_quantity": {
+      "BUY": 11,
+      "SELL": 11
+     },
+     "live_quote_width": {
+      "samples": 12629,
+      "median_width": 0.08000000000004093,
+      "p90_width": 0.13999999999998636,
+      "median_width_bps": 0.9553835865091148
+     }
+    }
+   ],
+   "daily_relationship_20d": {
+    "ready": true,
+    "beta": 1.4403416587903832,
+    "r_squared": 0.9362144949494294,
+    "samples": 20,
+    "first": "2026-10-14",
+    "last": "2026-11-11"
+   },
+   "intraday": {
+    "sessions": 21,
+    "first_session": "2026-10-14",
+    "last_session": "2026-11-11",
+    "prior_beta_last": 1.3900886617705124,
+    "prior_beta_std": 0.10238383069617243,
+    "prior_beta_min": 1.182337248201742,
+    "prior_beta_max": 1.5107030904831809,
+    "spread_sigma60_bps_median": 17.437653344983136,
+    "spread_sigma60_bps_p90": 33.25007684489209,
+    "entry_band_bar_share": 0.10308402136959689,
+    "stale_bar_share": 0.0,
+    "integer_hedge": {
+     "qa": 5,
+     "qb": 2,
+     "effective_beta": 1.329976247030879,
+     "hedge_error": 0.043243583228044,
+     "gross_notional": 147138000.0
+    },
+    "ar1_reversion_per_bar": 0.025983704513230413,
+    "half_life_bars": 26.328131961828177,
+    "round_trip_cost_krw": {
+     "bid_ask": 58000.0,
+     "slippage": 52000.0,
+     "fees": 13171.152,
+     "total": 123171.152
+    },
+    "round_trip_cost_bps_of_leg_a": 19.50453713380839,
+    "required_move_bps_for_cost_gate": 29.256805700712587,
+    "typical_reversion_bps_at_z2": 26.156480017474706,
+    "opportunity_to_cost_ratio": 0.8940306158179678,
+    "share_of_bars_passing_cost_gate": 0.06180184555609519,
+    "baseline_gate_on_base": {
+     "trades": 51,
+     "net_pnl": -7523876.20763531,
+     "win_rate": 0.23529411764705882,
+     "expectancy": -147526.98446343743
+    },
+    "baseline_gate_off_base": {
+     "trades": 87,
+     "net_pnl": -10065919.714317415,
+     "win_rate": 0.26436781609195403,
+     "expectancy": -115700.2266013496
+    },
+    "baseline_gate_off_frictionless": {
+     "trades": 87,
+     "net_pnl": 836000.0000001045,
+     "win_rate": 0.4827586206896552,
+     "expectancy": 9609.195402300053
+    }
+   },
+   "engine_reuse": "엔진의 prepare-stock --stock hynix로 설정 가능. 단 지수 3계약·총명목 한도 변경 필요",
+   "tradable_under_current_limits": false,
+   "requires_limit_change": {
+    "index_max_contracts": "1 -> 3",
+    "max_gross_notional": "100,000,000 -> 230,000,000"
+   },
+   "integer_hedge_under_current_limits": null
+  }
+ },
+ "rejected": {
+  "hynix_mini": {
+   "reason": "현재 한도(미니 1계약·총명목 1억원·헤지 오차 5%)에서는 정수 계약 조합이 없어 주문 불가. 비용 대비 기회는 가장 크지만 한도 변경은 사용자 승인·설정 기록이 필요하므로 오늘 거래 대상에서 제외"
+  }
+ },
+ "limits_used": {
+  "max_gross_notional": 100000000,
+  "max_hedge_error": 0.05,
+  "cost": "오늘 호가단위, 호가폭 교차 + 체결당 0.5틱 슬리피지 + 수수료, 비용 버퍼 1.5"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "task": "Propose 10 distinct spread factors.",
+ "round": 1,
+ "dsl": {
+  "version": "1.0",
+  "input_columns": {
+   "a_open": "price",
+   "a_high": "price",
+   "a_low": "price",
+   "a_close": "price",
+   "b_open": "price",
+   "b_high": "price",
+   "b_low": "price",
+   "b_close": "price",
+   "a_volume": "volume",
+   "b_volume": "volume",
+   "spread": "ratio",
+   "tod": "ratio"
+  },
+  "column_notes": {
+   "a_*": "leg A (stock future) 1-minute bar",
+   "b_*": "leg B 1-minute bar",
+   "spread": "log(a_close/a_ref) - beta*log(b_close/b_ref); ref = session's first bar, beta from prior sessions only",
+   "tod": "fraction of the session elapsed (0 at 09:00, 1 at 15:34)"
+  },
+  "functions": {
+   "lag(x, n)": "value n bars ago, n>=1",
+   "delta(x, n)": "x - lag(x, n)",
+   "log_return(x, n)": "log(x/lag(x,n))",
+   "rolling_mean|rolling_std|rolling_sum|rolling_min|rolling_max|rolling_zscore|ema(x, w)": "trailing window w>=2 bars including the current bar",
+   "rolling_corr(x, y, w)": "trailing correlation",
+   "rolling_beta(y, x, w)": "trailing OLS slope of y on x",
+   "abs(x) | sign(x) | log(x) | since_open(x)": "since_open = x minus its first value of the session",
+   "min(x, y) | max(x, y) | clip(x, lo, hi)": "",
+   "+ - * /": "arithmetic; division by ~0 gives NaN"
+  },
+  "rules": [
+   "Only the listed names. No attribute access, indexing, keyword arguments, strings, comparisons, conditionals.",
+   "Windows and lags are positive integer constants <= 240. Total lookback <= 300 bars.",
+   "Rolling statistics restart every session and need a full window, so large windows delay the first signal.",
+   "The result must be dimensionless: never output a raw price or volume; use ratios, logs differences, returns, z-scores, correlations.",
+   "prices can only be added/subtracted/compared with prices, volumes with volumes; log(price)-log(price) is allowed.",
+   "At most 40 nodes, depth 8."
+  ]
+ },
+ "train_statistics": {
+  "pair": "삼성전자 주식선물(A) vs 미니코스피200 선물(B)",
+  "train_window": [
+   "2026-10-14",
+   "2026-10-27"
+  ],
+  "train_sessions": 10,
+  "bars": 3906,
+  "bar": "1 minute",
+  "costs": {
+   "note": "round trip, both legs, crossing the quoted spread plus slippage and fees; live tick regime",
+   "round_trip_cost_bps_of_leg_a_notional": 51.3,
+   "required_spread_move_bps_to_pass_cost_gate": 77.0,
+   "leg_a_tick_bps": 23.9
+  },
+  "spread_change_std_bps": {
+   "1bar": 15.6,
+   "5bar": 19.09,
+   "10bar": 21.53,
+   "30bar": 27.36,
+   "60bar": 33.78
+  },
+  "spread_change_autocorr": {
+   "lag1": -0.4092,
+   "lag5": -0.0024,
+   "lag10": -0.0142
+  },
+  "forward_reversal_corr": {
+   "corr(z60, fwd_10bar_change)": -0.3479,
+   "corr(z60, fwd_30bar_change)": -0.2705,
+   "corr(z60, fwd_60bar_change)": -0.1676
+  },
+  "leg_return_corr_1bar": 0.7444,
+  "leg_vol_ratio_a_over_b": 1.7064,
+  "prior_session_betas": [
+   1.0661,
+   1.1548,
+   1.1928,
+   1.2102,
+   1.2114,
+   1.2346,
+   1.2347,
+   1.2572,
+   1.22,
+   1.2078
+  ],
+  "abs_spread_change_bps_by_session_quarter": [
+   13.016,
+   11.804,
+   11.481,
+   12.619
+  ],
+  "a_volume_share_by_session_quarter": [
+   0.361,
+   0.1739,
+   0.1661,
+   0.299
+  ],
+  "zero_volume_bar_share": {
+   "a": 0.0,
+   "b": 0.0
+  }
+ },
+ "existing_factors_do_not_duplicate": [
+  {
+   "name": "seed_spread_z60",
+   "formula": "rolling_zscore(spread, 60)"
+  },
+  {
+   "name": "seed_relmom_10",
+   "formula": "rolling_zscore(delta(spread, 10), 60)"
+  },
+  {
+   "name": "seed_relvol_shock",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 5) / rolling_sum(b_volume, 5)), 60) * sign(delta(spread, 5))"
+  },
+  {
+   "name": "seed_vol_ratio",
+   "formula": "log(rolling_std(log_return(a_close, 1), 30) / rolling_std(log_return(b_close, 1), 30)) * sign(rolling_zscore(spread, 60))"
+  },
+  {
+   "name": "seed_beta_stability",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 60) - rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)"
+  },
+  {
+   "name": "seed_mr_speed",
+   "formula": "rolling_corr(delta(spread, 1), lag(spread, 1) - rolling_mean(lag(spread, 1), 30), 60) * rolling_zscore(spread, 30)"
+  },
+  {
+   "name": "seed_spread_vol_expansion",
+   "formula": "log(rolling_std(spread, 10) / rolling_std(spread, 60)) * sign(delta(spread, 10))"
+  },
+  {
+   "name": "seed_time_of_day",
+   "formula": "rolling_zscore(spread, 60) * (tod - 0.5)"
+  }
+ ],
+ "output_fields": {
+  "holding_horizon": [
+   5,
+   10,
+   20,
+   30,
+   60
+  ],
+  "category": [
+   "spread_zscore",
+   "relative_momentum",
+   "relative_volume_shock",
+   "volatility_ratio",
+   "beta_stability",
+   "mean_reversion_speed",
+   "spread_volatility_expansion",
+   "time_of_day",
+   "composite"
+  ]
+ }
+}

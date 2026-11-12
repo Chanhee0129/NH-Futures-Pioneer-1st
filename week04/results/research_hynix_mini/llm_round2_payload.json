@@ -1,0 +1,393 @@
+{
+ "task": "Propose 10 distinct spread factors. Use the TRAIN-window diagnostics of earlier proposals: fix invalid formulas, drop mechanisms with no train signal, and propose refinements or new mechanisms. Validation and test results are withheld on purpose.",
+ "round": 2,
+ "dsl": {
+  "version": "1.0",
+  "input_columns": {
+   "a_open": "price",
+   "a_high": "price",
+   "a_low": "price",
+   "a_close": "price",
+   "b_open": "price",
+   "b_high": "price",
+   "b_low": "price",
+   "b_close": "price",
+   "a_volume": "volume",
+   "b_volume": "volume",
+   "spread": "ratio",
+   "tod": "ratio"
+  },
+  "column_notes": {
+   "a_*": "leg A (stock future) 1-minute bar",
+   "b_*": "leg B 1-minute bar",
+   "spread": "log(a_close/a_ref) - beta*log(b_close/b_ref); ref = session's first bar, beta from prior sessions only",
+   "tod": "fraction of the session elapsed (0 at 09:00, 1 at 15:34)"
+  },
+  "functions": {
+   "lag(x, n)": "value n bars ago, n>=1",
+   "delta(x, n)": "x - lag(x, n)",
+   "log_return(x, n)": "log(x/lag(x,n))",
+   "rolling_mean|rolling_std|rolling_sum|rolling_min|rolling_max|rolling_zscore|ema(x, w)": "trailing window w>=2 bars including the current bar",
+   "rolling_corr(x, y, w)": "trailing correlation",
+   "rolling_beta(y, x, w)": "trailing OLS slope of y on x",
+   "abs(x) | sign(x) | log(x) | since_open(x)": "since_open = x minus its first value of the session",
+   "min(x, y) | max(x, y) | clip(x, lo, hi)": "",
+   "+ - * /": "arithmetic; division by ~0 gives NaN"
+  },
+  "rules": [
+   "Only the listed names. No attribute access, indexing, keyword arguments, strings, comparisons, conditionals.",
+   "Windows and lags are positive integer constants <= 240. Total lookback <= 300 bars.",
+   "Rolling statistics restart every session and need a full window, so large windows delay the first signal.",
+   "The result must be dimensionless: never output a raw price or volume; use ratios, logs differences, returns, z-scores, correlations.",
+   "prices can only be added/subtracted/compared with prices, volumes with volumes; log(price)-log(price) is allowed.",
+   "At most 40 nodes, depth 8."
+  ]
+ },
+ "train_statistics": {
+  "pair": "SK하이닉스 주식선물(A) vs 미니코스피200 선물(B) — 현재 한도에서는 주문 불가",
+  "train_window": [
+   "2026-10-14",
+   "2026-10-27"
+  ],
+  "train_sessions": 10,
+  "bars": 3921,
+  "bar": "1 minute",
+  "costs": {
+   "note": "round trip, both legs, crossing the quoted spread plus slippage and fees; live tick regime",
+   "round_trip_cost_bps_of_leg_a_notional": 19.5,
+   "required_spread_move_bps_to_pass_cost_gate": 29.3,
+   "leg_a_tick_bps": 7.9
+  },
+  "spread_change_std_bps": {
+   "1bar": 9.91,
+   "5bar": 18.74,
+   "10bar": 24.85,
+   "30bar": 38.87,
+   "60bar": 46.53
+  },
+  "spread_change_autocorr": {
+   "lag1": -0.1308,
+   "lag5": -0.0032,
+   "lag10": 0.0133
+  },
+  "forward_reversal_corr": {
+   "corr(z60, fwd_10bar_change)": -0.1136,
+   "corr(z60, fwd_30bar_change)": -0.2018,
+   "corr(z60, fwd_60bar_change)": -0.187
+  },
+  "leg_return_corr_1bar": 0.8862,
+  "leg_vol_ratio_a_over_b": 1.5629,
+  "prior_session_betas": [
+   1.2266,
+   1.2003,
+   1.1823,
+   1.2602,
+   1.3317,
+   1.3757,
+   1.4189,
+   1.5073,
+   1.4638,
+   1.4459
+  ],
+  "abs_spread_change_bps_by_session_quarter": [
+   9.77,
+   6.281,
+   5.942,
+   7.338
+  ],
+  "a_volume_share_by_session_quarter": [
+   0.378,
+   0.1433,
+   0.1407,
+   0.3381
+  ],
+  "zero_volume_bar_share": {
+   "a": 0.0,
+   "b": 0.0
+  }
+ },
+ "existing_factors_do_not_duplicate": [
+  {
+   "name": "seed_spread_z60",
+   "formula": "rolling_zscore(spread, 60)"
+  },
+  {
+   "name": "seed_relmom_10",
+   "formula": "rolling_zscore(delta(spread, 10), 60)"
+  },
+  {
+   "name": "seed_relvol_shock",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 5) / rolling_sum(b_volume, 5)), 60) * sign(delta(spread, 5))"
+  },
+  {
+   "name": "seed_vol_ratio",
+   "formula": "log(rolling_std(log_return(a_close, 1), 30) / rolling_std(log_return(b_close, 1), 30)) * sign(rolling_zscore(spread, 60))"
+  },
+  {
+   "name": "seed_beta_stability",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 60) - rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)"
+  },
+  {
+   "name": "seed_mr_speed",
+   "formula": "rolling_corr(delta(spread, 1), lag(spread, 1) - rolling_mean(lag(spread, 1), 30), 60) * rolling_zscore(spread, 30)"
+  },
+  {
+   "name": "seed_spread_vol_expansion",
+   "formula": "log(rolling_std(spread, 10) / rolling_std(spread, 60)) * sign(delta(spread, 10))"
+  },
+  {
+   "name": "seed_time_of_day",
+   "formula": "rolling_zscore(spread, 60) * (tod - 0.5)"
+  },
+  {
+   "name": "extreme_z120_cubed",
+   "formula": "rolling_zscore(spread, 120) * abs(rolling_zscore(spread, 120)) * abs(rolling_zscore(spread, 120))"
+  },
+  {
+   "name": "open_displacement_reversion",
+   "formula": "since_open(spread) / (rolling_std(spread, 60) + 0.0005) * (1 - tod)"
+  },
+  {
+   "name": "large_impulse_fade",
+   "formula": "rolling_zscore(delta(spread, 20), 120) * abs(rolling_zscore(delta(spread, 20), 120))"
+  },
+  {
+   "name": "bounce_reversal_5",
+   "formula": "rolling_zscore(delta(spread, 1), 60) * abs(rolling_zscore(delta(spread, 1), 60)) - 0.5 * rolling_zscore(delta(spread, 3), 60)"
+  },
+  {
+   "name": "volume_surge_flow_fade",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 10) / (rolling_mean(a_volume, 120) * 10)), 120) * rolling_zscore(delta(spread, 10), 60)"
+  },
+  {
+   "name": "vol_elevated_excursion",
+   "formula": "rolling_zscore(spread, 60) * (rolling_std(delta(spread, 1), 10) / rolling_std(delta(spread, 1), 120))"
+  },
+  {
+   "name": "corr_breakdown_reversion",
+   "formula": "(rolling_corr(log_return(a_close, 1), log_return(b_close, 1), 120) - rolling_corr(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)"
+  },
+  {
+   "name": "ema_stretch_vol_weighted",
+   "formula": "(spread - ema(spread, 60)) / (rolling_std(spread, 60) + 0.0005) * (rolling_std(spread, 30) / rolling_std(spread, 120))"
+  },
+  {
+   "name": "vol_burst_continuation",
+   "formula": "sign(delta(spread, 30)) * max(rolling_std(delta(spread, 1), 10) / rolling_std(delta(spread, 1), 120) - 1.5, 0)"
+  },
+  {
+   "name": "midday_thin_liquidity_fade",
+   "formula": "rolling_zscore(spread, 30) * clip(1 - 4 * abs(tod - 0.5), 0, 1) * abs(rolling_zscore(spread, 30))"
+  }
+ ],
+ "output_fields": {
+  "holding_horizon": [
+   5,
+   10,
+   20,
+   30,
+   60
+  ],
+  "category": [
+   "spread_zscore",
+   "relative_momentum",
+   "relative_volume_shock",
+   "volatility_ratio",
+   "beta_stability",
+   "mean_reversion_speed",
+   "spread_volatility_expansion",
+   "time_of_day",
+   "composite"
+  ]
+ },
+ "train_only_feedback_from_previous_round": [
+  {
+   "name": "seed_spread_z60",
+   "formula": "rolling_zscore(spread, 60)",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.1625,
+   "train_t_stat": -1.64,
+   "train_daily_ic_agree_share": 0.9,
+   "coverage": 0.85
+  },
+  {
+   "name": "seed_relmom_10",
+   "formula": "rolling_zscore(delta(spread, 10), 60)",
+   "status": "valid",
+   "horizon": 10,
+   "expected_direction": 1,
+   "train_rank_ic": 0.0086,
+   "train_t_stat": 0.15,
+   "train_daily_ic_agree_share": 0.6,
+   "coverage": 0.82
+  },
+  {
+   "name": "seed_relvol_shock",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 5) / rolling_sum(b_volume, 5)), 60) * sign(delta(spread, 5))",
+   "status": "valid",
+   "horizon": 10,
+   "expected_direction": 1,
+   "train_rank_ic": 0.0172,
+   "train_t_stat": 0.31,
+   "train_daily_ic_agree_share": 0.5,
+   "coverage": 0.84
+  },
+  {
+   "name": "seed_vol_ratio",
+   "formula": "log(rolling_std(log_return(a_close, 1), 30) / rolling_std(log_return(b_close, 1), 30)) * sign(rolling_zscore(spread, 60))",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.1017,
+   "train_t_stat": -1.02,
+   "train_daily_ic_agree_share": 0.7,
+   "coverage": 0.85
+  },
+  {
+   "name": "seed_beta_stability",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 60) - rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.0094,
+   "train_t_stat": -0.09,
+   "train_daily_ic_agree_share": 0.4,
+   "coverage": 0.85
+  },
+  {
+   "name": "seed_mr_speed",
+   "formula": "rolling_corr(delta(spread, 1), lag(spread, 1) - rolling_mean(lag(spread, 1), 30), 60) * rolling_zscore(spread, 30)",
+   "status": "valid",
+   "horizon": 20,
+   "expected_direction": 1,
+   "train_rank_ic": 0.0435,
+   "train_t_stat": 0.51,
+   "train_daily_ic_agree_share": 0.7,
+   "coverage": 0.77
+  },
+  {
+   "name": "seed_spread_vol_expansion",
+   "formula": "log(rolling_std(spread, 10) / rolling_std(spread, 60)) * sign(delta(spread, 10))",
+   "status": "valid",
+   "horizon": 10,
+   "expected_direction": 1,
+   "train_rank_ic": 0.0001,
+   "train_t_stat": 0.0,
+   "train_daily_ic_agree_share": 0.7,
+   "coverage": 0.85
+  },
+  {
+   "name": "seed_time_of_day",
+   "formula": "rolling_zscore(spread, 60) * (tod - 0.5)",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.0335,
+   "train_t_stat": -0.33,
+   "train_daily_ic_agree_share": 0.5,
+   "coverage": 0.85
+  },
+  {
+   "name": "extreme_z120_cubed",
+   "formula": "rolling_zscore(spread, 120) * abs(rolling_zscore(spread, 120)) * abs(rolling_zscore(spread, 120))",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.1509,
+   "train_t_stat": -1.36,
+   "train_daily_ic_agree_share": 0.9,
+   "coverage": 0.7
+  },
+  {
+   "name": "open_displacement_reversion",
+   "formula": "since_open(spread) / (rolling_std(spread, 60) + 0.0005) * (1 - tod)",
+   "status": "valid",
+   "horizon": 60,
+   "expected_direction": -1,
+   "train_rank_ic": -0.018,
+   "train_t_stat": -0.12,
+   "train_daily_ic_agree_share": 1.0,
+   "coverage": 0.85
+  },
+  {
+   "name": "large_impulse_fade",
+   "formula": "rolling_zscore(delta(spread, 20), 120) * abs(rolling_zscore(delta(spread, 20), 120))",
+   "status": "valid",
+   "horizon": 20,
+   "expected_direction": -1,
+   "train_rank_ic": -0.1095,
+   "train_t_stat": -1.18,
+   "train_daily_ic_agree_share": 0.8,
+   "coverage": 0.65
+  },
+  {
+   "name": "bounce_reversal_5",
+   "formula": "rolling_zscore(delta(spread, 1), 60) * abs(rolling_zscore(delta(spread, 1), 60)) - 0.5 * rolling_zscore(delta(spread, 3), 60)",
+   "status": "valid",
+   "horizon": 5,
+   "expected_direction": -1,
+   "train_rank_ic": -0.0611,
+   "train_t_stat": -1.56,
+   "train_daily_ic_agree_share": 0.8,
+   "coverage": 0.84
+  },
+  {
+   "name": "volume_surge_flow_fade",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 10) / (rolling_mean(a_volume, 120) * 10)), 120) * rolling_zscore(delta(spread, 10), 60)",
+   "status": "valid",
+   "horizon": 20,
+   "expected_direction": -1,
+   "train_rank_ic": -0.1218,
+   "train_t_stat": -0.99,
+   "train_daily_ic_agree_share": 0.8,
+   "coverage": 0.39
+  },
+  {
+   "name": "vol_elevated_excursion",
+   "formula": "rolling_zscore(spread, 60) * (rolling_std(delta(spread, 1), 10) / rolling_std(delta(spread, 1), 120))",
+   "status": "duplicate",
+   "reason": "학습 구간 순위상관 +0.978"
+  },
+  {
+   "name": "corr_breakdown_reversion",
+   "formula": "(rolling_corr(log_return(a_close, 1), log_return(b_close, 1), 120) - rolling_corr(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.094,
+   "train_t_stat": -0.83,
+   "train_daily_ic_agree_share": 0.7,
+   "coverage": 0.69
+  },
+  {
+   "name": "ema_stretch_vol_weighted",
+   "formula": "(spread - ema(spread, 60)) / (rolling_std(spread, 60) + 0.0005) * (rolling_std(spread, 30) / rolling_std(spread, 120))",
+   "status": "duplicate",
+   "reason": "학습 구간 순위상관 +0.960"
+  },
+  {
+   "name": "vol_burst_continuation",
+   "formula": "sign(delta(spread, 30)) * max(rolling_std(delta(spread, 1), 10) / rolling_std(delta(spread, 1), 120) - 1.5, 0)",
+   "status": "valid",
+   "horizon": 10,
+   "expected_direction": 1,
+   "train_rank_ic": -0.1141,
+   "train_t_stat": -1.85,
+   "train_daily_ic_agree_share": 0.2,
+   "coverage": 0.69
+  },
+  {
+   "name": "midday_thin_liquidity_fade",
+   "formula": "rolling_zscore(spread, 30) * clip(1 - 4 * abs(tod - 0.5), 0, 1) * abs(rolling_zscore(spread, 30))",
+   "status": "valid",
+   "horizon": 30,
+   "expected_direction": -1,
+   "train_rank_ic": -0.0749,
+   "train_t_stat": -0.78,
+   "train_daily_ic_agree_share": 0.8,
+   "coverage": 0.93
+  }
+ ]
+}

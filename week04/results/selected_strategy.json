@@ -1,0 +1,707 @@
+{
+ "selected_at": "2026-11-12T09:33:52.932164+09:00",
+ "pair": "samsung_mini",
+ "pair_description": "삼성전자 주식선물(A) vs 미니코스피200 선물(B)",
+ "live_symbols": {
+  "leg_a": "A116C000",
+  "leg_b": "A056C000"
+ },
+ "strategy_id": "baseline_zscore",
+ "strategy_name": "Baseline Z-score",
+ "kind": "baseline",
+ "live_mode": "SHADOW",
+ "llm_contribution": false,
+ "reason": "Baseline이 비용·위험 검증을 통과하지 못해 신규 주문 중단, SHADOW 관측만 수행",
+ "baseline_check": {
+  "passed": false,
+  "reasons": [
+   "표본 외 거래 3건 < 8건",
+   "표본 외 비용 차감 순손익 -858,589원 ≤ 0",
+   "Test 순손익 -506,532원 ≤ 0",
+   "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0"
+  ]
+ },
+ "challengers": [
+  {
+   "strategy": "single:Ff5d237cf62",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ff5d237cf62",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F303f5a7f5c",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F303f5a7f5c",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F8cc53c9d51",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F8cc53c9d51",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F7531e33252",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F7531e33252",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ff5e1815f11",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Fa70ab8676b",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fa70ab8676b",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F34da1c63f2",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F34da1c63f2",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F56d3a8483a",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F56d3a8483a",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Fb866b17597",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fb866b17597",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F7c05ab1463",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:F77426cae0f",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F77426cae0f",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 2건 < 8건",
+    "표본 외 비용 차감 순손익 -506,532원 ≤ 0",
+    "Test 순손익 -506,532원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 2건 < 5건",
+    "Test 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -506,532원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Ff258d72457",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Fd2874ba4a0",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fd2874ba4a0",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 1건 < 8건",
+    "표본 외 비용 차감 순손익 -237,110원 ≤ 0",
+    "Test 순손익 -237,110원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Walk-forward 순손익 -237,110원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "single:Fe7685e27b5",
+   "kind": "llm_single",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Fe7685e27b5",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "llm_multi_factor",
+   "kind": "llm_multi",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 0건 < 8건",
+    "표본 외 비용 차감 순손익 0원 ≤ 0",
+    "Test 순손익 0원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 0건 < 5건",
+    "Walk-forward 순손익 0원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ff5e1815f11",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 3건 < 8건",
+    "표본 외 비용 차감 순손익 -858,589원 ≤ 0",
+    "Test 순손익 -506,532원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 2건 < 5건",
+    "Validation 순손익이 Baseline 이하",
+    "Test 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -858,589원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:F7c05ab1463",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 3건 < 8건",
+    "표본 외 비용 차감 순손익 -858,589원 ≤ 0",
+    "Test 순손익 -506,532원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 2건 < 5건",
+    "Validation 순손익이 Baseline 이하",
+    "Test 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -858,589원 ≤ 0"
+   ]
+  },
+  {
+   "strategy": "gated:Ff258d72457",
+   "kind": "llm_gated",
+   "accepted": false,
+   "reasons": [
+    "표본 외 거래 2건 < 8건",
+    "표본 외 비용 차감 순손익 -621,478원 ≤ 0",
+    "Test 순손익 -269,422원 ≤ 0",
+    "비용 스트레스(슬리피지 1틱) Test 순손익 0원 ≤ 0",
+    "Test 거래 1건 < 5건",
+    "Validation 순손익이 Baseline 이하",
+    "Walk-forward 순손익 -621,478원 ≤ 0"
+   ]
+  }
+ ],
+ "policy": {
+  "min_test_trades": 5,
+  "min_oos_trades": 8,
+  "max_best_day_share": 0.6,
+  "theta_grid": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "ranking": "validation net PnL only; test is read once for the final check"
+ },
+ "parameters": {
+  "baseline": {
+   "window": 60,
+   "entry_z": 2.0,
+   "exit_z": 0.5,
+   "stop_z": 3.5,
+   "rearm_z": 1.0,
+   "max_hold_bars": 30
+  },
+  "theta": null,
+  "horizon": null
+ },
+ "factor_gate": null,
+ "factors": [],
+ "cost_model": {
+  "primary_scenario": "today_tick_base",
+  "slippage_ticks_per_fill": 0.5,
+  "cost_buffer": 1.5,
+  "cost_gate": true,
+  "leg_a_tick_bps_today": 23.92,
+  "leg_a_spread_ticks": 1.0,
+  "leg_b_spread_ticks": 4.0,
+  "fees": {
+   "leg_a_rate": 8.5e-05,
+   "leg_b_rate": 1.45e-05,
+   "source": "NH public HTS schedule 2026-09-07, account rate unverified"
+  },
+  "quotes": "no historical quotes: spread width is an assumption checked against live observations"
+ },
+ "data": {
+  "sessions": [
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11"
+  ],
+  "splits": {
+   "train": [
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27"
+   ],
+   "validation": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03"
+   ],
+   "test": [
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11"
+   ]
+  },
+  "bars": 8613,
+  "bar": "1 minute",
+  "contracts_by_session": {
+   "2026-10-13": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-14": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-15": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-16": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-19": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-20": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-21": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-22": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-23": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-26": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-27": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-28": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-29": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-10-30": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-02": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-03": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-04": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-05": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-06": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-09": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-10": [
+    "A116B000",
+    "A056B000"
+   ],
+   "2026-11-11": [
+    "A116B000",
+    "A056B000"
+   ]
+  },
+  "sample_warning": "거래일 21일. 10~20거래일 표본은 성과의 확정적 근거가 아님"
+ },
+ "performance": {
+  "baseline_zscore": {
+   "train": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "validation": {
+    "trades": 1,
+    "net_pnl": -352056.84988,
+    "win_rate": 0.0,
+    "max_drawdown": 352056.84988
+   },
+   "test": {
+    "trades": 2,
+    "net_pnl": -506531.929856,
+    "win_rate": 0.0,
+    "max_drawdown": 506531.929856
+   },
+   "walk_forward": {
+    "trades": 3,
+    "net_pnl": -858588.779737
+   }
+  },
+  "relative_momentum": {
+   "train": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "validation": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "test": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "walk_forward": {
+    "trades": 0,
+    "net_pnl": 0.0
+   }
+  },
+  "single:Ff5d237cf62": {
+   "train": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "validation": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "test": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "walk_forward": {
+    "trades": 0,
+    "net_pnl": 0.0
+   }
+  },
+  "llm_multi_factor": {
+   "train": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "validation": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "test": {
+    "trades": 0,
+    "net_pnl": 0.0,
+    "win_rate": null,
+    "max_drawdown": 0.0
+   },
+   "walk_forward": {
+    "trades": 0,
+    "net_pnl": 0.0
+   }
+  }
+ },
+ "headline": {
+  "Baseline Z-score": "baseline_zscore",
+  "Relative Momentum": "relative_momentum",
+  "LLM-generated Single Factor": "single:Ff5d237cf62",
+  "LLM-generated Multi Factor": "llm_multi_factor"
+ },
+ "dsl_version": "1.0",
+ "frozen_at": "2026-11-12T09:36:16.287856+09:00",
+ "frozen_note": "2026-11-12 장중 고정. 이후 생성 팩터는 자동 반영하지 않음",
+ "source_directory": "research_samsung_mini",
+ "history": []
+}

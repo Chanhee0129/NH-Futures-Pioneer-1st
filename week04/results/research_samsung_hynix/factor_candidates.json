@@ -1,0 +1,1957 @@
+{
+ "generated_at": "2026-11-12T09:36:48.602850+09:00",
+ "pair": "samsung_hynix",
+ "dsl_version": "1.0",
+ "data_cutoff_train": "2026-10-27",
+ "replayed_from": null,
+ "splits": {
+  "train": [
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27"
+  ],
+  "validation": [
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03"
+  ],
+  "test": [
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11"
+  ]
+ },
+ "llm_rounds": [
+  {
+   "round": 1,
+   "prompt_hash": "affae997f64b592c",
+   "requested_at": "2026-11-12T09:35:38.060462+09:00",
+   "status": "ok",
+   "proposals": 10,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 2908,
+    "output_tokens": 2104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "latency_seconds": 16.39099999999962,
+   "estimated_cost_usd": 0.026856,
+   "valid": 9,
+   "invalid": 0,
+   "duplicate": 1
+  },
+  {
+   "round": 2,
+   "prompt_hash": "ed57015ab0bd2bcb",
+   "requested_at": "2026-11-12T09:35:55.423055+09:00",
+   "status": "ok",
+   "proposals": 10,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6173,
+    "output_tokens": 2372,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    }
+   },
+   "latency_seconds": 17.96900000000005,
+   "estimated_cost_usd": 0.036066,
+   "valid": 6,
+   "invalid": 0,
+   "duplicate": 4
+  }
+ ],
+ "counts": {
+  "valid": 23,
+  "invalid": 0,
+  "duplicate": 5
+ },
+ "factors": [
+  {
+   "factor_id": "F42cbcd6b57",
+   "name": "seed_spread_z60",
+   "category": "spread_zscore",
+   "hypothesis": "60분 평균 대비 벌어진 스프레드는 되돌아온다.",
+   "formula": "rolling_zscore(spread, 60)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "추세장·구조적 재평가 구간에서는 되돌림 없이 확대된다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "rolling_zscore(spread,60)",
+   "factor_hash": "42cbcd6b57e01d09",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 59,
+   "nodes": 2,
+   "operation_cost": 62,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.02449905901537978,
+    "std": 1.2564841865318148,
+    "gamma": 0.0009713409399853837,
+    "samples": 3316,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3016,
+     "ic": -0.22433918876579964,
+     "rank_ic": -0.19842630978767992,
+     "t_stat": -2.004171578962281,
+     "n_effective": 100,
+     "days": 10,
+     "daily_rank_ic_mean": -0.31360897358134243,
+     "daily_rank_ic_positive_share": 0.9,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1526,
+     "ic": 0.011857787312861492,
+     "rank_ic": -0.04783153968712053,
+     "t_stat": -0.33176636195024684,
+     "n_effective": 50,
+     "days": 5,
+     "daily_rank_ic_mean": -0.2479622435161269,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1806,
+     "ic": -0.16682110943441872,
+     "rank_ic": -0.1830430678098748,
+     "t_stat": -1.4179712455786915,
+     "n_effective": 60,
+     "days": 6,
+     "daily_rank_ic_mean": -0.26857707409296605,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F817803b89a",
+   "name": "seed_relmom_10",
+   "category": "relative_momentum",
+   "hypothesis": "최근 10분 상대 강세는 단기적으로 이어진다.",
+   "formula": "rolling_zscore(delta(spread, 10), 60)",
+   "expected_direction": 1,
+   "holding_horizon": 10,
+   "failure_conditions": "호가단위 왕복(bid-ask bounce)이 지배하면 반전된다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "rolling_zscore(delta(spread,10),60)",
+   "factor_hash": "817803b89a80e7b6",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 69,
+   "nodes": 3,
+   "operation_cost": 63,
+   "coverage": 0.823658269441402,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.032350813089351865,
+    "std": 1.0544823490835358,
+    "gamma": -0.000457581920200986,
+    "samples": 3216,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3116,
+     "ic": -0.156895397856032,
+     "rank_ic": -0.15402303174970094,
+     "t_stat": -2.7401756289284944,
+     "n_effective": 311,
+     "days": 10,
+     "daily_rank_ic_mean": -0.16807260507205593,
+     "daily_rank_ic_positive_share": 0.2,
+     "direction_consistent": false
+    },
+    "validation": {
+     "n": 1576,
+     "ic": -0.13613198887340905,
+     "rank_ic": -0.1385614080341858,
+     "t_stat": -1.741878045650162,
+     "n_effective": 157,
+     "days": 5,
+     "daily_rank_ic_mean": -0.15324601748577962,
+     "daily_rank_ic_positive_share": 0.4,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1866,
+     "ic": -0.09463146964185871,
+     "rank_ic": -0.0947217048725345,
+     "t_stat": -1.2906708434079797,
+     "n_effective": 186,
+     "days": 6,
+     "daily_rank_ic_mean": -0.08636881991291041,
+     "daily_rank_ic_positive_share": 0.3333333333333333,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "F9fcc7119fe",
+   "name": "seed_relvol_shock",
+   "category": "relative_volume_shock",
+   "hypothesis": "A 레그 거래량이 상대적으로 급증한 방향의 스프레드 이동은 정보성이라 지속된다.",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 5) / rolling_sum(b_volume, 5)), 60) * sign(delta(spread, 5))",
+   "expected_direction": 1,
+   "holding_horizon": 10,
+   "failure_conditions": "프로그램 차익거래 등 양쪽 동시 거래량 급증에서는 무의미하다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(log(div(rolling_sum(a_volume,5),rolling_sum(b_volume,5))),60),sign(delta(spread,5)))",
+   "factor_hash": "9fcc7119fee54e6f",
+   "input_columns": [
+    "a_volume",
+    "b_volume",
+    "spread"
+   ],
+   "lookback": 63,
+   "nodes": 11,
+   "operation_cost": 81,
+   "coverage": 0.8389923329682366,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.030212086727753863,
+    "std": 1.1017836266602912,
+    "gamma": -3.778293546359746e-05,
+    "samples": 3276,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3176,
+     "ic": -0.01309785260202011,
+     "rank_ic": -0.012079606382080797,
+     "t_stat": -0.21440738871488205,
+     "n_effective": 317,
+     "days": 10,
+     "daily_rank_ic_mean": -0.013215092540439307,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": false
+    },
+    "validation": {
+     "n": 1606,
+     "ic": 0.05354518508693665,
+     "rank_ic": 0.05245093074759535,
+     "t_stat": 0.6602067491857487,
+     "n_effective": 160,
+     "days": 5,
+     "daily_rank_ic_mean": 0.04956676090533259,
+     "daily_rank_ic_positive_share": 0.6,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1902,
+     "ic": 0.04168951466549489,
+     "rank_ic": 0.03661670439188671,
+     "t_stat": 0.5023998734176727,
+     "n_effective": 190,
+     "days": 6,
+     "daily_rank_ic_mean": 0.046033060399634784,
+     "daily_rank_ic_positive_share": 0.6666666666666666,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F4bb60eaa16",
+   "name": "seed_vol_ratio",
+   "category": "volatility_ratio",
+   "hypothesis": "A의 상대 변동성이 큰 구간의 스프레드 이탈은 과잉반응이라 되돌린다.",
+   "formula": "log(rolling_std(log_return(a_close, 1), 30) / rolling_std(log_return(b_close, 1), 30)) * sign(rolling_zscore(spread, 60))",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "개별 종목 뉴스로 변동성이 커진 경우에는 이탈이 지속된다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(log(div(rolling_std(log_return(a_close,1),30),rolling_std(log_return(b_close,1),30))),sign(rolling_zscore(spread,60)))",
+   "factor_hash": "4bb60eaa166340f4",
+   "input_columns": [
+    "a_close",
+    "b_close",
+    "spread"
+   ],
+   "lookback": 59,
+   "nodes": 12,
+   "operation_cost": 132,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.0022008546503509544,
+    "std": 0.24696458047995778,
+    "gamma": 0.00047013262431373364,
+    "samples": 3316,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3016,
+     "ic": -0.10857088596100338,
+     "rank_ic": -0.10134567523718357,
+     "t_stat": -1.0084633017363989,
+     "n_effective": 100,
+     "days": 10,
+     "daily_rank_ic_mean": -0.13594907001117118,
+     "daily_rank_ic_positive_share": 0.7,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1526,
+     "ic": -0.20667943962594582,
+     "rank_ic": -0.18739133238309846,
+     "t_stat": -1.3216986774605475,
+     "n_effective": 50,
+     "days": 5,
+     "daily_rank_ic_mean": -0.2233953845564513,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1806,
+     "ic": 0.1506614638506726,
+     "rank_ic": 0.1568723167119024,
+     "t_stat": 1.209681163546887,
+     "n_effective": 60,
+     "days": 6,
+     "daily_rank_ic_mean": 0.1826584611058255,
+     "daily_rank_ic_positive_share": 0.16666666666666666,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "F95476c7154",
+   "name": "seed_beta_stability",
+   "category": "beta_stability",
+   "hypothesis": "단기 베타가 장기 베타에서 벗어나지 않은(관계가 안정적인) 구간의 이탈만 평균회귀한다.",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 60) - rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 20)) * rolling_zscore(spread, 60)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "1분 수익률 베타는 호가단위 잡음에 민감하다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(spread,60),sub(rolling_beta(log_return(a_close,1),log_return(b_close,1),60),rolling_beta(log_return(a_close,1),log_return(b_close,1),20)))",
+   "factor_hash": "95476c71548cda19",
+   "input_columns": [
+    "a_close",
+    "b_close",
+    "spread"
+   ],
+   "lookback": 60,
+   "nodes": 14,
+   "operation_cost": 154,
+   "coverage": 0.8466593647316539,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.02498365933899092,
+    "std": 0.281876975161878,
+    "gamma": 0.0003689315269366622,
+    "samples": 3306,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3006,
+     "ic": -0.07706449611593567,
+     "rank_ic": -0.08179213545140102,
+     "t_stat": -0.8124229268393109,
+     "n_effective": 100,
+     "days": 10,
+     "daily_rank_ic_mean": -0.09446685458766489,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1521,
+     "ic": -0.0062646502341202085,
+     "rank_ic": 0.01781435953875419,
+     "t_stat": 0.12344109195796302,
+     "n_effective": 50,
+     "days": 5,
+     "daily_rank_ic_mean": 0.007040843151313406,
+     "daily_rank_ic_positive_share": 0.6,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1800,
+     "ic": 0.010188545275416726,
+     "rank_ic": -0.03538537590015036,
+     "t_stat": -0.2696558684045969,
+     "n_effective": 60,
+     "days": 6,
+     "daily_rank_ic_mean": -0.03615874831228177,
+     "daily_rank_ic_positive_share": 0.6666666666666666,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F2b58516473",
+   "name": "seed_mr_speed",
+   "category": "mean_reversion_speed",
+   "hypothesis": "최근 스프레드 변화가 이탈과 음의 상관(빠른 회귀)일수록 현재 이탈의 반대 방향으로 움직인다.",
+   "formula": "rolling_corr(delta(spread, 1), lag(spread, 1) - rolling_mean(lag(spread, 1), 30), 60) * rolling_zscore(spread, 30)",
+   "expected_direction": 1,
+   "holding_horizon": 20,
+   "failure_conditions": "회귀 속도 추정 구간이 짧아 잡음이 크다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_corr(delta(spread,1),sub(lag(spread,1),rolling_mean(lag(spread,1),30)),60),rolling_zscore(spread,30))",
+   "factor_hash": "2b585164739fde60",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 89,
+   "nodes": 12,
+   "operation_cost": 132,
+   "coverage": 0.7725447243519533,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.00360656260276503,
+    "std": 0.44176736292071517,
+    "gamma": 0.0008588028444257743,
+    "samples": 3016,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2816,
+     "ic": 0.24623864434733034,
+     "rank_ic": 0.22804294780482823,
+     "t_stat": 2.7513943570839703,
+     "n_effective": 140,
+     "days": 10,
+     "daily_rank_ic_mean": 0.29671218965024393,
+     "daily_rank_ic_positive_share": 0.9,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1426,
+     "ic": 0.09851953781501455,
+     "rank_ic": 0.12017401670982317,
+     "t_stat": 1.0055275718843295,
+     "n_effective": 71,
+     "days": 5,
+     "daily_rank_ic_mean": 0.22091996715799986,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1686,
+     "ic": 0.1725691064687049,
+     "rank_ic": 0.21552368330733415,
+     "t_stat": 1.998620307285375,
+     "n_effective": 84,
+     "days": 6,
+     "daily_rank_ic_mean": 0.27372101840989954,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "Fbf8847d563",
+   "name": "seed_spread_vol_expansion",
+   "category": "spread_volatility_expansion",
+   "hypothesis": "스프레드 변동성이 확대되는 국면의 이동 방향은 이어진다.",
+   "formula": "log(rolling_std(spread, 10) / rolling_std(spread, 60)) * sign(delta(spread, 10))",
+   "expected_direction": 1,
+   "holding_horizon": 10,
+   "failure_conditions": "변동성 확대가 일시적 유동성 공백이면 즉시 반전된다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(log(div(rolling_std(spread,10),rolling_std(spread,60))),sign(delta(spread,10)))",
+   "factor_hash": "bf8847d563e9ea4b",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 59,
+   "nodes": 10,
+   "operation_cost": 80,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.01547593389106934,
+    "std": 0.6727895332503915,
+    "gamma": 0.00020384816593434847,
+    "samples": 3316,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3216,
+     "ic": 0.07093844968836746,
+     "rank_ic": 0.08369819417325781,
+     "t_stat": 1.5001613890218286,
+     "n_effective": 321,
+     "days": 10,
+     "daily_rank_ic_mean": 0.09430880828553824,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1626,
+     "ic": -0.08167958697436536,
+     "rank_ic": -0.03381655736744779,
+     "t_stat": -0.42799416403736246,
+     "n_effective": 162,
+     "days": 5,
+     "daily_rank_ic_mean": 0.003637729110414842,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1926,
+     "ic": 0.028371821565465017,
+     "rank_ic": 0.051883519945418816,
+     "t_stat": 0.716129492257391,
+     "n_effective": 192,
+     "days": 6,
+     "daily_rank_ic_mean": 0.07276379138832025,
+     "daily_rank_ic_positive_share": 0.8333333333333334,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F089a5da844",
+   "name": "seed_time_of_day",
+   "category": "time_of_day",
+   "hypothesis": "오후로 갈수록 이탈의 되돌림이 강하다(장 마감 전 포지션 정리).",
+   "formula": "rolling_zscore(spread, 60) * (tod - 0.5)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "시간대 효과는 표본이 적어 우연일 수 있다.",
+   "generation_model": "seed_library",
+   "generation_prompt_hash": null,
+   "generated_at": "2026-11-12T09:35:37.371210+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 0,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(spread,60),sub(tod,0.5))",
+   "factor_hash": "089a5da844af0b18",
+   "input_columns": [
+    "spread",
+    "tod"
+   ],
+   "lookback": 59,
+   "nodes": 6,
+   "operation_cost": 66,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.011186094064549786,
+    "std": 0.3370857147385406,
+    "gamma": 0.0005030710069376006,
+    "samples": 3316,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3016,
+     "ic": -0.10004209121411882,
+     "rank_ic": -0.12898170464219422,
+     "t_stat": -1.2876091656225641,
+     "n_effective": 100,
+     "days": 10,
+     "daily_rank_ic_mean": -0.14316541804821659,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1526,
+     "ic": -0.19827787776668676,
+     "rank_ic": -0.14655722087841397,
+     "t_stat": -1.026461745702131,
+     "n_effective": 50,
+     "days": 5,
+     "daily_rank_ic_mean": -0.19276816528059465,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1806,
+     "ic": -0.059584409181453524,
+     "rank_ic": -0.06411126635641687,
+     "t_stat": -0.48926339196548585,
+     "n_effective": 60,
+     "days": 6,
+     "daily_rank_ic_mean": -0.1313821317294021,
+     "daily_rank_ic_positive_share": 0.8333333333333334,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F0c035d0bd2",
+   "name": "extreme_z120_quadratic",
+   "category": "spread_zscore",
+   "hypothesis": "Extreme deviations from the 120-bar mean are overreactions and mean-revert; squaring the z-score emphasizes rare large excursions that can clear the cost gate.",
+   "formula": "clip(rolling_zscore(spread, 120), -3, 3) * abs(rolling_zscore(spread, 120))",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Strong trending sessions driven by a persistent relative news shock (e.g. one-sided earnings or sector news) where the spread keeps extending.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(abs(rolling_zscore(spread,120)),clip(rolling_zscore(spread,120),-3,3))",
+   "factor_hash": "0c035d0bd2021de3",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 7,
+   "operation_cost": 247,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.11790948320141852,
+    "std": 2.4072220546061365,
+    "gamma": 0.0008788715998188736,
+    "samples": 2716,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2416,
+     "ic": -0.22387232851417857,
+     "rank_ic": -0.16596410718308394,
+     "t_stat": -1.4863685725994271,
+     "n_effective": 80,
+     "days": 10,
+     "daily_rank_ic_mean": -0.4057781685906213,
+     "daily_rank_ic_positive_share": 0.9,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1226,
+     "ic": -0.09598187488864249,
+     "rank_ic": -0.09427324848100009,
+     "t_stat": -0.5837390969178025,
+     "n_effective": 40,
+     "days": 5,
+     "daily_rank_ic_mean": -0.3639926479603716,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1446,
+     "ic": -0.2840396839426076,
+     "rank_ic": -0.29307147457607574,
+     "t_stat": -2.0789950081153585,
+     "n_effective": 48,
+     "days": 6,
+     "daily_rank_ic_mean": -0.43420250122013854,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "Ffa0c59e6a4",
+   "name": "open_displacement_norm",
+   "category": "spread_zscore",
+   "hypothesis": "The spread displacement from the session open, scaled by recent spread volatility, mean-reverts toward the session's starting relative value over a longer horizon.",
+   "formula": "since_open(spread) / rolling_std(spread, 120)",
+   "expected_direction": -1,
+   "holding_horizon": 60,
+   "failure_conditions": "Early-session bars when the 60-bar window is dominated by the open and the session-start reference is unrepresentative; also trending regimes.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "div(since_open(spread),rolling_std(spread,120))",
+   "factor_hash": "fa0c59e6a4d57af8",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 5,
+   "operation_cost": 125,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 1.3562758166895612,
+    "std": 3.8382297254378916,
+    "gamma": 0.001057074683187533,
+    "samples": 2716,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2116,
+     "ic": -0.2098221349523034,
+     "rank_ic": -0.22259659188670064,
+     "t_stat": -1.3116279725162603,
+     "n_effective": 35,
+     "days": 10,
+     "daily_rank_ic_mean": -0.7008212983735973,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1076,
+     "ic": -0.3073728289252768,
+     "rank_ic": -0.21129488643187824,
+     "t_stat": -0.8372445825787097,
+     "n_effective": 17,
+     "days": 5,
+     "daily_rank_ic_mean": -0.33801303698671015,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1266,
+     "ic": 0.19332444609029054,
+     "rank_ic": -0.022992924787502644,
+     "t_stat": -0.10025033897197888,
+     "n_effective": 21,
+     "days": 6,
+     "daily_rank_ic_mean": -0.3244091019811934,
+     "daily_rank_ic_positive_share": 0.6666666666666666,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F8d392ea990",
+   "name": "sharp_jump_reversal",
+   "category": "relative_momentum",
+   "hypothesis": "Very sharp short-term spread jumps are mostly bid-ask and liquidity noise given the strong negative lag-1 autocorrelation, and partially reverse in the next few bars; the quadratic form keeps only rare large jumps.",
+   "formula": "rolling_zscore(delta(spread, 3), 90) * abs(rolling_zscore(delta(spread, 3), 90))",
+   "expected_direction": -1,
+   "holding_horizon": 5,
+   "failure_conditions": "Genuine fundamental repricing of one leg where the move is information-driven rather than liquidity-driven.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(abs(rolling_zscore(delta(spread,3),90)),rolling_zscore(delta(spread,3),90))",
+   "factor_hash": "8d392ea9905f1281",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 92,
+   "nodes": 8,
+   "operation_cost": 188,
+   "coverage": 0.764877692588536,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.015941429268952742,
+    "std": 1.8120292566713565,
+    "gamma": 0.0004524854850319881,
+    "samples": 2986,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2936,
+     "ic": -0.205370983224865,
+     "rank_ic": -0.23578111976650065,
+     "t_stat": -5.868232328756351,
+     "n_effective": 587,
+     "days": 10,
+     "daily_rank_ic_mean": -0.24010010926761832,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1486,
+     "ic": -0.25367452709241467,
+     "rank_ic": -0.29570853374655526,
+     "t_stat": -5.316734739538882,
+     "n_effective": 297,
+     "days": 5,
+     "daily_rank_ic_mean": -0.29701916707070064,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1758,
+     "ic": -0.14129393981398405,
+     "rank_ic": -0.1646146472415649,
+     "t_stat": -3.1177884012868318,
+     "n_effective": 351,
+     "days": 6,
+     "daily_rank_ic_mean": -0.16413249789533624,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F77a0f9483a",
+   "name": "aligned_momentum_30_10",
+   "category": "relative_momentum",
+   "hypothesis": "When medium-horizon and short-horizon spread moves are strongly aligned, a slow information diffusion between the two stocks continues; the product is large only when both agree.",
+   "formula": "rolling_zscore(delta(spread, 30), 120) * rolling_zscore(delta(spread, 10), 120)",
+   "expected_direction": 1,
+   "holding_horizon": 30,
+   "failure_conditions": "Choppy mean-reverting midday sessions where 30-bar trends fade quickly.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(delta(spread,10),120),rolling_zscore(delta(spread,30),120))",
+   "factor_hash": "77a0f9483a4e702b",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 149,
+   "nodes": 7,
+   "operation_cost": 247,
+   "coverage": 0.6192040890836071,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.6139443278728748,
+    "std": 1.3131229019142363,
+    "gamma": 0.0001241640417228894,
+    "samples": 2416,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2116,
+     "ic": 0.02860679666042295,
+     "rank_ic": 0.036563198203134424,
+     "t_stat": 0.30170959672294395,
+     "n_effective": 70,
+     "days": 10,
+     "daily_rank_ic_mean": 0.04316308927259283,
+     "daily_rank_ic_positive_share": 0.7,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1076,
+     "ic": 0.04717861182210385,
+     "rank_ic": -0.032913832917819213,
+     "t_stat": -0.18917807313384155,
+     "n_effective": 35,
+     "days": 5,
+     "daily_rank_ic_mean": -0.08169522821123754,
+     "daily_rank_ic_positive_share": 0.2,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1266,
+     "ic": 0.03856338482195407,
+     "rank_ic": 0.04418824883326096,
+     "t_stat": 0.27974427222572584,
+     "n_effective": 42,
+     "days": 6,
+     "daily_rank_ic_mean": 0.05258639617457709,
+     "daily_rank_ic_positive_share": 0.8333333333333334,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F4fbb9b6213",
+   "name": "volume_imbalance_move_fade",
+   "category": "relative_volume_shock",
+   "hypothesis": "A spread move accompanied by an abnormal volume imbalance between the legs reflects a liquidity-driven order flow (large order in one leg) that reverts once the pressure is absorbed.",
+   "formula": "rolling_zscore(log(a_volume / b_volume), 120) * rolling_zscore(delta(spread, 5), 60)",
+   "expected_direction": -1,
+   "holding_horizon": 10,
+   "failure_conditions": "Volume surges caused by genuine news in one stock, where the price move is permanent.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(delta(spread,5),60),rolling_zscore(log(div(a_volume,b_volume)),120))",
+   "factor_hash": "4fbb9b62135810e1",
+   "input_columns": [
+    "a_volume",
+    "b_volume",
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 9,
+   "operation_cost": 189,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.011884583194652451,
+    "std": 1.0339031189962637,
+    "gamma": -4.120308977858438e-05,
+    "samples": 2716,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2616,
+     "ic": 0.0151929817414019,
+     "rank_ic": -0.01064675962551705,
+     "t_stat": -0.1713530925237297,
+     "n_effective": 261,
+     "days": 10,
+     "daily_rank_ic_mean": -0.00894470528267117,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1326,
+     "ic": 0.019431955753433098,
+     "rank_ic": 0.0194201141338742,
+     "t_stat": 0.22146513459156514,
+     "n_effective": 132,
+     "days": 5,
+     "daily_rank_ic_mean": 0.00719660505369409,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1566,
+     "ic": 0.02341825307216187,
+     "rank_ic": -0.008497195163956146,
+     "t_stat": -0.10545122587158252,
+     "n_effective": 156,
+     "days": 6,
+     "daily_rank_ic_mean": 0.005019576265321378,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F1574e2200a",
+   "name": "volratio_short_stretch",
+   "category": "volatility_ratio",
+   "hypothesis": "When leg A is relatively more volatile than B recently and the spread is stretched, the stretch is likely due to A's temporary noise and reverts.",
+   "formula": "log(rolling_std(log_return(a_close, 1), 20) / rolling_std(log_return(b_close, 1), 20)) * rolling_zscore(spread, 120)",
+   "expected_direction": -1,
+   "holding_horizon": 20,
+   "failure_conditions": "Regime changes where leg A becomes persistently more volatile than B, e.g. on stock-specific events.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(log(div(rolling_std(log_return(a_close,1),20),rolling_std(log_return(b_close,1),20))),rolling_zscore(spread,120))",
+   "factor_hash": "1574e2200a92c6f8",
+   "input_columns": [
+    "a_close",
+    "b_close",
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 11,
+   "operation_cost": 171,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.024665061916365763,
+    "std": 0.4004280005464449,
+    "gamma": 0.0004041976588164712,
+    "samples": 2716,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2516,
+     "ic": -0.1153408371487143,
+     "rank_ic": -0.06131440911242628,
+     "t_stat": -0.681291541576048,
+     "n_effective": 125,
+     "days": 10,
+     "daily_rank_ic_mean": -0.1589819525001412,
+     "daily_rank_ic_positive_share": 0.9,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1276,
+     "ic": -0.07710662055500976,
+     "rank_ic": -0.07864525033401577,
+     "t_stat": -0.6161474556676287,
+     "n_effective": 63,
+     "days": 5,
+     "daily_rank_ic_mean": -0.16264077847610436,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1506,
+     "ic": 0.18264680485372206,
+     "rank_ic": 0.14467191099719592,
+     "t_stat": 1.2492195380390385,
+     "n_effective": 75,
+     "days": 6,
+     "daily_rank_ic_mean": 0.2012282045021084,
+     "daily_rank_ic_positive_share": 0.3333333333333333,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "Fdcc4cd78c8",
+   "name": "beta_deviation_stretch",
+   "category": "beta_stability",
+   "hypothesis": "When the short-window realized beta deviates from the long-run prior-session beta (~0.72), the spread's hedge is misspecified and the deviation of the spread is amplified temporarily; extreme spread then reverts as beta normalizes.",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 30) - 0.72) * rolling_zscore(spread, 90)",
+   "expected_direction": -1,
+   "holding_horizon": 20,
+   "failure_conditions": "Periods where the market-wide correlation is stable and the beta estimate matches the realized one, making the residual just noise.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(rolling_zscore(spread,90),sub(rolling_beta(log_return(a_close,1),log_return(b_close,1),30),0.72))",
+   "factor_hash": "dcc4cd78c83d2573",
+   "input_columns": [
+    "a_close",
+    "b_close",
+    "spread"
+   ],
+   "lookback": 89,
+   "nodes": 10,
+   "operation_cost": 130,
+   "coverage": 0.7725447243519533,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.022876683854680235,
+    "std": 0.2991015285178357,
+    "gamma": 0.00014128156440531265,
+    "samples": 3016,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2816,
+     "ic": -0.037753914563260445,
+     "rank_ic": -0.021814369052610583,
+     "t_stat": -0.25632180762495516,
+     "n_effective": 140,
+     "days": 10,
+     "daily_rank_ic_mean": 0.007789696092913868,
+     "daily_rank_ic_positive_share": 0.4,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1426,
+     "ic": 0.02071471933686637,
+     "rank_ic": -0.016333257451143897,
+     "t_stat": -0.13569232699070444,
+     "n_effective": 71,
+     "days": 5,
+     "daily_rank_ic_mean": 0.05963733458418415,
+     "daily_rank_ic_positive_share": 0.2,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1686,
+     "ic": 0.13338315797012054,
+     "rank_ic": 0.1694938043967535,
+     "t_stat": 1.5573647948351728,
+     "n_effective": 84,
+     "days": 6,
+     "daily_rank_ic_mean": 0.2353439565971797,
+     "daily_rank_ic_positive_share": 0.16666666666666666,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "F00638dd159",
+   "name": "ac_conditioned_reversion",
+   "category": "mean_reversion_speed",
+   "hypothesis": "The more strongly negative the recent autocorrelation of spread changes (strong bounce microstructure), the more reliably a stretched spread snaps back; scaling by this strength filters for periods when mean reversion is working.",
+   "formula": "-rolling_corr(delta(spread, 1), lag(delta(spread, 1), 1), 60) * rolling_zscore(spread, 60)",
+   "expected_direction": -1,
+   "holding_horizon": 10,
+   "failure_conditions": "Trending days where the spread autocorrelation of changes turns positive and deviations persist.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "duplicate",
+   "rejection_reason": "학습 구간 상관 +0.959",
+   "duplicate_of": "F42cbcd6b57",
+   "canonical": "mul(neg(rolling_corr(delta(spread,1),lag(delta(spread,1),1),60)),rolling_zscore(spread,60))",
+   "factor_hash": "00638dd15947268b",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 61,
+   "nodes": 10,
+   "operation_cost": 130,
+   "coverage": 0.8441036874771815,
+   "causality_violations": 0
+  },
+  {
+   "factor_id": "F9cf8b464e0",
+   "name": "vol_burst_overshoot",
+   "category": "spread_volatility_expansion",
+   "hypothesis": "A burst of spread volatility while the spread is extended signals a liquidity-driven overshoot that reverts once volatility normalizes; sizable only when both volatility expansion and displacement coincide.",
+   "formula": "log(rolling_std(delta(spread, 1), 15) / rolling_std(delta(spread, 1), 120)) * rolling_zscore(spread, 120)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Volatility expansion that marks the start of a regime shift (macro event) where the spread trends instead of reverting.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(log(div(rolling_std(delta(spread,1),15),rolling_std(delta(spread,1),120))),rolling_zscore(spread,120))",
+   "factor_hash": "9cf8b464e096c46d",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 120,
+   "nodes": 11,
+   "operation_cost": 266,
+   "coverage": 0.6933187294633077,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.007104705931449727,
+    "std": 0.2769874737183712,
+    "gamma": 7.363219551462775e-05,
+    "samples": 2706,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2406,
+     "ic": -0.018577569262352274,
+     "rank_ic": -0.03664245396071724,
+     "t_stat": -0.3238348655476664,
+     "n_effective": 80,
+     "days": 10,
+     "daily_rank_ic_mean": -0.0004496752765376616,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1221,
+     "ic": 0.015800594697410204,
+     "rank_ic": -0.023274924672500884,
+     "t_stat": -0.1435151495005976,
+     "n_effective": 40,
+     "days": 5,
+     "daily_rank_ic_mean": -0.0517845541460367,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1440,
+     "ic": -0.026146581039724573,
+     "rank_ic": -0.007348131939431447,
+     "t_stat": -0.049838801115034345,
+     "n_effective": 48,
+     "days": 6,
+     "daily_rank_ic_mean": -0.046183752091747056,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F7b72a37dc7",
+   "name": "open_quarter_overshoot",
+   "category": "time_of_day",
+   "hypothesis": "The opening quarter has the highest volume and the largest spread swings from opening-auction noise and order imbalances; displacement from the open during this period is overdone and reverts as the book normalizes.",
+   "formula": "since_open(spread) * clip(1 - 4 * tod, 0, 1) / rolling_std(spread, 30)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Days where the open gap reflects real news and the spread keeps trending through the first hour.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "affae997f64b592c",
+   "generated_at": "2026-11-12T09:35:54.488762+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 1,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "div(mul(clip(sub(1,mul(4,tod)),0,1),since_open(spread)),rolling_std(spread,30))",
+   "factor_hash": "7b72a37dc7473a8a",
+   "input_columns": [
+    "spread",
+    "tod"
+   ],
+   "lookback": 29,
+   "nodes": 12,
+   "operation_cost": 42,
+   "coverage": 0.9258853596202994,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.13603870634470566,
+    "std": 0.6589818823147039,
+    "gamma": 0.0005242070505590314,
+    "samples": 3616,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3316,
+     "ic": -0.1277716155809062,
+     "rank_ic": -0.1157067800538652,
+     "t_stat": -1.210591170389568,
+     "n_effective": 110,
+     "days": 10,
+     "daily_rank_ic_mean": -0.09127196397026642,
+     "daily_rank_ic_positive_share": 0.7,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1676,
+     "ic": 0.2032591018713778,
+     "rank_ic": 0.1872447489205562,
+     "t_stat": 1.387706304270219,
+     "n_effective": 55,
+     "days": 5,
+     "daily_rank_ic_mean": 0.18140379760301215,
+     "daily_rank_ic_positive_share": 0.4,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1986,
+     "ic": 0.003574762863558011,
+     "rank_ic": -0.07229022694130714,
+     "t_stat": -0.5798388834458338,
+     "n_effective": 66,
+     "days": 6,
+     "daily_rank_ic_mean": -0.12505621791251217,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "Fdde4e654c3",
+   "name": "z60_quadratic_reversion",
+   "category": "spread_zscore",
+   "hypothesis": "Quadratic z60 isolates rare large excursions, which revert more reliably than small ones (z60 train IC about -0.2 at 30 bars) and trade rarely enough to clear costs.",
+   "formula": "rolling_zscore(spread, 60) * abs(rolling_zscore(spread, 60))",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Fails on trending news days when the spread breaks out and keeps going; also when rolling_std is tiny and noise inflates the z-score.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "duplicate",
+   "rejection_reason": "학습 구간 순위상관 +1.000",
+   "duplicate_of": "F42cbcd6b57",
+   "canonical": "mul(abs(rolling_zscore(spread,60)),rolling_zscore(spread,60))",
+   "factor_hash": "dde4e654c38f61d6",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 59,
+   "nodes": 6,
+   "operation_cost": 126,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0
+  },
+  {
+   "factor_id": "F36d843c27f",
+   "name": "jump5_reversal",
+   "category": "relative_momentum",
+   "hypothesis": "Sharp 5-bar spread jumps are liquidity-driven overshoots caused by bid-ask bounce and one-leg order flow, and they partially revert; larger jumps revert more.",
+   "formula": "rolling_zscore(delta(spread, 5), 90) * abs(rolling_zscore(delta(spread, 5), 90))",
+   "expected_direction": -1,
+   "holding_horizon": 10,
+   "failure_conditions": "Fails when the jump reflects a genuine repricing, such as an earnings or sector-specific headline, which then persists instead of reverting.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(abs(rolling_zscore(delta(spread,5),90)),rolling_zscore(delta(spread,5),90))",
+   "factor_hash": "36d843c27fc3c5e5",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 94,
+   "nodes": 8,
+   "operation_cost": 188,
+   "coverage": 0.759766338079591,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.03220021108935889,
+    "std": 1.8514271266310696,
+    "gamma": 0.00046720846661783334,
+    "samples": 2966,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2866,
+     "ic": -0.16950979329697022,
+     "rank_ic": -0.1833839082436974,
+     "t_stat": -3.143754308534843,
+     "n_effective": 286,
+     "days": 10,
+     "daily_rank_ic_mean": -0.19157429832404566,
+     "daily_rank_ic_positive_share": 0.9,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1451,
+     "ic": -0.14135737100861853,
+     "rank_ic": -0.1590518762777709,
+     "t_stat": -1.9265078158442348,
+     "n_effective": 145,
+     "days": 5,
+     "daily_rank_ic_mean": -0.1701146225244546,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1716,
+     "ic": -0.13373201047557276,
+     "rank_ic": -0.16359124016419813,
+     "t_stat": -2.1557276353963886,
+     "n_effective": 171,
+     "days": 6,
+     "daily_rank_ic_mean": -0.16063067045140864,
+     "daily_rank_ic_positive_share": 0.8333333333333334,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "Fba6977d07f",
+   "name": "open_displacement_quadratic",
+   "category": "mean_reversion_speed",
+   "hypothesis": "Large displacement from the session open, normalized by spread volatility, indicates an opening overreaction that mean-reverts over the rest of the day; the square keeps only extremes.",
+   "formula": "since_open(spread) / rolling_std(spread, 120) * abs(since_open(spread) / rolling_std(spread, 120))",
+   "expected_direction": -1,
+   "holding_horizon": 60,
+   "failure_conditions": "Fails on trend days where the spread displacement from the open is persistent information, and when sessions are shortened or the open gap is news-driven.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "duplicate",
+   "rejection_reason": "학습 구간 순위상관 +1.000",
+   "duplicate_of": "Ffa0c59e6a4",
+   "canonical": "mul(abs(div(since_open(spread),rolling_std(spread,120))),div(since_open(spread),rolling_std(spread,120)))",
+   "factor_hash": "ba6977d07fe7a196",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 12,
+   "operation_cost": 252,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0
+  },
+  {
+   "factor_id": "Fcea1f4dca0",
+   "name": "dual_horizon_stretch",
+   "category": "composite",
+   "hypothesis": "The spread is stretched on both long (120) and short (20) horizons only in real excursions; requiring agreement filters noise and yields rare, higher-conviction reversion signals.",
+   "formula": "clip(rolling_zscore(spread, 120), -3, 3) * clip(rolling_zscore(spread, 20), -3, 3)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Fails when the long-term z120 and short z20 disagree because of a regime shift, and when volatility is so low that z-scores are noise.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(clip(rolling_zscore(spread,120),-3,3),clip(rolling_zscore(spread,20),-3,3))",
+   "factor_hash": "cea1f4dca03f807e",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 119,
+   "nodes": 7,
+   "operation_cost": 147,
+   "coverage": 0.6958744067177802,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": 0.9078398422317183,
+    "std": 1.5239787047371625,
+    "gamma": -0.00013766818784068056,
+    "samples": 2716,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2416,
+     "ic": 0.035179484284095314,
+     "rank_ic": -0.02153472766243084,
+     "t_stat": -0.19023368006219596,
+     "n_effective": 80,
+     "days": 10,
+     "daily_rank_ic_mean": -0.022560776790345606,
+     "daily_rank_ic_positive_share": 0.8,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1226,
+     "ic": -0.01887367817857625,
+     "rank_ic": 0.016756322451631563,
+     "t_stat": 0.10330741281269748,
+     "n_effective": 40,
+     "days": 5,
+     "daily_rank_ic_mean": 0.028298973066279896,
+     "daily_rank_ic_positive_share": 0.6,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1446,
+     "ic": 0.024506154062366618,
+     "rank_ic": 0.008546412507638566,
+     "t_stat": 0.05796670681532115,
+     "n_effective": 48,
+     "days": 6,
+     "daily_rank_ic_mean": 0.031171594029681327,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "F0b5d88e224",
+   "name": "mr_speed_extreme_weighted",
+   "category": "mean_reversion_speed",
+   "hypothesis": "A refinement of the seed mr_speed factor, which showed train IC +0.23: when spread changes have been correlated with the deviation from the mean (a regime in which the spread tracks its mean), extreme deviations are weighted more strongly.",
+   "formula": "rolling_corr(delta(spread, 1), lag(spread, 1) - rolling_mean(lag(spread, 1), 30), 60) * rolling_zscore(spread, 30) * abs(rolling_zscore(spread, 30))",
+   "expected_direction": 1,
+   "holding_horizon": 20,
+   "failure_conditions": "Fails when the autocorrelation estimate is noisy on short windows, or when the market becomes trending so mean reversion speed estimates flip sign.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "duplicate",
+   "rejection_reason": "학습 구간 순위상관 +0.993",
+   "duplicate_of": "F2b58516473",
+   "canonical": "mul(abs(rolling_zscore(spread,30)),mul(rolling_corr(delta(spread,1),sub(lag(spread,1),rolling_mean(lag(spread,1),30)),60),rolling_zscore(spread,30)))",
+   "factor_hash": "0b5d88e224ab3fab",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 89,
+   "nodes": 16,
+   "operation_cost": 166,
+   "coverage": 0.7725447243519533,
+   "causality_violations": 0
+  },
+  {
+   "factor_id": "F3a2d79827a",
+   "name": "volume_imbalance_stretch",
+   "category": "relative_volume_shock",
+   "hypothesis": "A relative-volume imbalance coinciding with a spread move in the direction of the existing stretch indicates a one-sided flow overshoot (pressure on leg A) that reverts once the flow is absorbed.",
+   "formula": "rolling_zscore(log(rolling_sum(a_volume, 10) / rolling_sum(b_volume, 10)), 120) * rolling_zscore(delta(spread, 10), 60) * sign(rolling_zscore(spread, 60))",
+   "expected_direction": -1,
+   "holding_horizon": 20,
+   "failure_conditions": "Fails when volume surges accompany informed trading, so that the move is permanent, as around macro releases or index rebalancing.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(mul(rolling_zscore(delta(spread,10),60),rolling_zscore(log(div(rolling_sum(a_volume,10),rolling_sum(b_volume,10))),120)),sign(rolling_zscore(spread,60)))",
+   "factor_hash": "3a2d79827ac3d472",
+   "input_columns": [
+    "a_volume",
+    "b_volume",
+    "spread"
+   ],
+   "lookback": 128,
+   "nodes": 15,
+   "operation_cost": 275,
+   "coverage": 0.6728733114275283,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.09940968348153327,
+    "std": 1.2965833518042176,
+    "gamma": 0.00010390225392788116,
+    "samples": 2626,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2426,
+     "ic": -0.028779486836442898,
+     "rank_ic": -0.007530864778226884,
+     "t_stat": -0.0821543655211927,
+     "n_effective": 121,
+     "days": 10,
+     "daily_rank_ic_mean": -0.011278089386372574,
+     "daily_rank_ic_positive_share": 0.7,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1231,
+     "ic": -0.005781191880065026,
+     "rank_ic": -0.022831344211195294,
+     "t_stat": -0.17541660819768853,
+     "n_effective": 61,
+     "days": 5,
+     "daily_rank_ic_mean": -0.009568753594649874,
+     "daily_rank_ic_positive_share": 0.6,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1452,
+     "ic": -0.09428783864966724,
+     "rank_ic": -0.08780530880476393,
+     "t_stat": -0.7374803233702095,
+     "n_effective": 72,
+     "days": 6,
+     "daily_rank_ic_mean": -0.07888918302056432,
+     "daily_rank_ic_positive_share": 0.8333333333333334,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F706c33f619",
+   "name": "vol_burst_stretch",
+   "category": "spread_volatility_expansion",
+   "hypothesis": "A short-term volatility burst while the spread is stretched signals panic or liquidity-driven overshoot, which reverts as volatility normalizes.",
+   "formula": "log(rolling_std(delta(spread, 1), 10) / rolling_std(delta(spread, 1), 60)) * rolling_zscore(spread, 60)",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Fails when the volatility expansion marks the start of a trend move (breakout) rather than a spike, and when the longer-window std is unstable early in the session.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(log(div(rolling_std(delta(spread,1),10),rolling_std(delta(spread,1),60))),rolling_zscore(spread,60))",
+   "factor_hash": "706c33f619f25422",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 60,
+   "nodes": 11,
+   "operation_cost": 141,
+   "coverage": 0.8466593647316539,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.0266263271727528,
+    "std": 0.32791161326483254,
+    "gamma": -0.0002933331029757523,
+    "samples": 3306,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3006,
+     "ic": 0.06836438316632391,
+     "rank_ic": 0.07005238850629374,
+     "t_stat": 0.6951911317902564,
+     "n_effective": 100,
+     "days": 10,
+     "daily_rank_ic_mean": 0.058510605348126785,
+     "daily_rank_ic_positive_share": 0.3,
+     "direction_consistent": false
+    },
+    "validation": {
+     "n": 1521,
+     "ic": 0.06784319868995417,
+     "rank_ic": 0.05241365559263838,
+     "t_stat": 0.3636322852276541,
+     "n_effective": 50,
+     "days": 5,
+     "daily_rank_ic_mean": 0.046064823984061073,
+     "daily_rank_ic_positive_share": 0.2,
+     "direction_consistent": false
+    },
+    "test": {
+     "n": 1800,
+     "ic": -0.10136089406654797,
+     "rank_ic": -0.10932747788352894,
+     "t_stat": -0.8376342246025094,
+     "n_effective": 60,
+     "days": 6,
+     "daily_rank_ic_mean": -0.10396376902073796,
+     "daily_rank_ic_positive_share": 0.6666666666666666,
+     "direction_consistent": true
+    }
+   }
+  },
+  {
+   "factor_id": "F9a698e65e7",
+   "name": "late_session_quad_reversion",
+   "category": "time_of_day",
+   "hypothesis": "Mean reversion of stretched spreads is stronger later in the session, as opening volume (36% of volume in the first quarter) fades and dislocations get arbitraged; the time weighting emphasizes later signals.",
+   "formula": "rolling_zscore(spread, 60) * abs(rolling_zscore(spread, 60)) * (1 + tod)",
+   "expected_direction": -1,
+   "holding_horizon": 20,
+   "failure_conditions": "Fails when the afternoon-session spread moves are driven by news or by closing-auction flows, and when the window leaves too few valid bars.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "duplicate",
+   "rejection_reason": "학습 구간 순위상관 +0.998",
+   "duplicate_of": "F42cbcd6b57",
+   "canonical": "mul(add(1,tod),mul(abs(rolling_zscore(spread,60)),rolling_zscore(spread,60)))",
+   "factor_hash": "9a698e65e7aefd18",
+   "input_columns": [
+    "spread",
+    "tod"
+   ],
+   "lookback": 59,
+   "nodes": 10,
+   "operation_cost": 130,
+   "coverage": 0.8492150419861263,
+   "causality_violations": 0
+  },
+  {
+   "factor_id": "F7c6fe3d445",
+   "name": "beta_drift_extreme",
+   "category": "beta_stability",
+   "hypothesis": "When the short-term beta deviates from the long-term beta, the fixed-beta spread is mis-hedged, creating spurious excursions that revert; the extreme-weighted z60 selects only large ones.",
+   "formula": "(rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 30) - rolling_beta(log_return(a_close, 1), log_return(b_close, 1), 120)) * rolling_zscore(spread, 60) * abs(rolling_zscore(spread, 60))",
+   "expected_direction": -1,
+   "holding_horizon": 30,
+   "failure_conditions": "Fails when the beta shift is a real change in the relationship, such as a company-specific event, which permanently moves the spread.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(abs(rolling_zscore(spread,60)),mul(rolling_zscore(spread,60),sub(rolling_beta(log_return(a_close,1),log_return(b_close,1),30),rolling_beta(log_return(a_close,1),log_return(b_close,1),120))))",
+   "factor_hash": "7c6fe3d4450ad49f",
+   "input_columns": [
+    "a_close",
+    "b_close",
+    "spread"
+   ],
+   "lookback": 120,
+   "nodes": 18,
+   "operation_cost": 288,
+   "coverage": 0.6933187294633077,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.07572427267978153,
+    "std": 0.49446862103475864,
+    "gamma": 0.0002920053919044157,
+    "samples": 2706,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 2406,
+     "ic": -0.06384546755164576,
+     "rank_ic": -0.08288499749728945,
+     "t_stat": -0.7345479696285447,
+     "n_effective": 80,
+     "days": 10,
+     "daily_rank_ic_mean": -0.0422638912390107,
+     "daily_rank_ic_positive_share": 0.5,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1221,
+     "ic": 0.010562520812573528,
+     "rank_ic": -0.02507410975040398,
+     "t_stat": -0.1546158052264886,
+     "n_effective": 40,
+     "days": 5,
+     "daily_rank_ic_mean": -0.009264544913355172,
+     "daily_rank_ic_positive_share": 0.4,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1440,
+     "ic": 0.009622718595000624,
+     "rank_ic": 0.06793032501865132,
+     "t_stat": 0.46179258981310817,
+     "n_effective": 48,
+     "days": 6,
+     "daily_rank_ic_mean": 0.10893459154634762,
+     "daily_rank_ic_positive_share": 0.16666666666666666,
+     "direction_consistent": false
+    }
+   }
+  },
+  {
+   "factor_id": "Fa8700520f7",
+   "name": "bounce_in_stretch",
+   "category": "composite",
+   "hypothesis": "One-bar spread changes have lag-1 autocorrelation of -0.33 (bid-ask bounce); large 1-bar jumps occurring when the spread is already stretched reverse quickly, which can be captured at a 5-bar horizon.",
+   "formula": "rolling_zscore(delta(spread, 1), 60) * abs(rolling_zscore(delta(spread, 1), 60)) * abs(rolling_zscore(spread, 60))",
+   "expected_direction": -1,
+   "holding_horizon": 5,
+   "failure_conditions": "Fails when the spread continues a smooth drift driven by a persistent sector rotation, so that the 1-bar jump does not mark an exhaustion.",
+   "generation_model": "claude-sonnet-5-5",
+   "generation_prompt_hash": "ed57015ab0bd2bcb",
+   "generated_at": "2026-11-12T09:36:13.382297+09:00",
+   "data_cutoff": "2026-10-27",
+   "round": 2,
+   "dsl_version": "1.0",
+   "status": "valid",
+   "rejection_reason": null,
+   "duplicate_of": null,
+   "canonical": "mul(abs(rolling_zscore(spread,60)),mul(abs(rolling_zscore(delta(spread,1),60)),rolling_zscore(delta(spread,1),60)))",
+   "factor_hash": "a8700520f7179353",
+   "input_columns": [
+    "spread"
+   ],
+   "lookback": 60,
+   "nodes": 12,
+   "operation_cost": 192,
+   "coverage": 0.8466593647316539,
+   "causality_violations": 0,
+   "train_fit": {
+    "mean": -0.05425574823649849,
+    "std": 2.589965652172758,
+    "gamma": 0.0004770022540981833,
+    "samples": 3306,
+    "window": [
+     "2026-10-14",
+     "2026-10-27"
+    ]
+   },
+   "ic": {
+    "train": {
+     "n": 3256,
+     "ic": -0.20910293334857213,
+     "rank_ic": -0.2706979277446985,
+     "t_stat": -7.16361760238976,
+     "n_effective": 651,
+     "days": 10,
+     "daily_rank_ic_mean": -0.27336277095697975,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "validation": {
+     "n": 1646,
+     "ic": -0.24357198292581658,
+     "rank_ic": -0.28220883491747306,
+     "t_stat": -5.319441600486724,
+     "n_effective": 329,
+     "days": 5,
+     "daily_rank_ic_mean": -0.28879948982192305,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    },
+    "test": {
+     "n": 1950,
+     "ic": -0.1177581768004475,
+     "rank_ic": -0.17237496902668012,
+     "t_stat": -3.446989707842446,
+     "n_effective": 390,
+     "days": 6,
+     "daily_rank_ic_mean": -0.16756019046685877,
+     "daily_rank_ic_positive_share": 1.0,
+     "direction_consistent": true
+    }
+   }
+  }
+ ]
+}
