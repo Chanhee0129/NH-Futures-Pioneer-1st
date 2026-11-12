@@ -266,5 +266,87 @@ class BootstrapFlowTests(unittest.TestCase):
         self.assertNotIn('private-test-token', json.dumps(report))
 
 
+class LiveResumeTests(unittest.TestCase):
+    """REST 과거 분봉을 검증하지 못한 재시작에서 당일 실시간 분봉을 이어받는다."""
+
+    def setUp(self):
+        from opportunity.bootstrap import resume_rows
+        self.resume_rows = resume_rows
+        self.config = config()
+        self.live = [replace(row, data_kind="live_market", source="NH_DOMESTIC_DEMO_WS",
+                             observed_at=row.naver.bar_end + timedelta(seconds=5)) for row in history()]
+        self.now = self.live[-1].naver.bar_end + timedelta(seconds=40)
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.path = Path(self.directory.name) / "live_bars.jsonl"
+
+    def write(self, rows):
+        self.path.write_text("".join(json.dumps(row.to_dict()) + chr(10) for row in rows), encoding="utf-8")
+
+    def test_resumed_bars_keep_time_and_close_but_drop_quotes(self):
+        self.write(self.live + [self.live[-1]])           # repeated quote refresh of the same bar
+        rows = self.resume_rows(self.path, self.config, self.now)
+        self.assertEqual(len(rows), len(self.live))
+        self.assertTrue(all(row.data_kind == "recorded_market" and row.naver.bid is None for row in rows))
+        self.assertEqual([row.naver.close for row in rows], [row.naver.close for row in self.live])
+        engine = OpportunityEngine(self.config)
+        self.assertEqual(engine.seed_history(rows, self.now)["status"], "history_seeded")
+        self.assertIsNone(engine.pending_candidate)
+
+    def test_unfinished_future_other_day_and_foreign_bars_are_not_resumed(self):
+        last = self.live[-1]
+        later = self.now.replace(second=0, microsecond=0) + timedelta(minutes=1)
+        unfinished = replace(last, naver=replace(last.naver, bar_end=later),
+                             index=replace(last.index, bar_end=later), observed_at=later + timedelta(seconds=5))
+        other = replace(last, naver=replace(last.naver, symbol="OTHER"))
+        synthetic = replace(last, data_kind="synthetic", source="SYNTHETIC")
+        self.write(self.live + [unfinished, other, synthetic])
+        rows = self.resume_rows(self.path, self.config, self.now)
+        self.assertEqual(rows[-1].naver.bar_end, last.naver.bar_end)
+        self.assertEqual(len(rows), len(self.live))
+        with self.assertRaises(ValueError):                  # yesterday's bars are never carried over
+            self.resume_rows(self.path, self.config, self.now + timedelta(days=1))
+
+    def test_stale_conflicting_or_too_few_bars_are_rejected(self):
+        self.write(self.live)
+        with self.assertRaisesRegex(ValueError, "stale_resume_bars"):
+            self.resume_rows(self.path, self.config, self.now + timedelta(minutes=20))
+        conflict = replace(self.live[-1], naver=replace(self.live[-1].naver, close=self.live[-1].naver.close * 1.01))
+        self.write(self.live + [conflict])
+        with self.assertRaisesRegex(ValueError, "conflicting_reference_bar"):
+            self.resume_rows(self.path, self.config, self.now)
+        self.write(self.live[-2:])
+        with self.assertRaisesRegex(ValueError, "insufficient_reference_bars"):
+            self.resume_rows(self.path, self.config, self.now)
+
+    def test_warmup_falls_back_to_live_bars_when_rest_history_fails(self):
+        self.write(self.live)
+        base = Path(self.directory.name)
+        recorder = RunRecorder(str(base / "run"), base, "test", self.config.to_dict())
+        stream = StreamOpportunity(self.config, lambda event: None)
+
+        def broken_rest(*args, **kwargs):
+            raise ValueError("chart_count_mismatch")
+
+        report = warmup_live(self.config, SimpleNamespace(get_access_token=lambda: "token"), stream, recorder,
+                             base, reference_path=str(self.path), clock=lambda: self.now, prepare=broken_rest)
+        recorder.finish()
+        self.assertTrue(report["history_loaded"])
+        self.assertEqual(report["seed_source"], "live_websocket_resume")
+        self.assertEqual(report["rest_history_reason"], "history_preparation_failed")
+        self.assertGreaterEqual(len(stream.engine.history), 3)
+        self.assertIsNone(stream.engine.pending_candidate)
+
+    def test_without_an_explicit_reference_nothing_is_resumed(self):
+        base = Path(self.directory.name)
+        recorder = RunRecorder(str(base / "run2"), base, "test", self.config.to_dict())
+        stream = StreamOpportunity(self.config, lambda event: None)
+        report = warmup_live(self.config, SimpleNamespace(get_access_token=lambda: "token"), stream, recorder,
+                             base, clock=lambda: self.now)
+        recorder.finish()
+        self.assertFalse(report["history_loaded"])
+        self.assertEqual(stream.engine.history, [])
+
+
 if __name__ == "__main__":
     unittest.main()

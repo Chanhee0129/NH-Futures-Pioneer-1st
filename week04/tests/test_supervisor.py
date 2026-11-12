@@ -81,6 +81,23 @@ def test_command_never_adds_order_flag_in_shadow(tmp_path):
     assert "--demo-orders" in values and "--history-reference" in values
 
 
+def test_merge_live_bars_keeps_one_line_per_bar_and_skips_truncated_tail(tmp_path):
+    def line(minute, close):
+        return json.dumps({"naver": {"bar_end": f"2026-11-12T09:{minute:02d}:00+09:00", "close": close}},
+                          separators=(",", ":")) + chr(10)
+
+    first, second, merged = tmp_path / "a.jsonl", tmp_path / "b.jsonl", tmp_path / "merged.jsonl"
+    first.write_text(line(1, 10) + line(1, 11) + line(2, 20), encoding="utf-8")
+    second.write_text(line(2, 21) + line(3, 30) + line(4, 40)[:-6], encoding="utf-8")
+    assert supervisor.merge_live_bars(first, merged) == 2
+    assert supervisor.merge_live_bars(second, merged) == 1
+    assert supervisor.merge_live_bars(second, merged) == 0
+    closes = [json.loads(row)["naver"]["close"] for row in merged.read_text(encoding="utf-8").splitlines()]
+    assert closes == [10, 20, 30]                               # first sighting wins, truncated tail skipped
+    assert supervisor.merge_live_bars(tmp_path / "missing.jsonl", merged) == 0
+    assert supervisor.usable_reference(merged) is True
+
+
 def test_usable_reference_needs_three_bars(tmp_path):
     path = tmp_path / "observations.jsonl"
     line = '{"naver":{"bar_end":"2026-11-12T09:0%d:00+09:00"}}\n'

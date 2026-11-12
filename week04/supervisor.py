@@ -99,6 +99,37 @@ def usable_reference(path, minimum_bars=3):
     return False
 
 
+def merge_live_bars(observations, merged):
+    """Append the first sighting of each completed bar to one compact file.
+
+    A full-day observations file repeats every bar on each quote refresh and outgrows
+    the engine's reference reader; the merged file keeps one line per bar across all
+    runs of this supervisor, so a restarted engine can resume from them.
+    """
+    seen = set()
+    try:
+        if Path(merged).exists():
+            with Path(merged).open(encoding="utf-8") as stream:
+                for line in stream:
+                    marker = line.find('"bar_end":"')
+                    if marker >= 0:
+                        seen.add(line[marker + 11:marker + 36])
+        added = 0
+        with Path(observations).open(encoding="utf-8") as source, Path(merged).open("a", encoding="utf-8") as out:
+            for line in source:
+                marker = line.find('"bar_end":"')
+                if marker < 0 or not line.endswith(chr(10)):
+                    continue          # a truncated last line is never copied
+                stamp = line[marker + 11:marker + 36]
+                if stamp not in seen:
+                    seen.add(stamp)
+                    out.write(line)
+                    added += 1
+        return added
+    except OSError:
+        return 0
+
+
 def command(args, output, duration, reference=None):
     values = [sys.executable, "-X", "utf8", str(ENGINE / "run.py"), "run",
               "--mode", "demo" if args.mode == "DEMO" else "paper",
@@ -123,7 +154,8 @@ def main(argv=None):
     parser.add_argument("--entry-cutoff", default="15:00", help="이 시각 이후에는 재시작하지 않음")
     parser.add_argument("--max-restarts", type=int, default=40)
     parser.add_argument("--daily-loss-limit", type=float, help="당일 실현 순손실 한도(원). 도달 시 재시작 금지")
-    parser.add_argument("--history-reference", help="첫 실행의 과거 분봉 검증 기준 observations.jsonl")
+    parser.add_argument("--history-reference", nargs="*",
+                        help="이어받을 당일 이전 실행의 observations.jsonl (여러 개 가능)")
     parser.add_argument("--prefix", required=True, help="결과 폴더 접두사 (Opportunity Engine/results 아래)")
     args = parser.parse_args(argv)
     if args.mode == "DEMO" and not args.demo_orders:
@@ -143,7 +175,10 @@ def main(argv=None):
         print(json.dumps(event, ensure_ascii=False), flush=True)
 
     restarts, recent_failures = 0, []
-    reference = args.history_reference if args.history_reference and usable_reference(args.history_reference) else None
+    merged = results / f"{args.prefix}_live_bars.jsonl"
+    for earlier in args.history_reference or []:
+        merge_live_bars(earlier, merged)
+    reference = merged if usable_reference(merged) else None
     while True:
         now = _now()
         end = _at(now, args.until)
@@ -163,8 +198,9 @@ def main(argv=None):
             summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             summary = None
-        if usable_reference(output / "observations.jsonl"):
-            reference = output / "observations.jsonl"
+        merge_live_bars(output / "observations.jsonl", merged)
+        if usable_reference(merged):
+            reference = merged
         now = _now()
         pnl, pairs = realized_today(ledger, now.date().isoformat()) if args.mode == "DEMO" else (0.0, 0)
         restart, reason = decide(summary, now=now, cutoff=_at(now, args.entry_cutoff), restarts=restarts,

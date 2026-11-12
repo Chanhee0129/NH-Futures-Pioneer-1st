@@ -172,7 +172,9 @@ def execute_ws_replay(args):
                     history = [PairSnapshot.from_dict(value) for value in values]
                     if any(item.data_kind == "synthetic" for item in history) != bool(args.synthetic):
                         raise ValueError("가상 초기 자료와 실제 시장 재생을 혼합할 수 없습니다.")
-                    if not args.synthetic and any(item.source != "NH_DOMESTIC_DEMO_REST" for item in history):
+                    # REST 검증 자료 또는 같은 날 실시간 기록에서 이어받은 분봉만 허용한다.
+                    if not args.synthetic and any(item.source not in ("NH_DOMESTIC_DEMO_REST", "NH_DOMESTIC_DEMO_WS")
+                                                  for item in history):
                         raise ValueError("과거 초기 자료의 출처가 올바르지 않습니다.")
                     record_seed(stream, recorder, history, at)
                 elif "event" in row:
