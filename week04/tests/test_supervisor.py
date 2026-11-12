@@ -145,6 +145,48 @@ def test_halt_reissue_gives_up_when_the_process_exits(tmp_path):
     assert not (tmp_path / "control_commands.jsonl").exists()
 
 
+def test_daily_loss_limit_halts_entries_inside_a_running_process(tmp_path):
+    class Process:
+        polls = 0
+
+        def poll(self):
+            Process.polls += 1
+            return None if Process.polls < 50 else 0
+
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "events.jsonl").write_text('{"status":"operator_control_ready"}' + chr(10), encoding="utf-8")
+    ledger = tmp_path / "ledger.jsonl"
+    closed = {"at": "2026-11-12T10:00:00+09:00", "phase": "CLOSED", "flat_verified": True}
+    ledger.write_text(json.dumps({**closed, "candidate_id": "a", "net_pnl_krw": -250_000.0}) + chr(10), encoding="utf-8")
+    ticks = []
+
+    def sleep(_seconds):
+        ticks.append(1)
+        if len(ticks) == 3:       # a second losing pair closes while the run is alive
+            with ledger.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({**closed, "candidate_id": "b", "net_pnl_krw": -400_000.0}) + chr(10))
+
+    record = supervisor.enforce_daily_loss(Process(), run, ledger, 600_000, sleep=sleep, today="2026-11-12")
+    assert record == {"daily_realized_net_krw": -650_000.0, "closed_pairs": 2, "limit_krw": 600_000}
+    assert len(ticks) == 3 and supervisor.operator_halt_active(run, None) is True
+    commands = (run / "control_commands.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(commands) == 1 and json.loads(commands[0])["command"] == "halt_entries"
+
+
+def test_daily_loss_watch_ends_quietly_when_the_limit_is_never_reached(tmp_path):
+    class Process:
+        polls = 0
+
+        def poll(self):
+            Process.polls += 1
+            return None if Process.polls < 4 else 0
+
+    assert supervisor.enforce_daily_loss(Process(), tmp_path, tmp_path / "none.jsonl", 600_000,
+                                         sleep=lambda _s: None, today="2026-11-12") is None
+    assert not (tmp_path / "control_commands.jsonl").exists()
+
+
 def test_usable_reference_needs_three_bars(tmp_path):
     path = tmp_path / "observations.jsonl"
     line = '{"naver":{"bar_end":"2026-11-12T09:0%d:00+09:00"}}\n'

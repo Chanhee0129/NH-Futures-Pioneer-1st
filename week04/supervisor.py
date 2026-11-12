@@ -169,6 +169,28 @@ def reissue_halt(run_dir, process, *, timeout=180.0, poll=1.0, sleep=time.sleep,
     return False
 
 
+def enforce_daily_loss(process, run_dir, ledger, limit, *, interval=5.0, sleep=time.sleep, today=None):
+    """While the run is alive, halt new entries once today's realised net loss reaches the limit.
+
+    Only sends `halt_entries` through the operator channel: open positions keep their own
+    stop / time exits. Returns the halt record, or None if the run ended without a breach.
+    """
+    from week04.dashboard.control import ControlError, submit_command
+    while process.poll() is None:
+        day = today or _now().date().isoformat()
+        pnl, pairs = realized_today(ledger, day)
+        if pnl <= -abs(limit):
+            try:
+                submit_command(run_dir, "halt_entries", source="supervisor")
+                delivered = True
+            except ControlError:
+                delivered = False
+            if delivered:
+                return {"daily_realized_net_krw": pnl, "closed_pairs": pairs, "limit_krw": abs(limit)}
+        sleep(interval)
+    return None
+
+
 def command(args, output, duration, reference=None):
     values = [sys.executable, "-X", "utf8", str(ENGINE / "run.py"), "run",
               "--mode", "demo" if args.mode == "DEMO" else "paper",
@@ -240,6 +262,11 @@ def main(argv=None):
                 # so a failure to deliver it is logged loudly.
                 log(event="operator_halt_reissued", output=output.name,
                     delivered=reissue_halt(output, process))
+            if args.mode == "DEMO" and args.daily_loss_limit is not None:
+                # The daily loss limit must bind inside a run too, not only between restarts.
+                halted = enforce_daily_loss(process, output, ledger, args.daily_loss_limit)
+                if halted:
+                    log(event="daily_loss_limit_halt", output=output.name, **halted)
             code = process.wait()
         try:
             summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))

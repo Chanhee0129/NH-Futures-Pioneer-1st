@@ -10,7 +10,10 @@ Guarantees enforced here
 - every lag / window is a positive integer constant, so no node can read the future;
 - the result is dimensionless, so a factor fitted on one contract month transfers;
 - division by ~0, log of non-positive values and ~0 variance yield NaN, never Inf;
-- rolling statistics need a full window (``min_periods == window``) and restart every
+- rolling statistics need a full window by default (``min_periods == window``); with
+  ``coverage < 1`` (gap-aware panels on the full minute grid) they need that share of
+  the window's minutes to be present, so a data gap can never pass as consecutive
+  bars; either way they restart every
   session, so overnight gaps and the previous day never leak into a value.
 """
 from __future__ import annotations
@@ -299,6 +302,13 @@ def _safe_div(left, right):
     return _clean(left / right.where(right.abs() > EPS))
 
 
+_COVERAGE = 1.0   # set by evaluate_session for the duration of one evaluation
+
+
+def _periods(window):
+    return max(2, math.ceil(_COVERAGE * window - 1e-9))
+
+
 def _evaluate(node, frame):
     if isinstance(node, Num):
         return node.value
@@ -346,18 +356,18 @@ def _evaluate(node, frame):
         return _log(_safe_div(x.where(x > EPS), past.where(past > EPS)))
     if fn in {"rolling_corr", "rolling_beta"}:
         y, window = _evaluate(args[1], frame), int(args[2].value)
-        cov = x.rolling(window, min_periods=window).cov(y)
-        var_x = x.rolling(window, min_periods=window).var()
-        var_y = y.rolling(window, min_periods=window).var()
+        cov = x.rolling(window, min_periods=_periods(window)).cov(y)
+        var_x = x.rolling(window, min_periods=_periods(window)).var()
+        var_y = y.rolling(window, min_periods=_periods(window)).var()
         if fn == "rolling_beta":  # slope of the first series on the second
             return _clean(cov / var_y.where(var_y > EPS))
         denominator = np.sqrt(var_x.where(var_x > EPS) * var_y.where(var_y > EPS))
         return _clean(cov / denominator).clip(-1.0, 1.0)
     window = int(args[1].value)
     if fn == "ema":
-        smoothed = x.ewm(span=window, adjust=False, min_periods=window).mean()
+        smoothed = x.ewm(span=window, adjust=False, min_periods=_periods(window)).mean()
         return smoothed
-    rolling = x.rolling(window, min_periods=window)
+    rolling = x.rolling(window, min_periods=_periods(window))
     if fn == "rolling_mean":
         return rolling.mean()
     if fn == "rolling_sum":
@@ -374,40 +384,48 @@ def _evaluate(node, frame):
     raise DSLError(f"알 수 없는 함수입니다: {fn}")
 
 
-def evaluate_session(node, frame):
+def evaluate_session(node, frame, *, coverage=1.0):
     """Evaluate on one session (rows in time order). NaN where not computable."""
     missing = columns(node) - set(frame.columns)
     if missing:
         raise DSLError(f"입력 열이 없습니다: {sorted(missing)}")
-    result = _evaluate(node, frame)
+    global _COVERAGE
+    if not 0.5 <= coverage <= 1.0:
+        raise DSLError("coverage는 0.5~1.0 사이여야 합니다.")
+    previous, _COVERAGE = _COVERAGE, coverage
+    try:
+        result = _evaluate(node, frame)
+    finally:
+        _COVERAGE = previous
     if not isinstance(result, pd.Series):
         raise DSLError("팩터가 시계열을 만들지 않았습니다.")
     return _clean(result.astype("float64"))
 
 
-def evaluate(node, panel, *, session_column="date"):
+def evaluate(node, panel, *, session_column="date", coverage=1.0):
     """Evaluate session by session so no value depends on another day or on later bars."""
     if panel.empty:
         return pd.Series(dtype="float64", index=panel.index)
-    pieces = [evaluate_session(node, frame) for _, frame in panel.groupby(session_column, sort=False)]
+    pieces = [evaluate_session(node, frame, coverage=coverage)
+              for _, frame in panel.groupby(session_column, sort=False)]
     return pd.concat(pieces).reindex(panel.index)
 
 
-def causality_violations(node, frame, *, checks=12, seed=7):
+def causality_violations(node, frame, *, checks=12, seed=7, coverage=1.0):
     """Recompute on truncated prefixes: a causal factor gives identical values.
 
     Returns the number of prefix checks whose last value differs from the full-sample
     value at the same bar. Must be 0 for any expression this DSL accepts; it is run on
     every candidate as an independent look-ahead test of the implementation itself.
     """
-    full = evaluate_session(node, frame)
+    full = evaluate_session(node, frame, coverage=coverage)
     if len(frame) < 3:
         return 0
     rng = np.random.default_rng(seed)
     cuts = sorted(set(int(v) for v in rng.integers(2, len(frame) + 1, size=checks)))
     violations = 0
     for cut in cuts:
-        part = evaluate_session(node, frame.iloc[:cut])
+        part = evaluate_session(node, frame.iloc[:cut], coverage=coverage)
         a, b = part.iloc[-1], full.iloc[cut - 1]
         if (pd.isna(a) != pd.isna(b)) or (not pd.isna(a) and abs(a - b) > 1e-9 * max(1.0, abs(b))):
             violations += 1
