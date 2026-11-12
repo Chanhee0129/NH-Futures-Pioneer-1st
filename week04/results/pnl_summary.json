@@ -1,6 +1,6 @@
 {
  "date": "2026-11-12",
- "generated_at": "2026-11-12T10:00:08.035883+09:00",
+ "generated_at": "2026-11-12T10:02:48.444648+09:00",
  "strategy_id": "baseline_zscore",
  "live_mode": "SHADOW",
  "runs": [
@@ -16,7 +16,8 @@
    "llm_calls": 0,
    "error": "웹소켓 연결 실패: stream_error / 단계: streaming",
    "pipeline_failure_reason": "market_stream_invalid",
-   "finished": true
+   "finished": true,
+   "seconds_since_last_write": 3104.2
   },
   {
    "run": "shadow_quant_20261112b_r01",
@@ -30,7 +31,8 @@
    "llm_calls": null,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": false
+   "finished": false,
+   "seconds_since_last_write": 2858.8
   },
   {
    "run": "shadow_quant_20261112c_r01",
@@ -44,7 +46,8 @@
    "llm_calls": null,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": false
+   "finished": false,
+   "seconds_since_last_write": 2737.9
   },
   {
    "run": "shadow_quant_20261112d_r01",
@@ -58,7 +61,8 @@
    "llm_calls": null,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": false
+   "finished": false,
+   "seconds_since_last_write": 1004.4
   },
   {
    "run": "shadow_quant_20261112e_r01",
@@ -72,11 +76,12 @@
    "llm_calls": null,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": false
+   "finished": false,
+   "seconds_since_last_write": 456.1
   },
   {
    "run": "domestic_demo_smoke_20261112_dec",
-   "mode": "SHADOW",
+   "mode": "DEMO_ORDER_PATH_SMOKE",
    "stock": "A116C000",
    "index": "A056C000",
    "bars_with_signal": 0,
@@ -86,7 +91,8 @@
    "llm_calls": 0,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": true
+   "finished": true,
+   "seconds_since_last_write": 309.6
   },
   {
    "run": "shadow_quant_20261112f_r01",
@@ -100,23 +106,24 @@
    "llm_calls": null,
    "error": null,
    "pipeline_failure_reason": null,
-   "finished": false
+   "finished": false,
+   "seconds_since_last_write": 2.9
   }
  ],
  "live_bars": 37,
  "signal_rows": 0,
  "factor_signal_rows": 37,
  "engine_event_counts": {
-  "volume_recovered/same_minute_cumulative_delta": 358,
+  "volume_recovered/same_minute_cumulative_delta": 373,
   "warming_up/insufficient_baseline_samples": 37,
   "broker_request/None": 32,
   "broker_response/None": 32,
   "blocked/quote_time_skew": 21,
-  "discarded_bar/partial_missing_or_empty_bar": 13,
+  "discarded_bar/partial_missing_or_empty_bar": 15,
+  "blocked/missing_trade_ticks": 4,
+  "incomplete_bar/missing_trade_ticks": 4,
   "history_unavailable/websocket_reference_unavailable": 3,
   "operator_control_ready/None": 3,
-  "blocked/missing_trade_ticks": 3,
-  "incomplete_bar/missing_trade_ticks": 3,
   "history_seeded/historical_bars_loaded": 2,
   "broker_token_obtained/None": 2,
   "blocked/invalid_stream_data": 1,

@@ -74,8 +74,11 @@ def signal_rows(run_dir, strategy):
     config = settings.get("config", settings)
     stock = (config.get("naver") or config.get("stock") or {}).get("symbol")
     index = (config.get("index") or {}).get("symbol")
-    mode = {"paper": "SHADOW", "demo": "DEMO", "rehearsal": "BACKTEST"}.get(
-        summary.get("pipeline_mode") or summary.get("execution_mode"), "SHADOW")
+    if summary.get("smoke_test"):
+        mode = "DEMO_ORDER_PATH_SMOKE"
+    else:
+        mode = {"paper": "SHADOW", "demo": "DEMO", "domestic_demo": "DEMO", "rehearsal": "BACKTEST"}.get(
+            summary.get("pipeline_mode") or summary.get("execution_mode"), "SHADOW")
     seen, rows, counts = set(), [], {}
     for event in read_jsonl(run_dir / "events.jsonl"):
         status = event.get("status")
@@ -314,7 +317,10 @@ def export(day, patterns, out=RESULTS):
                      "orders_sent": summary.get("orders_sent"), "simulated_orders": summary.get("simulated_orders"),
                      "llm_calls": summary.get("llm_calls"), "error": summary.get("error"),
                      "pipeline_failure_reason": summary.get("pipeline_failure_reason"),
-                     "finished": bool(summary)})
+                     "finished": bool(summary),
+                     "seconds_since_last_write": round(datetime.now().timestamp()
+                                                       - (run_dir / "events.jsonl").stat().st_mtime, 1)
+                     if (run_dir / "events.jsonl").exists() else None})
     signals.sort(key=lambda row: (row[0] or "", row[1] or ""))
     n_signals = write_csv(out / "signals.csv", SIGNAL_HEADER, signals)
     bars = live_bars(run_dirs)
@@ -384,7 +390,61 @@ def export(day, patterns, out=RESULTS):
                     "last_snapshot": dict(zip(SNAPSHOT_HEADER, last)) if last else None},
     }
     (out / "pnl_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "execution_report.md").write_text(execution_report(summary, trade_rows, fills, snapshots),
+                                             encoding="utf-8")
     return summary
+
+
+def execution_report(summary, trades, fills, snapshots):
+    """Plain facts from the files above. Nothing here is estimated or filled in by hand."""
+    demo, pnl = summary["demo_orders"], summary["pnl"]
+    money = lambda value: "확인 불가" if value is None else f"{value:,.0f}원"  # noqa: E731
+    lines = [f"# 실행 보고 — {summary['date']}", "",
+             f"생성 시각 {summary['generated_at']} · 선정 전략 `{summary['strategy_id']}` · live_mode `{summary['live_mode']}`", "",
+             "## 1. 실시간 실행(SHADOW)", "",
+             "| 실행 폴더 | 모드 | 신호 봉 | 후보 | NH 주문 | 가상 주문 | 종료 사유 |", "|---|---|---|---|---|---|---|"]
+    for run in summary["runs"]:
+        if run["finished"]:
+            ended = run["pipeline_failure_reason"] or run["error"] or "정상 종료"
+        elif run["seconds_since_last_write"] is not None and run["seconds_since_last_write"] < 120:
+            ended = "진행 중"
+        else:
+            ended = "운영자 중단(요약 없음)"
+        lines.append(f"| {run['run']} | {run['mode']} | {run['bars_with_signal']} | {run['candidates']} | "
+                     f"{run['orders_sent']} | {run['simulated_orders']} | {ended} |")
+    z = summary["z_score_range"]
+    lines += ["", f"- 엔진이 받아들인 완료 분봉: {summary['live_bars']}개, Z-score가 계산된 봉: {summary['signal_rows']}개",
+              f"- Z-score 범위: {'아직 없음(기준선 60봉 미충족)' if not z else f'{z[0]:+.3f} ~ {z[1]:+.3f}'}, "
+              f"진입 구간(|Z| ≥ 2) 봉: {summary['entry_band_bars']}개",
+              "- 엔진 이벤트 집계(시세 갱신 제외): " + ", ".join(
+                  f"{key} {value}" for key, value in list(summary["engine_event_counts"].items())[:10]), "",
+              "## 2. NH 국내 DEMO 주문", "",
+              f"- 전략 신호에 의한 거래: **{demo['strategy_trades']}건**",
+              f"- 주문 경로 검증(smoke) 거래: {demo['order_path_smoke_trades']}건",
+              f"- 주문 {demo['orders_sent']}건, 전량 체결 주문 {demo['orders_filled']}건, 체결 계약 {demo['contracts_filled']}계약, "
+              f"평탄 확인된 왕복 {demo['round_trips_flat_verified']}회, 복구 필요 {'예' if demo['recovery_required'] else '아니오'}",
+              f"- 계좌 조회: 주문내역 {demo['account_order_history_rows']}행, 보유 {demo['account_open_positions']}, "
+              f"미체결 {demo['account_pending_orders']}", ""]
+    if fills:
+        lines += ["| 체결시각(거래소) | 거래 ID | 종목 | 방향 | 구분 | 주문 | 체결 | 체결가 | 출처 |", "|---|---|---|---|---|---|---|---|---|"]
+        for f in sorted(fills, key=lambda row: row[0] or ""):
+            lines.append(f"| {f[0]} | {f[1]} | {f[3]} | {f[4]} | {f[5]} | {f[6]} | {f[7]} | {f[11]} | {f[13]} |")
+        lines.append("")
+    for trade in trades:
+        lines.append(f"- 거래 `{trade['trade_id']}` ({trade['strategy_id']}): 상태 {trade['phase']}, 사유 {trade['exit_reason']}, "
+                     f"평탄 {trade['flat_verified']}, 총손익 {money(trade['gross_pnl_krw'])}, "
+                     f"수수료 {money(trade['fees_krw'])}, 순손익 {money(trade['net_pnl_krw'])}")
+    lines += ["", "## 3. 손익 대사", "",
+              f"- 체결가 기준 계산 순손익: {money(pnl['computed_net_pnl_krw'])} (수수료 {money(pnl['computed_fees_krw'])})",
+              f"- 계좌 주문가능현금 변동(첫 조회 → 마지막 조회): {money(pnl['account_orderable_cash_change_krw'])}",
+              f"- 계좌 수수료 항목: {money(pnl['account_fee_field_krw'])}",
+              f"- 계좌 − 계산: {money(pnl['account_minus_computed_krw'])}",
+              f"- {pnl['note']}", "", "## 4. 계좌 스냅샷", "",
+              "| 시각 | 출처 | 보유 | 미체결 | 주문내역 | 주문가능현금 | 수수료 |", "|---|---|---|---|---|---|---|"]
+    for row in snapshots:
+        lines.append(f"| {row[0]} | {row[1]} | {row[3]} | {row[4]} | {row[5]} | {row[7]} | {row[9]} |")
+    lines += ["", "주문번호는 해시로 가렸고 계좌번호·인증값은 기록하지 않았다. 가상 체결(SHADOW)은 2절 수치에 포함하지 않는다.", ""]
+    return "\n".join(lines)
 
 
 def main(argv=None):
