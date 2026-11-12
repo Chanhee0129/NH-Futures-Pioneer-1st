@@ -1,6 +1,6 @@
 # 실행 보고 — 2026-11-12
 
-생성 시각 2026-11-12T10:02:48.444648+09:00 · 선정 전략 `baseline_zscore` · live_mode `SHADOW`
+생성 시각 2026-11-12T10:43:24.408298+09:00 · 선정 전략 `baseline_zscore` · live_mode `SHADOW`
 
 ## 1. 실시간 실행(SHADOW)
 
@@ -12,11 +12,11 @@
 | shadow_quant_20261112d_r01 | SHADOW | 0 | None | None | None | 운영자 중단(요약 없음) |
 | shadow_quant_20261112e_r01 | SHADOW | 0 | None | None | None | 운영자 중단(요약 없음) |
 | domestic_demo_smoke_20261112_dec | DEMO_ORDER_PATH_SMOKE | 0 | 1 | 4 | None | 정상 종료 |
-| shadow_quant_20261112f_r01 | SHADOW | 0 | None | None | None | 진행 중 |
+| shadow_quant_20261112f_r01 | SHADOW | 16 | None | None | None | 진행 중 |
 
-- 엔진이 받아들인 완료 분봉: 37개, Z-score가 계산된 봉: 0개
-- Z-score 범위: 아직 없음(기준선 60봉 미충족), 진입 구간(|Z| ≥ 2) 봉: 0개
-- 엔진 이벤트 집계(시세 갱신 제외): volume_recovered/same_minute_cumulative_delta 373, warming_up/insufficient_baseline_samples 37, broker_request/None 32, broker_response/None 32, blocked/quote_time_skew 21, discarded_bar/partial_missing_or_empty_bar 15, blocked/missing_trade_ticks 4, incomplete_bar/missing_trade_ticks 4, history_unavailable/websocket_reference_unavailable 3, operator_control_ready/None 3
+- 엔진이 받아들인 완료 분봉: 76개, Z-score가 계산된 봉: 16개
+- Z-score 범위: -0.801 ~ +2.093, 진입 구간(|Z| ≥ 2) 봉: 1개
+- 엔진 이벤트 집계(시세 갱신 제외): duplicate_trade/same_cumulative_volume 2264, volume_recovered/same_minute_cumulative_delta 588, blocked/quote_time_skew 77, warming_up/insufficient_baseline_samples 60, broker_request/None 32, broker_response/None 32, discarded_bar/partial_missing_or_empty_bar 17, observing/below_entry_threshold 15, blocked/missing_trade_ticks 5, incomplete_bar/missing_trade_ticks 5
 
 ## 2. NH 국내 DEMO 주문
 
