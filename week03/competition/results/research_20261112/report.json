@@ -1,0 +1,3221 @@
+{
+  "cells": {
+    "MGC:H1": {
+      "status": "INSUFFICIENT",
+      "oos_walk_forward_forced": {
+        "trades": 38,
+        "win_rate": 0.3947,
+        "net_usd": -200.0,
+        "mean_net_usd": -5.263,
+        "se": 5.725,
+        "ci95": [
+          -16.484,
+          5.958
+        ],
+        "profit_factor": 0.733,
+        "max_drawdown_usd": 286.5,
+        "avg_mae_usd": -27.92,
+        "avg_mfe_usd": 27.82,
+        "avg_hold_seconds": 562.1,
+        "gross_usd": -48.0,
+        "fees_usd": 152.0,
+        "spread_cost_usd": 114.0,
+        "slippage_cost_usd": 76.0,
+        "by_day": {
+          "2026-10-23": 6.0,
+          "2026-10-26": -33.5,
+          "2026-10-27": -39.0,
+          "2026-10-28": 7.0,
+          "2026-10-29": 11.0,
+          "2026-10-30": -104.5,
+          "2026-11-02": 35.5,
+          "2026-11-03": -23.0,
+          "2026-11-04": 27.0,
+          "2026-11-05": -38.5,
+          "2026-11-06": -90.0,
+          "2026-11-09": 116.5,
+          "2026-11-10": -72.0,
+          "2026-11-11": -2.5
+        },
+        "by_entry_hour_kst": {
+          "16": -111.0,
+          "17": 8.5,
+          "15": -97.5
+        },
+        "exit_reasons": {
+          "STOP": 21,
+          "TARGET": 14,
+          "TIME_FLATTEN": 1,
+          "TRAILING_STOP": 1,
+          "MAX_HOLDING": 1
+        },
+        "days_traded": 14
+      },
+      "oos_walk_forward_gated": {
+        "trades": 0,
+        "net_usd": 0.0
+      },
+      "choices": [
+        {
+          "day": "2026-10-23",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -12.905901505467194
+        },
+        {
+          "day": "2026-10-26",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.969606005508737
+        },
+        {
+          "day": "2026-10-27",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.315984590425053
+        },
+        {
+          "day": "2026-10-28",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.494875621749987
+        },
+        {
+          "day": "2026-10-29",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.690131993277955
+        },
+        {
+          "day": "2026-10-30",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.906380620906376
+        },
+        {
+          "day": "2026-11-02",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.699843967157744
+        },
+        {
+          "day": "2026-11-03",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.15177443581156
+        },
+        {
+          "day": "2026-11-04",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.071479937061326
+        },
+        {
+          "day": "2026-11-05",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -7.140067088533398
+        },
+        {
+          "day": "2026-11-06",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -7.868966144790277
+        },
+        {
+          "day": "2026-11-09",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.537187608331603
+        },
+        {
+          "day": "2026-11-10",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -6.578900552618744
+        },
+        {
+          "day": "2026-11-11",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -7.749234197555586
+        }
+      ],
+      "stress": {
+        "extra_slippage_ticks_0": {
+          "trades": 38,
+          "net_usd": -200.0,
+          "mean_net_usd": -5.263,
+          "win_rate": 0.3947
+        },
+        "extra_slippage_ticks_1": {
+          "trades": 38,
+          "net_usd": -289.0,
+          "mean_net_usd": -7.605,
+          "win_rate": 0.3684
+        },
+        "extra_slippage_ticks_2": {
+          "trades": 39,
+          "net_usd": -368.0,
+          "mean_net_usd": -9.436,
+          "win_rate": 0.359
+        },
+        "extra_slippage_ticks_3": {
+          "trades": 40,
+          "net_usd": -524.0,
+          "mean_net_usd": -13.1,
+          "win_rate": 0.325
+        },
+        "delay_seconds_1": {
+          "trades": 38,
+          "net_usd": -198.52,
+          "mean_net_usd": -5.224,
+          "win_rate": 0.3947
+        },
+        "delay_seconds_3": {
+          "trades": 38,
+          "net_usd": -199.55,
+          "mean_net_usd": -5.251,
+          "win_rate": 0.3947
+        },
+        "delay_seconds_10": {
+          "trades": 37,
+          "net_usd": -159.17,
+          "mean_net_usd": -4.302,
+          "win_rate": 0.4054
+        },
+        "delay_seconds_20": {
+          "trades": 37,
+          "net_usd": -170.83,
+          "mean_net_usd": -4.617,
+          "win_rate": 0.4054
+        },
+        "min_next_bar_volume_5": {
+          "trades": 38,
+          "net_usd": -200.0,
+          "mean_net_usd": -5.263,
+          "win_rate": 0.3947
+        },
+        "min_next_bar_volume_10": {
+          "trades": 38,
+          "net_usd": -200.0,
+          "mean_net_usd": -5.263,
+          "win_rate": 0.3947
+        },
+        "fee_x2": {
+          "trades": 38,
+          "net_usd": -352.0,
+          "mean_net_usd": -9.263,
+          "win_rate": 0.3947
+        }
+      },
+      "live_params": {
+        "h": {
+          "rsi_max": 68,
+          "vol_min": 0.5,
+          "gap_min": 0.3
+        },
+        "exit": {
+          "stop_atr": 2.5,
+          "target_r": 1.5
+        },
+        "in_sample_score": -7.575
+      },
+      "parameter_sets_tested": 32,
+      "fill_model": {
+        "spread_ticks": 3,
+        "slippage_ticks": 1,
+        "fee_per_side_usd": 2.0,
+        "delay_seconds": 0,
+        "min_next_bar_volume": 0
+      }
+    },
+    "MGC:H2": {
+      "status": "FAIL",
+      "oos_walk_forward_forced": {
+        "trades": 41,
+        "win_rate": 0.2195,
+        "net_usd": -585.0,
+        "mean_net_usd": -14.268,
+        "se": 4.481,
+        "ci95": [
+          -23.05,
+          -5.486
+        ],
+        "profit_factor": 0.355,
+        "max_drawdown_usd": 585.0,
+        "avg_mae_usd": -26.68,
+        "avg_mfe_usd": 19.88,
+        "avg_hold_seconds": 430.2,
+        "gross_usd": -421.0,
+        "fees_usd": 164.0,
+        "spread_cost_usd": 123.0,
+        "slippage_cost_usd": 82.0,
+        "by_day": {
+          "2026-10-23": -74.0,
+          "2026-10-26": -53.0,
+          "2026-10-27": -95.5,
+          "2026-10-28": -72.5,
+          "2026-10-29": 1.5,
+          "2026-10-30": 3.0,
+          "2026-11-02": -50.0,
+          "2026-11-03": 35.0,
+          "2026-11-04": -106.5,
+          "2026-11-05": -83.5,
+          "2026-11-06": 55.5,
+          "2026-11-09": -67.5,
+          "2026-11-10": -22.5,
+          "2026-11-11": -55.0
+        },
+        "by_entry_hour_kst": {
+          "16": -195.0,
+          "17": -125.5,
+          "15": -264.5
+        },
+        "exit_reasons": {
+          "STOP": 28,
+          "TIME_FLATTEN": 1,
+          "TARGET": 9,
+          "TRAILING_STOP": 3
+        },
+        "days_traded": 14
+      },
+      "oos_walk_forward_gated": {
+        "trades": 0,
+        "net_usd": 0.0
+      },
+      "choices": [
+        {
+          "day": "2026-10-23",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -17.465144350740538
+        },
+        {
+          "day": "2026-10-26",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -18.251864923834134
+        },
+        {
+          "day": "2026-10-27",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -18.781946684408133
+        },
+        {
+          "day": "2026-10-28",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -18.582818175440636
+        },
+        {
+          "day": "2026-10-29",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -18.998662900831455
+        },
+        {
+          "day": "2026-10-30",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -17.074961009469916
+        },
+        {
+          "day": "2026-11-02",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -16.014504775798482
+        },
+        {
+          "day": "2026-11-03",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -15.370495914604497
+        },
+        {
+          "day": "2026-11-04",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -13.872879257051514
+        },
+        {
+          "day": "2026-11-05",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -15.065178849681741
+        },
+        {
+          "day": "2026-11-06",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -15.712186664004589
+        },
+        {
+          "day": "2026-11-09",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -14.740409374702583
+        },
+        {
+          "day": "2026-11-10",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -13.099549925977916
+        },
+        {
+          "day": "2026-11-11",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -13.238357890112876
+        }
+      ],
+      "stress": {
+        "extra_slippage_ticks_0": {
+          "trades": 41,
+          "net_usd": -585.0,
+          "mean_net_usd": -14.268,
+          "win_rate": 0.2195
+        },
+        "extra_slippage_ticks_1": {
+          "trades": 41,
+          "net_usd": -629.5,
+          "mean_net_usd": -15.354,
+          "win_rate": 0.2195
+        },
+        "extra_slippage_ticks_2": {
+          "trades": 40,
+          "net_usd": -713.0,
+          "mean_net_usd": -17.825,
+          "win_rate": 0.2
+        },
+        "extra_slippage_ticks_3": {
+          "trades": 40,
+          "net_usd": -748.5,
+          "mean_net_usd": -18.712,
+          "win_rate": 0.2
+        },
+        "delay_seconds_1": {
+          "trades": 41,
+          "net_usd": -586.22,
+          "mean_net_usd": -14.298,
+          "win_rate": 0.2195
+        },
+        "delay_seconds_3": {
+          "trades": 41,
+          "net_usd": -585.65,
+          "mean_net_usd": -14.284,
+          "win_rate": 0.2195
+        },
+        "delay_seconds_10": {
+          "trades": 44,
+          "net_usd": -543.17,
+          "mean_net_usd": -12.345,
+          "win_rate": 0.2727
+        },
+        "delay_seconds_20": {
+          "trades": 46,
+          "net_usd": -397.33,
+          "mean_net_usd": -8.638,
+          "win_rate": 0.3043
+        },
+        "min_next_bar_volume_5": {
+          "trades": 41,
+          "net_usd": -585.0,
+          "mean_net_usd": -14.268,
+          "win_rate": 0.2195
+        },
+        "min_next_bar_volume_10": {
+          "trades": 41,
+          "net_usd": -585.0,
+          "mean_net_usd": -14.268,
+          "win_rate": 0.2195
+        },
+        "fee_x2": {
+          "trades": 41,
+          "net_usd": -749.0,
+          "mean_net_usd": -18.268,
+          "win_rate": 0.2195
+        }
+      },
+      "live_params": {
+        "h": {
+          "brk_vol": 0.8,
+          "continuation_bars": 2,
+          "retest_atr": 0.3
+        },
+        "exit": {
+          "stop_atr": 1.5,
+          "target_r": 1.5
+        },
+        "in_sample_score": -13.651
+      },
+      "parameter_sets_tested": 32,
+      "fill_model": {
+        "spread_ticks": 3,
+        "slippage_ticks": 1,
+        "fee_per_side_usd": 2.0,
+        "delay_seconds": 0,
+        "min_next_bar_volume": 0
+      }
+    },
+    "MCL:H1": {
+      "status": "INSUFFICIENT",
+      "oos_walk_forward_forced": {
+        "trades": 30,
+        "win_rate": 0.3,
+        "net_usd": -209.0,
+        "mean_net_usd": -6.967,
+        "se": 4.356,
+        "ci95": [
+          -15.505,
+          1.572
+        ],
+        "profit_factor": 0.502,
+        "max_drawdown_usd": 209.0,
+        "avg_mae_usd": -16.5,
+        "avg_mfe_usd": 19.17,
+        "avg_hold_seconds": 780.0,
+        "gross_usd": -89.0,
+        "fees_usd": 120.0,
+        "spread_cost_usd": 60.0,
+        "slippage_cost_usd": 60.0,
+        "by_day": {
+          "2026-10-30": -51.0,
+          "2026-11-02": -2.0,
+          "2026-11-03": 26.0,
+          "2026-11-04": -53.0,
+          "2026-11-05": 6.0,
+          "2026-11-06": 11.0,
+          "2026-11-09": -48.0,
+          "2026-11-10": -63.0,
+          "2026-11-11": -35.0
+        },
+        "by_entry_hour_kst": {
+          "15": -81.0,
+          "16": -26.0,
+          "17": -102.0
+        },
+        "exit_reasons": {
+          "STOP": 16,
+          "TRAILING_STOP": 10,
+          "MAX_HOLDING": 1,
+          "TARGET": 3
+        },
+        "days_traded": 9
+      },
+      "oos_walk_forward_gated": {
+        "trades": 0,
+        "net_usd": 0.0
+      },
+      "choices": [
+        {
+          "day": "2026-10-30",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.171025639860172
+        },
+        {
+          "day": "2026-11-02",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.175841876878922
+        },
+        {
+          "day": "2026-11-03",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.915124178780907
+        },
+        {
+          "day": "2026-11-04",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.378369403634865
+        },
+        {
+          "day": "2026-11-05",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.967604961196475
+        },
+        {
+          "day": "2026-11-06",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.47965316082986
+        },
+        {
+          "day": "2026-11-09",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -7.902206850938419
+        },
+        {
+          "day": "2026-11-10",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.141855420414382
+        },
+        {
+          "day": "2026-11-11",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -8.295712365183407
+        }
+      ],
+      "stress": {
+        "extra_slippage_ticks_0": {
+          "trades": 30,
+          "net_usd": -209.0,
+          "mean_net_usd": -6.967,
+          "win_rate": 0.3
+        },
+        "extra_slippage_ticks_1": {
+          "trades": 28,
+          "net_usd": -268.0,
+          "mean_net_usd": -9.571,
+          "win_rate": 0.2143
+        },
+        "extra_slippage_ticks_2": {
+          "trades": 29,
+          "net_usd": -336.0,
+          "mean_net_usd": -11.586,
+          "win_rate": 0.2414
+        },
+        "extra_slippage_ticks_3": {
+          "trades": 29,
+          "net_usd": -373.0,
+          "mean_net_usd": -12.862,
+          "win_rate": 0.2414
+        },
+        "delay_seconds_1": {
+          "trades": 30,
+          "net_usd": -208.93,
+          "mean_net_usd": -6.964,
+          "win_rate": 0.3
+        },
+        "delay_seconds_3": {
+          "trades": 30,
+          "net_usd": -210.8,
+          "mean_net_usd": -7.027,
+          "win_rate": 0.3
+        },
+        "delay_seconds_10": {
+          "trades": 30,
+          "net_usd": -211.33,
+          "mean_net_usd": -7.044,
+          "win_rate": 0.3
+        },
+        "delay_seconds_20": {
+          "trades": 30,
+          "net_usd": -225.67,
+          "mean_net_usd": -7.522,
+          "win_rate": 0.3
+        },
+        "min_next_bar_volume_5": {
+          "trades": 27,
+          "net_usd": -254.0,
+          "mean_net_usd": -9.407,
+          "win_rate": 0.2593
+        },
+        "min_next_bar_volume_10": {
+          "trades": 23,
+          "net_usd": -228.0,
+          "mean_net_usd": -9.913,
+          "win_rate": 0.2609
+        },
+        "fee_x2": {
+          "trades": 29,
+          "net_usd": -298.0,
+          "mean_net_usd": -10.276,
+          "win_rate": 0.2759
+        }
+      },
+      "live_params": {
+        "h": {
+          "rsi_max": 75,
+          "vol_min": 0.7,
+          "gap_min": 0.3
+        },
+        "exit": {
+          "stop_atr": 1.5,
+          "target_r": 1.5
+        },
+        "in_sample_score": -8.778
+      },
+      "parameter_sets_tested": 32,
+      "fill_model": {
+        "spread_ticks": 2,
+        "slippage_ticks": 1,
+        "fee_per_side_usd": 2.0,
+        "delay_seconds": 0,
+        "min_next_bar_volume": 0
+      }
+    },
+    "MCL:H2": {
+      "status": "FAIL",
+      "oos_walk_forward_forced": {
+        "trades": 32,
+        "win_rate": 0.0938,
+        "net_usd": -386.0,
+        "mean_net_usd": -12.062,
+        "se": 2.143,
+        "ci95": [
+          -16.263,
+          -7.862
+        ],
+        "profit_factor": 0.144,
+        "max_drawdown_usd": 386.0,
+        "avg_mae_usd": -13.5,
+        "avg_mfe_usd": 7.22,
+        "avg_hold_seconds": 305.6,
+        "gross_usd": -258.0,
+        "fees_usd": 128.0,
+        "spread_cost_usd": 64.0,
+        "slippage_cost_usd": 64.0,
+        "by_day": {
+          "2026-10-30": -38.0,
+          "2026-11-02": -39.0,
+          "2026-11-03": -20.0,
+          "2026-11-04": -57.0,
+          "2026-11-05": -58.0,
+          "2026-11-06": -35.0,
+          "2026-11-09": -51.0,
+          "2026-11-10": -49.0,
+          "2026-11-11": -39.0
+        },
+        "by_entry_hour_kst": {
+          "15": -211.0,
+          "16": -143.0,
+          "17": -32.0
+        },
+        "exit_reasons": {
+          "STOP": 25,
+          "TARGET": 3,
+          "TRAILING_STOP": 4
+        },
+        "days_traded": 9
+      },
+      "oos_walk_forward_gated": {
+        "trades": 0,
+        "net_usd": 0.0
+      },
+      "choices": [
+        {
+          "day": "2026-10-30",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.494641732945146
+        },
+        {
+          "day": "2026-11-02",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.837724388513802
+        },
+        {
+          "day": "2026-11-03",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.220000809126795
+        },
+        {
+          "day": "2026-11-04",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -9.919247030275407
+        },
+        {
+          "day": "2026-11-05",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -10.618162516387688
+        },
+        {
+          "day": "2026-11-06",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.24105289851946
+        },
+        {
+          "day": "2026-11-09",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.276768887429045
+        },
+        {
+          "day": "2026-11-10",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.6310217305142
+        },
+        {
+          "day": "2026-11-11",
+          "decision": "H0_NO_TRADE",
+          "best_past_score": -11.90399911994352
+        }
+      ],
+      "stress": {
+        "extra_slippage_ticks_0": {
+          "trades": 32,
+          "net_usd": -386.0,
+          "mean_net_usd": -12.062,
+          "win_rate": 0.0938
+        },
+        "extra_slippage_ticks_1": {
+          "trades": 32,
+          "net_usd": -441.0,
+          "mean_net_usd": -13.781,
+          "win_rate": 0.0938
+        },
+        "extra_slippage_ticks_2": {
+          "trades": 32,
+          "net_usd": -494.0,
+          "mean_net_usd": -15.438,
+          "win_rate": 0.0938
+        },
+        "extra_slippage_ticks_3": {
+          "trades": 32,
+          "net_usd": -537.0,
+          "mean_net_usd": -16.781,
+          "win_rate": 0.0938
+        },
+        "delay_seconds_1": {
+          "trades": 32,
+          "net_usd": -386.28,
+          "mean_net_usd": -12.071,
+          "win_rate": 0.0938
+        },
+        "delay_seconds_3": {
+          "trades": 32,
+          "net_usd": -401.85,
+          "mean_net_usd": -12.558,
+          "win_rate": 0.0938
+        },
+        "delay_seconds_10": {
+          "trades": 33,
+          "net_usd": -364.33,
+          "mean_net_usd": -11.04,
+          "win_rate": 0.1212
+        },
+        "delay_seconds_20": {
+          "trades": 33,
+          "net_usd": -372.67,
+          "mean_net_usd": -11.293,
+          "win_rate": 0.1212
+        },
+        "min_next_bar_volume_5": {
+          "trades": 30,
+          "net_usd": -411.0,
+          "mean_net_usd": -13.7,
+          "win_rate": 0.1
+        },
+        "min_next_bar_volume_10": {
+          "trades": 20,
+          "net_usd": -268.0,
+          "mean_net_usd": -13.4,
+          "win_rate": 0.1
+        },
+        "fee_x2": {
+          "trades": 32,
+          "net_usd": -514.0,
+          "mean_net_usd": -16.062,
+          "win_rate": 0.0938
+        }
+      },
+      "live_params": {
+        "h": {
+          "brk_vol": 0.6,
+          "continuation_bars": 3,
+          "retest_atr": 0.6
+        },
+        "exit": {
+          "stop_atr": 1.5,
+          "target_r": 2.5
+        },
+        "in_sample_score": -11.963
+      },
+      "parameter_sets_tested": 32,
+      "fill_model": {
+        "spread_ticks": 2,
+        "slippage_ticks": 1,
+        "fee_per_side_usd": 2.0,
+        "delay_seconds": 0,
+        "min_next_bar_volume": 0
+      }
+    }
+  },
+  "edge_status": "INSUFFICIENT",
+  "baselines": {
+    "B0_no_trade": {
+      "trades": 0,
+      "net_usd": 0.0
+    },
+    "B1_price_quant": {
+      "trades": 74,
+      "win_rate": 0.3378,
+      "net_usd": -491.0,
+      "mean_net_usd": -6.635,
+      "se": 3.273,
+      "ci95": [
+        -13.051,
+        -0.22
+      ],
+      "profit_factor": 0.594,
+      "max_drawdown_usd": 491.0,
+      "avg_mae_usd": -20.62,
+      "avg_mfe_usd": 20.93,
+      "avg_hold_seconds": 603.2,
+      "gross_usd": -195.0,
+      "fees_usd": 296.0,
+      "spread_cost_usd": 188.0,
+      "slippage_cost_usd": 148.0,
+      "by_day": {
+        "2026-10-23": -25.5,
+        "2026-10-26": -57.0,
+        "2026-10-27": -14.5,
+        "2026-10-28": -45.0,
+        "2026-10-29": 1.5,
+        "2026-10-30": -66.5,
+        "2026-11-02": -19.0,
+        "2026-11-03": -16.5,
+        "2026-11-04": 21.5,
+        "2026-11-05": -62.0,
+        "2026-11-06": -53.5,
+        "2026-11-09": -5.0,
+        "2026-11-10": -116.0,
+        "2026-11-11": -33.5
+      },
+      "by_entry_hour_kst": {
+        "16": -131.0,
+        "17": -138.5,
+        "15": -221.5
+      },
+      "exit_reasons": {
+        "STOP": 42,
+        "TARGET": 18,
+        "TIME_FLATTEN": 1,
+        "TRAILING_STOP": 11,
+        "MAX_HOLDING": 2
+      },
+      "days_traded": 14
+    },
+    "B2_price_plus_verified_event": {
+      "status": "IDENTICAL_TO_B1",
+      "reason": "no Polymarket market passed lead-lag verification (price history API unavailable from this network: EVENT_API_UNAVAILABLE); H3 never modified a signal"
+    },
+    "B3_price_event_llm_filter": {
+      "status": "REPLAYED_SMALL_SAMPLE",
+      "model": "anthropic:claude-sonnet-5-5:saed-review-v1",
+      "sampled_trades": 12,
+      "valid_reviews": 12,
+      "failed_or_invalid": 0,
+      "B1_net_usd_on_sample": -159.0,
+      "B3_net_usd_without_opposed": -159.0,
+      "opposed": 0,
+      "avoided_loss_usd": 0,
+      "forgone_profit_usd": 0,
+      "by_advice": {
+        "CAUTION": {
+          "n": 12,
+          "net_usd": -159.0
+        }
+      },
+      "median_latency_seconds": 12.782,
+      "usage": {
+        "calls": 12,
+        "failures": 0,
+        "usage": {
+          "reported_calls": 12,
+          "input_tokens": 39479,
+          "output_tokens": 20184,
+          "estimated_cost_usd": 0.280798,
+          "unpriced_calls": 0,
+          "scope": "reported_anthropic_responses",
+          "currency": "USD",
+          "notice": "\uc751\ub2f5\uc5d0\uc11c \ud655\uc778\ud55c \uc0ac\uc6a9\ub7c9 \uae30\uc900 \ucd94\uc815\uce58\uc774\uba70 \ubbf8\uc218\uc2e0 \uc751\ub2f5 \ube44\uc6a9\u00b7\uc138\uae08\uc740 \ud3ec\ud568\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
+        }
+      },
+      "interpretation": "small real-call sample; the reviewer stays ADVISORY/SHADOW unless a larger replay shows a significant benefit",
+      "carried_over_from_earlier_run": true
+    },
+    "B4_week03_election_rule": {
+      "status": "CONTEXT_ONLY_NOT_REPLAYED",
+      "reason": "the 2026 Senate market is resolved; the rule in week03/run.py (MCLZ26, Polymarket Senate probability) is not applied to any order here; see week03/README.md for its record"
+    }
+  },
+  "registry": {
+    "H1": {
+      "statement": "When EMA9/21, the 5-minute EMAs, 5/15-minute returns, MACD histogram, VWAP side, volume quantile and volatility all align, the next 5-40 minutes continue in that direction by more than round-trip cost.",
+      "falsifier": "Out-of-sample mean net P&L per trade (after fees, spread, slippage) has a 95% upper bound below zero."
+    },
+    "H2": {
+      "statement": "A 30-minute range break on high same-minute volume that is retested and holds (or keeps closing beyond the level) continues by more than round-trip cost; the breakout bar itself is never bought.",
+      "falsifier": "Out-of-sample mean net P&L per trade has a 95% upper bound below zero."
+    },
+    "H3": {
+      "statement": "A Polymarket probability change with a statistically verified lead over the futures return improves H1/H2.",
+      "falsifier": "No market passes the Bonferroni-corrected lead-lag test on timestamps available before the bar close."
+    },
+    "H0": {
+      "statement": "Not trading is optimal when no cell has a verified positive net expectancy.",
+      "falsifier": "A cell reaches VERIFIED."
+    }
+  },
+  "grid": {
+    "H1": {
+      "rsi_max": [
+        68,
+        75
+      ],
+      "vol_min": [
+        0.5,
+        0.7
+      ],
+      "gap_min": [
+        0.3,
+        0.6
+      ]
+    },
+    "H2": {
+      "brk_vol": [
+        0.6,
+        0.8
+      ],
+      "continuation_bars": [
+        2,
+        3
+      ],
+      "retest_atr": [
+        0.3,
+        0.6
+      ]
+    },
+    "exit": {
+      "stop_atr": [
+        1.5,
+        2.5
+      ],
+      "target_r": [
+        1.5,
+        2.5
+      ]
+    }
+  },
+  "generated": {
+    "utc": "2026-11-12T06:35:46+00:00",
+    "kst": "2026-11-12T15:35:46+09:00"
+  },
+  "data_quality": {
+    "MGC": {
+      "pages": 63,
+      "conflicts": 0,
+      "duplicates": 0,
+      "zero_volume": 0,
+      "raw_rows": 31150,
+      "source_hash": "7df6223c3d4939d1944cd5e2e90bed352019fbcf6ea03c9a728b5ebaf3684a55",
+      "window_days": 23,
+      "expected_bars_per_day": 180,
+      "per_day": {
+        "2026-10-13": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-14": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-15": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-16": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-19": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-20": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-21": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-22": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-23": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-26": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-27": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-28": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-29": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-30": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-02": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-03": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-04": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-05": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-06": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-09": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-10": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-11": {
+          "bars": 180,
+          "missing_minutes": 0,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-12": {
+          "bars": 6,
+          "missing_minutes": 174,
+          "first": "15:00",
+          "last": "15:05"
+        }
+      },
+      "total_bars": 31149,
+      "first_bar": "2026-10-12T15:00:00+00:00",
+      "last_bar": "2026-11-12T06:05:00+00:00"
+    },
+    "MCL": {
+      "pages": 51,
+      "conflicts": 0,
+      "duplicates": 0,
+      "zero_volume": 0,
+      "raw_rows": 24878,
+      "source_hash": "ebf441e0ab11f56dff8103c73a496c73a50aa44a2d0b4fbe86d588015194ae73",
+      "window_days": 23,
+      "expected_bars_per_day": 180,
+      "per_day": {
+        "2026-10-13": {
+          "bars": 50,
+          "missing_minutes": 130,
+          "first": "15:02",
+          "last": "17:57"
+        },
+        "2026-10-14": {
+          "bars": 54,
+          "missing_minutes": 126,
+          "first": "15:10",
+          "last": "17:53"
+        },
+        "2026-10-15": {
+          "bars": 63,
+          "missing_minutes": 117,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-16": {
+          "bars": 72,
+          "missing_minutes": 108,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-19": {
+          "bars": 152,
+          "missing_minutes": 28,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-20": {
+          "bars": 165,
+          "missing_minutes": 15,
+          "first": "15:00",
+          "last": "17:58"
+        },
+        "2026-10-21": {
+          "bars": 154,
+          "missing_minutes": 26,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-22": {
+          "bars": 163,
+          "missing_minutes": 17,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-23": {
+          "bars": 162,
+          "missing_minutes": 18,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-26": {
+          "bars": 148,
+          "missing_minutes": 32,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-27": {
+          "bars": 161,
+          "missing_minutes": 19,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-28": {
+          "bars": 168,
+          "missing_minutes": 12,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-10-29": {
+          "bars": 159,
+          "missing_minutes": 21,
+          "first": "15:01",
+          "last": "17:59"
+        },
+        "2026-10-30": {
+          "bars": 164,
+          "missing_minutes": 16,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-02": {
+          "bars": 167,
+          "missing_minutes": 13,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-03": {
+          "bars": 173,
+          "missing_minutes": 7,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-04": {
+          "bars": 171,
+          "missing_minutes": 9,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-05": {
+          "bars": 179,
+          "missing_minutes": 1,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-06": {
+          "bars": 169,
+          "missing_minutes": 11,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-09": {
+          "bars": 173,
+          "missing_minutes": 7,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-10": {
+          "bars": 172,
+          "missing_minutes": 8,
+          "first": "15:00",
+          "last": "17:59"
+        },
+        "2026-11-11": {
+          "bars": 160,
+          "missing_minutes": 20,
+          "first": "15:00",
+          "last": "17:58"
+        },
+        "2026-11-12": {
+          "bars": 7,
+          "missing_minutes": 173,
+          "first": "15:00",
+          "last": "15:06"
+        }
+      },
+      "total_bars": 24877,
+      "first_bar": "2026-10-12T15:01:00+00:00",
+      "last_bar": "2026-11-12T06:06:00+00:00"
+    }
+  },
+  "b1_trades": [
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-23T16:36:00+09:00",
+      "entry_time": "2026-10-23T16:36:00+09:00",
+      "exit_time": "2026-10-23T16:39:00+09:00",
+      "entry": 4034.85,
+      "exit": 4031.7,
+      "reason": "STOP",
+      "gross_usd": -31.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -35.5,
+      "mae_usd": -33.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 31,
+      "signal_id": "MGC-20261023T1636-H1-5"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-23T17:02:00+09:00",
+      "entry_time": "2026-10-23T17:02:00+09:00",
+      "exit_time": "2026-10-23T17:07:00+09:00",
+      "entry": 4027.25,
+      "exit": 4024.0,
+      "reason": "TARGET",
+      "gross_usd": 32.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 28.5,
+      "mae_usd": -6.0,
+      "mfe_usd": 34.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 22,
+      "signal_id": "MGC-20261023T1702-H1-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-23T17:29:00+09:00",
+      "entry_time": "2026-10-23T17:29:00+09:00",
+      "exit_time": "2026-10-23T17:31:00+09:00",
+      "entry": 4031.85,
+      "exit": 4029.1,
+      "reason": "STOP",
+      "gross_usd": -27.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -31.5,
+      "mae_usd": -31.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 26,
+      "signal_id": "MGC-20261023T1729-H2-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-23T17:47:00+09:00",
+      "entry_time": "2026-10-23T17:47:00+09:00",
+      "exit_time": "2026-10-23T17:55:00+09:00",
+      "entry": 4036.25,
+      "exit": 4037.95,
+      "reason": "TIME_FLATTEN",
+      "gross_usd": 17.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 13.0,
+      "mae_usd": -6.0,
+      "mfe_usd": 30.0,
+      "hold_seconds": 480.0,
+      "risk_ticks": 32,
+      "signal_id": "MGC-20261023T1747-H1-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-26T16:18:00+09:00",
+      "entry_time": "2026-10-26T16:18:00+09:00",
+      "exit_time": "2026-10-26T16:21:00+09:00",
+      "entry": 4016.55,
+      "exit": 4018.5,
+      "reason": "STOP",
+      "gross_usd": -19.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -23.5,
+      "mae_usd": -26.0,
+      "mfe_usd": 5.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 18,
+      "signal_id": "MGC-20261026T1618-H2-4"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-26T17:04:00+09:00",
+      "entry_time": "2026-10-26T17:04:00+09:00",
+      "exit_time": "2026-10-26T17:07:00+09:00",
+      "entry": 4025.45,
+      "exit": 4029.7,
+      "reason": "TARGET",
+      "gross_usd": 42.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 38.5,
+      "mae_usd": -4.0,
+      "mfe_usd": 47.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 29,
+      "signal_id": "MGC-20261026T1704-H1-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-26T17:18:00+09:00",
+      "entry_time": "2026-10-26T17:18:00+09:00",
+      "exit_time": "2026-10-26T17:20:00+09:00",
+      "entry": 4029.95,
+      "exit": 4026.7,
+      "reason": "STOP",
+      "gross_usd": -32.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -36.5,
+      "mae_usd": -34.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 32,
+      "signal_id": "MGC-20261026T1718-H1-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-26T17:25:00+09:00",
+      "entry_time": "2026-10-26T17:25:00+09:00",
+      "exit_time": "2026-10-26T17:31:00+09:00",
+      "entry": 4030.45,
+      "exit": 4027.3,
+      "reason": "STOP",
+      "gross_usd": -31.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -35.5,
+      "mae_usd": -34.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 360.0,
+      "risk_ticks": 31,
+      "signal_id": "MGC-20261026T1725-H1-9"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-27T15:22:00+09:00",
+      "entry_time": "2026-10-27T15:22:00+09:00",
+      "exit_time": "2026-10-27T15:47:00+09:00",
+      "entry": 4015.85,
+      "exit": 4011.3,
+      "reason": "TARGET",
+      "gross_usd": 45.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 41.5,
+      "mae_usd": -23.0,
+      "mfe_usd": 55.0,
+      "hold_seconds": 1500.0,
+      "risk_ticks": 31,
+      "signal_id": "MGC-20261027T1522-H1-3"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-27T16:18:00+09:00",
+      "entry_time": "2026-10-27T16:18:00+09:00",
+      "exit_time": "2026-10-27T16:23:00+09:00",
+      "entry": 4016.25,
+      "exit": 4019.1,
+      "reason": "TARGET",
+      "gross_usd": 28.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 24.5,
+      "mae_usd": -4.0,
+      "mfe_usd": 32.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 20,
+      "signal_id": "MGC-20261027T1618-H2-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-27T16:57:00+09:00",
+      "entry_time": "2026-10-27T16:57:00+09:00",
+      "exit_time": "2026-10-27T17:06:00+09:00",
+      "entry": 4011.15,
+      "exit": 4013.5,
+      "reason": "STOP",
+      "gross_usd": -23.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -27.5,
+      "mae_usd": -37.0,
+      "mfe_usd": 18.0,
+      "hold_seconds": 540.0,
+      "risk_ticks": 22,
+      "signal_id": "MGC-20261027T1657-H1-5"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-27T17:12:00+09:00",
+      "entry_time": "2026-10-27T17:12:00+09:00",
+      "exit_time": "2026-10-27T17:13:00+09:00",
+      "entry": 4010.65,
+      "exit": 4012.7,
+      "reason": "STOP",
+      "gross_usd": -20.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -24.5,
+      "mae_usd": -21.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 60.0,
+      "risk_ticks": 19,
+      "signal_id": "MGC-20261027T1712-H1-7"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-27T17:27:00+09:00",
+      "entry_time": "2026-10-27T17:27:00+09:00",
+      "exit_time": "2026-10-27T17:31:00+09:00",
+      "entry": 4007.25,
+      "exit": 4009.7,
+      "reason": "STOP",
+      "gross_usd": -24.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -28.5,
+      "mae_usd": -33.0,
+      "mfe_usd": 23.0,
+      "hold_seconds": 240.0,
+      "risk_ticks": 24,
+      "signal_id": "MGC-20261027T1727-H1-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-28T15:03:00+09:00",
+      "entry_time": "2026-10-28T15:03:00+09:00",
+      "exit_time": "2026-10-28T15:21:00+09:00",
+      "entry": 4043.05,
+      "exit": 4045.3,
+      "reason": "STOP",
+      "gross_usd": -22.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -26.5,
+      "mae_usd": -27.0,
+      "mfe_usd": 12.0,
+      "hold_seconds": 1080.0,
+      "risk_ticks": 22,
+      "signal_id": "MGC-20261028T1503-H1-7"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-28T15:29:00+09:00",
+      "entry_time": "2026-10-28T15:29:00+09:00",
+      "exit_time": "2026-10-28T15:30:00+09:00",
+      "entry": 4047.55,
+      "exit": 4045.5,
+      "reason": "STOP",
+      "gross_usd": -20.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -24.5,
+      "mae_usd": -23.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 60.0,
+      "risk_ticks": 20,
+      "signal_id": "MGC-20261028T1529-H2-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-28T16:06:00+09:00",
+      "entry_time": "2026-10-28T16:06:00+09:00",
+      "exit_time": "2026-10-28T16:08:00+09:00",
+      "entry": 4045.85,
+      "exit": 4043.5,
+      "reason": "STOP",
+      "gross_usd": -23.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -27.5,
+      "mae_usd": -25.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 22,
+      "signal_id": "MGC-20261028T1606-H2-7"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-28T17:18:00+09:00",
+      "entry_time": "2026-10-28T17:18:00+09:00",
+      "exit_time": "2026-10-28T17:45:00+09:00",
+      "entry": 4063.35,
+      "exit": 4067.1,
+      "reason": "TARGET",
+      "gross_usd": 37.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 33.5,
+      "mae_usd": -18.0,
+      "mfe_usd": 57.0,
+      "hold_seconds": 1620.0,
+      "risk_ticks": 26,
+      "signal_id": "MGC-20261028T1718-H1-9"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-29T15:45:00+09:00",
+      "entry_time": "2026-10-29T15:45:00+09:00",
+      "exit_time": "2026-10-29T16:00:00+09:00",
+      "entry": 4042.35,
+      "exit": 4046.7,
+      "reason": "TARGET",
+      "gross_usd": 43.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 39.5,
+      "mae_usd": -22.0,
+      "mfe_usd": 45.0,
+      "hold_seconds": 900.0,
+      "risk_ticks": 30,
+      "signal_id": "MGC-20261029T1545-H2-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "continuation",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-29T16:26:00+09:00",
+      "entry_time": "2026-10-29T16:26:00+09:00",
+      "exit_time": "2026-10-29T16:29:00+09:00",
+      "entry": 4039.75,
+      "exit": 4043.5,
+      "reason": "STOP",
+      "gross_usd": -37.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -41.5,
+      "mae_usd": -37.0,
+      "mfe_usd": 12.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 36,
+      "signal_id": "MGC-20261029T1626-H2-11"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-29T16:52:00+09:00",
+      "entry_time": "2026-10-29T16:52:00+09:00",
+      "exit_time": "2026-10-29T16:56:00+09:00",
+      "entry": 4037.35,
+      "exit": 4035.0,
+      "reason": "TARGET",
+      "gross_usd": 23.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 19.5,
+      "mae_usd": -6.0,
+      "mfe_usd": 26.0,
+      "hold_seconds": 240.0,
+      "risk_ticks": 16,
+      "signal_id": "MGC-20261029T1652-H2-12"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "continuation",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-29T17:07:00+09:00",
+      "entry_time": "2026-10-29T17:07:00+09:00",
+      "exit_time": "2026-10-29T17:15:00+09:00",
+      "entry": 4046.25,
+      "exit": 4042.1,
+      "reason": "STOP",
+      "gross_usd": -41.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -45.5,
+      "mae_usd": -58.0,
+      "mfe_usd": 6.0,
+      "hold_seconds": 480.0,
+      "risk_ticks": 40,
+      "signal_id": "MGC-20261029T1707-H2-14"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-29T17:43:00+09:00",
+      "entry_time": "2026-10-29T17:43:00+09:00",
+      "exit_time": "2026-10-29T17:46:00+09:00",
+      "entry": 4037.25,
+      "exit": 4033.9,
+      "reason": "TARGET",
+      "gross_usd": 33.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 29.5,
+      "mae_usd": -4.0,
+      "mfe_usd": 53.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 23,
+      "signal_id": "MGC-20261029T1743-H2-15"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "continuation",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-30T15:01:00+09:00",
+      "entry_time": "2026-10-30T15:01:00+09:00",
+      "exit_time": "2026-10-30T15:29:00+09:00",
+      "entry": 3998.95,
+      "exit": 4002.6,
+      "reason": "STOP",
+      "gross_usd": -36.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -40.5,
+      "mae_usd": -54.0,
+      "mfe_usd": 30.0,
+      "hold_seconds": 1680.0,
+      "risk_ticks": 36,
+      "signal_id": "MGC-20261030T1501-H2-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-10-30T15:34:00+09:00",
+      "entry_time": "2026-10-30T15:34:00+09:00",
+      "exit_time": "2026-10-30T16:07:00+09:00",
+      "entry": 100.82,
+      "exit": 101.11,
+      "reason": "STOP",
+      "gross_usd": -29.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -33.0,
+      "mae_usd": -38.0,
+      "mfe_usd": 10.0,
+      "hold_seconds": 1980.0,
+      "risk_ticks": 28,
+      "signal_id": "MCL-20261030T1534-H1-1"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-30T16:12:00+09:00",
+      "entry_time": "2026-10-30T16:12:00+09:00",
+      "exit_time": "2026-10-30T16:22:00+09:00",
+      "entry": 101.14,
+      "exit": 101.43,
+      "reason": "TARGET",
+      "gross_usd": 29.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 25.0,
+      "mae_usd": -6.0,
+      "mfe_usd": 33.0,
+      "hold_seconds": 600.0,
+      "risk_ticks": 12,
+      "signal_id": "MCL-20261030T1612-H2-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-30T16:35:00+09:00",
+      "entry_time": "2026-10-30T16:35:00+09:00",
+      "exit_time": "2026-10-30T16:58:00+09:00",
+      "entry": 101.7,
+      "exit": 101.8,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 10.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 6.0,
+      "mae_usd": -18.0,
+      "mfe_usd": 31.0,
+      "hold_seconds": 1380.0,
+      "risk_ticks": 19,
+      "signal_id": "MCL-20261030T1635-H1-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-10-30T17:40:00+09:00",
+      "entry_time": "2026-10-30T17:40:00+09:00",
+      "exit_time": "2026-10-30T17:48:00+09:00",
+      "entry": 101.86,
+      "exit": 101.66,
+      "reason": "STOP",
+      "gross_usd": -20.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -24.0,
+      "mae_usd": -19.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 480.0,
+      "risk_ticks": 19,
+      "signal_id": "MCL-20261030T1740-H1-6"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-02T15:18:00+09:00",
+      "entry_time": "2026-11-02T15:18:00+09:00",
+      "exit_time": "2026-11-02T15:20:00+09:00",
+      "entry": 99.06,
+      "exit": 98.97,
+      "reason": "STOP",
+      "gross_usd": -9.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -13.0,
+      "mae_usd": -8.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261102T1518-H2-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-02T16:01:00+09:00",
+      "entry_time": "2026-11-02T16:01:00+09:00",
+      "exit_time": "2026-11-02T16:02:00+09:00",
+      "entry": 99.12,
+      "exit": 99.03,
+      "reason": "STOP",
+      "gross_usd": -9.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -13.0,
+      "mae_usd": -8.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 60.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261102T1601-H2-5"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-02T16:25:00+09:00",
+      "entry_time": "2026-11-02T16:25:00+09:00",
+      "exit_time": "2026-11-02T16:28:00+09:00",
+      "entry": 98.92,
+      "exit": 98.73,
+      "reason": "TARGET",
+      "gross_usd": 19.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 15.0,
+      "mae_usd": -3.0,
+      "mfe_usd": 29.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261102T1625-H2-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-02T16:37:00+09:00",
+      "entry_time": "2026-11-02T16:37:00+09:00",
+      "exit_time": "2026-11-02T16:49:00+09:00",
+      "entry": 3911.45,
+      "exit": 3907.7,
+      "reason": "TARGET",
+      "gross_usd": 37.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 33.5,
+      "mae_usd": -23.0,
+      "mfe_usd": 54.0,
+      "hold_seconds": 720.0,
+      "risk_ticks": 25,
+      "signal_id": "MGC-20261102T1637-H1-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-02T17:07:00+09:00",
+      "entry_time": "2026-11-02T17:07:00+09:00",
+      "exit_time": "2026-11-02T17:20:00+09:00",
+      "entry": 98.76,
+      "exit": 98.77,
+      "reason": "TRAILING_STOP",
+      "gross_usd": -1.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -5.0,
+      "mae_usd": -4.0,
+      "mfe_usd": 22.0,
+      "hold_seconds": 780.0,
+      "risk_ticks": 14,
+      "signal_id": "MCL-20261102T1707-H2-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-02T17:29:00+09:00",
+      "entry_time": "2026-11-02T17:29:00+09:00",
+      "exit_time": "2026-11-02T17:30:00+09:00",
+      "entry": 3902.75,
+      "exit": 3905.1,
+      "reason": "STOP",
+      "gross_usd": -23.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -27.5,
+      "mae_usd": -24.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 60.0,
+      "risk_ticks": 23,
+      "signal_id": "MGC-20261102T1729-H1-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-02T17:35:00+09:00",
+      "entry_time": "2026-11-02T17:35:00+09:00",
+      "exit_time": "2026-11-02T17:39:00+09:00",
+      "entry": 98.39,
+      "exit": 98.44,
+      "reason": "TRAILING_STOP",
+      "gross_usd": -5.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -9.0,
+      "mae_usd": -14.0,
+      "mfe_usd": 19.0,
+      "hold_seconds": 240.0,
+      "risk_ticks": 14,
+      "signal_id": "MCL-20261102T1735-H2-10"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-03T15:00:00+09:00",
+      "entry_time": "2026-11-03T15:00:00+09:00",
+      "exit_time": "2026-11-03T15:40:00+09:00",
+      "entry": 95.72,
+      "exit": 95.7,
+      "reason": "MAX_HOLDING",
+      "gross_usd": -2.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -6.0,
+      "mae_usd": -12.0,
+      "mfe_usd": 10.0,
+      "hold_seconds": 2400.0,
+      "risk_ticks": 16,
+      "signal_id": "MCL-20261103T1500-H1-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-03T15:46:00+09:00",
+      "entry_time": "2026-11-03T15:46:00+09:00",
+      "exit_time": "2026-11-03T16:01:00+09:00",
+      "entry": 3926.55,
+      "exit": 3920.7,
+      "reason": "TARGET",
+      "gross_usd": 58.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 54.5,
+      "mae_usd": -14.0,
+      "mfe_usd": 61.0,
+      "hold_seconds": 900.0,
+      "risk_ticks": 40,
+      "signal_id": "MGC-20261103T1546-H1-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "continuation",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-03T16:07:00+09:00",
+      "entry_time": "2026-11-03T16:07:00+09:00",
+      "exit_time": "2026-11-03T16:09:00+09:00",
+      "entry": 96.87,
+      "exit": 96.69,
+      "reason": "STOP",
+      "gross_usd": -18.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -22.0,
+      "mae_usd": -18.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 16,
+      "signal_id": "MCL-20261103T1607-H2-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-03T16:37:00+09:00",
+      "entry_time": "2026-11-03T16:37:00+09:00",
+      "exit_time": "2026-11-03T16:47:00+09:00",
+      "entry": 3918.35,
+      "exit": 3920.3,
+      "reason": "STOP",
+      "gross_usd": -19.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -23.5,
+      "mae_usd": -25.0,
+      "mfe_usd": 9.0,
+      "hold_seconds": 600.0,
+      "risk_ticks": 18,
+      "signal_id": "MGC-20261103T1637-H1-10"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-03T17:01:00+09:00",
+      "entry_time": "2026-11-03T17:01:00+09:00",
+      "exit_time": "2026-11-03T17:13:00+09:00",
+      "entry": 3916.95,
+      "exit": 3919.5,
+      "reason": "STOP",
+      "gross_usd": -25.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -29.5,
+      "mae_usd": -39.0,
+      "mfe_usd": 28.0,
+      "hold_seconds": 720.0,
+      "risk_ticks": 25,
+      "signal_id": "MGC-20261103T1701-H1-12"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-03T17:25:00+09:00",
+      "entry_time": "2026-11-03T17:25:00+09:00",
+      "exit_time": "2026-11-03T17:30:00+09:00",
+      "entry": 96.23,
+      "exit": 96.23,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 0.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -4.0,
+      "mae_usd": -6.0,
+      "mfe_usd": 16.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 12,
+      "signal_id": "MCL-20261103T1725-H1-15"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-03T17:36:00+09:00",
+      "entry_time": "2026-11-03T17:36:00+09:00",
+      "exit_time": "2026-11-03T17:54:00+09:00",
+      "entry": 96.36,
+      "exit": 96.54,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 18.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 14.0,
+      "mae_usd": -3.0,
+      "mfe_usd": 34.0,
+      "hold_seconds": 1080.0,
+      "risk_ticks": 15,
+      "signal_id": "MCL-20261103T1736-H1-17"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-04T15:02:00+09:00",
+      "entry_time": "2026-11-04T15:02:00+09:00",
+      "exit_time": "2026-11-04T15:33:00+09:00",
+      "entry": 95.06,
+      "exit": 95.12,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 6.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 2.0,
+      "mae_usd": -18.0,
+      "mfe_usd": 25.0,
+      "hold_seconds": 1860.0,
+      "risk_ticks": 20,
+      "signal_id": "MCL-20261104T1502-H1-2"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-04T15:56:00+09:00",
+      "entry_time": "2026-11-04T15:56:00+09:00",
+      "exit_time": "2026-11-04T16:04:00+09:00",
+      "entry": 4034.95,
+      "exit": 4030.8,
+      "reason": "STOP",
+      "gross_usd": -41.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -45.5,
+      "mae_usd": -47.0,
+      "mfe_usd": 41.0,
+      "hold_seconds": 480.0,
+      "risk_ticks": 40,
+      "signal_id": "MGC-20261104T1556-H2-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-04T16:27:00+09:00",
+      "entry_time": "2026-11-04T16:27:00+09:00",
+      "exit_time": "2026-11-04T16:39:00+09:00",
+      "entry": 95.38,
+      "exit": 95.16,
+      "reason": "STOP",
+      "gross_usd": -22.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -26.0,
+      "mae_usd": -21.0,
+      "mfe_usd": 18.0,
+      "hold_seconds": 720.0,
+      "risk_ticks": 20,
+      "signal_id": "MCL-20261104T1627-H1-12"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-04T17:08:00+09:00",
+      "entry_time": "2026-11-04T17:08:00+09:00",
+      "exit_time": "2026-11-04T17:13:00+09:00",
+      "entry": 4042.25,
+      "exit": 4048.1,
+      "reason": "TARGET",
+      "gross_usd": 58.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 54.5,
+      "mae_usd": -8.0,
+      "mfe_usd": 64.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 40,
+      "signal_id": "MGC-20261104T1708-H1-6"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-04T17:37:00+09:00",
+      "entry_time": "2026-11-04T17:37:00+09:00",
+      "exit_time": "2026-11-04T17:41:00+09:00",
+      "entry": 4043.95,
+      "exit": 4048.0,
+      "reason": "TARGET",
+      "gross_usd": 40.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 36.5,
+      "mae_usd": -7.0,
+      "mfe_usd": 50.0,
+      "hold_seconds": 240.0,
+      "risk_ticks": 28,
+      "signal_id": "MGC-20261104T1737-H1-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-05T15:18:00+09:00",
+      "entry_time": "2026-11-05T15:18:00+09:00",
+      "exit_time": "2026-11-05T15:34:00+09:00",
+      "entry": 86.05,
+      "exit": 86.19,
+      "reason": "STOP",
+      "gross_usd": -14.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -18.0,
+      "mae_usd": -22.0,
+      "mfe_usd": 8.0,
+      "hold_seconds": 960.0,
+      "risk_ticks": 12,
+      "signal_id": "MCL-20261105T1518-H2-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-05T15:51:00+09:00",
+      "entry_time": "2026-11-05T15:51:00+09:00",
+      "exit_time": "2026-11-05T15:54:00+09:00",
+      "entry": 86.07,
+      "exit": 86.18,
+      "reason": "STOP",
+      "gross_usd": -11.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -15.0,
+      "mae_usd": -11.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261105T1551-H1-2"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-05T16:16:00+09:00",
+      "entry_time": "2026-11-05T16:16:00+09:00",
+      "exit_time": "2026-11-05T16:48:00+09:00",
+      "entry": 86.55,
+      "exit": 86.8,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 25.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 21.0,
+      "mae_usd": -10.0,
+      "mfe_usd": 56.0,
+      "hold_seconds": 1920.0,
+      "risk_ticks": 24,
+      "signal_id": "MCL-20261105T1616-H1-3"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-05T16:56:00+09:00",
+      "entry_time": "2026-11-05T16:56:00+09:00",
+      "exit_time": "2026-11-05T17:01:00+09:00",
+      "entry": 4133.15,
+      "exit": 4131.2,
+      "reason": "STOP",
+      "gross_usd": -19.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -23.5,
+      "mae_usd": -24.0,
+      "mfe_usd": 6.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 18,
+      "signal_id": "MGC-20261105T1656-H2-8"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-05T17:12:00+09:00",
+      "entry_time": "2026-11-05T17:12:00+09:00",
+      "exit_time": "2026-11-05T17:16:00+09:00",
+      "entry": 4136.55,
+      "exit": 4134.3,
+      "reason": "STOP",
+      "gross_usd": -22.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -26.5,
+      "mae_usd": -24.0,
+      "mfe_usd": 28.0,
+      "hold_seconds": 240.0,
+      "risk_ticks": 21,
+      "signal_id": "MGC-20261105T1712-H2-9"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T15:01:00+09:00",
+      "entry_time": "2026-11-06T15:01:00+09:00",
+      "exit_time": "2026-11-06T15:03:00+09:00",
+      "entry": 4048.15,
+      "exit": 4052.3,
+      "reason": "STOP",
+      "gross_usd": -41.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -45.5,
+      "mae_usd": -45.0,
+      "mfe_usd": 1.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 40,
+      "signal_id": "MGC-20261106T1501-H1-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-06T15:37:00+09:00",
+      "entry_time": "2026-11-06T15:37:00+09:00",
+      "exit_time": "2026-11-06T15:50:00+09:00",
+      "entry": 90.51,
+      "exit": 90.34,
+      "reason": "STOP",
+      "gross_usd": -17.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -21.0,
+      "mae_usd": -17.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 780.0,
+      "risk_ticks": 16,
+      "signal_id": "MCL-20261106T1537-H1-1"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T15:57:00+09:00",
+      "entry_time": "2026-11-06T15:57:00+09:00",
+      "exit_time": "2026-11-06T15:59:00+09:00",
+      "entry": 90.11,
+      "exit": 90.21,
+      "reason": "STOP",
+      "gross_usd": -10.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -14.0,
+      "mae_usd": -9.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261106T1557-H2-7"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "continuation",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T16:07:00+09:00",
+      "entry_time": "2026-11-06T16:07:00+09:00",
+      "exit_time": "2026-11-06T16:13:00+09:00",
+      "entry": 90.03,
+      "exit": 90.04,
+      "reason": "TRAILING_STOP",
+      "gross_usd": -1.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -5.0,
+      "mae_usd": -5.0,
+      "mfe_usd": 18.0,
+      "hold_seconds": 360.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261106T1607-H2-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T16:58:00+09:00",
+      "entry_time": "2026-11-06T16:58:00+09:00",
+      "exit_time": "2026-11-06T17:11:00+09:00",
+      "entry": 89.85,
+      "exit": 89.36,
+      "reason": "TARGET",
+      "gross_usd": 49.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 45.0,
+      "mae_usd": -3.0,
+      "mfe_usd": 52.0,
+      "hold_seconds": 780.0,
+      "risk_ticks": 20,
+      "signal_id": "MCL-20261106T1658-H1-2"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T17:17:00+09:00",
+      "entry_time": "2026-11-06T17:17:00+09:00",
+      "exit_time": "2026-11-06T17:29:00+09:00",
+      "entry": 89.01,
+      "exit": 88.73,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 28.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 24.0,
+      "mae_usd": -9.0,
+      "mfe_usd": 53.0,
+      "hold_seconds": 720.0,
+      "risk_ticks": 28,
+      "signal_id": "MCL-20261106T1717-H1-6"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-06T17:41:00+09:00",
+      "entry_time": "2026-11-06T17:41:00+09:00",
+      "exit_time": "2026-11-06T17:52:00+09:00",
+      "entry": 88.32,
+      "exit": 88.65,
+      "reason": "STOP",
+      "gross_usd": -33.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -37.0,
+      "mae_usd": -32.0,
+      "mfe_usd": 7.0,
+      "hold_seconds": 660.0,
+      "risk_ticks": 32,
+      "signal_id": "MCL-20261106T1741-H1-8"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T15:02:00+09:00",
+      "entry_time": "2026-11-09T15:02:00+09:00",
+      "exit_time": "2026-11-09T15:05:00+09:00",
+      "entry": 88.88,
+      "exit": 89.06,
+      "reason": "STOP",
+      "gross_usd": -18.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -22.0,
+      "mae_usd": -18.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 180.0,
+      "risk_ticks": 14,
+      "signal_id": "MCL-20261109T1502-H1-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T15:20:00+09:00",
+      "entry_time": "2026-11-09T15:20:00+09:00",
+      "exit_time": "2026-11-09T15:42:00+09:00",
+      "entry": 88.67,
+      "exit": 88.47,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 20.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 16.0,
+      "mae_usd": -12.0,
+      "mfe_usd": 33.0,
+      "hold_seconds": 1320.0,
+      "risk_ticks": 18,
+      "signal_id": "MCL-20261109T1520-H1-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T15:47:00+09:00",
+      "entry_time": "2026-11-09T15:47:00+09:00",
+      "exit_time": "2026-11-09T15:58:00+09:00",
+      "entry": 88.36,
+      "exit": 88.54,
+      "reason": "STOP",
+      "gross_usd": -18.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -22.0,
+      "mae_usd": -22.0,
+      "mfe_usd": 14.0,
+      "hold_seconds": 660.0,
+      "risk_ticks": 16,
+      "signal_id": "MCL-20261109T1547-H1-7"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T16:05:00+09:00",
+      "entry_time": "2026-11-09T16:05:00+09:00",
+      "exit_time": "2026-11-09T16:17:00+09:00",
+      "entry": 4113.85,
+      "exit": 4109.5,
+      "reason": "TARGET",
+      "gross_usd": 43.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 39.5,
+      "mae_usd": -27.0,
+      "mfe_usd": 49.0,
+      "hold_seconds": 720.0,
+      "risk_ticks": 30,
+      "signal_id": "MGC-20261109T1605-H1-1"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T16:27:00+09:00",
+      "entry_time": "2026-11-09T16:27:00+09:00",
+      "exit_time": "2026-11-09T16:34:00+09:00",
+      "entry": 4108.55,
+      "exit": 4104.5,
+      "reason": "TARGET",
+      "gross_usd": 40.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 36.5,
+      "mae_usd": -24.0,
+      "mfe_usd": 44.0,
+      "hold_seconds": 420.0,
+      "risk_ticks": 28,
+      "signal_id": "MGC-20261109T1627-H1-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T16:41:00+09:00",
+      "entry_time": "2026-11-09T16:41:00+09:00",
+      "exit_time": "2026-11-09T16:48:00+09:00",
+      "entry": 88.32,
+      "exit": 88.53,
+      "reason": "STOP",
+      "gross_usd": -21.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -25.0,
+      "mae_usd": -28.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 420.0,
+      "risk_ticks": 20,
+      "signal_id": "MCL-20261109T1641-H1-11"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-09T17:22:00+09:00",
+      "entry_time": "2026-11-09T17:22:00+09:00",
+      "exit_time": "2026-11-09T17:29:00+09:00",
+      "entry": 88.35,
+      "exit": 88.59,
+      "reason": "STOP",
+      "gross_usd": -24.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -28.0,
+      "mae_usd": -35.0,
+      "mfe_usd": 12.0,
+      "hold_seconds": 420.0,
+      "risk_ticks": 23,
+      "signal_id": "MCL-20261109T1722-H1-12"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-10T15:10:00+09:00",
+      "entry_time": "2026-11-10T15:10:00+09:00",
+      "exit_time": "2026-11-10T15:15:00+09:00",
+      "entry": 84.53,
+      "exit": 84.65,
+      "reason": "STOP",
+      "gross_usd": -12.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -16.0,
+      "mae_usd": -13.0,
+      "mfe_usd": 5.0,
+      "hold_seconds": 300.0,
+      "risk_ticks": 11,
+      "signal_id": "MCL-20261110T1510-H2-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-10T15:28:00+09:00",
+      "entry_time": "2026-11-10T15:28:00+09:00",
+      "exit_time": "2026-11-10T15:37:00+09:00",
+      "entry": 84.35,
+      "exit": 84.33,
+      "reason": "TRAILING_STOP",
+      "gross_usd": 2.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -2.0,
+      "mae_usd": -6.0,
+      "mfe_usd": 23.0,
+      "hold_seconds": 540.0,
+      "risk_ticks": 17,
+      "signal_id": "MCL-20261110T1528-H1-3"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-10T15:45:00+09:00",
+      "entry_time": "2026-11-10T15:45:00+09:00",
+      "exit_time": "2026-11-10T15:56:00+09:00",
+      "entry": 84.04,
+      "exit": 84.26,
+      "reason": "STOP",
+      "gross_usd": -22.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -26.0,
+      "mae_usd": -21.0,
+      "mfe_usd": 6.0,
+      "hold_seconds": 660.0,
+      "risk_ticks": 21,
+      "signal_id": "MCL-20261110T1545-H1-5"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-10T16:35:00+09:00",
+      "entry_time": "2026-11-10T16:35:00+09:00",
+      "exit_time": "2026-11-10T16:42:00+09:00",
+      "entry": 4123.05,
+      "exit": 4126.7,
+      "reason": "STOP",
+      "gross_usd": -36.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -40.5,
+      "mae_usd": -41.0,
+      "mfe_usd": 14.0,
+      "hold_seconds": 420.0,
+      "risk_ticks": 36,
+      "signal_id": "MGC-20261110T1635-H1-3"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-10T16:48:00+09:00",
+      "entry_time": "2026-11-10T16:48:00+09:00",
+      "exit_time": "2026-11-10T17:05:00+09:00",
+      "entry": 4122.55,
+      "exit": 4125.3,
+      "reason": "STOP",
+      "gross_usd": -27.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -31.5,
+      "mae_usd": -36.0,
+      "mfe_usd": 18.0,
+      "hold_seconds": 1020.0,
+      "risk_ticks": 27,
+      "signal_id": "MGC-20261110T1648-H1-4"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H2",
+      "variant": "pullback_retest",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-11T15:20:00+09:00",
+      "entry_time": "2026-11-11T15:20:00+09:00",
+      "exit_time": "2026-11-11T15:22:00+09:00",
+      "entry": 85.59,
+      "exit": 85.5,
+      "reason": "STOP",
+      "gross_usd": -9.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -13.0,
+      "mae_usd": -10.0,
+      "mfe_usd": 1.0,
+      "hold_seconds": 120.0,
+      "risk_ticks": 8,
+      "signal_id": "MCL-20261111T1520-H2-3"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-11T15:51:00+09:00",
+      "entry_time": "2026-11-11T15:51:00+09:00",
+      "exit_time": "2026-11-11T15:58:00+09:00",
+      "entry": 4066.65,
+      "exit": 4069.9,
+      "reason": "TARGET",
+      "gross_usd": 32.5,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": 28.5,
+      "mae_usd": -22.0,
+      "mfe_usd": 34.0,
+      "hold_seconds": 420.0,
+      "risk_ticks": 23,
+      "signal_id": "MGC-20261111T1551-H1-3"
+    },
+    {
+      "root": "MGC",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "LONG",
+      "signal_bar_end": "2026-11-11T16:06:00+09:00",
+      "entry_time": "2026-11-11T16:06:00+09:00",
+      "exit_time": "2026-11-11T16:46:00+09:00",
+      "entry": 4071.85,
+      "exit": 4069.15,
+      "reason": "MAX_HOLDING",
+      "gross_usd": -27.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 3.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -31.0,
+      "mae_usd": -34.0,
+      "mfe_usd": 28.0,
+      "hold_seconds": 2400.0,
+      "risk_ticks": 37,
+      "signal_id": "MGC-20261111T1606-H1-6"
+    },
+    {
+      "root": "MCL",
+      "hypothesis": "H1",
+      "variant": "trend_alignment",
+      "direction": "SHORT",
+      "signal_bar_end": "2026-11-11T17:38:00+09:00",
+      "entry_time": "2026-11-11T17:38:00+09:00",
+      "exit_time": "2026-11-11T17:39:00+09:00",
+      "entry": 84.81,
+      "exit": 84.95,
+      "reason": "STOP",
+      "gross_usd": -14.0,
+      "fees_usd": 4.0,
+      "spread_cost_usd": 2.0,
+      "slippage_cost_usd": 2.0,
+      "net_usd": -18.0,
+      "mae_usd": -17.0,
+      "mfe_usd": 0.0,
+      "hold_seconds": 60.0,
+      "risk_ticks": 13,
+      "signal_id": "MCL-20261111T1738-H1-8"
+    }
+  ],
+  "studies": {
+    "MGC": {
+      "round_trip_cost_usd": 9.0,
+      "profile_15min": {
+        "15:00": {
+          "volume": 201.72,
+          "abs_ret_bp": 2.77,
+          "range_ticks": 22.15
+        },
+        "15:15": {
+          "volume": 180.53,
+          "abs_ret_bp": 2.44,
+          "range_ticks": 19.45
+        },
+        "15:30": {
+          "volume": 150.54,
+          "abs_ret_bp": 2.1,
+          "range_ticks": 17.77
+        },
+        "15:45": {
+          "volume": 150.11,
+          "abs_ret_bp": 1.94,
+          "range_ticks": 16.19
+        },
+        "16:00": {
+          "volume": 163.09,
+          "abs_ret_bp": 2.16,
+          "range_ticks": 18.51
+        },
+        "16:15": {
+          "volume": 136.6,
+          "abs_ret_bp": 1.92,
+          "range_ticks": 16.15
+        },
+        "16:30": {
+          "volume": 136.76,
+          "abs_ret_bp": 2.03,
+          "range_ticks": 16.18
+        },
+        "16:45": {
+          "volume": 155.87,
+          "abs_ret_bp": 2.1,
+          "range_ticks": 16.47
+        },
+        "17:00": {
+          "volume": 176.87,
+          "abs_ret_bp": 2.44,
+          "range_ticks": 19.24
+        },
+        "17:15": {
+          "volume": 149.84,
+          "abs_ret_bp": 2.34,
+          "range_ticks": 17.88
+        },
+        "17:30": {
+          "volume": 123.95,
+          "abs_ret_bp": 2.02,
+          "range_ticks": 16.19
+        },
+        "17:45": {
+          "volume": 152.3,
+          "abs_ret_bp": 2.22,
+          "range_ticks": 16.67
+        }
+      },
+      "london_hour_volatility_ratio_17_18_vs_15_17": {
+        "n": 22,
+        "mean": 1.049,
+        "se": 0.041,
+        "ci95": [
+          0.968,
+          1.129
+        ],
+        "t_vs_null": 1.19,
+        "null": 1.0
+      },
+      "london_follow_1630_1700_into_1700_1730_net_usd": {
+        "n": 22,
+        "mean": -10.091,
+        "se": 12.825,
+        "ci95": [
+          -35.227,
+          15.045
+        ],
+        "t_vs_null": -0.79,
+        "null": 0.0
+      },
+      "opening_range_break_30min_net_usd": {
+        "n": 22,
+        "mean": -15.773,
+        "se": 12.226,
+        "ci95": [
+          -39.736,
+          8.191
+        ],
+        "t_vs_null": -1.29,
+        "null": 0.0
+      },
+      "exit_rules_on_training_days_H1_default": {
+        "baseline": {
+          "trades": 20,
+          "net_usd": -241.0,
+          "mean_net_usd": -12.05,
+          "win_rate": 0.35,
+          "avg_hold_seconds": 705.0
+        },
+        "no_trailing": {
+          "trades": 19,
+          "net_usd": -313.5,
+          "mean_net_usd": -16.5,
+          "win_rate": 0.3158,
+          "avg_hold_seconds": 770.5
+        },
+        "max_hold_20m": {
+          "trades": 21,
+          "net_usd": -248.0,
+          "mean_net_usd": -11.81,
+          "win_rate": 0.3333,
+          "avg_hold_seconds": 588.6
+        },
+        "max_hold_80m": {
+          "trades": 20,
+          "net_usd": -241.0,
+          "mean_net_usd": -12.05,
+          "win_rate": 0.35,
+          "avg_hold_seconds": 705.0
+        },
+        "target_2.5R": {
+          "trades": 18,
+          "net_usd": -196.5,
+          "mean_net_usd": -10.917,
+          "win_rate": 0.3333,
+          "avg_hold_seconds": 860.0
+        },
+        "cooldown_0": {
+          "trades": 23,
+          "net_usd": -133.5,
+          "mean_net_usd": -5.804,
+          "win_rate": 0.4348,
+          "avg_hold_seconds": 738.3
+        },
+        "cooldown_15m": {
+          "trades": 18,
+          "net_usd": -244.0,
+          "mean_net_usd": -13.556,
+          "win_rate": 0.3333,
+          "avg_hold_seconds": 750.0
+        },
+        "consecutive_loss_stop_off": {
+          "trades": 20,
+          "net_usd": -241.0,
+          "mean_net_usd": -12.05,
+          "win_rate": 0.35,
+          "avg_hold_seconds": 705.0
+        },
+        "partial_exit": "NOT_APPLICABLE: the position is fixed at 1 contract and cannot be split"
+      },
+      "note": "exploratory; no parameter fitted; not traded unless it becomes a walk-forward cell"
+    },
+    "MCL": {
+      "round_trip_cost_usd": 8.0,
+      "profile_15min": {
+        "15:00": {
+          "volume": 8.25,
+          "abs_ret_bp": 4.32,
+          "range_ticks": 4.14
+        },
+        "15:15": {
+          "volume": 9.36,
+          "abs_ret_bp": 4.79,
+          "range_ticks": 3.81
+        },
+        "15:30": {
+          "volume": 10.53,
+          "abs_ret_bp": 4.67,
+          "range_ticks": 4.59
+        },
+        "15:45": {
+          "volume": 8.54,
+          "abs_ret_bp": 4.52,
+          "range_ticks": 3.94
+        },
+        "16:00": {
+          "volume": 8.23,
+          "abs_ret_bp": 5.97,
+          "range_ticks": 5.07
+        },
+        "16:15": {
+          "volume": 7.89,
+          "abs_ret_bp": 5.36,
+          "range_ticks": 4.51
+        },
+        "16:30": {
+          "volume": 8.24,
+          "abs_ret_bp": 5.47,
+          "range_ticks": 4.99
+        },
+        "16:45": {
+          "volume": 8.55,
+          "abs_ret_bp": 5.36,
+          "range_ticks": 4.97
+        },
+        "17:00": {
+          "volume": 9.8,
+          "abs_ret_bp": 6.21,
+          "range_ticks": 6.54
+        },
+        "17:15": {
+          "volume": 8.52,
+          "abs_ret_bp": 6.75,
+          "range_ticks": 6.31
+        },
+        "17:30": {
+          "volume": 10.63,
+          "abs_ret_bp": 7.04,
+          "range_ticks": 7.12
+        },
+        "17:45": {
+          "volume": 9.25,
+          "abs_ret_bp": 6.55,
+          "range_ticks": 5.72
+        }
+      },
+      "london_hour_volatility_ratio_17_18_vs_15_17": {
+        "n": 17,
+        "mean": 1.324,
+        "se": 0.055,
+        "ci95": [
+          1.216,
+          1.432
+        ],
+        "t_vs_null": 5.87,
+        "null": 1.0
+      },
+      "london_follow_1630_1700_into_1700_1730_net_usd": {
+        "n": 17,
+        "mean": -7.529,
+        "se": 7.711,
+        "ci95": [
+          -22.643,
+          7.584
+        ],
+        "t_vs_null": -0.98,
+        "null": 0.0
+      },
+      "opening_range_break_30min_net_usd": {
+        "n": 15,
+        "mean": -3.667,
+        "se": 7.393,
+        "ci95": [
+          -18.158,
+          10.825
+        ],
+        "t_vs_null": -0.5,
+        "null": 0.0
+      },
+      "exit_rules_on_training_days_H1_default": {
+        "baseline": {
+          "trades": 20,
+          "net_usd": -150.0,
+          "mean_net_usd": -7.5,
+          "win_rate": 0.3,
+          "avg_hold_seconds": 450.0
+        },
+        "no_trailing": {
+          "trades": 21,
+          "net_usd": -193.0,
+          "mean_net_usd": -9.19,
+          "win_rate": 0.2857,
+          "avg_hold_seconds": 517.1
+        },
+        "max_hold_20m": {
+          "trades": 20,
+          "net_usd": -150.0,
+          "mean_net_usd": -7.5,
+          "win_rate": 0.3,
+          "avg_hold_seconds": 450.0
+        },
+        "max_hold_80m": {
+          "trades": 20,
+          "net_usd": -150.0,
+          "mean_net_usd": -7.5,
+          "win_rate": 0.3,
+          "avg_hold_seconds": 450.0
+        },
+        "target_2.5R": {
+          "trades": 26,
+          "net_usd": -223.0,
+          "mean_net_usd": -8.577,
+          "win_rate": 0.2308,
+          "avg_hold_seconds": 477.7
+        },
+        "cooldown_0": {
+          "trades": 22,
+          "net_usd": -194.0,
+          "mean_net_usd": -8.818,
+          "win_rate": 0.2727,
+          "avg_hold_seconds": 447.3
+        },
+        "cooldown_15m": {
+          "trades": 18,
+          "net_usd": -222.0,
+          "mean_net_usd": -12.333,
+          "win_rate": 0.1667,
+          "avg_hold_seconds": 420.0
+        },
+        "consecutive_loss_stop_off": {
+          "trades": 23,
+          "net_usd": -206.0,
+          "mean_net_usd": -8.957,
+          "win_rate": 0.2609,
+          "avg_hold_seconds": 443.5
+        },
+        "partial_exit": "NOT_APPLICABLE: the position is fixed at 1 contract and cannot be split"
+      },
+      "note": "exploratory; no parameter fitted; not traded unless it becomes a walk-forward cell"
+    }
+  }
+}

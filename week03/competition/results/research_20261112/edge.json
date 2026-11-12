@@ -1,0 +1,123 @@
+{
+  "generated": {
+    "utc": "2026-11-12T06:35:46+00:00",
+    "kst": "2026-11-12T15:35:46+09:00"
+  },
+  "edge_status": "INSUFFICIENT",
+  "cells": {
+    "MGC:H1": {
+      "status": "INSUFFICIENT",
+      "score": -16.484,
+      "oos_trades": 38,
+      "oos_mean_net_usd": -5.263,
+      "oos_ci95": [
+        -16.484,
+        5.958
+      ],
+      "gated_oos_trades": 0,
+      "gated_oos_net_usd": 0.0
+    },
+    "MGC:H2": {
+      "status": "FAIL",
+      "score": -23.05,
+      "oos_trades": 41,
+      "oos_mean_net_usd": -14.268,
+      "oos_ci95": [
+        -23.05,
+        -5.486
+      ],
+      "gated_oos_trades": 0,
+      "gated_oos_net_usd": 0.0
+    },
+    "MCL:H1": {
+      "status": "INSUFFICIENT",
+      "score": -15.505,
+      "oos_trades": 30,
+      "oos_mean_net_usd": -6.967,
+      "oos_ci95": [
+        -15.505,
+        1.572
+      ],
+      "gated_oos_trades": 0,
+      "gated_oos_net_usd": 0.0
+    },
+    "MCL:H2": {
+      "status": "FAIL",
+      "score": -16.263,
+      "oos_trades": 32,
+      "oos_mean_net_usd": -12.062,
+      "oos_ci95": [
+        -16.263,
+        -7.862
+      ],
+      "gated_oos_trades": 0,
+      "gated_oos_net_usd": 0.0
+    }
+  },
+  "live_params": {
+    "MGC:H1": {
+      "h": {
+        "rsi_max": 68,
+        "vol_min": 0.5,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 2.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -7.575
+    },
+    "MGC:H2": {
+      "h": {
+        "brk_vol": 0.8,
+        "continuation_bars": 2,
+        "retest_atr": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -13.651
+    },
+    "MCL:H1": {
+      "h": {
+        "rsi_max": 75,
+        "vol_min": 0.7,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -8.778
+    },
+    "MCL:H2": {
+      "h": {
+        "brk_vol": 0.6,
+        "continuation_bars": 3,
+        "retest_atr": 0.6
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 2.5
+      },
+      "in_sample_score": -11.963
+    }
+  },
+  "data": {
+    "MGC": {
+      "window_days": 22,
+      "first_bar": "2026-10-12T15:00:00+00:00",
+      "last_bar": "2026-11-12T06:05:00+00:00",
+      "source_hash": "7df6223c3d4939d1944cd5e2e90bed352019fbcf6ea03c9a728b5ebaf3684a55"
+    },
+    "MCL": {
+      "window_days": 17,
+      "first_bar": "2026-10-12T15:01:00+00:00",
+      "last_bar": "2026-11-12T06:06:00+00:00",
+      "source_hash": "ebf441e0ab11f56dff8103c73a496c73a50aa44a2d0b4fbe86d588015194ae73"
+    }
+  },
+  "method": "expanding walk-forward, min_train_days=8; fills at next-bar open +/- half spread + slippage; fees on top",
+  "verdict": "NO VERIFIED EDGE"
+}
