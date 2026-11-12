@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{font-family:'Malgun Gothic','Segoe UI',sans-serif;margin:0;background:#f4f6f9;color:#16202e}
+header{background:#12325b;color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px} header p{margin:6px 0 0;font-size:13px;opacity:.85}
+main{padding:20px 28px} h2{font-size:15px;margin:22px 0 8px;color:#12325b}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid #d7dde6;padding:7px 10px;text-align:right} th{background:#e9eef5;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border:1px solid #d7dde6;border-radius:6px;padding:10px 16px;min-width:150px}
+.kpi b{display:block;font-size:20px;margin-top:4px}.note{font-size:12px;color:#5b6676;margin-top:14px}
+.ok{color:#0a7a3d}.warn{color:#b3541e}
+</style></head><body>
+<header><h1>검증 거래 직후 계좌 — 보유 0·미체결 0, 주문내역 반영</h1>
+<p>NH선물 국내 DEMO 계좌 조회 응답(읽기 전용 API)을 그대로 표로 옮긴 화면 · 조회 시각 2026-11-12T13:40:58.577764+09:00 ·
+주문·취소 전송 0/0건 · 증권사 HTS 화면이 아님</p></header><main>
+<div class="kpi"><div>보유 포지션<b>0</b></div><div>미체결 주문<b>0</b></div><div>당일 주문내역<b>8</b></div><div>주문가능현금<b>99803762.000</b></div><div>누적 수수료<b>14238.000</b></div><div>영업일<b>20261112</b></div></div>
+<p class="ok">보유 0 · 미체결 0 (평탄)</p>
+<h2>보유 포지션 (open-interest)</h2><table><thead><tr><th>symbol</th><th>side</th><th>quantity</th><th>closable</th><th>avg_price</th><th>avg_price_status</th></tr></thead><tbody><tr><td colspan=99>0건</td></tr></tbody></table>
+<h2>당일 주문·체결 내역 (order-history)</h2><table><thead><tr><th>exchange_filled_time</th><th>symbol</th><th>side</th><th>quantity</th><th>filled</th><th>remaining</th><th>fill_price</th><th>price_source</th><th>status</th><th>order_id_masked</th></tr></thead><tbody><tr><td>13:40:42.862</td><td>A056C000</td><td>SELL</td><td>1</td><td>1</td><td>0</td><td>834.840000000</td><td>single_execution</td><td>6</td><td>ord_d774a7f604</td></tr><tr><td>13:40:41.802</td><td>A116C000</td><td>BUY</td><td>17</td><td>17</td><td>0</td><td>209500.000000000</td><td>reported_execution</td><td>6</td><td>ord_c3fcd2137d</td></tr><tr><td>13:40:17.638</td><td>A056C000</td><td>BUY</td><td>1</td><td>1</td><td>0</td><td>834.640000000</td><td>single_execution</td><td>6</td><td>ord_8502e7746f</td></tr><tr><td>13:40:14.354</td><td>A116C000</td><td>SELL</td><td>17</td><td>17</td><td>0</td><td>209000.000000000</td><td>reported_execution</td><td>6</td><td>ord_b2f41ed599</td></tr><tr><td>09:57:23.938</td><td>A056C000</td><td>SELL</td><td>1</td><td>1</td><td>0</td><td>842.360000000</td><td>single_execution</td><td>6</td><td>ord_74bead704c</td></tr><tr><td>09:57:22.789</td><td>A116C000</td><td>BUY</td><td>16</td><td>16</td><td>0</td><td>212000.000000000</td><td>reported_execution</td><td>6</td><td>ord_da40d715b2</td></tr><tr><td>09:57:17.377</td><td>A056C000</td><td>BUY</td><td>1</td><td>1</td><td>0</td><td>842.900000000</td><td>single_execution</td><td>6</td><td>ord_f940aabc34</td></tr><tr><td>09:57:15.201</td><td>A116C000</td><td>SELL</td><td>16</td><td>16</td><td>0</td><td>211500.000000000</td><td>reported_execution</td><td>6</td><td>ord_f5c3d492f8</td></tr></tbody></table>
+<p class="note">주문번호는 해시로 가렸다. 계좌번호·인증값은 저장하지 않는다. 원본: results/account/account_20261112_134103_validation_post_20261112_133800.json</p>
+</main></body></html>

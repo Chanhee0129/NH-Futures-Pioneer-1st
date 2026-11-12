@@ -20,6 +20,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import threading
+import time
 
 from week04.evidence import capture, pages, trade_evidence
 from week04.reporting import LEDGER, read_jsonl
@@ -60,11 +62,59 @@ def account_snapshot(label):
     return files[-1], json.loads(files[-1].read_text(encoding="utf-8"))
 
 
+MILESTONES = (("entry_order", "04_order_entry_dashboard", "order_entry_dashboard", "진입 주문 접수 시점의 운영 대시보드"),
+              ("position_open", "07_position_open_dashboard", "position_open_dashboard", "두 레그 체결·포지션 보유 시점의 운영 대시보드"),
+              ("exit_order", "08_exit_order_dashboard", "exit_order_dashboard", "청산 주문 접수 시점의 운영 대시보드"),
+              ("closed", "09_exit_fill_dashboard", "exit_fill_dashboard", "청산 체결·평탄 확인 시점의 운영 대시보드"))
+
+
+def milestones(rows):
+    """Which steps of the round trip the ledger rows show so far."""
+    reached = set()
+    for row in rows:
+        event, phase = row.get("event"), row.get("phase")
+        if event == "order_acknowledged" and phase == "ENTERING":
+            reached.add("entry_order")
+        if phase == "OPEN":
+            reached.add("position_open")
+        if event == "order_acknowledged" and phase == "EXITING":
+            reached.add("exit_order")
+        if phase == "CLOSED":
+            reached.add("closed")
+    return reached
+
+
+def watch(process, started_at, ledger=LEDGER, poll=0.5):
+    """While the trade runs, screenshot the live dashboard at each step (one thread per step)."""
+    done, threads = set(), []
+    while True:
+        finished = process.poll() is not None
+        rows = [row for row in read_jsonl(ledger) if str(row.get("candidate_id", "")).startswith("smoke-")
+                and str(row.get("at", "")) >= started_at]
+        trade_id = rows[0]["candidate_id"] if rows else ""
+        reached = milestones(rows)
+        for index, (key, name, event, caption) in enumerate(MILESTONES):
+            if key in reached and key not in done:
+                done.add(key)
+                thread = threading.Thread(target=capture.capture_dashboard, args=(name, event, caption), daemon=True,
+                                          kwargs={"stamp": True, "operator_approved_demo_validation": True,
+                                                  "related_trade_id": trade_id, "profile_tag": f"_{index}",
+                                                  "notes": "taken while the validation trade was running"})
+                thread.start()
+                threads.append(thread)
+        if finished:
+            break
+        time.sleep(poll)
+    for thread in threads:
+        thread.join(timeout=90)
+    return sorted(done)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="운영자 승인 DEMO 검증 거래 1회 + 증거 수집 (전략 거래 아님)")
     parser.add_argument("--operator-approved", required=True, help="승인 근거 문구(누가·언제·어떤 범위)")
     parser.add_argument("--config", required=True)
-    parser.add_argument("--hold-seconds", type=float, default=20)
+    parser.add_argument("--hold-seconds", type=float, default=15)
     parser.add_argument("--wait-seconds", type=float, default=240)
     parser.add_argument("--max-seconds", type=float, default=180)
     args = parser.parse_args(argv)
@@ -88,8 +138,9 @@ def main(argv=None):
                "--wait-seconds", str(args.wait_seconds), "--max-seconds", str(args.max_seconds),
                "--hold-seconds", str(args.hold_seconds), "--output", str(output)]
     with (ENGINE / "results" / f"{name}.log").open("w", encoding="utf-8") as log:
-        code = subprocess.run(command, cwd=str(WEEK04.parent), stdout=log, stderr=subprocess.STDOUT,
-                              timeout=args.wait_seconds + args.max_seconds + 300).returncode
+        process = subprocess.Popen(command, cwd=str(WEEK04.parent), stdout=log, stderr=subprocess.STDOUT)
+        dashboard_steps = watch(process, now.isoformat())
+        code = process.wait(timeout=60)
     try:
         summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -97,6 +148,7 @@ def main(argv=None):
     post_path, post = account_snapshot(f"validation_post_{stamp}")
     result = {"started": True, "run_folder": name, "exit_code": code, "orders_sent": summary.get("orders_sent"),
               "success": summary.get("success"), "error": summary.get("error"),
+              "dashboard_steps_captured": dashboard_steps,
               "failure_stage": summary.get("failure_stage"), "flat_verified": summary.get("flat_verified"),
               "recovery_required": summary.get("recovery_required"),
               "account_after": None if post is None else {"open_position_count": post.get("open_position_count"),

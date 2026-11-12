@@ -24,6 +24,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import threading
 from urllib import request
 
 WEEK04 = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ def browser():
     return None
 
 
-def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000):
+def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000, profile_tag=""):
     """Headless screenshot of a URL or a local HTML file. Returns True when a PNG was written."""
     exe = browser()
     if exe is None:
@@ -61,7 +62,7 @@ def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000):
     url = target if str(target).startswith("http") else Path(target).resolve().as_uri()
     # The profile lives next to the run folders (untracked) rather than in the system temp
     # folder: the system drive ran out of space during the 2026-11-12 close run.
-    profile = WEEK04 / "Opportunity Engine" / "results" / ".evidence_browser_profile"
+    profile = WEEK04 / "Opportunity Engine" / "results" / f".evidence_browser_profile{profile_tag}"
     try:
         subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         f"--window-size={width},{height}", f"--virtual-time-budget={wait_ms}",
@@ -72,19 +73,23 @@ def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000):
     return out.is_file() and out.stat().st_size > 2000
 
 
+_RECORD_LOCK = threading.Lock()
+
+
 def record(row):
     """Append one manifest row (CSV and JSONL). Unknown keys are dropped, missing ones empty."""
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     row = {key: row.get(key, "") for key in FIELDS}
     path = EVIDENCE / "screenshots_manifest.csv"
-    new = not path.exists()
-    with path.open("a", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
-        if new:
-            writer.writeheader()
-        writer.writerow(row)
-    with (EVIDENCE / "screenshots_manifest.jsonl").open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(row, ensure_ascii=False) + chr(10))
+    with _RECORD_LOCK:
+        new = not path.exists()
+        with path.open("a", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=FIELDS)
+            if new:
+                writer.writeheader()
+            writer.writerow(row)
+        with (EVIDENCE / "screenshots_manifest.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row, ensure_ascii=False) + chr(10))
     return row
 
 
@@ -146,12 +151,13 @@ def account_page(snapshot, title):
 
 def capture_dashboard(name, event, caption, **extra):
     file_name = f"{name}_{now().strftime('%Y%m%d_%H%M%S')}.png" if extra.pop("stamp", False) else f"{name}.png"
-    ok = screenshot(DASHBOARD + "/", RAW / file_name)
+    taken_at = now()
+    ok = screenshot(DASHBOARD + "/", RAW / file_name, profile_tag=extra.pop("profile_tag", ""))
     state = dashboard_state() or {}
     notes = extra.pop("notes", "")
     spread = state.get("spread") or {}
     detail = f"run={(state.get('run') or {}).get('name')}; mode={(state.get('mode') or {}).get('label')}; z={spread.get('z_score')}"
-    return record({"file_name": f"close_run/{file_name}", "captured_at": now().isoformat(timespec="seconds"),
+    return record({"file_name": f"close_run/{file_name}", "captured_at": taken_at.isoformat(timespec="seconds"),
                    "instrument_a": INSTRUMENT_A, "instrument_b": INSTRUMENT_B, "month": MONTH, "event_type": event,
                    "source_kind": "live dashboard screenshot (our program)", "caption": caption,
                    "strategy_trade": extra.get("strategy_trade", False),

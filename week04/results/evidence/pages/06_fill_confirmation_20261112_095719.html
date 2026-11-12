@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+body{font-family:'Malgun Gothic','Segoe UI',sans-serif;margin:0;background:#f4f6f9;color:#16202e}
+header{background:#12325b;color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px} header p{margin:6px 0 0;font-size:13px;opacity:.85}
+main{padding:20px 28px} h2{font-size:15px;margin:22px 0 8px;color:#12325b}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid #d7dde6;padding:7px 10px;text-align:right} th{background:#e9eef5;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border:1px solid #d7dde6;border-radius:6px;padding:10px 16px;min-width:150px}
+.kpi b{display:block;font-size:20px;margin-top:4px}.note{font-size:12px;color:#5b6676;margin-top:14px}
+.ok{color:#0a7a3d}.warn{color:#b3541e}
+
+.tag{display:inline-block;background:#ffe9c7;color:#7a4a00;border-radius:4px;padding:2px 8px;font-size:12px;margin-left:8px}</style></head><body>
+<header><h1>진입 체결 확인 — 두 레그<span class="tag">운영자 승인 DEMO 검증 거래 (전략 신호 거래 아님)</span></h1>
+<p>이벤트 시각 2026-11-12T09:57:19.018 · NH선물 국내 DEMO(모의) · 거래 ID smoke-a5adc96de085347b8800 ·
+실행 원장·웹소켓 기록·계좌 조회 응답을 표로 옮긴 화면이며 증권사 HTS 화면이 아님</p></header><main><div class="kpi"><div>진입 체결 확인<b>09:57:19.018</b></div><div>첫 거래소 체결시각<b>09:57:15.201</b></div><div>미체결 합계<b>0</b></div><div>방향<b>SHORT_SPREAD</b></div><div>헤지 비율 β<b>1.2445</b></div><div>헤지 오차<b>4.99%</b></div><div>총 명목(원)<b>76,087,000</b></div></div><h2>진입 체결 — 계좌 주문내역(order-history) 응답</h2><table><thead><tr><th>구분</th><th>종목</th><th>매매</th><th>주문수량</th><th>체결수량</th><th>미체결</th><th>체결가</th><th>거래소 체결시각</th><th>주문번호(해시)</th><th>체결 출처</th></tr></thead><tbody><tr><td>진입</td><td>A116C000</td><td>매도</td><td>16</td><td>16</td><td>0</td><td>211500.0</td><td>09:57:15.201</td><td>ord_f5c3d492f8</td><td>account order-history</td></tr><tr><td>진입</td><td>A056C000</td><td>매수</td><td>1</td><td>1</td><td>0</td><td>842.9</td><td>09:57:17.377</td><td>ord_f940aabc34</td><td>account order-history</td></tr></tbody></table><h2>실행 원장 기록</h2><table><thead><tr><th>시각</th><th>원장 이벤트</th><th>상태</th><th>사유</th><th>계좌 잔고 일치</th></tr></thead><tbody><tr><td>09:57:12.621</td><td>state_changed</td><td>ENTERING</td><td>entry_requested</td><td></td></tr><tr><td>09:57:19.018</td><td>account_reconciled</td><td>ENTERING</td><td>entry_requested</td><td>True</td></tr><tr><td>09:57:19.018</td><td>state_changed</td><td>OPEN</td><td>both_legs_filled</td><td></td></tr><tr><td>09:57:19.018</td><td>state_changed</td><td>EXITING</td><td>smoke_flatten_after_fill</td><td></td></tr><tr><td>09:57:25.582</td><td>account_reconciled</td><td>EXITING</td><td>smoke_flatten_after_fill</td><td>True</td></tr><tr><td>09:57:25.582</td><td>state_changed</td><td>CLOSED</td><td>smoke_flatten_after_fill</td><td></td></tr></tbody></table>
+<p class="note">주문번호는 해시로 가렸다. 수수료는 공개 요율 추정이고 그 밖의 값은 기록된 값이다.
+원본: results/evidence/trades/smoke-a5adc96de085347b8800/trade.json · 승인 근거: 2026-11-12 09:54 사용자 승인(주문 경로 검증 1회)</p>
+</main></body></html>

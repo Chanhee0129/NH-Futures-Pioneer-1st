@@ -72,10 +72,11 @@ def chart(series, *, width=760, height=300, hlines=(), vlines=(), points=(), y_f
     for value, colour, label in hlines:
         out.append(f'<line x1="{left}" x2="{width - right}" y1="{y(value):.1f}" y2="{y(value):.1f}" stroke="{colour}" stroke-dasharray="5 4"/>')
         out.append(f'<text x="{width - right - 4}" y="{y(value) - 4:.1f}" font-size="10" text-anchor="end" fill="{colour}">{html.escape(label)}</text>')
-    for t, colour, label in vlines:
+    for index, (t, colour, label) in enumerate(vlines):
         if t0 <= t <= t1:
             out.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top}" y2="{height - bottom}" stroke="{colour}" stroke-dasharray="3 3"/>')
-            out.append(f'<text x="{x(t) + 4:.1f}" y="{top + 12}" font-size="10" fill="{colour}">{html.escape(label)}</text>')
+            # Right-aligned and stacked so that two close markers stay readable.
+            out.append(f'<text x="{x(t) - 4:.1f}" y="{top + 30 + 13 * index}" font-size="10" text-anchor="end" fill="{colour}">{html.escape(label)}</text>')
     for index, (label, colour, data) in enumerate(series):
         # A gap of more than two minutes breaks the line: missing minutes are not interpolated.
         path, previous = [], None
@@ -275,7 +276,7 @@ def build(day, trade_id=None):
             "레그 B 미니코스피200 선물 — 1분봉 종가와 체결가",
             chart([("1분봉 종가", "#c0392b", window(series_b, 20, 20))], points=marks_b, y_format="{:,.2f}", height=250),
             "체결 표시는 계좌 주문내역의 체결가·거래소 체결시각")
-        right = _card("진입 주문 — 실행 원장", _table(_order_rows(entry), ORDER_COLUMNS[:1] + ORDER_COLUMNS[1:2] + ORDER_COLUMNS[3:]))
+        right = _card("진입 주문 — 실행 원장", _table(_order_rows(entry), [ORDER_COLUMNS[i] for i in (0, 1, 3, 5, 6, 7, 8)]))
         right += '<div style="height:12px"></div>' + _card("진입 체결 — 계좌 주문내역 응답", _table(_order_rows(entry), FILL_COLUMNS[:-1]))
         slip = [(o, *_slippage(o, quotes, (leg_a if o["symbol"] == leg_a.get("symbol") else leg_b).get("tick_size"))) for o in entry]
         bottom = _key([("주문 유형", "시장가 2건 (레그 A 먼저, 이어서 레그 B)", "실행 원장"),
@@ -303,7 +304,7 @@ def build(day, trade_id=None):
             "거래 구간의 스프레드 Z", chart([("스프레드 Z", "#1f5fbf", window(z_points, 20, 20))], hlines=z_lines,
                                       vlines=[(entry_at, "#0a7a3d", "진입")] + ([(_stamp(trade["closed_at"]), "#8e44ad", "청산 확인")] if trade.get("closed_at") else []),
                                       height=240), CHART_NOTE)
-        right = _card("청산 주문 — 실행 원장", _table(_order_rows(exits), ORDER_COLUMNS[:1] + ORDER_COLUMNS[1:2] + ORDER_COLUMNS[3:]))
+        right = _card("청산 주문 — 실행 원장", _table(_order_rows(exits), [ORDER_COLUMNS[i] for i in (0, 1, 3, 5, 6, 7, 8)]))
         right += '<div style="height:12px"></div>' + _card("청산 체결 — 계좌 주문내역 응답", _table(_order_rows(exits), FILL_COLUMNS[:-1]))
         fills = sorted(o["exchange_filled_time"] for o in trade["orders"] if o["exchange_filled_time"])
         held = None
@@ -319,7 +320,7 @@ def build(day, trade_id=None):
         emit("figure_04_position_and_exit", "그림 4. 보유와 청산", f"{str(trade.get('position_open_confirmed_at'))[:19]} ~ {str(trade.get('closed_at'))[:19]}",
              tag, left, right, bottom,
              f"그림 4. 검증 거래의 보유 구간과 두 레그 청산. 순손익 {_fmt(pnl.get('net_computed_krw'), '{:,.0f}')}원은 "
-             "주문 경로를 확인한 비용이며 전략 성과에 넣지 않는다.", 1290)
+             "주문 경로를 확인한 비용이며 전략 성과에 넣지 않는다.", 1010 if open_snapshot and not open_snapshot.get("error") else 1290)
 
     # ---- figure 5: account reconciliation over the day
     accounts = sorted((WEEK04 / "results" / "account").glob(f"account_{day}_*.json"))

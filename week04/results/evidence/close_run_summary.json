@@ -1,0 +1,191 @@
+{
+ "date": "2026-11-12",
+ "pair": "A116C000 삼성전자 주식선물 2026-12 – A056C000 미니코스피200 선물 2026-12",
+ "default_mode": "SHADOW",
+ "strategy_selection": {
+  "decision": "NONE_SELECTED",
+  "live_mode": "SHADOW",
+  "reason": "모든 상품쌍·전략이 Gate 1~4 중 하나 이상에서 탈락. 상품쌍을 확정하지 않고 SHADOW 유지"
+ },
+ "operation": {
+  "supervised_runs": 55,
+  "runs_with_live_observations": 4,
+  "runs_without_live_observations": 51,
+  "live_observation_minutes": 132.9,
+  "stop_reasons": {
+   "market_stream_invalid": 53,
+   "market_connection_lost": 1,
+   "summary_missing": 1
+  },
+  "orders_sent_by_shadow": 0,
+  "operator_halt_carried_into_restarts": [
+   {
+    "at": "2026-11-12T12:46:13.344154+09:00",
+    "run": "shadow_quant_20261112i_r13"
+   },
+   {
+    "at": "2026-11-12T12:48:19.898199+09:00",
+    "run": "shadow_quant_20261112i_r14"
+   }
+  ],
+  "first_run_started": "2026-11-12T09:57:59.167250+09:00",
+  "last_run_finished": "2026-11-12T13:29:26.667736+09:00"
+ },
+ "signals": {
+  "bars": 281,
+  "ws_bars": 159,
+  "rest_only_bars": 122,
+  "bars_with_live_decision": 98,
+  "entry_band_bars": 14,
+  "entry_band_bars_live": 7,
+  "positive_net_if_target_bars": 0,
+  "candidates": 0,
+  "z_min": -3.2482692036639684,
+  "z_max": 2.132518,
+  "recomputed_vs_live_max_abs_z_diff": 0.4271541555236442,
+  "recomputed_vs_live_compared_bars": 98,
+  "settings": {
+   "beta": 1.1854054685860544,
+   "window": 60,
+   "coverage": 0.75,
+   "entry_z": 2.0,
+   "target_z": 0.5,
+   "stop_z": 3.5
+  },
+  "round_trip_cost_bp": 50.25
+ },
+ "trades": {
+  "strategy": {
+   "trades": 0,
+   "orders": 0,
+   "net_krw": 0,
+   "trade_ids": [],
+   "counts_for_strategy_performance": true
+  },
+  "validation": {
+   "trades": 2,
+   "orders": 8,
+   "net_krw": -196239.11,
+   "trade_ids": [
+    "smoke-a5adc96de085347b8800",
+    "smoke-a671dccb51e70ad1710c"
+   ],
+   "counts_for_strategy_performance": false
+  }
+ },
+ "trade_rows": [
+  {
+   "trade_id": "smoke-a5adc96de085347b8800",
+   "date": "2026-11-12",
+   "trade_category": "validation",
+   "strategy_trade": false,
+   "operator_approved_demo_validation": true,
+   "counts_for_strategy_performance": false,
+   "counts_for_execution_evidence": true,
+   "approval": "2026-11-12 09:54 사용자 승인(주문 경로 검증 1회)",
+   "direction": "SHORT_SPREAD",
+   "orders_sent": 4,
+   "entry_requested_at": "2026-11-12T09:57:13.815731+09:00",
+   "position_open_confirmed_at": "2026-11-12T09:57:19.018030+09:00",
+   "closed_at": "2026-11-12T09:57:25.582857+09:00",
+   "first_fill_time": "09:57:15.201",
+   "last_fill_time": "09:57:23.938",
+   "exit_reason": "smoke_flatten_after_fill",
+   "flat_verified": true,
+   "recovery_required": false,
+   "run_folder": "domestic_demo_smoke_20261112_dec",
+   "leg_a_symbol": "A116C000",
+   "leg_a_quantity": 16,
+   "leg_b_symbol": "A056C000",
+   "leg_b_quantity": 1,
+   "order_type": "market",
+   "holding_seconds_fill_to_fill": 8.737,
+   "leg_a_entry_price": 211500.0,
+   "leg_b_entry_price": 842.9,
+   "leg_a_exit_price": 212000.0,
+   "leg_b_exit_price": 842.36,
+   "gross_krw": -107000.0,
+   "fees_estimated_krw": 6981.41,
+   "net_computed_krw": -113981.41,
+   "account_cash_change_krw": -113981.0,
+   "account_fee_change_krw": 6981.0,
+   "account_minus_computed_krw": 0.41,
+   "reconciled": true,
+   "position_open_snapshot": false
+  },
+  {
+   "trade_id": "smoke-a671dccb51e70ad1710c",
+   "date": "2026-11-12",
+   "trade_category": "validation",
+   "strategy_trade": false,
+   "operator_approved_demo_validation": true,
+   "counts_for_strategy_performance": false,
+   "counts_for_execution_evidence": true,
+   "approval": "2026-11-12 사용자 브리프(국내장 종료까지 모의거래 운영): 제한적 DEMO 검증 거래 허용 — 삼성전자-미니코스피200, 최소 수량, 즉시 청산, 왕복 2회 이내",
+   "direction": "SHORT_SPREAD",
+   "orders_sent": 4,
+   "entry_requested_at": "2026-11-12T13:40:13.132023+09:00",
+   "position_open_confirmed_at": "2026-11-12T13:40:19.554929+09:00",
+   "closed_at": "2026-11-12T13:40:44.777931+09:00",
+   "first_fill_time": "13:40:14.354",
+   "last_fill_time": "13:40:42.862",
+   "exit_reason": "smoke_flatten_after_fill",
+   "flat_verified": true,
+   "recovery_required": false,
+   "run_folder": "domestic_demo_validation_20261112_133800",
+   "leg_a_symbol": "A116C000",
+   "leg_a_quantity": 17,
+   "leg_b_symbol": "A056C000",
+   "leg_b_quantity": 1,
+   "order_type": "market",
+   "holding_seconds_fill_to_fill": 28.508,
+   "leg_a_entry_price": 209000.0,
+   "leg_b_entry_price": 834.64,
+   "leg_a_exit_price": 209500.0,
+   "leg_b_exit_price": 834.84,
+   "gross_krw": -75000.0,
+   "fees_estimated_krw": 7257.7,
+   "net_computed_krw": -82257.7,
+   "account_cash_change_krw": -82257.0,
+   "account_fee_change_krw": 7257.0,
+   "account_minus_computed_krw": 0.7,
+   "reconciled": true,
+   "position_open_snapshot": true
+  }
+ ],
+ "account_reconciliation": {
+  "date": "2026-11-12",
+  "start_snapshot": "account_20261112_095457_pre_smoke_check.json",
+  "end_snapshot": "account_20261112_134103_validation_post_20261112_133800.json",
+  "start_taken_at": "2026-11-12T09:54:57.471360+09:00",
+  "end_taken_at": "2026-11-12T13:40:58.577764+09:00",
+  "open_positions_at_end": 0,
+  "pending_orders_at_end": 0,
+  "order_history_count_at_end": 8,
+  "orders_in_trade_ledger": 8,
+  "cash_start_krw": 100000000.0,
+  "cash_end_krw": 99803762.0,
+  "cash_change_krw": -196238.0,
+  "fee_start_krw": 0.0,
+  "fee_end_krw": 14238.0,
+  "net_computed_from_trades_krw": -196239.11,
+  "account_minus_computed_krw": 1.11,
+  "flat_at_end": true,
+  "strategy_pnl_krw": 0,
+  "validation_pnl_krw": -196239.11,
+  "note": "검증 거래 손익은 전략 성과에 넣지 않는다. 수수료는 공개 요율 추정이며 계좌 누적 수수료 변화와 비교했다.",
+  "tolerance_krw": 2.0,
+  "reconciled": true
+ },
+ "operator_halt_persistence": {
+  "halt_carried_across_restarts": true,
+  "reissue_delivered": true
+ },
+ "evidence_files": 36,
+ "stages_completed": {
+  "SHADOW_EVIDENCE_COLLECTED": true,
+  "DEMO_VALIDATION_EVIDENCE_COLLECTED": true,
+  "STRATEGY_TRADE_EXECUTED": false,
+  "END_OF_DAY_RECONCILED": false
+ }
+}

@@ -196,8 +196,11 @@ def build(day):
         "flat_at_end": bool(last) and last.get("open_position_count") == 0 and last.get("pending_order_count") == 0,
         "strategy_pnl_krw": split["strategy"]["net_krw"], "validation_pnl_krw": split["validation"]["net_krw"],
         "note": "검증 거래 손익은 전략 성과에 넣지 않는다. 수수료는 공개 요율 추정이며 계좌 누적 수수료 변화와 비교했다."}
+    # The account keeps whole won per trade while the computation keeps fractions of the fee
+    # estimate, so the allowed difference is one won per trade.
+    reconciliation["tolerance_krw"] = float(max(1, len(rows)))
     reconciliation["reconciled"] = (reconciliation["flat_at_end"] and reconciliation["account_minus_computed_krw"] is not None
-                                    and abs(reconciliation["account_minus_computed_krw"]) < 1.0
+                                    and abs(reconciliation["account_minus_computed_krw"]) < reconciliation["tolerance_krw"]
                                     and reconciliation["order_history_count_at_end"] == reconciliation["orders_in_trade_ledger"])
     (EVIDENCE / "account_reconciliation_end.json").write_text(json.dumps(reconciliation, ensure_ascii=False, indent=1),
                                                              encoding="utf-8")

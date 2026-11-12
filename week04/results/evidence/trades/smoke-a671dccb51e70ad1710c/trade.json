@@ -1,0 +1,312 @@
+{
+ "trade_id": "smoke-a671dccb51e70ad1710c",
+ "trade_category": "validation",
+ "strategy_trade": false,
+ "operator_approved_demo_validation": true,
+ "counts_for_strategy_performance": false,
+ "counts_for_execution_evidence": true,
+ "date": "2026-11-12",
+ "run_folder": "domestic_demo_validation_20261112_133800",
+ "approval": "2026-11-12 사용자 브리프(국내장 종료까지 모의거래 운영): 제한적 DEMO 검증 거래 허용 — 삼성전자-미니코스피200, 최소 수량, 즉시 청산, 왕복 2회 이내",
+ "instruments": {
+  "leg_a": "A116C000 삼성전자 주식선물 2026-12",
+  "leg_b": "A056C000 미니코스피200 선물 2026-12"
+ },
+ "direction": "SHORT_SPREAD",
+ "sizing": {
+  "ready": true,
+  "naver_quantity": 17,
+  "index_quantity": 1,
+  "effective_beta": 1.174558999226931,
+  "hedge_error": 0.009150007863605647,
+  "gross_notional": 77399000.0,
+  "ideal_quantity_ratio": 0.05936673550850412
+ },
+ "candidate_created_at": "2026-11-12T13:40:07.146275+09:00",
+ "beta": 1.1854054685860544,
+ "entry_requested_at": "2026-11-12T13:40:13.132023+09:00",
+ "position_open_confirmed_at": "2026-11-12T13:40:19.554929+09:00",
+ "closed_at": "2026-11-12T13:40:44.777931+09:00",
+ "first_fill_time": "13:40:14.354",
+ "last_fill_time": "13:40:42.862",
+ "hold_seconds_requested": 15.0,
+ "final_phase": "CLOSED",
+ "exit_reason": "smoke_flatten_after_fill",
+ "flat_verified": true,
+ "recovery_required": false,
+ "orders_sent": 4,
+ "fills_observed": 36,
+ "orders": [
+  {
+   "scope": "entry",
+   "symbol": "A116C000",
+   "side": "SELL",
+   "order_type": "시장가(ord_tp_cd 2)",
+   "quantity": 17,
+   "filled": 17,
+   "remaining": 0,
+   "order_id_masked": "ord_b2f41ed599",
+   "requested_at": "2026-11-12T13:40:13.132023+09:00",
+   "acknowledged_at": "2026-11-12T13:40:13.132023+09:00",
+   "exchange_filled_time": "13:40:14.354",
+   "fill_price": 209000.0,
+   "price_source": "reported_execution",
+   "fill_source": "account order-history"
+  },
+  {
+   "scope": "entry",
+   "symbol": "A056C000",
+   "side": "BUY",
+   "order_type": "시장가(ord_tp_cd 2)",
+   "quantity": 1,
+   "filled": 1,
+   "remaining": 0,
+   "order_id_masked": "ord_8502e7746f",
+   "requested_at": "2026-11-12T13:40:15.404101+09:00",
+   "acknowledged_at": "2026-11-12T13:40:15.404101+09:00",
+   "exchange_filled_time": "13:40:17.638",
+   "fill_price": 834.64,
+   "price_source": "single_execution",
+   "fill_source": "account order-history"
+  },
+  {
+   "scope": "exit",
+   "symbol": "A116C000",
+   "side": "BUY",
+   "order_type": "시장가(ord_tp_cd 2)",
+   "quantity": 17,
+   "filled": 17,
+   "remaining": 0,
+   "order_id_masked": "ord_c3fcd2137d",
+   "requested_at": "2026-11-12T13:40:38.221047+09:00",
+   "acknowledged_at": "2026-11-12T13:40:38.221047+09:00",
+   "exchange_filled_time": "13:40:41.802",
+   "fill_price": 209500.0,
+   "price_source": "reported_execution",
+   "fill_source": "account order-history"
+  },
+  {
+   "scope": "exit",
+   "symbol": "A056C000",
+   "side": "SELL",
+   "order_type": "시장가(ord_tp_cd 2)",
+   "quantity": 1,
+   "filled": 1,
+   "remaining": 0,
+   "order_id_masked": "ord_d774a7f604",
+   "requested_at": "2026-11-12T13:40:38.221047+09:00",
+   "acknowledged_at": "2026-11-12T13:40:38.221047+09:00",
+   "exchange_filled_time": "13:40:42.862",
+   "fill_price": 834.84,
+   "price_source": "single_execution",
+   "fill_source": "account order-history"
+  }
+ ],
+ "timeline": [
+  {
+   "at": "2026-11-12T13:40:11.908840+09:00",
+   "event": "state_changed",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:13.132023+09:00",
+   "event": "order_intent",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:13.132023+09:00",
+   "event": "order_acknowledged",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:15.404101+09:00",
+   "event": "order_intent",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:15.404101+09:00",
+   "event": "order_acknowledged",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:19.554929+09:00",
+   "event": "account_reconciled",
+   "phase": "ENTERING",
+   "reason": "entry_requested",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:19.554929+09:00",
+   "event": "state_changed",
+   "phase": "OPEN",
+   "reason": "both_legs_filled",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:25.284254+09:00",
+   "event": "account_reconciled",
+   "phase": "OPEN",
+   "reason": "both_legs_filled",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:29.615507+09:00",
+   "event": "account_reconciled",
+   "phase": "OPEN",
+   "reason": "both_legs_filled",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:33.941354+09:00",
+   "event": "account_reconciled",
+   "phase": "OPEN",
+   "reason": "both_legs_filled",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "account_reconciled",
+   "phase": "OPEN",
+   "reason": "both_legs_filled",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "state_changed",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "order_intent",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "order_acknowledged",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "order_intent",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:38.221047+09:00",
+   "event": "order_acknowledged",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:44.777931+09:00",
+   "event": "account_reconciled",
+   "phase": "EXITING",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": true
+  },
+  {
+   "at": "2026-11-12T13:40:44.777931+09:00",
+   "event": "state_changed",
+   "phase": "CLOSED",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  },
+  {
+   "at": "2026-11-12T13:40:57.954421+09:00",
+   "event": "executor_closed",
+   "phase": "CLOSED",
+   "reason": "smoke_flatten_after_fill",
+   "positions_match": null
+  }
+ ],
+ "quotes_before_entry": {
+  "observed_at": "2026-11-12T13:40:13.043911+09:00",
+  "A116C000": {
+   "close": 209500.0,
+   "bid": 209000.0,
+   "ask": 209500.0,
+   "bid_qty": 3348,
+   "ask_qty": 5497,
+   "bar_end": "2026-11-12T13:40:00+09:00"
+  },
+  "A056C000": {
+   "close": 835.78,
+   "bid": 834.98,
+   "ask": 835.04,
+   "bid_qty": 1,
+   "ask_qty": 1,
+   "bar_end": "2026-11-12T13:40:00+09:00"
+  }
+ },
+ "pnl": {
+  "gross_krw": -75000.0,
+  "fees_estimated_krw": 7257.7,
+  "net_computed_krw": -82257.7,
+  "basis": "계좌 주문내역의 체결가 × 수량 × 승수, 수수료는 공개 요율 추정",
+  "account_cash_before_krw": 99886019.0,
+  "account_cash_after_krw": 99803762.0,
+  "account_cash_change_krw": -82257.0,
+  "account_fee_before_krw": 6981.0,
+  "account_fee_after_krw": 14238.0,
+  "account_fee_change_krw": 7257.0,
+  "executor_net_pnl_krw": null,
+  "account_minus_computed_krw": 0.7,
+  "reconciled": true
+ },
+ "account_snapshots": {
+  "pre": {
+   "file": "account_20261112_133805_validation_pre_20261112_133800.json",
+   "taken_at": "2026-11-12T13:38:01.021263+09:00",
+   "open_position_count": 0,
+   "pending_order_count": 0
+  },
+  "position_open": {
+   "file": "account_20261112_133800_validation_position_open.json",
+   "taken_at": "2026-11-12T13:40:21.707116+09:00",
+   "positions": [
+    {
+     "symbol": "A056C000",
+     "side": "BUY",
+     "quantity": 1,
+     "closable": 1,
+     "avg_price": "834.640000000",
+     "avg_price_status": "positive"
+    },
+    {
+     "symbol": "A116C000",
+     "side": "SELL",
+     "quantity": 17,
+     "closable": 17,
+     "avg_price": "209000.000000000",
+     "avg_price_status": "positive"
+    }
+   ],
+   "pending_order_count": 0
+  },
+  "post": {
+   "file": "account_20261112_134103_validation_post_20261112_133800.json",
+   "taken_at": "2026-11-12T13:40:58.577764+09:00",
+   "open_position_count": 0,
+   "pending_order_count": 0,
+   "order_history_count": 8
+  }
+ }
+}

@@ -26,6 +26,9 @@ def major_signal(state):
     z, entry = spread.get("z_score"), spread.get("entry_z")
     candidate = (state.get("signals") or {}).get("last_candidate") or {}
     run = (state.get("run") or {}).get("name")
+    # A validation (smoke) candidate is not a strategy signal: it has its own captures.
+    if str(candidate.get("candidate_id") or "").startswith("smoke-") or str(run or "").startswith("domestic_demo_"):
+        return None
     if candidate.get("candidate_id"):
         return (run, "candidate", candidate["candidate_id"]), f"후보 생성 {candidate['candidate_id']}"
     if isinstance(z, (int, float)) and isinstance(entry, (int, float)) and abs(z) >= entry:

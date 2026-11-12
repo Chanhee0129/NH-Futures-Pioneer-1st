@@ -216,6 +216,9 @@ def test_major_signal_needs_fresh_data_and_an_entry_band_bar_or_a_candidate():
     assert major_signal({**state, "data_as_of": {"stale": True}}) is None
     assert major_signal({**state, "signals": {"last_candidate": {"candidate_id": "c1"}}})[0] == ("r", "candidate", "c1")
     assert major_signal(None) is None
+    # The candidate of a validation trade must never be reported as a strategy signal.
+    assert major_signal({**state, "signals": {"last_candidate": {"candidate_id": "smoke-1"}}}) is None
+    assert major_signal({**state, "run": {"name": "domestic_demo_validation_x"}}) is None
 
 
 def test_market_data_rendering_drops_account_like_fields():

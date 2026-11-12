@@ -1,0 +1,191 @@
+{
+ "purpose": "신규 진입 중지가 감독 프로세스 재시작 뒤에도 유지되는지 실제 운영 중 확인",
+ "mode": "SHADOW (주문 없음)",
+ "supervisor_journal": [
+  {
+   "at": "2026-11-12T12:44:27.902568+09:00",
+   "event": "run_finished",
+   "output": "shadow_quant_20261112i_r11",
+   "operator_halt_carried": null,
+   "delivered": null,
+   "reason": "market_stream_invalid",
+   "restart": true
+  },
+  {
+   "at": "2026-11-12T12:44:32.903992+09:00",
+   "event": "run_started",
+   "output": "shadow_quant_20261112i_r12",
+   "operator_halt_carried": false,
+   "delivered": null,
+   "reason": null,
+   "restart": null
+  },
+  {
+   "at": "2026-11-12T12:45:13.336110+09:00",
+   "event": "run_finished",
+   "output": "shadow_quant_20261112i_r12",
+   "operator_halt_carried": null,
+   "delivered": null,
+   "reason": "market_stream_invalid",
+   "restart": true
+  },
+  {
+   "at": "2026-11-12T12:46:13.344154+09:00",
+   "event": "run_started",
+   "output": "shadow_quant_20261112i_r13",
+   "operator_halt_carried": true,
+   "delivered": null,
+   "reason": null,
+   "restart": null
+  },
+  {
+   "at": "2026-11-12T12:46:14.385253+09:00",
+   "event": "operator_halt_reissued",
+   "output": "shadow_quant_20261112i_r13",
+   "operator_halt_carried": null,
+   "delivered": true,
+   "reason": null,
+   "restart": null
+  },
+  {
+   "at": "2026-11-12T12:47:19.889709+09:00",
+   "event": "run_finished",
+   "output": "shadow_quant_20261112i_r13",
+   "operator_halt_carried": null,
+   "delivered": null,
+   "reason": "market_stream_invalid",
+   "restart": true
+  },
+  {
+   "at": "2026-11-12T12:48:19.898199+09:00",
+   "event": "run_started",
+   "output": "shadow_quant_20261112i_r14",
+   "operator_halt_carried": true,
+   "delivered": null,
+   "reason": null,
+   "restart": null
+  },
+  {
+   "at": "2026-11-12T12:48:20.915725+09:00",
+   "event": "operator_halt_reissued",
+   "output": "shadow_quant_20261112i_r14",
+   "operator_halt_carried": null,
+   "delivered": true,
+   "reason": null,
+   "restart": null
+  },
+  {
+   "at": "2026-11-12T12:48:56.918129+09:00",
+   "event": "run_finished",
+   "output": "shadow_quant_20261112i_r14",
+   "operator_halt_carried": null,
+   "delivered": null,
+   "reason": "market_stream_invalid",
+   "restart": true
+  },
+  {
+   "at": "2026-11-12T12:49:01.919916+09:00",
+   "event": "run_started",
+   "output": "shadow_quant_20261112i_r15",
+   "operator_halt_carried": false,
+   "delivered": null,
+   "reason": null,
+   "restart": null
+  }
+ ],
+ "engine_operator_events": [
+  {
+   "run": "shadow_quant_20261112i_r12",
+   "status": "operator_control_ready",
+   "command": null,
+   "result": null,
+   "entries_halted": false,
+   "restored_commands": 0,
+   "requested_at": null,
+   "source": null,
+   "observed_at": "2026-11-12T12:44:33.235551+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r12",
+   "status": "operator_command",
+   "command": "halt_entries",
+   "result": "halted",
+   "entries_halted": true,
+   "restored_commands": null,
+   "requested_at": "2026-11-12T12:44:33+09:00",
+   "source": "cli",
+   "observed_at": "2026-11-12T12:44:57.055770+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r13",
+   "status": "operator_control_ready",
+   "command": null,
+   "result": null,
+   "entries_halted": false,
+   "restored_commands": 0,
+   "requested_at": null,
+   "source": null,
+   "observed_at": "2026-11-12T12:46:13.693276+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r13",
+   "status": "operator_command",
+   "command": "halt_entries",
+   "result": "halted",
+   "entries_halted": true,
+   "restored_commands": null,
+   "requested_at": "2026-11-12T12:46:14+09:00",
+   "source": "other",
+   "observed_at": "2026-11-12T12:46:56.151267+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r14",
+   "status": "operator_control_ready",
+   "command": null,
+   "result": null,
+   "entries_halted": false,
+   "restored_commands": 0,
+   "requested_at": null,
+   "source": null,
+   "observed_at": "2026-11-12T12:48:20.229018+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r14",
+   "status": "operator_command",
+   "command": "halt_entries",
+   "result": "halted",
+   "entries_halted": true,
+   "restored_commands": null,
+   "requested_at": "2026-11-12T12:48:20+09:00",
+   "source": "other",
+   "observed_at": "2026-11-12T12:48:37.963496+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r14",
+   "status": "operator_command",
+   "command": "resume_entries",
+   "result": "resumed",
+   "entries_halted": false,
+   "restored_commands": null,
+   "requested_at": "2026-11-12T12:48:39+09:00",
+   "source": "cli",
+   "observed_at": "2026-11-12T12:48:40.900871+09:00"
+  },
+  {
+   "run": "shadow_quant_20261112i_r15",
+   "status": "operator_control_ready",
+   "command": null,
+   "result": null,
+   "entries_halted": false,
+   "restored_commands": 0,
+   "requested_at": null,
+   "source": null,
+   "observed_at": "2026-11-12T12:49:02.252007+09:00"
+  }
+ ],
+ "finding": {
+  "halt_carried_across_restarts": true,
+  "reissue_delivered": true
+ },
+ "limitation": "명령 파일 기록부터 엔진 반영까지 24~42초가 걸렸다(시세 스트림 지연 구간). 그 사이에는 엔진이 아직 진입을 막지 않으므로 DEMO 주문 모드에서는 --halt-entries 로 시작하는 편이 안전하다."
+}
