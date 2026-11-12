@@ -130,6 +130,10 @@ class EngineConfig:
     # 웹소켓 체결·호가의 거래소 시각 대비 허용 수신 지연. 2026-11-11 DEMO 피드는 정상
     # 체결이 2~3초 늦게 도착해 기본 2초에서는 분봉이 매번 초기화됐다. 기본값은 유지한다.
     max_stream_delay_seconds: float = 2.0
+    # None이면 기존처럼 '최근 baseline_window개 봉'을 쓴다. 값을 주면 기준선은 현재 봉 직전
+    # baseline_window분의 실제 시간 창이 되고, 그 창에 이 비율 이상의 봉이 있어야 계산한다.
+    # 봉이 폐기되거나 시세가 끊긴 구간을 연속한 봉처럼 취급하지 않기 위한 설정이다.
+    baseline_min_coverage: float | None = None
     entry_start: str = "09:00"
     entry_cutoff: str = "15:00"
     flatten_time: str = "15:30"
@@ -166,6 +170,9 @@ class EngineConfig:
             raise ValueError("시세 유효시간 설정 오류")
         if not 0 < finite(self.max_stream_delay_seconds, "max_stream_delay_seconds") <= 10:
             raise ValueError("max_stream_delay_seconds: 0초 초과 10초 이하")
+        if self.baseline_min_coverage is not None and not 0.5 <= finite(
+                self.baseline_min_coverage, "baseline_min_coverage") <= 1:
+            raise ValueError("baseline_min_coverage: 0.5 이상 1 이하 또는 null")
         try:
             times = [time.fromisoformat(getattr(self, k)) for k in ("entry_start", "entry_cutoff", "flatten_time")]
         except (ValueError, TypeError) as exc:

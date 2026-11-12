@@ -49,19 +49,10 @@ def _empty_fit(reason):
 
 
 def _fit(xs, ys):
-    if len(xs) < 3:
-        return _empty_fit("insufficient_exploratory_samples")
-    mx, my = mean(xs), mean(ys)
-    xx = math.fsum((x - mx) ** 2 for x in xs)
-    yy = math.fsum((y - my) ** 2 for y in ys)
-    if min(xx, yy) <= 1e-16:
-        return _empty_fit("zero_return_variance")
-    xy = math.fsum((x - mx) * (y - my) for x, y in zip(xs, ys))
-    beta = xy / xx
-    correlation = max(-1.0, min(1.0, xy / math.sqrt(xx * yy)))
-    return {"ready": True, "reason": None, "beta": beta,
-            "r_squared": correlation ** 2, "correlation": correlation,
-            "intercept": my - beta * mx}
+    # 베타 추정식의 정본은 hedge_beta.ols_fit 하나다. 백테스트도 같은 함수를 쓴다.
+    from .hedge_beta import ols_fit
+    fit = ols_fit(xs, ys)
+    return {key: fit[key] for key in ("ready", "reason", "beta", "r_squared", "correlation", "intercept")}
 
 
 def _window(samples, stocks, index_symbol, requested):

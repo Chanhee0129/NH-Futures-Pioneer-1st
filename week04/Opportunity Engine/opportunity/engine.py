@@ -5,6 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta, time
 import hashlib
 import json
+import math
 
 from .models import EngineConfig, MarketLeg, PairSnapshot, parse_time
 from .statistics import beta_fit, describe, spread_value
@@ -182,10 +183,16 @@ class OpportunityEngine:
             return self._event("blocked", "nonpositive_beta", calibration=fit)
         if fit["r_squared"] < cfg.min_r_squared:
             return self._event("blocked", "weak_market_relationship", calibration=fit)
-        if len(self.history) < cfg.baseline_window:
-            return self._event("warming_up", "insufficient_baseline_samples")
-        reference_count = cfg.baseline_window if cfg.beta_calibration is not None else max(cfg.baseline_window, cfg.beta_window + 1)
-        reference = self.history[-reference_count]
+        if cfg.baseline_min_coverage is not None:
+            window = self._baseline_rows()
+            if len(window) < self._baseline_required():
+                return self._event("warming_up", "insufficient_baseline_coverage")
+            reference = window[0]
+        else:
+            if len(self.history) < cfg.baseline_window:
+                return self._event("warming_up", "insufficient_baseline_samples")
+            reference_count = cfg.baseline_window if cfg.beta_calibration is not None else max(cfg.baseline_window, cfg.beta_window + 1)
+            reference = self.history[-reference_count]
         model = {**fit, "fitted_at": now.isoformat(), "session_day": now.date().isoformat(),
                  "beta_source": fit.get("source", "intraday_returns"),
                  "reference_time": reference.naver.bar_end.isoformat(),
@@ -195,8 +202,25 @@ class OpportunityEngine:
         self.model = model
         return None
 
+    def _baseline_required(self):
+        return max(2, math.ceil(self.config.baseline_min_coverage * self.config.baseline_window - 1e-9))
+
+    def _baseline_rows(self):
+        """기준선 표본. 시간 창 방식에서는 현재 봉 직전 baseline_window분에 속한 봉만 쓴다."""
+        cfg = self.config
+        if cfg.baseline_min_coverage is None:
+            return self.history[-cfg.baseline_window:]
+        if not self.history:
+            return []
+        step = timedelta(seconds=cfg.bar_seconds)
+        anchor = self.latest.naver.bar_end if self.latest is not None else self.history[-1].naver.bar_end + step
+        start = anchor - cfg.baseline_window * step
+        return [row for row in self.history if start <= row.naver.bar_end < anchor]
+
     def _stats(self, beta: float):
-        history = self.history[-self.config.baseline_window:]
+        history = self._baseline_rows()
+        if self.config.baseline_min_coverage is not None and len(history) < self._baseline_required():
+            return None
         model = self.model
         values = [spread_value(s.naver.close, s.index.close, beta,
                                model["reference_naver"], model["reference_index"]) for s in history]
@@ -242,6 +266,9 @@ class OpportunityEngine:
         if preparation:
             return preparation
         baseline = self._stats(self.model["beta"])
+        if baseline is None:
+            # 시세 공백으로 최근 창의 봉이 부족하면 신호를 만들지 않는다.
+            return self._event("blocked", "insufficient_baseline_coverage", model=deepcopy(self.model))
         if baseline["std"] <= 1e-12:
             return self._event("blocked", "zero_spread_variance", model=deepcopy(self.model))
         spread = spread_value(row.naver.close, row.index.close, self.model["beta"],
