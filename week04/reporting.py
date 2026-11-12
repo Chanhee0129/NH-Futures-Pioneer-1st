@@ -80,6 +80,12 @@ def signal_rows(run_dir, strategy):
         mode = {"paper": "SHADOW", "demo": "DEMO", "domestic_demo": "DEMO", "rehearsal": "BACKTEST"}.get(
             summary.get("pipeline_mode") or summary.get("execution_mode"), "SHADOW")
     seen, rows, counts = set(), [], {}
+    # The bar an event judged is the bar of the snapshot that triggered it. The baseline's
+    # last bar is the bar BEFORE it (or older when a bar was missing), so it must not be
+    # used as the signal time.
+    bar_of = {}
+    for row in read_jsonl(run_dir / "observations.jsonl"):
+        bar_of.setdefault(row.get("observed_at"), (row.get("naver") or {}).get("bar_end"))
     for event in read_jsonl(run_dir / "events.jsonl"):
         status = event.get("status")
         if status and status != "quote_refreshed":
@@ -88,7 +94,9 @@ def signal_rows(run_dir, strategy):
         metrics = event.get("metrics")
         if not isinstance(metrics, dict):
             continue
-        bar = (metrics.get("baseline") or {}).get("last_bar_end")
+        observed = event.get("observed_at")
+        bar = bar_of.get(observed) or (f"{observed[:16]}:00{observed[-6:]}" if isinstance(observed, str) and len(observed) > 22
+                                       else (metrics.get("baseline") or {}).get("last_bar_end"))
         key = (bar, status, event.get("reason"))
         if key in seen:
             continue

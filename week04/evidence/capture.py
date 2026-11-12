@@ -1,0 +1,255 @@
+"""Capture raw evidence: screenshots of the live dashboard and of pages that show real
+API responses, each with a manifest row.
+
+    python -X utf8 -m week04.evidence.capture status --label start
+    python -X utf8 -m week04.evidence.capture dashboard --name 02_shadow_dashboard_start --event shadow_dashboard
+    python -X utf8 -m week04.evidence.capture account --name 01_account_start --event account_snapshot --snapshot <json>
+
+What a capture is
+- `dashboard`: a headless-browser screenshot of the running operator dashboard
+  (week04/dashboard/server.py), i.e. a real screen of our own program.
+- `account` / `orders`: a page that prints the fields of a saved read-only account
+  snapshot (week04/account_snapshot.py) and its screenshot. The page header says it is a
+  rendering of the API response, not a broker (HTS) screen.
+No capture is ever edited afterwards; a failed capture is recorded as failed.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from datetime import datetime, timedelta, timezone
+import html
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from urllib import request
+
+WEEK04 = Path(__file__).resolve().parents[1]
+RAW = WEEK04 / "screenshots" / "close_run"
+EVIDENCE = WEEK04 / "results" / "evidence"
+KST = timezone(timedelta(hours=9))
+DASHBOARD = "http://127.0.0.1:8765"
+BROWSERS = (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+FIELDS = ["file_name", "captured_at", "instrument_a", "instrument_b", "month", "event_type", "source_kind",
+          "strategy_trade", "operator_approved_demo_validation", "caption", "related_order_id",
+          "related_trade_id", "notes", "status"]
+INSTRUMENT_A, INSTRUMENT_B, MONTH = "A116C000", "A056C000", "2026-12"
+
+
+def now():
+    return datetime.now(KST)
+
+
+def browser():
+    for path in BROWSERS:
+        if Path(path).is_file():
+            return path
+    return None
+
+
+def screenshot(target, out, *, width=1300, height=1250, wait_ms=6000):
+    """Headless screenshot of a URL or a local HTML file. Returns True when a PNG was written."""
+    exe = browser()
+    if exe is None:
+        return False
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    url = target if str(target).startswith("http") else Path(target).resolve().as_uri()
+    profile = Path(tempfile.gettempdir()) / "claude_evidence_browser_profile"
+    try:
+        subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                        f"--window-size={width},{height}", f"--virtual-time-budget={wait_ms}",
+                        f"--user-data-dir={profile}", f"--screenshot={out}", url],
+                       capture_output=True, timeout=90)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.is_file() and out.stat().st_size > 2000
+
+
+def record(row):
+    """Append one manifest row (CSV and JSONL). Unknown keys are dropped, missing ones empty."""
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    row = {key: row.get(key, "") for key in FIELDS}
+    path = EVIDENCE / "screenshots_manifest.csv"
+    new = not path.exists()
+    with path.open("a", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        if new:
+            writer.writeheader()
+        writer.writerow(row)
+    with (EVIDENCE / "screenshots_manifest.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, ensure_ascii=False) + chr(10))
+    return row
+
+
+def dashboard_state():
+    try:
+        with request.urlopen(DASHBOARD + "/api/state", timeout=5) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def latest_account_snapshot():
+    files = sorted((WEEK04 / "results" / "account").glob("account_*.json"))
+    return files[-1] if files else None
+
+
+def _table(rows, columns):
+    head = "".join(f"<th>{html.escape(str(c))}</th>" for c in columns)
+    body = "".join("<tr>" + "".join(f"<td>{html.escape('' if r.get(c) is None else str(r.get(c)))}</td>"
+                                    for c in columns) + "</tr>" for r in rows)
+    return f"<table><thead><tr>{head}</tr></thead><tbody>{body or '<tr><td colspan=99>0건</td></tr>'}</tbody></table>"
+
+
+PAGE_STYLE = """
+body{font-family:'Malgun Gothic','Segoe UI',sans-serif;margin:0;background:#f4f6f9;color:#16202e}
+header{background:#12325b;color:#fff;padding:18px 28px}
+header h1{margin:0;font-size:22px} header p{margin:6px 0 0;font-size:13px;opacity:.85}
+main{padding:20px 28px} h2{font-size:15px;margin:22px 0 8px;color:#12325b}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid #d7dde6;padding:7px 10px;text-align:right} th{background:#e9eef5;text-align:center}
+td:first-child,th:first-child{text-align:left}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border:1px solid #d7dde6;border-radius:6px;padding:10px 16px;min-width:150px}
+.kpi b{display:block;font-size:20px;margin-top:4px}.note{font-size:12px;color:#5b6676;margin-top:14px}
+.ok{color:#0a7a3d}.warn{color:#b3541e}
+"""
+
+
+def account_page(snapshot, title):
+    """HTML that prints a saved account snapshot. Every value comes from the API response."""
+    deposit = snapshot.get("deposit") or {}
+    orders = snapshot.get("order_history", [])
+    flat = snapshot.get("open_position_count") == 0 and snapshot.get("pending_order_count") == 0
+    kpis = [("보유 포지션", snapshot.get("open_position_count")), ("미체결 주문", snapshot.get("pending_order_count")),
+            ("당일 주문내역", snapshot.get("order_history_count")), ("주문가능현금", deposit.get("ord_psb_tot_amt")),
+            ("누적 수수료", deposit.get("fee")), ("영업일", deposit.get("business_date"))]
+    order_columns = ["exchange_filled_time", "symbol", "side", "quantity", "filled", "remaining", "fill_price",
+                     "price_source", "status", "order_id_masked"]
+    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{PAGE_STYLE}</style></head><body>
+<header><h1>{html.escape(title)}</h1>
+<p>NH선물 국내 DEMO 계좌 조회 응답(읽기 전용 API)을 그대로 표로 옮긴 화면 · 조회 시각 {html.escape(str(snapshot.get('taken_at')))} ·
+주문·취소 전송 {snapshot.get('orders_sent')}/{snapshot.get('cancels_sent')}건 · 증권사 HTS 화면이 아님</p></header><main>
+<div class="kpi">{''.join(f'<div>{html.escape(k)}<b>{html.escape(str(v))}</b></div>' for k, v in kpis)}</div>
+<p class="{'ok' if flat else 'warn'}">{'보유 0 · 미체결 0 (평탄)' if flat else '보유 또는 미체결이 남아 있음'}</p>
+<h2>보유 포지션 (open-interest)</h2>{_table(snapshot.get('positions', []), ['symbol', 'side', 'quantity', 'closable', 'avg_price', 'avg_price_status'])}
+<h2>당일 주문·체결 내역 (order-history)</h2>{_table(orders, order_columns)}
+<p class="note">주문번호는 해시로 가렸다. 계좌번호·인증값은 저장하지 않는다. 원본: results/account/{html.escape(str(snapshot.get('_file', '')))}</p>
+</main></body></html>"""
+
+
+def capture_dashboard(name, event, caption, **extra):
+    file_name = f"{name}_{now().strftime('%Y%m%d_%H%M%S')}.png" if extra.pop("stamp", False) else f"{name}.png"
+    ok = screenshot(DASHBOARD + "/", RAW / file_name)
+    state = dashboard_state() or {}
+    notes = extra.pop("notes", "")
+    spread = state.get("spread") or {}
+    detail = f"run={(state.get('run') or {}).get('name')}; mode={(state.get('mode') or {}).get('label')}; z={spread.get('z_score')}"
+    return record({"file_name": f"close_run/{file_name}", "captured_at": now().isoformat(timespec="seconds"),
+                   "instrument_a": INSTRUMENT_A, "instrument_b": INSTRUMENT_B, "month": MONTH, "event_type": event,
+                   "source_kind": "live dashboard screenshot (our program)", "caption": caption,
+                   "strategy_trade": extra.get("strategy_trade", False),
+                   "operator_approved_demo_validation": extra.get("operator_approved_demo_validation", False),
+                   "related_trade_id": extra.get("related_trade_id", ""), "related_order_id": extra.get("related_order_id", ""),
+                   "notes": "; ".join(x for x in (notes, detail) if x), "status": "captured" if ok else "capture_failed"})
+
+
+def capture_account(name, event, caption, snapshot_path=None, **extra):
+    path = Path(snapshot_path) if snapshot_path else latest_account_snapshot()
+    if path is None or not path.is_file():
+        return record({"file_name": f"close_run/{name}.png", "captured_at": now().isoformat(timespec="seconds"),
+                       "event_type": event, "caption": caption, "status": "no_account_snapshot"})
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    snapshot["_file"] = path.name
+    file_name = f"{name}_{now().strftime('%Y%m%d_%H%M%S')}.png" if extra.pop("stamp", False) else f"{name}.png"
+    pages = EVIDENCE / "pages"
+    pages.mkdir(parents=True, exist_ok=True)
+    page = pages / (Path(file_name).stem + ".html")
+    page.write_text(account_page(snapshot, extra.pop("title", caption)), encoding="utf-8")
+    rows = len(snapshot.get("order_history", [])) + len(snapshot.get("positions", []))
+    ok = screenshot(page, RAW / file_name, width=1300, height=min(1600, 520 + 34 * rows))
+    return record({"file_name": f"close_run/{file_name}", "captured_at": now().isoformat(timespec="seconds"),
+                   "instrument_a": INSTRUMENT_A, "instrument_b": INSTRUMENT_B, "month": MONTH, "event_type": event,
+                   "source_kind": "rendering of read-only NH DEMO account API response", "caption": caption,
+                   "strategy_trade": extra.get("strategy_trade", False),
+                   "operator_approved_demo_validation": extra.get("operator_approved_demo_validation", False),
+                   "related_trade_id": extra.get("related_trade_id", ""),
+                   "related_order_id": ";".join(str(o.get("order_id_masked")) for o in snapshot.get("order_history", [])),
+                   "notes": f"account snapshot {path.name} taken {snapshot.get('taken_at')}; " + extra.get("notes", ""),
+                   "status": "captured" if ok else "capture_failed"})
+
+
+def run_status(label):
+    """One JSON with the account, the SHADOW run and the frozen strategy at this moment."""
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    state = dashboard_state() or {}
+    account_path = latest_account_snapshot()
+    account = json.loads(account_path.read_text(encoding="utf-8")) if account_path else None
+    selected = None
+    path = WEEK04 / "results" / "cost_aware" / "selected_pair_strategy.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        selected = {key: data.get(key) for key in ("run_id", "decision", "live_mode", "reason", "candidates_tested")}
+    executor = state.get("executor") or state.get("execution") or {}
+    status = {
+        "label": label, "captured_at": now().isoformat(timespec="seconds"),
+        "execution_mode": (state.get("mode") or {}).get("label"),
+        "real_broker_orders_enabled": (state.get("mode") or {}).get("real_broker_orders"),
+        "shadow_run": state.get("run"), "session": state.get("session"), "connection": state.get("connection"),
+        "instruments": state.get("instruments"), "quotes": state.get("quotes"), "spread": state.get("spread"),
+        "engine": state.get("engine"), "selected_strategy_dashboard": state.get("strategy"),
+        "cost_aware_selection": selected, "executor": executor,
+        "new_entries_allowed": None if not executor else not executor.get("entries_halted", False),
+        "account": None if account is None else {
+            "taken_at": account.get("taken_at"), "open_position_count": account.get("open_position_count"),
+            "pending_order_count": account.get("pending_order_count"),
+            "order_history_count": account.get("order_history_count"), "deposit": account.get("deposit"),
+            "source_file": account_path.name},
+        "note": "기대손익 평가는 results/evidence/shadow_signal_log.csv 참조. 전략 선정이 없어 기본 상태는 SHADOW.",
+    }
+    out = EVIDENCE / f"run_status_{label}.json"
+    out.write_text(json.dumps(status, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    return out, status
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="README용 원본 증거 캡처(실제 화면·실제 응답만)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    status = sub.add_parser("status")
+    status.add_argument("--label", required=True)
+    for name in ("dashboard", "account"):
+        cmd = sub.add_parser(name)
+        cmd.add_argument("--name", required=True)
+        cmd.add_argument("--event", required=True)
+        cmd.add_argument("--caption", required=True)
+        cmd.add_argument("--stamp", action="store_true", help="파일 이름에 캡처 시각을 붙임")
+        cmd.add_argument("--validation", action="store_true", help="운영자 승인 검증 거래 관련")
+        cmd.add_argument("--trade-id", default="")
+        cmd.add_argument("--notes", default="")
+        if name == "account":
+            cmd.add_argument("--snapshot")
+            cmd.add_argument("--title")
+    args = parser.parse_args(argv)
+    if args.command == "status":
+        out, payload = run_status(args.label)
+        print(json.dumps({"file": str(out), "mode": payload["execution_mode"], "account": payload["account"]},
+                         ensure_ascii=False, default=str))
+        return 0
+    extra = {"stamp": args.stamp, "operator_approved_demo_validation": args.validation,
+             "related_trade_id": args.trade_id, "notes": args.notes}
+    if args.command == "dashboard":
+        row = capture_dashboard(args.name, args.event, args.caption, **extra)
+    else:
+        if args.title:
+            extra["title"] = args.title
+        row = capture_account(args.name, args.event, args.caption, args.snapshot, **extra)
+    print(json.dumps(row, ensure_ascii=False))
+    return 0 if row["status"] == "captured" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

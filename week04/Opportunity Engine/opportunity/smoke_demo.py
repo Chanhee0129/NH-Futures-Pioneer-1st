@@ -84,7 +84,11 @@ class SmokePairExecutor(PairExecutor):
     """기존 집행 상태기계를 그대로 쓰되, 진입 재검사에서 신호 게이트만 스모크 검사로 바꾼다.
 
     두 레그 체결이 확인된 OPEN 상태에서는 스프레드 목표를 기다리지 않고 즉시 청산한다.
+    hold_seconds(기본 0, 최대 60)를 주면 그 시간만 보유한 뒤 청산한다. 보유 중 계좌 잔고를
+    읽기 전용으로 조회해 증거를 남기기 위한 것이며, 장 마감·최대 보유·손절 신호는 그대로 우선한다.
     """
+
+    hold_seconds = 0.0
 
     def _trade_check(self, candidate, snapshot, at):
         if candidate.get("smoke_test") is not True or candidate.get("model", {}).get("model_id") != SMOKE_MODEL_ID:
@@ -95,6 +99,8 @@ class SmokePairExecutor(PairExecutor):
         standard = super()._exit_signal(at)
         if standard in ("session_flatten", "max_holding_time"):
             return standard
+        if self.hold_seconds and self.opened_at and (at - self.opened_at).total_seconds() < self.hold_seconds:
+            return standard if standard == "spread_stop" else None
         return "smoke_flatten_after_fill"
 
 
@@ -208,6 +214,28 @@ def _mask_order(order):
     return masked
 
 
+def account_view(broker, at):
+    """보유 중 계좌 상태(주문내역·잔고·예수금)를 같은 세션으로 읽기만 한다. 주문번호는 해시로 가린다.
+
+    증거 수집용이며 거래 흐름을 바꾸지 않는다. 조회 실패는 오류 분류만 남기고 삼킨다.
+    """
+    mask = lambda value: None if value in (None, "") else "ord_" + hashlib.sha256(str(value).encode()).hexdigest()[:10]
+    try:
+        orders = [{"order_id_masked": mask(row.get("id")), "original_id_masked": mask(row.get("original_id")),
+                   **{key: value for key, value in row.items() if key not in ("id", "original_id", "broker_row")}}
+                  for row in broker.orders()]
+        positions = broker.positions()
+        deposit = broker.deposit()
+    except Exception as exc:
+        return {"taken_at": at.isoformat(), "error": type(exc).__name__}
+    return {"taken_at": at.isoformat(), "environment": "DEMO", "source": "smoke-demo session (read-only, during hold)",
+            "order_history": orders, "order_history_count": len(orders),
+            "pending_order_count": sum(1 for row in orders if (row.get("remaining") or 0) > 0),
+            "positions": positions, "open_position_count": len(positions),
+            "deposit": {key: deposit.get(key) for key in ("business_date", "ord_psb_tot_amt", "ord_psb_csh_amt",
+                                                          "fee", "dps_csh_amt")}}
+
+
 def smoke_demo(args, base):
     """NH 국내 DEMO에서 스모크 1회: 사전검사 → 두 레그 시장가 진입 → 체결 확인 → 즉시 청산 → 잔고 대사."""
     from .demo_broker import DemoPairBroker
@@ -225,6 +253,9 @@ def smoke_demo(args, base):
     max_seconds = float(getattr(args, "max_seconds", 240) or 240)
     if not 10 <= wait_seconds <= 900 or not 30 <= max_seconds <= 900:
         raise ValueError("대기 시간은 10~900초, 거래 제한시간은 30~900초입니다.")
+    hold_seconds = float(getattr(args, "hold_seconds", 0) or 0)
+    if not 0 <= hold_seconds <= 60 or hold_seconds + 30 > max_seconds:
+        raise ValueError("보유 시간은 0~60초이며 거래 제한시간보다 30초 이상 짧아야 합니다.")
     config = EngineConfig.from_dict(read_json(args.config))
     clock = lambda: datetime.now(KST)
     fit = smoke_preconditions(config, clock())
@@ -281,6 +312,8 @@ def smoke_demo(args, base):
         stage = "executor"
         state_path = Path(base) / "results" / "domestic_demo_execution_state.jsonl"
         executor = SmokePairExecutor(config, broker, state_path, emit=queue.put)
+        executor.hold_seconds = hold_seconds
+        report["hold_seconds"] = hold_seconds
         if executor.summary().get("recovery_required"):
             raise RuntimeError("이전 미종결 거래 기록이 있어 스모크 주문을 보내지 않습니다.")
         executor.entry_guard = lambda: feed_state["valid"] and not feed_state["stop"]
@@ -362,6 +395,8 @@ def smoke_demo(args, base):
             if time.monotonic() >= next_poll:
                 executor.step(snapshot=latest, now=clock())
                 next_poll = time.monotonic() + 2.0
+                if hold_seconds and executor.phase == "OPEN" and "position_open_snapshot" not in report:
+                    report["position_open_snapshot"] = account_view(broker, clock())
             if time.monotonic() >= deadline:
                 if not forced:
                     forced = True

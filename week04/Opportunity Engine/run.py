@@ -679,6 +679,8 @@ def main(argv=None):
     smoke.add_argument("--demo-orders", action="store_true", help="NH 국내 모의계좌 주문 허용. 없으면 시작하지 않음")
     smoke.add_argument("--wait-seconds", type=float, default=300, help="첫 완료 분봉·신선한 호가 대기 상한(초)")
     smoke.add_argument("--max-seconds", type=float, default=240, help="진입부터 청산 확인까지 제한시간(초)")
+    smoke.add_argument("--hold-seconds", type=float, default=0,
+                       help="두 레그 체결 뒤 청산 전 보유 시간(초, 0~60). 보유 중 계좌 증거 조회용. 기본 0=즉시 청산")
     smoke.add_argument("--output")
     trade = sub.add_parser("trade-demo", help="LLM 없이 국내 모의계좌에서 최대 한 페어 진입·청산")
     trade.add_argument("--config", required=True)

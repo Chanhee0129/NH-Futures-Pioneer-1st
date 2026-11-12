@@ -124,6 +124,78 @@ def test_smoke_executor_enters_then_flattens_immediately_after_both_fills(tmp_pa
         executor.close()
 
 
+def test_smoke_executor_holds_for_the_requested_seconds_then_flattens(tmp_path):
+    cfg, row = config(), live_row()
+    clock = [row.observed_at]
+    broker = Broker(row)
+    executor = SmokePairExecutor(cfg, broker, tmp_path / "journal.jsonl", lock_path=tmp_path / "lock",
+                                 now=lambda: clock[0])
+    executor.hold_seconds = 20.0
+    try:
+        executor.enter(build_smoke_candidate(cfg, BETA, row, clock[0]))
+        for _ in range(5):  # 보유 시간 안에는 청산 주문을 내지 않는다.
+            clock[0] += timedelta(seconds=2)
+            executor.step(row)
+            assert executor.phase == "OPEN" and len(broker.send_calls) == 2
+        clock[0] += timedelta(seconds=20)
+        executor.step(row)
+        assert executor.phase == "EXITING" and executor.reason == "smoke_flatten_after_fill"
+        assert len(broker.send_calls) == 4
+        clock[0] += timedelta(seconds=2)
+        executor.step(row)
+        summary = executor.summary()
+        assert summary["phase"] == "CLOSED" and summary["flat_verified"] and summary["orders_sent"] == 4
+    finally:
+        executor.close()
+
+
+def test_account_view_masks_order_numbers_and_swallows_read_failures():
+    from opportunity.smoke_demo import account_view
+
+    class Account:
+        def orders(self):
+            return [{"id": "0000123456", "original_id": None, "symbol": "A116C000", "side": "SELL",
+                     "quantity": 16, "filled": 16, "remaining": 0, "broker_row": {"ac_no": "secret"}}]
+
+        def positions(self):
+            return [{"symbol": "A116C000", "side": "SELL", "quantity": 16}]
+
+        def deposit(self):
+            return {"business_date": "20261112", "ord_psb_tot_amt": "1.0", "fee": "0.0", "ac_no": "secret"}
+
+    stamp = live_row().observed_at
+    view = account_view(Account(), stamp)
+    text = str(view)
+    assert "0000123456" not in text and "secret" not in text
+    assert view["order_history"][0]["order_id_masked"].startswith("ord_")
+    assert view["open_position_count"] == 1 and view["pending_order_count"] == 0
+
+    class Broken(Account):
+        def positions(self):
+            raise RuntimeError("0000123456 must not leak")
+
+    failed = account_view(Broken(), stamp)
+    assert failed == {"taken_at": stamp.isoformat(), "error": "RuntimeError"}
+
+
+def test_smoke_hold_never_outlasts_the_session_flatten_time(tmp_path):
+    cfg, row = config(), live_row()
+    clock = [row.observed_at]
+    broker = Broker(row)
+    executor = SmokePairExecutor(cfg, broker, tmp_path / "journal.jsonl", lock_path=tmp_path / "lock",
+                                 now=lambda: clock[0])
+    executor.hold_seconds = 60.0
+    try:
+        executor.enter(build_smoke_candidate(cfg, BETA, row, clock[0]))
+        clock[0] += timedelta(seconds=2)
+        executor.step(row)
+        assert executor.phase == "OPEN"
+        late = clock[0].replace(hour=15, minute=30, second=1)
+        assert executor._exit_signal(late) == "session_flatten"
+    finally:
+        executor.close()
+
+
 def test_smoke_executor_blocks_without_order_when_depth_or_account_not_clear(tmp_path):
     cfg, row = config(), live_row()
     broker = Broker(row)
