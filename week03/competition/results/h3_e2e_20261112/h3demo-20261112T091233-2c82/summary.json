@@ -1,0 +1,175 @@
+{
+ "run_id": "h3demo-20261112T091233-2c82",
+ "mode": "NH_DEMO_ORDERS",
+ "executor": "week03.competition.event.runner",
+ "started": {
+  "utc": "2026-11-12T09:12:33+00:00",
+  "kst": "2026-11-12T18:12:33+09:00"
+ },
+ "roots": [
+  "MCL",
+  "MGC"
+ ],
+ "hypotheses": "H1,H3",
+ "edge_mode": "EXPERIMENTAL_DEMO",
+ "edge_cells": {
+  "MGC:H1": "INSUFFICIENT",
+  "MGC:H2": "FAIL",
+  "MCL:H1": "INSUFFICIENT",
+  "MCL:H2": "FAIL"
+ },
+ "h3_edge_status": "UNVERIFIED",
+ "config_hash": "a87853cddd36cac0571b67b56da5ad5cd0e2fe3d16fee6a2884241b5a008e360",
+ "h3_config_hash": "9a4f40d7fd4a01d159187ce242fb249d46d3e24f5fae27794a92a7bd39642408",
+ "readiness_run": "preflight-20261112T090557",
+ "orders_enabled": true,
+ "window": {
+  "start": "2026-11-12T18:08:00+09:00",
+  "entry_cutoff": "2026-11-12T19:10:00+09:00",
+  "flatten": "2026-11-12T19:15:00+09:00",
+  "end": "2026-11-12T19:20:00+09:00"
+ },
+ "valuation_start": {
+  "at": {
+   "utc": "2026-11-12T09:12:36+00:00",
+   "kst": "2026-11-12T18:12:36+09:00"
+  },
+  "tot_acc_aset_wth_amt": "100152.250",
+  "dps_aset_amt": "100152.250",
+  "dps_tot_amt": "100000.000",
+  "cls_pl_amt": "224.250",
+  "fut_opint_pl_amt": "0.000",
+  "fee": "72.000",
+  "ord_psb_amt": "100152.250"
+ },
+ "account_after": {
+  "scope": "NH_DEMO",
+  "positions": {},
+  "pending": 0,
+  "flat": true,
+  "at": {
+   "utc": "2026-11-12T10:20:02+00:00",
+   "kst": "2026-11-12T19:20:02+09:00"
+  },
+  "valuation": {
+   "tot_acc_aset_wth_amt": "100132.250",
+   "dps_aset_amt": "100132.250",
+   "dps_tot_amt": "100000.000",
+   "cls_pl_amt": "212.250",
+   "fut_opint_pl_amt": "0.000",
+   "fee": "80.000",
+   "ord_psb_amt": "100132.250"
+  }
+ },
+ "status": "COMPLETED",
+ "signal_counts": {
+  "H1": {
+   "LONG": 0,
+   "SHORT": 4
+  },
+  "H3": {
+   "LONG": 0,
+   "SHORT": 0
+  }
+ },
+ "h3_wait_reasons": {
+  "A_NO_PROBABILITY_MOVE": 1061,
+  "CD_LLM_VIEW_PENDING": 1,
+  "E_FUTURES_NOT_CONFIRMING": 1,
+  "A_MOVE_NOT_FRESH": 1
+ },
+ "h1_h3_conflicts": 0,
+ "blocked": {
+  "SIGNAL_WHILE_MANAGE": 1,
+  "ENTRY_WINDOW_FLATTEN": 1
+ },
+ "ownership_overlap_events": 0,
+ "gamma_polls_read": 135,
+ "llm_usage": {
+  "calls": 60,
+  "failures": 0,
+  "usage": {
+   "reported_calls": 60,
+   "input_tokens": 115513,
+   "output_tokens": 39330,
+   "estimated_cost_usd": 0.624326,
+   "unpriced_calls": 0,
+   "scope": "reported_anthropic_responses",
+   "currency": "USD",
+   "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+  }
+ },
+ "bar_errors": 0,
+ "state": "READY",
+ "finished": {
+  "utc": "2026-11-12T10:20:02+00:00",
+  "kst": "2026-11-12T19:20:02+09:00"
+ },
+ "nh_order_requests": 4,
+ "nh_order_acks": 4,
+ "simulated_orders": 0,
+ "trades": [
+  {
+   "trade_id": "h3demo-20261112T091233-2c82-T1",
+   "purpose": "STRATEGY",
+   "root": "MCL",
+   "symbol": "MCLF27",
+   "direction": "SHORT",
+   "hypothesis": "H1",
+   "quantity": 1,
+   "entry_price": 84.98,
+   "exit_price": 85.09,
+   "exit_reason": "STOP",
+   "gross_usd": -11.0,
+   "fee_estimate_usd": 4.0,
+   "fee_actual_usd": 4.0,
+   "net_usd": -15.0,
+   "opened_at": "2026-11-12T09:39:06.093281+00:00",
+   "closed_at": "2026-11-12T09:46:38.582431+00:00",
+   "state": "BROKER_RECONCILED_FLAT"
+  },
+  {
+   "trade_id": "h3demo-20261112T091233-2c82-T2",
+   "purpose": "STRATEGY",
+   "root": "MCL",
+   "symbol": "MCLF27",
+   "direction": "SHORT",
+   "hypothesis": "H1",
+   "quantity": 1,
+   "entry_price": 84.86,
+   "exit_price": 84.87,
+   "exit_reason": "TRAILING_STOP",
+   "gross_usd": -1.0,
+   "fee_estimate_usd": 4.0,
+   "fee_actual_usd": 4.0,
+   "net_usd": -5.0,
+   "opened_at": "2026-11-12T10:07:06.996315+00:00",
+   "closed_at": "2026-11-12T10:14:50.362299+00:00",
+   "state": "BROKER_RECONCILED_FLAT"
+  }
+ ],
+ "filled_trades": 2,
+ "realized_net_usd": -20.0,
+ "open_trade": false,
+ "by_hypothesis": {
+  "STRATEGY:H1": {
+   "trades": 2,
+   "wins": 0,
+   "net_usd": -20.0
+  }
+ },
+ "observation_to_order": [],
+ "valuation_end": {
+  "at": {
+   "utc": "2026-11-12T10:20:02+00:00",
+   "kst": "2026-11-12T19:20:02+09:00"
+  },
+  "tot_acc_aset_wth_amt": "100132.250",
+  "dps_aset_amt": "100132.250",
+  "dps_tot_amt": "100000.000",
+  "cls_pl_amt": "212.250",
+  "fut_opint_pl_amt": "0.000",
+  "fee": "80.000",
+  "ord_psb_amt": "100132.250"
+ }
+}

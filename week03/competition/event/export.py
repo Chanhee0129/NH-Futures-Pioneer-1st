@@ -13,7 +13,7 @@ DOCUMENTS = ('summary.json', 'run.json')
 
 
 def export(out, runs=None):
-    out = Path(out)
+    out = Path(out).resolve()
     runs = runs or sorted(p.name for p in RUNTIME.glob('h3*') if p.is_dir())
     done = []
     for name in runs:

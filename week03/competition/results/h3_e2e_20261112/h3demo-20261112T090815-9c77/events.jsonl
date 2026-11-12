@@ -1,0 +1,14 @@
+{"at": "2026-11-12T09:08:18.106722+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "READY", "positions": 0, "pending": 0}
+{"at": "2026-11-12T09:08:18.112966+00:00", "state": "WARMUP", "bars": {"MGC": 4748, "MCL": 4347}, "last_bar_end": {"MGC": "2026-11-12 18:08:00+09:00", "MCL": "2026-11-12 18:08:00+09:00"}}
+{"at": "2026-11-12T09:08:19.655767+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "INTENT", "key": "h3demo-20261112T090815-9c77-T1-entry", "closing": false, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T09:08:21.786575+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "SUBMITTED", "key": "h3demo-20261112T090815-9c77-T1-entry", "final_limit_price": "3936.0"}
+{"at": "2026-11-12T09:08:22.191430+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "ACK", "key": "h3demo-20261112T090815-9c77-T1-entry"}
+{"at": "2026-11-12T09:08:23.775470+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "FILLED", "key": "h3demo-20261112T090815-9c77-T1-entry", "filled": 1}
+{"at": "2026-11-12T09:08:25.366539+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "MANAGE", "trade_id": "h3demo-20261112T090815-9c77-T1", "quantity": 1, "entry_price": 3935.8, "levels": {"stop": 3931.8, "target": 3941.8, "initial_stop": 3931.8}}
+{"at": "2026-11-12T09:09:56.296458+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "EXIT", "trade_id": "h3demo-20261112T090815-9c77-T1", "reason": "PATH_TEST_TIME_EXIT"}
+{"at": "2026-11-12T09:09:57.975270+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "INTENT", "key": "h3demo-20261112T090815-9c77-T1-close-1", "closing": true, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T09:10:00.431177+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "SUBMITTED", "key": "h3demo-20261112T090815-9c77-T1-close-1", "final_limit_price": "3936.2"}
+{"at": "2026-11-12T09:10:00.879498+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "ACK", "key": "h3demo-20261112T090815-9c77-T1-close-1"}
+{"at": "2026-11-12T09:10:04.766482+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "FILLED", "key": "h3demo-20261112T090815-9c77-T1-close-1", "filled": 1}
+{"at": "2026-11-12T09:10:07.989746+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "BROKER_RECONCILED_FLAT", "trade_id": "h3demo-20261112T090815-9c77-T1", "reason": "PATH_TEST_TIME_EXIT", "net_usd": 10.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T09:10:07.992747+00:00", "run_id": "h3demo-20261112T090815-9c77", "state": "READY"}

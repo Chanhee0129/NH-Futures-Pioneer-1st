@@ -67,4 +67,23 @@ New-Item -ItemType File week03/competition/runtime/STOP
 
 결과 원본: `results/h3_e2e_20261112/`, `results/h3_replay_20261112/`.
 
-RESULTS_TABLE
+주문 소유권 이관: 기존 H1 러너(`demo-20261112T064159-ccc7`)는 수정·재시작 없이 18:00:05에 스스로 끝났다(COMPLETED, 5거래, +197 USD, 포지션 0·미체결 0,
+평가액 100,149.25). 그 뒤에야 새 실행기가 주문 권한을 가졌다. 시간 창은 이날 시험용 `config/e2e_20261112_evening.json`(18:08 시작, 19:10 진입 중단,
+19:15 청산, 19:20 종료)이고 손실 한도·1계약·비용 게이트·상태기계는 기본값 그대로다.
+
+| 단계 | 실행 | 결과 |
+| --- | --- | --- |
+| 1. 실제 Gamma 기록 재생 (주문 없음) | 17:05–18:03 KST 기록, MGC·MCL 각 56봉, 13개 시장 | 896회 판정 모두 WAIT (`A_NO_PROBABILITY_MOVE` 832, `A_NO_PAST_OBSERVATION` 64). 어느 시장도 10분 1%p를 넘지 않음. Claude 13회 호출, 16개 견해 중 13개 사용 가능, 실패 0 |
+| 2. 가짜 브로커 | `tests/test_event_h3.py` 31개 | LONG, SHORT, WAIT 사유별, 중복 신호, H1/H3 반대, LLM 실패·지연, 오래된 관측, 거부, 부분 체결, STOP 파일, 소유권 겹침, 두 번째 소유자 시작 거부, REAL 거부 모두 통과. 경쟁 패키지 전체 143개 통과 |
+| 3a. DEMO 주문 경로 (주입 이벤트, **전략 신호 아님**) | `h3demo-20261112T090815-9c77` MGC LONG | 3935.8 → 3937.2, 수수료 4, 순 +10 USD, 주문 2·확인 2, 대사 후 평탄 (평가액 100,159.25) |
+| 3b. DEMO 주문 경로 (주입 이벤트, **전략 신호 아님**) | `h3demo-20261112T091020-369c` MCL SHORT | 85.36 → 85.39, 수수료 4, 순 −7 USD, 주문 2·확인 2, 대사 후 평탄 (평가액 100,152.25) |
+| 3c. DEMO H1+H3 실시간 | `h3demo-20261112T091233-2c82`, 18:12–19:20 KST | COMPLETED. Gamma 135회 읽음, H3 판정 1,064회 모두 WAIT: `A_NO_PROBABILITY_MOVE` 1,061, `CD_LLM_VIEW_PENDING` 1, `E_FUTURES_NOT_CONFIRMING` 1, `A_MOVE_NOT_FRESH` 1. H3 주문 0. H1 SHORT 신호 4 → MCL 거래 2 (STOP −15, TRAILING_STOP −5, 순 −20 USD), 1개는 보유 중이라 차단, 1개는 청산 시각이라 차단. H1/H3 충돌 0, 소유권 겹침 0. Claude 60회(예산 상한), 실패 0, 약 0.62 USD. 19:20 REST 포지션 0·미체결 0, 평가액 100,132.25 |
+| 3d. 단일 소유자 | 3c 실행 중 | 두 번째 H3 실행기는 `ORDER_OWNERSHIP_CONFLICT:<pid>`로, 기존 러너 경로는 계좌 잠금으로 시작 거부. 둘 다 주문 0 |
+
+유일하게 A~D를 통과한 사례: 18:13–18:14 "US-Iran Hormuz Agreement by December 31?" YES 확률이 2%p 하락. Claude는 이 시장의 YES 상승을 MCL SHORT로
+봤으므로 기대 방향은 MCL LONG이었지만, 같은 창의 MCL 완료 봉이 오르지 않아 E에서 멈췄고 다음 분에는 변화가 5분보다 오래되어 A에서 멈췄다.
+
+평가액 연쇄: 100,149.25 → +10 → 100,159.25 → −7 → 100,152.25 → −20 → 100,132.25 (모든 단계 REST 평가액과 일치).
+
+**판정.** 주문 경로·소유권·청산·대사는 실제 DEMO에서 동작했다. H3가 실제 Polymarket 신호로 DEMO 주문을 낸 적은 아직 없다. 이날 관측한 13개 시장은
+1시간에 1~2%p밖에 움직이지 않아 조건 A를 거의 넘지 못했다. H3의 예측력은 **UNVERIFIED**이며, 확률이 크게 움직이는 날의 기록이 쌓여야 검증할 수 있다.

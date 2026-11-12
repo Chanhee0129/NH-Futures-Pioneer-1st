@@ -1,0 +1,133 @@
+{
+ "run_id": "h3demo-20261112T090815-9c77",
+ "mode": "NH_DEMO_ORDERS",
+ "executor": "week03.competition.event.runner",
+ "started": {
+  "utc": "2026-11-12T09:08:15+00:00",
+  "kst": "2026-11-12T18:08:15+09:00"
+ },
+ "roots": [
+  "MCL",
+  "MGC"
+ ],
+ "hypotheses": "H1,H3",
+ "edge_mode": "EXPERIMENTAL_DEMO",
+ "edge_cells": {
+  "MGC:H1": "INSUFFICIENT",
+  "MGC:H2": "FAIL",
+  "MCL:H1": "INSUFFICIENT",
+  "MCL:H2": "FAIL"
+ },
+ "h3_edge_status": "UNVERIFIED",
+ "config_hash": "a87853cddd36cac0571b67b56da5ad5cd0e2fe3d16fee6a2884241b5a008e360",
+ "h3_config_hash": "9a4f40d7fd4a01d159187ce242fb249d46d3e24f5fae27794a92a7bd39642408",
+ "readiness_run": "preflight-20261112T090557",
+ "orders_enabled": true,
+ "window": {
+  "start": "2026-11-12T18:08:00+09:00",
+  "entry_cutoff": "2026-11-12T19:10:00+09:00",
+  "flatten": "2026-11-12T19:15:00+09:00",
+  "end": "2026-11-12T19:20:00+09:00"
+ },
+ "valuation_start": null,
+ "purpose": "DEMO_H3_PATH_TEST (injected event; not a Polymarket signal)",
+ "path_test": {
+  "status": "PATH_TEST_COMPLETE",
+  "exit_reason": "PATH_TEST_TIME_EXIT"
+ },
+ "account_after": {
+  "scope": "NH_DEMO",
+  "positions": {},
+  "pending": 0,
+  "flat": true,
+  "at": {
+   "utc": "2026-11-12T09:10:09+00:00",
+   "kst": "2026-11-12T18:10:09+09:00"
+  },
+  "valuation": {
+   "tot_acc_aset_wth_amt": "100159.250",
+   "dps_aset_amt": "100159.250",
+   "dps_tot_amt": "100000.000",
+   "cls_pl_amt": "227.250",
+   "fut_opint_pl_amt": "0.000",
+   "fee": "68.000",
+   "ord_psb_amt": "100159.250"
+  }
+ },
+ "status": "COMPLETED",
+ "signal_counts": {
+  "H1": {
+   "LONG": 0,
+   "SHORT": 0
+  },
+  "H3": {
+   "LONG": 0,
+   "SHORT": 0
+  }
+ },
+ "h3_wait_reasons": {},
+ "h1_h3_conflicts": 0,
+ "blocked": {},
+ "ownership_overlap_events": 0,
+ "gamma_polls_read": 64,
+ "llm_usage": {
+  "calls": 0,
+  "failures": 0,
+  "usage": null
+ },
+ "bar_errors": 0,
+ "state": "READY",
+ "finished": {
+  "utc": "2026-11-12T09:10:09+00:00",
+  "kst": "2026-11-12T18:10:09+09:00"
+ },
+ "nh_order_requests": 2,
+ "nh_order_acks": 2,
+ "simulated_orders": 0,
+ "trades": [
+  {
+   "trade_id": "h3demo-20261112T090815-9c77-T1",
+   "purpose": "DEMO_H3_PATH_TEST",
+   "root": "MGC",
+   "symbol": "MGCZ26",
+   "direction": "LONG",
+   "hypothesis": "H3",
+   "quantity": 1,
+   "entry_price": 3935.8,
+   "exit_price": 3937.2,
+   "exit_reason": "PATH_TEST_TIME_EXIT",
+   "gross_usd": 14.0,
+   "fee_estimate_usd": 4.0,
+   "fee_actual_usd": 4.0,
+   "net_usd": 10.0,
+   "opened_at": "2026-11-12T09:08:19.655767+00:00",
+   "closed_at": "2026-11-12T09:10:07.989746+00:00",
+   "state": "BROKER_RECONCILED_FLAT"
+  }
+ ],
+ "filled_trades": 1,
+ "realized_net_usd": 10.0,
+ "open_trade": false,
+ "by_hypothesis": {
+  "DEMO_H3_PATH_TEST:H3": {
+   "trades": 1,
+   "wins": 1,
+   "net_usd": 10.0
+  }
+ },
+ "observation_to_order": [],
+ "valuation_end": {
+  "at": {
+   "utc": "2026-11-12T09:10:09+00:00",
+   "kst": "2026-11-12T18:10:09+09:00"
+  },
+  "tot_acc_aset_wth_amt": "100159.250",
+  "dps_aset_amt": "100159.250",
+  "dps_tot_amt": "100000.000",
+  "cls_pl_amt": "227.250",
+  "fut_opint_pl_amt": "0.000",
+  "fee": "68.000",
+  "ord_psb_amt": "100159.250"
+ },
+ "H3_PATH_E2E_SUCCESS": true
+}
