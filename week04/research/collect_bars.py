@@ -94,7 +94,8 @@ def collect(symbols, days, out, env_file, *, timeout=30.0, pause=0.4):
                 else:
                     entry.update(status="empty", rows=0)
             except Exception as exc:  # category only: bodies may contain credentials
-                entry.update(status="failed", reason=getattr(exc, "category", type(exc).__name__))
+                entry.update(status="failed", reason=getattr(exc, "category", type(exc).__name__),
+                             http_status=getattr(exc, "http_status", None))
             manifest[key] = entry
             manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True),
                                      encoding="utf-8")
@@ -108,6 +109,7 @@ def main(argv=None):
     parser.add_argument("--symbols", required=True, help="쉼표로 구분한 종목코드")
     parser.add_argument("--weekdays", type=int, default=20, help="오늘 이전 평일 수")
     parser.add_argument("--dates", help="쉼표로 구분한 YYYY-MM-DD. 지정하면 --weekdays 대신 사용")
+    parser.add_argument("--pause", type=float, default=0.4, help="요청 간 대기(초)")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--env-file", default=str(WEEK04 / ".env"))
     args = parser.parse_args(argv)
@@ -116,7 +118,7 @@ def main(argv=None):
     else:
         days = previous_weekdays(datetime.now(KST).date(), args.weekdays)
     summary = collect([value.strip() for value in args.symbols.split(",") if value.strip()],
-                      days, Path(args.out), args.env_file)
+                      days, Path(args.out), args.env_file, pause=args.pause)
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

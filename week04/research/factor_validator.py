@@ -135,10 +135,14 @@ def evaluate_factor(spec, panel, splits, accepted=()):
     for other in accepted:
         pair = pd.concat([values[train_mask], other.values[train_mask]], axis=1).dropna()
         if len(pair) >= MIN_IC_SAMPLES:
+            # Pearson catches rescaled copies; rank correlation catches monotone transforms
+            # (e.g. sign(x)*x*x), which carry the same ordering and therefore the same signal.
             corr = pair.iloc[:, 0].corr(pair.iloc[:, 1])
-            if np.isfinite(corr) and abs(corr) >= DUPLICATE_CORRELATION:
-                return Evaluation(spec, "duplicate", f"학습 구간 상관 {corr:+.3f}", node=node, static=static,
-                                  values=values, duplicate_of=other.spec["factor_id"])
+            rank = pair.iloc[:, 0].rank().corr(pair.iloc[:, 1].rank())
+            for label, value in (("상관", corr), ("순위상관", rank)):
+                if np.isfinite(value) and abs(value) >= DUPLICATE_CORRELATION:
+                    return Evaluation(spec, "duplicate", f"학습 구간 {label} {value:+.3f}", node=node,
+                                      static=static, values=values, duplicate_of=other.spec["factor_id"])
     horizon, direction = spec["holding_horizon"], spec["expected_direction"]
     label = forward_change(panel, horizon)
     result = {}

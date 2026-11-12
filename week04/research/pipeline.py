@@ -39,6 +39,18 @@ PAIRS = {
         "leg_a": bt.Leg("삼성전자 주식선물", 10.0, STOCK_FEE, 30, tick_rule="krx_stock_futures", spread_ticks=1.0),
         "leg_b": bt.Leg("SK하이닉스 주식선물", 10.0, STOCK_FEE, 3, tick_rule="krx_stock_futures", spread_ticks=1.0),
     },
+    # Not tradable under the current limits (1 mini contract, 100M KRW gross): the smallest
+    # hedge within 5 % is 7 Hynix : 3 mini. Kept as a research candidate; trading it needs an
+    # explicit, recorded limit change.
+    "hynix_mini": {
+        "description": "SK하이닉스 주식선물(A) vs 미니코스피200 선물(B) — 현재 한도에서는 주문 불가",
+        "symbols": [("A506B000", "A056B000"), ("A506C000", "A056C000")],
+        "live_symbols": ("A506C000", "A056C000"),
+        "leg_a": bt.Leg("SK하이닉스 주식선물", 10.0, STOCK_FEE, 30, tick_rule="krx_stock_futures", spread_ticks=1.0),
+        "leg_b": bt.Leg("미니코스피200 선물", 50000.0, INDEX_FEE, 3, tick_size=0.02, spread_ticks=4.0),
+        "settings": {"max_gross_notional": 230_000_000.0},
+        "requires_limit_change": {"index_max_contracts": "1 -> 3", "max_gross_notional": "100,000,000 -> 230,000,000"},
+    },
 }
 PRIMARY = "today_tick_base"
 
@@ -46,14 +58,15 @@ PRIMARY = "today_tick_base"
 def scenarios(pair, a_price_today):
     """Cost scenarios. `today_*` force leg A's tick to today's bps (KRX stock-futures
     tick jumps 100 -> 500 KRW at 200,000 KRW), because that is what a live order pays."""
-    leg_a, leg_b = pair["leg_a"], pair["leg_b"]
+    leg_a, leg_b, extra = pair["leg_a"], pair["leg_b"], pair.get("settings", {})
     today_a = bt.stress(leg_a, tick_bps=bt.krx_stock_futures_tick(a_price_today) / a_price_today * 1e4)
+    make = lambda **values: bt.Settings(**{**extra, **values})  # noqa: E731
     return {
-        "today_tick_base": (today_a, leg_b, bt.Settings(slippage_ticks=0.5)),
-        "today_tick_observed": (today_a, leg_b, bt.Settings(slippage_ticks=0.0)),
-        "today_tick_stress": (today_a, leg_b, bt.Settings(slippage_ticks=1.0)),
-        "today_tick_base_nogate": (today_a, leg_b, bt.Settings(slippage_ticks=0.5, cost_gate=False)),
-        "historical_tick_base": (leg_a, leg_b, bt.Settings(slippage_ticks=0.5)),
+        "today_tick_base": (today_a, leg_b, make(slippage_ticks=0.5)),
+        "today_tick_observed": (today_a, leg_b, make(slippage_ticks=0.0)),
+        "today_tick_stress": (today_a, leg_b, make(slippage_ticks=1.0)),
+        "today_tick_base_nogate": (today_a, leg_b, make(slippage_ticks=0.5, cost_gate=False)),
+        "historical_tick_base": (leg_a, leg_b, make(slippage_ticks=0.5)),
     }
 
 
@@ -121,8 +134,15 @@ def _round(value):
     return round(value, 6) if isinstance(value, float) else value
 
 
+SPEC_KEYS = ("name", "category", "hypothesis", "formula", "expected_direction", "holding_horizon",
+             "failure_conditions", "generation_model", "generation_prompt_hash", "generated_at",
+             "data_cutoff", "round")
+
+
 def research(pair_key, *, a_price_today, use_llm=True, rounds=2, per_round=10, env_file=None,
-             out_dir=None, days=None, log=print):
+             out_dir=None, days=None, replay=None, log=print):
+    """`replay`: a stored factor_candidates.json. Its LLM proposals are re-validated in the
+    recorded order without any API call, so a run can be reproduced exactly."""
     pair = PAIRS[pair_key]
     out_dir = Path(out_dir or RESULTS / f"research_{pair_key}")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -143,7 +163,18 @@ def research(pair_key, *, a_price_today, use_llm=True, rounds=2, per_round=10, e
         evaluations.append(item)
         if item.status == "valid":
             accepted.append(item)
-    if use_llm:
+    if replay:
+        stored = json.loads(Path(replay).read_text(encoding="utf-8"))
+        llm_log = stored.get("llm_rounds", [])
+        for record_ in stored["factors"]:
+            if record_.get("generation_model") == "seed_library":
+                continue
+            item = evaluate_factor({key: record_.get(key) for key in SPEC_KEYS}, panel, splits, accepted)
+            evaluations.append(item)
+            if item.status == "valid":
+                accepted.append(item)
+        log(f"  replayed {len(evaluations) - len(gen.SEED_LIBRARY)} stored LLM proposals from {Path(replay).name}")
+    elif use_llm:
         leg_a, leg_b, settings = primary
         ref_a = float(panel.loc[panel["date"].isin(splits["train"]), "a_close"].iloc[-1])
         ref_b = float(panel.loc[panel["date"].isin(splits["train"]), "b_close"].iloc[-1])
@@ -267,6 +298,7 @@ def research(pair_key, *, a_price_today, use_llm=True, rounds=2, per_round=10, e
     # ---- outputs
     (out_dir / "factor_candidates.json").write_text(json.dumps({
         "generated_at": now, "pair": pair_key, "dsl_version": DSL_VERSION, "data_cutoff_train": cutoff,
+        "replayed_from": str(replay) if replay else None,
         "splits": splits, "llm_rounds": llm_log,
         "counts": {status: sum(e.status == status for e in evaluations) for status in ("valid", "invalid", "duplicate")},
         "factors": [e.record() for e in evaluations]}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -386,9 +418,40 @@ def research(pair_key, *, a_price_today, use_llm=True, rounds=2, per_round=10, e
     return record_out, rows
 
 
+PROMOTED = ("factor_candidates.json", "factor_validation.csv", "strategy_comparison.csv")
+
+
+def promote(pair_key, *, source=None, target=RESULTS, note=None):
+    """Freeze one pair's research output as the live policy input (week04/results/).
+
+    selected_strategy.json keeps a change history: the previous selection is appended to
+    `history` instead of being overwritten, so the policy in force at any time is traceable.
+    """
+    source = Path(source or RESULTS / f"research_{pair_key}")
+    target = Path(target)
+    target.mkdir(parents=True, exist_ok=True)
+    for name in PROMOTED:
+        (target / name).write_bytes((source / name).read_bytes())
+    selected = json.loads((source / "selected_strategy.json").read_text(encoding="utf-8"))
+    path = target / "selected_strategy.json"
+    history = []
+    if path.exists():
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        history = previous.pop("history", [])
+        history.append({key: previous.get(key) for key in (
+            "frozen_at", "selected_at", "pair", "strategy_id", "live_mode", "reason")})
+    selected.update(frozen_at=datetime.now(KST).isoformat(), frozen_note=note, source_directory=source.name,
+                    history=history)
+    path.write_text(json.dumps(selected, ensure_ascii=False, indent=1), encoding="utf-8")
+    return selected
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Week04 LLM 팩터 연구 파이프라인 (BACKTEST)")
     sub = parser.add_subparsers(dest="command", required=True)
+    freeze = sub.add_parser("promote", help="한 상품쌍의 연구 결과를 week04/results의 실거래 정책 입력으로 고정")
+    freeze.add_argument("--pair", choices=sorted(PAIRS), required=True)
+    freeze.add_argument("--note")
     cmd = sub.add_parser("research")
     cmd.add_argument("--pair", choices=sorted(PAIRS), required=True)
     cmd.add_argument("--a-price-today", type=float, required=True, help="오늘 A 레그 가격(호가단위 구간 결정)")
@@ -396,10 +459,16 @@ def main(argv=None):
     cmd.add_argument("--rounds", type=int, default=2)
     cmd.add_argument("--per-round", type=int, default=10)
     cmd.add_argument("--env-file", default=str(WEEK04 / ".env"))
+    cmd.add_argument("--replay", help="저장된 factor_candidates.json의 LLM 제안을 API 호출 없이 재검증")
     cmd.add_argument("--out")
     args = parser.parse_args(argv)
+    if args.command == "promote":
+        selected = promote(args.pair, note=args.note)
+        print(json.dumps({key: selected[key] for key in ("pair", "strategy_id", "live_mode", "frozen_at")},
+                         ensure_ascii=False))
+        return 0
     research(args.pair, a_price_today=args.a_price_today, use_llm=args.llm, rounds=args.rounds,
-             per_round=args.per_round, env_file=args.env_file, out_dir=args.out)
+             per_round=args.per_round, env_file=args.env_file, out_dir=args.out, replay=args.replay)
     return 0
 
 

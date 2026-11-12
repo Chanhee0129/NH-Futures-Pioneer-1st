@@ -1,0 +1,47 @@
+# Week04 국내 DEMO 실행 설정. 인증값은 여기에 쓰지 않는다(week04/.env).
+# 실행: python -X utf8 week04/run_strategy.py --mode SHADOW
+mode: SHADOW                 # BACKTEST | SHADOW | DEMO  (DEMO는 이 값도 DEMO여야 시작)
+environment: DEMO            # 실계좌 환경은 실행 대상이 아니다
+pair: samsung_mini           # week04/results/instrument_selection.json의 선정 결과
+contracts:                   # 2026-11-12 NH 마스터·시세 응답으로 확인한 12월물
+  stock: {symbol: A116C000, name: 삼성전자 주식선물 2026-12, expiry: 2026-12-10, multiplier: 10}
+  index: {symbol: A056C000, name: 미니코스피200 선물 2026-12, expiry: 2026-12-10, multiplier: 50000}
+
+# 당일 일봉 베타가 들어간 엔진 설정(매일 prepare-stock으로 생성, Git 미추적)
+engine_config: "Opportunity Engine/results/prepare_20261112_dec_delay5/config.prepared.json"
+selected_strategy: results/selected_strategy.json   # live_mode가 DEMO_ELIGIBLE일 때만 DEMO 허용
+
+session:
+  entry_start: "09:00"
+  entry_cutoff: "15:00"      # 이후 신규 진입·재시작 금지
+  flatten_time: "15:30"      # 정규장 15:45 종료 15분 전 강제 청산
+  supervisor_until: "15:32"
+  max_restarts: 40
+
+risk:                        # 엔진 설정이 이 값보다 느슨하면 DEMO 실행을 거부한다
+  max_loss_per_trade_krw: 300000        # WEEK04_MAX_POSITION_LOSS_KRW (엔진이 진입 직전 재검사)
+  daily_loss_limit_krw: 600000          # 도달 시 감독 프로세스가 재시작하지 않음
+  max_gross_notional_krw: 100000000
+  max_contracts: {stock: 30, index: 1}
+  max_order_quantity: {stock: 30, index: 1}
+  max_hedge_error: 0.05                 # 두 레그 순노출 제한(정수 계약 헤지 오차)
+  max_unhedged_seconds: 10              # 한쪽만 체결된 상태의 허용 시간(실행기 settlement timeout)
+  max_quote_age_seconds: 5.0
+  max_quote_skew_seconds: 2.0
+  slippage_ticks: 1.0                   # 진입 비용 게이트의 체결당 슬리피지 가정
+  cost_buffer: 1.5                      # 기대 총이익 > 왕복비용 x 1.5 일 때만 진입
+  max_order_retries: 0                  # 시간초과 시 재전송하지 않고 주문내역부터 조회
+  max_holding_seconds: 1800
+  entry_z: 2.0
+  exit_z: 0.5
+  stop_z: 3.5
+
+llm:
+  factor_research_model: claude-sonnet-5-5
+  intraday_reviewer: shadow             # off | shadow | gate. 검증 전에는 shadow 기록만
+
+demo:                        # 사용자 승인 기록. 승인 없이는 DEMO 모드를 시작하지 않는다
+  orders_approved: false
+  approved_by: null
+  approved_at: null
+  approved_scope: null
