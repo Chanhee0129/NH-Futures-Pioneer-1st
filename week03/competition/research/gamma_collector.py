@@ -4,8 +4,10 @@
     python -m week03.competition.research.gamma_collector status [--out DIR]
     python -m week03.competition.research.gamma_collector analyze [--out DIR] [--history H --discovery D]
 
-Why: clob.polymarket.com (price history) and data-api.polymarket.com answer HTTP 451 from this
-network, so the lead-lag test of research/polymarket.py has no data and H3 stays EVENT_UNVERIFIED.
+Why: clob.polymarket.com (price history) and data-api.polymarket.com answer HTTP 451 (error code
+1026) from this network although Cloudflare locates it in KR, where the official docs say the API is
+not restricted (see research_v2/results/20261112/polymarket_access_diagnosis.md). The lead-lag test
+of research/polymarket.py therefore has no data and H3 stays EVENT_UNVERIFIED.
 gamma-api.polymarket.com is served normally and returns current prices, best bid/ask and last
 trade. Polling it once a minute and keeping every answer builds our own history from today on.
 Nothing is bypassed: only the openly served Gamma host is used (same host allowlist as polymarket.py).
