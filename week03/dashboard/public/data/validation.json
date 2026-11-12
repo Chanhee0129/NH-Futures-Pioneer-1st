@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-11-12T11:10:20Z",
+  "source_commit": "4778704f0f357b433c5b9263c721ac144b444588",
+  "checks": [
+    {
+      "id": "round_trips",
+      "label": "Round trips",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "gross",
+      "label": "Gross P&L (USD)",
+      "expected": -39.0,
+      "actual": -39.0,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "fees",
+      "label": "Fees (USD)",
+      "expected": 36.0,
+      "actual": 36.0,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "net",
+      "label": "Net P&L (USD)",
+      "expected": -75.0,
+      "actual": -75.0,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "net_2026-11-03",
+      "label": "Net P&L 2026-11-03 (USD)",
+      "expected": -25.0,
+      "actual": -25.0,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "net_2026-11-04",
+      "label": "Net P&L 2026-11-04 (USD)",
+      "expected": -50.0,
+      "actual": -50.0,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "csv_match",
+      "label": "trades.csv == trade_completed (9/9)",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "fees_verified",
+      "label": "fees_verified true (9/9)",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "net_identity",
+      "label": "net == gross − fees (9/9)",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "cfg_threshold_pp",
+      "label": "Run config threshold_pp (3/3 manifests)",
+      "expected": "1.0",
+      "actual": "1.0",
+      "pass": true,
+      "source": "week03/results/*/manifest.json",
+      "note": null
+    },
+    {
+      "id": "cfg_take_ticks",
+      "label": "Run config take_ticks (3/3 manifests)",
+      "expected": "20",
+      "actual": "20",
+      "pass": true,
+      "source": "week03/results/*/manifest.json",
+      "note": null
+    },
+    {
+      "id": "cfg_stop_ticks",
+      "label": "Run config stop_ticks (3/3 manifests)",
+      "expected": "20",
+      "actual": "20",
+      "pass": true,
+      "source": "week03/results/*/manifest.json",
+      "note": null
+    },
+    {
+      "id": "cfg_hold_min",
+      "label": "Run config hold_min (3/3 manifests)",
+      "expected": "60",
+      "actual": "60",
+      "pass": true,
+      "source": "week03/results/*/manifest.json",
+      "note": null
+    },
+    {
+      "id": "cfg_symbol",
+      "label": "Run config symbol (3/3 manifests)",
+      "expected": "\"MCLZ26\"",
+      "actual": "\"MCLZ26\"",
+      "pass": true,
+      "source": "week03/results/*/manifest.json",
+      "note": null
+    },
+    {
+      "id": "signal_rule",
+      "label": "|Δp| ≥ threshold at signal (9/9)",
+      "expected": 9,
+      "actual": 9,
+      "pass": true,
+      "source": "week03/results/*/events.jsonl (trade_completed) + trades.csv",
+      "note": null
+    },
+    {
+      "id": "flat_end",
+      "label": "Final position flat, no pending (3/3 sessions)",
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "source": "week03/results/*/summary.json",
+      "note": null
+    },
+    {
+      "id": "llm_candidates",
+      "label": "Live LLM candidate records",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "week03/results/*/llm_cases/*.json",
+      "note": null
+    },
+    {
+      "id": "llm_attempts",
+      "label": "Live inference attempts (llm_summary == cases)",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "source": "llm_summary.json",
+      "note": null
+    },
+    {
+      "id": "llm_valid",
+      "label": "Valid live judgments (status OK)",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "source": "llm_cases",
+      "note": null
+    },
+    {
+      "id": "llm_input_hash",
+      "label": "input_sha256 recomputed (5/5)",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "llm_cases",
+      "note": null
+    },
+    {
+      "id": "llm_raw",
+      "label": "raw_text == stored decision (4/4)",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "source": "llm_cases",
+      "note": null
+    },
+    {
+      "id": "llm_think",
+      "label": "Reasoning trace stored (think=false ⇒ 0)",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "llm_cases.runtime.think",
+      "note": null
+    },
+    {
+      "id": "llm_news",
+      "label": "News items in LLM input",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "llm_cases.payload",
+      "note": null
+    },
+    {
+      "id": "llm_synthetic",
+      "label": "synthetic_test flags in live inputs",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "llm_cases.payload",
+      "note": null
+    },
+    {
+      "id": "links",
+      "label": "Trade ↔ judgment links recorded (11/04, 5/5)",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "trade_links.json",
+      "note": null
+    },
+    {
+      "id": "route",
+      "label": "entry_route == S1_RULE (5/5 linked)",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "trade_links.json",
+      "note": null
+    },
+    {
+      "id": "no_llm_control",
+      "label": "llm_allowed_order true count",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "trade_links.json",
+      "note": null
+    },
+    {
+      "id": "timing",
+      "label": "decision_timing recomputed == recorded (5/5)",
+      "expected": 5,
+      "actual": 5,
+      "pass": true,
+      "source": "llm_cases + trade_links.json",
+      "note": null
+    },
+    {
+      "id": "nov3_llm",
+      "label": "11/03 per-trade LLM records",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "single_run manifest (no llm_policy)",
+      "note": null
+    },
+    {
+      "id": "frozen_valid",
+      "label": "Frozen screening valid outputs (v2)",
+      "expected": 6,
+      "actual": 6,
+      "pass": true,
+      "source": "week03/results/peco_semantic_20261103/screening_summary.json@236c5ac",
+      "note": null
+    },
+    {
+      "id": "frozen_mapping",
+      "label": "Frozen screening ↔ S1 candidates mapped (observed_collect)",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "source": "week03/results/peco_semantic_20261103/screening_summary.json@236c5ac",
+      "note": "collect sample only; performance NOT_ESTIMABLE"
+    }
+  ]
+}
