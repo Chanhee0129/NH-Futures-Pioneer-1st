@@ -15,7 +15,7 @@ from week04.overseas.readiness import readiness
 from week04.overseas.provider import OverseasDecisionProvider
 from week04.overseas.strategy_rehearsal import candidate_fixture
 from week04.overseas.qualification import require_qualification
-from week04.llm_decision.decision_schema import EvidenceSnapshot
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot
 from opportunity.engine import OpportunityEngine
 
 AT=datetime(2026,11,10,16,tzinfo=KST)

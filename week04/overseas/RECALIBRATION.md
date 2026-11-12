@@ -1,6 +1,6 @@
 # M2K/MYM 재보정 재현
 
-이 도구는 과거 가격 기반 연구이며 주문 승인 파일을 생성하지 않는다. 결과와 한계는 [재보정 보고서](../M2K_MYM_RECALIBRATION_20261110.md), 실제 전략 실행은 [기존 전략 운영 안내](STRATEGY_E2E.md)를 따른다. 현재 결정은 `KEEP_EXISTING_UNQUALIFIED`다.
+이 도구는 과거 가격 기반 연구이며 주문 승인 파일을 생성하지 않는다. 결과와 한계는 [재보정 보고서](../reports/M2K_MYM_RECALIBRATION_20261110.md), 실제 전략 실행은 [기존 전략 운영 안내](STRATEGY_E2E.md)를 따른다. 현재 결정은 `KEEP_EXISTING_UNQUALIFIED`다.
 
 저장소 루트, PowerShell, Python 3.12:
 
@@ -52,7 +52,7 @@ python -m venv week04/.venv
   --out week04/reports/recalibration_new
 
 & week04/.venv/Scripts/python.exe -X utf8 -m pytest -q `
-  week04/tests 'week04/Opportunity Engine/tests' --tb=short
+  week04/tests 'week04/trading/Opportunity Engine/tests' --tb=short
 ```
 
 NH 인증은 기존 `~/NHFutures/config/config.yaml`의 `paper.overseas`만 읽는다. Claude는 승인된 파일의 `ANTHROPIC_API_KEY`, `WEEK04_LLM_PROVIDER=anthropic`을 사용한다. `--llm-model claude-sonnet-5-5`는 메모리에서 모델만 지정하고 파일·키를 변경하지 않는다. 옵션을 생략하면 기존 설정을 사용한다. 유효 후보가 없으면 모델 호출도 없다. 키 값, 인증 헤더, 계좌번호를 보고서에 넣지 않는다.

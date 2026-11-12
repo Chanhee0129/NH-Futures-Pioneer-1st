@@ -9,7 +9,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from week04 import collect_five_day_bars as subject
+from week04.validation import collect_five_day_bars as subject
 from opportunity.diagnostics import DiagnosticFailure
 from opportunity.models import KST
 from opportunity.synthetic import demo_config

@@ -24,9 +24,9 @@ from llm_bridge.logging import AuditLogger
 from llm_bridge.fixtures import FixtureProvider
 from llm_bridge.reversion_validator import MarketGroundedValidator
 from llm_bridge.decision_adapter import FinalDecisionAdapter
-from week04.llm_decision.assets import candidate_identity
-from week04.llm_decision.decision_schema import EvidenceSnapshot
-from week04.llm_decision.evidence_builder import EvidenceBuilder
+from week04.trading.llm_decision.assets import candidate_identity
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot
+from week04.trading.llm_decision.evidence_builder import EvidenceBuilder
 
 AT=datetime(2026,11,10,17,tzinfo=KST)
 

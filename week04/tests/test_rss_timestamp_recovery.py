@@ -9,7 +9,7 @@ import json
 import pytest
 
 from week04.tests import test_live_evidence as fixtures
-from week04.llm_decision.sources import snapshot_after_polls
+from week04.trading.llm_decision.sources import snapshot_after_polls
 
 
 KST = timezone(timedelta(hours=9))

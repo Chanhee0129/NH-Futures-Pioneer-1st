@@ -17,7 +17,7 @@ from opportunity.io import RunRecorder
 from opportunity.pipeline_commands import PipelineSession
 from opportunity.execution_rehearsal import RehearsalBroker
 from opportunity.decision_providers import DecisionProviderError
-from week04.llm_decision.decision_logger import DecisionLogger
+from week04.trading.llm_decision.decision_logger import DecisionLogger
 
 
 class UnavailableProvider:

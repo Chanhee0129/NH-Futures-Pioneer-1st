@@ -52,6 +52,15 @@ Desktop.ini
 # Keep reviewed results, logs, and screenshots available for submissions.
 # Do not ignore results/, screenshots/, or all JSON/YAML/log files.
 
+# Local document-transfer helpers and old Week04 mock rehearsal artifacts
+/.codex-article-transfer/
+/week04/data/week04_decision/
+
+# Week04 rebuildable audit indexes and process locks (keep JSON/JSONL evidence)
+/week04/trading/Opportunity Engine/results/**/*.sqlite
+/week04/trading/Opportunity Engine/results/**/*.sqlite-*
+/week04/trading/Opportunity Engine/results/**/*.lock
+
 # Week 02 private runtime records
 /week02/runtime/
 

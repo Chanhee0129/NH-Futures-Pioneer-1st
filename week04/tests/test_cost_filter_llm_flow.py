@@ -1,7 +1,7 @@
 """음수 추정 순손익 후보의 모델 검토·승인 연결을 합성 자료로 검사한다."""
 from dataclasses import replace
 
-from week04.llm_decision.opportunity_adapter import import_opportunity
+from week04.trading.llm_decision.opportunity_adapter import import_opportunity
 
 import_opportunity()
 

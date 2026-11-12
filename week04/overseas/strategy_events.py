@@ -17,8 +17,8 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from week03.archive.src.common import stamp
 from week03.run import atomic_json
-from week04.llm_decision.decision_schema import EvidenceSnapshot, MaterialEvent
-from week04.llm_decision.sources import publish_snapshot
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot, MaterialEvent
+from week04.trading.llm_decision.sources import publish_snapshot
 from .event_policy import official_download
 from .evidence import USMacroCollector
 
@@ -226,7 +226,7 @@ class StrategyEvents:
 
 if __name__=='__main__':
     import argparse
-    from week04.llm_decision.decision_logger import DecisionLogger
+    from week04.trading.llm_decision.decision_logger import DecisionLogger
     p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args()
     out=Path(a.out);out.mkdir(parents=True,exist_ok=False);log=DecisionLogger(out/'store')
     collector=StrategyEvents(log,out/'evidence.latest.json');collector.poll_once()

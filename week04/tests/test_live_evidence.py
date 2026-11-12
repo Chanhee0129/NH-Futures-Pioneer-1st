@@ -12,8 +12,8 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 
-from week04.llm_decision.decision_logger import DecisionLogger
-from week04.llm_decision.live_evidence import DEFAULT_SOURCES, LiveEvidenceCollector, SourceSpec
+from week04.trading.llm_decision.decision_logger import DecisionLogger
+from week04.trading.llm_decision.live_evidence import DEFAULT_SOURCES, LiveEvidenceCollector, SourceSpec
 
 
 NOW = datetime(2026, 11, 9, 1, 0, tzinfo=timezone.utc)

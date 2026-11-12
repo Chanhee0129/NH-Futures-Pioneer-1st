@@ -63,7 +63,7 @@ class ReadClient(NHBrokerDemo):
                 raise
             raise OverseasError("overseas_transport_failed") from None
         finally:
-            from week04.riskcollector.store import redact
+            from week04.trading.riskcollector.store import redact
             record = redact(record, self._secrets)
             self.last_diagnostic = record
             if self.audit:

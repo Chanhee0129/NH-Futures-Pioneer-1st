@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from week04 import analyze_trading_windows as analysis
+from week04.validation import analyze_trading_windows as analysis
 from opportunity.calibration import build_daily_calibration
 from opportunity.models import KST, MarketLeg, PairSnapshot
 from opportunity.synthetic import demo_config
@@ -245,7 +245,7 @@ def test_watch_waits_for_download_and_stops_without_touching_sources(dataset, tm
 
 def test_latest_run_is_selected_by_timestamp_before_mode(dataset, tmp_path):
     cfg, *_ = dataset
-    result_root = tmp_path / "Opportunity Engine" / "results"
+    result_root = tmp_path / "trading" / "Opportunity Engine" / "results"
     old_paper = result_root / "approved_pipeline_paper_20261111_090000_000000_old"
     new_demo = result_root / "approved_pipeline_demo_20261111_093000_000000_new"
     for directory in (old_paper, new_demo):

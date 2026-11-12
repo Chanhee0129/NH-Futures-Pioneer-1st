@@ -47,7 +47,7 @@ class OverseasDecisionProvider(ConfiguredDecisionProvider):
             if model_override!='claude-sonnet-5-5' or self.transport.name!='anthropic':
                 self.close();raise ValueError('OVERSEAS_MODEL_OVERRIDE_NOT_ALLOWED')
             # Explicit session setting; do not rewrite/copy the user's key file.
-            from week04.llm_decision.providers import ConfiguredProvider
+            from week04.trading.llm_decision.providers import ConfiguredProvider
             self.settings={**self.settings,'ANTHROPIC_MODEL':model_override}
             self.transport=ConfiguredProvider(self.log,config=self.settings)
         scope=US_SCOPE

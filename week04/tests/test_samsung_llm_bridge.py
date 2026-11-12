@@ -6,17 +6,17 @@ from datetime import timedelta
 import pytest
 
 from week04.tests.test_opportunity_integration import native, external, policy
-from week04.llm_decision.assets import candidate_identity
-from week04.llm_decision.evidence_builder import EvidenceBuilder
-from week04.llm_decision.sources import poll_rss, snapshot_after_polls
-from week04.llm_decision import environment
+from week04.trading.llm_decision.assets import candidate_identity
+from week04.trading.llm_decision.evidence_builder import EvidenceBuilder
+from week04.trading.llm_decision.sources import poll_rss, snapshot_after_polls
+from week04.trading.llm_decision import environment
 from llm_bridge.fixtures import FixtureProvider
 from llm_bridge.logging import AuditLogger
 from llm_bridge.reversion_validator import MarketGroundedValidator
 from llm_bridge.decision_adapter import FinalDecisionAdapter
 from llm_bridge.market_context import MarketCardBuilder
 from llm_bridge.risk import cash_spread_guard
-from week04.riskcollector.codex_provider import clean_environment
+from week04.trading.riskcollector.codex_provider import clean_environment
 
 
 def samsung(native):

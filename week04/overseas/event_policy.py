@@ -11,7 +11,7 @@ import json
 from urllib.parse import urlsplit
 from urllib import request
 import ssl
-from week04.llm_decision.evidence_builder import download
+from week04.trading.llm_decision.evidence_builder import download
 from week03.run import atomic_json
 from .evidence import USMacroCollector, SOURCES
 
@@ -19,7 +19,7 @@ from .evidence import USMacroCollector, SOURCES
 def official_download(url):
     """Validate TLS with the maintained Mozilla CA bundle, never CERT_NONE."""
     import certifi
-    from week04.riskcollector.llm import NoRedirect
+    from week04.trading.riskcollector.llm import NoRedirect
     p=urlsplit(url)
     if p.scheme!='https' or p.username or p.password:raise ValueError('OFFICIAL_HTTPS_REQUIRED')
     context=ssl.create_default_context(cafile=certifi.where())

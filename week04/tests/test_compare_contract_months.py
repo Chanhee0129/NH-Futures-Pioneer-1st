@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pytest
 
-from week04 import compare_contract_months as module
+from week04.validation import compare_contract_months as module
 from opportunity.diagnostics import DiagnosticFailure
 from opportunity.models import EngineConfig, KST
 

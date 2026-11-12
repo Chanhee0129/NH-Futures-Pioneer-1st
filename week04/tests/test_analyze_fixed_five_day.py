@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 import pytest
 
-from week04 import analyze_fixed_five_day as analysis
-from week04 import analyze_trading_windows as windows
+from week04.validation import analyze_fixed_five_day as analysis
+from week04.validation import analyze_trading_windows as windows
 from opportunity.models import KST
 from opportunity.synthetic import demo_config
 

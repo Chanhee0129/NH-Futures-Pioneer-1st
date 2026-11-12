@@ -1,6 +1,6 @@
 # M2K/MYM 전략 E2E 운영
 
-`strategy_run`은 기존 `OpportunityEngine → DecisionCoordinator → OverseasDecisionProvider → PairExecution`을 연결한다. 기본은 Paper다. 스모크의 고정 방향 주문을 전략 후보로 바꾸거나 합성 후보를 NH에 전송하지 않는다. 실제 검증 결과는 [11월 10일 보고서](../OVERSEAS_STRATEGY_E2E_20261110.md)에 기록한다.
+`strategy_run`은 기존 `OpportunityEngine → DecisionCoordinator → OverseasDecisionProvider → PairExecution`을 연결한다. 기본은 Paper다. 스모크의 고정 방향 주문을 전략 후보로 바꾸거나 합성 후보를 NH에 전송하지 않는다. 실제 검증 결과는 [11월 10일 보고서](../reports/OVERSEAS_STRATEGY_E2E_20261110.md)에 기록한다.
 
 ## 구현 경계
 
@@ -89,7 +89,7 @@ $env:NH_ENV = 'DEMO'
 
 # 오프라인 Mock 리허설 및 전체 회귀
 & $py -X utf8 -m week04.overseas.strategy_rehearsal --out week04/data/overseas_validation/rehearsal_new
-& $py -X utf8 -m pytest -q week04/tests 'week04/Opportunity Engine/tests' --tb=short
+& $py -X utf8 -m pytest -q week04/tests 'week04/trading/Opportunity Engine/tests' --tb=short
 ```
 
 `ANTHROPIC_API_KEY`, `WEEK04_LLM_PROVIDER=anthropic`, `ANTHROPIC_MODEL=claude-sonnet-5-5` 설정을 승인된 `.env`에서 읽는다. NH 인증은 기존 `~/NHFutures/config/config.yaml`의 `paper.overseas`만 사용하며 서버와 주문 URL은 DEMO로 고정한다. REAL 환경 및 endpoint 교체는 차단된다. `--demo-strategy-orders` 없는 실행은 NH 주문 포트를 생성하지 않는다.

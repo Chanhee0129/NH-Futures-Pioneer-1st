@@ -31,7 +31,7 @@ from .stream import DemoStream
 from .readiness import readiness
 from opportunity.engine import OpportunityEngine
 from opportunity.decision_runtime import DecisionCoordinator
-from week04.llm_decision.decision_logger import DecisionLogger
+from week04.trading.llm_decision.decision_logger import DecisionLogger
 
 
 class Recorder:

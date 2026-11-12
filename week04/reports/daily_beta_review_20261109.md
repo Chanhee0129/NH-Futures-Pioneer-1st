@@ -38,6 +38,6 @@ R²는 스프레드가 당일 안에 되돌아올 확률이나 전략 승률이 
 
 ## 재현 자료
 
-원본: `week04/Opportunity Engine/results/domestic_demo_daily_history_check_20261109_120704_020937_37e6d3/daily_history_report.json`
+원본: `week04/trading/Opportunity Engine/results/domestic_demo_daily_history_check_20261109_120704_020937_37e6d3/daily_history_report.json`
 
 같은 폴더에 `daily_beta_exploratory.json`(원본 해시·계산 방식·예비 추정값), `daily_returns_exploratory.csv`(36개 수익률)를 추가했다. 기존 보고서는 변경하지 않았다. 분석 중 추가 시장 API 조회·주문은 0회다. 회귀의 공분산 공식과 잔차 제곱합 공식의 R² 일치, 독립 재계산 결과 일치를 확인했다. 운용 베타·평균회귀·수익성 검증 완료를 뜻하지 않는다.

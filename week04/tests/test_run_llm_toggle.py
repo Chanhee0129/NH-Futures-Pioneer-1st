@@ -14,7 +14,7 @@ from week04 import run
 
 
 def forbid_llm_import(name, *args, **kwargs):
-    if name.startswith(("week04.llm_decision", "llm_bridge", "week04.riskcollector")):
+    if name.startswith(("week04.trading.llm_decision", "llm_bridge", "week04.trading.riskcollector")):
         raise AssertionError("규칙 실행에서 LLM 모듈을 불러오면 안 됩니다.")
     return _IMPORT(name, *args, **kwargs)
 

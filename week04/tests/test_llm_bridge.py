@@ -7,9 +7,9 @@ from unittest.mock import Mock
 import pytest
 
 from week04.tests.test_opportunity_integration import native, external, reviewer, review
-from week04.llm_decision.mock_candidate import MockProvider
-from week04.llm_decision.decision_logger import instant
-from week04.llm_decision.decision_schema import EvidenceSnapshot
+from week04.trading.llm_decision.mock_candidate import MockProvider
+from week04.trading.llm_decision.decision_logger import instant
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot
 from llm_bridge import MarketContextBuilder, EventEvidenceBuilder, DecisionAdapter, AsyncBridge
 from opportunity.streaming import StreamOpportunity, MinuteBar
 
@@ -198,7 +198,7 @@ def test_internal_evidence_has_original_id_and_timestamps(native):
 
 def test_structured_schema_binds_all_references_without_mutating_shared_schema():
     from llm_bridge.output_schema import bind_evidence_ids
-    from week04.llm_decision.decision_schema import ThesisAnalysis, TradeDecision, strict_json_schema
+    from week04.trading.llm_decision.decision_schema import ThesisAnalysis, TradeDecision, strict_json_schema
     for model in (ThesisAnalysis, TradeDecision):
         before = model.model_json_schema()
         schema = strict_json_schema(bind_evidence_ids(model, ['ev_actual']))

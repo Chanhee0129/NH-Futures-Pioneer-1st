@@ -18,9 +18,9 @@ from week04.overseas.strategy_rehearsal import candidate_fixture,run as rehearsa
 from week04.overseas.demo_execution import PairExecution,DurableExecution,DemoOrderPort
 from week04.overseas.stream import DemoStream
 from week03.archive.src.common import digest,stamp
-from week04.llm_decision.decision_schema import EvidenceSnapshot,MaterialEvent
-from week04.llm_decision.decision_logger import DecisionLogger
-from week04.llm_decision.evidence_builder import EvidenceBuilder
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot,MaterialEvent
+from week04.trading.llm_decision.decision_logger import DecisionLogger
+from week04.trading.llm_decision.evidence_builder import EvidenceBuilder
 from llm_bridge.fixtures import FixtureProvider
 from llm_bridge.logging import AuditLogger
 from llm_bridge.reversion_validator import MarketGroundedValidator

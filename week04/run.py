@@ -24,9 +24,11 @@ def arguments(argv=None):
                        help="비용 대비 이익 조건을 해제. 비용 기록·다른 매매 규칙은 유지")
     parser.set_defaults(cost_filter_enabled=None)
     parser.add_argument("--duration", type=float, default=23400, help="실행 시간(초), 기본 23400(6시간 30분)")
-    parser.add_argument("--config", default=str(BASE/"Opportunity Engine"/"config.local.json"))
+    parser.add_argument("--config", default=str(BASE/"trading"/"Opportunity Engine"/"config.local.json"))
     parser.add_argument("--env-file", default=str(BASE/".env"))
     parser.add_argument("--use-app-token", action="store_true", help="앱에 저장된 국내 모의 토큰을 시세·계좌 조회·주문에 공유")
+    parser.add_argument("--resume-position", action="store_true", help="저장된 모의 포지션의 청산 관리만 재개. 신규 진입·LLM 호출 없음")
+    parser.add_argument("--resume-source", help="선택: 복구할 원본 approved_pipeline_demo 결과 폴더")
     parser.add_argument("--llm-evidence", help="선택: 자동 수집 대신 외부 수집기의 증거 JSON 사용")
     parser.add_argument("--llm-risk-config", help="선택: 기존 퀀트 조건 대신 명시한 추가 위험 정책 사용")
     parser.add_argument("--output")
@@ -55,14 +57,20 @@ def pipeline_arguments(args):
 def main(argv=None):
     args = arguments(argv)
     sys.path.insert(0, str(BASE.parent))
-    sys.path.insert(0, str(BASE/"Opportunity Engine"))
+    sys.path.insert(0, str(BASE/"trading"/"Opportunity Engine"))
+    if args.resume_position:
+        from opportunity.resume_commands import run_resume
+        return run_resume(args, BASE/"trading"/"Opportunity Engine")
+    if args.resume_source:
+        print("--resume-source는 --resume-position과 함께 사용합니다.", file=sys.stderr)
+        return 2
     if not args.llm_enabled and (args.llm_evidence or args.llm_risk_config):
         print("--no-llm에서는 --llm-evidence와 --llm-risk-config를 함께 사용하지 않습니다.", file=sys.stderr)
         return 2
     try:
         exists = Path(args.config).is_file()
         if args.llm_enabled:
-            from week04.llm_decision.environment import llm_settings, provider_name
+            from week04.trading.llm_decision.environment import llm_settings, provider_name
             settings = llm_settings(args.env_file)
             if provider_name(settings) != "anthropic":
                 raise ValueError("week04/.env의 WEEK04_LLM_PROVIDER를 anthropic으로 설정하세요.")
@@ -93,12 +101,12 @@ def main(argv=None):
                    if args.llm_enabled else "실행 준비 실패: --config의 시장 설정 파일 경로를 확인하세요.")
         print(message, file=sys.stderr)
         return 2
-    spec = importlib.util.spec_from_file_location("opportunity_engine_entrypoint", BASE/"Opportunity Engine"/"run.py")
+    spec = importlib.util.spec_from_file_location("opportunity_engine_entrypoint", BASE/"trading"/"Opportunity Engine"/"run.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     previous = sys.argv
     try:
-        sys.argv = [str(BASE/"Opportunity Engine"/"run.py"), *pipeline_arguments(args)]
+        sys.argv = [str(BASE/"trading"/"Opportunity Engine"/"run.py"), *pipeline_arguments(args)]
         return module.main()
     finally:
         sys.argv = previous

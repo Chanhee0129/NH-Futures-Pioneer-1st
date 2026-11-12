@@ -54,7 +54,7 @@ $env:NH_ENV='DEMO'
   --out week04/data/overseas_validation/observe_new --duration 180
 
 & 'week04/.venv/Scripts/python.exe' -X utf8 -m pytest -q `
-  week04/tests 'week04/Opportunity Engine/tests' --tb=short
+  week04/tests 'week04/trading/Opportunity Engine/tests' --tb=short
 ```
 
 `--paper`와 `--execute`는 동시에 지정할 수 없다. 실제 시장 상황이 달라지면 예시 페어도 차단될 수 있다. 명령 재실행으로 승인 실패를 무시하거나 자동 반복 주문하지 않는다.

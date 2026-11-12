@@ -9,8 +9,8 @@ from unittest.mock import Mock
 
 import pytest
 from week04.tests.test_opportunity_integration import native, external, policy
-from week04.llm_decision.decision_logger import instant
-from week04.llm_decision.decision_schema import EvidenceSnapshot, MaterialEvent, wire
+from week04.trading.llm_decision.decision_logger import instant
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot, MaterialEvent, wire
 from llm_bridge.logging import AuditLogger
 from llm_bridge.fixtures import FixtureProvider
 from llm_bridge.reversion_validator import MarketGroundedValidator
@@ -317,7 +317,7 @@ def test_strong_story_requires_novel_directional_intraday_evidence(setup, native
 
 
 def test_evidence_order_does_not_change_decision_cache(setup, native):
-    from week04.llm_decision.evidence_builder import EvidenceBuilder
+    from week04.trading.llm_decision.evidence_builder import EvidenceBuilder
     first = external(native, text='SYNTHETIC ONLY: one company item.')
     builder = EvidenceBuilder(native[3])
     second = builder.ingest(event_id='synthetic-second', source='SYNTHETIC', document_type='NEWS',

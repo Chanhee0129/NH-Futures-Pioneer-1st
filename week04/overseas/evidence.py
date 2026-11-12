@@ -11,8 +11,8 @@ import threading
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from collections import deque
-from week04.llm_decision.evidence_builder import EvidenceBuilder, download, extract_text
-from week04.llm_decision.sources import snapshot_after_polls, publish_snapshot
+from week04.trading.llm_decision.evidence_builder import EvidenceBuilder, download, extract_text
+from week04.trading.llm_decision.sources import snapshot_after_polls, publish_snapshot
 
 ASSET = 'US_INDEX_SPREAD'
 SOURCES = (

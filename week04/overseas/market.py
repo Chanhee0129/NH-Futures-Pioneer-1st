@@ -6,7 +6,7 @@ import sys
 from zoneinfo import ZoneInfo
 import json
 
-ENGINE_PATH = Path(__file__).resolve().parents[1]/'Opportunity Engine'
+ENGINE_PATH = Path(__file__).resolve().parents[1]/'trading'/'Opportunity Engine'
 if str(ENGINE_PATH) not in sys.path:
     sys.path.insert(0,str(ENGINE_PATH))
 from opportunity.models import EngineConfig, Instrument, PairSnapshot, MarketLeg, KST

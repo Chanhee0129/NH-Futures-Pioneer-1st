@@ -2,7 +2,7 @@
 
 2026-11-10 새 브랜치 `feat/week04-overseas-demo-e2e`에서 **M2KZ26 2계약 / MYMZ26 1계약의 실제 NH DEMO 진입·청산·계좌 대사**를 확인했다. 주문 4건, 진입·청산 각 3계약, 최종 포지션·미체결 0, 수수료 포함 -11 USD다. 이는 별도로 승인된 **API smoke 시험**이며 자연 신호·Claude 기반 전략 검증은 아니다. 전략은 분봉 시각, intraday OOS, 필수 이벤트 증거 미확인으로 차단된다.
 
-새 실행 경로와 제한 사항은 [DEMO E2E 운영 안내](DEMO_E2E.md), 실측 결과는 [검증 보고서](../OVERSEAS_DEMO_E2E_20261110.md)를 따른다. 기본은 읽기 전용이며 `demo_run --execute`만 명시적인 스모크 주문 권한을 갖는다. 기존 `run demo` 차단과 국내 실행 경로는 그대로다.
+새 실행 경로와 제한 사항은 [DEMO E2E 운영 안내](DEMO_E2E.md), 실측 결과는 [검증 보고서](../reports/OVERSEAS_DEMO_E2E_20261110.md)를 따른다. 기본은 읽기 전용이며 `demo_run --execute`만 명시적인 스모크 주문 권한을 갖는다. 기존 `run demo` 차단과 국내 실행 경로는 그대로다.
 
 ## 출발 커밋의 MES/MNQ Paper 구현
 
@@ -20,7 +20,7 @@
 - 필수 소스 실패/격리 ⇒ INCOMPLETE ⇒ 모델 검토 미승인. 미래 시각을 보정하지 않는다. 기존 PIT/버전 저장소, exact citation, H1/H2/H3, 결정론적 FOLLOW_QUANT/VETO/PENDING을 재사용한다.
 - 수집은 별도 스레드(60초), 후보 시점 이전 120초 내 스냅샷 선택. LLM은 기존 DecisionCoordinator 작업자에서 실행하며 엔진 승인은 owner loop에서 한다. 모델 장애를 Mock 승인으로 바꾸지 않는다.
 
-2026-11-10 실측: 두 레그 최소 명목만 약 1.273억원으로 한도를 초과했다. BLS HTTP 403과 계좌 수수료 미확인도 남아 있다. **한도·필수 소스를 완화하지 않고 주문 0건으로 종료했다.** 상세 수치는 [실측 보고서](../OVERSEAS_READINESS_20261110.md)를 참고한다.
+2026-11-10 실측: 두 레그 최소 명목만 약 1.273억원으로 한도를 초과했다. BLS HTTP 403과 계좌 수수료 미확인도 남아 있다. **한도·필수 소스를 완화하지 않고 주문 0건으로 종료했다.** 상세 수치는 [실측 보고서](../reports/OVERSEAS_READINESS_20261110.md)를 참고한다.
 
 ## 실행
 
@@ -48,7 +48,7 @@ python -m venv week04/.venv
 & "week04/.venv/Scripts/python.exe" -m week04.overseas.rehearsal `
   --output week04/data/overseas_validation/rehearsal_new
 
-& "week04/.venv/Scripts/python.exe" -m pytest -q week04/tests "week04/Opportunity Engine/tests" --tb=short
+& "week04/.venv/Scripts/python.exe" -m pytest -q week04/tests "week04/trading/Opportunity Engine/tests" --tb=short
 ```
 
 `--llm-env` 생략 시 미설정 제공자가 진입 승인을 거절한다. 실제 계좌별 수수료를 확인한 경우만 `--fee-manifest`로 파일을 지정할 수 있다. 구조는 `scope=paper.overseas`, `currency=USD`, `account_verified=true`, 시간대 포함 `verified_at`, 비어 있지 않은 `evidence_reference`, `fees={MES: 편도USD, MNQ: 편도USD}`다. 양쪽 양수 비용, 현재 거래소 세션, 24시간 이내를 검사한다. 예시 수수료나 과거 MES 비용을 현재 MNQ 비용으로 사용하면 안 된다. 이 설정도 NH 주문 기능을 활성화하지 않는다.
@@ -62,7 +62,7 @@ python -m venv week04/.venv
 - `evidence.py`, `provider.py`: 미국 거시 자료/PIT 캐시, 기존 두 단계 모델·정책 연결. 모델 캐시 이름에 `us-index-v1`을 포함한다.
 - `run.py`: 실제 자료 관측 및 기존 Paper coordinator 연결. `rehearsal.py`: 명시적 합성 전체 경로.
 - `reporting.py`: 공개 보고의 USD 표시. 원래 엔진/LLM 내부 감사 파일의 일부 `_krw` 키는 호환상 남아 있으며 **해외 실행에서는 USD 값**이다. 공개 보고는 `_usd`로 변환한다. 국내 1억원 한도는 KRW 그대로다. 해당 내부 레거시 키는 외부 회계에 직접 사용하지 않는다.
-- 기존 파일 변경은 `week04/llm_decision/assets.py`의 명시적 MNQ/MES 동일 월물 식별 분기뿐이다. 실제 계약 유효성은 별도 NH 사전 점검이 확인한다.
+- 기존 파일 변경은 `week04/trading/llm_decision/assets.py`의 명시적 MNQ/MES 동일 월물 식별 분기뿐이다. 실제 계약 유효성은 별도 NH 사전 점검이 확인한다.
 
 각 실행은 새 폴더를 만든다. `preflight.json`, `events.jsonl`, `observations.jsonl`, `candidates.jsonl`, `evidence.latest.json`, `macro_store`, `llm_audit`, `reviewed_candidates.jsonl`, `overseas_summary.json`을 확인한다. Paper executor가 구성된 경우 `execution.jsonl`도 생성한다. 수수료 미확인으로 executor를 생성하지 못한 실행에는 주문 원장이 없으며 주문 성공으로 해석하지 않는다. 원본 시장 캡처와 로컬 감사 DB는 Git에서 제외하고 정리된 검증 요약만 커밋한다.
 

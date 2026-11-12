@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from week04.llm_decision.decision_logger import DecisionLogger, instant
-from week04.llm_decision.decision_schema import EvidenceSnapshot
-from week04.llm_decision.evidence_builder import EvidenceBuilder
-from week04.llm_decision.mock_candidate import MockProvider
-from week04.llm_decision.opportunity_adapter import (
+from week04.trading.llm_decision.decision_logger import DecisionLogger, instant
+from week04.trading.llm_decision.decision_schema import EvidenceSnapshot
+from week04.trading.llm_decision.evidence_builder import EvidenceBuilder
+from week04.trading.llm_decision.mock_candidate import MockProvider
+from week04.trading.llm_decision.opportunity_adapter import (
     import_opportunity, OpportunityReviewer, AsyncOpportunityBridge, CashSpreadRiskPolicy,
     cash_spread_guard, market_context, rank_suitability)
 
@@ -342,7 +342,7 @@ def test_shadow_rejects_synthetic_or_unverified_risk(native):
 
 
 def test_both_native_directions_end_to_end(tmp_path):
-    from week04.llm_decision.opportunity_demo import run
+    from week04.trading.llm_decision.opportunity_demo import run
     folder, summary = run(output=tmp_path/'run')
     rows = [json.loads(line) for line in (folder/'candidates.jsonl').read_text(encoding='utf-8').splitlines()]
     assert {c['direction'] for c in rows} == {'LONG_SPREAD', 'SHORT_SPREAD'}
@@ -351,7 +351,7 @@ def test_both_native_directions_end_to_end(tmp_path):
 
 
 def test_live_parser_llm_is_opt_in(monkeypatch):
-    path = Path(__file__).resolve().parents[1]/'Opportunity Engine'/'run.py'
+    path = Path(__file__).resolve().parents[1]/'trading'/'Opportunity Engine'/'run.py'
     spec = importlib.util.spec_from_file_location('native_run_integration', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -364,7 +364,7 @@ def test_live_parser_llm_is_opt_in(monkeypatch):
 
 
 def preflight_module():
-    path = Path(__file__).resolve().parents[1]/'Opportunity Engine'/'preflight.py'
+    path = Path(__file__).resolve().parents[1]/'trading'/'Opportunity Engine'/'preflight.py'
     spec = importlib.util.spec_from_file_location('native_preflight_integration', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -390,7 +390,7 @@ def test_preflight_marks_expiry_and_real_environment(native):
 
 
 def test_atomic_snapshot_preserves_pit_and_failed_validation_preserves_previous(native, tmp_path):
-    from week04.llm_decision.sources import publish_snapshot
+    from week04.trading.llm_decision.sources import publish_snapshot
     path = tmp_path/'publish'/'evidence.json'
     initial = external(native)
     publish_snapshot(initial, path)

@@ -1,0 +1,211 @@
+{
+  "naver": {
+    "symbol": "A116C000",
+    "name": "삼성전자 주식선물 2026-12",
+    "multiplier": 10.0,
+    "tick_size": 100.0,
+    "fee_per_contract": null,
+    "max_contracts": 30,
+    "contract_month": "2026-12",
+    "expiry_date": "2026-12-10",
+    "underlying_name": "삼성전자",
+    "tick_rule": "krx_stock_futures",
+    "fee_rate": 8.5e-05,
+    "fee_source": "NH_PUBLIC_HTS_2026-09-07_ACCOUNT_RATE_UNVERIFIED"
+  },
+  "index": {
+    "symbol": "A056C000",
+    "name": "미니코스피 F 202612",
+    "multiplier": 50000.0,
+    "tick_size": 0.02,
+    "fee_per_contract": null,
+    "max_contracts": 1,
+    "contract_month": "2026-12",
+    "expiry_date": "2026-12-10",
+    "underlying_name": null,
+    "tick_rule": null,
+    "fee_rate": 1.45e-05,
+    "fee_source": "NH_PUBLIC_HTS_2026-09-07_ACCOUNT_RATE_UNVERIFIED"
+  },
+  "beta_window": 60,
+  "baseline_window": 60,
+  "bar_seconds": 60,
+  "min_r_squared": 0.05,
+  "entry_z": 2.0,
+  "exit_z": 0.5,
+  "stop_z": 3.5,
+  "rearm_z": 1.0,
+  "max_gross_notional": 100000000.0,
+  "max_hedge_error": 0.05,
+  "slippage_ticks": 1.0,
+  "cost_buffer": 1.5,
+  "cost_filter_enabled": false,
+  "candidate_ttl_seconds": 30,
+  "cooldown_seconds": 60,
+  "max_holding_seconds": 3600,
+  "max_quote_age_seconds": 5.0,
+  "max_quote_skew_seconds": 2.0,
+  "max_bar_age_seconds": 90.0,
+  "entry_start": "09:00",
+  "entry_cutoff": "15:00",
+  "flatten_time": "15:30",
+  "beta_calibration": {
+    "schema_version": "daily-beta-1",
+    "source": "daily_returns",
+    "market_source": "NH_DOMESTIC_DEMO_REST",
+    "session_date": "2026-11-12",
+    "created_at": "2026-11-12T09:01:37.860827+09:00",
+    "source_as_of": "2026-11-12T09:01:35.750865+09:00",
+    "source_completed_at": "2026-11-12T09:01:37.860827+09:00",
+    "source_mode": "domestic_demo_stock_comparison",
+    "source_contract_series": "same_month_without_roll",
+    "stock_symbol": "A116C000",
+    "index_symbol": "A056C000",
+    "contract_month": "2026-12",
+    "stock_expiry_date": "2026-12-10",
+    "index_expiry_date": "2026-12-10",
+    "window": 20,
+    "returns": [
+      {
+        "before": "2026-10-14",
+        "after": "2026-10-15",
+        "stock_return": -0.10470085470085466,
+        "index_return": -0.08573309548080188
+      },
+      {
+        "before": "2026-10-15",
+        "after": "2026-10-16",
+        "stock_return": 0.031026252983293645,
+        "index_return": 0.0234605467933382
+      },
+      {
+        "before": "2026-10-16",
+        "after": "2026-10-19",
+        "stock_return": 0.0185185185185186,
+        "index_return": 0.014003313587980237
+      },
+      {
+        "before": "2026-10-19",
+        "after": "2026-10-20",
+        "stock_return": -0.02954545454545454,
+        "index_return": -0.0342450423026992
+      },
+      {
+        "before": "2026-10-20",
+        "after": "2026-10-21",
+        "stock_return": 0.049180327868852514,
+        "index_return": 0.03455548345230364
+      },
+      {
+        "before": "2026-10-21",
+        "after": "2026-10-22",
+        "stock_return": -0.0424107142857143,
+        "index_return": -0.038934563946324996
+      },
+      {
+        "before": "2026-10-22",
+        "after": "2026-10-23",
+        "stock_return": 0.00932400932400923,
+        "index_return": 0.006852987109857489
+      },
+      {
+        "before": "2026-10-23",
+        "after": "2026-10-26",
+        "stock_return": -0.011547344110854452,
+        "index_return": -0.015024887139715282
+      },
+      {
+        "before": "2026-10-26",
+        "after": "2026-10-27",
+        "stock_return": 0.0420560747663552,
+        "index_return": 0.03694824425327892
+      },
+      {
+        "before": "2026-10-27",
+        "after": "2026-10-28",
+        "stock_return": 0.094170403587444,
+        "index_return": 0.07187542499660005
+      },
+      {
+        "before": "2026-10-28",
+        "after": "2026-10-29",
+        "stock_return": -0.04508196721311475,
+        "index_return": -0.01015035209033821
+      },
+      {
+        "before": "2026-10-29",
+        "after": "2026-10-30",
+        "stock_return": -0.03648068669527893,
+        "index_return": -0.03905231899848316
+      },
+      {
+        "before": "2026-10-30",
+        "after": "2026-11-02",
+        "stock_return": 0.022271714922049046,
+        "index_return": 0.021698050287899395
+      },
+      {
+        "before": "2026-11-02",
+        "after": "2026-11-03",
+        "stock_return": -0.039215686274509776,
+        "index_return": -0.03636007572295841
+      },
+      {
+        "before": "2026-11-03",
+        "after": "2026-11-04",
+        "stock_return": -0.0045351473922902175,
+        "index_return": 0.004335455900284391
+      },
+      {
+        "before": "2026-11-04",
+        "after": "2026-11-05",
+        "stock_return": -0.0751708428246014,
+        "index_return": -0.05926525473267674
+      },
+      {
+        "before": "2026-11-05",
+        "after": "2026-11-06",
+        "stock_return": -0.06896551724137934,
+        "index_return": -0.06522154772716415
+      },
+      {
+        "before": "2026-11-06",
+        "after": "2026-11-09",
+        "stock_return": -0.002645502645502673,
+        "index_return": -0.010150077979188432
+      },
+      {
+        "before": "2026-11-09",
+        "after": "2026-11-10",
+        "stock_return": 0.05517241379310356,
+        "index_return": 0.04892034301064152
+      },
+      {
+        "before": "2026-11-10",
+        "after": "2026-11-11",
+        "stock_return": 0.03821015585721477,
+        "index_return": 0.03021423294754988
+      }
+    ],
+    "fit": {
+      "ready": true,
+      "reason": null,
+      "beta": 1.1854054685860544,
+      "r_squared": 0.9617734842480367,
+      "correlation": 0.9807005069071988,
+      "intercept": 0.0009839940147837846,
+      "samples": 20,
+      "source": "daily_returns",
+      "return_frequency": "daily",
+      "first_price_date": "2026-10-14",
+      "last_price_date": "2026-11-11",
+      "first_return_end": "2026-10-15",
+      "last_return_end": "2026-11-11"
+    },
+    "exploratory": true,
+    "calendar_continuity_verified": false,
+    "intraday_mean_reversion_verified": false,
+    "notice": "일별 수익률의 당일 고정 베타입니다. 장중 Z점수 기준·수렴·수익성은 별도 검증이 필요합니다."
+  },
+  "daily_beta_window": 20
+}

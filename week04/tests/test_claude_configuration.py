@@ -9,12 +9,12 @@ from pydantic import BaseModel, Field, ValidationError
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT/'week04'/'Opportunity Engine'))
+sys.path.insert(0, str(ROOT/'week04'/'trading'/'Opportunity Engine'))
 
 from llm_bridge.logging import AuditLogger
-from week04.llm_decision.anthropic_provider import AnthropicResult
-from week04.llm_decision.environment import llm_settings, provider_name
-from week04.llm_decision.providers import ConfiguredProvider
+from week04.trading.llm_decision.anthropic_provider import AnthropicResult
+from week04.trading.llm_decision.environment import llm_settings, provider_name
+from week04.trading.llm_decision.providers import ConfiguredProvider
 from week04 import run
 
 
@@ -50,7 +50,7 @@ def test_key_only_selects_sonnet_and_records_tokens_with_local_schema_validation
         assert provider.model_version == 'anthropic:claude-sonnet-5-5'
         value = AnthropicResult({'reason': 'ok!'}, 'claude-sonnet-5-5',
                                 {'input_tokens': 100, 'output_tokens': 30}, .2, .0005)
-        with patch('week04.llm_decision.anthropic_provider.complete_messages', return_value=value) as send:
+        with patch('week04.trading.llm_decision.anthropic_provider.complete_messages', return_value=value) as send:
             assert provider.complete('test', 'system', {'key_echo': 'test-private-key'}, Output, timeout=2) == {'reason': 'ok!'}
             assert send.call_args.kwargs['timeout'] == 2
             assert send.call_args.kwargs['payload']['key_echo'] != 'test-private-key'
@@ -58,7 +58,7 @@ def test_key_only_selects_sonnet_and_records_tokens_with_local_schema_validation
         assert summary['input_tokens'] == 100 and summary['output_tokens'] == 30
         assert summary['estimated_cost_usd'] == .0005
         invalid = AnthropicResult({'reason': 'x'}, value.model, value.usage, .2, .0005)
-        with patch('week04.llm_decision.anthropic_provider.complete_messages', return_value=invalid):
+        with patch('week04.trading.llm_decision.anthropic_provider.complete_messages', return_value=invalid):
             with pytest.raises(ValidationError):
                 provider.complete('test', 'system', {}, Output)
     finally:

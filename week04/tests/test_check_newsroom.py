@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from week04 import check_newsroom
+from week04.validation import check_newsroom
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ def isolated(monkeypatch):
 
     def no_execution_import(name, *args, **kwargs):
         if name.startswith(("opportunity.environment", "opportunity.demo_broker", "opportunity.decision_providers",
-                            "week04.llm_decision.environment", "week04.llm_decision.anthropic_provider")):
+                            "week04.trading.llm_decision.environment", "week04.trading.llm_decision.anthropic_provider")):
             raise AssertionError("뉴스 검사에서 매매·모델 설정 모듈을 사용하면 안 됩니다.")
         return original_import(name, *args, **kwargs)
 

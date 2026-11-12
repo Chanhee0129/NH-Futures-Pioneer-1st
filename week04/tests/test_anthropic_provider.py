@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 from urllib import error
 
-from week04.llm_decision import anthropic_provider as provider
+from week04.trading.llm_decision import anthropic_provider as provider
 
 
 SCHEMA = {"type": "object", "properties": {"answer": {"type": "string", "minLength": 1}},
