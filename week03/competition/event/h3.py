@@ -12,7 +12,7 @@ Conditions (every evaluation records which ones held and the first that failed):
 Several markets moving the same asset the opposite way is a conflict and gives WAIT.
 """
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from math import log
 from pathlib import Path
 
@@ -30,6 +30,21 @@ def futures_return(rows_by_end, f, minutes):
     """log(close now / close `minutes` earlier) from completed bars, or None if that bar is missing."""
     past = rows_by_end.get(f['t'] - timedelta(minutes=minutes))
     return None if past is None else log(f['close'] / past['close'])
+
+
+CONFIDENCE = {'LOW': 'HIGH', 'MEDIUM': 'MEDIUM', 'HIGH': 'LOW'}          # model uncertainty -> confidence
+
+
+def view_record(market_id, info, asset, view, change, direction):
+    """Claude's usable view in the operator's structure. Built only from a view that passed validation (DIRECT, clear
+    transmission, LONG/SHORT, uncertainty not HIGH, cited evidence ids); anything else never reaches this point."""
+    return {'market_id': market_id, 'event_summary': '%s: YES %+.1f pp in %d min (%.3f -> %.3f)' % (
+                info.get('question'), 100 * change['delta'], change['minutes'], change['p_past'], change['p_now']),
+            'affected_asset': asset, 'direction_if_yes_rises': view['direction'], 'expected_direction': direction,
+            'transmission_mechanism': view['thesis'], 'supporting_evidence': view.get('supporting_evidence'),
+            'counter_evidence': view['counter_thesis'], 'relevance': view['relevance'],
+            'confidence': CONFIDENCE.get(view['uncertainty'], 'LOW'), 'valid_until': view.get('valid_until'),
+            'analysed_question': view.get('analysed_question')}
 
 
 class H3Engine(HypothesisEngine):
@@ -76,9 +91,26 @@ class H3Engine(HypothesisEngine):
         def wait(reason, **extra):
             d.update(reason=reason, **extra)
             return d
+        # ---- 0: identity and market status (before any probability is used) ----
+        outcomes = info.get('outcomes') or []
+        if not outcomes or str(outcomes[0]).strip().lower() != 'yes':
+            return wait('B_OUTCOME_NOT_YES', outcomes=outcomes)          # prices[0] is the YES probability only for Yes/No markets
+        end = info.get('end_date')
+        try:
+            end_dt = datetime.fromisoformat(str(end).replace('Z', '+00:00')) if end else None
+        except ValueError:
+            end_dt = None
+        if end_dt is None or end_dt.tzinfo is None:
+            return wait('B_MARKET_END_UNKNOWN', end_date=end)
+        if end_dt <= now:
+            return wait('B_MARKET_EXPIRED', end_date=end)
         latest = self.reader.latest(market_id, now)
         if latest is None:
             return wait('NO_OBSERVATION')
+        if latest.get('market_id') not in (None, market_id):
+            return wait('B_MARKET_ID_MISMATCH', observed_id=latest.get('market_id'))
+        if latest.get('closed') or latest.get('active') is False:
+            return wait('B_MARKET_CLOSED_OR_INACTIVE')
         d['observation'] = {k: latest.get(k) for k in ('p', 'best_bid', 'best_ask', 'spread', 'liquidity', 'volume_24h', 'updated_at')}
         d['observation']['received_at'] = latest['t'].isoformat()
         # ---- A: a real probability change ----
@@ -109,6 +141,11 @@ class H3Engine(HypothesisEngine):
         moved = self.reader.last_move(market_id, now)
         if moved is None or (now - moved).total_seconds() > h['fresh_move_seconds']:
             return wait('A_MOVE_NOT_FRESH', last_move=None if moved is None else moved.isoformat())
+        # The threshold must be crossed now, not earlier: if the same window already showed the move one freshness period
+        # ago, this is an old event (a small new tick would otherwise re-arm it, e.g. after a restart at 15:00).
+        earlier = self.reader.change(market_id, chosen['t_now'] - timedelta(seconds=h['fresh_move_seconds']), chosen['minutes'])
+        if earlier is not None and abs(earlier['delta']) >= d['threshold'] and earlier['delta'] * chosen['delta'] > 0:
+            return wait('A_EVENT_ALREADY_SEEN', earlier_delta_pp=round(100 * earlier['delta'], 2), earlier_at=earlier['t_now'].isoformat())
         d['conditions']['A'] = True
         # ---- B: data quality ----
         age = (now - latest['t']).total_seconds()
@@ -126,12 +163,13 @@ class H3Engine(HypothesisEngine):
         d['conditions']['B'] = True
         d['observation_age_seconds'] = round(age, 1)
         # ---- C, D: Claude's transmission view ----
-        view, reason = self.analyst.view(market_id, self.root, now)
+        view, reason = self.analyst.view(market_id, self.root, now, question=info.get('question'))
         if view is None:
             return wait('CD_' + reason)
         d['conditions']['C'] = d['conditions']['D'] = True
         direction = view['direction'] if chosen['delta'] > 0 else FLIP[view['direction']]
         d['llm'] = {k: view.get(k) for k in ('direction', 'relevance', 'thesis', 'counter_thesis', 'uncertainty', 'validity_window_minutes')}
+        d['claude_view'] = view_record(market_id, info, self.root, view, chosen, direction)
         d['direction'] = direction
         # ---- E: futures confirmation ----
         ret = futures_return(rows_by_end, f, chosen['minutes'])

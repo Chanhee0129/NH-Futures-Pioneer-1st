@@ -1,0 +1,192 @@
+{
+  "run_id": "S2_real_h3_event_20261112_2308",
+  "mode": "REAL_DATA_FAKE_BROKER",
+  "started": {
+    "kst": "2026-11-12T22:45:00+09:00",
+    "utc": "2026-11-12T13:45:00+00:00"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-12T13:45:00+00:00",
+      "kst": "2026-11-12T22:45:00+09:00"
+    },
+    "tot_acc_aset_wth_amt": "100000",
+    "fee": "0"
+  },
+  "live_params": {
+    "MGC:H1": {
+      "h": {
+        "rsi_max": 68,
+        "vol_min": 0.5,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 2.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -7.575
+    },
+    "MGC:H2": {
+      "h": {
+        "brk_vol": 0.8,
+        "continuation_bars": 2,
+        "retest_atr": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -13.651
+    },
+    "MCL:H1": {
+      "h": {
+        "rsi_max": 75,
+        "vol_min": 0.7,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -8.778
+    },
+    "MCL:H2": {
+      "h": {
+        "brk_vol": 0.6,
+        "continuation_bars": 3,
+        "retest_atr": 0.6
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 2.5
+      },
+      "in_sample_score": -11.963
+    }
+  },
+  "config_hash": "07ee85d5b427a0b7d94a42638b60580833a1c0f37808f26d1408fd54cf0a23b3",
+  "account_after": {
+    "scope": "NH_DEMO",
+    "positions": {},
+    "pending": 0,
+    "flat": true,
+    "at": {
+      "utc": "2026-11-12T14:59:00+00:00",
+      "kst": "2026-11-12T23:59:00+09:00"
+    },
+    "valuation": {
+      "tot_acc_aset_wth_amt": "100000",
+      "fee": "0"
+    }
+  },
+  "status": "COMPLETED",
+  "signal_counts": {
+    "H1": {
+      "LONG": 0,
+      "SHORT": 2
+    },
+    "H3": {
+      "LONG": 1,
+      "SHORT": 0
+    }
+  },
+  "h3_wait_reasons": {
+    "A_NO_PROBABILITY_MOVE": 994,
+    "NO_OBSERVATION": 170,
+    "E_FUTURES_NOT_CONFIRMING": 4,
+    "A_NO_PAST_OBSERVATION": 5,
+    "A_EVENT_ALREADY_SEEN": 5,
+    "DUPLICATE_EVENT_SIGNAL": 5
+  },
+  "h1_h3_conflicts": 0,
+  "blocked": {
+    "COOLDOWN": 1
+  },
+  "ownership_overlap_events": 0,
+  "gamma_polls_read": 629,
+  "llm_usage": {
+    "calls": 0,
+    "source": "stored views (no model calls)"
+  },
+  "h3_edge_status": "UNVERIFIED",
+  "bar_errors": 0,
+  "state": "READY",
+  "finished": {
+    "utc": "2026-11-13T01:23:58+00:00",
+    "kst": "2026-11-13T10:23:58+09:00"
+  },
+  "nh_order_requests": 4,
+  "nh_order_acks": 4,
+  "simulated_orders": 0,
+  "trades": [
+    {
+      "trade_id": "S2_real_h3_event_20261112_2308-T1",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 3901.9,
+      "exit_price": 3893.3,
+      "exit_reason": "TARGET",
+      "gross_usd": 86.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 82.0,
+      "opened_at": "2026-11-12T13:48:06+00:00",
+      "closed_at": "2026-11-12T13:52:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "S2_real_h3_event_20261112_2308-T2",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "LONG",
+      "hypothesis": "H3",
+      "quantity": 1,
+      "entry_price": 3895.6,
+      "exit_price": 3888.7,
+      "exit_reason": "STOP",
+      "gross_usd": -69.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -73.0,
+      "opened_at": "2026-11-12T14:08:06+00:00",
+      "closed_at": "2026-11-12T14:10:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 2,
+  "realized_net_usd": 9.0,
+  "open_trade": false,
+  "by_hypothesis": {
+    "STRATEGY:H1": {
+      "trades": 1,
+      "wins": 1,
+      "net_usd": 82.0
+    },
+    "STRATEGY:H3": {
+      "trades": 1,
+      "wins": 0,
+      "net_usd": -73.0
+    }
+  },
+  "observation_to_order": [
+    {
+      "trade_id": "S2_real_h3_event_20261112_2308-T2",
+      "market_id": "3215009",
+      "observed_at": "2026-11-12T14:08:02.702097+00:00",
+      "order_sent_at": "2026-11-12T14:08:06+00:00",
+      "seconds": 3.3
+    }
+  ],
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-12T14:59:00+00:00",
+      "kst": "2026-11-12T23:59:00+09:00"
+    },
+    "tot_acc_aset_wth_amt": "100000",
+    "fee": "0"
+  }
+}

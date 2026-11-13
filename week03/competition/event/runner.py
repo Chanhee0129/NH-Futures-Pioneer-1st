@@ -76,6 +76,17 @@ def unfinished_runs_everywhere():
     return out
 
 
+def h1_overrides(live_params, root):
+    """Exactly the mapping of execution/runner.py `overrides(root)`: research parameters per hypothesis and exit."""
+    out = {}
+    for h in ('H1', 'H2'):
+        lp = (live_params or {}).get(root + ':' + h)
+        if lp:
+            out[h] = lp['h']
+            out['exit_' + h] = lp['exit']
+    return out
+
+
 class Run:
     def __init__(self, args, config, h3_config, client, demo, broker, machine, insts, cells, directory, summary, *,
                  analyst, reader, owner_check, clock, sleeper=time):
@@ -84,9 +95,13 @@ class Run:
         self.insts, self.cells, self.dir, self.summary = insts, cells, directory, summary
         self.analyst, self.reader, self.owner_check, self.clock, self.time = analyst, reader, owner_check, clock, sleeper
         self.logged_request_states = set()
+        self.quarantine_logged = 0
         self.hypotheses = tuple((getattr(args, 'hypotheses', None) or 'H1,H3').split(','))
         self.builders = {r: FeatureBuilder() for r in insts}
-        self.h1 = {r: HypothesisEngine(r, insts[r], config, enabled=('H1',)) for r in insts}
+        # H1 must be the same H1 as the H1 runner (execution/runner.py): the research-selected live parameters from edge.json.
+        # Before 2026-11-13 this executor built H1 from config defaults (MGC rsi_max 72 / stop 2.0 ATR instead of 68 / 2.5).
+        self.h1 = {r: HypothesisEngine(r, insts[r], config, overrides=h1_overrides(summary.get('live_params'), r), enabled=('H1',))
+                   for r in insts}
         self.h3 = {r: H3Engine(r, insts[r], config, h3_config, reader, analyst) for r in insts}
         self.bars, self.latest, self.by_end = {r: [] for r in insts}, {}, {r: {} for r in insts}
         self.counts = {'H1': {LONG: 0, SHORT: 0}, 'H3': {LONG: 0, SHORT: 0}, 'H3_WAIT': {}, 'conflicts': 0, 'blocked': {},
@@ -135,6 +150,11 @@ class Run:
             self.counts['gamma_polls_read'] += self.reader.refresh()
         except Exception as exc:
             self.block('GAMMA_READ_FAILED', error=type(exc).__name__)
+        quarantine = getattr(self.reader, 'quarantine', [])
+        for row in quarantine[self.quarantine_logged:]:
+            append_jsonl(self.dir / 'gamma_quarantine.jsonl', {'at': self.clock().isoformat(), **row})
+            self.block('GAMMA_LINE_QUARANTINED', file=row['file'], offset=row['offset'], reason=row['reason'][:60])
+        self.quarantine_logged = len(quarantine)
 
     def request_views(self):
         now = self.clock()
@@ -176,7 +196,12 @@ class Run:
         h1 = [s for s in self.h1[r].on_bar(f)] if 'H1' in self.hypotheses else []
         h3 = []
         if 'H3' in self.hypotheses:
-            decisions, h3 = self.h3[r].evaluate(f, self.by_end[r], now)
+            try:
+                decisions, h3 = self.h3[r].evaluate(f, self.by_end[r], now)
+            except Exception as exc:                       # an H3 fault must never stop H1 or the exits
+                decisions, h3 = [], []
+                self.counts['H3_WAIT']['H3_ERROR'] = self.counts['H3_WAIT'].get('H3_ERROR', 0) + 1
+                self.block('H3_ERROR', root=r, error=type(exc).__name__ + ':' + str(exc)[:80])
             for d in decisions:
                 if d['decision'] == WAIT:
                     self.counts['H3_WAIT'][d['reason'].split(':')[0]] = self.counts['H3_WAIT'].get(d['reason'].split(':')[0], 0) + 1
@@ -342,6 +367,7 @@ class Run:
              'state': self.machine.data['state'], 'owner_blocked': self.owner_blocked, 'signals': {k: self.counts[k] for k in ('H1', 'H3')},
              'h3_wait_reasons': self.counts['H3_WAIT'], 'conflicts': self.counts['conflicts'], 'trades': len(self.machine.data['trades']),
              'realized_net_usd': self.machine.data['realized_net_usd'], 'gamma_last_poll': None if self.reader.last_poll_at is None else self.reader.last_poll_at.isoformat(),
+             'gamma_reader': dict(getattr(self.reader, 'counts', {})),
              'llm': self.analyst.usage(), 'last_bar_end': {r: str(f['t']) for r, f in self.latest.items()}}
         durable_json(RUNTIME / HEALTH, h)
         print(json.dumps({k: h[k] for k in ('at', 'phase', 'state', 'signals', 'trades', 'realized_net_usd')}, default=str), flush=True)
@@ -437,6 +463,7 @@ def start(args):
                'executor': 'week03.competition.event.runner', 'started': stamp(started), 'roots': sorted(insts),
                'hypotheses': getattr(args, 'hypotheses', 'H1,H3'), 'edge_mode': getattr(args, 'edge_mode', 'EXPERIMENTAL_DEMO'),
                'edge_cells': {k: v['status'] for k, v in cells.items()}, 'h3_edge_status': 'UNVERIFIED', 'config_hash': sha(config),
+               'edge_file': str(edge_path) if edge_path else None, 'live_params': edge.get('live_params'),
                'h3_config_hash': sha(h3_config), 'readiness_run': readiness['run_id'], 'orders_enabled': orders,
                'window': {k: v.isoformat() for k, v in window(config, kst(started).date()).items()}, 'valuation_start': None}
     durable_json(directory / 'run.json', summary)

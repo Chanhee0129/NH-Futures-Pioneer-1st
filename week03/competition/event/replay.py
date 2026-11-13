@@ -31,9 +31,15 @@ class StoredViews:
     """Read-only analyst built from a views.json (same view() contract)."""
 
     def __init__(self, views, *, expires):
+        import threading
         self.views, self.expires = views, expires
+        self.stop = threading.Event()                 # the executor stops its analyst on exit
+        self.calls, self.max_calls = 0, 0
 
-    def view(self, market_id, asset, now):
+    def usage(self):
+        return {'calls': 0, 'source': 'stored views (no model calls)'}
+
+    def view(self, market_id, asset, now, question=None):
         v = self.views.get(market_id, {}).get(asset)
         if v is None:
             return None, 'LLM_VIEW_MISSING'

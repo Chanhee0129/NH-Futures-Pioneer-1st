@@ -16,19 +16,28 @@ UTC = timezone.utc
 
 
 class GammaReader:
-    def __init__(self, folder, *, tolerance_seconds=90):
+    FUTURE_TOLERANCE = timedelta(seconds=5)
+
+    def __init__(self, folder, *, tolerance_seconds=90, clock=None):
         self.folder = Path(folder)
         self.tolerance = timedelta(seconds=tolerance_seconds)
+        self.clock = clock or (lambda: datetime.now(UTC))
         self.offsets = {}                     # file name -> bytes already consumed
         self.obs = {}                         # market id -> list of observations sorted by receipt time
         self.times = {}                       # market id -> list of receipt datetimes (for bisect)
         self.markets = {}
         self.poll_errors = []
         self.last_poll_at = None
+        # A complete line that cannot be used is quarantined (never silently dropped): it is kept here with its
+        # place in the file, counted, and leaves a gap marker. A change window that contains a gap is incomplete.
+        self.quarantine = []                  # {'file', 'offset', 'reason', 'after', 'sample'}
+        self.gaps = []                        # receipt time of the last good poll before a quarantined line (sorted)
+        self.counts = {'polls': 0, 'quarantined': 0, 'duplicate_or_older': 0, 'invalid_probability': 0}
 
     # ---- loading --------------------------------------------------------------------------
     def refresh(self):
-        """Read new complete lines from every recorder file; returns the number of new polls."""
+        """Read new complete lines from every recorder file; returns the number of new polls.
+        A corrupt line is quarantined and reading continues with the next line (one bad line used to stop H3 for good)."""
         self._load_markets()
         added = 0
         for path in sorted(self.folder.glob('gamma_*.jsonl')):
@@ -42,11 +51,36 @@ class GammaReader:
             end = chunk.rfind(b'\n')
             if end < 0:
                 continue
-            for line in chunk[:end + 1].decode('utf-8').splitlines():
-                if line.strip():
-                    added += self._ingest(json.loads(line))
+            position = start
+            for raw in chunk[:end + 1].split(b'\n')[:-1]:
+                offset, position = position, position + len(raw) + 1
+                if not raw.strip():
+                    continue
+                try:
+                    record = json.loads(raw.decode('utf-8'))
+                    if not isinstance(record, dict):
+                        raise ValueError('NOT_AN_OBJECT')
+                    added += self._ingest(record)
+                except (ValueError, KeyError, TypeError) as exc:
+                    self._quarantine(path.name, offset, type(exc).__name__ + ':' + str(exc)[:80], raw)
             self.offsets[path.name] = start + end + 1
         return added
+
+    def _quarantine(self, name, offset, reason, raw=b''):
+        self.counts['quarantined'] += 1
+        marker = self.last_poll_at
+        self.quarantine.append({'file': name, 'offset': offset, 'reason': reason, 'after': marker.isoformat() if marker else None,
+                                'sample': raw[:120].decode('utf-8', 'replace') if isinstance(raw, bytes) else str(raw)[:120]})
+        if marker is not None:
+            self.gaps.insert(bisect_right(self.gaps, marker), marker)
+        else:
+            self.gaps.insert(0, datetime.min.replace(tzinfo=UTC))      # nothing good read yet: everything before is unknown
+
+    def gap_between(self, t0, t1):
+        """True when a quarantined line lies between two observations at t0 < t1 (its time is only known to be after
+        the last good poll before it)."""
+        k = bisect_right(self.gaps, t0 - timedelta(microseconds=1))
+        return k < len(self.gaps) and self.gaps[k] < t1
 
     def _load_markets(self):
         path = self.folder / 'markets.json'
@@ -63,18 +97,30 @@ class GammaReader:
             return 0
         if record.get('kind') != 'poll':
             return 0
-        received = datetime.fromisoformat(record['received_at'])
+        received = datetime.fromisoformat(str(record['received_at']).replace('Z', '+00:00'))
+        if received.tzinfo is None:
+            raise ValueError('RECEIVED_AT_WITHOUT_TIMEZONE')
+        if received > self.clock() + self.FUTURE_TOLERANCE:
+            raise ValueError('RECEIVED_AT_IN_FUTURE')            # would block every later real observation
+        if self.last_poll_at is not None and received <= self.last_poll_at:
+            self.counts['duplicate_or_older'] += 1
+            return 0                                              # duplicate or out-of-order poll: never rewrite history
         self.last_poll_at = received
+        self.counts['polls'] += 1
         for m in record.get('markets', []):
             prices = m.get('prices') or []
             if not prices or prices[0] is None:
                 continue
-            ob = {'t': received, 'market_id': m['id'], 'p': float(prices[0]), 'best_bid': m.get('best_bid'),
+            p = float(prices[0])
+            if not 0.0 <= p <= 1.0 or p != p:
+                self.counts['invalid_probability'] += 1
+                continue
+            ob = {'t': received, 'market_id': str(m['id']), 'p': p, 'best_bid': m.get('best_bid'),
                   'best_ask': m.get('best_ask'), 'spread': m.get('spread'), 'liquidity': m.get('liquidity'),
                   'volume_24h': m.get('volume_24h'), 'last': m.get('last'), 'updated_at': m.get('updated_at'),
-                  'closed': m.get('closed', False)}
-            series = self.obs.setdefault(m['id'], [])
-            times = self.times.setdefault(m['id'], [])
+                  'closed': m.get('closed', False), 'active': m.get('active', True)}
+            series = self.obs.setdefault(ob['market_id'], [])
+            times = self.times.setdefault(ob['market_id'], [])
             if times and received <= times[-1]:
                 continue                       # never rewrite history
             series.append(ob)
@@ -104,6 +150,8 @@ class GammaReader:
         past = self.at_or_before(market_id, current['t'] - timedelta(minutes=minutes))
         if past is None:
             return None
+        if self.gap_between(past['t'], current['t']):
+            return None                        # a quarantined line inside the window: the change is incomplete
         times = self.times[market_id]
         inside = bisect_right(times, current['t']) - bisect_right(times, past['t'])
         return {'minutes': minutes, 'p_now': current['p'], 'p_past': past['p'], 'delta': current['p'] - past['p'],

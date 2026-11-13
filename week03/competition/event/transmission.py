@@ -194,8 +194,10 @@ class TransmissionAnalyst:
             with self.lock:
                 for v in analysis['views']:
                     minutes = min(v['validity_window_minutes'], self.max_validity)
-                    self.cache[(market_id, v['asset'])] = {'view': v, 'usable': v['asset'] in usable,
-                                                           'expires': now + timedelta(minutes=minutes), 'analysed_at': now}
+                    expires = now + timedelta(minutes=minutes)
+                    v.update(valid_until=expires.isoformat(), analysed_question=info.get('question'))
+                    self.cache[(market_id, v['asset'])] = {'view': v, 'usable': v['asset'] in usable, 'question': info.get('question'),
+                                                           'expires': expires, 'analysed_at': now}
                 self.status[market_id] = 'OK' if not problems else 'PARTIAL'
                 missing = [a for a in assets if not any(v['asset'] == a for v in analysis['views'])]
                 if missing or 'MARKET_ID_MISMATCH' in problems:
@@ -222,8 +224,8 @@ class TransmissionAnalyst:
         wait = min(self.RETRY_BASE_MINUTES * 2 ** (attempts - 1), self.RETRY_MAX_MINUTES)
         self.retry[market_id] = {'attempts': attempts, 'not_before': now + timedelta(minutes=wait)}
 
-    def view(self, market_id, asset, now):
-        """(view or None, reason). Expired, unusable, failed and missing views all return None."""
+    def view(self, market_id, asset, now, question=None):
+        """(view or None, reason). Expired, unusable, failed, missing and other-question views all return None."""
         with self.lock:
             entry = self.cache.get((market_id, asset))
             status = self.status.get(market_id)
@@ -233,6 +235,8 @@ class TransmissionAnalyst:
             return None, {'PENDING': 'LLM_VIEW_PENDING', 'FAILED': 'LLM_FAILED'}.get(status, 'LLM_VIEW_MISSING')
         if entry['expires'] <= now:
             return None, 'LLM_VIEW_EXPIRED'
+        if question is not None and entry.get('question') is not None and entry['question'] != question:
+            return None, 'LLM_QUESTION_CHANGED'                 # the view was made for different market text
         if not entry['usable']:
             return None, 'LLM_' + (entry['view'].get('issues') or ['VIEW_NOT_USABLE'])[0]
         return entry['view'], None

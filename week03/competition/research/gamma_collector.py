@@ -111,8 +111,90 @@ class Collector:
         self.polls = self.errors = 0
         self.last_ok = self.last_error = None
         self.started = None
+        self.restored = 0
 
     # ---- market selection -----------------------------------------------------------------
+    def restore(self):
+        """Keep the markets of an earlier run. The top-N ranking changes from hour to hour, so a restarted recorder used
+        to drop valid markets (2026-11-13: 15 -> 13). Markets leave only for a recorded reason (closed, inactive, expired)."""
+        path = self.out / 'markets.json'
+        try:
+            saved = json.loads(path.read_text(encoding='utf-8')).get('markets') or {}
+        except FileNotFoundError:
+            return 0
+        except Exception as exc:
+            self._log('restore_error', {'error': '%s: %s' % (type(exc).__name__, str(exc)[:200])})
+            return 0
+        for market_id, entry in saved.items():
+            if market_id not in self.markets and len(self.markets) < self.max_markets:
+                self.markets[market_id] = dict(entry)
+                self.restored += 1
+        self._log('restore', {'markets': self.restored, 'open': sum(1 for m in self.markets.values() if not m.get('closed'))})
+        return self.restored
+
+    def recover_markets(self):
+        """Re-add every market id that ever appeared in this folder's polls, if Gamma still reports it usable
+        (active, open, unexpired, matching a topic). Run while no recorder is running. Returns a report."""
+        now = self.clock()
+        seen = set()
+        for path in sorted(self.out.glob('gamma_*.jsonl')):
+            for line in path.read_text(encoding='utf-8').splitlines():
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get('kind') == 'poll':
+                    seen.update(str(m.get('id')) for m in rec.get('markets') or [] if m.get('id'))
+        self.restore()
+        missing = sorted(seen - set(self.markets))
+        report = {'ids_in_history': len(seen), 'already_listed': len(seen & set(self.markets)), 'missing': missing, 'restored': [], 'not_restored': {}}
+        if missing:
+            url = GAMMA_MARKETS + '?' + '&'.join('id=' + i for i in missing) + '&limit=%d' % (len(missing) + 5)
+            payload, _ = polymarket._get(url, self.opener)
+            rows = {str(r.get('id')): r for r in payload if isinstance(r, dict)}
+            for market_id in missing:
+                raw = rows.get(market_id)
+                norm = polymarket._normalize_market(raw, None, now.isoformat(), url, now) if raw else None
+                if norm is None:
+                    report['not_restored'][market_id] = 'NOT_RETURNED' if raw is None else 'INACTIVE_CLOSED_EXPIRED_OR_EXCLUDED'
+                    continue
+                matched = polymarket.match_topics([norm], max_per_root=self.max_markets)
+                if not matched:
+                    report['not_restored'][market_id] = 'NO_TOPIC_MATCH'
+                    continue
+                entry = self.markets[market_id] = {'roots': [], 'topics': [], 'question': norm['question'], 'outcomes': norm['outcomes'],
+                                                   'end_date': norm['end_date'], 'event_slug': norm.get('event_slug'),
+                                                   'added_at': now.isoformat(), 'recovered': True}
+                for m in matched:
+                    for key, value in (('roots', m.get('root')), ('topics', m.get('topic'))):
+                        if value and value not in entry[key]:
+                            entry[key].append(value)
+                report['restored'].append({'market_id': market_id, 'question': norm['question'], 'roots': entry['roots'],
+                                           'liquidity': norm.get('liquidity'), 'end_date': norm['end_date']})
+        self.expire()
+        durable_json(self.out / 'markets.json', {'updated': stamp(now), 'markets': self.markets, 'selection_errors': 0,
+                                                 'source': 'recover_markets (ids from recorded polls, metadata from Gamma)'})
+        self._log('recover_markets', {k: v for k, v in report.items() if k != 'missing'})
+        return report
+
+    def retire(self, market_id, reason, **fields):
+        """Stop polling one market and say why. Its recorded history is kept and never joined to another id."""
+        entry = self.markets[market_id]
+        if entry.get('closed'):
+            return
+        entry.update(closed=True, removed_reason=reason, removed_at=self.clock().isoformat())
+        self._log('market_removed', {'market_id': market_id, 'question': entry.get('question'), 'reason': reason, **fields})
+
+    def expire(self):
+        now = self.clock()
+        for market_id, entry in list(self.markets.items()):
+            end = entry.get('end_date')
+            try:
+                end_dt = datetime.fromisoformat(str(end).replace('Z', '+00:00')) if end else None
+            except ValueError:
+                end_dt = None
+            if end_dt is not None and end_dt.tzinfo is not None and end_dt <= now:
+                self.retire(market_id, 'EXPIRED', end_date=end)
     def select(self):
         now = self.clock()
         errors = []
@@ -137,6 +219,7 @@ class Collector:
                 if value and value not in entry[key]:
                     entry[key].append(value)
         self.last_selection = now
+        self.expire()
         durable_json(self.out / 'markets.json', {'updated': stamp(now), 'markets': self.markets,
                                                  'selection_errors': len(errors), 'source': 'polymarket.fetch_markets + match_topics'})
         self._log('selection', {'markets': len(self.markets), 'added': added, 'fetch_errors': len(errors)})
@@ -161,9 +244,11 @@ class Collector:
             self.last_error = {'at': self.clock().isoformat(), 'error': '%s: %s' % (type(exc).__name__, str(exc)[:200])}
             self._log('poll_error', {'sent_at': sent.isoformat(), **self.last_error})
             return None
-        for r in rows:
+        for r in rows:                                           # stop asking for resolved markets; history is kept
             if r['closed']:
-                self.markets[r['id']]['closed'] = True           # stop asking for resolved markets; history is kept
+                self.retire(r['id'], 'CLOSED')
+            elif r.get('active') is False:
+                self.retire(r['id'], 'INACTIVE')
         returned = {r['id'] for r in rows}
         record = {'kind': 'poll', 'sent_at': sent.isoformat(), 'received_at': received.isoformat(),
                   'latency_ms': round((received - sent).total_seconds() * 1000), 'requested': len(ids),
@@ -185,6 +270,7 @@ class Collector:
     def status(self):
         return {'pid': os.getpid(), 'started': self.started, 'at': stamp(self.clock()), 'interval_seconds': self.interval,
                 'markets': len(self.markets), 'open_markets': sum(1 for m in self.markets.values() if not m.get('closed')),
+                'restored_markets': self.restored,
                 'polls': self.polls, 'errors': self.errors, 'last_ok': self.last_ok, 'last_error': self.last_error,
                 'last_selection': self.last_selection.isoformat() if self.last_selection else None, 'out': str(self.out)}
 
@@ -194,6 +280,7 @@ class Collector:
         self.started = self.clock().isoformat()
         stop = self.out / 'STOP'
         self._log('start', {'pid': os.getpid(), 'interval_seconds': self.interval, 'python': sys.version.split()[0]})
+        self.restore()
         polls = 0
         while not stop.exists() and (until is None or self.clock() < until):
             if self.last_selection is None or self.clock() - self.last_selection >= self.refresh:
@@ -279,7 +366,7 @@ def analyze(out, history=None, discovery=None):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('run', 'status', 'stop', 'analyze', 'check'))
+    p.add_argument('command', choices=('run', 'status', 'stop', 'analyze', 'check', 'recover-markets'))
     p.add_argument('--max-age', type=float, default=180, help='check: largest accepted age of the last successful poll (s)')
     p.add_argument('--out', help='output folder (default: nh-polymarket-gamma next to the main checkout)')
     p.add_argument('--interval', type=int, default=60)
@@ -297,6 +384,11 @@ def main(argv=None):
             (out / 'STOP').unlink()                     # a previous stop request must not end the new run
         with process_lock(out / 'collector.lock'):        # one collector per folder
             Collector(out, interval=args.interval, refresh_hours=args.refresh_hours).run()
+        return 0
+    if args.command == 'recover-markets':
+        from week03.run import process_lock
+        with process_lock(out / 'collector.lock'):        # refuses while a recorder holds the lock
+            print(json.dumps(Collector(out).recover_markets(), indent=1, ensure_ascii=False))
         return 0
     if args.command == 'check':
         result = freshness(out, args.max_age)

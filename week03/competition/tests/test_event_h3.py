@@ -53,7 +53,7 @@ class FakeAnalyst:
         self.requests.append(market_id)
         return 'CACHED'
 
-    def view(self, market_id, asset, now):
+    def view(self, market_id, asset, now, question=None):
         if self.reason:
             return None, self.reason
         return ({'direction': self.direction, 'relevance': 'DIRECT', 'thesis': 'higher policy rate, stronger dollar, lower gold',

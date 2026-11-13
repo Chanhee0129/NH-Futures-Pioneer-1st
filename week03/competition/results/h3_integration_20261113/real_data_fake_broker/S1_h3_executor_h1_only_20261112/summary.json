@@ -1,0 +1,230 @@
+{
+  "run_id": "S1_h3_executor_h1_only_20261112",
+  "mode": "REAL_DATA_FAKE_BROKER",
+  "started": {
+    "kst": "2026-11-12T15:42:00+09:00",
+    "utc": "2026-11-12T06:42:00+00:00"
+  },
+  "valuation_start": {
+    "at": {
+      "utc": "2026-11-12T06:42:00+00:00",
+      "kst": "2026-11-12T15:42:00+09:00"
+    },
+    "tot_acc_aset_wth_amt": "100000",
+    "fee": "0"
+  },
+  "live_params": {
+    "MGC:H1": {
+      "h": {
+        "rsi_max": 68,
+        "vol_min": 0.5,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 2.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -7.575
+    },
+    "MGC:H2": {
+      "h": {
+        "brk_vol": 0.8,
+        "continuation_bars": 2,
+        "retest_atr": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -13.651
+    },
+    "MCL:H1": {
+      "h": {
+        "rsi_max": 75,
+        "vol_min": 0.7,
+        "gap_min": 0.3
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 1.5
+      },
+      "in_sample_score": -8.778
+    },
+    "MCL:H2": {
+      "h": {
+        "brk_vol": 0.6,
+        "continuation_bars": 3,
+        "retest_atr": 0.6
+      },
+      "exit": {
+        "stop_atr": 1.5,
+        "target_r": 2.5
+      },
+      "in_sample_score": -11.963
+    }
+  },
+  "config_hash": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+  "account_after": {
+    "scope": "NH_DEMO",
+    "positions": {},
+    "pending": 0,
+    "flat": true,
+    "at": {
+      "utc": "2026-11-12T09:00:00+00:00",
+      "kst": "2026-11-12T18:00:00+09:00"
+    },
+    "valuation": {
+      "tot_acc_aset_wth_amt": "100000",
+      "fee": "0"
+    }
+  },
+  "status": "COMPLETED",
+  "signal_counts": {
+    "H1": {
+      "LONG": 3,
+      "SHORT": 10
+    },
+    "H3": {
+      "LONG": 0,
+      "SHORT": 0
+    }
+  },
+  "h3_wait_reasons": {},
+  "h1_h3_conflicts": 0,
+  "blocked": {
+    "COOLDOWN": 4,
+    "SIGNAL_WHILE_MANAGE": 4
+  },
+  "ownership_overlap_events": 0,
+  "gamma_polls_read": 629,
+  "llm_usage": {
+    "calls": 0,
+    "source": "stored views (no model calls)"
+  },
+  "h3_edge_status": "UNVERIFIED",
+  "bar_errors": 0,
+  "state": "READY",
+  "finished": {
+    "utc": "2026-11-13T01:23:56+00:00",
+    "kst": "2026-11-13T10:23:56+09:00"
+  },
+  "nh_order_requests": 10,
+  "nh_order_acks": 10,
+  "simulated_orders": 0,
+  "trades": [
+    {
+      "trade_id": "S1_h3_executor_h1_only_20261112-T1",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 3975.8,
+      "exit_price": 3968.3,
+      "exit_reason": "TARGET",
+      "gross_usd": 75.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 71.0,
+      "opened_at": "2026-11-12T06:50:06+00:00",
+      "closed_at": "2026-11-12T06:54:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "S1_h3_executor_h1_only_20261112-T2",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 3969.4,
+      "exit_price": 3961.5,
+      "exit_reason": "TARGET",
+      "gross_usd": 79.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 75.0,
+      "opened_at": "2026-11-12T07:11:06+00:00",
+      "closed_at": "2026-11-12T07:33:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "S1_h3_executor_h1_only_20261112-T3",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 3963.2,
+      "exit_price": 3956.8,
+      "exit_reason": "TARGET",
+      "gross_usd": 64.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 60.0,
+      "opened_at": "2026-11-12T08:12:06+00:00",
+      "closed_at": "2026-11-12T08:25:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "S1_h3_executor_h1_only_20261112-T4",
+      "purpose": "STRATEGY",
+      "root": "MCL",
+      "symbol": "MCLF27",
+      "direction": "LONG",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 86.35,
+      "exit_price": 86.17,
+      "exit_reason": "STOP",
+      "gross_usd": -18.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": -22.0,
+      "opened_at": "2026-11-12T08:30:06+00:00",
+      "closed_at": "2026-11-12T08:33:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    },
+    {
+      "trade_id": "S1_h3_executor_h1_only_20261112-T5",
+      "purpose": "STRATEGY",
+      "root": "MGC",
+      "symbol": "MGCZ26",
+      "direction": "SHORT",
+      "hypothesis": "H1",
+      "quantity": 1,
+      "entry_price": 3952.0,
+      "exit_price": 3945.9,
+      "exit_reason": "TARGET",
+      "gross_usd": 61.0,
+      "fee_estimate_usd": 4.0,
+      "fee_actual_usd": null,
+      "net_usd": 57.0,
+      "opened_at": "2026-11-12T08:41:06+00:00",
+      "closed_at": "2026-11-12T08:48:00+00:00",
+      "state": "BROKER_RECONCILED_FLAT"
+    }
+  ],
+  "filled_trades": 5,
+  "realized_net_usd": 241.0,
+  "open_trade": false,
+  "by_hypothesis": {
+    "STRATEGY:H1": {
+      "trades": 5,
+      "wins": 4,
+      "net_usd": 241.0
+    }
+  },
+  "observation_to_order": [],
+  "valuation_end": {
+    "at": {
+      "utc": "2026-11-12T09:00:00+00:00",
+      "kst": "2026-11-12T18:00:00+09:00"
+    },
+    "tot_acc_aset_wth_amt": "100000",
+    "fee": "0"
+  }
+}

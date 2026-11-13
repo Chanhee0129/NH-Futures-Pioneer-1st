@@ -1,0 +1,62 @@
+{"at": "2026-11-12T06:42:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY", "positions": 0, "pending": 0}
+{"at": "2026-11-12T06:42:00+00:00", "state": "WARMUP", "bars": {"MGC": 31184, "MCL": 24911}, "last_bar_end": {"MGC": "2026-11-12 15:41:00+09:00", "MCL": "2026-11-12 15:41:00+09:00"}, "ready": {"MGC": true, "MCL": true}}
+{"at": "2026-11-12T06:50:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T1-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T06:50:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T1-entry", "final_limit_price": "3975.8"}
+{"at": "2026-11-12T06:50:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T1-entry"}
+{"at": "2026-11-12T06:50:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T1-entry", "filled": 1}
+{"at": "2026-11-12T06:50:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "MANAGE", "trade_id": "S0_h1_runner_20261112-T1", "quantity": 1, "entry_price": 3975.8, "levels": {"stop": 3979.0, "target": 3971.0, "initial_stop": 3979.0}}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "EXIT", "trade_id": "S0_h1_runner_20261112-T1", "reason": "TARGET"}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T1-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T1-close-1", "final_limit_price": "3975.8"}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T1-close-1"}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T1-close-1", "filled": 1}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "BROKER_RECONCILED_FLAT", "trade_id": "S0_h1_runner_20261112-T1", "reason": "TARGET", "net_usd": 71.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T06:54:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY"}
+{"at": "2026-11-12T07:11:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T2-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T07:11:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T2-entry", "final_limit_price": "3969.4"}
+{"at": "2026-11-12T07:11:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T2-entry"}
+{"at": "2026-11-12T07:11:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T2-entry", "filled": 1}
+{"at": "2026-11-12T07:11:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "MANAGE", "trade_id": "S0_h1_runner_20261112-T2", "quantity": 1, "entry_price": 3969.4, "levels": {"stop": 3973.4, "target": 3963.4, "initial_stop": 3973.4}}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "EXIT", "trade_id": "S0_h1_runner_20261112-T2", "reason": "TARGET"}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T2-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T2-close-1", "final_limit_price": "3969.4"}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T2-close-1"}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T2-close-1", "filled": 1}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "BROKER_RECONCILED_FLAT", "trade_id": "S0_h1_runner_20261112-T2", "reason": "TARGET", "net_usd": 75.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T07:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY"}
+{"at": "2026-11-12T08:12:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T3-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:12:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T3-entry", "final_limit_price": "3963.2"}
+{"at": "2026-11-12T08:12:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T3-entry"}
+{"at": "2026-11-12T08:12:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T3-entry", "filled": 1}
+{"at": "2026-11-12T08:12:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "MANAGE", "trade_id": "S0_h1_runner_20261112-T3", "quantity": 1, "entry_price": 3963.2, "levels": {"stop": 3966.8, "target": 3957.8, "initial_stop": 3966.8}}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "EXIT", "trade_id": "S0_h1_runner_20261112-T3", "reason": "TARGET"}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T3-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T3-close-1", "final_limit_price": "3963.2"}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T3-close-1"}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T3-close-1", "filled": 1}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "BROKER_RECONCILED_FLAT", "trade_id": "S0_h1_runner_20261112-T3", "reason": "TARGET", "net_usd": 60.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:25:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY"}
+{"at": "2026-11-12T08:30:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T4-entry", "closing": false, "symbol": "MCLF27", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:30:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T4-entry", "final_limit_price": "86.33"}
+{"at": "2026-11-12T08:30:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T4-entry"}
+{"at": "2026-11-12T08:30:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T4-entry", "filled": 1}
+{"at": "2026-11-12T08:30:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "MANAGE", "trade_id": "S0_h1_runner_20261112-T4", "quantity": 1, "entry_price": 86.35, "levels": {"stop": 86.21, "target": 86.56, "initial_stop": 86.21}}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "EXIT", "trade_id": "S0_h1_runner_20261112-T4", "reason": "STOP"}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T4-close-1", "closing": true, "symbol": "MCLF27", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T4-close-1", "final_limit_price": "86.35"}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T4-close-1"}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T4-close-1", "filled": 1}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "BROKER_RECONCILED_FLAT", "trade_id": "S0_h1_runner_20261112-T4", "reason": "STOP", "net_usd": -22.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:33:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY"}
+{"at": "2026-11-12T08:41:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T5-entry", "closing": false, "symbol": "MGCZ26", "side": "SELL", "quantity": 1}
+{"at": "2026-11-12T08:41:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T5-entry", "final_limit_price": "3952.0"}
+{"at": "2026-11-12T08:41:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T5-entry"}
+{"at": "2026-11-12T08:41:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T5-entry", "filled": 1}
+{"at": "2026-11-12T08:41:03+00:00", "run_id": "S0_h1_runner_20261112", "state": "MANAGE", "trade_id": "S0_h1_runner_20261112-T5", "quantity": 1, "entry_price": 3952.0, "levels": {"stop": 3956.0, "target": 3946.0, "initial_stop": 3956.0}}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "EXIT", "trade_id": "S0_h1_runner_20261112-T5", "reason": "TARGET"}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "INTENT", "key": "S0_h1_runner_20261112-T5-close-1", "closing": true, "symbol": "MGCZ26", "side": "BUY", "quantity": 1}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "SUBMITTED", "key": "S0_h1_runner_20261112-T5-close-1", "final_limit_price": "3952.0"}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "ACK", "key": "S0_h1_runner_20261112-T5-close-1"}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "FILLED", "key": "S0_h1_runner_20261112-T5-close-1", "filled": 1}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "BROKER_RECONCILED_FLAT", "trade_id": "S0_h1_runner_20261112-T5", "reason": "TARGET", "net_usd": 57.0, "contracts": 2, "positions": 0, "pending": 0}
+{"at": "2026-11-12T08:48:00+00:00", "run_id": "S0_h1_runner_20261112", "state": "READY"}

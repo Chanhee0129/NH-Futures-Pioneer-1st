@@ -1,0 +1,242 @@
+{
+ "generated_kst": "2026-11-13T10:23:33.191412+09:00",
+ "orders_sent_to_nh": 0,
+ "nh_calls": 0,
+ "config_hash_contest": "4b694355ffa7cc0989f2d0a6551ac60c814a46957b23d1f0c3fec7b3f1a5c22d",
+ "S0_S1": {
+  "h1_runner_status": "COMPLETED",
+  "executor_status": "COMPLETED",
+  "h1_signals_h1_runner": 13,
+  "h1_signals_h3_executor": 13,
+  "executors_identical_signals": true,
+  "only_h1_runner": [],
+  "only_h3_executor": [],
+  "h1_runner_trades": [
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T06:50:03+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 71.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T07:11:03+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 75.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T08:12:03+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 60.0
+   },
+   {
+    "root": "MCL",
+    "hypothesis": "H1",
+    "direction": "LONG",
+    "opened_at": "2026-11-12T08:30:03+00:00",
+    "exit_reason": "STOP",
+    "net_usd": -22.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T08:41:03+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 57.0
+   }
+  ],
+  "h3_executor_trades": [
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T06:50:06+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 71.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T07:11:06+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 75.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T08:12:06+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 60.0
+   },
+   {
+    "root": "MCL",
+    "hypothesis": "H1",
+    "direction": "LONG",
+    "opened_at": "2026-11-12T08:30:06+00:00",
+    "exit_reason": "STOP",
+    "net_usd": -22.0
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T08:41:06+00:00",
+    "exit_reason": "TARGET",
+    "net_usd": 57.0
+   }
+  ],
+  "executors_identical_trades": true,
+  "vs_live_log": {
+   "live_h1_signals": 13,
+   "only_live": [],
+   "only_replay": [],
+   "note": "the live run read bars as they arrived; the replay reads the later download"
+  },
+  "flat": [
+   true,
+   true
+  ],
+  "engine_params_h3_executor": {
+   "MGC": {
+    "h1": {
+     "rsi_max": 68,
+     "vol_min": 0.5,
+     "gap_min": 0.3,
+     "vol_ratio": 0.9
+    },
+    "exit_H1": {
+     "stop_atr": 2.5,
+     "min_stop_ticks": 8,
+     "max_stop_ticks": 40,
+     "target_r": 1.5,
+     "trail_after_r": 1.0,
+     "trail_atr": 2.0,
+     "max_holding_seconds": 2400,
+     "min_reward_to_cost": 2.0
+    }
+   },
+   "MCL": {
+    "h1": {
+     "rsi_max": 75,
+     "vol_min": 0.7,
+     "gap_min": 0.3,
+     "vol_ratio": 0.9
+    },
+    "exit_H1": {
+     "stop_atr": 1.5,
+     "min_stop_ticks": 8,
+     "max_stop_ticks": 40,
+     "target_r": 1.5,
+     "trail_after_r": 1.0,
+     "trail_atr": 2.0,
+     "max_holding_seconds": 2400,
+     "min_reward_to_cost": 2.0
+    }
+   }
+  }
+ },
+ "S2": {
+  "status": "COMPLETED",
+  "window_override_for_replay_only": {
+   "warmup_from": "21:00",
+   "start": "22:30",
+   "entry_cutoff": "23:50",
+   "flatten": "23:55",
+   "end": "23:59"
+  },
+  "h3_decisions": 1184,
+  "h3_candidates": [
+   {
+    "bar_end": "2026-11-12T23:08:00+09:00",
+    "market_id": "3215009",
+    "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "decision": "LONG",
+    "changes_pp": {
+     "5": -3.75,
+     "10": -3.75,
+     "20": -3.75,
+     "60": -2.85
+    },
+    "futures_return_bp": 1.28,
+    "claude_view": {
+     "market_id": "3215009",
+     "event_summary": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?: YES -3.8 pp in 5 min (0.108 -> 0.071)",
+     "affected_asset": "MGC",
+     "direction_if_yes_rises": "SHORT",
+     "expected_direction": "LONG",
+     "transmission_mechanism": "A rising probability of a 50+ bp Fed hike implies tighter policy, higher real rates and a stronger US dollar, which raise the opportunity cost of holding non-yielding gold and typically pressure MGC lower.",
+     "supporting_evidence": [
+      {
+       "evidence_id": "market:question",
+       "statement": "The market asks whether the Fed will increase interest rates by 50+ bps after the December 2026 meeting."
+      },
+      {
+       "evidence_id": "market:yes_probability",
+       "statement": "The current YES probability is 0.0965."
+      }
+     ],
+     "counter_evidence": "A 50+ bp hike would signal that inflation is out of control or that the Fed is behind the curve, which can lift inflation-hedge and safe-haven demand for gold. Gold has also at times rallied on policy-stress signals, so the sign could flip.",
+     "relevance": "DIRECT",
+     "confidence": "MEDIUM",
+     "valid_until": "2026-11-13T05:18:02.725634+00:00",
+     "analysed_question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+    }
+   }
+  ],
+  "h3_wait_reasons": {
+   "A_NO_PROBABILITY_MOVE": 994,
+   "NO_OBSERVATION": 170,
+   "E_FUTURES_NOT_CONFIRMING": 4,
+   "A_NO_PAST_OBSERVATION": 5,
+   "A_EVENT_ALREADY_SEEN": 5,
+   "DUPLICATE_EVENT_SIGNAL": 5
+  },
+  "blocked": {
+   "COOLDOWN": 1
+  },
+  "trades": [
+   {
+    "root": "MGC",
+    "hypothesis": "H1",
+    "direction": "SHORT",
+    "opened_at": "2026-11-12T13:48:06+00:00",
+    "closed_at": "2026-11-12T13:52:00+00:00",
+    "entry_price": 3901.9,
+    "exit_price": 3893.3,
+    "exit_reason": "TARGET",
+    "net_usd": 82.0,
+    "signal_id": null
+   },
+   {
+    "root": "MGC",
+    "hypothesis": "H3",
+    "direction": "LONG",
+    "opened_at": "2026-11-12T14:08:06+00:00",
+    "closed_at": "2026-11-12T14:10:00+00:00",
+    "entry_price": 3895.6,
+    "exit_price": 3888.7,
+    "exit_reason": "STOP",
+    "net_usd": -73.0,
+    "signal_id": null
+   }
+  ],
+  "orders": 12,
+  "account_flat": true,
+  "gamma_reader": {
+   "polls": 629,
+   "quarantined": 0,
+   "duplicate_or_older": 0,
+   "invalid_probability": 0
+  }
+ }
+}

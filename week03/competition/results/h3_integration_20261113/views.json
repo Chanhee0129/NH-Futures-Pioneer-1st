@@ -1,0 +1,1163 @@
+{
+ "generated": {
+  "utc": "2026-11-13T01:17:28+00:00",
+  "kst": "2026-11-13T10:17:28+09:00"
+ },
+ "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+ "views": {
+  "1535973": {
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "UNKNOWN",
+    "transmission_clear": false,
+    "thesis": "Iran is a significant oil producer and sanctions/transit risk driver, so a leadership change could alter supply expectations: a moderating successor and eased sanctions would add barrels (bearish), while turmoil would add risk premium (bullish).",
+    "counter_thesis": "A leadership change could be a regime-collapse or succession-conflict scenario that disrupts Iranian output and Strait of Hormuz transit, pushing crude higher on supply-risk premium, at least initially.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether Iran's leadership will change by December 31."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The market-implied YES probability is 0.07, so the event is priced as unlikely."
+     }
+    ],
+    "uncertainty": "HIGH",
+    "validity_window_minutes": 240,
+    "issues": [
+     "DIRECTION_UNKNOWN",
+     "TRANSMISSION_UNCLEAR",
+     "UNCERTAINTY_HIGH"
+    ],
+    "valid_until": "2026-11-13T05:17:33.348866+00:00",
+    "analysed_question": "Iran leadership change by December 31?"
+   }
+  },
+  "1633611": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "LONG",
+    "transmission_clear": true,
+    "thesis": "A rising probability of a Chinese invasion of Taiwan raises geopolitical escalation risk, which increases safe-haven demand for gold and tends to push gold futures higher.",
+    "counter_thesis": "A Chinese invasion of Taiwan could trigger a global risk-off liquidity crunch, a surge in the US dollar, and forced liquidation or sanctions-related dislocations that temporarily pressure gold; with only a 7.5% probability priced over a long horizon, small moves in this market may also carry no tradable signal for gold.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether China will invade Taiwan by December 31, 2027."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged as geopolitical_escalation."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is currently 0.075."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:17:37.902533+00:00",
+    "analysed_question": "Will China invade Taiwan by December 31, 2027?"
+   }
+  },
+  "2126461": {
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "LONG",
+    "transmission_clear": true,
+    "thesis": "The market resolves on the crude oil price itself, so a rising YES probability mechanically reflects a higher expected crude price path, which maps to MCL (WTI futures) moving up. The channel is a direct price-level link rather than an indirect macro transmission.",
+    "counter_thesis": "The market is a derivative of the crude price rather than a driver of it, and at a 4.5% probability the move is mostly noise or a one-off spike; a rising probability could reflect a brief squeeze that quickly mean-reverts, so the sign of any lasting tradable edge is not guaranteed.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether Crude Oil will reach a new all-time high by December 31."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The current YES probability is 0.045."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged with the topic crude_price."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:17:41.752987+00:00",
+    "analysed_question": "Will Crude Oil reach a new all-time high by December 31?"
+   }
+  },
+  "2176270": {
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "Hormuz is a major crude transit chokepoint, so a rising probability that traffic returns to normal reduces supply-disruption and transit risk premium, which is bearish for WTI crude.",
+    "counter_thesis": "A normalization of Hormuz traffic may already be priced in, so the market could treat the resolution as a long-expected event with a muted price reaction, or the sign could be offset by demand-side or OPEC supply-response factors.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether Strait of Hormuz traffic returns to normal by December 31."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is 0.065, implying the market currently sees a return to normal as unlikely."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:17:45.668618+00:00",
+    "analysed_question": "Strait of Hormuz traffic returns to normal by December 31?"
+   }
+  },
+  "2696747": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "INDIRECT",
+    "direction": "SHORT",
+    "transmission_clear": false,
+    "thesis": "A higher chance of a final deal implies reduced geopolitical tension and less safe-haven demand, which mildly weighs on gold. The link is secondary and the low probability limits the impact.",
+    "counter_thesis": "A final deal could lower the oil price and inflation expectations, lifting real-rate-sensitive gold; deal progress could also weaken the dollar via risk-on flows, which would support gold rather than hurt it.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether a US-Iran final nuclear deal will be reached by December 31, 2026."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged geopolitical_escalation and iran."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The current YES probability is 0.075."
+     }
+    ],
+    "uncertainty": "HIGH",
+    "validity_window_minutes": 240,
+    "issues": [
+     "TRANSMISSION_UNCLEAR",
+     "RELEVANCE_INDIRECT",
+     "UNCERTAINTY_HIGH"
+    ],
+    "valid_until": "2026-11-13T05:17:51.688726+00:00",
+    "analysed_question": "US-Iran Final Nuclear Deal by December 31, 2026?"
+   },
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A final nuclear deal would likely lead to sanctions relief and a return of Iranian crude exports, adding supply and removing a geopolitical risk premium, which is bearish for WTI. A rising YES probability therefore points to lower crude prices.",
+    "counter_thesis": "Market-pricing of a deal may already be minimal at 7.5%, and a deal could coincide with demand optimism or OPEC+ supply responses that offset the bearish supply effect; escalation risk premia may also be small in the current regime.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether a US-Iran final nuclear deal will be reached by December 31, 2026."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged geopolitical_escalation and iran."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The current YES probability is 0.075."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 360,
+    "issues": [],
+    "valid_until": "2026-11-13T07:17:51.688726+00:00",
+    "analysed_question": "US-Iran Final Nuclear Deal by December 31, 2026?"
+   }
+  },
+  "3128886": {
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A rising probability that the US ends an Iranian blockade implies more Iranian crude and transit access returning to the market, easing supply and geopolitical risk premium and pressuring WTI lower.",
+    "counter_thesis": "A US announcement ending a blockade may signal de-escalation with Iran and broader sanctions relief that adds Iranian barrels to supply, or the blockade may be a minor or symbolic measure with little physical effect on flows. In that case the announcement could even coincide with improved risk appetite and demand, making the sign ambiguous.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the US announces the end of the Iranian blockade by December 31, 2026."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged with the topic iran."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The market's YES probability is 0.2735."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:17:55.720798+00:00",
+    "analysed_question": "US announces end of Iranian blockade by December 31, 2026?"
+   }
+  },
+  "3215008": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A higher probability of a Fed rate hike raises expected real rates and supports the US dollar, which raises the opportunity cost of holding non-yielding gold and pressures MGC lower.",
+    "counter_thesis": "A Fed hike at 88.5% is largely priced in, so a further rise in probability adds little; a hike could also signal credible inflation-fighting that lowers inflation expectations and supports gold, or reflect rising inflation/risk that boosts safe-haven demand.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the Fed will increase interest rates by 25 bps after the December 2026 meeting."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is currently 0.885."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:17:58.984878+00:00",
+    "analysed_question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   }
+  },
+  "3215009": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A rising probability of a 50+ bp Fed hike implies tighter policy, higher real rates and a stronger US dollar, which raise the opportunity cost of holding non-yielding gold and typically pressure MGC lower.",
+    "counter_thesis": "A 50+ bp hike would signal that inflation is out of control or that the Fed is behind the curve, which can lift inflation-hedge and safe-haven demand for gold. Gold has also at times rallied on policy-stress signals, so the sign could flip.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the Fed will increase interest rates by 50+ bps after the December 2026 meeting."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The current YES probability is 0.0965."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:02.725634+00:00",
+    "analysed_question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+   }
+  },
+  "3215012": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A rising probability of no change means fewer expected rate cuts, which supports higher real rates and a firmer US dollar, the main headwinds for non-yielding gold. The hold-vs-cut repricing runs through real rates and the dollar, a well-known channel for gold.",
+    "counter_thesis": "A no-change outcome can reflect a resilient economy and inflation concerns that keep real yields elevated and the dollar firm, which is bearish for gold; but it can equally mean cuts were not needed because of stable conditions, so the sign depends on why the Fed holds.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether there will be no change in Fed interest rates after the January 2027 meeting."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The market's YES probability is 0.365."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:06.654713+00:00",
+    "analysed_question": "Will there be no change in Fed interest rates after the January 2027 meeting?"
+   }
+  },
+  "3399468": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "INDIRECT",
+    "direction": "SHORT",
+    "transmission_clear": false,
+    "thesis": "Higher probability the ceasefire holds reduces geopolitical escalation risk and safe-haven demand for gold, a mildly bearish effect for MGC. The link is indirect and modest.",
+    "counter_thesis": "A lasting ceasefire could weigh on risk premia broadly and bolster the dollar or risk appetite, yet gold may also rally if lower oil lowers inflation and lets rates fall; the sign is not unambiguous.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "Market asks whether the Israel x Iran ceasefire continues through December 31."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "Market topics are geopolitical_escalation and iran."
+     }
+    ],
+    "uncertainty": "HIGH",
+    "validity_window_minutes": 240,
+    "issues": [
+     "TRANSMISSION_UNCLEAR",
+     "RELEVANCE_INDIRECT",
+     "UNCERTAINTY_HIGH"
+    ],
+    "valid_until": "2026-11-13T05:18:12.089604+00:00",
+    "analysed_question": "Israel x Iran ceasefire continues through December 31?"
+   },
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A rising probability of the ceasefire holding lowers the risk premium on Middle East supply and Strait of Hormuz transit, pressuring WTI crude lower. Supply-disruption risk is the dominant channel.",
+    "counter_thesis": "The ceasefire probability is already priced at 64.5%, so a further rise may barely move crude; a lasting peace could also normalise Iranian exports and add supply, strengthening the bearish case rather than the opposite sign.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "Market asks whether the Israel x Iran ceasefire continues through December 31."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "YES probability is currently 0.645."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "Market topics are geopolitical_escalation and iran."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:12.089604+00:00",
+    "analysed_question": "Israel x Iran ceasefire continues through December 31?"
+   }
+  },
+  "4620900": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "A higher probability of a Fed rate hike implies higher real rates and a firmer US dollar, which raises the opportunity cost of holding non-yielding gold and is typically bearish for gold futures.",
+    "counter_thesis": "A hike signalling an inflation problem or Fed credibility concerns could trigger safe-haven or inflation-hedge buying of gold, and a hike at 96.6% may already be priced in, so incremental probability changes could have a muted or inverted effect.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether there will be another Fed rate hike in 2026."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is 0.966, with best bid/ask of 0.964/0.968."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged with the fed_policy topic."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:15.588695+00:00",
+    "analysed_question": "Another Fed rate hike in 2026?"
+   }
+  },
+  "4906128": {
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "SHORT",
+    "transmission_clear": true,
+    "thesis": "If the YES probability rises, the US is more likely to end its blockade of Iran. That would lift constraints on Iranian crude exports and so add to expected supply, which is bearish for WTI. The market topic is Iran and the channel is supply and sanctions-related. The sign is judged SHORT because the supply effect is expected to dominate. The evidence does not describe the blockade's mechanics, so the sign is not fully confirmed.",
+    "counter_thesis": "A formal US announcement ending a blockade could be a de-escalation signal that lowers the geopolitical risk premium and reduces the odds of conflict disrupting regional flows. It might also coincide with a broader deal that returns more supply later, which would push crude down.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the US announces an end of the Iranian blockade by November 30, 2026."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The market-implied YES probability is 0.085."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:20.143906+00:00",
+    "analysed_question": "US announces end of Iranian blockade by November 30, 2026?"
+   }
+  },
+  "665374": {
+   "MGC": {
+    "asset": "MGC",
+    "relevance": "DIRECT",
+    "direction": "LONG",
+    "transmission_clear": true,
+    "thesis": "A higher probability of a US invasion of Iran raises geopolitical escalation risk and safe-haven demand, which typically supports gold prices.",
+    "counter_thesis": "A rising invasion probability could strengthen the dollar via flight to USD or trigger risk-off liquidation and margin-driven selling of gold, and the move may already be priced given the low probability.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the U.S. will invade Iran before 2027."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged with geopolitical_escalation and iran."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is currently 0.075."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:25.370723+00:00",
+    "analysed_question": "Will the U.S. invade Iran before 2027?"
+   },
+   "MCL": {
+    "asset": "MCL",
+    "relevance": "DIRECT",
+    "direction": "LONG",
+    "transmission_clear": true,
+    "thesis": "Iran is a major oil producer bordering the Strait of Hormuz, so a higher invasion probability raises the risk of supply disruption, transit risk and sanctions, which supports WTI crude prices.",
+    "counter_thesis": "A US invasion could be quick or paired with demand-destruction and risk-off sentiment, or be accompanied by SPR releases and OPEC spare capacity, capping or reversing the crude price rise.",
+    "supporting_evidence": [
+     {
+      "evidence_id": "market:question",
+      "statement": "The market asks whether the U.S. will invade Iran before 2027."
+     },
+     {
+      "evidence_id": "market:topics",
+      "statement": "The market is tagged with geopolitical_escalation and iran."
+     },
+     {
+      "evidence_id": "market:yes_probability",
+      "statement": "The YES probability is currently 0.075."
+     }
+    ],
+    "uncertainty": "MEDIUM",
+    "validity_window_minutes": 240,
+    "issues": [],
+    "valid_until": "2026-11-13T05:18:25.370723+00:00",
+    "analysed_question": "Will the U.S. invade Iran before 2027?"
+   }
+  }
+ },
+ "calls": [
+  {
+   "kind": "transmission",
+   "market_id": "1535973",
+   "question": "Iran leadership change by December 31?",
+   "assets": [
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:28.930276+00:00",
+   "status": "OK",
+   "problems": [
+    "MCL:DIRECTION_UNKNOWN"
+   ],
+   "analysis": {
+    "market_id": "1535973",
+    "as_of": "2026-11-13T01:17:28.930276+00:00",
+    "views": [
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "UNKNOWN",
+      "transmission_clear": false,
+      "thesis": "Iran is a significant oil producer and sanctions/transit risk driver, so a leadership change could alter supply expectations: a moderating successor and eased sanctions would add barrels (bearish), while turmoil would add risk premium (bullish).",
+      "counter_thesis": "A leadership change could be a regime-collapse or succession-conflict scenario that disrupts Iranian output and Strait of Hormuz transit, pushing crude higher on supply-risk premium, at least initially.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether Iran's leadership will change by December 31."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The market-implied YES probability is 0.07, so the event is priced as unlikely."
+       }
+      ],
+      "uncertainty": "HIGH",
+      "validity_window_minutes": 240,
+      "issues": [
+       "DIRECTION_UNKNOWN",
+       "TRANSMISSION_UNCLEAR",
+       "UNCERTAINTY_HIGH"
+      ],
+      "valid_until": "2026-11-13T05:17:33.348866+00:00",
+      "analysed_question": "Iran leadership change by December 31?"
+     }
+    ]
+   },
+   "usable_assets": [],
+   "latency_seconds": 4.42
+  },
+  {
+   "kind": "transmission",
+   "market_id": "1633611",
+   "question": "Will China invade Taiwan by December 31, 2027?",
+   "assets": [
+    "MGC"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:33.348866+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "1633611",
+    "as_of": "2026-11-13T01:17:33.348866+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "LONG",
+      "transmission_clear": true,
+      "thesis": "A rising probability of a Chinese invasion of Taiwan raises geopolitical escalation risk, which increases safe-haven demand for gold and tends to push gold futures higher.",
+      "counter_thesis": "A Chinese invasion of Taiwan could trigger a global risk-off liquidity crunch, a surge in the US dollar, and forced liquidation or sanctions-related dislocations that temporarily pressure gold; with only a 7.5% probability priced over a long horizon, small moves in this market may also carry no tradable signal for gold.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether China will invade Taiwan by December 31, 2027."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged as geopolitical_escalation."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is currently 0.075."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:17:37.902533+00:00",
+      "analysed_question": "Will China invade Taiwan by December 31, 2027?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MGC"
+   ],
+   "latency_seconds": 4.55
+  },
+  {
+   "kind": "transmission",
+   "market_id": "2126461",
+   "question": "Will Crude Oil reach a new all-time high by December 31?",
+   "assets": [
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:37.902533+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "2126461",
+    "as_of": "2026-11-13T01:17:37.902533+00:00",
+    "views": [
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "LONG",
+      "transmission_clear": true,
+      "thesis": "The market resolves on the crude oil price itself, so a rising YES probability mechanically reflects a higher expected crude price path, which maps to MCL (WTI futures) moving up. The channel is a direct price-level link rather than an indirect macro transmission.",
+      "counter_thesis": "The market is a derivative of the crude price rather than a driver of it, and at a 4.5% probability the move is mostly noise or a one-off spike; a rising probability could reflect a brief squeeze that quickly mean-reverts, so the sign of any lasting tradable edge is not guaranteed.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether Crude Oil will reach a new all-time high by December 31."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The current YES probability is 0.045."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged with the topic crude_price."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:17:41.752987+00:00",
+      "analysed_question": "Will Crude Oil reach a new all-time high by December 31?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 3.84
+  },
+  {
+   "kind": "transmission",
+   "market_id": "2176270",
+   "question": "Strait of Hormuz traffic returns to normal by December 31?",
+   "assets": [
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:41.753987+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "2176270",
+    "as_of": "2026-11-13T01:17:41.753987+00:00",
+    "views": [
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "Hormuz is a major crude transit chokepoint, so a rising probability that traffic returns to normal reduces supply-disruption and transit risk premium, which is bearish for WTI crude.",
+      "counter_thesis": "A normalization of Hormuz traffic may already be priced in, so the market could treat the resolution as a long-expected event with a muted price reaction, or the sign could be offset by demand-side or OPEC supply-response factors.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether Strait of Hormuz traffic returns to normal by December 31."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is 0.065, implying the market currently sees a return to normal as unlikely."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:17:45.668618+00:00",
+      "analysed_question": "Strait of Hormuz traffic returns to normal by December 31?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 3.92
+  },
+  {
+   "kind": "transmission",
+   "market_id": "2696747",
+   "question": "US-Iran Final Nuclear Deal by December 31, 2026?",
+   "assets": [
+    "MGC",
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:45.668618+00:00",
+   "status": "OK",
+   "problems": [
+    "MGC:TRANSMISSION_UNCLEAR"
+   ],
+   "analysis": {
+    "market_id": "2696747",
+    "as_of": "2026-11-13T01:17:45.668618+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "INDIRECT",
+      "direction": "SHORT",
+      "transmission_clear": false,
+      "thesis": "A higher chance of a final deal implies reduced geopolitical tension and less safe-haven demand, which mildly weighs on gold. The link is secondary and the low probability limits the impact.",
+      "counter_thesis": "A final deal could lower the oil price and inflation expectations, lifting real-rate-sensitive gold; deal progress could also weaken the dollar via risk-on flows, which would support gold rather than hurt it.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether a US-Iran final nuclear deal will be reached by December 31, 2026."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged geopolitical_escalation and iran."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The current YES probability is 0.075."
+       }
+      ],
+      "uncertainty": "HIGH",
+      "validity_window_minutes": 240,
+      "issues": [
+       "TRANSMISSION_UNCLEAR",
+       "RELEVANCE_INDIRECT",
+       "UNCERTAINTY_HIGH"
+      ],
+      "valid_until": "2026-11-13T05:17:51.688726+00:00",
+      "analysed_question": "US-Iran Final Nuclear Deal by December 31, 2026?"
+     },
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A final nuclear deal would likely lead to sanctions relief and a return of Iranian crude exports, adding supply and removing a geopolitical risk premium, which is bearish for WTI. A rising YES probability therefore points to lower crude prices.",
+      "counter_thesis": "Market-pricing of a deal may already be minimal at 7.5%, and a deal could coincide with demand optimism or OPEC+ supply responses that offset the bearish supply effect; escalation risk premia may also be small in the current regime.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether a US-Iran final nuclear deal will be reached by December 31, 2026."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged geopolitical_escalation and iran."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The current YES probability is 0.075."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 360,
+      "issues": [],
+      "valid_until": "2026-11-13T07:17:51.688726+00:00",
+      "analysed_question": "US-Iran Final Nuclear Deal by December 31, 2026?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 6.02
+  },
+  {
+   "kind": "transmission",
+   "market_id": "3128886",
+   "question": "US announces end of Iranian blockade by December 31, 2026?",
+   "assets": [
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:51.688726+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "3128886",
+    "as_of": "2026-11-13T01:17:51.688726+00:00",
+    "views": [
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A rising probability that the US ends an Iranian blockade implies more Iranian crude and transit access returning to the market, easing supply and geopolitical risk premium and pressuring WTI lower.",
+      "counter_thesis": "A US announcement ending a blockade may signal de-escalation with Iran and broader sanctions relief that adds Iranian barrels to supply, or the blockade may be a minor or symbolic measure with little physical effect on flows. In that case the announcement could even coincide with improved risk appetite and demand, making the sign ambiguous.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the US announces the end of the Iranian blockade by December 31, 2026."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged with the topic iran."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The market's YES probability is 0.2735."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:17:55.720798+00:00",
+      "analysed_question": "US announces end of Iranian blockade by December 31, 2026?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 4.03
+  },
+  {
+   "kind": "transmission",
+   "market_id": "3215008",
+   "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+   "assets": [
+    "MGC"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:55.720798+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "3215008",
+    "as_of": "2026-11-13T01:17:55.720798+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A higher probability of a Fed rate hike raises expected real rates and supports the US dollar, which raises the opportunity cost of holding non-yielding gold and pressures MGC lower.",
+      "counter_thesis": "A Fed hike at 88.5% is largely priced in, so a further rise in probability adds little; a hike could also signal credible inflation-fighting that lowers inflation expectations and supports gold, or reflect rising inflation/risk that boosts safe-haven demand.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the Fed will increase interest rates by 25 bps after the December 2026 meeting."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is currently 0.885."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:17:58.984878+00:00",
+      "analysed_question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MGC"
+   ],
+   "latency_seconds": 3.27
+  },
+  {
+   "kind": "transmission",
+   "market_id": "3215009",
+   "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+   "assets": [
+    "MGC"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:17:58.984878+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "3215009",
+    "as_of": "2026-11-13T01:17:58.984878+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A rising probability of a 50+ bp Fed hike implies tighter policy, higher real rates and a stronger US dollar, which raise the opportunity cost of holding non-yielding gold and typically pressure MGC lower.",
+      "counter_thesis": "A 50+ bp hike would signal that inflation is out of control or that the Fed is behind the curve, which can lift inflation-hedge and safe-haven demand for gold. Gold has also at times rallied on policy-stress signals, so the sign could flip.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the Fed will increase interest rates by 50+ bps after the December 2026 meeting."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The current YES probability is 0.0965."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:02.725634+00:00",
+      "analysed_question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MGC"
+   ],
+   "latency_seconds": 3.75
+  },
+  {
+   "kind": "transmission",
+   "market_id": "3215012",
+   "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+   "assets": [
+    "MGC"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:18:02.725634+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "3215012",
+    "as_of": "2026-11-13T01:18:02.725634+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A rising probability of no change means fewer expected rate cuts, which supports higher real rates and a firmer US dollar, the main headwinds for non-yielding gold. The hold-vs-cut repricing runs through real rates and the dollar, a well-known channel for gold.",
+      "counter_thesis": "A no-change outcome can reflect a resilient economy and inflation concerns that keep real yields elevated and the dollar firm, which is bearish for gold; but it can equally mean cuts were not needed because of stable conditions, so the sign depends on why the Fed holds.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether there will be no change in Fed interest rates after the January 2027 meeting."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The market's YES probability is 0.365."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:06.654713+00:00",
+      "analysed_question": "Will there be no change in Fed interest rates after the January 2027 meeting?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MGC"
+   ],
+   "latency_seconds": 3.92
+  },
+  {
+   "kind": "transmission",
+   "market_id": "3399468",
+   "question": "Israel x Iran ceasefire continues through December 31?",
+   "assets": [
+    "MGC",
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:18:06.654713+00:00",
+   "status": "OK",
+   "problems": [
+    "MGC:TRANSMISSION_UNCLEAR"
+   ],
+   "analysis": {
+    "market_id": "3399468",
+    "as_of": "2026-11-13T01:18:06.654713+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "INDIRECT",
+      "direction": "SHORT",
+      "transmission_clear": false,
+      "thesis": "Higher probability the ceasefire holds reduces geopolitical escalation risk and safe-haven demand for gold, a mildly bearish effect for MGC. The link is indirect and modest.",
+      "counter_thesis": "A lasting ceasefire could weigh on risk premia broadly and bolster the dollar or risk appetite, yet gold may also rally if lower oil lowers inflation and lets rates fall; the sign is not unambiguous.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "Market asks whether the Israel x Iran ceasefire continues through December 31."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "Market topics are geopolitical_escalation and iran."
+       }
+      ],
+      "uncertainty": "HIGH",
+      "validity_window_minutes": 240,
+      "issues": [
+       "TRANSMISSION_UNCLEAR",
+       "RELEVANCE_INDIRECT",
+       "UNCERTAINTY_HIGH"
+      ],
+      "valid_until": "2026-11-13T05:18:12.089604+00:00",
+      "analysed_question": "Israel x Iran ceasefire continues through December 31?"
+     },
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A rising probability of the ceasefire holding lowers the risk premium on Middle East supply and Strait of Hormuz transit, pressuring WTI crude lower. Supply-disruption risk is the dominant channel.",
+      "counter_thesis": "The ceasefire probability is already priced at 64.5%, so a further rise may barely move crude; a lasting peace could also normalise Iranian exports and add supply, strengthening the bearish case rather than the opposite sign.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "Market asks whether the Israel x Iran ceasefire continues through December 31."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "YES probability is currently 0.645."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "Market topics are geopolitical_escalation and iran."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:12.089604+00:00",
+      "analysed_question": "Israel x Iran ceasefire continues through December 31?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 5.44
+  },
+  {
+   "kind": "transmission",
+   "market_id": "4620900",
+   "question": "Another Fed rate hike in 2026?",
+   "assets": [
+    "MGC"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:18:12.089604+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "4620900",
+    "as_of": "2026-11-13T01:18:12.089604+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "A higher probability of a Fed rate hike implies higher real rates and a firmer US dollar, which raises the opportunity cost of holding non-yielding gold and is typically bearish for gold futures.",
+      "counter_thesis": "A hike signalling an inflation problem or Fed credibility concerns could trigger safe-haven or inflation-hedge buying of gold, and a hike at 96.6% may already be priced in, so incremental probability changes could have a muted or inverted effect.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether there will be another Fed rate hike in 2026."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is 0.966, with best bid/ask of 0.964/0.968."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged with the fed_policy topic."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:15.588695+00:00",
+      "analysed_question": "Another Fed rate hike in 2026?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MGC"
+   ],
+   "latency_seconds": 3.5
+  },
+  {
+   "kind": "transmission",
+   "market_id": "4906128",
+   "question": "US announces end of Iranian blockade by November 30, 2026?",
+   "assets": [
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:18:15.588695+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "4906128",
+    "as_of": "2026-11-13T01:18:15.588695+00:00",
+    "views": [
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "SHORT",
+      "transmission_clear": true,
+      "thesis": "If the YES probability rises, the US is more likely to end its blockade of Iran. That would lift constraints on Iranian crude exports and so add to expected supply, which is bearish for WTI. The market topic is Iran and the channel is supply and sanctions-related. The sign is judged SHORT because the supply effect is expected to dominate. The evidence does not describe the blockade's mechanics, so the sign is not fully confirmed.",
+      "counter_thesis": "A formal US announcement ending a blockade could be a de-escalation signal that lowers the geopolitical risk premium and reduces the odds of conflict disrupting regional flows. It might also coincide with a broader deal that returns more supply later, which would push crude down.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the US announces an end of the Iranian blockade by November 30, 2026."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The market-implied YES probability is 0.085."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:20.143906+00:00",
+      "analysed_question": "US announces end of Iranian blockade by November 30, 2026?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL"
+   ],
+   "latency_seconds": 4.56
+  },
+  {
+   "kind": "transmission",
+   "market_id": "665374",
+   "question": "Will the U.S. invade Iran before 2027?",
+   "assets": [
+    "MGC",
+    "MCL"
+   ],
+   "model_version": "anthropic:claude-sonnet-5-5:h3-transmission-v1",
+   "requested_at": "2026-11-13T01:18:20.144904+00:00",
+   "status": "OK",
+   "problems": [],
+   "analysis": {
+    "market_id": "665374",
+    "as_of": "2026-11-13T01:18:20.144904+00:00",
+    "views": [
+     {
+      "asset": "MGC",
+      "relevance": "DIRECT",
+      "direction": "LONG",
+      "transmission_clear": true,
+      "thesis": "A higher probability of a US invasion of Iran raises geopolitical escalation risk and safe-haven demand, which typically supports gold prices.",
+      "counter_thesis": "A rising invasion probability could strengthen the dollar via flight to USD or trigger risk-off liquidation and margin-driven selling of gold, and the move may already be priced given the low probability.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the U.S. will invade Iran before 2027."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged with geopolitical_escalation and iran."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is currently 0.075."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:25.370723+00:00",
+      "analysed_question": "Will the U.S. invade Iran before 2027?"
+     },
+     {
+      "asset": "MCL",
+      "relevance": "DIRECT",
+      "direction": "LONG",
+      "transmission_clear": true,
+      "thesis": "Iran is a major oil producer bordering the Strait of Hormuz, so a higher invasion probability raises the risk of supply disruption, transit risk and sanctions, which supports WTI crude prices.",
+      "counter_thesis": "A US invasion could be quick or paired with demand-destruction and risk-off sentiment, or be accompanied by SPR releases and OPEC spare capacity, capping or reversing the crude price rise.",
+      "supporting_evidence": [
+       {
+        "evidence_id": "market:question",
+        "statement": "The market asks whether the U.S. will invade Iran before 2027."
+       },
+       {
+        "evidence_id": "market:topics",
+        "statement": "The market is tagged with geopolitical_escalation and iran."
+       },
+       {
+        "evidence_id": "market:yes_probability",
+        "statement": "The YES probability is currently 0.075."
+       }
+      ],
+      "uncertainty": "MEDIUM",
+      "validity_window_minutes": 240,
+      "issues": [],
+      "valid_until": "2026-11-13T05:18:25.370723+00:00",
+      "analysed_question": "Will the U.S. invade Iran before 2027?"
+     }
+    ]
+   },
+   "usable_assets": [
+    "MCL",
+    "MGC"
+   ],
+   "latency_seconds": 5.22
+  }
+ ]
+}
