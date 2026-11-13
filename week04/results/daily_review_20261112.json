@@ -1,0 +1,1650 @@
+{
+  "business_date": "2026-11-12",
+  "timezone": "Asia/Seoul",
+  "checked_at": "2026-11-12T15:53:35.504427+09:00",
+  "scope": "현재 프로젝트에 저장된 오늘 국내 모의 실행 로그와 앱 계좌 캐시를 읽기 전용으로 점검",
+  "strategy": {
+    "stock": "삼성전자 주식선물 2026-12 A116C000",
+    "index": "미니코스피200 선물 2026-12 A056C000",
+    "daily_beta": 1.1854054685860544,
+    "beta_price_dates": [
+      "2026-10-14",
+      "2026-11-11"
+    ],
+    "beta_return_samples": 20,
+    "z_baseline_completed_common_minute_bars": 60,
+    "entry_abs_z": [
+      2,
+      3.5
+    ],
+    "max_holding_seconds": 3600,
+    "cost_filter_enabled": false,
+    "approval_is_final": true
+  },
+  "totals": {
+    "rule_candidates": 9,
+    "completed_pairs": 8,
+    "unique_orders": 32,
+    "target_exits": 4,
+    "stop_exits": 4,
+    "remaining_tracked_positions": 0,
+    "all_tracked_orders_filled": true,
+    "last_close": "2026-11-12T14:34:27.890363+09:00",
+    "latest_run_success": false,
+    "latest_run_stopped_at": "2026-11-12T15:36:09.009593+09:00",
+    "latest_run_stop_reason": "invalid_best_bid: A116C000 KB bid_pric_1=0 / bid_qty_1=0",
+    "latest_run_http_requests": 182,
+    "latest_run_http_non_200": 0,
+    "latest_run_429": 0,
+    "no_new_candidates_or_orders_after_1500": true
+  },
+  "account_cache": {
+    "fetchedAt": "2026-11-12T13:40:03+09:00",
+    "futuresRealisedPl": -230000.0,
+    "totalPl": -230000.0,
+    "fee": 21318.0,
+    "nightFee": 0.0,
+    "amounts": {
+      "start": 100000000.0,
+      "orderable": 99748682.0,
+      "withdrawable": 99748682.0,
+      "initialMargin": 0.0,
+      "maintenanceMargin": 0.0
+    }
+  },
+  "confirmed_first_three_trades_net_krw": -251318,
+  "after_third_trade_account_update_available": true,
+  "later_five_quote_gross_estimate_krw": -570000,
+  "later_five_candidate_fee_estimate_krw": 34284.679000000004,
+  "provisional_day_net_krw": -855602.679,
+  "provisional_day_net_notice": "기존 값은 13:40 저장 당시의 잠정 추정치다. 최종 확인값은 final_settlement의 선물정산차금·수수료 대조를 따른다.",
+  "trade_account_attribution_notice": "거래별 계좌 손익 배분은 다른 국내 거래가 없었다는 전제. LLM API 비용은 계좌 순손익에서 제외.",
+  "quote_decomposition_notice": "중간호가 변화와 호가 비용은 관측 호가를 이용한 설명용 추정치다. 계좌 손익에 다시 차감하지 않는다. 미분해 차이는 확인된 슬리피지가 아니다.",
+  "llm": {
+    "candidate_reviews": 9,
+    "api_calls": 18,
+    "actual_response_model": "claude-sonnet-5-5",
+    "synthetic_responses": 0,
+    "policy_follow_quant": 9,
+    "trades_executed": 8,
+    "early_blocked_after_enter": 1,
+    "early_block_reason": "additional_risk_recheck_failed / NATIVE_EXECUTABLE_SIGNAL_NOT_VALID",
+    "input_tokens": 533307,
+    "output_tokens": 18024,
+    "estimated_cost_usd": 1.246854,
+    "cost_is_log_estimate_not_invoice": true,
+    "executed_review_latency_seconds": {
+      "min": 17.108721,
+      "mean": 18.41389125,
+      "max": 20.51153
+    },
+    "raw_conflict_counts": {
+      "NONE": 8,
+      "WEAK": 1
+    },
+    "material_true": 0,
+    "direct_conflict_true": 0,
+    "raw_direction_effect": "UNKNOWN for all nine assessments",
+    "judgement_changed_to_opposite_by_code": false,
+    "policy_role": "검증된 신규 기업정보가 보유기간 내 매매 방향과 강하게 충돌하면 거절하고, 나머지는 규칙 후보를 따른다.",
+    "newsroom_collection_cycles": 350,
+    "newsroom_incomplete_cycles": 0,
+    "documents_in_executed_reviews": 7,
+    "executed_document_novelty": "REPEATED",
+    "citation_offset_repairs": 29,
+    "holding_horizon_confusion_count": 1,
+    "holding_horizon_confusion_candidate_id": "568ffb0d0ffb331276fc",
+    "economic_benefit_validated": false
+  },
+  "trades": [
+    {
+      "number": 1,
+      "candidate_id": "568ffb0d0ffb331276fc",
+      "run": "approved_pipeline_demo_20261112_113059_218104_afc40e",
+      "candidate_at": "2026-11-12T11:36:02.037869+09:00",
+      "reviewed_at": "2026-11-12T11:36:19.435510+09:00",
+      "entry_filled_at": "2026-11-12T11:36:23.350240+09:00",
+      "closed_at": "2026-11-12T11:58:08.443828+09:00",
+      "direction": "LONG_SPREAD",
+      "stock_quantity": 17,
+      "index_quantity": 1,
+      "signal_z": -2.778701457072864,
+      "close_reason": "spread_stop",
+      "llm_latency_seconds": 17.397641,
+      "holding_seconds": 1305.093588,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000540",
+        "0000000541",
+        "0000000574",
+        "0000000575"
+      ],
+      "quote_price_effect_estimate_krw": -49000,
+      "quote_bid_ask_cost_estimate_krw": 89000,
+      "quote_gross_estimate_krw": -138000,
+      "account_interval_gross_krw": -138000,
+      "account_interval_fee_krw": 7378,
+      "account_interval_net_krw": -145378,
+      "unallocated_difference_krw": 0,
+      "candidate_fee_estimate_krw": 7419.072,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": null
+    },
+    {
+      "number": 2,
+      "candidate_id": "f8abd9ca32b615c9d9ba",
+      "run": "approved_pipeline_demo_20261112_120150_482599_2b938d",
+      "candidate_at": "2026-11-12T12:11:27.096845+09:00",
+      "reviewed_at": "2026-11-12T12:11:44.205566+09:00",
+      "entry_filled_at": "2026-11-12T12:11:56.341673+09:00",
+      "closed_at": "2026-11-12T12:17:16.490641+09:00",
+      "direction": "LONG_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": -2.3513303134015073,
+      "close_reason": "spread_target",
+      "llm_latency_seconds": 17.108721,
+      "holding_seconds": 320.148968,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000588",
+        "0000000589",
+        "0000000597",
+        "0000000598"
+      ],
+      "quote_price_effect_estimate_krw": 65500,
+      "quote_bid_ask_cost_estimate_krw": 83500,
+      "quote_gross_estimate_krw": -18000,
+      "account_interval_gross_krw": -20000,
+      "account_interval_fee_krw": 7014,
+      "account_interval_net_krw": -27014,
+      "unallocated_difference_krw": -2000,
+      "candidate_fee_estimate_krw": 7023.084000000001,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": null
+    },
+    {
+      "number": 3,
+      "candidate_id": "ea02cfdbd54c472ca10f",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T13:29:05.244885+09:00",
+      "reviewed_at": "2026-11-12T13:29:22.562720+09:00",
+      "entry_filled_at": "2026-11-12T13:29:34.699828+09:00",
+      "closed_at": "2026-11-12T13:30:50.085537+09:00",
+      "direction": "LONG_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": -2.0996821997450756,
+      "close_reason": "spread_target",
+      "llm_latency_seconds": 17.317835,
+      "holding_seconds": 75.385709,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000721",
+        "0000000722",
+        "0000000729",
+        "0000000730"
+      ],
+      "quote_price_effect_estimate_krw": 13000,
+      "quote_bid_ask_cost_estimate_krw": 84000,
+      "quote_gross_estimate_krw": -71000,
+      "account_interval_gross_krw": -72000,
+      "account_interval_fee_krw": 6926,
+      "account_interval_net_krw": -78926,
+      "unallocated_difference_krw": -1000,
+      "candidate_fee_estimate_krw": 6941.947,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": null
+    },
+    {
+      "number": 4,
+      "candidate_id": "ef7748093e4a931c2127",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T14:06:02.142554+09:00",
+      "reviewed_at": "2026-11-12T14:06:20.437662+09:00",
+      "entry_filled_at": "2026-11-12T14:06:32.564676+09:00",
+      "closed_at": "2026-11-12T14:07:41.884953+09:00",
+      "direction": "LONG_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": -2.309532996695526,
+      "close_reason": "spread_target",
+      "llm_latency_seconds": 18.295108,
+      "holding_seconds": 69.320277,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000795",
+        "0000000796",
+        "0000000798",
+        "0000000799"
+      ],
+      "quote_price_effect_estimate_krw": -12000,
+      "quote_bid_ask_cost_estimate_krw": 84000,
+      "quote_gross_estimate_krw": -96000,
+      "account_interval_gross_krw": null,
+      "account_interval_fee_krw": null,
+      "account_interval_net_krw": null,
+      "unallocated_difference_krw": null,
+      "candidate_fee_estimate_krw": 6862.347000000001,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": -102862.347
+    },
+    {
+      "number": 5,
+      "candidate_id": "75af6cfb68dea3e216af",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T14:12:02.025784+09:00",
+      "reviewed_at": "2026-11-12T14:12:22.537314+09:00",
+      "entry_filled_at": "2026-11-12T14:12:34.668884+09:00",
+      "closed_at": "2026-11-12T14:12:55.008707+09:00",
+      "direction": "LONG_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": -2.0469057844312095,
+      "close_reason": "spread_target",
+      "llm_latency_seconds": 20.51153,
+      "holding_seconds": 20.339823,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000816",
+        "0000000817",
+        "0000000818",
+        "0000000819"
+      ],
+      "quote_price_effect_estimate_krw": 49000,
+      "quote_bid_ask_cost_estimate_krw": 83000,
+      "quote_gross_estimate_krw": -34000,
+      "account_interval_gross_krw": null,
+      "account_interval_fee_krw": null,
+      "account_interval_net_krw": null,
+      "unallocated_difference_krw": null,
+      "candidate_fee_estimate_krw": 6846.021,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": -40846.021
+    },
+    {
+      "number": 6,
+      "candidate_id": "89bf8201199985013f4a",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T14:18:08.139198+09:00",
+      "reviewed_at": "2026-11-12T14:18:27.048765+09:00",
+      "entry_filled_at": "2026-11-12T14:18:39.195173+09:00",
+      "closed_at": "2026-11-12T14:19:11.728480+09:00",
+      "direction": "SHORT_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": 2.338772207222545,
+      "close_reason": "spread_stop",
+      "llm_latency_seconds": 18.909567,
+      "holding_seconds": 32.533307,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000828",
+        "0000000830",
+        "0000000833",
+        "0000000834"
+      ],
+      "quote_price_effect_estimate_krw": -77000,
+      "quote_bid_ask_cost_estimate_krw": 83000,
+      "quote_gross_estimate_krw": -160000,
+      "account_interval_gross_krw": null,
+      "account_interval_fee_krw": null,
+      "account_interval_net_krw": null,
+      "unallocated_difference_krw": null,
+      "candidate_fee_estimate_krw": 6827.2880000000005,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": -166827.288
+    },
+    {
+      "number": 7,
+      "candidate_id": "a99f6685912b0b7c5c2f",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T14:26:03.265877+09:00",
+      "reviewed_at": "2026-11-12T14:26:21.436171+09:00",
+      "entry_filled_at": "2026-11-12T14:26:33.602946+09:00",
+      "closed_at": "2026-11-12T14:27:12.281556+09:00",
+      "direction": "SHORT_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": 2.0724173923416003,
+      "close_reason": "spread_stop",
+      "llm_latency_seconds": 18.170294,
+      "holding_seconds": 38.67861,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000851",
+        "0000000852",
+        "0000000853",
+        "0000000854"
+      ],
+      "quote_price_effect_estimate_krw": -7500,
+      "quote_bid_ask_cost_estimate_krw": 84500,
+      "quote_gross_estimate_krw": -92000,
+      "account_interval_gross_krw": null,
+      "account_interval_fee_krw": null,
+      "account_interval_net_krw": null,
+      "unallocated_difference_krw": null,
+      "candidate_fee_estimate_krw": 6859.128000000001,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": -98859.128
+    },
+    {
+      "number": 8,
+      "candidate_id": "d9c40d6a673835cd023a",
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "candidate_at": "2026-11-12T14:32:04.024802+09:00",
+      "reviewed_at": "2026-11-12T14:32:23.625236+09:00",
+      "entry_filled_at": "2026-11-12T14:32:35.784295+09:00",
+      "closed_at": "2026-11-12T14:34:27.890363+09:00",
+      "direction": "SHORT_SPREAD",
+      "stock_quantity": 16,
+      "index_quantity": 1,
+      "signal_z": 2.3568171116343968,
+      "close_reason": "spread_stop",
+      "llm_latency_seconds": 19.600434,
+      "holding_seconds": 112.106068,
+      "all_orders_filled": true,
+      "flat_verified": true,
+      "position_active": false,
+      "order_ids": [
+        "0000000863",
+        "0000000864",
+        "0000000871",
+        "0000000872"
+      ],
+      "quote_price_effect_estimate_krw": -103500,
+      "quote_bid_ask_cost_estimate_krw": 84500,
+      "quote_gross_estimate_krw": -188000,
+      "account_interval_gross_krw": null,
+      "account_interval_fee_krw": null,
+      "account_interval_net_krw": null,
+      "unallocated_difference_krw": null,
+      "candidate_fee_estimate_krw": 6889.895,
+      "net_estimate_if_unrecorded_fill_difference_zero_krw": -194889.895
+    }
+  ],
+  "runs": [
+    {
+      "run": "approved_pipeline_demo_20261112_090133_957387_532e8a",
+      "success": false,
+      "error": "사용자 종료 요청",
+      "failure_reason": null,
+      "counts": {
+        "events": 22372,
+        "observations": 22055,
+        "candidates": 1,
+        "llm_decisions": 1,
+        "reviewed_candidates": 0,
+        "ws_messages": 53947
+      },
+      "llm_usage": {
+        "reported_calls": 2,
+        "input_tokens": 52363,
+        "output_tokens": 2168,
+        "estimated_cost_usd": 0.126406,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    },
+    {
+      "run": "approved_pipeline_demo_20261112_093838_141937_24396b",
+      "success": false,
+      "error": "사용자 종료 요청",
+      "failure_reason": null,
+      "counts": {
+        "events": 5136,
+        "observations": 5072,
+        "candidates": 0,
+        "llm_decisions": 0,
+        "reviewed_candidates": 0,
+        "ws_messages": 10681
+      },
+      "llm_usage": {
+        "reported_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    },
+    {
+      "run": "approved_pipeline_demo_20261112_094847_181671_b3315c",
+      "success": false,
+      "error": "사용자 종료 요청",
+      "failure_reason": null,
+      "counts": {
+        "events": 60355,
+        "observations": 53566,
+        "candidates": 0,
+        "llm_decisions": 0,
+        "reviewed_candidates": 0,
+        "ws_messages": 103522
+      },
+      "llm_usage": {
+        "reported_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    },
+    {
+      "run": "approved_pipeline_demo_20261112_113059_218104_afc40e",
+      "success": false,
+      "error": "웹소켓 연결 실패: stream_error / 단계: streaming",
+      "failure_reason": "execution_recovery_required",
+      "counts": {
+        "events": 3033,
+        "observations": 2267,
+        "candidates": 1,
+        "llm_decisions": 1,
+        "reviewed_candidates": 1,
+        "ws_messages": 5971
+      },
+      "llm_usage": {
+        "reported_calls": 2,
+        "input_tokens": 59990,
+        "output_tokens": 1846,
+        "estimated_cost_usd": 0.13844,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    },
+    {
+      "run": "approved_pipeline_demo_20261112_120150_482599_2b938d",
+      "success": false,
+      "error": "웹소켓 연결 실패: stream_error / 단계: streaming",
+      "failure_reason": "market_stream_invalid",
+      "counts": {
+        "events": 24268,
+        "observations": 23605,
+        "candidates": 1,
+        "llm_decisions": 1,
+        "reviewed_candidates": 1,
+        "ws_messages": 51545
+      },
+      "llm_usage": {
+        "reported_calls": 2,
+        "input_tokens": 59978,
+        "output_tokens": 1847,
+        "estimated_cost_usd": 0.138426,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    },
+    {
+      "run": "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "success": false,
+      "error": "웹소켓 연결 실패: stream_error / 단계: streaming",
+      "failure_reason": "market_stream_invalid",
+      "counts": {
+        "events": 55734,
+        "observations": 54539,
+        "candidates": 6,
+        "llm_decisions": 6,
+        "reviewed_candidates": 6,
+        "ws_messages": 113882
+      },
+      "llm_usage": {
+        "reported_calls": 12,
+        "input_tokens": 360976,
+        "output_tokens": 12163,
+        "estimated_cost_usd": 0.843582,
+        "unpriced_calls": 0,
+        "scope": "reported_anthropic_responses",
+        "currency": "USD",
+        "notice": "응답에서 확인한 사용량 기준 추정치이며 미수신 응답 비용·세금은 포함하지 않습니다."
+      }
+    }
+  ],
+  "limitations": [
+    "마지막 저장 계좌 값은 13:40:03으로 4~8차 이후 최종 실현손익은 아직 확인할 수 없다.",
+    "개별 체결평균가가 null이므로 거래별 실제 슬리피지와 가격 손익은 확정 불가.",
+    "목표 청산 4회는 수익 거래 4회를 의미하지 않는다.",
+    "첫 거래는 429 발생 후 약 19분 감시 중단과 복구가 있었다. 중단의 손익 영향은 분해 불가.",
+    "최신 실행 종료는 호가 공백 처리 문제다. 포지션은 종료 전에 모두 청산됐다.",
+    "설정된 뉴스룸 범위 수집 정상은 전체 언론·공시를 완비했다는 뜻이 아니다.",
+    "LLM 거절 사례 및 비사용 대조 실험이 없어 성과 개선 효과는 검증되지 않았다."
+  ],
+  "nonexecuted_candidate_audit": {
+    "notice": "무주문 실행의 핵심 근거를 종합 결과에 보존했다. 원본 실행 폴더는 week04/RESULTS_TO_DELETE로 이동했다. 해당 폴더를 삭제해도 오늘 9후보·18회 모델 호출 집계의 핵심 근거는 여기와 실제 거래 실행에 남는다.",
+    "original_run": "approved_pipeline_demo_20261112_090133_957387_532e8a",
+    "candidate": {
+      "schema_version": "1.0",
+      "created_at": "2026-11-12T09:04:03.018889+09:00",
+      "pair_context": {
+        "strategy": "single_stock_vs_market",
+        "stock_name": "삼성전자",
+        "stock_symbol": "A116C000",
+        "index_name": "미니코스피 F 202612",
+        "index_symbol": "A056C000",
+        "legacy_stock_field": "naver",
+        "legacy_field_is_not_company_identity": true
+      },
+      "expires_at": "2026-11-12T09:04:33.018889+09:00",
+      "data_kind": "live_market",
+      "source": "NH_DOMESTIC_DEMO_WS",
+      "execution_mode": "none",
+      "direction": "SHORT_SPREAD",
+      "model": {
+        "ready": true,
+        "reason": null,
+        "beta": 1.1854054685860544,
+        "r_squared": 0.9617734842480367,
+        "correlation": 0.9807005069071988,
+        "intercept": 0.0009839940147837846,
+        "samples": 20,
+        "source": "NH_DOMESTIC_DEMO",
+        "return_frequency": "daily",
+        "first_price_date": "2026-10-14",
+        "last_price_date": "2026-11-11",
+        "first_return_end": "2026-10-15",
+        "last_return_end": "2026-11-11",
+        "latest_completed_session": "2026-11-11",
+        "latest_close_freshness_verified": true,
+        "calendar_version": "krx-day-2026-reviewed-20261110",
+        "session_date": "2026-11-12",
+        "source_as_of": "2026-11-12T09:01:35.750865+09:00",
+        "market_source": "NH_DOMESTIC_DEMO_REST",
+        "exploratory": true,
+        "calendar_continuity_verified": false,
+        "intraday_mean_reversion_verified": false,
+        "fitted_at": "2026-11-12T09:03:02.137229+09:00",
+        "session_day": "2026-11-12",
+        "beta_source": "daily_returns",
+        "reference_time": "2026-11-11T14:36:00+09:00",
+        "reference_naver": 206000.0,
+        "reference_index": 835.32,
+        "data_kind": "recorded_market",
+        "model_id": "2b1a45f3ca4e11570182"
+      },
+      "signal": {
+        "beta": 1.1854054685860544,
+        "r_squared": 0.9617734842480367,
+        "beta_source": "daily_returns",
+        "beta_return_frequency": "daily",
+        "spread": 0.007652590760177196,
+        "z_score": 2.9696867333665122,
+        "baseline": {
+          "mean": 0.0010348542178873796,
+          "std": 0.0022284291699642615,
+          "samples": 60,
+          "first_bar_end": "2026-11-11T14:37:00+09:00",
+          "last_bar_end": "2026-11-12T09:03:00+09:00"
+        },
+        "model_id": "2b1a45f3ca4e11570182",
+        "return_unit": "decimal"
+      },
+      "sizing": {
+        "ready": true,
+        "naver_quantity": 17,
+        "index_quantity": 1,
+        "effective_beta": 1.192632781267847,
+        "hedge_error": 0.006096911878104683,
+        "gross_notional": 77801000.0,
+        "ideal_quantity_ratio": 0.058467060893723895
+      },
+      "frozen_spread": {
+        "mean": 0.0010317913573197478,
+        "std": 0.0022310214320351287,
+        "samples": 60,
+        "first_bar_end": "2026-11-11T14:37:00+09:00",
+        "last_bar_end": "2026-11-12T09:03:00+09:00",
+        "beta": 1.192632781267847,
+        "reference_naver": 206000.0,
+        "reference_index": 835.32,
+        "cash_scale": 35020000.0,
+        "cash_offset": -0.192632781267847,
+        "target_cash_spread": -6670801.48139173,
+        "stop_cash_spread": -6436410.369742119
+      },
+      "legs": [
+        {
+          "symbol": "A116C000",
+          "name": "삼성전자 주식선물 2026-12",
+          "side": "SELL",
+          "quantity": 17,
+          "multiplier": 10.0,
+          "contract_month": "2026-12",
+          "expiry_date": "2026-12-10"
+        },
+        {
+          "symbol": "A056C000",
+          "name": "미니코스피 F 202612",
+          "side": "BUY",
+          "quantity": 1,
+          "multiplier": 50000.0,
+          "contract_month": "2026-12",
+          "expiry_date": "2026-12-10"
+        }
+      ],
+      "risk_plan": {
+        "max_holding_seconds": 3600,
+        "flatten_at": "2026-11-12T15:30:00+09:00",
+        "requires_account_margin_and_loss_checks": true,
+        "requires_two_leg_fill_management": true
+      },
+      "snapshot": {
+        "observed_at": "2026-11-12T09:04:03.018889+09:00",
+        "data_kind": "live_market",
+        "source": "NH_DOMESTIC_DEMO_WS",
+        "naver": {
+          "symbol": "A116C000",
+          "bar_end": "2026-11-12T09:04:00+09:00",
+          "close": 209500.0,
+          "volume": 6254,
+          "bid": 209500.0,
+          "ask": 210000.0,
+          "bid_qty": 4878,
+          "ask_qty": 1728,
+          "quote_time": "2026-11-12T09:04:02.720379+09:00"
+        },
+        "index": {
+          "symbol": "A056C000",
+          "bar_end": "2026-11-12T09:04:00+09:00",
+          "close": 841.9,
+          "volume": 465,
+          "bid": 841.94,
+          "ask": 842.02,
+          "bid_qty": 1,
+          "ask_qty": 3,
+          "quote_time": "2026-11-12T09:04:02.802489+09:00"
+        }
+      },
+      "limitations": [
+        "가상·관찰 신호이며 주문 지시가 아님",
+        "평균회귀와 수익성 미검증",
+        "비용 추정이며 체결·증거금 확인은 별도 필요"
+      ],
+      "trade_estimate": {
+        "ready": true,
+        "z_score": 3.434857210812407,
+        "spread": 0.008695031410622632,
+        "cash_spread": -6441500.0,
+        "gross_notional": 77801000.0,
+        "round_trip_cost": 268289.92899999634,
+        "cost_components": {
+          "bid_ask": 88999.99999999636,
+          "slippage": 172000.0,
+          "fees": 7289.929
+        },
+        "gross_profit_if_target_reached": 229301.4813917298,
+        "net_profit_if_target_reached": -38988.44760826655,
+        "cost_filter_enabled": false,
+        "cost_filter_passed": false,
+        "profit_is_conditional_not_prediction": true,
+        "fees_estimated": true,
+        "fee_sources": [
+          "NH_PUBLIC_HTS_2026-09-07_ACCOUNT_RATE_UNVERIFIED",
+          "NH_PUBLIC_HTS_2026-09-07_ACCOUNT_RATE_UNVERIFIED"
+        ],
+        "checked_at": "2026-11-12T09:04:03.018889+09:00"
+      },
+      "candidate_id": "8330331db3ba11d38de5"
+    },
+    "native_decision": {
+      "schema_version": 1,
+      "candidate_id": "8330331db3ba11d38de5",
+      "candidate_fingerprint": "fdc626db440972d140d639cb76639a02470b56a6ae82b0dea3efa3083f21cf8d",
+      "decision_id": "decision_fbf23066f70140c5989db82bb55ef664",
+      "decision": "ENTER",
+      "reason": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+      "valid_until": "2026-11-12T09:04:33.018889+09:00",
+      "model_version": "anthropic:claude-sonnet-5-5",
+      "evidence": [
+        {
+          "source": "market:NH_DOMESTIC_DEMO_WS:mkt_33dcf7a8b5d0777b016193c5a4c7f7d6",
+          "published_at": "2026-11-12T09:04:02.802489+09:00",
+          "collected_at": "2026-11-12T09:04:03.018889+09:00"
+        }
+      ],
+      "synthetic": false,
+      "received_at": "2026-11-12T09:04:22.303618+09:00"
+    },
+    "source_journal_sha256": {
+      "llm_audit\\journal\\20261112_00_c68cf9fe3be1.jsonl": "a975cfbd9a5fd8f209d52f5e5d5a9a614c82cab975e017c10298b13030b97e96"
+    },
+    "model_responses_and_decision_records": [
+      {
+        "available_at": "2026-11-12T00:04:13.904161Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:13.904161+09:00",
+        "envelope_hash": "5cf4be5f70a151982b71c9c644a2a97c8cc5bb0c7f2d01cb38f5d954cd03b812",
+        "id": "w4_model_response_e01a86c9c8bd469d9e1b066e93fc39b9",
+        "kind": "w4_model_response",
+        "payload": {
+          "estimated_cost_usd": 0.060268,
+          "latency_seconds": 10.82799999974668,
+          "model_identity_basis": "server_response",
+          "model_returned": "claude-sonnet-5-5",
+          "request_id": "w4_model_request_0c40266a082a43e087e254a6eddad15d",
+          "result": {
+            "as_of": "2026-11-12T00:04:03.018889+00:00",
+            "counterarguments": [
+              "Documents are Samsung newsroom corporate/CSR/product items with no stated financial impact, so they do not show a company-specific fundamental repricing.",
+              "The only NEW item is a C-Lab demo day video recap, which is routine and low materiality.",
+              "The Samsung-Hyundai event signals partnership intent but contains no contract, volume or revenue figures.",
+              "No price, flow, or hedge-beta data is supplied, so H1 and H3 cannot be tested either."
+            ],
+            "fact_claims": [
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 59,
+                    "excerpt_start": 0,
+                    "quote": "삼성-현대차그룹, ‘원팀’으로 미래 첨단 산업 선점",
+                    "source_id": "ev_f8882541c22b018879ad8bfe241439be"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung newsroom published a 9 Nov item describing Samsung and Hyundai Motor Group positioning as a 'one team' for future advanced industries."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 76,
+                    "excerpt_start": 0,
+                    "quote": "삼성전자, 국내 기업 최초 15년 연속 동반성장 평가 최우수 획득",
+                    "source_id": "ev_dcdf6df63cb1c0e9051a658539fa477a"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung Electronics was reported to receive the top grade in the Shared Growth Index for 15 consecutive years."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 81,
+                    "excerpt_start": 0,
+                    "quote": "[영상] 혁신의 다음 장을 열다… ‘2026 C랩 스타트업 데모데이’ 현장",
+                    "source_id": "ev_e3280887355a0b2cad62de23c2baff51"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "A video recap of the 2026 C-Lab Startup Demo Day was published; this is the only item marked NEW."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 104,
+                    "excerpt_start": 0,
+                    "quote": "“스마트폰 사진을 탭에서 바로”… 삼성 갤러리-구글 스토리지 연동으로 편의성 극대화",
+                    "source_id": "ev_1aaa857cdd6c3c4a12771e780f91f546"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung newsroom published a product-feature item on Gallery and Google storage sync."
+              }
+            ],
+            "hypotheses": [
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H1",
+                "opposing_evidence_ids": [],
+                "rationale": "No price, flow or liquidity data is provided, so temporary price pressure can be neither supported nor ruled out.",
+                "supporting_evidence_ids": []
+              },
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H2",
+                "opposing_evidence_ids": [
+                  "ev_e3280887355a0b2cad62de23c2baff51",
+                  "ev_dcdf6df63cb1c0e9051a658539fa477a"
+                ],
+                "rationale": "Supplied items are routine corporate, CSR and partnership news without quantified financial impact; this does not disprove repricing but fails to establish it.",
+                "supporting_evidence_ids": [
+                  "ev_f8882541c22b018879ad8bfe241439be"
+                ]
+              },
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H3",
+                "opposing_evidence_ids": [],
+                "rationale": "No beta, correlation or index/stock spread data is supplied, so hedge-relationship stability is untestable here.",
+                "supporting_evidence_ids": []
+              }
+            ],
+            "unknowns": [
+              "Price and volume behavior of Samsung Electronics stock future and Mini KOSPI future",
+              "Hedge beta or correlation between the stock future and the index future",
+              "Any earnings, guidance or consensus information",
+              "Financial terms or revenue impact of the Hyundai collaboration",
+              "Whether any new material company-specific information exists beyond these newsroom items"
+            ]
+          },
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 23444,
+            "output_tokens": 1338
+          }
+        },
+        "payload_hash": "64ded9aae10440361956432cc46a5e3e4121ea8a80250460192affc67587e504",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:13.921924Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:13.921924+09:00",
+        "envelope_hash": "a5e4eb538818b359753497e477d527129772fe98f9bdf92c19dffa453532a966",
+        "id": "w4_llm_calls_b9a5ed2e2fb243bbb0a25de6f292e6b4",
+        "kind": "w4_llm_calls",
+        "payload": {
+          "budget_seconds": 29.951439,
+          "call_id": "call_77602e2f138c4b63bd0ac0b7628b9e78",
+          "error_type": null,
+          "estimated_cost_usd": 0.060268,
+          "latency_seconds": 10.851090599782765,
+          "model_version": "anthropic:claude-sonnet-5-5",
+          "prompt_version": "final-v1.1-company-aware",
+          "returned_model": "claude-sonnet-5-5",
+          "stage": "event_analyst",
+          "status": "COMPLETED",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 23444,
+            "output_tokens": 1338
+          },
+          "usage_status": "REPORTED",
+          "wall_clock_completed_utc": "2026-11-12T00:04:13.921924+00:00"
+        },
+        "payload_hash": "f3b37dbdecf0cd84a4748c560480f91be247dccdf844b1feba4f7669d46a1278",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:13.921924Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:13.921924+09:00",
+        "envelope_hash": "7b5b56c55892f61464e8efd54fc261714f438a2b8279e92f991f74eb2c3b5d1a",
+        "id": "w4_response_normalization_0c378bffa6404b94ad2812bcc3416a16",
+        "kind": "w4_response_normalization",
+        "payload": {
+          "changes": [
+            {
+              "field": "fact_claims[0].citations[0]",
+              "normalized": {
+                "excerpt_end": 28,
+                "excerpt_start": 0
+              },
+              "original": {
+                "excerpt_end": 59,
+                "excerpt_start": 0
+              },
+              "reason": "unique_exact_verified_quote"
+            },
+            {
+              "field": "fact_claims[1].citations[0]",
+              "normalized": {
+                "excerpt_end": 36,
+                "excerpt_start": 0
+              },
+              "original": {
+                "excerpt_end": 76,
+                "excerpt_start": 0
+              },
+              "reason": "unique_exact_verified_quote"
+            },
+            {
+              "field": "fact_claims[2].citations[0]",
+              "normalized": {
+                "excerpt_end": 41,
+                "excerpt_start": 0
+              },
+              "original": {
+                "excerpt_end": 81,
+                "excerpt_start": 0
+              },
+              "reason": "unique_exact_verified_quote"
+            },
+            {
+              "field": "fact_claims[3].citations[0]",
+              "normalized": {
+                "excerpt_end": 46,
+                "excerpt_start": 0
+              },
+              "original": {
+                "excerpt_end": 104,
+                "excerpt_start": 0
+              },
+              "reason": "unique_exact_verified_quote"
+            }
+          ],
+          "stage": "event_analyst"
+        },
+        "payload_hash": "6036bddf0f5b4674b0753e167c8b7088f22233cf31824b1914ad874b456f7f07",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:22.216636Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:22.216636+09:00",
+        "envelope_hash": "72c11bffb5a48e36d73cd2e935d355326faf84d61bad04664d35fdbc40422291",
+        "id": "w4_model_response_60c365cc7b08475a9985220ec3051e6e",
+        "kind": "w4_model_response",
+        "payload": {
+          "estimated_cost_usd": 0.066138,
+          "latency_seconds": 8.265000000130385,
+          "model_identity_basis": "server_response",
+          "model_returned": "claude-sonnet-5-5",
+          "request_id": "w4_model_request_d83a6c97dc4c418da5c333f3296d2f3a",
+          "result": {
+            "as_of": "2026-11-12T00:04:03.018889+00:00",
+            "candidate_id": "8330331db3ba11d38de5",
+            "causal_attribution": "NOT_ESTABLISHED",
+            "citations": [
+              {
+                "excerpt_end": 28,
+                "excerpt_start": 0,
+                "quote": "삼성-현대차그룹, ‘원팀’으로 미래 첨단 산업 선점",
+                "source_id": "ev_f8882541c22b018879ad8bfe241439be"
+              },
+              {
+                "excerpt_end": 41,
+                "excerpt_start": 0,
+                "quote": "[영상] 혁신의 다음 장을 열다… ‘2026 C랩 스타트업 데모데이’ 현장",
+                "source_id": "ev_e3280887355a0b2cad62de23c2baff51"
+              }
+            ],
+            "conflict": "WEAK",
+            "direct_conflict": false,
+            "direction_effect": "UNKNOWN",
+            "horizon_end": "2026-11-12T01:04:03+00:00",
+            "horizon_rationale": "Holding horizon is 3600s from as_of, capped by the 15:30 KST flatten time; the company items are older or routine and not directly opposing within this window.",
+            "horizon_start": "2026-11-12T00:04:03+00:00",
+            "market_observation_ids": [
+              "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6"
+            ],
+            "material": false,
+            "model_version": "anthropic:claude-sonnet-5-5",
+            "persistence_argument": "Samsung-Hyundai 'one team' partnership news (9 Nov) could mean some positive company repricing of Samsung vs the index, so the elevated spread may partly persist; but the item has no financial terms and is a hypothesis only. Hedge-beta instability is also untested: the model beta rests on only 20 daily samples while the effective beta is 1.193 vs 1.185.",
+            "prompt_version": "final-v1.1-company-aware",
+            "reason_code": "NO_VERIFIED_DIRECT_CONFLICT_UNQUANTIFIED_PARTNERSHIP_NEWS",
+            "reversion_argument": "The spread sits about 3.0 sigma on the model-beta close and about 3.4 sigma on effective-beta midquotes, a wide dislocation against a 60-sample intraday baseline. The newsroom items reviewed are routine CSR, product and startup-event news with no quantified financial impact, and none is a verified new material fact opposing the short-spread direction. Reversion odds and half-life are UNKNOWN."
+          },
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 28919,
+            "output_tokens": 830
+          }
+        },
+        "payload_hash": "ad16380215d25581d49681ddf3cc70587dcf927ad27e6eed46b05daf5386365d",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:22.217979Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:22.217979+09:00",
+        "envelope_hash": "f08c198f56241ac7c62624c8e319e2e9732f90e96b7c2fa0ab30273021a302e7",
+        "id": "w4_llm_calls_7d557847a5e441468c7b56982a9842ec",
+        "kind": "w4_llm_calls",
+        "payload": {
+          "budget_seconds": 19.096965,
+          "call_id": "call_aad4facd7cce4048bb66aa2fa5e919ca",
+          "error_type": null,
+          "estimated_cost_usd": 0.066138,
+          "latency_seconds": 8.290490899700671,
+          "model_version": "anthropic:claude-sonnet-5-5",
+          "prompt_version": "final-v1.1-company-aware",
+          "returned_model": "claude-sonnet-5-5",
+          "stage": "reversion_validator",
+          "status": "COMPLETED",
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 28919,
+            "output_tokens": 830
+          },
+          "usage_status": "REPORTED",
+          "wall_clock_completed_utc": "2026-11-12T00:04:22.217979+00:00"
+        },
+        "payload_hash": "e6e4573b4845a37e37c77de67f8f6f4b6d335393240ada30a21254b0c70917a7",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:22.231705Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:22.231705+09:00",
+        "envelope_hash": "88243b6f96b95252652d5b43233c0345becaa646ad0adf5495a105133df7e895",
+        "id": "w4_llm_decisions_dc115fd8197a45c59a4ddb8f8756df45",
+        "kind": "w4_llm_decisions",
+        "payload": {
+          "assessment": {
+            "as_of": "2026-11-12T00:04:03.018889Z",
+            "candidate_id": "8330331db3ba11d38de5",
+            "causal_attribution": "NOT_ESTABLISHED",
+            "citations": [
+              {
+                "excerpt_end": 28,
+                "excerpt_start": 0,
+                "quote": "삼성-현대차그룹, ‘원팀’으로 미래 첨단 산업 선점",
+                "source_id": "ev_f8882541c22b018879ad8bfe241439be"
+              },
+              {
+                "excerpt_end": 41,
+                "excerpt_start": 0,
+                "quote": "[영상] 혁신의 다음 장을 열다… ‘2026 C랩 스타트업 데모데이’ 현장",
+                "source_id": "ev_e3280887355a0b2cad62de23c2baff51"
+              }
+            ],
+            "conflict": "WEAK",
+            "direct_conflict": false,
+            "direction_effect": "UNKNOWN",
+            "horizon_end": "2026-11-12T01:04:03Z",
+            "horizon_rationale": "Holding horizon is 3600s from as_of, capped by the 15:30 KST flatten time; the company items are older or routine and not directly opposing within this window.",
+            "horizon_start": "2026-11-12T00:04:03Z",
+            "market_observation_ids": [
+              "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6"
+            ],
+            "material": false,
+            "model_version": "anthropic:claude-sonnet-5-5",
+            "persistence_argument": "Samsung-Hyundai 'one team' partnership news (9 Nov) could mean some positive company repricing of Samsung vs the index, so the elevated spread may partly persist; but the item has no financial terms and is a hypothesis only. Hedge-beta instability is also untested: the model beta rests on only 20 daily samples while the effective beta is 1.193 vs 1.185.",
+            "prompt_version": "final-v1.1-company-aware",
+            "reason_code": "NO_VERIFIED_DIRECT_CONFLICT_UNQUANTIFIED_PARTNERSHIP_NEWS",
+            "reversion_argument": "The spread sits about 3.0 sigma on the model-beta close and about 3.4 sigma on effective-beta midquotes, a wide dislocation against a 60-sample intraday baseline. The newsroom items reviewed are routine CSR, product and startup-event news with no quantified financial impact, and none is a verified new material fact opposing the short-spread direction. Reversion odds and half-life are UNKNOWN."
+          },
+          "cache_hit": false,
+          "candidate_fingerprint": "fdc626db440972d140d639cb76639a02470b56a6ae82b0dea3efa3083f21cf8d",
+          "candidate_id": "8330331db3ba11d38de5",
+          "decision": {
+            "action": "FOLLOW_QUANT",
+            "candidate_id": "8330331db3ba11d38de5",
+            "decision_id": "decision_fbf23066f70140c5989db82bb55ef664",
+            "evidence_asof": "2026-11-12T00:04:03.018889Z",
+            "evidence_ids": [
+              "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6"
+            ],
+            "explanation": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+            "reason_code": "NO_VERIFIED_STRONG_CONTRADICTION",
+            "requires_quant_recheck": true,
+            "valid_until": "2026-11-12T09:04:33.018889+09:00"
+          },
+          "event_cache_hit": false,
+          "event_memo": {
+            "as_of": "2026-11-12T00:04:03.018889Z",
+            "counterarguments": [
+              "Documents are Samsung newsroom corporate/CSR/product items with no stated financial impact, so they do not show a company-specific fundamental repricing.",
+              "The only NEW item is a C-Lab demo day video recap, which is routine and low materiality.",
+              "The Samsung-Hyundai event signals partnership intent but contains no contract, volume or revenue figures.",
+              "No price, flow, or hedge-beta data is supplied, so H1 and H3 cannot be tested either."
+            ],
+            "fact_claims": [
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 28,
+                    "excerpt_start": 0,
+                    "quote": "삼성-현대차그룹, ‘원팀’으로 미래 첨단 산업 선점",
+                    "source_id": "ev_f8882541c22b018879ad8bfe241439be"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung newsroom published a 9 Nov item describing Samsung and Hyundai Motor Group positioning as a 'one team' for future advanced industries."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 36,
+                    "excerpt_start": 0,
+                    "quote": "삼성전자, 국내 기업 최초 15년 연속 동반성장 평가 최우수 획득",
+                    "source_id": "ev_dcdf6df63cb1c0e9051a658539fa477a"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung Electronics was reported to receive the top grade in the Shared Growth Index for 15 consecutive years."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 41,
+                    "excerpt_start": 0,
+                    "quote": "[영상] 혁신의 다음 장을 열다… ‘2026 C랩 스타트업 데모데이’ 현장",
+                    "source_id": "ev_e3280887355a0b2cad62de23c2baff51"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "A video recap of the 2026 C-Lab Startup Demo Day was published; this is the only item marked NEW."
+              },
+              {
+                "citations": [
+                  {
+                    "excerpt_end": 46,
+                    "excerpt_start": 0,
+                    "quote": "“스마트폰 사진을 탭에서 바로”… 삼성 갤러리-구글 스토리지 연동으로 편의성 극대화",
+                    "source_id": "ev_1aaa857cdd6c3c4a12771e780f91f546"
+                  }
+                ],
+                "classification": "FACT",
+                "statement": "Samsung newsroom published a product-feature item on Gallery and Google storage sync."
+              }
+            ],
+            "hypotheses": [
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H1",
+                "opposing_evidence_ids": [],
+                "rationale": "No price, flow or liquidity data is provided, so temporary price pressure can be neither supported nor ruled out.",
+                "supporting_evidence_ids": []
+              },
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H2",
+                "opposing_evidence_ids": [
+                  "ev_e3280887355a0b2cad62de23c2baff51",
+                  "ev_dcdf6df63cb1c0e9051a658539fa477a"
+                ],
+                "rationale": "Supplied items are routine corporate, CSR and partnership news without quantified financial impact; this does not disprove repricing but fails to establish it.",
+                "supporting_evidence_ids": [
+                  "ev_f8882541c22b018879ad8bfe241439be"
+                ]
+              },
+              {
+                "assessment": "NOT_ESTABLISHED",
+                "hypothesis": "H3",
+                "opposing_evidence_ids": [],
+                "rationale": "No beta, correlation or index/stock spread data is supplied, so hedge-relationship stability is untestable here.",
+                "supporting_evidence_ids": []
+              }
+            ],
+            "unknowns": [
+              "Price and volume behavior of Samsung Electronics stock future and Mini KOSPI future",
+              "Hedge beta or correlation between the stock future and the index future",
+              "Any earnings, guidance or consensus information",
+              "Financial terms or revenue impact of the Hyundai collaboration",
+              "Whether any new material company-specific information exists beyond these newsroom items"
+            ]
+          },
+          "event_memo_id": "event-v1:346e0717a1f2effcc8631a0474f1b2c5c8580e52977f99b6c69ba3bd805a910e",
+          "evidence_packet": {
+            "as_of": "2026-11-12T00:04:03.018889Z",
+            "asset_context": {
+              "asset_id": "SAMSUNG_ELECTRONICS",
+              "company_name": "삼성전자",
+              "index_contract_code": "A056C000",
+              "index_contract_name": "미니코스피 F 202612",
+              "stock_contract_code": "A116C000",
+              "stock_contract_name": "삼성전자 주식선물 2026-12"
+            },
+            "documents": [
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:35.277375Z",
+                "content_hash": "fb6ccc7f34ad0a26f722b9dce8a1afa12f1d9e86790768524671c4eb43ac436e",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4AlDxC5",
+                "evidence_id": "ev_1aaa857cdd6c3c4a12771e780f91f546",
+                "excerpt_range": [
+                  0,
+                  3240
+                ],
+                "first_seen_at": "2026-11-12T00:01:35.277375Z",
+                "material_status": "REVIEWED",
+                "novelty": "REPEATED",
+                "published_at": "2026-11-10T12:00:00Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "“스마트폰 사진을 탭에서 바로”… 삼성 갤러리-구글 스토리지 연동으로 편의성 극대화\n스마트폰, 태블릿 등 여러 기기를 동시에 사용하는 멀티 디바이스 환경이 일상화되면서, 기기 제약 없이 소중한 추억을 안전하게 보관하고 실시간으로 확인하는 것이 더욱 중요해지고 있다. 이에 따라, 삼성전자는 사용자 편의성을 위해 구글과 협력하여 갤러리 동기화 서비스를 제공하고 있다. 1 갤럭시 사용자는 삼성 갤러리 앱과 구글 스토리지 간 동기화를 통해 여러 갤럭시 기기에서 사진과 영상을 손쉽게 이용할 수 있다. 이용 방법은 간단하다. 사용자가 갤럭시 기기에 삼성 계정과 구글 계정으로 로그인하고 동기화 기능을 활성화하면, 별도의 클라우드 계정을 만들 필요 없이 구글 계정의 저장공간을 활용해 갤러리에서 사진과 영상을 동기화 2 할 수 있다. 또한, 사용자는 여러 기기를 넘나들며 손쉽게 사진과 영상에 접근할 수 있다. 예를 들어, 갤럭시 스마트폰으로 촬영한 사진과 영상을 갤럭시 탭의 갤러리에서 확인할 수 있다. 새 갤럭시 기기에서 동기화를 설정하는 경우에는, 사용자가 이전 기기의 갤러리 동기화에 사용했던 삼성 계정과 구글 계정으로 로그인하고 동기화 기능을 활성화하면 사진과 영상이 미리보기 3 형태로 기기에 표시된다. 원본이 필요할 경우에는 원하는 파일을 선택해서 기기에 쉽게 다운로드 할 수 있다. 기기를 사용하다 보면, 사진이나 영상이 너무 많아서 저장공간이 부족하다고 느낄 때가 있다. 이럴 때는 사진과 영상을 구글 스토리지에 동기화 한 후 ‘이 폰의 저장공간 확보’를 선택하면, 원본은 구글 스토리지에 보관하고 갤러리에는 원본 삭제 후 썸네일만 남겨 기기 저장공간을 확보할 수 있다. ▲ 저장공간 확보 기능 갤러리 동기화는 사용자의 구글 계정과 연결된 구글 스토리지를 활용한다. 이 저장공간은 지메일(Gmail), 구글 드라이브(Google Drive), 구글 포토(Google Photos)와 공유되며, 사용자는 최대 15GB까지 무료로 사용 4 할 수 있다. 이 서비스는 One UI 9이 적용된 일부 갤럭시 기기에서 이용 가능하며 단계적으로 지원 기기를 확대할 예정이다. 동기화를 설정하려면 갤러리에서 클라우드 아이콘 또는 팁 카드 내의 시작하기 버튼을 누르거나 갤러리 설정에서 ‘사진 및 동영상 동기화’를 선택하고 화면의 안내에 따라 진행하면 된다. ▲ 동기화 설정 방법 자주 묻는 질문과 답변 Q. 삼성 갤러리 동기화는 어떤 서비스인가요? 삼성 갤러리 동기화는 사진과 영상을 구글 스토리지에 저장해두는 서비스로, 이를 지원하는 여러 갤럭시 기기에서 손쉽게 동기화된 사진과 영상을 확인할 수 있습니다. 단, 각 기기에서 동일한 삼성 계정과 구글 계정으로 로그인하고 동기화 기능을 활성화해야 합니다. 또한 새 갤럭시 기기에서는 동기화된 사진과 영상을 모두 다운로드하지 않고도 미리보기 형태로 확인할 수 있습니다. Q. 별도의 앱이나 계정이 필요한가요? 사용자의 갤럭시 기기에 삼성 계정과 구글 계정이 로그인 되어 있다면 별도의 클라우드 계정은 필요하지 않습니다. 또한 별도 다른 앱 없이, 삼성 갤러리 앱을 통해 동기화 서비스를 이용할 수 있습니다. Q. 삼성 갤러리 동기화는 어떤 갤럭시 기기에서 이용할 수 있나요? 삼성 갤러리 동기화는 One UI 9이 적용된 일부 갤럭시 모바일폰 및 태블릿에서 지원되며, 단계적으로 지원 기기를 확대할 예정입니다. 서비스 이용 가능 여부는 국가 및 지역에 따라 달라질 수 있습니다. Q. 삼성 갤러리 동기화는 어떻게 활성화하나요? 삼성 갤러리 동기화를 지원하는 갤럭시 기기에서 갤러리의 클라우드 아이콘을 누르거나 갤러리 설정에서 ‘사진 및 동영상 동기화’를 활성화한 후 화면의 안내에 따라 진행하면 됩니다. 다른 지원 기기에서 해당 서비스를 이용하려면 동일한 삼성 계정과 구글 계정으로 로그인한 후 동기화 기능을 활성화하면 됩니다. Q. 새 갤럭시 기기에서 갤러리 동기화를 이용하려면 기존에 동기화된 사진과 영상을 모두 다운로드해야 하나요? 아닙니다. 서비스를 지원하는 새 갤럭시 기기에서 이전 기기의 갤러리 동기화에 사용했던 삼성 계정과 구글 계정으로 로그인한 후 동기화 기능을 활성화하면 됩니다. 원본 사진과 영상은 구글 스토리지에 그대로 저장되어 있으며, 동기화된 사진과 영상은 기기에서 미리보기 형태로 확인할 수 있습니다. Q. 삼성 갤러리 동기화에 사용할 수 있는 저장공간은 얼마나 되나요? 구글 계정은 최대 15GB의 무료 저장공간을 제공하며, 해당 저장공간은 갤러리 동기화, 지메일(Gmail), 구글 드라이브(Google Drive), 구글 포토(Google Photos)와 공유됩니다. 실제 사용 가능한 저장공간은 기존 사용량에 따라 달라집니다. 구글 원(Google One) 구독자는 구독 중인 요금제와 연결된 계정을 선택해 이용할 수 있으며, 추가 저장공간이 필요한 경우 구글 원의 유료 요금제를 이용할 수 있습니다. Q. 기존에 구글 스토리지에 저장된 사진과 영상도 삼성 갤러리에서 확인할 수 있나요? 동기화 기능을 활성화한 이후 삼성 갤러리를 통해 동기화된 사진과 영상만 갤러리에서 확인할 수 있습니다. 동기화 기능 활성화 이전에 구글 계정에 저장된 사진과 영상은 자동으로 갤러리에 표시되지 않습니다. Q. 기존에 삼성 갤러리에서 원드라이브(OneDrive)로 동기화한 사진과 영상은 어떻게 되나요? 원드라이브에 동기화된 사진과 영상은 원드라이브 앱 및 웹사이트를 통해 계속 확인할 수 있습니다. 삼성 갤러리와 원드라이브 간 동기화 서비스는 2026년 9월 30일 종료되었습니다. Q. 삼성 갤러리에서 동기화된 사진이나 영상을 삭제하면 어떻게 되나요? 삼성 갤러리에서 동기화된 사진이나 영상을 삭제하면 연결된 구글 스토리지와, 동일한 삼성 계정 및 구글 계정으로 연결된 다른 갤럭시 기기의 갤러리에서도 해당 콘텐츠가 함께 삭제됩니다. One UI 9이 적용된 일부 갤럭시 모바일폰 및 태블릿 기기에서 지원되며, 일부 국가 및 지역에서는 서비스 이용이 제한될 수 있습니다. ↩︎ 클라우드에 저장된 사진과 동영상 중, 갤러리 동기화 활성화 이후 삼성 갤러리를 통해 동기화한 항목만 삼성 갤러리에서 확인할 수 있습니다. 기존에 구글 저장공간에 저장된 사진과 동영상은 클라우드에 그대로 유지되지만, 삼성 갤러리에 자동으로 표시되지 않습니다. ↩︎ 새 갤럭시 기기에서 동기화된 콘텐츠에 접근할 경우 원본 사진과 동영상은 클라우드에 그대로 저장되며 기기에는 미리보기 형태로 제공됩니다. ↩︎ 사용 가능한 저장공간은 구글 스토리지의 기존 사용량에 따라 달라지며 삼성 갤러리 동기화를 위한 별도의 추가 저장공간은 제공되지 않습니다. ↩︎",
+                "url": "https://news.samsung.com/kr/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%8f%b0-%ec%82%ac%ec%a7%84%ec%9d%84-%ed%83%ad%ec%97%90%ec%84%9c-%eb%b0%94%eb%a1%9c-%ec%82%bc%ec%84%b1-%ea%b0%a4%eb%9f%ac%eb%a6%ac-%ea%b5%ac%ea%b8%80-%ec%8a%a4",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:35.421419Z",
+                "content_hash": "337029bc29ff85e12d8b40114de6d5d6aa8994aaa4ece62895464315b9698476",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4AgbSCu",
+                "evidence_id": "ev_549f4853ff974a86f363afa943437fbc",
+                "excerpt_range": [
+                  0,
+                  433
+                ],
+                "first_seen_at": "2026-11-12T00:01:35.421419Z",
+                "material_status": "REVIEWED",
+                "novelty": "REPEATED",
+                "published_at": "2026-11-10T01:00:00Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "[인포그래픽] 1,000개의 가능성을 키운 14년, 삼성전자 C랩이 만들어온 혁신\n삼성전자 C랩(C-Lab)이 올해 사내 벤처와 사외 스타트업을 합쳐 누적 육성 1,000개를 달성했다. 2012년 사내벤처 육성 프로그램 ‘C랩 인사이드’로 출발한 C랩은 2018년 외부 스타트업을 지원하는 ‘C랩 아웃사이드’를 선보이며 육성 대상을 넓혔다. 이후 대구·광주·경북 등 지역으로 육성 거점을 확대하며 국내 스타트업의 도전을 지원해왔다. 이 과정에서 삼성전자의 기술·사업 역량을 바탕으로 실질적인 사업화 기회를 제공하고, 육성 이후에도 투자와 후속 지원을 이어가며 국내 스타트업 생태계의 지속적인 성장에 힘을 보태고 있다. ‘2026 C랩 스타트업 데모데이’를 맞아, 1000개의 아이디어가 새로운 도전과 성장의 기회로 이어지기까지 C랩이 만들어온 변화를 인포그래픽으로 살펴봤다.",
+                "url": "https://news.samsung.com/kr/%ec%9d%b8%ed%8f%ac%ea%b7%b8%eb%9e%98%ed%94%bd-1000%ea%b0%9c%ec%9d%98-%ea%b0%80%eb%8a%a5%ec%84%b1%ec%9d%84-%ed%82%a4%ec%9a%b4-14%eb%85%84-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-c%eb%9e%a9%ec%9d%b4",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:35.192976Z",
+                "content_hash": "8a06eff200c2a465c67281d773e1c602a0c62e82e8e409456244ca8455e37b9a",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4fkEtOU",
+                "evidence_id": "ev_dcdf6df63cb1c0e9051a658539fa477a",
+                "excerpt_range": [
+                  0,
+                  2091
+                ],
+                "first_seen_at": "2026-11-12T00:01:35.192976Z",
+                "material_status": "REVIEWED",
+                "novelty": "REPEATED",
+                "published_at": "2026-11-11T03:00:00Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "삼성전자, 국내 기업 최초 15년 연속 동반성장 평가 최우수 획득\n삼성전자는 11일 동반성장위원회가 선정하는 2026년도(2025년 실적) 동반성장지수 평가에서 최우수 등급을 받았다. 2011년 평가 도입 이후 15년 연속 최우수 등급을 받은 기업은 삼성전자가 유일하다. 동반성장지수는 동반성장위원회가 대·중소기업 간 동반성장을 촉진하기 위해 매년 기업별 동반성장 수준을 평가하는 지표로, 최우수·우수· 보통·미흡·매우 미흡의 5개 등급으로 구성된다. 삼성전자는 ‘상생추구·정도경영’을 핵심가치로 1·2·3차 협력회사 뿐만 아니라 거래가 없는 중소기업까지 지원하며 상생협력의 외연을 넓히고 있다. 기술, 제조·품질, ESG 등 다양한 분야에서 협력회사 혁신 활동 지원 삼성전자는 2009년부터 국내 대학·연구기관의 기술을 소개하는 ‘우수기술 설명회’를 열어 협력회사의 미래 성장 동력 발굴을 돕고 있다. 2010년에는 1.4조원 규모의 상생펀드를 조성해 협력사의 기술개발과 설비투자 자금을 저금리로 대출해주고 있다. 2013년부터는 중소벤처기업부와 함께 ‘공동투자형 기술개발사업’에 기금 200억 원을 지원했다. 2022년에는 신규 펀드 300억 원을 추가 조성해 5년간 차세대·ESG 기술 확보를 지원하고 있다. 2024년에는 5대 금융지주와 8,000억원 규모의 ESG 펀드를 조성해, 중소∙중견 협력회사의 ESG 경영 전환에 필요한 시설∙기술개발 자금을 무이자로 대출하고 있다. 또한 삼성전자가 보유한 일부 기술 특허는 미거래 중소기업에도 개방해 현재까지 2,500여 건을 무상 양도했다. 협력회사 임직원 약 27만명 교육, 약 9,800명 채용 등 인력 양성 지원 삼성전자는 2013년부터 상생협력아카데미를 통해 협력회사 맞춤형 인력 양성 프로그램을 운영하고 있다. 현재까지 협력회사 임직원 약 27만명이 ▲신입사원 입문교육 ▲제조 ▲품질 ▲구매 ▲영업 직무교육 등 삼성전자 임직원 교육과정에 준하는 다양한 교육 프로그램을 이수했다. 또한, 삼성전자는 협력회사의 우수인력 확보를 지원하기 위해 삼성 협력회사 채용박람회, 협력회사 온라인 채용관 등을 운영, 약 9,800명의 채용도 지원했다. 스마트공장 구축 지원으로 중소기업 제조 역량 강화 및 경쟁력 향상 삼성전자는 2015년부터 열악한 환경의 중소기업을 대상으로 맞춤형 스마트공장 구축을 지원했으며, 2018년에는 중소벤처기업부, 중소기업중앙회와 협력해 거래가 없는 중소기업까지 지원 대상을 확대했다. 중소기업 제조 경쟁력 강화를 위해 삼성전자의 제조전문가 160여 명이 현장에 상주하며 ▲시스템 구축 ▲제조현장 혁신 ▲인력 양성 ▲판로 개척 ▲지속가능경영 지원 ▲사후 관리까지 종합적으로 지원하고 있다. 삼성전자는 현재까지 전국 3,600여 곳의 중소기업에 스마트공장 구축을 지원했으며, 올해는 ‘스마트공장 4.0’을 통해 제조 AI 솔루션 도입까지 지원하고 있다. 삼성 ‘함께가요 미래로! Enabling People’ 삼성의 CSR은 시혜가 아니라 함께 성장하기 위한 호혜의 활동이며, 지속가능한 미래를 위한 필수적인 성장 전략으로 자리매김했다. 삼성은 임직원이 기획하고 참여하는 ‘임직원 주도형 CSR’을 통해 우리 사회와의 동행을 이어가고 있다. 삼성은 ‘함께가요 미래로! Enabling People’이라는 CSR 비전 아래 청소년 교육과 상생협력의 사회공헌 활동을 펼치고 있다. 청소년 교육 중심 활동으로는 ▲삼성청년SW∙AI아카데미(SSAFY) ▲삼성희망디딤돌 ▲삼성드림클래스 ▲삼성푸른코끼리 ▲기능올림픽 기술교육과 같이 청소년의 잠재력을 최대한 발휘할 수 있도록 하는 프로그램을 운영하고 있다. 또 ▲중소기업 스마트공장 전환 지원 ▲삼성C-Lab(Inside/Outside) ▲상생펀드∙ESG 펀드 ▲협력회사 인센티브 지급 ▲삼성미래기술육성사업 ▲삼성안내견사업 ▲삼성나눔키오스크 ▲삼성다문화청소년스포츠클래스 ▲삼성시니어디지털아카데미 등 상생협력 프로그램도 진행하고 있다. ‘삼성 CSR 모바일 매거진'( news.samsung.com/kr/csr-magazine )은 삼성의 주요 CSR 활동에 대한 설명과 관련 콘텐츠를 제공한다. ▲ 지난 10월 13일 서울 삼성동 코엑스에서 개최된 ‘2026 스마트비즈엑스포’ 개막식에서 참석자들이 기념 촬영을 하고 있다",
+                "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-%ea%b5%ad%eb%82%b4-%ea%b8%b0%ec%97%85-%ec%b5%9c%ec%b4%88-15%eb%85%84-%ec%97%b0%ec%86%8d-%eb%8f%99%eb%b0%98%ec%84%b1%ec%9e%a5-%ed%8f%89%ea%b0%80-%ec%b5%9c%ec%9a%b0",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:34.975647Z",
+                "content_hash": "f5d791f9e205fc06d64a463801c53f6794909cfee62b490638fd2af794168a92",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4BULKi5",
+                "evidence_id": "ev_e3280887355a0b2cad62de23c2baff51",
+                "excerpt_range": [
+                  0,
+                  1325
+                ],
+                "first_seen_at": "2026-11-12T00:01:34.975647Z",
+                "material_status": "REVIEWED",
+                "novelty": "NEW",
+                "published_at": "2026-11-11T05:40:30Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "[영상] 혁신의 다음 장을 열다… ‘2026 C랩 스타트업 데모데이’ 현장\n삼성전자의 혁신 스타트업 성장 지원 프로그램 ‘C랩 아웃사이드’의 성과를 공유하는 ‘2026 C랩 스타트업 데모데이’가 지난 10일 삼성전자 서울R&D캠퍼스에서 열렸다. 이번 행사에는 지난 1년간 삼성전자의 지원을 받아온 C랩 아웃사이드 8기 스타트업 30개사가 참여해 주요 기술과 사업 성과를 선보였다. C랩이 키워 온 스타트업들의 눈부신 성장을 현장에서 생생하게 확인할 수 있었던 ‘2026 C랩 스타트업 데모데이’ 현장을 찾아가 보자. ▲ 삼성전자 서울R&D캠퍼스에서 열린 ‘2026 C랩 스타트업 데모데이’ 행사 모습. ‘컨피그인텔리전스’는 사람의 작업 경험을 로봇의 능력으로 바꾸는 피지컬 AI 솔루션을 개발해 C랩 아웃사이드 8기 스타트업 우수사례로 선정됐다. 서민준 대표는 “C랩과 함께하며 사람의 경험을 로봇 학습에 활용하겠다는 구상을 실제 고객의 과제로 발전시키는 계기가 됐다”며 “어떤 작업에 어떤 데이터가 필요한지 고객과 함께 구체화하고, 실제 로봇 학습에 도움이 되는지 검증할 수 있었다”고 말했다. ▲ 서민준 컨피그인텔리전스 대표가 C랩 아웃사이드 8기 스타트업을 대표해 발표를 하고 있다. ▲ 2026 C랩 스타트업 데모데이 현장에 마련된 쇼케이스와 전시 부스 모습. 전시 공간에서는 30개 스타트업의 제품과 서비스를 직접 만나볼 수 있었다. AI로 제조 현장의 공구 상태를 진단하는 ‘에임즈’의 솔루션과 차세대 공기정화 기술을 개발하는 ‘클리에어’의 다양한 혁신 사례가 눈길을 끌었다. 박진효 에임즈 대표는 “삼성전자와의 협력으로 실제 제조 현장에서 기술을 검증하고, 현장의 요구에 맞게 완성도를 높일 수 있었다”며 “이후 중소기업벤처부 민관협력 오픈이노베이션 지원사업으로 기회가 이어지면서, 검증 성과를 시장에서 활용할 수 있는 제품과 솔루션으로 발전시키고 있다”고 전했다. ▲ 박진효 에임즈 대표가 AI로 제조 현장의 공구 상태를 진단하는 솔루션을 설명하고 있다. 김우열 클리에어 대표는 “삼성전자 생활가전사업부와의 협력을 통해 실제 제품 개발 기준과 시장의 요구를 경험하며, 연구실의 기술을 제품에 적용할 수 있도록 발전시키고 있다”며 “C랩의 재무 컨설팅은 연구개발에 집중하던 시각에서 나아가 기업의 성장과 수익성까지 함께 고려하는 계기가 됐다”고 말했다. ▲ 김우열 클리에어 대표가 차세대 공기정화 기술을 개발하는 혁신 기술을 설명하고 있다. 14년간 1,000개의 사내벤처와 스타트업을 육성해 온 C랩. 삼성전자는 앞으로도 혁신적인 아이디어가 실제 사업과 성장으로 이어질 수 있도록 지원하며, 국내 스타트업 생태계와 함께 새로운 가능성을 넓혀갈 계획이다.",
+                "url": "https://news.samsung.com/kr/%ed%98%81%ec%8b%a0%ec%9d%98-%eb%8b%a4%ec%9d%8c-%ec%9e%a5%ec%9d%84-%ec%97%b4%eb%8b%a4-2026-c%eb%9e%a9-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-%eb%8d%b0%eb%aa%a8%eb%8d%b0%ec%9d%b4-%ed%98%84",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:35.557455Z",
+                "content_hash": "d13ed944043cdd4818ce03b2b69b5cf97c3f2ef47ebbeb662deb43b9a6e34f13",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4zEnRKi",
+                "evidence_id": "ev_e7bd4355c9de35b05fd99c93244517a7",
+                "excerpt_range": [
+                  0,
+                  4256
+                ],
+                "first_seen_at": "2026-11-12T00:01:35.557455Z",
+                "material_status": "REVIEWED",
+                "novelty": "REPEATED",
+                "published_at": "2026-11-10T01:00:00Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "삼성전자, ‘2026 C랩 스타트업 데모데이’ 개최 스타트업의 도전을 새로운 기회로 연결하다\n삼성전자가 10일 서울 서초구 삼성전자 서울R&D캠퍼스에서 ‘2026 C랩 스타트업 데모데이’를 개최했다. 이번 행사는 지난 1년간 삼성전자가 육성한 C랩 아웃사이드 8기 스타트업의 기술과 성과를 공유하고, 투자 유치와 사업 협력 기회를 제공하기 위해 마련됐다. 삼성전자는 C랩(Creative Lab)을 통해 지금까지 사내벤처와 스타트업 총 1,000개를 발굴하고 육성하며, 지속 가능한 상생 생태계 조성에 힘써왔다. 행사에는 서울∙대구∙경북∙광주에서 육성한 C랩 아웃사이드 8기 스타트업 30개사가 참여했으며, 더불어민주당 임문영 의원, 중소벤처기업부 목승환 창업벤처혁신실장, 이용우 경제더하기연구소 대표, 삼성전자 CR담당 박승희 사장을 비롯해 C랩 자문위원, 벤처 투자자, 업계 관계자, 삼성전자 임직원 등 400여 명이 참석했다. C랩을 통해 컨설팅부터 기술 검증까지…스타트업 6개사 협력 사례 공유 이번 데모데이에서는 C랩 아웃사이드 8기 스타트업 6개사가 주요 기술과 C랩을 통한 성장 경험, 삼성전자와의 사업 협력 사례를 발표했다. ▲로봇 인공지능(AI) 학습∙배포를 위한 데이터 기술을 개발하는 ‘컨피그인텔리전스’ ▲언어와 영상을 동시에 분석하는 멀티모달 AI기업 ‘피아스페이스’ ▲AI 기반 신소재 설계∙합성 자동화 솔루션 기업 ‘나노포지에이아이’ 등 6개사가 무대에 올랐다. 삼성전자는 지역 창업 생태계 활성화를 위해 2023년부터 대구∙경북∙광주에서 ‘C랩 아웃사이드’ 육성 거점을 운영하며 지역의 유망 스타트업을 직접 발굴해 육성하고 있다. 지역에서 선발된 스타트업에도 서울과 동일한 사업지원금, 전문가 컨설팅, 사업협력 기회 등 다양한 혜택을 제공하고 있다. 올해 C랩 아웃사이드 8기 30개사 중 12개사가 지역 육성기업이다. ‘C랩 아웃사이드 대구’에서 육성된 스타트업 피아스페이스는 올해 삼성전자 상생협력아카데미와 연계한 ‘C랩 아웃사이드 컨설팅’에 참여해 개발∙품질 분야에서 자문을 받은 경험을 이번 행사에서 소개했다. 삼성인력개발원의 창의적 문제 해결 프로그램인 ‘CPS(Creative Problem Solving)’에도 참여해 사업 전략을 구체화하는 데 도움을 받았다. 피아스페이스 박성혁 부대표는 “C랩을 통해 삼성전자 각 분야 전문가들이 오랜 기간 축적해 온 현장 경험과 노하우를 직접 접할 수 있었다”며 “개발∙품질 관리부터 사업 전략까지 전문적인 컨설팅을 받으며 사업의 방향을 구체화하고 경쟁력을 높이는데 큰 도움을 얻었다”고 말했다. 나노포지에이아이는 AI를 활용한 신소재 설계∙합성 자동화 기술을 보유한 스타트업으로 이번 데모데이에서 C랩을 통해 삼성전자와 진행 중인 신소재 개발 기술 검증(PoC) 사례를 발표했다. 나노포지에이아이 김동현 대표는 “C랩을 통해 삼성전자와 직접 협력하며 자체 기술을 실제 산업 현장의 요구와 연결해 볼 수 있는 소중한 기회를 얻었다”며 “이번 협력이 향후 새로운 기술 개발과 사업 기회로 이어질 수 있기를 기대한다”고 말했다. 현재 C랩 아웃사이드 8기 스타트업 15개사가 삼성전자와 기술 검증을 진행하고 있다. 삼성전자는 이들 스타트업과 추가 사업 협력 기회도 지속적으로 모색하고 있다. 스타트업 30개사 제품∙서비스 전시… 관람객 직접 체험 기회 마련 행사장에는 C랩 아웃사이드 8기 스타트업 30개사의 제품과 서비스를 한자리에서 살펴볼 수 있는 전시 공간도 마련됐다. 삼성전자 임직원과 투자자, 업계 관계자, 기자단 등이 전시장을 찾아 스타트업의 제품과 서비스를 직접 체험했다. 스타트업들은 기술과 서비스를 소개하며 사업 협력과 투자 유치 기회를 모색했다. 전시에 참여한 ‘랜식’은 연속혈당측정기(CGM) 데이터를 AI로 분석해 개인별 혈당 변화를 예측하고 맞춤형 식단 코칭을 제공하는 스타트업이다. 랜식은 이번 전시에서 관람객이 음식 사진을 촬영하면 AI가 해당 음식을 먹었을 때의 혈당 변화를 예측해 보여주는 서비스를 시연했다. 랜식은 올해 프랑스 파리에서 열린 유럽 최대 규모의 스타트업∙기술 전시회 ‘비바 테크놀로지(Viva Technology)’의 삼성전자 전시관에 참가해 기술과 서비스를 알리고 해외 시장 진출의 발판을 마련했다. 삼성전자는 C랩 스타트업의 CES, 비바테크놀로지 등 글로벌 전시회 참가를 지원하고 있다. 이를 통해 스타트업들이 해외 고객과 투자자, 파트너를 만나 새로운 사업 기회를 찾도록 돕기 위해서다. 국회∙산업계, “C랩, 스타트업 혁신과 산업 현장을 잇는 가교” 더불어민주당 임문영 의원은 “AI를 비롯한 첨단 기술이 산업 전반의 변화를 이끄는 가운데, 다양한 분야에서 새로운 가능성에 도전하는 스타트업의 역할이 중요해지고 있다”며 “삼성전자가 C랩을 통해 이들의 도전을 뒷받침하고 성장 기회를 제공하는 것은 우리 산업의 미래 경쟁력을 높이는 데 의미 있는 활동”이라고 말했다. 중소벤처기업부 목승환 창업벤처혁신실장은 축사를 통해 “스타트업이 혁신 기술을 바탕으로 성장하기 위해서는 대기업의 경험과 역량을 나누고 함께 도전하는 협력 기반이 중요하다”며 “C랩이 지역의 유망 스타트업까지 성장 기회를 넓혀 온 만큼, 앞으로도 국내 창업 생태계에 활력을 더하는 역할을 해주길 기대한다”고 전했다. 삼성전자 CR담당 박승희 사장은 “C랩은 ‘함께 성장하고 상생한다’는 삼성의 동반성장 철학을 바탕으로 국내 스타트업 생태계 활성화에 기여해 왔다”며 “앞으로도 정부와 국회, 지자체, 지역 혁신기관 등과 손잡고 스타트업이 더 크게 성장할 수 있는 발판이자 함께 미래를 개척하는 동반자가 되겠다”고 말했다. C랩, 스타트업의 도전과 성장을 뒷받침하는 상생 프로그램 삼성전자는 임직원들이 자유롭게 아이디어를 제안하고 도전하는 조직 문화를 조성하기 위해 2012년 12월 사내벤처 육성 프로그램 ‘C랩 인사이드’를 도입했다. 2015년부터는 우수 사내벤처 과제가 스타트업으로 분사할 수 있도록 스핀오프 제도를 운영하고 있다. 2018년에는 사내벤처 육성 경험과 노하우를 외부로 확장해 혁신적인 아이디어를 가진 스타트업을 발굴∙육성하는 ‘C랩 아웃사이드’를 신설했다. 2023년부터는 대구·광주·경북으로 육성 거점을 확대해 지역 창업 생태계 활성화를 위한 지원을 이어가고 있다. C랩 아웃사이드에 선발된 스타트업에는 지분 취득 없이 최대 1억 원의 사업 지원금과 전용 업무 공간을 제공한다. 성장 단계별 맞춤형 컨설팅, 삼성전자와의 사업 협력, 국내외 전시회 참가 등도 지원한다. 육성 프로그램이 끝난 뒤에도 ‘C랩 패밀리’ 제도를 통해 투자와 사업 협력 등 후속 성장 기회를 제공한다. 삼성전자는 앞으로도 C랩을 통해 혁신 스타트업을 발굴하고, 축적된 기술과 사업 역량을 활용해 성장을 지원할 계획이다. 삼성, ‘함께가요 미래로! Enabling People’ 삼성의 CSR은 시혜가 아니라 함께 성장하기 위한 호혜의 활동이며, 지속가능한 미래를 위한 필수적인 성장 전략으로 자리매김했다. 삼성은 임직원이 기획하고 참여하는 ‘임직원 주도형 CSR’을 통해 우리 사회와의 동행을 이어가고 있다. 삼성은 ‘함께가요 미래로! Enabling People’이라는 CSR 비전 아래 청소년 교육과 상생협력의 사회공헌 활동을 펼치고 있다. 청소년 교육 중심 활동으로는 ▲삼성청년SW∙AI아카데미(SSAFY) ▲삼성희망디딤돌 ▲삼성드림클래스 ▲삼성푸른코끼리 ▲기능올림픽 기술교육과 같이 청소년의 잠재력을 최대한 발휘할 수 있도록 하는 프로그램을 운영하고 있다. 또 ▲중소기업 스마트공장 전환 지원 ▲삼성C-Lab(Inside/Outside) ▲상생펀드∙ESG 펀드 ▲협력회사 인센티브 지급 ▲삼성미래기술육성사업 ▲삼성안내견사업 ▲삼성나눔키오스크 ▲삼성다문화청소년스포츠클래스 ▲삼성시니어디지털아카데미 등 상생협력 프로그램도 진행하고 있다. ‘삼성 CSR 모바일 매거진'( news.samsung.com/kr/csr-magazine )은 삼성의 주요 CSR 활동에 대한 설명과 관련 콘텐츠를 제공한다. ▲ 2026 C랩 스타트업 데모데이 공식 포스터 ▲ 삼성전자가 10일 서울 서초구 삼성전자 서울R&D캠퍼스에서 개최한 ‘2026 C랩 스타트업 데모데이’에서 8기 스타트업 대표 등 참석자들이 기념촬영을 하고 있다. ▲ 삼성전자가 10일 서울 서초구 삼성전자 서울R&D캠퍼스에서 개최한 ‘2026 C랩 스타트업 데모데이’에서 스타트업 ‘컨피그인텔리전스’ 서민준대표가 발표하고 있다. ▲ 삼성전자가 10일 서울 서초구 삼성전자 서울R&D캠퍼스에서 개최한 ‘2026 C랩 스타트업 데모데이’ 행사 전경 ▲ 삼성전자가 10일 서울 서초구 삼성전자 서울R&D캠퍼스에서 개최한 ‘2026 C랩 스타트업 데모데이’ 전시장 모습",
+                "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026-c%eb%9e%a9-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-%eb%8d%b0%eb%aa%a8%eb%8d%b0%ec%9d%b4-%ea%b0%9c%ec%b5%9c-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85%ec%9d%98",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS",
+                "collected_at": "2026-11-12T00:01:35.646646Z",
+                "content_hash": "22139d9cfcd2171a915fb8cb09105896c89be08914fdac204d5290911b6f7253",
+                "document_type": "NEWS",
+                "event_id": "https://bit.ly/4eo3wjM",
+                "evidence_id": "ev_f8882541c22b018879ad8bfe241439be",
+                "excerpt_range": [
+                  0,
+                  3758
+                ],
+                "first_seen_at": "2026-11-12T00:01:35.646646Z",
+                "material_status": "REVIEWED",
+                "novelty": "REPEATED",
+                "published_at": "2026-11-09T08:00:00Z",
+                "source": "SAMSUNG_NEWSROOM_KR",
+                "synthetic": false,
+                "text": "삼성-현대차그룹, ‘원팀’으로 미래 첨단 산업 선점\n삼성과 현대자동차그룹이 협력 관계를 전략적 파트너이자 ‘원팀’으로 발전시켜 미래 모빌리티 등 첨단 산업을 선도하기 위한 동행에 나섰다. 삼성은 11월 9일 삼성전자 서천연수원에서 현대자동차그룹 주요 경영진을 초청해 ‘HMG Appreciation Day’를 개최했다. 삼성·현대차그룹, 미래 향한 ‘One Harmony’ 약속 ‘미래를 향한 One Harmony’를 콘셉트로 기획된 이날 행사에는 장재훈 현대차그룹 부회장, 서강현 현대차그룹 기획조정담당 사장, 만프레드 하러 현대차∙기아 R&D본부장 사장, 박민우 현대차∙기아 AVP본부장 사장, 정준철 현대차∙기아 제조부문장 사장, 이규복 현대글로비스 사장, 이보룡 현대제철 사장 등이 참석했다. 삼성에서는 행사를 주관한 전영현 삼성전자 부회장을 비롯해 노태문 삼성전자 DX 부문장 사장, 박용인 삼성전자 DS부문 시스템LSI사업부장 사장, 한진만 삼성전자 DS부문 파운드리사업부장 사장, 최원준 삼성전자 DX부문 MX사업부 COO 겸 개발실장 사장, 크리스천 소봇카 삼성하만 사장, 이청 삼성디스플레이 사장, 최주선 삼성SDI 사장, 장덕현 삼성전기 사장 등이 참석했다. 이와 함께 양대 그룹의 주요 계열사 경영진과 임원, 배우자 등 총 177명이 참석해 미래 협력을 위한 우의를 다졌다. 전영현 삼성전자 부회장은 환영사를 통해 “현대자동차그룹과 삼성은 대한민국 산업의 역사를 함께 써 내려온 든든한 동반자”라며 “미래 모빌리티를 선도하는 현대자동차그룹의 혁신적인 비전과 부품부터 완제품까지 아우르는 삼성그룹의 기술력이 만나, 새로운 가치와 무한한 가능성을 함께 열어 가기를 기대한다”고 말했다. 장재훈 현대차그룹 부회장은 답례사에서 “삼성과 현대차그룹은 전장, 오디오, 배터리 등 차량 부품 분야의 협력을 넘어 로봇과 에너지 등 미래 산업에서도 협력의 가능성을 넓혀가고 있다”며 “창업 이래 3대에 걸쳐 쌓아온 양 그룹 각자의 강점이 함께할 때 더 큰 시너지를 낼 수 있는 만큼, 서로의 강점을 존중하고 힘을 모아 앞으로의 도전을 함께해 나가길 기대한다”고 전했다. 행사는 양사 협업의 역사와 미래 비전을 담은 영상 상영으로 막을 올렸다. 영상에는 대한민국의 성장을 이끌어온 양사의 초창기 모습, 자동차·반도체 등의 국산화 과정, 양사 최고경영진의 교류 장면 등이 담겼다. 이어 경기필하모닉과 첼리스트 한재민의 협연 무대가 1시간 10분간 펼쳐졌다. 이날 삼성은 행사장에 미래 모빌리티 관련 주요 계열사의 핵심 솔루션을 소개하는 전시 공간도 마련했다. 삼성전자 DS부문은 첨단 차량용 반도체 기술을 소개했다. 삼성SDI는 전고체 배터리와 각종 배터리 셀, 배터리 팩 모듈 등 차세대 모빌리티를 위한 친환경 에너지 기술을 전시했다. 삼성전기는 자율주행 환경 구현에 필요한 카메라 모듈 및 차량용 적층세라믹콘덴서(MLCC) 등 전장부품 솔루션을 전시했다. 삼성디스플레이와 삼성하만은 미래 소프트웨어 중심 자동차(SDV) 전환을 겨냥한 차세대 디스플레이와 통합제어장치(CCU), 통신제어장치(TCU) 등 전장 솔루션을 소개했다. 선대부터 이어진 신뢰와 협력… 함께 그려갈 더 큰 미래의 밑거름 이번 행사는 대한민국 산업 발전을 이끌어 온 양대 그룹이 오랜 신뢰와 협력을 바탕으로, 미래 산업의 새로운 가능성을 함께 모색하기 위해 마련됐다. 삼성이 국내 주요 그룹사 가운데 대규모 초청 행사를 연 기업은 현대차그룹이 처음이다. 삼성과 현대차그룹은 창업 세대부터 신뢰 관계를 점진적으로 발전시켜왔다. 이병철 삼성 창업회장은 1985년 11월 투병 중에도 정주영 현대차그룹 창업회장의 고희연에 참석해 축하의 뜻을 전하고 백자를 선물했다. 이건희 삼성 선대회장도 2001년 3월 당시 정몽구 현대·기아차 회장을 삼성 영빈관인 승지원에 초청해 단독 회동했고, 이후 양대 그룹의 협력이 시작됐다. 이재용 삼성전자 회장과 정의선 현대차그룹 회장은 사업별, 계열사별로 진행되던 양대 그룹의 협력 관계를 미래 첨단 모빌리티 선점을 위한 ‘원팀’이자 전략적 파트너십으로 격상시켜 나가고 있다. 이재용 회장과 정의선 회장은 2020년 5월 삼성SDI 천안사업장과 같은 해 7월 현대차·기아 남양연구소에서 2차례 만나 차세대 전기차 배터리를 비롯한 사업 협력을 논의했으며, 미래 모빌리티 분야의 협력 가능성을 모색했다. 이후 삼성SDI와 현대차는 2023년 첫 전기차 배터리 공급 계약을 체결하며 협력의 결실을 맺었다. 삼성과 현대차그룹의 기술 및 혁신 비전 결합… 미래 모빌리티·피지컬 AI 시너지 기대 삼성과 현대차그룹은 글로벌 시장에서 각각 전자·반도체와 자동차 산업을 선도하며 세계적인 경쟁력을 확보해 왔다. 삼성은 반도체·배터리·전장·디스플레이·전장부품 등 미래 모빌리티 구현에 필요한 핵심 기술을 보유하고 있다. 세계 3대 완성차 기업인 현대차그룹은 전기차와 자율주행, SDV, 로보틱스 등 미래 모빌리티 분야에서 글로벌 혁신을 이끌고 있다. 특히, 삼성과 현대차그룹의 기술력과 사업 역량이 결합하면, AI와 로보틱스 등을 접목해 산업 현장과 일상 생활에서 혁신을 일으킬 것으로 예상되는 피지컬 AI 분야에서도 시너지 창출이 기대된다. ▲ 삼성전자 서천연수원에서 9일 열린 ‘HMG Appreciation Day’에 참석한 전영현 삼성전자 부회장(앞줄 오른쪽)과 장재훈 현대자동차그룹 부회장이 손을 맞잡은 가운데, 삼성-현대차그룹 경영진들이 박수를 치고 있다. 뒷줄 왼쪽부터 이규복 현대글로비스 사장, 이보룡 현대제철 사장, 만프레드 하러 현대차∙기아 R&D 본부장 사장, 정준철 현대차∙기아 제조부문장 사장, 서강현 현대차그룹 기획조정 담당 사장, 박민우 현대차∙기아 AVP본부장 사장, 노태문 삼성전자 DX 부문장 사장, 최주선 삼성SDI 사장, 이청 삼성디스플레이 사장, 장덕현 삼성전기 사장, 박용인 삼성전자 DS부문 시스템LSI사업부장 사장, 한진만 삼성전자 DS부문 파운드리사업부장 사장, 최원준 삼성전자 DX부문 MX사업부 COO 겸 개발실장 사장, 크리스천 소봇카 삼성하만 사장. ▲ 삼성전자 서천연수원에서 9일 열린 ‘HMG Appreciation Day’에 참석한 삼성-현대자동차그룹 경영진들이 주먹을 들어보이며 파이팅을 하고 있다. 왼쪽부터 이규복 현대글로비스 사장, 이보룡 현대제철 사장, 만프레드 하러 현대차∙기아 R&D본부장 사장, 정준철 현대차∙기아 제조부문장 사장, 서강현 현대차그룹 기획조정담당 사장, 박민우 현대차∙기아 AVP본부장 사장, 장재훈 현대차그룹 부회장, 전영현 삼성전자 부회장, 노태문 삼성전자 DX 부문장 사장, 최주선 삼성SDI 사장, 이청 삼성디스플레이 사장, 장덕현 삼성전기 사장, 박용인 삼성전자 DS부문 시스템LSI사업부장 사장, 한진만 삼성전자 DS부문 파운드리사업부장 사장, 최원준 삼성전자 DX부문 MX사업부 COO 겸 개발실장 사장, 크리스천 소봇카 삼성하만 사장. ▲ 삼성전자 서천연수원에서 9일 열린 ‘HMG Appreciation Day’에 참석한 전영현 삼성전자 부회장(앞줄 오른쪽), 장재훈 현대자동차그룹 부회장(앞줄 왼쪽)을 비롯한 삼성-현대차그룹 경영진들이 삼성의 미래 모빌리티 솔루션 전시부스를 참관하고 있다. ▲ 삼성전자 서천연수원에서 9일 열린 ‘HMG Appreciation Day’에 참석한 전영현 삼성전자 부회장(앞줄 오른쪽), 장재훈 현대자동차그룹 부회장(앞줄 왼쪽)을 비롯한 삼성-현대차그룹 경영진들이 삼성의 미래 모빌리티 솔루션 전시부스를 참관하고 있다. ▲ 삼성전자 서천연수원에서 9일 열린 ‘HMG Appreciation Day’에 참석한 삼성-현대 자동차그룹 경영진들이 삼성의 미래 모빌리티 솔루션 전시부스를 참관하고 있다.",
+                "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1-%ed%98%84%eb%8c%80%ec%b0%a8%ea%b7%b8%eb%a3%b9-%ec%9b%90%ed%8c%80%ec%9c%bc%eb%a1%9c-%eb%af%b8%eb%9e%98-%ec%b2%a8%eb%8b%a8-%ec%82%b0%ec%97%85-%ec%84%a0%ec%a0%90",
+                "verified": true,
+                "version": 1
+              },
+              {
+                "asset": "SAMSUNG_ELECTRONICS_INDEX_PAIR",
+                "collected_at": "2026-11-12T00:04:03.018889Z",
+                "content_hash": "e8cbccebb958412c459fb8fa247296ad7c181016b01cb649b5fb568e0e120e68",
+                "document_type": "MARKET",
+                "event_id": "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6",
+                "evidence_id": "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6",
+                "excerpt_range": [
+                  0,
+                  550
+                ],
+                "first_seen_at": "2026-11-12T00:04:03.018889Z",
+                "material_status": "REVIEWED",
+                "novelty": "UNKNOWN",
+                "published_at": "2026-11-12T00:04:02.802489Z",
+                "source": "NH_DOMESTIC_DEMO_WS",
+                "synthetic": false,
+                "text": "{\"data_kind\": \"live_market\", \"index\": {\"ask\": 842.02, \"ask_qty\": 3, \"bar_end\": \"2026-11-12T09:04:00+09:00\", \"bid\": 841.94, \"bid_qty\": 1, \"close\": 841.9, \"quote_time\": \"2026-11-12T09:04:02.802489+09:00\", \"symbol\": \"A056C000\", \"volume\": 465}, \"naver\": {\"ask\": 210000.0, \"ask_qty\": 1728, \"bar_end\": \"2026-11-12T09:04:00+09:00\", \"bid\": 209500.0, \"bid_qty\": 4878, \"close\": 209500.0, \"quote_time\": \"2026-11-12T09:04:02.720379+09:00\", \"symbol\": \"A116C000\", \"volume\": 6254}, \"observed_at\": \"2026-11-12T09:04:03.018889+09:00\", \"source\": \"NH_DOMESTIC_DEMO_WS\"}",
+                "url": "market:NH_DOMESTIC_DEMO_WS:mkt_33dcf7a8b5d0777b016193c5a4c7f7d6",
+                "verified": true,
+                "version": 1
+              }
+            ],
+            "events": [
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4AgbSCu",
+                "evidence_ids": [
+                  "ev_549f4853ff974a86f363afa943437fbc"
+                ],
+                "expected_at": "2026-11-10T01:00:00Z",
+                "observed_at": "2026-11-12T09:01:35.437332+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ec%9d%b8%ed%8f%ac%ea%b7%b8%eb%9e%98%ed%94%bd-1000%ea%b0%9c%ec%9d%98-%ea%b0%80%eb%8a%a5%ec%84%b1%ec%9d%84-%ed%82%a4%ec%9a%b4-14%eb%85%84-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-c%eb%9e%a9%ec%9d%b4",
+                "status": "REVIEWED",
+                "version": 1
+              },
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4AlDxC5",
+                "evidence_ids": [
+                  "ev_1aaa857cdd6c3c4a12771e780f91f546"
+                ],
+                "expected_at": "2026-11-10T12:00:00Z",
+                "observed_at": "2026-11-12T09:01:35.277375+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%8f%b0-%ec%82%ac%ec%a7%84%ec%9d%84-%ed%83%ad%ec%97%90%ec%84%9c-%eb%b0%94%eb%a1%9c-%ec%82%bc%ec%84%b1-%ea%b0%a4%eb%9f%ac%eb%a6%ac-%ea%b5%ac%ea%b8%80-%ec%8a%a4",
+                "status": "REVIEWED",
+                "version": 1
+              },
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4BULKi5",
+                "evidence_ids": [
+                  "ev_e3280887355a0b2cad62de23c2baff51"
+                ],
+                "expected_at": "2026-11-11T05:40:30Z",
+                "observed_at": "2026-11-12T09:01:34.991681+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ed%98%81%ec%8b%a0%ec%9d%98-%eb%8b%a4%ec%9d%8c-%ec%9e%a5%ec%9d%84-%ec%97%b4%eb%8b%a4-2026-c%eb%9e%a9-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-%eb%8d%b0%eb%aa%a8%eb%8d%b0%ec%9d%b4-%ed%98%84",
+                "status": "REVIEWED",
+                "version": 1
+              },
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4eo3wjM",
+                "evidence_ids": [
+                  "ev_f8882541c22b018879ad8bfe241439be"
+                ],
+                "expected_at": "2026-11-09T08:00:00Z",
+                "observed_at": "2026-11-12T09:01:35.646646+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1-%ed%98%84%eb%8c%80%ec%b0%a8%ea%b7%b8%eb%a3%b9-%ec%9b%90%ed%8c%80%ec%9c%bc%eb%a1%9c-%eb%af%b8%eb%9e%98-%ec%b2%a8%eb%8b%a8-%ec%82%b0%ec%97%85-%ec%84%a0%ec%a0%90",
+                "status": "REVIEWED",
+                "version": 1
+              },
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4fkEtOU",
+                "evidence_ids": [
+                  "ev_dcdf6df63cb1c0e9051a658539fa477a"
+                ],
+                "expected_at": "2026-11-11T03:00:00Z",
+                "observed_at": "2026-11-12T09:01:35.194249+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-%ea%b5%ad%eb%82%b4-%ea%b8%b0%ec%97%85-%ec%b5%9c%ec%b4%88-15%eb%85%84-%ec%97%b0%ec%86%8d-%eb%8f%99%eb%b0%98%ec%84%b1%ec%9e%a5-%ed%8f%89%ea%b0%80-%ec%b5%9c%ec%9a%b0",
+                "status": "REVIEWED",
+                "version": 1
+              },
+              {
+                "asset_id": "SAMSUNG_ELECTRONICS",
+                "event_id": "https://bit.ly/4zEnRKi",
+                "evidence_ids": [
+                  "ev_e7bd4355c9de35b05fd99c93244517a7"
+                ],
+                "expected_at": "2026-11-10T01:00:00Z",
+                "observed_at": "2026-11-12T09:01:35.557455+09:00",
+                "required": true,
+                "source_reference": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026-c%eb%9e%a9-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85-%eb%8d%b0%eb%aa%a8%eb%8d%b0%ec%9d%b4-%ea%b0%9c%ec%b5%9c-%ec%8a%a4%ed%83%80%ed%8a%b8%ec%97%85%ec%9d%98",
+                "status": "REVIEWED",
+                "version": 1
+              }
+            ],
+            "knowledge_cutoff": "2026-11-11T14:36:00+09:00",
+            "material_status": "REVIEWED",
+            "missing_sources": []
+          },
+          "execution_allowed": false,
+          "guard": {
+            "allowed": true,
+            "expected_utility_status": "NOT_ESTIMATED",
+            "reasons": [],
+            "reward_risk": -0.14261654278068733,
+            "round_trip_cost_krw": 268289.92899999634,
+            "stop_loss_krw": 273379.5592578776,
+            "target_net_pnl_krw": -38988.44760826655
+          },
+          "market_card": {
+            "as_of": "2026-11-12T00:04:03.018889Z",
+            "beta_status": "UNKNOWN",
+            "candidate_id": "8330331db3ba11d38de5",
+            "computed_from": [
+              "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6"
+            ],
+            "execution": {
+              "basis": "EFFECTIVE_BETA_MIDQUOTE",
+              "beta": 1.192632781267847,
+              "historical_price_basis": "SNAPSHOT_MIDQUOTE",
+              "mean": 0.0010317913573197478,
+              "reference_index": 835.32,
+              "reference_naver": 206000.0,
+              "residual": 0.008695031410622632,
+              "residual_change_15m": null,
+              "residual_change_5m": null,
+              "std": 0.0022310214320351287,
+              "z_15m_change": null,
+              "z_5m_change": null,
+              "z_score": 3.434857210812407
+            },
+            "historical_reversion": {
+              "ambiguous_count": null,
+              "half_life_seconds": null,
+              "horizon_seconds": 3600,
+              "median_time_to_target_seconds": null,
+              "n_independent_episodes": 0,
+              "quality": "UNESTIMABLE",
+              "reason": "No validated independent multi-session episode ledger supplied.",
+              "stop_first_count": null,
+              "stop_first_rate": null,
+              "target_first_count": null,
+              "target_first_rate": null,
+              "time_exit_count": null
+            },
+            "holding_horizon_seconds": 3600,
+            "model_calibration": {
+              "first_price_date": "2026-10-14",
+              "last_price_date": "2026-11-11",
+              "market_source": "NH_DOMESTIC_DEMO_REST",
+              "r_squared": 0.9617734842480367,
+              "return_frequency": "daily",
+              "samples": 20,
+              "source": "daily_returns"
+            },
+            "model_id": "2b1a45f3ca4e11570182",
+            "quote_ages_seconds": {
+              "index": 0.2164,
+              "naver": 0.29851
+            },
+            "quote_skew_seconds": 0.08211,
+            "quote_status": "VALID",
+            "recent_shape": "UNKNOWN",
+            "regime_status": "UNKNOWN",
+            "remaining_intraday_seconds": 23156.981111,
+            "signal": {
+              "basis": "MODEL_BETA_CLOSE",
+              "beta": 1.1854054685860544,
+              "historical_price_basis": "COMPLETED_CLOSE",
+              "mean": 0.0010348542178873796,
+              "reference_index": 835.32,
+              "reference_naver": 206000.0,
+              "residual": 0.007652590760177196,
+              "residual_change_15m": null,
+              "residual_change_5m": null,
+              "std": 0.0022284291699642615,
+              "z_15m_change": null,
+              "z_5m_change": null,
+              "z_score": 2.9696867333665122
+            },
+            "signed_entry_z": 3.434857210812407,
+            "source_snapshot_id": "mkt_33dcf7a8b5d0777b016193c5a4c7f7d6",
+            "unknowns": [
+              "Beta/regime thresholds have not been validated.",
+              "Independent episode outcomes, reversion probability and half-life are UNKNOWN."
+            ],
+            "z_definition": "DIRECTION_SIGNED_EFFECTIVE_BETA_MIDQUOTE"
+          },
+          "mode": "SHADOW",
+          "model_version": "anthropic:claude-sonnet-5-5",
+          "orders_sent": 0,
+          "prompt_version": "final-v1.1-company-aware",
+          "reviewed_at": "2026-11-12T00:04:22.219982+00:00",
+          "revision_of": null,
+          "status": "EVALUATED"
+        },
+        "payload_hash": "1da704adf12586727d7518208a7d30a54130a44fd2877cefe3920a3db014fa77",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:22.231705Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:22.231705+09:00",
+        "envelope_hash": "c12246022952afa86fc47e22799c01d307d61a566908a9ec24e1d4ad431c3343",
+        "id": "w4_llm_decisions_bba727db4ae8423b84c74743176a0263",
+        "kind": "w4_llm_decisions",
+        "payload": {
+          "execution_allowed": false,
+          "kind": "common_provider_response",
+          "orders_sent": 0,
+          "response": {
+            "candidate_fingerprint": "fdc626db440972d140d639cb76639a02470b56a6ae82b0dea3efa3083f21cf8d",
+            "candidate_id": "8330331db3ba11d38de5",
+            "decision": "ENTER",
+            "decision_id": "decision_fbf23066f70140c5989db82bb55ef664",
+            "evidence": [
+              {
+                "collected_at": "2026-11-12T00:04:03.018889+00:00",
+                "published_at": "2026-11-12T00:04:02.802489+00:00",
+                "source": "market:NH_DOMESTIC_DEMO_WS:mkt_33dcf7a8b5d0777b016193c5a4c7f7d6"
+              }
+            ],
+            "model_version": "anthropic:claude-sonnet-5-5",
+            "reason": "Quant-first: the supplied evidence does not establish a material new directional contradiction within the holding horizon. Future returns remain unknown.",
+            "schema_version": 1,
+            "valid_until": "2026-11-12T09:04:33.018889+09:00"
+          }
+        },
+        "payload_hash": "f413260e586047ec4a9b55e45280592ce83ff87ea239f96b5b991c2582750dd4",
+        "refs": [],
+        "schema_version": "0.1.0"
+      },
+      {
+        "available_at": "2026-11-12T00:04:22.303618Z",
+        "capture_mode": "prospective",
+        "created_at": "2026-11-12T09:04:22.303618+09:00",
+        "envelope_hash": "09fc7c39283438ef0dd9ed3a6b9cad82230b2fd2d134bcfc3a702c16bc6ac12d",
+        "id": "w4_risk_recheck_aad510df768c4314a3b78c95a886ad2d",
+        "kind": "w4_risk_recheck",
+        "payload": {
+          "candidate_id": "8330331db3ba11d38de5",
+          "checked_at": "2026-11-12T09:04:22.303618+09:00",
+          "guard": {
+            "allowed": false,
+            "expected_utility_status": "NOT_ESTIMATED",
+            "reasons": [
+              "NATIVE_EXECUTABLE_SIGNAL_NOT_VALID"
+            ],
+            "reward_risk": 0.06592318391911096,
+            "round_trip_cost_krw": 267305.3069999973,
+            "stop_loss_krw": 219894.93725787854,
+            "target_net_pnl_krw": 14496.174391732493
+          }
+        },
+        "payload_hash": "9ecc4d63c5c6174217e47cf2ca85a05fc5ebc3cdd40ae59a64dbb552a6df4cd6",
+        "refs": [],
+        "schema_version": "0.1.0"
+      }
+    ]
+  },
+  "result_cleanup": {
+    "prepared_at": "2026-11-12T17:39:07.357285+09:00",
+    "scope": [
+      "week04/Opportunity Engine/results",
+      "week04/results"
+    ],
+    "preserved_actual_trade_runs": [
+      "approved_pipeline_demo_20261112_113059_218104_afc40e",
+      "approved_pipeline_demo_20261112_120150_482599_2b938d",
+      "approved_pipeline_demo_20261112_132715_383620_8d1ef2",
+      "domestic_demo_position_resume_20261112_115622_336279_3b0087"
+    ],
+    "notice": "실제 주문·청산 실행 4폴더와 공통 주문 상태·잠금 파일, 종합 결과·계좌 손익 확인값 3개만 남긴다. 과거 캐시 출처 경로는 이력이며 각 실행에 복사된 시세·베타 자료는 유지한다.",
+    "status": "moved_to_delete_folder",
+    "deletion_performed": false,
+    "manual_delete_list": "week04/RESULTS_TO_DELETE/RESULTS_DELETE_LIST_20261112.txt",
+    "moved_at": "2026-11-12T18:14:17.279542+09:00",
+    "folder_to_delete": "week04/RESULTS_TO_DELETE",
+    "moved_result_entries": 128,
+    "moved_result_files": 11164,
+    "moved_result_bytes": 524983143,
+    "preserved_files_byte_identical_before_cleanup_status_update": true,
+    "preserved_files_count": 163,
+    "model_responses_retained": 18
+  },
+  "final_settlement": {
+    "account_snapshot_asof": "2026-11-12T19:02:58+09:00",
+    "futures_settlement_krw": -795000,
+    "fees_krw": 55590,
+    "net_after_fees_krw": -850590,
+    "next_day_settlement_krw": -850590,
+    "settlement_reconciliation_passed": true,
+    "last_five_interval_gross_krw": -565000,
+    "last_five_interval_fees_krw": 34272,
+    "last_five_interval_net_krw": -599272,
+    "last_five_individual_fill_pnl_verified": false,
+    "public_summary": "week04/results/final_settlement_20261112.json"
+  },
+  "confirmed_day_net_after_fees_krw": -850590
+}

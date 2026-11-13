@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-09T10:23:01+09:00",
+  "expires_at": "2026-11-09T10:23:31+09:00",
+  "data_kind": "synthetic",
+  "source": "deterministic_fixture_v1",
+  "execution_mode": "none",
+  "direction": "SHORT_SPREAD",
+  "model": {
+    "ready": true,
+    "beta": 1.1841664387940039,
+    "intercept": 3.285781583145704e-06,
+    "r_squared": 0.9752228218352371,
+    "samples": 60,
+    "first_return_end": "2026-11-09T09:01:00+09:00",
+    "last_return_end": "2026-11-09T10:00:00+09:00",
+    "fitted_at": "2026-11-09T10:01:01+09:00",
+    "session_day": "2026-11-09",
+    "reference_time": "2026-11-09T09:00:00+09:00",
+    "reference_naver": 251000,
+    "reference_index": 300.9,
+    "data_kind": "synthetic",
+    "source": "deterministic_fixture_v1",
+    "model_id": "de18e5420ca28239129b"
+  },
+  "signal": {
+    "beta": 1.1841664387940039,
+    "r_squared": 0.9752228218352371,
+    "spread": 0.004806071417537187,
+    "z_score": 2.72599086212571,
+    "baseline": {
+      "mean": -5.3412707251938556e-05,
+      "std": 0.0017826487213532815,
+      "samples": 60,
+      "first_bar_end": "2026-11-09T09:23:00+09:00",
+      "last_bar_end": "2026-11-09T10:22:00+09:00"
+    },
+    "model_id": "de18e5420ca28239129b",
+    "return_unit": "decimal"
+  },
+  "sizing": {
+    "ready": true,
+    "naver_quantity": 5,
+    "index_quantity": 1,
+    "effective_beta": 1.198804780876494,
+    "hedge_error": 0.012361726867887057,
+    "gross_notional": 27550000.0,
+    "ideal_quantity_ratio": 0.19755784389318382
+  },
+  "frozen_spread": {
+    "mean": -2.7888446215228322e-05,
+    "std": 0.001778089335672927,
+    "samples": 60,
+    "first_bar_end": "2026-11-09T09:23:00+09:00",
+    "last_bar_end": "2026-11-09T10:22:00+09:00",
+    "beta": 1.198804780876494,
+    "reference_naver": 251000,
+    "reference_index": 300.9,
+    "cash_scale": 12550000.0,
+    "cash_offset": -0.1988047808764939,
+    "target_cash_spread": -2484192.489418652,
+    "stop_cash_spread": -2417247.425930566
+  },
+  "legs": [
+    {
+      "symbol": "SYN_NAVER",
+      "name": "가상 NAVER",
+      "side": "SELL",
+      "quantity": 5,
+      "multiplier": 10.0,
+      "contract_month": null,
+      "expiry_date": null
+    },
+    {
+      "symbol": "SYN_MINI_K200",
+      "name": "가상 지수",
+      "side": "BUY",
+      "quantity": 1,
+      "multiplier": 50000.0,
+      "contract_month": null,
+      "expiry_date": null
+    }
+  ],
+  "risk_plan": {
+    "max_holding_seconds": 1800,
+    "flatten_at": "2026-11-09T15:30:00+09:00",
+    "requires_account_margin_and_loss_checks": true,
+    "requires_two_leg_fill_management": true
+  },
+  "snapshot": {
+    "observed_at": "2026-11-09T10:23:01+09:00",
+    "data_kind": "synthetic",
+    "source": "deterministic_fixture_v1",
+    "naver": {
+      "symbol": "SYN_NAVER",
+      "bar_end": "2026-11-09T10:23:00+09:00",
+      "close": 251100,
+      "volume": 115,
+      "bid": 251000.0,
+      "ask": 251200.0,
+      "bid_qty": 50,
+      "ask_qty": 50,
+      "quote_time": "2026-11-09T10:23:01+09:00"
+    },
+    "index": {
+      "symbol": "SYN_MINI_K200",
+      "bar_end": "2026-11-09T10:23:00+09:00",
+      "close": 299.78,
+      "volume": 115,
+      "bid": 299.76,
+      "ask": 299.8,
+      "bid_qty": 50,
+      "ask_qty": 50,
+      "quote_time": "2026-11-09T10:23:01+09:00"
+    }
+  },
+  "limitations": [
+    "가상·관찰 신호이며 주문 지시가 아님",
+    "평균회귀와 수익성 미검증",
+    "비용 추정이며 체결·증거금 확인은 별도 필요"
+  ],
+  "trade_estimate": {
+    "ready": true,
+    "z_score": 2.7492691829735842,
+    "spread": 0.004860557768924323,
+    "cash_spread": -2433999.999999998,
+    "gross_notional": 27550000.0,
+    "round_trip_cost": 27000.000000001022,
+    "cost_components": {
+      "bid_ask": 12000.000000001022,
+      "slippage": 12000.0,
+      "fees": 3000.0
+    },
+    "gross_profit_if_target_reached": 50192.48941865377,
+    "net_profit_if_target_reached": 23192.48941865275,
+    "profit_is_conditional_not_prediction": true,
+    "checked_at": "2026-11-09T10:23:01+09:00"
+  },
+  "candidate_id": "d979e7ff129c13e61a6e"
+}
