@@ -33,6 +33,7 @@ from ..common import KST, RUNTIME, UTC, append_jsonl, demo_only, durable_json, k
 from ..execution import runner as live
 from ..execution.broker import DemoBroker, PaperBroker
 from ..execution.machine import MANUAL, RecoveryRequired, TradeMachine
+from ..execution.sizing import Sizer, load_sizing
 from ..market import bars as bars_mod
 from ..market.contracts import instruments as resolve
 from ..market.features import FeatureBuilder
@@ -93,6 +94,9 @@ class Run:
         self.args, self.config, self.h3_config = args, config, h3_config
         self.client, self.demo, self.broker, self.machine = client, demo, broker, machine
         self.insts, self.cells, self.dir, self.summary = insts, cells, directory, summary
+        sizing_cfg = load_sizing(getattr(args, 'sizing', None))      # absent -> FIXED: risk.max_contracts, as before
+        self.sizer = Sizer(config, sizing_cfg)
+        summary['sizing'] = {'mode': self.sizer.mode, 'config_hash': sha(sizing_cfg)}
         self.analyst, self.reader, self.owner_check, self.clock, self.time = analyst, reader, owner_check, clock, sleeper
         self.logged_request_states = set()
         self.quarantine_logged = 0
@@ -291,7 +295,13 @@ class Run:
                         else:
                             try:
                                 self.entry_guard()
-                                if not self.machine.open(chosen, self.config['risk']['max_contracts']):
+                                qty, sized = self.sizer.quantity(chosen, broker=self.broker, demo=self.demo, machine=self.machine,
+                                                                 instrument=self.insts[chosen['root']])
+                                if self.sizer.mode != 'FIXED':
+                                    append_jsonl(self.dir / 'sizing.jsonl', {'at': self.clock().isoformat(), 'signal_id': chosen['signal_id'], **sized})
+                                if qty <= 0:
+                                    self.block('SIZING_ZERO', signal_id=chosen['signal_id'], reason=sized.get('reason'))
+                                elif not self.machine.open(chosen, qty):
                                     self.block('ENTRY_NOT_FILLED', signal_id=chosen['signal_id'],
                                                detail=self.machine.data['trades'][-1].get('exit_reason'))
                             except ValueError as exc:
@@ -523,6 +533,7 @@ def main(argv=None):
     p.add_argument('--llm-env', help='env file with the Claude key; without it H3 can only WAIT (direction unknown)')
     p.add_argument('--gamma-dir', help='Gamma recorder folder (default from h3.json)')
     p.add_argument('--hypotheses', default='H1,H3')
+    p.add_argument('--sizing', help='contract sizing JSON (e.g. config/sizing.json); default: risk.max_contracts for every entry')
     p.add_argument('--edge-mode', choices=('VERIFIED_ONLY', 'EXPERIMENTAL_DEMO'), default='EXPERIMENTAL_DEMO')
     p.add_argument('--paper', action='store_true', help='real quotes, simulated fills')
     p.add_argument('--demo-orders', action='store_true', help='NH DEMO orders (single order owner required)')

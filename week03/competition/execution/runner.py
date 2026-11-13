@@ -29,6 +29,7 @@ from ..review import llm as review
 from ..strategy.hypotheses import HypothesisEngine, apply_event, select, LONG, WAIT
 from .broker import DemoBroker, PaperBroker
 from .machine import MANUAL, RecoveryRequired, TradeMachine
+from .sizing import Sizer, load_sizing
 
 VALUATION_FIELDS = ('tot_acc_aset_wth_amt', 'dps_aset_amt', 'dps_tot_amt', 'cls_pl_amt', 'fut_opint_pl_amt', 'fee', 'ord_psb_amt')
 
@@ -189,6 +190,9 @@ def _roundtrip(args, machine, demo, insts, config, directory, summary, orders):
 
 def _loop(args, config, client, demo, broker, machine, insts, cells, edge_mode, directory, summary, first):
     clock = client.clock
+    sizing_cfg = load_sizing(getattr(args, 'sizing', None))        # absent -> FIXED: risk.max_contracts, as before
+    sizer = Sizer(config, sizing_cfg)
+    summary['sizing'] = {'mode': sizer.mode, 'config_hash': sha(sizing_cfg)}
     today = kst(clock()).date()
     w = window(config, today)
     until = w['end']
@@ -335,8 +339,12 @@ def _loop(args, config, client, demo, broker, machine, insts, cells, edge_mode, 
                     else:
                         try:
                             machine.entry_guard()
-                            held = machine.open(chosen, config['risk']['max_contracts'])
-                            if not held:
+                            qty, sized = sizer.quantity(chosen, broker=broker, demo=demo, machine=machine, instrument=insts[chosen['root']])
+                            if sizer.mode != 'FIXED':
+                                append_jsonl(directory / 'sizing.jsonl', {'at': clock().isoformat(), 'signal_id': chosen['signal_id'], **sized})
+                            if qty <= 0:
+                                block('SIZING_ZERO', signal_id=chosen['signal_id'], reason=sized.get('reason'))
+                            elif not machine.open(chosen, qty):
                                 block('ENTRY_NOT_FILLED', signal_id=chosen['signal_id'],
                                       detail=machine.data['trades'][-1].get('exit_reason'))
                         except ValueError as exc:

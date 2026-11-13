@@ -290,6 +290,7 @@ def parser():
         s.add_argument('--edge-mode', choices=('VERIFIED_ONLY', 'EXPERIMENTAL_DEMO'), default='VERIFIED_ONLY',
                        help='EXPERIMENTAL_DEMO also trades cells whose edge is INSUFFICIENT (never FAIL), 1 contract')
         s.add_argument('--roots', help='subset of tradable roots, e.g. MGC')
+        s.add_argument('--sizing', help='contract sizing JSON (e.g. week03/competition/config/sizing.json); default: risk.max_contracts')
         s.add_argument('--hypotheses', default='H1,H2')
         s.add_argument('--llm-env', help='env file with the Claude key; enables the async advisory reviewer')
         s.add_argument('--no-events', action='store_true', help='do not start the Polymarket event researcher')

@@ -19,7 +19,8 @@ param(
     [ValidateSet('VERIFIED_ONLY', 'EXPERIMENTAL_DEMO')][string]$EdgeMode = 'EXPERIMENTAL_DEMO',
     [string]$LlmEnv = 'week04/.env',
     [switch]$H3,
-    [string]$Python = 'week04/.venv/Scripts/python.exe'
+    [string]$Python = 'week04/.venv/Scripts/python.exe',
+    [string]$Sizing = ''        # e.g. week03/competition/config/sizing.json; empty = risk.max_contracts per entry (unchanged)
 )
 $ErrorActionPreference = 'Stop'
 $env:NH_ENV = 'DEMO'
@@ -57,8 +58,9 @@ if ($H3) {
     $live = @('-X', 'utf8', '-u', '-m', 'week03.competition', 'demo', '--edge-mode', $EdgeMode, '--history', $history)
 }
 if (Test-Path $LlmEnv) { $live += @('--llm-env', $LlmEnv) }
+if ($Sizing) { $live += @('--sizing', $Sizing) }
 if ($Orders) { $live += '--demo-orders' }
-Write-Host "== live loop ($(if ($H3) { 'H1 + H3 executor' } else { 'H1 runner' })): $(if ($Orders) { 'NH DEMO ORDERS, 1 contract' } else { 'OBSERVE, no orders' }), edge mode $EdgeMode"
+Write-Host "== live loop ($(if ($H3) { 'H1 + H3 executor' } else { 'H1 runner' })): $(if ($Orders) { 'NH DEMO ORDERS, 1 contract' } else { 'OBSERVE, no orders' }), edge mode $EdgeMode, sizing $(if ($Sizing) { $Sizing } else { 'FIXED max_contracts' })"
 & $py @live
 $code = $LASTEXITCODE
 Write-Host "== live loop exit code $code (0 completed, 2 blocked/error, 3 RECOVERY_REQUIRED)"

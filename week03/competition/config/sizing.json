@@ -1,0 +1,13 @@
+{
+  "_note": "Opt-in contract sizing (--sizing week03/competition/config/sizing.json). Without --sizing every entry uses risk.max_contracts exactly as before. The broker gate still refuses any quantity above risk.max_contracts (load_config allows at most 3), above the top-of-book size, above the notional cap or beyond margin. H3 stays at most 1 contract (its edge is unverified).",
+  "mode": "ATR_RISK",
+  "atr_risk": {
+    "risk_fraction": 0.002,
+    "trade_risk_cap_usd": 150,
+    "extra_slippage_ticks": 0,
+    "top_of_book_fraction": 1.0,
+    "margin_buffer_usd": 100,
+    "hard_cap": 5,
+    "max_contracts_by_hypothesis": {"H1": 5, "H3": 1}
+  }
+}
