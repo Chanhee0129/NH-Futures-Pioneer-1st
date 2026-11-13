@@ -1,0 +1,101 @@
+{
+  "synthetic": true,
+  "provider": "mock:deterministic-v1",
+  "notice": "Synthetic Opportunity Engine candidates and deterministic model fixture; no actual NAVER news or orders.",
+  "reviews": [
+    {
+      "candidate_id": "d979e7ff129c13e61a6e",
+      "decision": {
+        "candidate_id": "d979e7ff129c13e61a6e",
+        "decision_id": "decision_51dade2281054725bb3149c004d79fb5",
+        "evidence_asof": "2026-11-09T01:23:01.004000Z",
+        "action": "FOLLOW_QUANT",
+        "thesis_status": "NOT_CONTRADICTED",
+        "reason_code": "NO_VERIFIED_CONTRADICTION",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "material_event_status": "NO_NEW_EVENT",
+        "market_conflict": "NOT_ESTABLISHED",
+        "explanation": "SYNTHETIC: future price is uncertain; no verified contradiction.",
+        "valid_until": "2026-11-09T10:23:31+09:00",
+        "requires_quant_recheck": true,
+        "contradiction": null
+      },
+      "convergence": {
+        "dislocation": "UNRESOLVED",
+        "baseline_validity": "NOT_ESTABLISHED",
+        "intraday_reversion": "NOT_ESTABLISHED",
+        "temporary_evidence_ids": [],
+        "structural_evidence_ids": [],
+        "baseline_evidence_ids": [],
+        "horizon_evidence_ids": [],
+        "market_evidence_ids": [],
+        "explanation": "SYNTHETIC: no verified change to the convergence thesis.",
+        "unknowns": [
+          "Probability and time to baseline reversion are not estimated."
+        ]
+      },
+      "market_evidence_ids": [
+        "ev_ac807cb975ce2b8328862d40aab55316"
+      ],
+      "guard": {
+        "allowed": true,
+        "reasons": [],
+        "round_trip_cost_krw": 27000.000000001022,
+        "target_net_pnl_krw": 23192.48941865275,
+        "stop_loss_krw": 43752.574069433,
+        "reward_risk": 0.5300828559674571,
+        "expected_utility_status": "NOT_ESTIMATED"
+      },
+      "suitability": "QUANT_ELIGIBLE_UNCONTRADICTED",
+      "execution_allowed": false
+    },
+    {
+      "candidate_id": "46cfb23e3a5554329cea",
+      "decision": {
+        "candidate_id": "46cfb23e3a5554329cea",
+        "decision_id": "decision_427cf9bed9f642b9b9090d37467bec82",
+        "evidence_asof": "2026-11-09T02:20:01.004998Z",
+        "action": "FOLLOW_QUANT",
+        "thesis_status": "NOT_CONTRADICTED",
+        "reason_code": "NO_VERIFIED_CONTRADICTION",
+        "supporting_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "material_event_status": "NO_NEW_EVENT",
+        "market_conflict": "NOT_ESTABLISHED",
+        "explanation": "SYNTHETIC: future price is uncertain; no verified contradiction.",
+        "valid_until": "2026-11-09T11:20:31+09:00",
+        "requires_quant_recheck": true,
+        "contradiction": null
+      },
+      "convergence": {
+        "dislocation": "UNRESOLVED",
+        "baseline_validity": "NOT_ESTABLISHED",
+        "intraday_reversion": "NOT_ESTABLISHED",
+        "temporary_evidence_ids": [],
+        "structural_evidence_ids": [],
+        "baseline_evidence_ids": [],
+        "horizon_evidence_ids": [],
+        "market_evidence_ids": [],
+        "explanation": "SYNTHETIC: no verified change to the convergence thesis.",
+        "unknowns": [
+          "Probability and time to baseline reversion are not estimated."
+        ]
+      },
+      "market_evidence_ids": [
+        "ev_055d3b32ed2c38112f0c8c120ef8d701"
+      ],
+      "guard": {
+        "allowed": true,
+        "reasons": [],
+        "round_trip_cost_krw": 27000.000000001022,
+        "target_net_pnl_krw": 26667.280628768636,
+        "stop_loss_krw": 45429.035598618066,
+        "reward_risk": 0.5870096135076186,
+        "expected_utility_status": "NOT_ESTIMATED"
+      },
+      "suitability": "QUANT_ELIGIBLE_UNCONTRADICTED",
+      "execution_allowed": false
+    }
+  ]
+}

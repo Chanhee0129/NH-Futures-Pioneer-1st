@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "candidate_id": "mock_naver_001",
+  "signal_time": "2026-11-12T10:00:00+09:00",
+  "valid_until": "2026-11-12T10:03:00+09:00",
+  "knowledge_cutoff": "2026-11-12T08:00:00+09:00",
+  "thesis_version": "mock-convergence-v1",
+  "legs": [
+    {
+      "instrument": {
+        "role": "NAVER",
+        "contract_code": "SYNTHETIC_NAVER",
+        "product_name": "SYNTHETIC NAVER",
+        "contract_month": "202612",
+        "expiry_date": "2026-12-10",
+        "multiplier": 10.0,
+        "tick_size": 100.0,
+        "verified_at": "2026-11-12T10:00:00+09:00",
+        "master_reference": "fixture://synthetic-master",
+        "session_reference": "fixture://synthetic-session",
+        "session_open": "2026-11-12T09:00:00+09:00",
+        "entry_cutoff": "2026-11-12T14:00:00+09:00",
+        "force_flat_at": "2026-11-12T15:00:00+09:00",
+        "session_close": "2026-11-12T15:30:00+09:00",
+        "synthetic": true
+      },
+      "side": "SELL",
+      "quantity": 1,
+      "entry_price": 200000.0,
+      "target_price": 198000.0,
+      "stop_price": 201000.0,
+      "fee_per_contract_per_side": 100.0,
+      "slippage_ticks_per_side": 1.0,
+      "cost_verified_at": "2026-11-12T10:00:00+09:00",
+      "cost_reference": "fixture://fees"
+    },
+    {
+      "instrument": {
+        "role": "INDEX",
+        "contract_code": "SYNTHETIC_MINI",
+        "product_name": "SYNTHETIC INDEX",
+        "contract_month": "202612",
+        "expiry_date": "2026-12-10",
+        "multiplier": 10000.0,
+        "tick_size": 0.02,
+        "verified_at": "2026-11-12T10:00:00+09:00",
+        "master_reference": "fixture://synthetic-master",
+        "session_reference": "fixture://synthetic-session",
+        "session_open": "2026-11-12T09:00:00+09:00",
+        "entry_cutoff": "2026-11-12T14:00:00+09:00",
+        "force_flat_at": "2026-11-12T15:00:00+09:00",
+        "session_close": "2026-11-12T15:30:00+09:00",
+        "synthetic": true
+      },
+      "side": "BUY",
+      "quantity": 1,
+      "entry_price": 400.02,
+      "target_price": 400.5,
+      "stop_price": 399.8,
+      "fee_per_contract_per_side": 100.0,
+      "slippage_ticks_per_side": 1.0,
+      "cost_verified_at": "2026-11-12T10:00:00+09:00",
+      "cost_reference": "fixture://fees"
+    }
+  ],
+  "market": {
+    "observed_at": "2026-11-12T10:00:00+09:00",
+    "beta": 1.1,
+    "beta_stable": true,
+    "residual": 0.025,
+    "z_score": 2.5,
+    "residual_change_5m": 0.002,
+    "residual_change_15m": 0.004,
+    "residual_state": "WIDENING",
+    "naver_return_since_event": null,
+    "index_return_since_event": null,
+    "quotes": [
+      {
+        "contract_code": "SYNTHETIC_NAVER",
+        "bid": 200000.0,
+        "ask": 200100.0,
+        "bid_quantity": 20.0,
+        "ask_quantity": 20.0,
+        "volume": 1000.0,
+        "observed_at": "2026-11-12T10:00:00+09:00",
+        "received_at": "2026-11-12T10:00:00+09:00",
+        "source_reference": "fixture://book"
+      },
+      {
+        "contract_code": "SYNTHETIC_MINI",
+        "bid": 400.0,
+        "ask": 400.02,
+        "bid_quantity": 20.0,
+        "ask_quantity": 20.0,
+        "volume": 1000.0,
+        "observed_at": "2026-11-12T10:00:00+09:00",
+        "received_at": "2026-11-12T10:00:00+09:00",
+        "source_reference": "fixture://book"
+      }
+    ],
+    "source_reference": "fixture://quant-observation"
+  },
+  "expected_holding_seconds": 600,
+  "max_holding_seconds": 1200,
+  "max_position_loss_krw": 20000.0,
+  "min_reward_risk": 1.2,
+  "expected_round_trip_cost_krw": 2800.0,
+  "quant_signal_valid": true,
+  "quant_risk_valid": true,
+  "invalidation_conditions": [
+    "Synthetic quant stop boundary",
+    "Maximum holding 1200 seconds"
+  ],
+  "conditional_expected_pnl_krw": null,
+  "conditional_risk_krw": null,
+  "estimate_reference": null
+}
