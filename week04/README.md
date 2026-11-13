@@ -15,7 +15,7 @@
 
 **2026-11-12 확인 범위:** 후보 9건 검토, 실제 모의 매매 8회, 주문 32건 전량 체결·청산. 호가 기준으로 분해하면 스프레드 가격 변화 효과 **−121,500원**, 왕복 호가차 비용 **675,500원**으로 추정됐고, 실제 전체 정산은 수수료 차감 후 **−850,590원**이다. 일부 거래의 수렴 이익도 호가 비용에 상쇄됐다. 거래 연결은 확인했지만 수익성 개선이나 프로그램의 무중단 운용까지 검증한 결과는 아니다.
 
-이 README는 국내 삼성전자·미니코스피200 메인 실행을 설명한다. 해외 상품과 과거 API 감사는 [별도 보고서](reports/) 및 [오류 감사](error_audit/README.md)로 구분한다.
+이 README는 국내 삼성전자·미니코스피200 메인 실행을 설명한다.
 
 ## 2. 실행 방법
 
@@ -31,11 +31,11 @@ python -X utf8 -m pip install -r "week04/trading/Opportunity Engine/requirements
 
 ### 설정 파일 템플릿
 
-인증·모델 설정은 [.env.example](.env.example), 이번 국내 상품 설정은 [12월물 공개 템플릿](<trading/config.samsung-dec2026.example.json>)을 사용한다. 기존 파일과 입력한 키를 덮어쓰지 않도록 **파일이 없을 때만** 생성한다.
+인증·모델 설정은 아래 예시를 참고해 `week04/.env`에 직접 작성한다. 이번 국내 상품 설정은 [12월물 공개 템플릿](<trading/config.samsung-dec2026.example.json>)을 사용한다. 기존 파일과 입력한 키를 덮어쓰지 않도록 **파일이 없을 때만** 생성한다.
 
 ```powershell
 if (-not (Test-Path -LiteralPath "week04/.env")) {
-    Copy-Item -LiteralPath "week04/.env.example" -Destination "week04/.env"
+    New-Item -ItemType File -Path "week04/.env" | Out-Null
 }
 if (-not (Test-Path -LiteralPath "week04/trading/Opportunity Engine/config.local.json")) {
     Copy-Item -LiteralPath "week04/trading/config.samsung-dec2026.example.json" -Destination "week04/trading/Opportunity Engine/config.local.json"
@@ -185,7 +185,7 @@ $$
 
 삼성전자의 시장 공통 움직임을 지수선물로 일부 헤지하고, 남은 상대가격 괴리의 축소를 기대하는 평균회귀 가설이다. 높은 일봉 R²는 과거 동행성의 관측이며 장중 수렴이나 수익성의 증거가 아니다.
 
-관련 연구로 임연수(2022), 「고빈도 데이터 기반 편차 최소화 방법과 공적분 방법을 사용한 페어 트레이딩 전략의 성과분석」의 [KAIST 공식 서지·초록](https://library.kaist.ac.kr/search/detail/view.do?bibCtrlNo=1008161&flag=dissertation)을 참고했다. 해당 연구의 40영업일 형성·5영업일 거래와 5영업일 롤링 분석은 **현재의 선물 페어·20일 베타·60봉 Z·LLM 전략을 그대로 검증한 조건이 아니다.** 이 구현을 논문의 정확한 재현이나 공적분 검정을 통과한 전략으로 표시하지 않는다. [월물·5거래일 검토](reports/contract_months_and_five_sessions_20261111.md), [Z 표본 비교](reports/z_window_review_20261111.md)에 별도 적용 논의를 남겼다.
+관련 연구로 임연수(2022), 「고빈도 데이터 기반 편차 최소화 방법과 공적분 방법을 사용한 페어 트레이딩 전략의 성과분석」의 [KAIST 공식 서지·초록](https://library.kaist.ac.kr/search/detail/view.do?bibCtrlNo=1008161&flag=dissertation)을 참고했다. 해당 연구의 40영업일 형성·5영업일 거래와 5영업일 롤링 분석은 **현재의 선물 페어·20일 베타·60봉 Z·LLM 전략을 그대로 검증한 조건이 아니다.** 이 구현을 논문의 정확한 재현이나 공적분 검정을 통과한 전략으로 표시하지 않는다.
 
 ## 4. 사용 API와 구조
 
@@ -384,7 +384,7 @@ Claude는 `event_analyst`와 `reversion_validator`의 두 단계로 호출한다
 
 이번 실행은 **상대가격이 유리하게 움직여도 실행비용 때문에 실제 이익으로 이어지지 않을 수 있음**을 보여준다. 다음 거래 계획에는 예상 수렴 이익과 왕복 호가차·수수료·추가 슬리피지를 함께 반영하고, LLM 검토·주문 지연 중의 가격 변화까지 비교해야 한다. 특히 삼성의 큰 호가 간격에 비해 기대 수렴 폭이 충분한지 확인하는 것이 개선의 우선순위다. 이는 향후 검증 계획이며 이번 비용 필터를 끈 실행 조건을 설명한 기록과 구분한다.
 
-## 8. 오류 제보·개선·향후 계획
+## 8. 문제 대응·향후 개선 계획
 
 ### 이번 실행에서 겪은 문제와 대응
 
@@ -395,8 +395,6 @@ Claude는 `event_analyst`와 `reversion_validator`의 두 단계로 호출한다
 | 삼성 뉴스룸 본문·발행 시각 | RSS/본문 시각 불일치와 기사별 수집 실패를 분리해 처리. 실제 거래로 연결된 8건의 검토에는 검증된 기업문서 각 7개 공급 | 설정된 소스 범위 수집 정상 |
 | 매수호가·잔량 0 | 15:36 삼성 `bid_pric_1=0`, `bid_qty_1=0`을 `invalid_best_bid`로 처리해 전체 종료 | **미해결**, 종료 전 포지션은 이미 청산 |
 | 체결가·정산 필드 해석 | 개별 평균체결가 미확보, 저녁 일중 확정손익 0과 정산 항목 차이 확인 | 최종 계좌 정산은 대조했으나 개별 손익·원인은 일부 미확정 |
-
-별도 [API 오류 제보 정리](error_audit/reports/NOTION_ERROR_REPORT.md)에는 확인·제출 추천 24건을 정리했다. 제보 후보에는 다종목 현재가 빈 응답, 주문 상태·성공코드 해석, 차트 페이징 등이 있다. **제출 추천·내부 개선과 운영자에게 실제 접수 완료된 제보는 구분하며, 이 README에서 접수 완료를 단정하지 않는다.** 기존 Discord 제보 대조는 [별도 정리](<error check/README.md>)를 참고한다.
 
 ### 다음 개선·검증 계획
 
