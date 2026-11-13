@@ -1,0 +1,117 @@
+{
+  "preregistration_commit": "2e59111",
+  "data": {
+    "MGC:ASIA_0900": {
+      "sessions": 23,
+      "signals": 156,
+      "first": "2026-10-13",
+      "last": "2026-11-12"
+    },
+    "MGC:EU_1900": {
+      "sessions": 23,
+      "signals": 100,
+      "first": "2026-10-13",
+      "last": "2026-11-12"
+    },
+    "MGC:revised_bars_between_files": 0,
+    "MCL:ASIA_0900": {
+      "sessions": 13,
+      "signals": 42,
+      "first": "2026-10-23",
+      "last": "2026-11-12"
+    },
+    "MCL:EU_1900": {
+      "sessions": 17,
+      "signals": 57,
+      "first": "2026-10-19",
+      "last": "2026-11-12"
+    },
+    "MCL:revised_bars_between_files": 0
+  },
+  "sessions": {
+    "ASIA_0900": {
+      "warmup_from": "07:30",
+      "start": "09:00",
+      "entry_cutoff": "11:50",
+      "flatten": "11:55",
+      "end": "12:00"
+    },
+    "EU_1900": {
+      "warmup_from": "17:30",
+      "start": "19:00",
+      "entry_cutoff": "21:50",
+      "flatten": "21:55",
+      "end": "22:00"
+    }
+  },
+  "budgets": [
+    500,
+    1000
+  ],
+  "permutations": 2000,
+  "alpha": 0.05,
+  "overall": "INSUFFICIENT",
+  "go_no_go": {
+    "adaptive_sizing_for_1500_today": "NO-GO",
+    "conditions": {
+      "selection_verified_policy": false,
+      "verified_policy_beats_fixed1_on_holdout": false,
+      "live_runner_supports_per_trade_quantity": false,
+      "tested_on_demo_with_more_than_one_contract": false,
+      "user_approval": false
+    },
+    "contest_window_unused_data": "NONE (INSUFFICIENT for window-specific claims)"
+  },
+  "baseline_1_contract": {
+    "HOLDOUT_COMBINED": {
+      "trades": 153,
+      "net_usd": -1778.5,
+      "by_session": {
+        "ASIA_0900": -1175.0,
+        "EU_1900": -603.5
+      }
+    },
+    "HOLDOUT_MGC": {
+      "trades": 131,
+      "net_usd": -1623.5,
+      "by_session": {
+        "ASIA_0900": -1012.5,
+        "EU_1900": -611.0
+      }
+    }
+  },
+  "fake_broker_replay": {
+    "policy": "Q_INTEGRATED",
+    "scope": "HOLDOUT_MGC",
+    "budget_usd": 500,
+    "trades": 131,
+    "quantities": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_quantities_match": true,
+    "all_pnl_match": true,
+    "all_flat_after_each_trade": true,
+    "account_after": {
+      "positions": {},
+      "pending": 0,
+      "wire_requests": 262,
+      "entries": 131,
+      "machine_state": "READY"
+    }
+  },
+  "holdout_sessions_by_scope": {
+    "HOLDOUT_COMBINED": {
+      "ASIA_0900": 23,
+      "EU_1900": 23
+    },
+    "HOLDOUT_MGC": {
+      "ASIA_0900": 23,
+      "EU_1900": 23
+    }
+  }
+}
