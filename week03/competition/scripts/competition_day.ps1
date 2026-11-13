@@ -47,8 +47,11 @@ Step 'preflight (signed readiness, zero orders)' { & $py -X utf8 -m week03.compe
 
 if ($H3) {
     Step 'Gamma recorder alive' { & $py -X utf8 -m week03.competition.research.gamma_collector status }
-    $status = & $py -X utf8 -c "import json,datetime,sys;from week03.competition.research.gamma_collector import default_out;p=default_out()/'status.json';d=json.loads(p.read_text());age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d['last_ok'])).total_seconds();print(int(age))"
-    if ([int]$status -gt 180) { throw "Gamma recorder last poll is $status s old: restart it with research.gamma_collector run before using -H3" }
+    # Fail closed: any non-zero exit (missing/corrupt status, no last_ok, stale, future timestamp, python error) stops -H3.
+    # H1 alone stays available: rerun without -H3 (add -SkipPrep to reuse today's prepared files).
+    & $py -X utf8 -m week03.competition.research.gamma_collector check --max-age 180
+    $recorderExit = $LASTEXITCODE
+    if ($recorderExit -ne 0) { throw "Gamma recorder is not fresh (check exit $recorderExit): H3 not started, nothing was ordered. Restart research.gamma_collector run, or rerun without -H3 for H1 only" }
     $live = @('-X', 'utf8', '-u', '-m', 'week03.competition.event.runner', '--edge-mode', $EdgeMode, '--hypotheses', 'H1,H3', '--history', $history)
 } else {
     $live = @('-X', 'utf8', '-u', '-m', 'week03.competition', 'demo', '--edge-mode', $EdgeMode, '--history', $history)

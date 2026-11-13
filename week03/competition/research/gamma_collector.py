@@ -52,6 +52,37 @@ def default_out():
         return here.parents[4] / 'nh-polymarket-gamma'
 
 
+def freshness(out, max_age_seconds, now=None, *, future_tolerance_seconds=5):
+    """Fail-closed recorder check: ok only when status.json is readable, last_ok parses, and its age is in
+    [-future_tolerance, max_age]. Anything else (missing file, bad JSON, null or unparsable last_ok, a timestamp in
+    the future, a stale poll) is NOT ok. Returns a dict; never raises."""
+    now = now or datetime.now(UTC)
+    path = Path(out) / 'status.json'
+    out_row = {'path': str(path), 'max_age_seconds': max_age_seconds, 'ok': False}
+    try:
+        status = json.loads(path.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {**out_row, 'reason': 'STATUS_MISSING'}
+    except Exception as exc:
+        return {**out_row, 'reason': 'STATUS_UNREADABLE', 'error': type(exc).__name__}
+    last_ok = status.get('last_ok') if isinstance(status, dict) else None
+    if not last_ok:
+        return {**out_row, 'reason': 'LAST_OK_MISSING'}
+    try:
+        at = datetime.fromisoformat(str(last_ok).replace('Z', '+00:00'))
+        if at.tzinfo is None:
+            return {**out_row, 'reason': 'LAST_OK_WITHOUT_TIMEZONE', 'last_ok': last_ok}
+    except ValueError:
+        return {**out_row, 'reason': 'LAST_OK_UNPARSABLE', 'last_ok': last_ok}
+    age = (now - at).total_seconds()
+    out_row.update(last_ok=last_ok, age_seconds=round(age, 1), pid=status.get('pid'), errors=status.get('errors'))
+    if age < -future_tolerance_seconds:
+        return {**out_row, 'reason': 'LAST_OK_IN_FUTURE'}
+    if age > max_age_seconds:
+        return {**out_row, 'reason': 'STALE'}
+    return {**out_row, 'ok': True, 'reason': 'FRESH'}
+
+
 def _float(value):
     try:
         return None if value in (None, '') else float(value)
@@ -248,7 +279,8 @@ def analyze(out, history=None, discovery=None):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('run', 'status', 'stop', 'analyze'))
+    p.add_argument('command', choices=('run', 'status', 'stop', 'analyze', 'check'))
+    p.add_argument('--max-age', type=float, default=180, help='check: largest accepted age of the last successful poll (s)')
     p.add_argument('--out', help='output folder (default: nh-polymarket-gamma next to the main checkout)')
     p.add_argument('--interval', type=int, default=60)
     p.add_argument('--refresh-hours', type=float, default=6)
@@ -266,6 +298,10 @@ def main(argv=None):
         with process_lock(out / 'collector.lock'):        # one collector per folder
             Collector(out, interval=args.interval, refresh_hours=args.refresh_hours).run()
         return 0
+    if args.command == 'check':
+        result = freshness(out, args.max_age)
+        print(json.dumps(result))
+        return 0 if result['ok'] else 3
     if args.command == 'stop':
         out.mkdir(parents=True, exist_ok=True)
         (out / 'STOP').write_text(datetime.now(UTC).isoformat(), encoding='utf-8')

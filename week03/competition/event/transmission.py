@@ -80,7 +80,8 @@ def validate(analysis, request):
     """(usable views by asset, problems). A view with any problem is not usable."""
     known = {e['evidence_id'] for e in request['evidence']}
     problems, usable = [], {}
-    if analysis['market_id'] != request['market_id']:
+    mismatch = analysis['market_id'] != request['market_id']
+    if mismatch:
         problems.append('MARKET_ID_MISMATCH')
     seen = set()
     for v in analysis['views']:
@@ -103,6 +104,8 @@ def validate(analysis, request):
             issues.append('UNCERTAINTY_HIGH')
         if not v['thesis'].strip() or not v['counter_thesis'].strip() or not v['supporting_evidence']:
             issues.append('THESIS_OR_EVIDENCE_MISSING')
+        if mismatch:
+            issues.append('MARKET_ID_MISMATCH')               # an answer about another market is never usable
         v['issues'] = issues
         if issues:
             problems.append(v['asset'] + ':' + issues[0])
@@ -114,6 +117,10 @@ def validate(analysis, request):
 class TransmissionAnalyst:
     """Async cache of per-(market, asset) views. `view()` never blocks."""
 
+    RETRY_BASE_MINUTES = 10                     # first wait after a failed or incomplete answer; doubles each time
+    RETRY_MAX_MINUTES = 60
+    MAX_RETRIES = 3                             # failed or incomplete answers per market before giving up for the run
+
     def __init__(self, transport, *, clock=None, timeout=45, max_calls=60, max_validity_minutes=360, start=True, log=None):
         self.transport, self.timeout, self.max_calls = transport, timeout, max_calls
         self.max_validity = max_validity_minutes
@@ -122,6 +129,8 @@ class TransmissionAnalyst:
         self.cache = {}                         # (market_id, asset) -> {'view', 'expires', 'analysis_id'}
         self.status = {}                        # market_id -> last outcome (OK / FAILED / INVALID / PENDING)
         self.pending = set()
+        self.retry = {}                         # market_id -> {'attempts': n, 'not_before': datetime}
+        self.budget_exhausted_at = None
         self.calls = self.failures = 0
         self.jobs = queue.Queue(maxsize=32)
         self.lock = threading.Lock()
@@ -141,10 +150,18 @@ class TransmissionAnalyst:
         with self.lock:
             if market_id in self.pending:
                 return 'PENDING'
-            if all((market_id, a) in self.cache and self.cache[(market_id, a)]['expires'] > now for a in assets) and \
-                    self.status.get(market_id) == 'OK':
+            # Any answered view counts until it expires, usable or not: an INDIRECT / UNKNOWN / unclear verdict is
+            # still the model's answer for its validity window. Re-asking every minute only burned the call budget.
+            if all((market_id, a) in self.cache and self.cache[(market_id, a)]['expires'] > now for a in assets):
                 return 'CACHED'
+            retry = self.retry.get(market_id)
+            if retry and retry['attempts'] >= self.MAX_RETRIES:
+                return 'RETRY_LIMIT'
+            if retry and now < retry['not_before']:
+                return 'RETRY_BACKOFF'
             if self.calls + len(self.pending) >= self.max_calls:
+                if self.budget_exhausted_at is None:
+                    self.budget_exhausted_at = now
                 return 'CALL_BUDGET_EXHAUSTED'
             try:
                 self.jobs.put_nowait((market_id, info, observation, list(assets)))
@@ -180,11 +197,17 @@ class TransmissionAnalyst:
                     self.cache[(market_id, v['asset'])] = {'view': v, 'usable': v['asset'] in usable,
                                                            'expires': now + timedelta(minutes=minutes), 'analysed_at': now}
                 self.status[market_id] = 'OK' if not problems else 'PARTIAL'
+                missing = [a for a in assets if not any(v['asset'] == a for v in analysis['views'])]
+                if missing or 'MARKET_ID_MISMATCH' in problems:
+                    self._backoff(market_id, now)            # incomplete answer: retry later, not every minute
+                else:
+                    self.retry.pop(market_id, None)
             row.update(status='OK', problems=problems, analysis=analysis, usable_assets=sorted(usable))
         except Exception as exc:
             with self.lock:
                 self.failures += 1
                 self.status[market_id] = 'FAILED'
+                self._backoff(market_id, self.clock())
             row.update(status='FAILED', error_type=type(exc).__name__, error=str(exc)[:200])
         finally:
             with self.lock:
@@ -192,6 +215,12 @@ class TransmissionAnalyst:
         row['latency_seconds'] = round(time.monotonic() - started, 2)
         self.log(row)
         return row
+
+    def _backoff(self, market_id, now):
+        """Schedule the next attempt after a failed or incomplete answer. Called with self.lock held."""
+        attempts = self.retry.get(market_id, {}).get('attempts', 0) + 1
+        wait = min(self.RETRY_BASE_MINUTES * 2 ** (attempts - 1), self.RETRY_MAX_MINUTES)
+        self.retry[market_id] = {'attempts': attempts, 'not_before': now + timedelta(minutes=wait)}
 
     def view(self, market_id, asset, now):
         """(view or None, reason). Expired, unusable, failed and missing views all return None."""
@@ -210,4 +239,7 @@ class TransmissionAnalyst:
 
     def usage(self):
         summary = self.transport.usage_summary() if hasattr(self.transport, 'usage_summary') else None
-        return {'calls': self.calls, 'failures': self.failures, 'usage': summary}
+        return {'calls': self.calls, 'failures': self.failures, 'max_calls': self.max_calls,
+                'budget_exhausted_at': self.budget_exhausted_at.isoformat() if self.budget_exhausted_at else None,
+                'retry_limited_markets': sorted(m for m, r in self.retry.items() if r['attempts'] >= self.MAX_RETRIES),
+                'usage': summary}

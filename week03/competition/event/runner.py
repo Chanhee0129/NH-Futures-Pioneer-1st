@@ -83,6 +83,7 @@ class Run:
         self.client, self.demo, self.broker, self.machine = client, demo, broker, machine
         self.insts, self.cells, self.dir, self.summary = insts, cells, directory, summary
         self.analyst, self.reader, self.owner_check, self.clock, self.time = analyst, reader, owner_check, clock, sleeper
+        self.logged_request_states = set()
         self.hypotheses = tuple((getattr(args, 'hypotheses', None) or 'H1,H3').split(','))
         self.builders = {r: FeatureBuilder() for r in insts}
         self.h1 = {r: HypothesisEngine(r, insts[r], config, enabled=('H1',)) for r in insts}
@@ -144,6 +145,10 @@ class Run:
                 if status == 'QUEUED':
                     append_jsonl(self.dir / 'transmission.jsonl', {'kind': 'request', 'at': now.isoformat(), 'market_id': market_id,
                                                                     'assets': assets})
+                elif status in ('CALL_BUDGET_EXHAUSTED', 'RETRY_LIMIT') and (status, market_id) not in self.logged_request_states:
+                    self.logged_request_states.add((status, market_id))      # once per market, not every loop
+                    append_jsonl(self.dir / 'transmission.jsonl', {'kind': status.lower(), 'at': now.isoformat(), 'market_id': market_id,
+                                                                    'calls': self.analyst.calls, 'max_calls': self.analyst.max_calls})
 
     # ---- bars and signals ---------------------------------------------------------------------
     def poll_bars(self):
