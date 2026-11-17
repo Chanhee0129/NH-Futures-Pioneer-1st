@@ -41,6 +41,11 @@ def validate(root):
       'deliverables':{'status':'PASS','evidence':'../README.md; ../screenshots/README.md','reason':'Code, reproducible reports and rendered evidence figures'},
       'git_push':{'status':'NOT_VERIFIED','evidence':'git_delivery.json after push'}
     }
+    delivery_path=root/'git_delivery.json'
+    if delivery_path.exists():
+        delivery=json.loads(delivery_path.read_text(encoding='utf-8'))
+        if delivery.get('status')=='PASS' and delivery.get('implementation_commit')==delivery.get('verified_remote_implementation_commit'):
+            gates['git_push']={'status':'PASS','evidence':'git_delivery.json','reason':'Recorded remote implementation SHA match; subsequent evidence commit may be branch HEAD'}
     result={'generated_at':datetime.now(timezone.utc).isoformat(),'verdict':'NO_GO',
             'data_status':['PARTIAL_DATA','CONSENSUS_UNAVAILABLE','DEMO_UNAVAILABLE'],
             'gates':gates,'actual_orders':0,'actual_fills':0,'measured_strategy_performance':None,

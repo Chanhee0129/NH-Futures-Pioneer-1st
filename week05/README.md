@@ -404,3 +404,6 @@ PASS는 표의 범위에 한정한다. 수익성·실제 체결 완료로 확장
 초기 스냅샷을 기반으로 한 이 worktree의 구현에 임의로 합치지 않았다.
 최종 구현 커밋 메시지는 `feat(week05): implement event-driven macro trading and evaluation`을 사용한다.
 원시 자료·실제 계좌 저널은 `.gitignore`로 제외하고 제출 파일의 비밀정보를 검사한다. 강제 Push는 사용하지 않는다.
+
+?? ??: [`b02de577e110cc95b13e96d45876e7fc3c35766c`](https://github.com/Chanhee0129/NH-Futures-Pioneer-1st/commit/b02de577e110cc95b13e96d45876e7fc3c35766c).
+?? SHA ??? ????, ? ?? ??? ?? ?? ???? ????. ?? ??? HEAD? `git ls-remote origin refs/heads/feat/week05-macro-event-trading`?? ??? ? ??.
