@@ -1,0 +1,2210 @@
+{
+  "synthetic": false,
+  "fee_basis": "EXPLICIT_RESEARCH_ASSUMPTION_NOT_ACTUAL_FEE",
+  "split": {
+    "train": [
+      "2024-11-20",
+      "2024-11-22",
+      "2024-12-18",
+      "2024-12-20",
+      "2025-01-15",
+      "2025-01-17",
+      "2025-02-19",
+      "2025-02-21",
+      "2025-03-26",
+      "2025-03-28",
+      "2025-04-16",
+      "2025-04-25",
+      "2025-05-21",
+      "2025-05-23",
+      "2025-06-18",
+      "2025-06-20",
+      "2025-07-16",
+      "2025-07-25",
+      "2025-08-20",
+      "2025-09-05",
+      "2025-09-17",
+      "2025-09-19",
+      "2025-10-22",
+      "2025-10-24",
+      "2025-11-19",
+      "2025-11-21",
+      "2025-12-17",
+      "2025-12-19"
+    ],
+    "validation": [
+      "2026-01-21",
+      "2026-01-23",
+      "2026-02-18",
+      "2026-02-20",
+      "2026-03-25",
+      "2026-03-27",
+      "2026-04-22",
+      "2026-04-24",
+      "2026-05-20",
+      "2026-05-22"
+    ],
+    "test": [
+      "2026-06-17",
+      "2026-06-19",
+      "2026-07-22",
+      "2026-07-24",
+      "2026-08-19",
+      "2026-08-21",
+      "2026-09-16",
+      "2026-09-18",
+      "2026-10-21",
+      "2026-10-23"
+    ]
+  },
+  "parameter_trials": [
+    {
+      "parameters": {
+        "z_threshold": 1.5,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 5
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "z_threshold": 1.5,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 15
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "z_threshold": 1.5,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 30
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "z_threshold": 2.0,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 5
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "z_threshold": 2.0,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 15
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "z_threshold": 2.0,
+        "breakout_ticks": 1,
+        "reversal_fraction": 0.5,
+        "stop_vol_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 30
+      },
+      "training": {
+        "independent_events": 0,
+        "signals": 0,
+        "trades": 0,
+        "no_trade_events": 0,
+        "gross_usd": 0,
+        "net_usd": 0,
+        "mean_usd": null,
+        "median_usd": null,
+        "win_rate": null,
+        "profit_factor": null,
+        "mdd_usd": 0.0,
+        "commission_usd": 0,
+        "spread_slippage_usd": 0,
+        "event_pnl": {},
+        "by_type": {},
+        "by_holding_minutes": {},
+        "by_kst_entry_hour": {},
+        "event_bootstrap_mean_95ci": null,
+        "real_fill_rate": null
+      },
+      "excluded": [
+        {
+          "event_id": "consumerpriceinflationukoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukdecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritaindecember2024",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjanuary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainfebruary2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmarch2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainapril2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainmay2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjune2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainjuly2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainaugust2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainseptember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationukoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainoctober2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "consumerpriceinflationuknovember2025",
+          "reason": "MISSING_BARS"
+        },
+        {
+          "event_id": "retailsalesgreatbritainnovember2025",
+          "reason": "MISSING_BARS"
+        }
+      ]
+    }
+  ],
+  "strategies": {
+    "B0": {
+      "fee_only": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      },
+      "spread": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      },
+      "slip_1": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      },
+      "slip_2": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      },
+      "slip_3": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      },
+      "stress": {
+        "mode": "VALIDATED_POLICY_REPLAY",
+        "baseline": "B0",
+        "eligible_groups": [
+          "2026-06-17",
+          "2026-06-19",
+          "2026-07-22",
+          "2026-07-24",
+          "2026-08-19",
+          "2026-08-21",
+          "2026-09-16",
+          "2026-09-18",
+          "2026-10-21",
+          "2026-10-23"
+        ],
+        "excluded": [],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 10,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 10,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {
+            "2026-06-17": 0,
+            "2026-06-19": 0,
+            "2026-07-22": 0,
+            "2026-07-24": 0,
+            "2026-08-19": 0,
+            "2026-08-21": 0,
+            "2026-09-16": 0,
+            "2026-09-18": 0,
+            "2026-10-21": 0,
+            "2026-10-23": 0
+          },
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": [
+            0,
+            0
+          ],
+          "real_fill_rate": null
+        }
+      }
+    },
+    "B1": {
+      "fee_only": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "spread": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_1": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_2": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_3": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "stress": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B1",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      }
+    },
+    "B2": {
+      "fee_only": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "spread": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_1": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_2": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "slip_3": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      },
+      "stress": {
+        "mode": "RESEARCH_UNVALIDATED",
+        "baseline": "B2",
+        "eligible_groups": [],
+        "excluded": [
+          {
+            "event_id": "consumerpriceinflationukmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainmay2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjune2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainjuly2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainaugust2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "consumerpriceinflationukseptember2026",
+            "reason": "MISSING_BARS"
+          },
+          {
+            "event_id": "retailsalesgreatbritainseptember2026",
+            "reason": "MISSING_BARS"
+          }
+        ],
+        "signal_count": 0,
+        "trades": [],
+        "metrics": {
+          "independent_events": 0,
+          "signals": 0,
+          "trades": 0,
+          "no_trade_events": 0,
+          "gross_usd": 0,
+          "net_usd": 0,
+          "mean_usd": null,
+          "median_usd": null,
+          "win_rate": null,
+          "profit_factor": null,
+          "mdd_usd": 0.0,
+          "commission_usd": 0,
+          "spread_slippage_usd": 0,
+          "event_pnl": {},
+          "by_type": {},
+          "by_holding_minutes": {},
+          "by_kst_entry_hour": {},
+          "event_bootstrap_mean_95ci": null,
+          "real_fill_rate": null
+        }
+      }
+    }
+  },
+  "B3": {
+    "status": "NOT_VERIFIED",
+    "reason": "NO_REAL_MODEL_DECISION_LOG"
+  },
+  "frozen_parameters": {
+    "z_threshold": 1.5,
+    "breakout_ticks": 1,
+    "reversal_fraction": 0.5,
+    "stop_vol_multiplier": 1.5,
+    "reward_risk": 2,
+    "holding_minutes": 5
+  },
+  "trial_count": 6,
+  "multiple_testing_warning": "Six exploratory choices; no correction or profitability proof from a small sample.",
+  "test_policy": "Parameters frozen using train only; validation is a go/no-go gate, never a retuning set.",
+  "validation_unvalidated_research": {
+    "mode": "RESEARCH_UNVALIDATED",
+    "baseline": "B2",
+    "eligible_groups": [],
+    "excluded": [
+      {
+        "event_id": "consumerpriceinflationukdecember2025",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "retailsalesgreatbritaindecember2025",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "consumerpriceinflationukjanuary2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "retailsalesgreatbritainjanuary2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "consumerpriceinflationukfebruary2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "retailsalesgreatbritainfebruary2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "consumerpriceinflationukmarch2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "retailsalesgreatbritainmarch2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "consumerpriceinflationukapril2026",
+        "reason": "MISSING_BARS"
+      },
+      {
+        "event_id": "retailsalesgreatbritainapril2026",
+        "reason": "MISSING_BARS"
+      }
+    ],
+    "signal_count": 0,
+    "trades": [],
+    "metrics": {
+      "independent_events": 0,
+      "signals": 0,
+      "trades": 0,
+      "no_trade_events": 0,
+      "gross_usd": 0,
+      "net_usd": 0,
+      "mean_usd": null,
+      "median_usd": null,
+      "win_rate": null,
+      "profit_factor": null,
+      "mdd_usd": 0.0,
+      "commission_usd": 0,
+      "spread_slippage_usd": 0,
+      "event_pnl": {},
+      "by_type": {},
+      "by_holding_minutes": {},
+      "by_kst_entry_hour": {},
+      "event_bootstrap_mean_95ci": null,
+      "real_fill_rate": null
+    }
+  },
+  "deployment_gate": "BLOCKED",
+  "edge_artifact": "NOT_ISSUED: per-direction validation and source receipts required",
+  "comparison_eligible_groups": [],
+  "B0_interpretation": "Theoretical zero cash P&L. Only comparison_eligible_groups may be used for paired performance comparisons.",
+  "status": "BLOCKED_NO_PIT_ELIGIBLE_TEST_EVENTS",
+  "D": {
+    "status": "BLOCKED",
+    "cost_scenarios": [
+      "fee_only",
+      "spread",
+      "slip_1",
+      "slip_2",
+      "slip_3",
+      "stress"
+    ]
+  },
+  "E": {
+    "status": "BLOCKED",
+    "untouched_test_events": 0
+  },
+  "dataset_sha256": "5f9328a7912e95dddadc479f427244fd8f2b5b9e5d7ccd86c490a62d0be640f1"
+}

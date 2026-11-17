@@ -1,0 +1,81 @@
+{
+  "captures": [
+    {
+      "capture": "inherited",
+      "bytes": 14683212,
+      "sha256": "46ab16dc45e94bb080241d88037390b37b80e1f96fa4a41c92c9feeae61424ab",
+      "calls": 102
+    },
+    {
+      "capture": "fresh",
+      "bytes": 112050853,
+      "sha256": "ee0a3337626873ec3857af83b26d8a046fe6d49a6451cebe86ced1bef5c4e08f",
+      "calls": 491
+    }
+  ],
+  "raw_observations": 251901,
+  "quality": {
+    "6BZ26": {
+      "unique_bars": 65501,
+      "first_utc": "2026-05-17T22:16:00+00:00",
+      "last_utc": "2026-11-17T15:18:00+00:00",
+      "bar_label_verified": true,
+      "closed_version_conflicts": 0,
+      "incomplete": 1,
+      "zero_volume": 0,
+      "missing_volume": 0
+    },
+    "M6BZ26": {
+      "unique_bars": 19623,
+      "first_utc": "2026-07-06T23:07:00+00:00",
+      "last_utc": "2026-11-17T15:15:00+00:00",
+      "bar_label_verified": false,
+      "closed_version_conflicts": 0,
+      "incomplete": 0,
+      "zero_volume": 0,
+      "missing_volume": 0
+    },
+    "MGCZ26": {
+      "unique_bars": 137529,
+      "first_utc": "2026-05-17T22:00:00+00:00",
+      "last_utc": "2026-11-17T15:20:00+00:00",
+      "bar_label_verified": true,
+      "closed_version_conflicts": 0,
+      "incomplete": 1,
+      "zero_volume": 0,
+      "missing_volume": 0
+    }
+  },
+  "extended_backfill": [
+    {
+      "symbol": "6BZ26",
+      "pages": 133,
+      "rows": 65494,
+      "oldest_raw": "20260518071600",
+      "stop_reason": "TARGET_REACHED",
+      "retention_maximum": "NOT_VERIFIED"
+    },
+    {
+      "symbol": "M6BZ26",
+      "pages": 40,
+      "rows": 19619,
+      "oldest_raw": "20260707080700",
+      "stop_reason": "SERVER_CURSOR_END",
+      "retention_maximum": "NOT_VERIFIED"
+    },
+    {
+      "symbol": "MGCZ26",
+      "pages": 278,
+      "rows": 137529,
+      "oldest_raw": "20260518070000",
+      "stop_reason": "TARGET_REACHED",
+      "retention_maximum": "NOT_VERIFIED"
+    }
+  ],
+  "historical_target_events": 48,
+  "verified_first_actual": 0,
+  "verified_consensus": 0,
+  "historical_contract_selection": "NOT_VERIFIED",
+  "decision_time_receipts": "NOT_AVAILABLE_FOR_HISTORICAL_DOWNLOADS",
+  "orders_sent": 0
+}
