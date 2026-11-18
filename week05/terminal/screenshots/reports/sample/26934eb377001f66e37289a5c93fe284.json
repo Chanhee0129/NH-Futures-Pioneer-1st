@@ -1,0 +1,152 @@
+{
+ "kind": "sample",
+ "source": "SAMPLE",
+ "decision": {
+  "decision_id": "26934eb377001f66e37289a5c93fe284",
+  "timestamp": "2026-11-18T06:18:07.500000+00:00",
+  "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+  "execution_mode": "LLM_DECISION_FAKE_ONLY",
+  "market_snapshot_id": "mkt:0637048e85598e32",
+  "market_snapshot": {
+   "as_of": "2026-11-18T06:17:59.992000+00:00",
+   "instruments": {
+    "6BZ26": {
+     "quote": {
+      "symbol": "6BZ26",
+      "bid": 1.3211,
+      "ask": 1.3212,
+      "observed_at": "2026-11-18T06:18:00+00:00",
+      "received_at": "2026-11-18T06:18:00+00:00"
+     },
+     "quote_fresh": true,
+     "features": null,
+     "spread_ticks": 1
+    },
+    "M6BZ26": {
+     "quote": {
+      "symbol": "M6BZ26",
+      "bid": 1.3211,
+      "ask": 1.3212,
+      "observed_at": "2026-11-18T06:18:00+00:00",
+      "received_at": "2026-11-18T06:18:00+00:00"
+     },
+     "quote_fresh": true,
+     "features": null,
+     "spread_ticks": 1
+    }
+   },
+   "descriptive_quote_reactions": {
+    "baseline": {},
+    "horizons": {}
+   },
+   "limitations": {}
+  },
+  "event_snapshot": {
+   "release_time": "2026-11-18T06:23:00+00:00",
+   "reference_month": "2026-10",
+   "actual": null,
+   "core_actual": null,
+   "consensus": 3.7,
+   "core_consensus": 2.8,
+   "previous": 3.5,
+   "core_previous": 2.8,
+   "surprise_pp": null,
+   "core_surprise_pp": null,
+   "actual_available_at": null,
+   "simultaneous": [
+    "core CPI",
+    "CPIH",
+    "services CPI",
+    "PPI"
+   ],
+   "bank_rate_percent": 4,
+   "market_implied_forward_curve": null
+  },
+  "portfolio_snapshot": {
+   "position": 0,
+   "order_status": "NONE",
+   "remaining_risk_usd": 75,
+   "entries_today": 0,
+   "entry_cutoff": "17:30 KST"
+  },
+  "signal_ids": [],
+  "signals": [],
+  "thesis_links": [
+   {
+    "thesis_id": "TH-UKCPI-2026-10",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H1-CONTINUATION",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H2-REVERSAL",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H3-SURPRISE",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   }
+  ],
+  "llm": {
+   "llm_request_id": "26934eb377001f66e37289a5c93fe284:req:0637048e8559",
+   "llm_response_id": "26934eb377001f66e37289a5c93fe284:resp",
+   "provider": "sample_fixture",
+   "model_name": "sample-model",
+   "model_version": null,
+   "model_identity_basis": "SAMPLE_FIXTURE",
+   "prompt_version": null,
+   "output_schema": "week05/live_cpi decision schema (codex_cli JSON)",
+   "real_model_call": false,
+   "status": "LLM_FAILED_NO_ENTRY",
+   "error_type": "TimeoutError",
+   "action": null,
+   "confidence": null,
+   "reason_code": null,
+   "economic_channel": null,
+   "strategy_type": null,
+   "supporting_evidence": [],
+   "counter_evidence": [],
+   "allowed_reasons": [
+    "INSUFFICIENT_EDGE",
+    "UNCERTAIN"
+   ],
+   "available_evidence": [
+    "consensus",
+    "market",
+    "policy"
+   ],
+   "started_at": "2026-11-18T06:18:00+00:00",
+   "received_at": "2026-11-18T06:18:07.500000+00:00",
+   "latency_ms": 7500,
+   "usage": {
+    "input_tokens": 1000,
+    "output_tokens": 50
+   },
+   "input_sha256": "0637048e85598e32d95db9141d7382b948aa5011ff371e77ed1ba7cf0f013d02"
+  },
+  "engine_decision": null,
+  "risk_check_id": "risk:26934eb377001f66e37289a5c93fe284",
+  "risk": {
+   "result": "NOT_REACHED",
+   "engine_outcome": "LLM_FAILED_WAIT_NO_ENTRY",
+   "explanation": "Model call failed; engine waits, no Quant fallback order",
+   "recorded_at": "2026-11-18T06:18:07.620000+00:00"
+  },
+  "order_ids": [],
+  "orders": [],
+  "order_state": "NOT_SUBMITTED",
+  "fill_ids": [],
+  "fills": [],
+  "position_id": null,
+  "position_after": 0,
+  "nh_orders": 0,
+  "final_status": "LLM_FAILED_NO_ORDER",
+  "pnl": null
+ }
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import hmac
+import os
 import json
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -106,6 +107,8 @@ def create_app(live_root: LiveRoot | None = None, token: str | None = None, db_p
         pos = src.positions()
         return envelope({
             'terminal': 'THESIS TERMINAL', 'read_only': True, 'sample_data': sample_mode,
+            'data_origin': 'SAMPLE' if sample_mode else ('EXPORT' if os.environ.get('THESIS_SOURCE_LABEL') else 'LIVE'),
+            'source_label': os.environ.get('THESIS_SOURCE_LABEL'),
             'environment': 'SAMPLE_FIXTURE' if sample_mode else h['environment'],
             'active_strategy': 'LLM_DECISION', 'instrument': 'M6BZ26',
             'account': {'mode': 'DEMO', 'nh_account_snapshot': 'NOT_QUERIED',
@@ -470,6 +473,8 @@ def create_app(live_root: LiveRoot | None = None, token: str | None = None, db_p
         async def gen():
             nonlocal pos
             waiter = bus.subscribe()
+            loop = asyncio.get_running_loop()
+            last_sent = loop.time()
             try:
                 yield 'retry: 2000\n\n'
                 yield f"event: hello\ndata: {json.dumps({'seq': bus.seq, 'cursor': pos, 'server_time': iso(now())})}\n\n"
@@ -482,13 +487,20 @@ def create_app(live_root: LiveRoot | None = None, token: str | None = None, db_p
                         continue
                     for e in events:
                         yield f"id: {e['seq']}\nevent: {e['channel']}\ndata: {json.dumps(e, default=str)}\n\n"
+                        last_sent = loop.time()
                     progressed = scanned > pos
                     pos = max(pos, scanned)
+                    # A channel-filtered client can see nothing for a long time while the bus is busy
+                    # with other channels: keep it alive with its own heartbeat every 10 s.
+                    if loop.time() - last_sent >= 10:
+                        last_sent = loop.time()
+                        yield f"event: heartbeat\ndata: {json.dumps({'seq': bus.seq, 'server_time': iso(now())})}\n\n"
                     if progressed:
                         continue
                     try:
                         await asyncio.wait_for(waiter.wait(), 10)
                     except asyncio.TimeoutError:
+                        last_sent = loop.time()
                         yield f"event: heartbeat\ndata: {json.dumps({'seq': bus.seq, 'server_time': iso(now())})}\n\n"
                     if await request.is_disconnected():
                         break

@@ -185,9 +185,11 @@ export function Shell({ children }: { children: ReactNode }) {
   useTerminalStream();
   const pathname = usePathname();
   const desktop = useIsDesktop();
+  const bare = pathname?.startsWith('/report');
   const [dockOpen, setDockOpen] = useState(true);
   const layout = useDefaultLayout({ id: 'thesis-shell-v2', storage: layoutStorage });
 
+  if (bare) return <>{children}</>; // report pages are rendered alone for capture
   if (desktop === null) return <div className="h-dvh bg-bg" />;
 
   if (!desktop) {

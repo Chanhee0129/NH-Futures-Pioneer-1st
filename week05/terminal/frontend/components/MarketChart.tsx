@@ -77,6 +77,9 @@ export function MarketChart({
   status,
   sourceNote,
   onInterval,
+  shadeAfter,
+  defaultRange,
+  hideControls = false,
 }: {
   instrument: string;
   interval: '1m' | '5m' | '15m';
@@ -89,15 +92,20 @@ export function MarketChart({
   status?: string;
   sourceNote?: string;
   onInterval?: (i: '1m' | '5m' | '15m') => void;
+  /** ISO time: bars after it are dimmed and labelled post-hoc (report view). */
+  shadeAfter?: string;
+  defaultRange?: '30분' | '2시간' | '6시간' | '전체';
+  hideControls?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const chart = useRef<IChartApi | null>(null);
   const series = useRef<{ c: ISeriesApi<'Candlestick'>; v: ISeriesApi<'Histogram'>; q: ISeriesApi<'Line'> } | null>(null);
   const markerApi = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const lastTimes = useRef<{ c: number; q: number }>({ c: 0, q: 0 });
-  const [range, setRange] = useState<RangeKey>('2시간');
+  const [range, setRange] = useState<RangeKey>(defaultRange ?? '2시간');
   const [hover, setHover] = useState<Candle | null>(null);
   const [lines, setLines] = useState<{ x: number; label: string; dashed?: boolean }[]>([]);
+  const [shadeX, setShadeX] = useState<number | null>(null);
   const step = parseInt(interval, 10) * 60;
   const byTime = useMemo(() => new Map(candles.map((c) => [c.time + KST_OFFSET_S, c])), [candles]);
   const quote = useTerminal((s) => s.quotes[instrument]);
@@ -196,16 +204,25 @@ export function MarketChart({
         if (x !== null && x >= 0) out.push({ x, label: vl.label, dashed: vl.dashed });
       }
       setLines(out);
+      if (shadeAfter) {
+        const t = toSec(shadeAfter);
+        const at = times.find((x) => x + step > t);
+        const x = at === undefined ? null : ch.timeScale().timeToCoordinate(shift(at));
+        setShadeX(x === null ? null : x);
+      } else setShadeX(null);
     };
     place();
+    // the chart lays out asynchronously after setData / fitContent; re-measure a few times
+    const timers = [50, 250, 800, 1600].map((d) => setTimeout(place, d));
     ch.timeScale().subscribeVisibleLogicalRangeChange(place);
     const ro = new ResizeObserver(place);
     if (host.current) ro.observe(host.current);
     return () => {
+      timers.forEach(clearTimeout);
       ch.timeScale().unsubscribeVisibleLogicalRangeChange(place);
       ro.disconnect();
     };
-  }, [vlines, candles, quoteLine, step]);
+  }, [vlines, candles, quoteLine, step, shadeAfter]);
 
   // live increments (1m only; coarser intervals are re-fetched by the parent)
   useEffect(() => {
@@ -235,7 +252,7 @@ export function MarketChart({
 
   return (
     <div className="flex h-full min-h-0 flex-col" data-testid="market-chart" data-candles={candles.length} data-markers={markers.length} data-interval={interval}>
-      <div className="flex min-h-7 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-2.5 py-1">
+      <div className={`flex min-h-7 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-2.5 py-1 ${hideControls ? 'hidden' : ''}`}>
         <span className="num text-[12.5px] font-semibold">{instrument}</span>
         {live && (
           <span className="num flex items-center gap-2 text-[11.5px]">
@@ -258,17 +275,28 @@ export function MarketChart({
       </div>
       <div className="relative min-h-0 flex-1">
         <div ref={host} className="absolute inset-0" />
+        {shadeX !== null && (
+          <div
+            className="pointer-events-none absolute bottom-6 right-[62px] top-0 z-10"
+            style={{ left: shadeX, background: 'repeating-linear-gradient(135deg, rgba(11,17,24,0.62) 0 7px, rgba(11,17,24,0.48) 7px 14px)' }}
+            data-testid="post-hoc-shade"
+          >
+            <div className="h-full border-l-2 border-ink" />
+            <span className="num absolute bottom-7 left-1.5 whitespace-nowrap rounded-sm bg-ink px-1.5 text-[11px] font-semibold text-bg">t 판단 시점</span>
+            <span className="num absolute bottom-1 left-1.5 whitespace-nowrap bg-panel/90 px-1 text-[10.5px] text-mute">이후 = 사후 데이터 (판단에 쓰이지 않음)</span>
+          </div>
+        )}
         {lines.map((l, i) => (
-          <div key={i} className="pointer-events-none absolute bottom-6 top-0" style={{ left: l.x }} data-testid="event-line">
+          <div key={i} className="pointer-events-none absolute bottom-6 top-0 z-10" style={{ left: l.x }} data-testid="event-line">
             <div className="h-full border-l border-event" style={{ borderLeftStyle: l.dashed ? 'dashed' : 'solid' }} />
-            <span className="num absolute left-1 top-1 whitespace-nowrap bg-panel/90 px-1 text-[10px] text-event">{l.label}</span>
+            <span className="num absolute left-1 whitespace-nowrap bg-panel/90 px-1 text-[10px] text-event" style={{ top: 4 + i * 16 }}>{l.label}</span>
           </div>
         ))}
         {futureEvents.length > 0 && !empty && (
-          <div className="num pointer-events-none absolute right-16 top-1 bg-panel/90 px-1 text-[10px] text-event">{futureEvents.map((f) => f.label).join(' · ')} →</div>
+          <div className="num pointer-events-none absolute right-16 top-1 z-10 bg-panel/90 px-1 text-[10px] text-event">{futureEvents.map((f) => f.label).join(' · ')} →</div>
         )}
         {empty && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-panel">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-1.5 bg-panel">
             <Pill>{status && status !== 'OK' ? status : 'NO_DATA'}</Pill>
             <span className="text-[11.5px] text-mute">이 구간에는 {instrument}의 체결·호가가 없습니다. 빈 구간을 임의로 채우지 않습니다.</span>
           </div>
