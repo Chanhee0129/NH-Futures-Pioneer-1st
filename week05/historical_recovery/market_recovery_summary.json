@@ -1,0 +1,116 @@
+{
+  "captured_at": "2026-11-18T01:59:50.045303+00:00",
+  "nh_requests": 0,
+  "orders": 0,
+  "paid_requests": 0,
+  "snapshot": {
+    "source": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\dataset.json",
+    "bytes": 92600499,
+    "source_sha256_before": "8323f570b28023933f8937a71807fe0871435444b74204c1a57219ff3179e141",
+    "source_sha256_after": "8323f570b28023933f8937a71807fe0871435444b74204c1a57219ff3179e141",
+    "snapshot_sha256": "8323f570b28023933f8937a71807fe0871435444b74204c1a57219ff3179e141",
+    "source_unchanged": true
+  },
+  "investigated_events": 48,
+  "product_event_pairs": 96,
+  "local_bars_by_symbol": {
+    "6BZ26": 65500,
+    "M6BZ26": 19623
+  },
+  "any_bars_by_product": {
+    "M6B": 8,
+    "6B": 9
+  },
+  "full_90min_by_product": {
+    "M6B": 0,
+    "6B": 0
+  },
+  "full_95min_by_product": {
+    "M6B": 0,
+    "6B": 0
+  },
+  "matching_candidate_full90_by_product": {
+    "M6B": 0,
+    "6B": 0
+  },
+  "historical_quote_windows": 0,
+  "fully_verified_contract_mappings": 0,
+  "extracted_bars_95": 472,
+  "public_requests": 12,
+  "public_successes": 5,
+  "samples": [
+    {
+      "product": "M6B",
+      "status": "NO_SAMPLE_DOWNLOADED"
+    },
+    {
+      "product": "6B",
+      "status": "NO_SAMPLE_DOWNLOADED"
+    },
+    {
+      "provider": "FirstRateData",
+      "sha256": "6fe43de8e0c30a530167160106a49e790af0d9a5584b3adfd060b04925e0bf90",
+      "files": [
+        {
+          "name": "B6_1day_sample.csv",
+          "uncompressed_bytes": 628
+        },
+        {
+          "name": "B6_1hour_sample.csv",
+          "uncompressed_bytes": 13585
+        },
+        {
+          "name": "B6_1min_sample.csv",
+          "uncompressed_bytes": 702065,
+          "rows": 13630,
+          "first_local_label": "2026-11-01 18:00:00",
+          "last_local_label": "2026-11-16 18:29:00",
+          "columns": 6,
+          "timestamp_timezone": "America/New_York_DOCUMENTED",
+          "exchange_contract_id": "NOT_IN_CSV",
+          "quotes": false,
+          "first_utc": "2026-11-01T23:00:00+00:00",
+          "last_utc": "2026-11-16T23:29:00+00:00",
+          "duplicate_timestamps": 0,
+          "invalid_ohlc": 0,
+          "zero_volume": 0,
+          "cross_provider_diagnostic": {
+            "status": "DIAGNOSTIC_ONLY_SAMPLE_CONTRACT_ID_NOT_VERIFIED",
+            "common_minutes": 13605,
+            "exact_ohlc_matches": 13255,
+            "median_signed_close_difference_ticks": 0.0,
+            "interpretation": "No identity, adjustment or fill verification is inferred from equality/difference."
+          }
+        },
+        {
+          "name": "B6_30min_sample.csv",
+          "uncompressed_bytes": 26990
+        },
+        {
+          "name": "B6_5min_sample.csv",
+          "uncompressed_bytes": 158209
+        },
+        {
+          "name": "_readme_documentation.txt",
+          "uncompressed_bytes": 2207
+        }
+      ],
+      "eligible_target_events": 0,
+      "status": "ZIP_READ_SUCCESS",
+      "limitation": "Sample contract/adjustment identity and quote availability checked separately; never joined to dated NH bars.",
+      "documentation_sha256": "68816e7a6d474c598526e0497dc160cf9d8891784bb50a77e792fbd5e890adee",
+      "documentation_timezone": "US Eastern Time",
+      "documentation_bar_label": "START",
+      "documentation_zero_volume_policy": "OMITTED"
+    }
+  ],
+  "needed_minute_records": 8640,
+  "needed_bbo_1second_records_upper_grid": 518400,
+  "volume_estimate_note": "8640 OHLCV minute buckets for 2 products; 518400 one-second quote snapshots. Actual ticks/MBP count and priced bytes unknown until provider metadata query.",
+  "blockers": [
+    "No API credentials or paid entitlements for external history",
+    "Only observed Z26 contract is available locally",
+    "Historical bid/ask and local receipt latency absent",
+    "Missing bars cannot be classified as genuine no-trade without tick/sequence evidence"
+  ]
+}

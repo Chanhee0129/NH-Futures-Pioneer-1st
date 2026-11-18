@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-11-18T02:08:11.889621+00:00",
+  "events_investigated": 48,
+  "rows": 209,
+  "events_with_any_numeric_expectation": 48,
+  "events_with_dated_pre_release_expectation": 44,
+  "events_with_verified_pre_release_consensus": 15,
+  "status_counts": {
+    "PRE_RELEASE_EXPECTATION_PUBLISHED": 76,
+    "PRE_RELEASE_CONSENSUS_PUBLISHED": 21,
+    "ARCHIVE_NO_CONSENSUS": 33,
+    "PIT_UNVERIFIED_ARCHIVE": 56,
+    "NOT_FOUND": 18,
+    "PRE_RELEASE_EXPECTATION_DEFINITION_UNVERIFIED": 4,
+    "POST_RELEASE_MODIFICATION": 1
+  },
+  "paid_api_credentials_used": false,
+  "nh_calls": 0,
+  "raw_data_location": "_private/consensus_sources (gitignored)",
+  "limitations": [
+    "Publisher timestamps are not immutable third-party archives.",
+    "A weekly expectation is not necessarily the final consensus immediately before release.",
+    "CME present-day archive values lack an as-of version stamp.",
+    "Kaohoon Consensus /Forecast does not identify an economist survey or provider."
+  ],
+  "individual_event_searches_executed": 48,
+  "individual_event_search_results_requested": 144,
+  "cme_archived_events_retrieved": 44,
+  "cme_actual_cells_checked": 88,
+  "cme_actual_cells_matching_ons": 88,
+  "final_pre_release_snapshots_verified": 0
+}

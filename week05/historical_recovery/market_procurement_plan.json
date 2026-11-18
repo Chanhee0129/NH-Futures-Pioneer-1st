@@ -1,0 +1,890 @@
+{
+  "status": "PLANNED_NOT_REQUESTED_NO_PURCHASE",
+  "provider": "Databento",
+  "dataset": "GLBX.MDP3",
+  "exact_price_usd": null,
+  "price_status": "BLOCKED_CREDENTIALS_METADATA_GET_COST_NOT_CALLED",
+  "minimum_schemas": [
+    "definition",
+    "ohlcv-1m",
+    "trades",
+    "mbp-1"
+  ],
+  "optional_schema": "mbo only if queue/depth reconstruction is needed",
+  "licensing": "Existing account entitlement and research/redistribution license must be confirmed; no signup or billing performed.",
+  "steps": [
+    "Resolve historical definitions for both products and compare expiring/next quarterly instruments.",
+    "Fix a selection rule using only pre-release information, then request a metadata cost quote for those symbols and exact windows.",
+    "Present actual quote and license scope before any billable download.",
+    "Store raw data privately; validate ts_event/ts_recv, sequence gaps, snapshot consistency and contract identity before joining."
+  ],
+  "windows": [
+    {
+      "event_id": "consumerpriceinflationukoctober2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ24",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-11-20T06:30:00+00:00",
+      "end_utc_exclusive": "2024-11-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukoctober2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ24",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-11-20T06:30:00+00:00",
+      "end_utc_exclusive": "2024-11-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ24",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-11-22T06:30:00+00:00",
+      "end_utc_exclusive": "2024-11-22T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ24",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-11-22T06:30:00+00:00",
+      "end_utc_exclusive": "2024-11-22T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-12-18T06:30:00+00:00",
+      "end_utc_exclusive": "2024-12-18T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-12-18T06:30:00+00:00",
+      "end_utc_exclusive": "2024-12-18T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-12-20T06:30:00+00:00",
+      "end_utc_exclusive": "2024-12-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2024-12-20T06:30:00+00:00",
+      "end_utc_exclusive": "2024-12-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-01-15T06:30:00+00:00",
+      "end_utc_exclusive": "2025-01-15T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-01-15T06:30:00+00:00",
+      "end_utc_exclusive": "2025-01-15T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2024",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-01-17T06:30:00+00:00",
+      "end_utc_exclusive": "2025-01-17T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2024",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-01-17T06:30:00+00:00",
+      "end_utc_exclusive": "2025-01-17T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-02-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-02-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-02-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-02-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-02-21T06:30:00+00:00",
+      "end_utc_exclusive": "2025-02-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-02-21T06:30:00+00:00",
+      "end_utc_exclusive": "2025-02-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-03-26T06:30:00+00:00",
+      "end_utc_exclusive": "2025-03-26T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-03-26T06:30:00+00:00",
+      "end_utc_exclusive": "2025-03-26T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-03-28T06:30:00+00:00",
+      "end_utc_exclusive": "2025-03-28T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-03-28T06:30:00+00:00",
+      "end_utc_exclusive": "2025-03-28T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-04-16T05:30:00+00:00",
+      "end_utc_exclusive": "2025-04-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-04-16T05:30:00+00:00",
+      "end_utc_exclusive": "2025-04-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-04-25T05:30:00+00:00",
+      "end_utc_exclusive": "2025-04-25T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-04-25T05:30:00+00:00",
+      "end_utc_exclusive": "2025-04-25T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-05-21T05:30:00+00:00",
+      "end_utc_exclusive": "2025-05-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-05-21T05:30:00+00:00",
+      "end_utc_exclusive": "2025-05-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-05-23T05:30:00+00:00",
+      "end_utc_exclusive": "2025-05-23T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-05-23T05:30:00+00:00",
+      "end_utc_exclusive": "2025-05-23T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-06-18T05:30:00+00:00",
+      "end_utc_exclusive": "2025-06-18T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-06-18T05:30:00+00:00",
+      "end_utc_exclusive": "2025-06-18T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-06-20T05:30:00+00:00",
+      "end_utc_exclusive": "2025-06-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-06-20T05:30:00+00:00",
+      "end_utc_exclusive": "2025-06-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-07-16T05:30:00+00:00",
+      "end_utc_exclusive": "2025-07-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-07-16T05:30:00+00:00",
+      "end_utc_exclusive": "2025-07-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-07-25T05:30:00+00:00",
+      "end_utc_exclusive": "2025-07-25T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-07-25T05:30:00+00:00",
+      "end_utc_exclusive": "2025-07-25T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-08-20T05:30:00+00:00",
+      "end_utc_exclusive": "2025-08-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-08-20T05:30:00+00:00",
+      "end_utc_exclusive": "2025-08-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-05T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-05T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-05T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-05T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-17T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-17T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-17T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-17T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-19T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-09-19T05:30:00+00:00",
+      "end_utc_exclusive": "2025-09-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-10-22T05:30:00+00:00",
+      "end_utc_exclusive": "2025-10-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-10-22T05:30:00+00:00",
+      "end_utc_exclusive": "2025-10-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-10-24T05:30:00+00:00",
+      "end_utc_exclusive": "2025-10-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-10-24T05:30:00+00:00",
+      "end_utc_exclusive": "2025-10-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukoctober2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-11-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-11-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukoctober2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-11-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-11-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-11-21T06:30:00+00:00",
+      "end_utc_exclusive": "2025-11-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ25",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-11-21T06:30:00+00:00",
+      "end_utc_exclusive": "2025-11-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-12-17T06:30:00+00:00",
+      "end_utc_exclusive": "2025-12-17T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-12-17T06:30:00+00:00",
+      "end_utc_exclusive": "2025-12-17T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-12-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-12-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2025-12-19T06:30:00+00:00",
+      "end_utc_exclusive": "2025-12-19T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-01-21T06:30:00+00:00",
+      "end_utc_exclusive": "2026-01-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-01-21T06:30:00+00:00",
+      "end_utc_exclusive": "2026-01-21T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2025",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-01-23T06:30:00+00:00",
+      "end_utc_exclusive": "2026-01-23T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2025",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-01-23T06:30:00+00:00",
+      "end_utc_exclusive": "2026-01-23T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-02-18T06:30:00+00:00",
+      "end_utc_exclusive": "2026-02-18T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-02-18T06:30:00+00:00",
+      "end_utc_exclusive": "2026-02-18T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-02-20T06:30:00+00:00",
+      "end_utc_exclusive": "2026-02-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BH26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-02-20T06:30:00+00:00",
+      "end_utc_exclusive": "2026-02-20T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-03-25T06:30:00+00:00",
+      "end_utc_exclusive": "2026-03-25T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-03-25T06:30:00+00:00",
+      "end_utc_exclusive": "2026-03-25T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-03-27T06:30:00+00:00",
+      "end_utc_exclusive": "2026-03-27T08:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-03-27T06:30:00+00:00",
+      "end_utc_exclusive": "2026-03-27T08:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-04-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-04-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-04-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-04-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-04-24T05:30:00+00:00",
+      "end_utc_exclusive": "2026-04-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-04-24T05:30:00+00:00",
+      "end_utc_exclusive": "2026-04-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-05-20T05:30:00+00:00",
+      "end_utc_exclusive": "2026-05-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-05-20T05:30:00+00:00",
+      "end_utc_exclusive": "2026-05-20T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-05-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-05-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BM26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-05-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-05-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-06-17T05:30:00+00:00",
+      "end_utc_exclusive": "2026-06-17T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-06-17T05:30:00+00:00",
+      "end_utc_exclusive": "2026-06-17T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-06-19T05:30:00+00:00",
+      "end_utc_exclusive": "2026-06-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-06-19T05:30:00+00:00",
+      "end_utc_exclusive": "2026-06-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-07-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-07-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-07-22T05:30:00+00:00",
+      "end_utc_exclusive": "2026-07-22T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-07-24T05:30:00+00:00",
+      "end_utc_exclusive": "2026-07-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-07-24T05:30:00+00:00",
+      "end_utc_exclusive": "2026-07-24T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-08-19T05:30:00+00:00",
+      "end_utc_exclusive": "2026-08-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-08-19T05:30:00+00:00",
+      "end_utc_exclusive": "2026-08-19T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-08-21T05:30:00+00:00",
+      "end_utc_exclusive": "2026-08-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BU26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-08-21T05:30:00+00:00",
+      "end_utc_exclusive": "2026-08-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-09-16T05:30:00+00:00",
+      "end_utc_exclusive": "2026-09-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-09-16T05:30:00+00:00",
+      "end_utc_exclusive": "2026-09-16T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-09-18T05:30:00+00:00",
+      "end_utc_exclusive": "2026-09-18T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-09-18T05:30:00+00:00",
+      "end_utc_exclusive": "2026-09-18T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-10-21T05:30:00+00:00",
+      "end_utc_exclusive": "2026-10-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-10-21T05:30:00+00:00",
+      "end_utc_exclusive": "2026-10-21T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2026",
+      "product": "M6B",
+      "nh_style_rule_candidate": "M6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-10-23T05:30:00+00:00",
+      "end_utc_exclusive": "2026-10-23T07:05:00+00:00"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2026",
+      "product": "6B",
+      "nh_style_rule_candidate": "6BZ26",
+      "provider_raw_symbol": null,
+      "provider_instrument_id": null,
+      "start_utc": "2026-10-23T05:30:00+00:00",
+      "end_utc_exclusive": "2026-10-23T07:05:00+00:00"
+    }
+  ],
+  "planned_95min_buckets": 9120,
+  "requested_90min_buckets": 8640,
+  "actual_trade_quote_count_and_billable_bytes": null
+}

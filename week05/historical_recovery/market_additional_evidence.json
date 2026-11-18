@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-11-18T01:59:49.832483+00:00",
+  "file": "_private/market_sources/provider_reader_evidence.txt",
+  "sha256": "f0ba30f2692978f3cb4ec0e8fa9c075fa491da62e0a8ac3807b75741dcbcb92e",
+  "reader_kind": "Exa extraction, not direct raw HTTP. Cannot prove data access or current price quote.",
+  "hfd_dns_check": {
+    "host": "historicalfuturesdata.com",
+    "resolved": false,
+    "errno": 11001,
+    "status": "DNS_NAME_RESOLUTION_FAILED"
+  },
+  "source_urls": [
+    "https://historicalfuturesdata.com/docs",
+    "https://firstratedata.com/i/futures/B6",
+    "https://firstratedata.com/free-intraday-data",
+    "https://www.tickdata.com/product/historical-futures-data/"
+  ],
+  "license_review": {
+    "url": "https://firstratedata.com/about/license",
+    "research_outputs": "Permitted with attribution; raw data held private",
+    "source_access": "web reader official license page; not legal opinion"
+  },
+  "no_purchase": true,
+  "no_signup": true
+}

@@ -1,0 +1,2325 @@
+{
+  "generated_at": "2026-11-18T02:16:24.924918+00:00",
+  "event_count": 48,
+  "grade_definition": {
+    "A": "First actual, final pre-release consensus snapshot, contract, complete prices, quotes and receipt latency verified",
+    "B": "First actual, pre-release consensus, contract and complete prices; execution evidence incomplete",
+    "C": "Partial factual recovery; excluded from all performance calculations",
+    "D": "Historical information cannot be verified; excluded"
+  },
+  "counts": {
+    "A": 0,
+    "B": 0,
+    "C": 48,
+    "D": 0
+  },
+  "formal_event_ids": [],
+  "exploratory_event_ids": [],
+  "events": [
+    {
+      "event_id": "consumerpriceinflationukoctober2024",
+      "event_type": "CPI",
+      "release_time_utc": "2024-11-20T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "NEWSQUAWK_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2024",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2024-11-22T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "NEWSQUAWK_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2024",
+      "event_type": "CPI",
+      "release_time_utc": "2024-12-18T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2024",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2024-12-20T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2024",
+      "event_type": "CPI",
+      "release_time_utc": "2025-01-15T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2024",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-01-17T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-02-19T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-02-21T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-03-26T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-03-28T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-04-16T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "CONFLICTING_VERIFIED_CONSENSUS_REQUIRES_PROVIDER_POLICY;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "CONFLICTING_VERIFIED_CONSENSUS_REQUIRES_PROVIDER_POLICY",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "CONFLICTING_VERIFIED_CONSENSUS_REQUIRES_PROVIDER_POLICY",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-04-25T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-05-21T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-05-23T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-06-18T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-06-20T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-07-16T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-07-25T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-08-20T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-09-05T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-09-17T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-09-19T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-10-22T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-10-24T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukoctober2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-11-19T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainoctober2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-11-21T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationuknovember2025",
+      "event_type": "CPI",
+      "release_time_utc": "2025-12-17T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainnovember2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2025-12-19T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukdecember2025",
+      "event_type": "CPI",
+      "release_time_utc": "2026-01-21T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritaindecember2025",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-01-23T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjanuary2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-02-18T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "FXSTREET_TD_MARKET_EXPECTATION",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjanuary2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-02-20T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "FXSTREET_TD_MARKET_EXPECTATION",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukfebruary2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-03-25T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainfebruary2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-03-27T07:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "FXSTREET_TD_MARKET_EXPECTATION",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukmarch2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-04-22T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainmarch2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-04-24T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "FXSTREET_TD_MARKET_EXPECTATION",
+      "coverage_pct": "0.0",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukapril2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-05-20T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "2.222222",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "2.222222",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainapril2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-05-22T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukmay2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-06-17T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "0.0",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainmay2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-06-19T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "2.222222",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "2.222222",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjune2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-07-22T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "FXSTREET_TD_MARKET_EXPECTATION",
+      "coverage_pct": "1.111111",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "1.111111",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "1.111111",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjune2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-07-24T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "1.111111",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "1.111111",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "1.111111",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukjuly2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-08-19T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": true,
+      "consensus_source": "MNI_PUBLIC_PREVIEW",
+      "coverage_pct": "2.222222",
+      "missing_reasons": "HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "2.222222",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "2.222222",
+          "reasons": [
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "FINAL_PRE_RELEASE_CONSENSUS_SNAPSHOT_NOT_VERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainjuly2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-08-21T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "M6B",
+      "selected_contract": "M6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "1.111111",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;MINUTE_LABEL_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "1.111111",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "0.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-09-16T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "94.444444",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "32.222222",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "94.444444",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-09-18T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": true,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "93.333333",
+      "missing_reasons": "PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "20.0",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "93.333333",
+          "reasons": [
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2026",
+      "event_type": "CPI",
+      "release_time_utc": "2026-10-21T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": false,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "93.333333",
+      "missing_reasons": "FIRST_RELEASE_VINTAGE_NOT_VERIFIED;PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "31.111111",
+          "reasons": [
+            "FIRST_RELEASE_VINTAGE_NOT_VERIFIED",
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "93.333333",
+          "reasons": [
+            "FIRST_RELEASE_VINTAGE_NOT_VERIFIED",
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2026",
+      "event_type": "RETAIL_SALES",
+      "release_time_utc": "2026-10-23T06:00:00+00:00",
+      "grade": "C",
+      "selected_product": "6B",
+      "selected_contract": "6BZ26",
+      "actual_metrics_recovered": 2,
+      "actual_complete": true,
+      "first_release_verified": false,
+      "consensus_verified": false,
+      "consensus_source": "",
+      "coverage_pct": "92.222222",
+      "missing_reasons": "FIRST_RELEASE_VINTAGE_NOT_VERIFIED;PRE_RELEASE_CONSENSUS_NOT_VERIFIED;HISTORICAL_CONTRACT_NOT_VERIFIED;INCOMPLETE_90_MINUTE_WINDOW;HISTORICAL_BID_ASK_MISSING;HISTORICAL_RECEIPT_LATENCY_UNVERIFIED;ENGINE_REQUIRES_95_MINUTE_WINDOW",
+      "additional_recovery_path": "ONS original vintage; timestamped consensus; dated CME contract trades and MBP-1",
+      "products": [
+        {
+          "product": "M6B",
+          "grade": "C",
+          "contract": "M6BZ26",
+          "coverage_pct": "16.666667",
+          "reasons": [
+            "FIRST_RELEASE_VINTAGE_NOT_VERIFIED",
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "MINUTE_LABEL_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        },
+        {
+          "product": "6B",
+          "grade": "C",
+          "contract": "6BZ26",
+          "coverage_pct": "92.222222",
+          "reasons": [
+            "FIRST_RELEASE_VINTAGE_NOT_VERIFIED",
+            "PRE_RELEASE_CONSENSUS_NOT_VERIFIED",
+            "HISTORICAL_CONTRACT_NOT_VERIFIED",
+            "INCOMPLETE_90_MINUTE_WINDOW",
+            "HISTORICAL_BID_ASK_MISSING",
+            "HISTORICAL_RECEIPT_LATENCY_UNVERIFIED",
+            "ENGINE_REQUIRES_95_MINUTE_WINDOW"
+          ]
+        }
+      ]
+    }
+  ],
+  "input_hashes": {
+    "events_48.csv": "9caae6bcfcc618e3d1771195f01c026d62fb026bf3b5ff501f647fb07ffce963",
+    "ons_first_release.csv": "cd4c7a79025360543b9810e0c883ff20e0940e8f86c32be43e63496e6fa75eb4",
+    "consensus_pit.csv": "255c5480eadd70c77a7f62e9247339193b2c898e89edddf36f165705f02a8bd8",
+    "market_data_coverage.csv": "6cc25a98f5f43dc42c60f735b4d375bea6902294940b25d8387296eec99e8787"
+  }
+}
