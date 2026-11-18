@@ -3,20 +3,20 @@
  "source": "SAMPLE",
  "decision": {
   "decision_id": "7cef8a734855777c2a9d0caf42666e69",
-  "timestamp": "2026-11-18T06:42:07.500000+00:00",
+  "timestamp": "2026-11-18T08:00:07.500000+00:00",
   "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
   "execution_mode": "LLM_DECISION_FAKE_ONLY",
-  "market_snapshot_id": "mkt:e56257665f566501",
+  "market_snapshot_id": "mkt:e09241e6fe26e3b6",
   "market_snapshot": {
-   "as_of": "2026-11-18T06:41:59.992000+00:00",
+   "as_of": "2026-11-18T07:59:59.992000+00:00",
    "instruments": {
     "6BZ26": {
      "quote": {
       "symbol": "6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:42:00+00:00",
-      "received_at": "2026-11-18T06:42:00+00:00"
+      "observed_at": "2026-11-18T08:00:00+00:00",
+      "received_at": "2026-11-18T08:00:00+00:00"
      },
      "quote_fresh": true,
      "features": null,
@@ -27,8 +27,8 @@
       "symbol": "M6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:42:00+00:00",
-      "received_at": "2026-11-18T06:42:00+00:00"
+      "observed_at": "2026-11-18T08:00:00+00:00",
+      "received_at": "2026-11-18T08:00:00+00:00"
      },
      "quote_fresh": true,
      "features": {
@@ -48,7 +48,7 @@
    "limitations": {}
   },
   "event_snapshot": {
-   "release_time": "2026-11-18T06:23:00+00:00",
+   "release_time": "2026-11-18T07:41:00+00:00",
    "reference_month": "2026-10",
    "actual": 3.9,
    "core_actual": 2.9,
@@ -83,7 +83,7 @@
     "signal_id": "sig:7cef8a734855777c2a9d0caf42666e69:0",
     "strategy": "continuation",
     "side": "LONG",
-    "signal_time": "2026-11-18T06:27:00+00:00",
+    "signal_time": "2026-11-18T07:45:00+00:00",
     "stop_ticks": 6,
     "target_ticks": 12,
     "holding_minutes": 15,
@@ -114,7 +114,7 @@
    }
   ],
   "llm": {
-   "llm_request_id": "7cef8a734855777c2a9d0caf42666e69:req:e56257665f56",
+   "llm_request_id": "7cef8a734855777c2a9d0caf42666e69:req:e09241e6fe26",
    "llm_response_id": "7cef8a734855777c2a9d0caf42666e69:resp",
    "provider": "sample_fixture",
    "model_name": "sample-model",
@@ -147,19 +147,19 @@
     "market",
     "policy"
    ],
-   "started_at": "2026-11-18T06:42:00+00:00",
-   "received_at": "2026-11-18T06:42:07.500000+00:00",
+   "started_at": "2026-11-18T08:00:00+00:00",
+   "received_at": "2026-11-18T08:00:07.500000+00:00",
    "latency_ms": 7500,
    "usage": {
     "input_tokens": 1000,
     "output_tokens": 50
    },
-   "input_sha256": "e56257665f566501afd67c07edfa8d0bdd12c4b7e1dc432b5d28df8f765c297f"
+   "input_sha256": "e09241e6fe26e3b654789b686d20a16301a32c6bc4cbbe8cfd847c970458db5a"
   },
   "engine_decision": {
    "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
    "decision_id": "7cef8a734855777c2a9d0caf42666e69",
-   "decision_time": "2026-11-18T06:42:07.500000+00:00",
+   "decision_time": "2026-11-18T08:00:07.500000+00:00",
    "action": "ENTER_LONG",
    "side": "LONG",
    "quantity": 1
@@ -169,7 +169,7 @@
    "result": "PASSED",
    "engine_outcome": "ORDER_ACKNOWLEDGED_NOT_FILLED",
    "explanation": "Order reached the broker adapter",
-   "recorded_at": "2026-11-18T06:42:07.620000+00:00"
+   "recorded_at": "2026-11-18T08:00:07.620000+00:00"
   },
   "order_ids": [
    "7cef8a734855777c2a9d0caf42666e69"
@@ -180,7 +180,7 @@
     "side": "LONG",
     "quantity": 1,
     "limit": 1.3222,
-    "submitted_at": "2026-11-18T06:42:07.590000+00:00",
+    "submitted_at": "2026-11-18T08:00:07.590000+00:00",
     "status": "ACCEPTED",
     "filled": 0,
     "remaining": 1,

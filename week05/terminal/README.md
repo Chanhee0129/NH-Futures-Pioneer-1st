@@ -240,6 +240,19 @@ week05	erminal\.venv\Scripts\python week05/terminal/scripts/export_snapshot.py -
 
 `--lang en`은 영문판이다. 한국어 템플릿은 `scripts/make_ko_template.py`가 영문 템플릿에서 만든다. 파일에는 접근 토큰, 계좌번호, 이 PC의 경로가 들어가지 않는다. 결과 폴더 `snapshot/`은 git에서 제외된다.
 
+## 9-2. 결정 보고 캡처 (보고서용)
+
+결정 하나를 한 장(1920×1080)에 담는 `/report?decision=<ID>` 화면과, CPI 수집기와 격리된 읽기 전용 Export 일괄 캡처(`scripts/report_from_export.ps1`)가 있다. 2026-11-18 CPI 실제 결정 7건(14장)과 SAMPLE(12장), 대표 이미지 캡션은 [`screenshots/reports/README.md`](screenshots/reports/README.md)에 있다.
+
+대표 이미지:
+- [발표 직후, 실제치 수신 전 판단 (16:00:18)](screenshots/reports/real/96778993029c4db198e7f4f97daae61d_at_t.png)
+- [실제치 반영 후 첫 판단과 사후 반응 (16:00:48)](screenshots/reports/real/331adde0e7c24182b711c443c34fca2d_post.png)
+- [Quant 지표 계산 불가(MISSING_BARS) 판단 (16:03:16)](screenshots/reports/real/90bbca352a724702b8fac153fd3552f0_at_t.png)
+- [마지막 판단과 전체 반응 (16:30:18)](screenshots/reports/real/251f28765ee6423ba56368caf44b7bf1_post.png)
+- [매매 체인 예시 — SAMPLE DATA](screenshots/reports/sample/sample_trade_post.png)
+
+`frontend/scripts/capture.mjs`(실시간 감시 캡처)는 터미널 백엔드가 수집기 파일을 직접 읽으므로 수집기 실행 중에는 쓰지 않는다.
+
 ## 10. 테스트
 
 ```powershell

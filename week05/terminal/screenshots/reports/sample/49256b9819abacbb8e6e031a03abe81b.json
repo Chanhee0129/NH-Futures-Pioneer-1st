@@ -3,20 +3,20 @@
  "source": "SAMPLE",
  "decision": {
   "decision_id": "49256b9819abacbb8e6e031a03abe81b",
-  "timestamp": "2026-11-18T06:13:07.500000+00:00",
+  "timestamp": "2026-11-18T07:31:07.500000+00:00",
   "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
   "execution_mode": "LLM_DECISION_FAKE_ONLY",
-  "market_snapshot_id": "mkt:39f518d7afc0626e",
+  "market_snapshot_id": "mkt:8e94cbf3208fadd5",
   "market_snapshot": {
-   "as_of": "2026-11-18T06:12:59.992000+00:00",
+   "as_of": "2026-11-18T07:30:59.992000+00:00",
    "instruments": {
     "6BZ26": {
      "quote": {
       "symbol": "6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:13:00+00:00",
-      "received_at": "2026-11-18T06:13:00+00:00"
+      "observed_at": "2026-11-18T07:31:00+00:00",
+      "received_at": "2026-11-18T07:31:00+00:00"
      },
      "quote_fresh": true,
      "features": null,
@@ -27,8 +27,8 @@
       "symbol": "M6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:13:00+00:00",
-      "received_at": "2026-11-18T06:13:00+00:00"
+      "observed_at": "2026-11-18T07:31:00+00:00",
+      "received_at": "2026-11-18T07:31:00+00:00"
      },
      "quote_fresh": true,
      "features": null,
@@ -42,7 +42,7 @@
    "limitations": {}
   },
   "event_snapshot": {
-   "release_time": "2026-11-18T06:23:00+00:00",
+   "release_time": "2026-11-18T07:41:00+00:00",
    "reference_month": "2026-10",
    "actual": null,
    "core_actual": null,
@@ -94,7 +94,7 @@
    }
   ],
   "llm": {
-   "llm_request_id": "49256b9819abacbb8e6e031a03abe81b:req:39f518d7afc0",
+   "llm_request_id": "49256b9819abacbb8e6e031a03abe81b:req:8e94cbf3208f",
    "llm_response_id": "49256b9819abacbb8e6e031a03abe81b:resp",
    "provider": "sample_fixture",
    "model_name": "sample-model",
@@ -126,19 +126,19 @@
     "market",
     "policy"
    ],
-   "started_at": "2026-11-18T06:13:00+00:00",
-   "received_at": "2026-11-18T06:13:07.500000+00:00",
+   "started_at": "2026-11-18T07:31:00+00:00",
+   "received_at": "2026-11-18T07:31:07.500000+00:00",
    "latency_ms": 7500,
    "usage": {
     "input_tokens": 1000,
     "output_tokens": 50
    },
-   "input_sha256": "39f518d7afc0626ef578bf672f45654bb897a21f43d5656541023eb07ce67914"
+   "input_sha256": "8e94cbf3208fadd59d019ced665c7e8aae05dba1fad06672687e5d0b39e0bb3a"
   },
   "engine_decision": {
    "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
    "decision_id": "49256b9819abacbb8e6e031a03abe81b",
-   "decision_time": "2026-11-18T06:13:07.500000+00:00",
+   "decision_time": "2026-11-18T07:31:07.500000+00:00",
    "action": "NO_TRADE",
    "side": "FLAT",
    "quantity": 0
@@ -148,7 +148,7 @@
    "result": "NOT_EVALUATED",
    "engine_outcome": "NO_TRADE",
    "explanation": "Model chose no trade; risk gate not needed",
-   "recorded_at": "2026-11-18T06:13:07.620000+00:00"
+   "recorded_at": "2026-11-18T07:31:07.620000+00:00"
   },
   "order_ids": [],
   "orders": [],

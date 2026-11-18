@@ -3,20 +3,20 @@
  "source": "SAMPLE",
  "decision": {
   "decision_id": "26934eb377001f66e37289a5c93fe284",
-  "timestamp": "2026-11-18T06:18:07.500000+00:00",
+  "timestamp": "2026-11-18T07:36:07.500000+00:00",
   "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
   "execution_mode": "LLM_DECISION_FAKE_ONLY",
-  "market_snapshot_id": "mkt:0637048e85598e32",
+  "market_snapshot_id": "mkt:0b6e85446fce3f84",
   "market_snapshot": {
-   "as_of": "2026-11-18T06:17:59.992000+00:00",
+   "as_of": "2026-11-18T07:35:59.992000+00:00",
    "instruments": {
     "6BZ26": {
      "quote": {
       "symbol": "6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:18:00+00:00",
-      "received_at": "2026-11-18T06:18:00+00:00"
+      "observed_at": "2026-11-18T07:36:00+00:00",
+      "received_at": "2026-11-18T07:36:00+00:00"
      },
      "quote_fresh": true,
      "features": null,
@@ -27,8 +27,8 @@
       "symbol": "M6BZ26",
       "bid": 1.3211,
       "ask": 1.3212,
-      "observed_at": "2026-11-18T06:18:00+00:00",
-      "received_at": "2026-11-18T06:18:00+00:00"
+      "observed_at": "2026-11-18T07:36:00+00:00",
+      "received_at": "2026-11-18T07:36:00+00:00"
      },
      "quote_fresh": true,
      "features": null,
@@ -42,7 +42,7 @@
    "limitations": {}
   },
   "event_snapshot": {
-   "release_time": "2026-11-18T06:23:00+00:00",
+   "release_time": "2026-11-18T07:41:00+00:00",
    "reference_month": "2026-10",
    "actual": null,
    "core_actual": null,
@@ -94,7 +94,7 @@
    }
   ],
   "llm": {
-   "llm_request_id": "26934eb377001f66e37289a5c93fe284:req:0637048e8559",
+   "llm_request_id": "26934eb377001f66e37289a5c93fe284:req:0b6e85446fce",
    "llm_response_id": "26934eb377001f66e37289a5c93fe284:resp",
    "provider": "sample_fixture",
    "model_name": "sample-model",
@@ -121,14 +121,14 @@
     "market",
     "policy"
    ],
-   "started_at": "2026-11-18T06:18:00+00:00",
-   "received_at": "2026-11-18T06:18:07.500000+00:00",
+   "started_at": "2026-11-18T07:36:00+00:00",
+   "received_at": "2026-11-18T07:36:07.500000+00:00",
    "latency_ms": 7500,
    "usage": {
     "input_tokens": 1000,
     "output_tokens": 50
    },
-   "input_sha256": "0637048e85598e32d95db9141d7382b948aa5011ff371e77ed1ba7cf0f013d02"
+   "input_sha256": "0b6e85446fce3f84e34cea5e73666931bd9c93e7feb6d14576e1ce5a48c07b51"
   },
   "engine_decision": null,
   "risk_check_id": "risk:26934eb377001f66e37289a5c93fe284",
@@ -136,7 +136,7 @@
    "result": "NOT_REACHED",
    "engine_outcome": "LLM_FAILED_WAIT_NO_ENTRY",
    "explanation": "Model call failed; engine waits, no Quant fallback order",
-   "recorded_at": "2026-11-18T06:18:07.620000+00:00"
+   "recorded_at": "2026-11-18T07:36:07.620000+00:00"
   },
   "order_ids": [],
   "orders": [],

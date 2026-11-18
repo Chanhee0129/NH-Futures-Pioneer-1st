@@ -79,12 +79,22 @@ function Report() {
   const sample = Boolean(status.data?.data?.sample_data);
   const origin: string | undefined = status.data?.data?.data_origin;
   const sourceLabel: string | undefined = status.data?.data?.source_label;
-  const markers = buildMarkers(
+  const windowStart = tSec - PRE_MIN * 60;
+  const windowEnd = tSec + (post ? POST_MIN * 60 : 0);
+  const firstBar = Math.min(...[...chart.candles.map((c: any) => c.time), ...chart.quote.map((q: any) => q.time)].filter(Number.isFinite), Infinity);
+  // markers outside the plotted window would be pinned to the edge bar by the chart library: drop them
+  const inWindow = (iso?: string | null) => {
+    if (!iso) return false;
+    const s = new Date(iso).getTime() / 1000;
+    return s >= Math.max(windowStart, firstBar) && s <= windowEnd + 60;
+  };
+  const markersAll = buildMarkers(
     d.known_at_t.decisions_so_far,
     t.signals,
     post ? f.orders.map((o: any) => ({ ...o, side: o.side })) : t.orders,
     post ? f.fills.map((x: any) => ({ ...x, order_submitted_at: f.orders.find((o: any) => o.order_id === x.order_id)?.submitted_at })) : [],
   );
+  const markers = markersAll.filter((m) => inWindow(m.time));
   const vlines = buildEventLines(ev ? [ev] : []);
   const thesisLink = t.thesis_links?.[0];
   const thesisRec = (theses.data?.data ?? []).find((x: any) => x.thesis_id === thesisLink?.thesis_id);

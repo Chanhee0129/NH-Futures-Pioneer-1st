@@ -1,0 +1,253 @@
+{
+ "kind": "real",
+ "source": "export_20261118T080305Z",
+ "decision": {
+  "decision_id": "331adde0e7c24182b711c443c34fca2d",
+  "timestamp": "2026-11-18T07:00:48.507066+00:00",
+  "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+  "execution_mode": "LLM_DECISION_FAKE_ONLY",
+  "market_snapshot_id": "mkt:d9224e6cba273896",
+  "market_snapshot": {
+   "as_of": "2026-11-18T07:00:30.954621+00:00",
+   "instruments": {
+    "6BZ26": {
+     "features": null,
+     "quote": {
+      "ask": 1.3193,
+      "bid": 1.3191,
+      "observed_at": "2026-11-18T07:00:30+00:00",
+      "received_at": "2026-11-18T07:00:30.663539+00:00",
+      "symbol": "6BZ26"
+     },
+     "quote_fresh": true,
+     "spread_ticks": 2
+    },
+    "M6BZ26": {
+     "features": null,
+     "quote": {
+      "ask": 1.3195,
+      "bid": 1.3191,
+      "observed_at": "2026-11-18T07:00:30+00:00",
+      "received_at": "2026-11-18T07:00:30.747199+00:00",
+      "symbol": "M6BZ26"
+     },
+     "quote_fresh": true,
+     "spread_ticks": 4
+    }
+   },
+   "descriptive_quote_reactions": {
+    "baseline": {
+     "6BZ26": {
+      "ask": 1.3195,
+      "bid": 1.3193,
+      "observed_at": "2026-11-18 06:59:59+00:00",
+      "received_at": "2026-11-18 06:59:59.688760+00:00",
+      "symbol": "6BZ26"
+     },
+     "M6BZ26": {
+      "ask": 1.3203,
+      "bid": 1.3193,
+      "observed_at": "2026-11-18 06:59:45+00:00",
+      "received_at": "2026-11-18 06:59:45.267686+00:00",
+      "symbol": "M6BZ26"
+     }
+    },
+    "horizons": {
+     "0": {
+      "6BZ26": {
+       "baseline": {
+        "ask": 1.3195,
+        "bid": 1.3193,
+        "observed_at": "2026-11-18 06:59:59+00:00",
+        "received_at": "2026-11-18 06:59:59.688760+00:00",
+        "symbol": "6BZ26"
+       },
+       "log_mid_return": 0,
+       "observed_at": "2026-11-18T07:00:00.093029+00:00",
+       "quote": {
+        "ask": 1.3195,
+        "bid": 1.3193,
+        "observed_at": "2026-11-18 06:59:59+00:00",
+        "received_at": "2026-11-18 06:59:59.688760+00:00",
+        "symbol": "6BZ26"
+       },
+       "status": "OBSERVED_QUOTES",
+       "target_at": "2026-11-18T07:00:00+00:00",
+       "use": "DESCRIPTIVE_ONLY_NOT_A_COMPLETED_BAR_OR_TRADING_SIGNAL"
+      },
+      "M6BZ26": {
+       "baseline": {
+        "ask": 1.3203,
+        "bid": 1.3193,
+        "observed_at": "2026-11-18 06:59:45+00:00",
+        "received_at": "2026-11-18 06:59:45.267686+00:00",
+        "symbol": "M6BZ26"
+       },
+       "log_mid_return": null,
+       "observed_at": "2026-11-18T07:00:00.093029+00:00",
+       "quote": {
+        "ask": 1.3203,
+        "bid": 1.3193,
+        "observed_at": "2026-11-18 06:59:45+00:00",
+        "received_at": "2026-11-18 06:59:45.267686+00:00",
+        "symbol": "M6BZ26"
+       },
+       "status": "MISSING_OR_STALE_QUOTE",
+       "target_at": "2026-11-18T07:00:00+00:00",
+       "use": "DESCRIPTIVE_ONLY_NOT_A_COMPLETED_BAR_OR_TRADING_SIGNAL"
+      }
+     }
+    }
+   },
+   "limitations": {}
+  },
+  "event_snapshot": {
+   "actual": 3.6,
+   "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+   "bank_rate_percent": 4,
+   "consensus": 3.7,
+   "core_actual": 2.8,
+   "core_consensus": 2.8,
+   "core_previous": 2.8,
+   "core_surprise_pp": 0,
+   "market_implied_forward_curve": null,
+   "previous": 3.5,
+   "reference_month": "2026-10",
+   "release_time": "2026-11-18T07:00:00+00:00",
+   "simultaneous": [
+    "core CPI",
+    "CPIH",
+    "services CPI",
+    "PPI"
+   ],
+   "surprise_pp": -0.1
+  },
+  "portfolio_snapshot": {
+   "entries_today": 0,
+   "entry_cutoff": "17:30 KST",
+   "order_status": "NONE",
+   "position": 0,
+   "remaining_risk_usd": 75
+  },
+  "signal_ids": [],
+  "signals": [],
+  "thesis_links": [
+   {
+    "thesis_id": "TH-UKCPI-2026-10",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H1-CONTINUATION",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H2-REVERSAL",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   },
+   {
+    "thesis_id": "TH-W05-H3-SURPRISE",
+    "thesis_version": 1,
+    "link_type": "INFERRED_BY_EVENT_ID"
+   }
+  ],
+  "llm": {
+   "llm_request_id": "331adde0e7c24182b711c443c34fca2d:req:d9224e6cba27",
+   "llm_response_id": "331adde0e7c24182b711c443c34fca2d:resp",
+   "provider": "codex_cli",
+   "model_name": "gpt-6-astra",
+   "model_version": null,
+   "model_identity_basis": "CLI_request_not_server_snapshot",
+   "prompt_version": null,
+   "output_schema": "week05/live_cpi decision schema (codex_cli JSON)",
+   "real_model_call": true,
+   "status": "VALID",
+   "error_type": null,
+   "action": "WAIT",
+   "confidence": 0.99,
+   "reason_code": "INSUFFICIENT_EDGE",
+   "economic_channel": "POLICY_REPRICING",
+   "strategy_type": "none",
+   "supporting_evidence": [
+    "consensus",
+    "market",
+    "policy",
+    "official_actual",
+    "boe_policy"
+   ],
+   "counter_evidence": [
+    "CORE_HEADLINE_DIVERGENCE",
+    "SIMULTANEOUS_RELEASES",
+    "PRICE_RESPONSE_UNCONFIRMED",
+    "COST_OR_LIQUIDITY",
+    "NO_VALIDATED_OOS_EDGE"
+   ],
+   "allowed_reasons": [
+    "INSUFFICIENT_EDGE",
+    "UNCERTAIN"
+   ],
+   "available_evidence": [
+    "boe_policy",
+    "consensus",
+    "market",
+    "official_actual",
+    "policy"
+   ],
+   "started_at": "2026-11-18T07:00:30.955622+00:00",
+   "received_at": "2026-11-18T07:00:48.507066+00:00",
+   "latency_ms": 17551.4,
+   "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 0,
+    "input_tokens": 11350,
+    "output_tokens": 465,
+    "reasoning_output_tokens": 356
+   },
+   "input_sha256": "d9224e6cba273896712fd10ec3f4c826601ec45aa0cb3798206b616fd93a090e"
+  },
+  "engine_decision": {
+   "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+   "decision_id": "331adde0e7c24182b711c443c34fca2d",
+   "decision_time": "2026-11-18T07:00:48.507066+00:00",
+   "action": "NO_TRADE",
+   "side": "FLAT",
+   "quantity": 0,
+   "strategy_type": "none",
+   "expected_holding_minutes": 0,
+   "confidence": 0.99,
+   "reason": "INSUFFICIENT_EDGE",
+   "evidence_refs": [
+    "consensus",
+    "market",
+    "policy",
+    "official_actual",
+    "boe_policy"
+   ],
+   "invalidation_conditions": [
+    "STOP",
+    "TIME_LIMIT",
+    "STALE_DATA",
+    "RISK_LIMIT"
+   ]
+  },
+  "risk_check_id": "risk:331adde0e7c24182b711c443c34fca2d",
+  "risk": {
+   "result": "NOT_EVALUATED",
+   "engine_outcome": "NO_TRADE",
+   "explanation": "Model chose no trade; risk gate not needed",
+   "recorded_at": "2026-11-18T07:00:48.517065+00:00"
+  },
+  "order_ids": [],
+  "orders": [],
+  "order_state": "NOT_SUBMITTED",
+  "fill_ids": [],
+  "fills": [],
+  "position_id": null,
+  "position_after": 0,
+  "nh_orders": 0,
+  "final_status": "NO_TRADE",
+  "pnl": null
+ }
+}
