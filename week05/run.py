@@ -150,7 +150,9 @@ def main(argv=None):
                 raise ValueError('PAPER_E2E 차단 (' + ', '.join(reasons) + ')')
         elif args.research_exploration_approval is not None and not (args.demo_orders and args.decision_mode == 'llm'):
             raise ValueError('--research-exploration-approval 는 --demo-orders --decision-mode llm 과 함께만 사용할 수 있습니다.')
-        if args.research_exploration_approval is not None:
+        if args.paper_e2e_test:
+            pass  # user-approved 2026-11-18 PAPER_E2E_TEST: research DEMO admission checked above
+        elif args.research_exploration_approval is not None:
             reasons, _ = run_demo.exploration_admission(config, args.research_exploration_approval, now)
             if reasons:
                 raise ValueError('LLM 탐색적 모의주문 차단 - 승인·안전성 조건 미충족 (' + ', '.join(reasons) + ')')
@@ -162,7 +164,7 @@ def main(argv=None):
             reasons = run_demo.research_admission(config)
             if reasons:
                 raise ValueError('NH 연구 모의계좌 설정을 확인하세요 (' + ', '.join(reasons) + ')')
-        if args.decision_mode == 'llm':
+        if args.decision_mode == 'llm' and not args.paper_e2e_test:
             run_demo.ConfiguredProvider()  # fail fast: model and credential must be configured
         if args.event_time is not None:
             event = manual_event(args.event_time, now)
