@@ -67,7 +67,11 @@ class CodexProvider:
             argv += ["--model", self.model]
         argv.append("-")
         prompt = json.dumps({"system": SYSTEM, "instructions": "Decide using only this as_of packet. "
-                             "decision_id and decision_time are stamped by the caller; put any placeholder.",
+                             "decision_id and decision_time are stamped by the caller; put any placeholder. "
+                             "evidence_refs must list 1 or more keys of packet.evidence. reason must be one of "
+                             "packet.allowed_reasons. ENTER_* only when a packet candidate has that side and "
+                             "strategy_type and expected_holding_minutes equal to its holding_minutes; quantity 1. "
+                             "NO_TRADE/HOLD: side FLAT, quantity 0, strategy_type none, expected_holding_minutes 0.",
                              "packet": packet}, ensure_ascii=False)
         started = datetime.now(timezone.utc)
         p = subprocess.Popen(argv, cwd=d, env=clean_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
