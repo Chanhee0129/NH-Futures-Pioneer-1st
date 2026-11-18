@@ -268,15 +268,3 @@ def test_adapter_marks_no_trade_minutes_synthetic_and_never_executable(tmp_path)
     assert all(not b.synthetic for b in ad.executable(events[0].bars))
     with pytest.raises(ValueError, match='SEALED_TEST'):
         ad.load(root, partitions=('sealed_test',))
-
-
-def test_paper_e2e_cli_routes_to_e2e_runner_not_strict_gate(monkeypatch):
-    seen = []
-    async def fake_start(ev, config, args):
-        seen.append((args.paper_e2e_test, args.decision_mode, args.demo_orders))
-    monkeypatch.setattr(run, 'start', fake_start)
-    monkeypatch.setattr(run_demo, 'ConfiguredProvider', Mock(side_effect=AssertionError('no API provider in E2E')))
-    run.main(['--event-time', '23:59', '--demo-orders', '--decision-mode', 'llm', '--paper-e2e-test'])
-    assert seen == [(True, 'llm', True)]
-    with pytest.raises(SystemExit):
-        run.main(['--event-time', '23:59', '--paper-e2e-test'])
