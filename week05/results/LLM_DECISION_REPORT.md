@@ -164,3 +164,14 @@ LLM(DecisionEngine, ConfiguredProvider) -> TradingEngine(mode='LLM_DECISION')
 2. 신호 기준 상품을 유동성 높은 6BZ26으로 하고 주문은 M6B로 내는 설계: 코드 변경과 테스트가 필요하다.
 
 전략 수익성 판정은 **EXPLORATORY_NO_GO**를 유지한다. FakeBroker 테스트 결과를 NH 모의 체결로 표시하지 않는다.
+
+## 10. BROKER_DIAGNOSTIC_ORDER (17:17 KST, LLM·전략 거래 아님)
+
+`python week05/run_diagnostic.py --confirm-demo-diagnostic` (코드 `9e9ca6e`, 안전성 스위트 168 passed)
+
+- 결과: **NH_MOCK_ORDERS = 0.** NH 주문가능수량 조회에서 M6BZ26 신규 매수·매도 0, 주문가능금액 0이 나왔다. 그래서 `NHBroker.submit`이 주문 POST 전에 거절했다(`ORDER_REJECTED`, 요청→판정 1.8초).
+- 원인(읽기 전용 예수금 조회, USD): 예수금 100,000 / 미결제 평가손익 −60,285 / 포지션 증거금 95,882 / 유지증거금 87,165 / 평가자산 38,250 / **주문가능금액 −57,632**.
+- 기존 미결제: **MGCZ26 매수 45계약**(평균 3,897.17)이다. 이 세션이 만든 포지션이 아니다. 이 증거금 부족 때문에 모든 신규 주문이 불가하다.
+- 해결: 사용자가 기존 MGC 포지션을 정리하거나 NH 모의계좌를 초기화해야 한다. 그 뒤 같은 명령으로 1사이클(진입→체결→30초→청산→대사)을 재실행한다.
+
+기록: [broker_diagnostic_20261118.json](broker_diagnostic_20261118.json)

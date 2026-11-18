@@ -1,0 +1,71 @@
+{
+ "label": "BROKER_DIAGNOSTIC_ORDER",
+ "not_llm_decision": true,
+ "not_strategy_trade": true,
+ "generated_at": "2026-11-18T08:17:26.680608+00:00",
+ "symbol": "M6BZ26",
+ "host": "https://apidemo.futures.co.kr",
+ "final_phase": "done_no_entry",
+ "nh_order_numbers_masked": [],
+ "NH_MOCK_ORDERS": 0,
+ "entry_price": null,
+ "final_position": 0,
+ "pending_after": false,
+ "day_pnl_usd_with_assumed_1usd_per_side": 0.0,
+ "latency_ms": {
+  "entry_request_to_ack": 1796,
+  "entry_request_to_fill_seen": null,
+  "exit_request_to_fill_seen": null
+ },
+ "events": [
+  {
+   "at": "2026-11-18T08:17:16.504298+00:00",
+   "kind": "RUN_LABEL",
+   "purpose": "TECHNICAL_E2E_NOT_LLM_NOT_STRATEGY",
+   "symbol": "M6BZ26"
+  },
+  {
+   "at": "2026-11-18T08:17:24.581404+00:00",
+   "kind": "DIAGNOSTIC_ENTRY_REQUEST",
+   "side": "LONG",
+   "quantity": 1,
+   "bid": 1.3167,
+   "ask": 1.3168
+  },
+  {
+   "at": "2026-11-18T08:17:24.581404+00:00",
+   "kind": "DIAGNOSTIC_ENTRY_SUBMIT_RESULT",
+   "status": "ORDER_REJECTED",
+   "server_order": null
+  }
+ ],
+ "journal": "D:\\PycharmProjects\\nh-week05-llm-decision\\week05\\runtime\\diagnostic\\orders.sqlite",
+ "blocked_reason": {
+  "where": "NHBroker.submit pre-POST orderable-quantity check (no /trade/v1/overseas/order request was sent)",
+  "orderable_quantity_M6BZ26": {
+   "new_buy": 0,
+   "new_sell": 0,
+   "ord_psb_amt": 0
+  },
+  "account_usd_readonly_deposit_query": {
+   "deposit_total": 100000,
+   "open_position_unrealized_pl": -60285,
+   "position_margin": 95882,
+   "maintenance_margin": 87165,
+   "total_equity": 38250,
+   "orderable_amount": -57632,
+   "fees_today": 378,
+   "realized_pl_today": -1087
+  },
+  "open_positions": [
+   {
+    "symbol": "MGCZ26",
+    "side": "LONG",
+    "qty": 45,
+    "avg_price": 3897.17,
+    "owner": "NOT_THIS_SESSION (pre-existing)"
+   }
+  ],
+  "resolution": "User decision: close/reduce the pre-existing MGCZ26 position or reset the NH DEMO account; then rerun run_diagnostic.py"
+ }
+}
