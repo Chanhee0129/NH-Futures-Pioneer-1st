@@ -1,0 +1,77 @@
+{
+ "generated_at": "2026-11-18T06:46:55.256953+00:00",
+ "available_at": "2026-11-18T06:46:55.256953+00:00",
+ "source": "feat/week05-gbp48-zip-verify@00df3b7 Massive 6B, train split only",
+ "existing_rule": {
+  "split": "train",
+  "train_events": 27,
+  "validation_used": false,
+  "test_used": false,
+  "parameters": {
+   "z_threshold": 1.5,
+   "breakout_ticks": 1,
+   "reversal_fraction": 0.5,
+   "stop_vol_multiplier": 1.5,
+   "reward_risk": 2,
+   "holding_minutes": 15,
+   "strategy_filter": "both"
+  },
+  "rows": [
+   {
+    "strategy": "reversal",
+    "side": "LONG",
+    "trades": 2,
+    "mean_gross_ticks": -0.5,
+    "mean_net_usd_m6b_base_cost": -4.81,
+    "win_rate_base_cost": 0.0
+   },
+   {
+    "strategy": "reversal",
+    "side": "SHORT",
+    "trades": 1,
+    "mean_gross_ticks": -3.0,
+    "mean_net_usd_m6b_base_cost": -6.38,
+    "win_rate_base_cost": 0.0
+   }
+  ],
+  "cost_basis": "M6B; commission $1/side, 2-tick spread, 1-tick slippage/side (assumptions)",
+  "caveat": "Small-sample historical aggregates; not validated edge; not order authority"
+ },
+ "train_selected_rule": {
+  "split": "train",
+  "train_events": 27,
+  "validation_used": false,
+  "test_used": false,
+  "parameters": {
+   "z_threshold": 1.0,
+   "breakout_ticks": 1,
+   "reversal_fraction": 0.7,
+   "stop_vol_multiplier": 1.5,
+   "reward_risk": 3.0,
+   "holding_minutes": 15,
+   "strategy_filter": "both"
+  },
+  "rows": [
+   {
+    "strategy": "continuation",
+    "side": "LONG",
+    "trades": 1,
+    "mean_gross_ticks": 4.0,
+    "mean_net_usd_m6b_base_cost": -2.0,
+    "win_rate_base_cost": 0.0
+   },
+   {
+    "strategy": "continuation",
+    "side": "SHORT",
+    "trades": 4,
+    "mean_gross_ticks": 0.0,
+    "mean_net_usd_m6b_base_cost": -4.5,
+    "win_rate_base_cost": 0.25
+   }
+  ],
+  "cost_basis": "M6B; commission $1/side, 2-tick spread, 1-tick slippage/side (assumptions)",
+  "caveat": "Small-sample historical aggregates; not validated edge; not order authority"
+ },
+ "validation_verdict": "NOT_PROVIDED_TO_MODEL",
+ "test": "SEALED"
+}

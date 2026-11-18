@@ -1,0 +1,105 @@
+"""Write the LLM_DECISION -> NH DEMO gate record for one event (no NH calls, no orders).
+
+Reads agent A's live_cpi exports strictly read-only (byte copies, sensitive keys masked),
+the strict LLM DEMO admission of ``run_demo`` and the GBP48 research verdict.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+from week05 import run_demo
+
+WEEK = Path(__file__).resolve().parents[1]
+A_ROOT = Path(r"D:\PycharmProjects\nh-week05-uk-cpi-live\week05\live_cpi")
+MASK = re.compile(r'("(?:ac_no|acnt[^"]*|account[^"]*|token|appkey|app_key|secret[^"]*|ord_no)"\s*:\s*")[^"]*', re.I)
+
+
+def read_a(name):
+    p = A_ROOT / name
+    if not p.exists():
+        return None
+    text = MASK.sub(r"\1<masked>", p.read_bytes().decode("utf-8", errors="replace"))
+    try:
+        return json.loads(text)
+    except ValueError:
+        return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=WEEK / "config" / "demo.example.json")
+    ap.add_argument("--out", type=Path, default=WEEK / "results" / "llm_demo_gate_20261118.json")
+    a = ap.parse_args(argv)
+    config = json.loads(a.config.read_text(encoding="utf-8-sig"))
+    research = json.loads((WEEK / "results" / "gbp48_research.json").read_text(encoding="utf-8"))
+    report = read_a("results/event_report.json") or {}
+    preflight = read_a("results/nh_preflight.json") or {}
+    decisions = read_a("decision_log.jsonl") or []
+    reasons = run_demo.llm_demo_admission(config)
+    sym = preflight.get("symbols", {})
+    checks = {
+        "1_demo_server_and_auth": {
+            "status": "STATIC_VERIFIED_NOT_EXERCISED",
+            "evidence": "execution/nh.py HOST=https://apidemo.futures.co.kr; DemoClient auth; A preflight authenticated read-only at "
+                        + str(preflight.get("at")),
+            "note": "No new NH login by this branch: a second token could disturb A's live session"},
+        "2_real_vs_demo": {"status": "PASS_STATIC_AND_TESTED",
+                           "evidence": "NHBroker.write_guard NON_DEMO_ACCOUNT_BLOCKED; test_26_live_account_blocked_before_transport"},
+        "3_contract_and_orderability": {
+            "status": "BLOCKED",
+            "contracts": {k: {"expiry": v.get("expiry"), "tick_value": (v.get("product-detail", {}).get("contract_spec") or {}).get("occurs1_tick_val")}
+                          for k, v in sym.items()},
+            "orderable_quantity": "Week05 README: orderable-quantity returned 0 for new buy/sell on M6B/6B (earlier read); not re-queried",
+            "note": "Risk engine trades M6B only (6B blocked by UNVALIDATED_INSTRUMENT_RISK)"},
+        "4_order_submit_api": {"status": "STATIC_VERIFIED_NOT_EXERCISED",
+                               "evidence": "NHBroker._write POST /trade/v1/overseas/order (qt_div_cd 1 new, 3 cancel); no auto-retry"},
+        "5_order_and_fill_history_api": {"status": "STATIC_VERIFIED_NOT_EXERCISED",
+                                         "evidence": "NHBroker.order -> order-history; ack != fill (test_07)"},
+        "6_position_and_balance": {"status": "STATIC_VERIFIED_NOT_EXERCISED",
+                                   "evidence": "NHBroker.snapshot -> open-interest + order-history; deposit allowlisted"},
+        "7_exit_and_reconciliation": {"status": "FAKEBROKER_TESTED",
+                                      "evidence": "TradingEngine.exit + poll reconciliation; test_04 LLM EXIT closes position"},
+        "8_risk_stop_duplicate": {"status": "FAKEBROKER_TESTED",
+                                  "evidence": "check_entry limits, manage() stop/time/daily exits, journal.claim duplicate block"},
+    }
+    out = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "event": "UK CPI October 2026, 2026-11-18 16:00 KST",
+        "decision_path": "LLM -> Risk Engine -> NHBroker POST /trade/v1/overseas/order (DEMO) -> order-history fill -> exit -> reconcile",
+        "llm_demo_admission": {"config": str(a.config.name), "reasons": reasons,
+                               "result": "BLOCKED_BEFORE_NH_TRANSPORT" if reasons else "ADMITTED"},
+        "profitability_gate": {"gbp48_status": research["verdict"]["status"],
+                               "validated_edge": research["verdict"]["edge_evidence_validation_passed"],
+                               "oos_gate": research["verdict"]["oos_gate_train12_validation12"]},
+        "pre_order_checks": checks,
+        "classification": "EXPLORATORY_NO_GO - not auto-trading ready; no DEMO experiment admitted",
+        "records": {
+            "cpi_actual": {"value": report.get("official_actual"), "ons_status": report.get("ons_status"),
+                           "source": "agent A event_report.json (read-only)", "read_at": datetime.now(timezone.utc).isoformat()},
+            "quant_candidates": "not generated by this branch for the live event (no session run); A engine fake_entries="
+                                + str((report.get("performance") or {}).get("fake_entries")),
+            "llm_input_output": {"this_branch_model_calls": 0,
+                                 "agent_A_logged_decisions": len(decisions) if isinstance(decisions, list) else None,
+                                 "agent_A_actions": [d.get("action") or d.get("decision", {}).get("action")
+                                                     for d in decisions if isinstance(d, dict)][-5:] if isinstance(decisions, list) else None,
+                                 "note": "A's decisions are A's work and did not route NH orders"},
+            "risk_engine_result": "NOT_REACHED (admission gate failed before session)",
+            "nh_order_number": None, "order_ack_status": None, "filled_qty": 0, "fill_price": None,
+            "exit_result": None, "realized_pnl_usd": None, "fees_usd": 0, "slippage_usd": 0,
+            "final_balance_reconciliation": "NOT_RUN (no orders); A reports nh_demo_orders="
+                                            + str(report.get("nh_demo_orders")),
+        },
+        "NH_MOCK_ORDERS": 0, "fakebroker_fills_reported_as_nh": False, "real_account_orders": 0,
+        "a_collector_touched": False,
+    }
+    a.out.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"admission": out["llm_demo_admission"], "profitability": out["profitability_gate"],
+                      "cpi_actual": out["records"]["cpi_actual"]["value"], "NH_MOCK_ORDERS": 0}, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

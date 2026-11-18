@@ -44,7 +44,11 @@ async def start(event, config, args):
     now = datetime.now(timezone.utc)
     start_at = event_time - timedelta(minutes=5)
     end_at = event_time + timedelta(minutes=65)
-    mode = 'RESEARCH_DEMO' if args.demo_orders else 'LOCAL_PAPER'
+    llm_mode = getattr(args,'decision_mode','quant') == 'llm'
+    if args.demo_orders:
+        mode = 'LLM_DECISION_NH_DEMO' if llm_mode else 'RESEARCH_DEMO'
+    else:
+        mode = 'LLM_DECISION_LOCAL_PAPER' if llm_mode else 'LOCAL_PAPER'
     symbol = config['symbol']
     display_status('SCHEDULED', now, mode=mode, symbol=symbol, event_id=event.event_id,
                    reference_kst=event_time.astimezone(KST).isoformat(),
@@ -57,7 +61,13 @@ async def start(event, config, args):
         raise RuntimeError('진입 구간이 종료되어 실행할 수 없습니다.')
     seconds = math.ceil((end_at - now).total_seconds())
 
-    if args.demo_orders:
+    if args.demo_orders and llm_mode:
+        # The model's action decides real NH DEMO orders; no research-demo edge bypass.
+        args.seconds = seconds
+        args.mode = 'LLM_DECISION'
+        args.runtime = args.runtime / 'llm_demo'
+        state = await run_demo.run_llm_demo(config, args, event=event, on_status=display_status)
+    elif args.demo_orders:
         args.seconds = seconds
         args.mode = 'QUANT_BASELINE'
         args.runtime = args.runtime / 'research_demo'
@@ -79,9 +89,11 @@ async def start(event, config, args):
         if auth != 'PASS':
             raise RuntimeError(f'NH 모의 API 인증 실패 ({auth}). week05/.env를 확인해 주세요.')
         seconds = max(1, math.ceil((end_at - datetime.now(timezone.utc)).total_seconds()))
+        llm = run_demo.DecisionEngine(run_demo.ConfiguredProvider()) if llm_mode else None
         state = await run_demo.run_session(event, PaperBroker(client), instrument, costs, seconds,
                                            args.runtime / 'orders.sqlite', labels_verified=True,
-                                           paper=True, on_status=display_status,
+                                           paper=True, on_status=display_status, llm=llm,
+                                           history_stats=run_demo.load_train_stats() if llm_mode else None,
                                            strategy_params=getattr(args,'strategy_params',None),
                                            carry_pre_close=getattr(args,'carry_pre_close',False))
     display_status('SESSION_FINISHED', datetime.now(timezone.utc), mode=mode,
@@ -104,6 +116,8 @@ def main(argv=None):
     parser.add_argument('--stop-vol-multiplier', type=float, default=1.5, help='사전 변동성 기준 손절 거리 배수')
     parser.add_argument('--carry-pre-close', action='store_true', help='발표 전 결측 분을 과거 마지막 종가로 보완')
     parser.add_argument('--commission-per-side', type=float, help='연구용 편도 수수료 USD 가정, 기본 1달러')
+    parser.add_argument('--decision-mode', choices=('quant','llm'), default='quant',
+                        help='quant: 기존 규칙 주문(LLM 호출 0). llm: LLM 결정이 주문·보류·청산을 직접 결정')
     args = parser.parse_args(argv)
     try:
         if not math.isfinite(args.z_threshold):
@@ -117,10 +131,16 @@ def main(argv=None):
                                         stop_vol_multiplier=args.stop_vol_multiplier)
         config = json.loads(args.config.read_text(encoding='utf-8-sig'))
         now = datetime.now(timezone.utc)
-        if args.demo_orders:
+        if args.demo_orders and args.decision_mode == 'llm':
+            reasons = run_demo.llm_demo_admission(config)
+            if reasons:
+                raise ValueError('LLM 모의주문 차단 - NH 전송 전 게이트 미충족 (' + ', '.join(reasons) + ')')
+        elif args.demo_orders:
             reasons = run_demo.research_admission(config)
             if reasons:
                 raise ValueError('NH 연구 모의계좌 설정을 확인하세요 (' + ', '.join(reasons) + ')')
+        if args.decision_mode == 'llm':
+            run_demo.ConfiguredProvider()  # fail fast: model and credential must be configured
         if args.event_time is not None:
             event = manual_event(args.event_time, now)
         else:

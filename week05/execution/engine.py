@@ -53,6 +53,9 @@ class TradingEngine:
         if self.state['pending'] or self.state['blocked']:return self.record('ORDER_STATE_UNKNOWN')
         if self.mode=='LLM_DECISION':
             if self.llm is None or packet is None:return self.record('LLM_UNAVAILABLE_NO_ENTRY')
+            # Audit trail: the exact model input, hashed, before the call.
+            body=json.dumps(packet,sort_keys=True,ensure_ascii=False,default=str)
+            self.record('LLM_REQUEST',packet_sha256=hashlib.sha256(body.encode()).hexdigest(),packet=json.loads(body))
             decision,status=self.llm.decide(packet)
             if decision is None:return self.record(status)
             now=max(now,instant(decision['decision_time']),instant(self.llm.clock()))

@@ -6,14 +6,14 @@ import json
 import math
 import re
 from pathlib import Path
-from week05.models import Instrument,Quote,EdgeEvidence
+from week05.models import Instrument,Quote,EdgeEvidence,instant
 from week05.data.dataset import load,write
 from week05.collect_data import DemoClient
 from week05.execution.nh import NHBroker
 from week05.execution.journal import Journal
 from week05.execution.engine import TradingEngine
 from week05.execution.feed import MarketFeed
-from week05.features import reaction
+from week05.features import reaction,carry_forward_pre_bars
 from week05.strategies import Parameters,candidates
 from week05.backtest.costs import Costs
 from week05.llm.engine import ConfiguredProvider,DecisionEngine,context
@@ -41,6 +41,68 @@ def research_admission(config):
     except (ValueError,TypeError):
         reasons.append('EXPIRY_REQUIRED')
     return reasons
+
+
+TRAIN_STATS=Path(__file__).resolve().parent/'results'/'gbp48_train_stats.json'
+
+
+def load_edge(config):
+    path=config.get('edge_evidence_file')
+    if not path:return None,'EDGE_EVIDENCE_MISSING'
+    try:
+        edge=EdgeEvidence(**json.loads(Path(path).read_text(encoding='utf-8')))
+    except (OSError,ValueError,TypeError):
+        return None,'EDGE_EVIDENCE_UNREADABLE'
+    if edge.synthetic:return None,'EDGE_EVIDENCE_SYNTHETIC'
+    if not edge.validation_passed or edge.independent_events<12:return None,'EDGE_NOT_VALIDATED_OOS'
+    return edge,None
+
+
+def llm_demo_admission(config):
+    """LLM_DECISION on the NH DEMO server never inherits the research-demo edge bypass."""
+    reasons=admission(config)
+    if not re.fullmatch(r'M6B[HMUZ]\d{2}',str(config.get('symbol',''))):
+        reasons.append('M6B_SYMBOL_REQUIRED')
+    if config.get('edge_evidence_file'):
+        _,reason=load_edge(config)
+        if reason:reasons.append(reason)
+    return sorted(set(reasons))
+
+
+def load_train_stats(path=TRAIN_STATS):
+    """Train-split GBP48 aggregates only; refuses files that carry validation or test data."""
+    try:
+        stats=json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return None
+    for key in ('existing_rule','train_selected_rule'):
+        block=stats.get(key) or {}
+        if block.get('split')!='train' or block.get('validation_used') or block.get('test_used'):
+            raise ValueError('NON_TRAIN_STATS_FORBIDDEN_IN_MODEL_INPUT')
+    return {'available_at':stats['available_at'],'source':stats['source'],'split':'train',
+            'existing_rule':stats['existing_rule'],'train_selected_rule':stats['train_selected_rule'],
+            'caveat':'historical train aggregates; no validated edge; not an order instruction'}
+
+
+async def run_llm_demo(config,args,*,event,on_status=None,provider=None,client_factory=None,broker_factory=None):
+    """LLM decides real NH DEMO orders. Blocked before any NH transport unless every gate passes."""
+    reasons=llm_demo_admission(config)
+    if reasons:
+        raise ValueError('LLM_DEMO_BLOCKED: '+', '.join(reasons))
+    edge,reason=load_edge(config)
+    if reason:raise ValueError('LLM_DEMO_BLOCKED: '+reason)
+    llm=DecisionEngine(provider or ConfiguredProvider())
+    client=(client_factory or DemoClient)(args.runtime,budget=20000)
+    broker=(broker_factory or NHBroker)(client,config)
+    broker.write_guard()
+    if client.authenticate()!='PASS':raise RuntimeError('NH_AUTH_FAILED')
+    instrument=Instrument(symbol=config['symbol'],expiry=config['expiry_date'])
+    cost=Costs(float(config['commission_per_side_usd']),2,1)
+    return await run_session(event,broker,instrument,cost,args.seconds,args.runtime/'orders.sqlite',
+                             labels_verified=config['bar_labels_verified'],edge=edge,llm=llm,on_status=on_status,
+                             strategy_params=getattr(args,'strategy_params',None),
+                             carry_pre_close=getattr(args,'carry_pre_close',False),
+                             history_stats=load_train_stats())
 
 
 async def run_research_demo(config,args,*,event,on_status=None):
@@ -99,19 +161,19 @@ async def run(config,args,*,event=None,on_status=None):
 
 async def run_session(event,broker,instrument,cost,session_seconds,journal_path,*,
                       labels_verified,edge=None,paper=False,llm=None,on_status=None,
-                      strategy_params=None,carry_pre_close=False,research_demo=False):
+                      strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None):
     """Use the same signal and execution rules with either broker."""
     journal = Journal(journal_path)
     try:
         return await _drive_session(event,broker,instrument,cost,session_seconds,journal,
                                     labels_verified,edge,paper,llm,on_status,
-                                    strategy_params,carry_pre_close,research_demo)
+                                    strategy_params,carry_pre_close,research_demo,history_stats)
     finally:
         journal.close()
 
 
 async def _drive_session(event,broker,instrument,cost,seconds,journal,labels_verified,edge,paper,llm,on_status,
-                         strategy_params=None,carry_pre_close=False,research_demo=False):
+                         strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None):
     mode = 'LLM_DECISION' if llm is not None else 'QUANT_BASELINE'
     engine = TradingEngine(broker,journal,instrument,cost,mode,llm,paper=paper,research_demo=research_demo)
     feed = MarketFeed(broker,instrument.symbol)
@@ -196,6 +258,14 @@ async def _drive_session(event,broker,instrument,cost,seconds,journal,labels_ver
         if llm:
             evidence = {'price_reaction':{'available_at':decision_time.isoformat(),'kind':'completed_bars'},
                         'event_schedule':{'available_at':event.schedule_available_at.isoformat(),'source':event.source}}
+            if carry_pre_close:
+                derived = carry_forward_pre_bars(bars,event,instrument.symbol,decision_time)
+                evidence['pre_window_synthetic'] = {
+                    'available_at':decision_time.isoformat(),'carry_pre_close':True,
+                    'synthetic_minutes':sum(1 for b in derived if getattr(b,'synthetic',False) and getattr(b,'source','')=='CAUSAL_PRE_CLOSE'),
+                    'note':'carried pre-release closes are synthetic, not observed or executable prices'}
+            if history_stats is not None and instant(history_stats['available_at'])<=decision_time:
+                evidence['historical_train_stats'] = history_stats
             portfolio = {'position':engine.state['position'],'unrealized_usd':engine.state['unrealized'],
                          'order_status':'CLEAR','remaining_risk_usd':75+engine.state['day_pnl'],
                          'entries_today':engine.state['entries_today'],'entry_cutoff':'17:30 Asia/Seoul'}
