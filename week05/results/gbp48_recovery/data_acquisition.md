@@ -59,3 +59,38 @@ python -B -X utf8 -m week05.results.gbp48_recovery.fetch_databento attach
 - Massive가 6B/M6B 티커를 실제 제공하는지: 문서에는 "All Futures Tickers"와 CME FX 예시(06EU6)만 있고 6B 명시는 없다.
 
 출처: [Databento 가격](https://databento.com/pricing), [Databento GLBX.MDP3](https://databento.com/docs/venues-and-datasets/glbx-mdp3), [Databento 크레딧 FAQ](https://databento.com/docs/faqs/usage-pricing-and-data-credits), [Databento get_cost](https://databento.com/docs/api-reference-historical/metadata/metadata-get-cost), [Massive Futures](https://massive.com/futures), [Massive 1분봉 문서](https://massive.com/docs/rest/futures/aggregates), [Massive 시장데이터 약관](https://massive.com/legal/market-data-terms-of-service), [FirstRate B6](https://firstratedata.com/i/futures/B6), [Portara 6B](https://portaracqg.com/futures/tto/bpa), [marketparquet](https://marketparquet.com/data/futures), [Barchart](https://www.barchart.com/futures/quotes/B6M28/price-history/download), [NexusFi Databento 리뷰](https://nexusfi.com/a/data/databento-futures-market-data).
+
+## 5. Massive Futures Basic ($0) 우선 경로 — 2026-11-18 추가
+
+**접근 테스트: `BLOCKED_NO_KEY`.** Process·User·Machine 환경변수 어디에도 `MASSIVE_API_KEY`/`POLYGON_API_KEY`가 없다. 실제 API 호출은 0회이고 복원 사건은 0 / 48이다([massive_probe.json](massive_probe.json)). 유료 플랜 가입·구매는 하지 않았다.
+
+수집기 [massive_collect.py](massive_collect.py)는 키만 있으면 바로 실행된다.
+
+| 단계 | 내용 |
+|---|---|
+| `probe` | 2024-11-20 CPI와 2026-09-16 CPI 두 건으로 만료 계약 1분봉 조회를 실제로 검증한다 |
+| `collect` | 사건마다 Contracts API(`/futures/v1/contracts?product_code=6B&date=…&active=true`)로 당시 유효 outright 계약을 조회한다. NH 코드는 쓰지 않는다. 가까운 2개 후보의 `1session` 거래량 중 발표 전 마지막 완결 세션의 최대값으로 월물을 선택하고, 선택 월물의 1분봉을 가져온다 |
+| `attach` | 95분 창 집계, 결측 분류, 분할별 적격 건수, NH 6BZ26/M6BZ26 겹치는 분 OHLCV 대조 |
+| `backtest` | 동결된 Week05 엔진(`experiment.paired_experiment`)으로 train/validation만 비용 0/기본/2×/4× 계산한다. sealed_test는 엔진이 건너뛴다 |
+
+- 호출 제한: 61초 롤링 창당 5회이며 재시작 후에도 유지된다. 429는 Retry-After 또는 지수 백오프로 재시도하고, `next_url` 페이지를 따라간다. 모든 응답 페이지를 `_private/massive/`에 캐시하므로 중단 후 재실행하면 이어서 진행한다. 키는 Bearer 헤더로만 보내고, 캐시 URL에는 남지 않는다.
+- 결측: Massive는 체결 없는 분의 봉을 내보내지 않는다. 사건 세션의 1분봉 거래량 합이 `1session` 거래량과 정확히 같을 때만 `NO_TRADE_CONSISTENT`로 분류하고, 아니면 `UNEXPLAINED`다. 봉은 생성하지 않는다. 기존 엔진은 95봉 전부(거래량 > 0)를 요구하므로 결측이 있는 사건은 백테스트에서 제외된다.
+- 백테스트 가정(보고서에 별도 표시): Basic에는 호가가 없어 스프레드는 tick 비용 가정이고 Bid-Ask bounce는 측정하지 못한다. 다음 1분 시가 진입, OHLC 충돌 시 stop 우선, 봉은 종가 시점에 알려진다고 본다(공급자 수신시각 없음). ONS 일정은 7일 전 공지로 가정한다. 수수료는 NH 실수수료가 아닌 가정이다.
+- 호출 수 추정: 6B 기준 사건당 contracts 1회 + 후보 2개 `1session` 2회 + 1분봉 1회 = 약 4회, 총 약 192회, 5회/분으로 약 40분. 캐시 덕분에 재실행 비용은 0이다.
+- **시간 제약:** Basic 이력은 "2 Years"다. 오늘(2026-11-18) 기준 2024-11-20 CPI, 2024-11-22 소매판매 사건이 며칠 안에 범위를 벗어난다. 가장 오래된 두 건은 빨리 실행할수록 확보 가능성이 높다.
+- 라이선스: Massive 개인·비상업 약관이다. 원시 응답은 `_private/`에만 두고 커밋하지 않는다. 결과 집계만 커밋한다.
+
+키를 이 PC 환경변수로만 설정한 뒤 실행한다.
+
+```powershell
+python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect probe
+```
+```powershell
+python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect collect
+```
+```powershell
+python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect attach
+```
+```powershell
+python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect backtest
+```
