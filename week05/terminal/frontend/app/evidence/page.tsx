@@ -3,6 +3,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useMemo, useState } from 'react';
 import { DataState, KV, Panel, Pill, Source } from '@/components/ui';
 import { useApi } from '@/lib/api';
+import { koCode, koText, koThesis } from '@/lib/ko';
 import { kstDateTime, shortId } from '@/lib/format';
 import { useTerminal } from '@/lib/store';
 
@@ -35,7 +36,7 @@ function Graph({ graph, selected, onSelect }: { graph: any; selected: string | n
   if (selected) for (const e of graph.edges) if (e.source === selected || e.target === selected) { near.add(e.source); near.add(e.target); }
 
   return (
-    <svg viewBox={`0 0 ${layout.W} ${layout.H}`} style={{ width: layout.W, height: layout.H }} className="max-w-none" role="img" aria-label="Evidence graph" data-testid="evidence-graph">
+    <svg viewBox={`0 0 ${layout.W} ${layout.H}`} style={{ width: layout.W, height: layout.H }} className="max-w-none" role="img" aria-label="근거 그래프" data-testid="evidence-graph">
       <defs>
         {Object.entries(EDGE_COLOR).map(([k, c]) => (
           <marker key={k} id={`arrow-${k}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={c} /></marker>
@@ -52,7 +53,7 @@ function Graph({ graph, selected, onSelect }: { graph: any; selected: string | n
         return (
           <path key={i} d={`M${a.x + 7},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x - 9},${b.y}`} fill="none" stroke={EDGE_COLOR[e.relation]} strokeWidth={1.1}
             strokeDasharray={e.basis === 'RECORDED' ? undefined : '4 3'} opacity={active ? 0.9 : 0.12} markerEnd={`url(#arrow-${e.relation})`}>
-            <title>{e.relation} ({e.basis})</title>
+            <title>{e.relation} ({e.basis === 'RECORDED' ? '기록됨' : '추론'})</title>
           </path>
         );
       })}
@@ -60,9 +61,9 @@ function Graph({ graph, selected, onSelect }: { graph: any; selected: string | n
         const p = layout.pos[n.id];
         const dim = selected && n.id !== selected && !near.has(n.id);
         return (
-          <g key={n.id} transform={`translate(${p.x},${p.y})`} opacity={dim ? 0.25 : 1} className="cursor-pointer" onClick={() => onSelect(n.id)} role="button" aria-label={`${n.type}: ${n.label}`}>
+          <g key={n.id} transform={`translate(${p.x},${p.y})`} opacity={dim ? 0.25 : 1} className="cursor-pointer" onClick={() => onSelect(n.id)} role="button" aria-label={`${n.type}: ${koText(n.label)}`}>
             <circle r={6} fill={n.id === selected ? NODE_COLOR[n.type] : 'var(--color-panel)'} stroke={NODE_COLOR[n.type]} strokeWidth={1.6} />
-            <text y={-11} textAnchor="middle" fill="var(--color-ink)" fontSize={10.5}>{n.label.length > 30 ? `${n.label.slice(0, 29)}…` : n.label}</text>
+            <text y={-11} textAnchor="middle" fill="var(--color-ink)" fontSize={10.5}>{(() => { const l = String(koText(n.label)); return l.length > 30 ? `${l.slice(0, 29)}…` : l; })()}</text>
             <text y={18} textAnchor="middle" fill="var(--color-mute)" fontSize={9} fontFamily="var(--font-mono)">{shortId(n.id.replace(/^DOC-|^DEC-/, ''), 22)}</text>
           </g>
         );
@@ -95,13 +96,13 @@ function Evidence() {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-1 overflow-y-auto p-1 xl:flex-row xl:overflow-hidden" data-testid="evidence">
-      <Panel title="Library" className="shrink-0 xl:w-[380px]" right={<span className="num text-[10.5px] text-mute">{shown.length} / {docs.length}</span>}>
+      <Panel title="문서 라이브러리" className="shrink-0 xl:w-[380px]" right={<span className="num text-[10.5px] text-mute">{shown.length} / {docs.length}</span>}>
         <div className="flex gap-1 border-b border-line p-1.5">
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search title, URL, id" aria-label="Search documents"
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="제목, URL, ID 검색" aria-label="문서 검색"
             className="h-6 min-w-0 flex-1 rounded-sm border border-line bg-bg2 px-1.5 text-[11.5px] text-ink placeholder:text-mute" />
-          <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Document kind" className="num h-6 rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink">
-            <option value="">all kinds</option>
-            {kinds.map((k) => <option key={k} value={k}>{k}</option>)}
+          <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="문서 종류" className="num h-6 rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink">
+            <option value="">전체 종류</option>
+            {kinds.map((k) => <option key={k} value={k}>{koCode(k)}</option>)}
           </select>
         </div>
         {!shown.length ? (
@@ -112,31 +113,31 @@ function Evidence() {
               <li key={d.document_id}>
                 <button onClick={() => setSelected(d.document_id)} className={`block w-full border-b border-line px-2.5 py-1.5 text-left hover:bg-line/30 ${selected === d.document_id ? 'bg-line/40' : ''}`}>
                   <div className="flex items-center justify-between gap-2"><span className="num truncate text-[10.5px] text-ai">{d.document_id}</span><Pill>{d.kind}</Pill></div>
-                  <div className="mt-0.5 truncate text-[12px]" title={d.title}>{d.title}</div>
-                  <div className="num mt-0.5 truncate text-[10.5px] text-mute">{d.source}{d.system_received_at ? ` · received ${kstDateTime(d.system_received_at)}` : ''}</div>
+                  <div className="mt-0.5 truncate text-[12px]" title={d.title}>{String(koText(d.title))}</div>
+                  <div className="num mt-0.5 truncate text-[10.5px] text-mute">{String(koText(d.source))}{d.system_received_at ? ` · 수신 ${kstDateTime(d.system_received_at)}` : ''}</div>
                 </button>
               </li>
             ))}
           </ul>
         )}
-        <Source>internal document library: {adapter?.internal_library ?? '—'} — {adapter?.reason}</Source>
+        <Source>사내 문서 라이브러리: {koCode(adapter?.internal_library)} — {String(koText(adapter?.reason ?? ''))}</Source>
       </Panel>
 
       <Panel
-        title="Evidence Graph — subgraph of one thesis or decision"
+        title="근거 그래프 — Thesis 또는 결정 하나의 관련 부분"
         className="min-h-[380px] min-w-0 flex-1"
         bodyClass="!overflow-auto"
         right={
           <>
-            <select aria-label="Focus thesis" value={decision ? '' : thesis ?? ''} onChange={(e) => e.target.value && router.replace(`/evidence?thesis=${e.target.value}`)}
+            <select aria-label="중심 Thesis" value={decision ? '' : thesis ?? ''} onChange={(e) => e.target.value && router.replace(`/evidence?thesis=${e.target.value}`)}
               className="num h-5 max-w-[200px] rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink">
-              <option value="">thesis…</option>
+              <option value="">Thesis 선택…</option>
               {(theses.data?.data ?? []).map((t) => <option key={t.thesis_id} value={t.thesis_id}>{t.thesis_id}</option>)}
             </select>
-            <select aria-label="Focus decision" value={decision ?? ''} onChange={(e) => e.target.value && router.replace(`/evidence?decision=${e.target.value}`)}
+            <select aria-label="중심 결정" value={decision ?? ''} onChange={(e) => e.target.value && router.replace(`/evidence?decision=${e.target.value}`)}
               className="num h-5 max-w-[170px] rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink">
-              <option value="">decision…</option>
-              {(decisions.data?.data ?? []).map((d) => <option key={d.decision_id} value={d.decision_id}>{shortId(d.decision_id)} {d.action ?? d.llm_status}</option>)}
+              <option value="">결정 선택…</option>
+              {(decisions.data?.data ?? []).map((d) => <option key={d.decision_id} value={d.decision_id}>{shortId(d.decision_id)} {koCode(d.action ?? d.llm_status)}</option>)}
             </select>
           </>
         }
@@ -144,51 +145,51 @@ function Evidence() {
         {graph?.nodes?.length ? (
           <Graph graph={graph} selected={selected} onSelect={setSelected} />
         ) : (
-          <DataState loading={focus.isLoading} error={focus.isError ? focus.error : null} empty={!focus.isLoading} emptyHint="No linked evidence for this focus." />
+          <DataState loading={focus.isLoading} error={focus.isError ? focus.error : null} empty={!focus.isLoading} emptyHint="이 대상에 연결된 근거가 없습니다." />
         )}
         <div className="flex flex-wrap gap-x-3 gap-y-0.5 border-t border-line px-2.5 py-1 text-[10px] text-mute">
           {Object.entries(EDGE_COLOR).map(([k, c]) => <span key={k}><span style={{ color: c }}>→</span> {k}</span>)}
-          <span>- - - inferred link (not recorded by the engine)</span>
-          <span className="ml-auto num">{graph?.nodes?.length ?? 0} nodes · {graph?.edges?.length ?? 0} edges</span>
+          <span>- - - 추론 연결 (엔진 미기록)</span>
+          <span className="ml-auto num">노드 {graph?.nodes?.length ?? 0}개 · 연결 {graph?.edges?.length ?? 0}개</span>
         </div>
       </Panel>
 
-      <Panel title="Selection" className="shrink-0 xl:w-[320px]">
+      <Panel title="선택 항목" className="shrink-0 xl:w-[320px]">
         {!selected ? (
-          <DataState empty emptyLabel="NOTHING_SELECTED" emptyHint="Select a node in the graph or a document in the library." />
+          <DataState empty emptyLabel="NOTHING_SELECTED" emptyHint="그래프의 노드나 라이브러리의 문서를 선택하세요." />
         ) : (
           <div className="p-2.5">
             {node && <Pill>{node.type}</Pill>}
-            <div className="mt-1.5 text-[13px] font-semibold leading-snug">{doc?.title ?? node?.label ?? selected}</div>
+            <div className="mt-1.5 text-[13px] font-semibold leading-snug">{String(koText(doc?.title ?? node?.label ?? selected))}</div>
             <dl className="mt-2">
               <KV k="ID">{shortId(selected, 26)}</KV>
               {doc && (
                 <>
-                  <KV k="Kind">{doc.kind}</KV>
-                  <KV k="Source" mono={false}>{doc.source}</KV>
-                  <KV k="Published">{doc.source_published_at ? kstDateTime(doc.source_published_at) : 'not recorded'}</KV>
-                  <KV k="Received by system">{doc.system_received_at ? kstDateTime(doc.system_received_at) : 'not recorded'}</KV>
-                  <KV k="Valid from">{doc.valid_from ? kstDateTime(doc.valid_from) : 'not recorded'}</KV>
-                  <KV k="Content hash">{doc.content_hash ? `${doc.content_hash.slice(0, 18)}…` : 'not recorded'}</KV>
+                  <KV k="종류">{doc.kind}</KV>
+                  <KV k="출처" mono={false}>{String(koText(doc.source))}</KV>
+                  <KV k="공개 시각">{doc.source_published_at ? kstDateTime(doc.source_published_at) : '기록 없음'}</KV>
+                  <KV k="시스템 수신">{doc.system_received_at ? kstDateTime(doc.system_received_at) : '기록 없음'}</KV>
+                  <KV k="유효 시작">{doc.valid_from ? kstDateTime(doc.valid_from) : '기록 없음'}</KV>
+                  <KV k="내용 해시">{doc.content_hash ? `${doc.content_hash.slice(0, 18)}…` : '기록 없음'}</KV>
                 </>
               )}
-              {node?.status && <KV k="Status">{node.status}</KV>}
-              {node?.state && <KV k="State">{node.state}</KV>}
+              {node?.status && <KV k="상태">{koCode(node.status)}</KV>}
+              {node?.state && <KV k="상태">{koCode(node.state)}</KV>}
             </dl>
             {doc?.url && <a href={doc.url} target="_blank" rel="noreferrer noopener" className="mt-2 block break-all text-[11.5px] text-ai hover:underline">{doc.url}</a>}
             {doc?.path && <div className="num mt-2 break-all text-[11px] text-mute">{doc.path}</div>}
             {doc && (
               <div className="mt-2 space-y-1 text-[11px] text-mute">
-                <div>events: <span className="num">{doc.related_event_ids.join(', ') || '—'}</span></div>
-                <div>theses: <span className="num">{doc.related_thesis_ids.join(', ') || '—'}</span></div>
-                <div>decisions: <span className="num">{doc.related_decision_ids.map((x: string) => shortId(x)).join(', ') || '—'}</span></div>
+                <div>이벤트: <span className="num">{doc.related_event_ids.join(', ') || '—'}</span></div>
+                <div>Thesis: <span className="num">{doc.related_thesis_ids.join(', ') || '—'}</span></div>
+                <div>결정: <span className="num">{doc.related_decision_ids.map((x: string) => shortId(x)).join(', ') || '—'}</span></div>
               </div>
             )}
             {node?.type === 'LLM Decision' && (
-              <button onClick={() => inspect({ inspectId: selected })} className="mt-3 rounded-sm border border-ai/60 bg-ai/10 px-2.5 py-1.5 text-[11.5px] font-medium text-ai hover:bg-ai/20">Inspect Decision</button>
+              <button onClick={() => inspect({ inspectId: selected })} className="mt-3 rounded-sm border border-ai/60 bg-ai/10 px-2.5 py-1.5 text-[11.5px] font-medium text-ai hover:bg-ai/20">결정 상세 보기</button>
             )}
             {node?.type === 'Thesis' && (
-              <button onClick={() => router.push(`/thesis?id=${selected}`)} className="mt-3 rounded-sm border border-line px-2.5 py-1.5 text-[11.5px] text-ink hover:bg-line/40">Open thesis</button>
+              <button onClick={() => router.push(`/thesis?id=${selected}`)} className="mt-3 rounded-sm border border-line px-2.5 py-1.5 text-[11.5px] text-ink hover:bg-line/40">Thesis 열기</button>
             )}
           </div>
         )}

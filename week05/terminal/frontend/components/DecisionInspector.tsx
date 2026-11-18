@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useApi } from '@/lib/api';
 import { kstDateTime, kstTime, ms, px, tone, type Tone } from '@/lib/format';
 import { useTerminal } from '@/lib/store';
+import { koCode, koText } from '@/lib/ko';
 import { ActionPill } from './Blotter';
 import { DataState, KV, Pill } from './ui';
 
@@ -21,14 +22,14 @@ function Step({ n, title, id, at, t = 'mute', children }: { n: number; title: st
         </h4>
         <span className="num text-[10.5px] text-mute">{at ? `${kstTime(at, true)} KST` : ''}</span>
       </div>
-      {id !== undefined && <div className="num break-all text-[10.5px] text-mute">{id ?? 'no id recorded'}</div>}
+      {id !== undefined && <div className="num break-all text-[10.5px] text-mute">{id ?? 'ID 기록 없음'}</div>}
       <div className="mt-1 pb-3">{children}</div>
     </li>
   );
 }
 
 function Chips({ items, t = 'mute' }: { items?: string[] | null; t?: Tone }) {
-  if (!items?.length) return <span className="text-[11.5px] text-mute">none recorded</span>;
+  if (!items?.length) return <span className="text-[11.5px] text-mute">기록 없음</span>;
   return (
     <div className="flex flex-wrap gap-1">
       {items.map((i) => (
@@ -47,24 +48,24 @@ export function TraceView({ trace }: { trace: any }) {
   const mkt = trace.market_snapshot;
   return (
     <ol className="list-none" data-testid="trace">
-      <Step n={1} title="Event" id={trace.event_id} t="event">
+      <Step n={1} title="이벤트" id={trace.event_id} t="event">
         {ev ? (
           <dl>
-            <KV k="Release time">{kstDateTime(ev.release_time)} KST</KV>
-            <KV k="Actual (as given to model)" t={ev.actual == null ? 'warn' : undefined}>{ev.actual ?? 'null — not yet available'}</KV>
-            <KV k="Consensus / Previous">{ev.consensus ?? '—'} / {ev.previous ?? '—'}</KV>
-            <KV k="Core actual / cons / prev">{ev.core_actual ?? 'null'} / {ev.core_consensus ?? '—'} / {ev.core_previous ?? '—'}</KV>
-            <KV k="Surprise (pp)">{ev.surprise_pp ?? 'null'}</KV>
-            <KV k="Bank Rate %">{ev.bank_rate_percent ?? 'null'}</KV>
+            <KV k="발표 시각">{kstDateTime(ev.release_time)} KST</KV>
+            <KV k="실제치 (모델에 전달된 값)" t={ev.actual == null ? 'warn' : undefined}>{ev.actual ?? '없음 — 아직 발표 전'}</KV>
+            <KV k="예상치 / 이전치">{ev.consensus ?? '—'} / {ev.previous ?? '—'}</KV>
+            <KV k="근원 실제 / 예상 / 이전">{ev.core_actual ?? '없음'} / {ev.core_consensus ?? '—'} / {ev.core_previous ?? '—'}</KV>
+            <KV k="서프라이즈 (%p)">{ev.surprise_pp ?? '없음'}</KV>
+            <KV k="영란은행 기준금리 %">{ev.bank_rate_percent ?? '없음'}</KV>
           </dl>
         ) : (
-          <span className="text-[11.5px] text-mute">No event snapshot in the model input.</span>
+          <span className="text-[11.5px] text-mute">모델 입력에 이벤트 정보가 없습니다.</span>
         )}
       </Step>
-      <Step n={2} title="Market snapshot" id={trace.market_snapshot_id} at={mkt?.as_of}>
+      <Step n={2} title="시장 스냅숏" id={trace.market_snapshot_id} at={mkt?.as_of}>
         {mkt?.instruments && Object.keys(mkt.instruments).length ? (
           <table className="grid-table">
-            <thead><tr><th>Symbol</th><th className="r">Bid</th><th className="r">Ask</th><th className="r">Spread tk</th><th>Fresh</th><th>Features</th></tr></thead>
+            <thead><tr><th>종목</th><th className="r">매수호가</th><th className="r">매도호가</th><th className="r">스프레드(틱)</th><th>최신 여부</th><th>반응 지표</th></tr></thead>
             <tbody>
               {Object.entries<any>(mkt.instruments).map(([sym, m]) => (
                 <tr key={sym}>
@@ -73,22 +74,22 @@ export function TraceView({ trace }: { trace: any }) {
                   <td className="num r">{px(m.quote?.ask, sym)}</td>
                   <td className="num r">{m.spread_ticks ?? '—'}</td>
                   <td><Pill t={m.quote_fresh ? 'pos' : 'warn'}>{m.quote_fresh ? 'FRESH' : m.quote ? 'STALE' : 'NO_QUOTE'}</Pill></td>
-                  <td className="num text-mute">{m.features ? `z=${Number(m.features.z).toFixed(2)}` : 'null'}</td>
+                  <td className="num text-mute">{m.features ? `z=${Number(m.features.z).toFixed(2)}` : '없음'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <span className="text-[11.5px] text-mute">No market block in the model input.</span>
+          <span className="text-[11.5px] text-mute">모델 입력에 시장 정보가 없습니다.</span>
         )}
         {mkt?.limitations && Object.keys(mkt.limitations).length > 0 && (
-          <div className="num mt-1 text-[11px] text-warn">limitations: {JSON.stringify(mkt.limitations)}</div>
+          <div className="num mt-1 text-[11px] text-warn">제한 사항: {JSON.stringify(mkt.limitations)}</div>
         )}
       </Step>
-      <Step n={3} title="Quant signals" id={trace.signal_ids?.length ? trace.signal_ids.join(', ') : null} t={trace.signals?.length ? 'pos' : 'mute'}>
+      <Step n={3} title="Quant 신호" id={trace.signal_ids?.length ? trace.signal_ids.join(', ') : null} t={trace.signals?.length ? 'pos' : 'mute'}>
         {trace.signals?.length ? (
           <table className="grid-table">
-            <thead><tr><th>Strategy</th><th>Side</th><th className="r">Stop tk</th><th className="r">Target tk</th><th className="r">Hold min</th></tr></thead>
+            <thead><tr><th>전략</th><th>방향</th><th className="r">손절(틱)</th><th className="r">목표(틱)</th><th className="r">보유(분)</th></tr></thead>
             <tbody>
               {trace.signals.map((s: any) => (
                 <tr key={s.signal_id}>
@@ -100,10 +101,10 @@ export function TraceView({ trace }: { trace: any }) {
             </tbody>
           </table>
         ) : (
-          <div><Pill>NO_SIGNAL</Pill><span className="ml-2 text-[11.5px] text-mute">The engine packet contained no quant candidate.</span></div>
+          <div><Pill>NO_SIGNAL</Pill><span className="ml-2 text-[11.5px] text-mute">엔진 입력 패킷에 Quant 후보가 없었습니다.</span></div>
         )}
       </Step>
-      <Step n={4} title="Thesis version">
+      <Step n={4} title="Thesis 버전">
         {trace.thesis_links?.length ? (
           <ul className="space-y-0.5">
             {trace.thesis_links.map((l: any) => (
@@ -114,68 +115,68 @@ export function TraceView({ trace }: { trace: any }) {
             ))}
           </ul>
         ) : (
-          <span className="text-[11.5px] text-mute">No thesis linked.</span>
+          <span className="text-[11.5px] text-mute">연결된 Thesis가 없습니다.</span>
         )}
-        <div className="mt-1 text-[10.5px] text-mute">The engine does not record a thesis id; links are inferred from the event id.</div>
+        <div className="mt-1 text-[10.5px] text-mute">엔진은 thesis ID를 기록하지 않습니다. 연결은 이벤트 ID로 추론한 것입니다.</div>
       </Step>
-      <Step n={5} title="LLM output" id={`${llm.llm_request_id ?? 'no request id'} → ${llm.llm_response_id ?? 'no response'}`} at={llm.received_at} t="ai">
+      <Step n={5} title="LLM 출력" id={`${llm.llm_request_id ?? '요청 ID 없음'} → ${llm.llm_response_id ?? '응답 없음'}`} at={llm.received_at} t="ai">
         <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
           <ActionPill action={llm.action} status={llm.status} />
           <Pill>{llm.status}</Pill>
-          {trace.engine_decision && <Pill t="ai">engine: {trace.engine_decision.action}</Pill>}
+          {trace.engine_decision && <Pill t="ai">{`엔진: ${koCode(trace.engine_decision.action)}`}</Pill>}
         </div>
         <dl>
-          <KV k="Model (requested)">{llm.model_name ?? '—'} · {llm.provider ?? '—'}</KV>
-          <KV k="Model version" t="mute">{llm.model_version ?? `not confirmed (${llm.model_identity_basis ?? 'n/a'})`}</KV>
-          <KV k="Prompt version" t="mute">{llm.prompt_version ?? 'not recorded by engine'}</KV>
-          <KV k="Confidence">{llm.confidence ?? '—'}</KV>
-          <KV k="Reason code">{llm.reason_code ?? llm.error_type ?? '—'}</KV>
-          <KV k="Economic channel">{llm.economic_channel ?? '—'}</KV>
-          <KV k="Decision latency">{ms(llm.latency_ms)}</KV>
-          <KV k="Tokens in / out">{llm.usage ? `${llm.usage.input_tokens} / ${llm.usage.output_tokens}` : '—'}</KV>
-          <KV k="Input sha256">{llm.input_sha256 ? `${llm.input_sha256.slice(0, 20)}…` : '—'}</KV>
+          <KV k="모델 (요청값)">{llm.model_name ?? '—'} · {llm.provider ?? '—'}</KV>
+          <KV k="모델 버전" t="mute">{llm.model_version ?? `확인 안 됨 (${llm.model_identity_basis ?? '—'})`}</KV>
+          <KV k="프롬프트 버전" t="mute">{llm.prompt_version ?? '엔진 미기록'}</KV>
+          <KV k="확신도">{llm.confidence ?? '—'}</KV>
+          <KV k="사유 코드">{llm.reason_code ?? llm.error_type ?? '—'}</KV>
+          <KV k="경제적 경로">{llm.economic_channel ?? '—'}</KV>
+          <KV k="결정 소요 시간">{ms(llm.latency_ms)}</KV>
+          <KV k="토큰 입력 / 출력">{llm.usage ? `${llm.usage.input_tokens} / ${llm.usage.output_tokens}` : '—'}</KV>
+          <KV k="입력 sha256">{llm.input_sha256 ? `${llm.input_sha256.slice(0, 20)}…` : '—'}</KV>
         </dl>
-        <div className="mt-1.5 text-[11px] text-mute">Supporting evidence</div>
+        <div className="mt-1.5 text-[11px] text-mute">근거</div>
         <Chips items={llm.supporting_evidence} t="pos" />
-        <div className="mt-1.5 text-[11px] text-mute">Counter evidence</div>
+        <div className="mt-1.5 text-[11px] text-mute">반대 근거</div>
         <Chips items={llm.counter_evidence} t="warn" />
       </Step>
-      <Step n={6} title="Risk decision" id={trace.risk_check_id} at={risk.recorded_at} t={tone(risk.result)}>
+      <Step n={6} title="위험 판정" id={trace.risk_check_id} at={risk.recorded_at} t={tone(risk.result)}>
         <div className="flex flex-wrap items-center gap-1.5">
           <Pill>{risk.result}</Pill>
-          <span className="num text-[11.5px]">{risk.engine_outcome ?? 'no engine outcome recorded'}</span>
+          <span className="num text-[11.5px]">{risk.engine_outcome ?? '엔진 결과 기록 없음'}</span>
         </div>
-        <div className="mt-1 text-[11.5px] text-mute">{risk.explanation}</div>
+        <div className="mt-1 text-[11.5px] text-mute">{String(koText(risk.explanation))}</div>
       </Step>
-      <Step n={7} title="Order" id={trace.order_ids?.length ? trace.order_ids.join(', ') : null} t={trace.orders?.length ? tone(trace.order_state) : 'mute'}>
+      <Step n={7} title="주문" id={trace.order_ids?.length ? trace.order_ids.join(', ') : null} t={trace.orders?.length ? tone(trace.order_state) : 'mute'}>
         {trace.orders?.length ? (
           trace.orders.map((o: any) => (
             <dl key={o.order_id}>
-              <KV k="Side / Qty">{o.side === 'LONG' ? 'BUY' : 'SELL'} {o.quantity} {o.symbol}</KV>
-              <KV k="Limit">{px(o.limit, o.symbol)}</KV>
-              <KV k="Submitted">{kstTime(o.submitted_at, true)} KST</KV>
-              <KV k="Status"><Pill>{o.status}</Pill></KV>
-              <KV k="Venue" t="warn">{o.scope} (not NH)</KV>
+              <KV k="방향 / 수량">{o.side === 'LONG' ? '매수' : '매도'} {o.quantity} {o.symbol}</KV>
+              <KV k="지정가">{px(o.limit, o.symbol)}</KV>
+              <KV k="제출">{kstTime(o.submitted_at, true)} KST</KV>
+              <KV k="상태"><Pill>{o.status}</Pill></KV>
+              <KV k="처리처" t="warn">{koCode(o.scope)} (NH 아님)</KV>
             </dl>
           ))
         ) : (
-          <div><Pill>ORDER_{trace.order_state}</Pill><span className="ml-2 text-[11.5px] text-mute">NH orders sent: {trace.nh_orders ?? 0}</span></div>
+          <div><Pill>{trace.order_state}</Pill><span className="ml-2 text-[11.5px] text-mute">NH로 보낸 주문: {trace.nh_orders ?? 0}건</span></div>
         )}
       </Step>
-      <Step n={8} title="Fill" id={trace.fill_ids?.length ? trace.fill_ids.join(', ') : null} t={trace.fills?.length ? 'pos' : 'mute'}>
+      <Step n={8} title="체결" id={trace.fill_ids?.length ? trace.fill_ids.join(', ') : null} t={trace.fills?.length ? 'pos' : 'mute'}>
         {trace.fills?.length ? (
           trace.fills.map((f: any) => (
-            <div key={f.fill_id} className="num">{f.side === 'LONG' ? 'BUY' : 'SELL'} {f.quantity} @ {px(f.price)} <Pill t="warn">{f.scope}</Pill></div>
+            <div key={f.fill_id} className="num">{f.side === 'LONG' ? '매수' : '매도'} {f.quantity} @ {px(f.price)} <Pill t="warn">{f.scope}</Pill></div>
           ))
         ) : (
           <Pill>NO_FILL</Pill>
         )}
       </Step>
-      <Step n={9} title="P&L / final status" id={trace.position_id}>
+      <Step n={9} title="손익 / 최종 상태" id={trace.position_id}>
         <dl>
-          <KV k="Final status">{trace.final_status}</KV>
-          <KV k="Position after">{trace.position_after ?? '—'}</KV>
-          <KV k="Realized P&L" t="mute">{trace.pnl ?? 'none — no fill'}</KV>
+          <KV k="최종 상태">{koCode(trace.final_status)}</KV>
+          <KV k="결정 후 포지션">{trace.position_after ?? '—'}</KV>
+          <KV k="실현 손익" t="mute">{trace.pnl ?? '없음 — 체결 없음'}</KV>
         </dl>
       </Step>
     </ol>
@@ -195,23 +196,23 @@ export function DecisionInspector() {
   return (
     <aside
       role="dialog"
-      aria-label="Decision Inspector"
+      aria-label="결정 상세"
       data-testid="inspector"
       className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[520px] flex-col border-l border-line bg-bg2 shadow-[-12px_0_24px_rgba(0,0,0,0.35)]"
     >
       <header className="flex h-11 shrink-0 items-center justify-between border-b border-line px-3">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ai">Decision Inspector</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ai">결정 상세</div>
           <div className="num text-[10.5px] text-mute">{id}</div>
         </div>
         <div className="flex items-center gap-2">
           <Link href={`/replay?decision=${id}`} onClick={() => set({ inspectId: null })} className="rounded-sm border border-line px-2 py-1 text-[11px] text-mute hover:text-ink">
-            Open in Replay
+            재현 화면에서 보기
           </Link>
           <Link href={`/evidence?decision=${id}`} onClick={() => set({ inspectId: null })} className="rounded-sm border border-line px-2 py-1 text-[11px] text-mute hover:text-ink">
-            Evidence graph
+            근거 그래프
           </Link>
-          <button onClick={() => set({ inspectId: null })} aria-label="Close inspector" className="p-1 text-mute hover:text-ink">
+          <button onClick={() => set({ inspectId: null })} aria-label="결정 상세 닫기" className="p-1 text-mute hover:text-ink">
             <X size={15} />
           </button>
         </div>

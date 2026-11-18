@@ -10,17 +10,18 @@ import { kstTime, ms, tone, toneText, utcTime } from '@/lib/format';
 import { layoutStorage, useIsDesktop, useNow } from '@/lib/hooks';
 import { useTerminal } from '@/lib/store';
 import { useTerminalStream } from '@/lib/stream';
+import { koCode, koText } from '@/lib/ko';
 import { Blotter } from './Blotter';
 import { DecisionInspector } from './DecisionInspector';
 import { Dot, Pill } from './ui';
 
 const NAV = [
-  { href: '/', label: 'Trading Cockpit', short: 'Cockpit', icon: LayoutDashboard },
-  { href: '/thesis', label: 'Thesis Board', short: 'Thesis', icon: BookOpenText },
-  { href: '/replay', label: 'Decision Replay', short: 'Replay', icon: History },
-  { href: '/research', label: 'Strategy Research', short: 'Research', icon: FlaskConical },
-  { href: '/evidence', label: 'Evidence Library', short: 'Evidence', icon: Network },
-  { href: '/health', label: 'System Health', short: 'Health', icon: HeartPulse },
+  { href: '/', label: '트레이딩 콕핏', short: '콕핏', icon: LayoutDashboard },
+  { href: '/thesis', label: 'Thesis 보드', short: 'Thesis', icon: BookOpenText },
+  { href: '/replay', label: '결정 재현', short: '재현', icon: History },
+  { href: '/research', label: '전략 연구', short: '연구', icon: FlaskConical },
+  { href: '/evidence', label: '근거 라이브러리', short: '근거', icon: Network },
+  { href: '/health', label: '시스템 상태', short: '상태', icon: HeartPulse },
 ];
 
 function Stat({ label, children, title }: { label: string; children: ReactNode; title?: string }) {
@@ -57,17 +58,17 @@ function TopBar({ compact = false }: { compact?: boolean }) {
           <span className="text-[12px] font-semibold tracking-[0.12em]">THESIS TERMINAL</span>
           <Pill t="warn">DEMO</Pill>
           <div className="flex-1" />
-          <select aria-label="Selected instrument" value={s.instrument} onChange={(e) => s.set({ instrument: e.target.value })} className="num bg-transparent text-[11.5px] text-ink outline-none">
+          <select aria-label="선택 상품" value={s.instrument} onChange={(e) => s.set({ instrument: e.target.value })} className="num bg-transparent text-[11.5px] text-ink outline-none">
             <option value="6BZ26">6BZ26</option>
             <option value="M6BZ26">M6BZ26</option>
           </select>
           <span className="num text-[11px] text-mute">{now ? kstTime(now.toISOString()) : ''}</span>
         </div>
         <div className="grid grid-cols-4 border-t border-line">
-          <div className={cell}><span className={lab}>NH feed</span><span className={`num truncate text-[11px] ${toneText[tone(feedStatus)]}`} data-testid="feed-status">{feedStatus}</span></div>
-          <div className={cell}><span className={lab}>LLM</span><span className={`num truncate text-[11px] ${llm?.status === 'CONNECTED' ? 'text-ai' : toneText[tone(llm?.status)]}`} data-testid="llm-status">{llm?.status ?? '—'}</span></div>
-          <div className={cell}><span className={lab}>Risk</span><span className={`num truncate text-[11px] ${toneText[tone(risk?.status)]}`}>{risk?.status ?? '—'}</span></div>
-          <div className={cell} title={`stream seq ${s.lastSeq} · reconnects ${s.reconnects}`}><span className={lab}>Sync</span><span className={`num truncate text-[11px] ${s.conn === 'LIVE' ? '' : toneText[tone(s.conn)]}`}><span data-testid="stream-conn">{s.conn}</span>{syncAge === null ? '' : ` ${syncAge}s`}</span></div>
+          <div className={cell}><span className={lab}>NH 시세</span><span className={`num truncate text-[11px] ${toneText[tone(feedStatus)]}`} data-testid="feed-status" data-state={feedStatus}>{koCode(feedStatus)}</span></div>
+          <div className={cell}><span className={lab}>LLM</span><span className={`num truncate text-[11px] ${llm?.status === 'CONNECTED' ? 'text-ai' : toneText[tone(llm?.status)]}`} data-testid="llm-status" data-state={llm?.status}>{koCode(llm?.status)}</span></div>
+          <div className={cell}><span className={lab}>위험관리</span><span className={`num truncate text-[11px] ${toneText[tone(risk?.status)]}`}>{koCode(risk?.status)}</span></div>
+          <div className={cell} title={`스트림 순번 ${s.lastSeq} · 재연결 ${s.reconnects}회`}><span className={lab}>동기화</span><span className={`num truncate text-[11px] ${s.conn === 'LIVE' ? '' : toneText[tone(s.conn)]}`}><span data-testid="stream-conn" data-state={s.conn}>{koCode(s.conn)}</span>{syncAge === null ? '' : ` ${syncAge}초`}</span></div>
         </div>
       </header>
     );
@@ -79,13 +80,13 @@ function TopBar({ compact = false }: { compact?: boolean }) {
         <Activity size={15} className="text-ai" aria-hidden />
         <div className="leading-tight">
           <div className="text-[12.5px] font-semibold tracking-[0.14em]">THESIS TERMINAL</div>
-          <div className="hidden text-[9.5px] tracking-wide text-mute xl:block">Agentic Trading Decision &amp; Execution Workstation</div>
+          <div className="hidden text-[9.5px] tracking-wide text-mute xl:block">AI 매매 의사결정·실행 워크스테이션</div>
         </div>
       </div>
-      <Stat label="Strategy">{d?.active_strategy ?? '—'}</Stat>
-      <Stat label="Instrument">
+      <Stat label="전략">{d?.active_strategy ?? '—'}</Stat>
+      <Stat label="상품">
         <select
-          aria-label="Selected instrument"
+          aria-label="선택 상품"
           value={s.instrument}
           onChange={(e) => s.set({ instrument: e.target.value })}
           className="num cursor-pointer bg-transparent text-[11.5px] text-ink outline-none"
@@ -94,29 +95,29 @@ function TopBar({ compact = false }: { compact?: boolean }) {
           <option value="M6BZ26">M6BZ26</option>
         </select>
       </Stat>
-      <Stat label="Account" title={d?.account?.note}>
+      <Stat label="계좌" title="터미널은 NH에 로그인하지 않습니다. 엔진은 NH를 시세 수신에만 쓰고 주문은 가상 브로커로 처리합니다.">
         <Pill t="warn">DEMO</Pill>
-        <span className="text-mute">read-only</span>
+        <span className="text-mute">읽기 전용</span>
       </Stat>
-      <Stat label="NH Feed" title={`session ${feed?.session ?? '—'} · last message ${kstTime(feed?.last_market_message_at)} KST`}>
+      <Stat label="NH 시세" title={`거래 세션 ${koCode(feed?.session)} · 마지막 수신 ${kstTime(feed?.last_market_message_at)} KST`}>
         <Dot t={tone(feedStatus)} />
-        <span className={toneText[tone(feedStatus)]} data-testid="feed-status">{feedStatus}</span>
-        {feed?.age_s != null && !backendDown && <span className="text-mute">{feed.age_s.toFixed(0)}s</span>}
+        <span className={toneText[tone(feedStatus)]} data-testid="feed-status" data-state={feedStatus}>{koCode(feedStatus)}</span>
+        {feed?.age_s != null && !backendDown && <span className="text-mute">{feed.age_s.toFixed(0)}초</span>}
       </Stat>
-      <Stat label="Data age p50" title={lat?.definition ?? 'No latency sample for this instrument yet'}>
-        {lat ? ms(lat.p50_ms) : 'not measured'}
+      <Stat label="데이터 지연 중앙값" title={lat?.definition ? String(koText(lat.definition)) : '이 상품의 지연 표본이 아직 없습니다'}>
+        {lat ? ms(lat.p50_ms) : '측정 안 함'}
       </Stat>
-      <Stat label="LLM" title={llm?.reason ?? llm?.basis}>
+      <Stat label="LLM" title={String(koText(llm?.reason ?? llm?.basis ?? ''))}>
         <Dot t={llm?.status === 'CONNECTED' ? 'ai' : tone(llm?.status)} />
-        <span className={llm?.status === 'CONNECTED' ? 'text-ai' : toneText[tone(llm?.status)]} data-testid="llm-status">
-          {llm?.status ?? '—'}
+        <span className={llm?.status === 'CONNECTED' ? 'text-ai' : toneText[tone(llm?.status)]} data-testid="llm-status" data-state={llm?.status}>
+          {koCode(llm?.status)}
         </span>
       </Stat>
-      <Stat label="Risk" title="Engine journal: reconciled / blocked">
-        <span className={toneText[tone(risk?.status)]}>{risk?.status ?? '—'}</span>
+      <Stat label="위험관리" title="엔진 저널 기준: 대사 완료 여부 / 진입 차단 여부">
+        <span className={toneText[tone(risk?.status)]}>{koCode(risk?.status)}</span>
       </Stat>
-      <Stat label="NH Account" title={d?.account?.note}>
-        <span className="text-mute">{d?.account?.nh_account_snapshot ?? '—'}</span>
+      <Stat label="NH 계좌" title="터미널은 NH 계좌를 조회하지 않습니다">
+        <span className="text-mute">{koCode(d?.account?.nh_account_snapshot)}</span>
       </Stat>
       <div className="flex-1" />
       <Stat label="KST / UTC">
@@ -128,10 +129,10 @@ function TopBar({ compact = false }: { compact?: boolean }) {
           '—'
         )}
       </Stat>
-      <Stat label="Last sync" title={`stream seq ${s.lastSeq} · reconnects ${s.reconnects} · UI update ${ms(s.uiLatencyMs)}`}>
+      <Stat label="마지막 동기화" title={`스트림 순번 ${s.lastSeq} · 재연결 ${s.reconnects}회 · 화면 반영 ${ms(s.uiLatencyMs)}`}>
         <Dot t={s.conn === 'LIVE' ? 'pos' : s.conn === 'BACKEND_DOWN' ? 'neg' : 'warn'} />
-        <span className={s.conn === 'LIVE' ? '' : toneText[tone(s.conn)]} data-testid="stream-conn">{s.conn}</span>
-        <span className="text-mute">{syncAge === null ? '' : `${syncAge}s`}</span>
+        <span className={s.conn === 'LIVE' ? '' : toneText[tone(s.conn)]} data-testid="stream-conn" data-state={s.conn}>{koCode(s.conn)}</span>
+        <span className="text-mute">{syncAge === null ? '' : `${syncAge}초`}</span>
       </Stat>
     </header>
   );
@@ -142,7 +143,7 @@ function SampleBanner() {
   if (!status.data?.data?.sample_data) return null;
   return (
     <div data-testid="sample-banner" className="num shrink-0 border-b border-warn/50 bg-warn/15 px-3 py-1 text-center text-[11.5px] font-semibold tracking-[0.2em] text-warn">
-      SAMPLE DATA — test fixture, not NH market data and not real decisions
+      SAMPLE DATA — 테스트용 가상 데이터입니다. NH 시세나 실제 결정이 아닙니다
     </div>
   );
 }
@@ -152,15 +153,15 @@ function BackendBanner() {
   if (conn === 'OFFLINE')
     return (
       <div role="alert" className="shrink-0 border-b border-warn/50 bg-warn/10 px-3 py-1 text-[11.5px] text-warn">
-        <span className="num font-semibold">OFFLINE</span> — this browser has no network. Values on screen are the last received. The
-        stream resumes from the last event when the connection returns.
+        <span className="num font-semibold">오프라인</span> — 이 브라우저가 네트워크에 연결되어 있지 않습니다. 화면 값은 마지막으로 받은 값입니다.
+        연결이 돌아오면 마지막 이벤트부터 이어 받습니다.
       </div>
     );
   if (conn !== 'BACKEND_DOWN') return null;
   return (
     <div role="alert" className="shrink-0 border-b border-neg/50 bg-neg/10 px-3 py-1 text-[11.5px] text-neg">
-      <span className="num font-semibold">BACKEND_DOWN</span> — the terminal backend is unreachable; values on screen are the last
-      received and may be out of date. Retrying every 2 s. The trading engine is a separate process and is not affected.
+      <span className="num font-semibold">백엔드 연결 끊김</span> — 터미널 백엔드에 연결할 수 없습니다. 화면 값은 마지막으로 받은 값이라 오래됐을 수 있습니다.
+      2초마다 다시 연결합니다. 거래 엔진은 별도 프로세스라 영향을 받지 않습니다.
     </div>
   );
 }
@@ -170,7 +171,7 @@ function Dock({ open, onToggle }: { open: boolean; onToggle: () => void }) {
     <div className="flex h-full min-h-0 flex-col border-t border-line bg-panel" data-testid="dock">
       <Blotter
         right={
-          <button onClick={onToggle} aria-label={open ? 'Collapse dock' : 'Expand dock'} className="px-1.5 text-mute hover:text-ink">
+          <button onClick={onToggle} aria-label={open ? '하단 패널 접기' : '하단 패널 펼치기'} className="px-1.5 text-mute hover:text-ink">
             {open ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
           </button>
         }
@@ -196,7 +197,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <SampleBanner />
         <BackendBanner />
         <main className="min-h-0 flex-1 overflow-y-auto" data-testid="main">{children}</main>
-        <nav className="flex h-12 shrink-0 border-t border-line bg-bg2" aria-label="Primary">
+        <nav className="flex h-12 shrink-0 border-t border-line bg-bg2" aria-label="주 메뉴">
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -220,7 +221,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <SampleBanner />
       <BackendBanner />
       <div className="flex min-h-0 flex-1">
-        <nav className="flex w-[52px] shrink-0 flex-col items-stretch gap-0.5 border-r border-line bg-bg2 py-1.5 2xl:w-[168px]" aria-label="Primary">
+        <nav className="flex w-[52px] shrink-0 flex-col items-stretch gap-0.5 border-r border-line bg-bg2 py-1.5 2xl:w-[168px]" aria-label="주 메뉴">
           {NAV.map((n) => (
             <Link
               key={n.href}

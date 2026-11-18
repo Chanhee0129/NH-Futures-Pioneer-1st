@@ -8,6 +8,7 @@ import { TraceView } from '@/components/DecisionInspector';
 import { MarketChart } from '@/components/MarketChart';
 import { DataState, KV, Panel, Pill, Seg, Source } from '@/components/ui';
 import { useApi } from '@/lib/api';
+import { koCode, koText, koThesis } from '@/lib/ko';
 import { kstDateTime, kstTime, shortId, tone } from '@/lib/format';
 import { buildEventLines, buildMarkers } from '@/lib/markers';
 
@@ -50,8 +51,8 @@ function Timeline({ items, at, onPick }: { items: any[]; at: string | null; onPi
       {items.map((i, k) => (
         <button
           key={k}
-          title={`${kstTime(i.t)} KST · ${i.type} · ${i.label}`}
-          aria-label={`${i.type} at ${kstTime(i.t)}`}
+          title={`${kstTime(i.t)} KST · ${koCode(i.type)} · ${koText(i.label)}`}
+          aria-label={`${kstTime(i.t)} ${koCode(i.type)}`}
           onClick={(e) => {
             e.stopPropagation();
             onPick(i.t);
@@ -116,73 +117,73 @@ function Replay() {
   return (
     <div className="flex h-full min-h-0 flex-col gap-1 overflow-y-auto p-1 xl:overflow-hidden" data-testid="replay">
       <Panel
-        title="Replay Timeline"
+        title="재현 타임라인"
         className="shrink-0"
         bodyClass="!overflow-visible"
         right={
           <>
-            <button onClick={() => step(-1)} aria-label="Previous decision" className="rounded-sm border border-line p-0.5 text-mute hover:text-ink" data-testid="prev-decision"><ChevronLeft size={13} /></button>
-            <button onClick={() => step(1)} aria-label="Next decision" className="rounded-sm border border-line p-0.5 text-mute hover:text-ink" data-testid="next-decision"><ChevronRight size={13} /></button>
+            <button onClick={() => step(-1)} aria-label="이전 결정" className="rounded-sm border border-line p-0.5 text-mute hover:text-ink" data-testid="prev-decision"><ChevronLeft size={13} /></button>
+            <button onClick={() => step(1)} aria-label="다음 결정" className="rounded-sm border border-line p-0.5 text-mute hover:text-ink" data-testid="next-decision"><ChevronRight size={13} /></button>
             <input
               type="datetime-local"
               step={1}
-              aria-label="Replay time (KST)"
+              aria-label="재현 시각 (KST)"
               value={at ? toLocalInput(at) : ''}
               onChange={(e) => e.target.value && go(fromLocalInput(e.target.value))}
               className="num h-5 rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink [color-scheme:dark]"
             />
             <select
-              aria-label="Past release (post-hoc data)"
+              aria-label="과거 발표 (사후 데이터)"
               value={eventId ?? ''}
               onChange={(e) => router.replace(e.target.value ? `/replay?event=${e.target.value}` : '/replay')}
               className="num h-5 max-w-[190px] rounded-sm border border-line bg-bg2 px-1 text-[11px] text-ink"
             >
-              <option value="">Live session 2026-11-18</option>
-              {histIds.map((id) => <option key={id} value={id}>{id.replace('consumerpriceinflationuk', 'CPI ').replace('retailsalesgreatbritain', 'Retail ')}</option>)}
+              <option value="">2026-11-18 실시간 세션</option>
+              {histIds.map((id) => <option key={id} value={id}>{id.replace('consumerpriceinflationuk', 'CPI ').replace('retailsalesgreatbritain', '소매판매 ')}</option>)}
             </select>
           </>
         }
       >
         {timeline.length ? <Timeline items={timeline} at={at} onPick={go} /> : <DataState loading={index.isLoading} error={index.isError ? index.error : null} empty={!index.isLoading} />}
         <div className="flex flex-wrap gap-x-3 px-3 pb-1.5 text-[10px] text-mute">
-          <span><span className="text-ai">▮</span> LLM decision</span><span><span className="text-event">▮</span> event / consensus</span>
-          <span><span className="text-pos">▮</span> order</span><span><span className="text-neg">▮</span> stream disconnected</span><span>▮ other</span>
-          <span className="ml-auto">Click anywhere on the line to rebuild the state known at that instant.</span>
+          <span><span className="text-ai">▮</span> LLM 결정</span><span><span className="text-event">▮</span> 이벤트 · 예상치</span>
+          <span><span className="text-pos">▮</span> 주문</span><span><span className="text-neg">▮</span> 스트림 끊김</span><span>▮ 기타</span>
+          <span className="ml-auto">선 위 아무 곳이나 누르면 그 순간에 알 수 있던 상태를 다시 구성합니다.</span>
         </div>
       </Panel>
 
       {q.isLoading || (q.isError && !d) || !d ? (
-        <DataState loading={q.isLoading} error={q.isError ? q.error : null} empty={!q.isLoading && !d} emptyHint="Pick a time, a decision or a past release." />
+        <DataState loading={q.isLoading} error={q.isError ? q.error : null} empty={!q.isLoading && !d} emptyHint="시각, 결정, 과거 발표 중 하나를 고르세요." />
       ) : (
         <div className="grid min-h-0 flex-1 gap-1 xl:grid-cols-[minmax(250px,22%)_1fr_minmax(330px,28%)]">
           <div className="flex min-h-0 flex-col gap-1">
-            <Panel title={eventId ? 'Selected event' : 'Known at t'} right={<Pill t={d.integrity.future_data_in_model_input ? 'neg' : 'pos'}>{d.integrity.future_data_in_model_input ? 'FUTURE_DATA_LEAK' : 'NO_FUTURE_DATA'}</Pill>} className="xl:flex-1" testId="known-at-t">
+            <Panel title={eventId ? '선택한 이벤트' : 't 시점에 알던 정보'} right={<Pill t={d.integrity.future_data_in_model_input ? 'neg' : 'pos'}>{d.integrity.future_data_in_model_input ? 'FUTURE_DATA_LEAK' : 'NO_FUTURE_DATA'}</Pill>} className="xl:flex-1" testId="known-at-t">
               {eventId ? (
                 <div className="p-2.5">
                   <div className="text-[12.5px] font-semibold">{d.event.name}</div>
                   <dl className="mt-1.5">
-                    <KV k="Release">{kstDateTime(d.event.scheduled_utc)} KST</KV>
-                    <KV k="Actual (current ONS copy)">{d.event.actual ?? '—'} {d.event.unit}</KV>
-                    <KV k="First release verified" t={d.event.first_release_verified ? 'pos' : 'warn'}>{String(d.event.first_release_verified)}</KV>
-                    <KV k="Consensus" t="warn">{d.event.consensus_status}</KV>
-                    <KV k="Decision"><Pill>{known.decision_status}</Pill></KV>
+                    <KV k="발표">{kstDateTime(d.event.scheduled_utc)} KST</KV>
+                    <KV k="실제치 (현재 ONS 사본)">{d.event.actual ?? '—'} {d.event.unit}</KV>
+                    <KV k="최초 발표값 검증" t={d.event.first_release_verified ? 'pos' : 'warn'}>{String(d.event.first_release_verified)}</KV>
+                    <KV k="예상치" t="warn">{d.event.consensus_status}</KV>
+                    <KV k="결정"><Pill>{known.decision_status}</Pill></KV>
                   </dl>
-                  <p className="mt-2 text-[11.5px] leading-relaxed text-mute">{known.reason}</p>
+                  <p className="mt-2 text-[11.5px] leading-relaxed text-mute">이 과거 발표 때는 엔진이 실행 중이 아니었습니다. 결정도 주문도 없었습니다.</p>
                 </div>
               ) : (
                 <div className="p-2.5">
                   <dl>
                     <KV k="t (KST)">{kstDateTime(at)}</KV>
-                    <KV k="Decisions so far">{known.decisions_so_far.length}</KV>
-                    <KV k="Latest decision">{cur ? shortId(cur.decision_id) : 'none yet'}</KV>
-                    <KV k="Event state at t"><Pill t={known.event?.state === 'RELEASED' ? 'event' : tone(known.event?.state)}>{known.event?.state ?? '—'}</Pill></KV>
+                    <KV k="그때까지 결정 수">{known.decisions_so_far.length}</KV>
+                    <KV k="최근 결정">{cur ? shortId(cur.decision_id) : '아직 없음'}</KV>
+                    <KV k="t 시점 이벤트 상태"><Pill t={known.event?.state === 'RELEASED' ? 'event' : tone(known.event?.state)}>{known.event?.state ?? '—'}</Pill></KV>
                     {known.event?.metrics.map((m: any) => (
-                      <KV key={m.metric} k={m.metric}>cons {m.consensus ?? '—'} · act {m.actual ?? 'null'}</KV>
+                      <KV key={m.metric} k={String(koText(m.metric))}>예상 {m.consensus ?? '—'} · 실제 {m.actual ?? '없음'}</KV>
                     ))}
-                    <KV k="Last closed candle">{kstTime(d.integrity.max_candle_end)}</KV>
-                    <KV k="Orders known at t">{known.orders.length}</KV>
+                    <KV k="마지막 확정 봉">{kstTime(d.integrity.max_candle_end)}</KV>
+                    <KV k="t 시점에 알던 주문">{known.orders.length}</KV>
                   </dl>
-                  <div className="mt-2 text-[11px] uppercase tracking-[0.08em] text-mute">Thesis versions valid at t</div>
+                  <div className="mt-2 text-[11px] uppercase tracking-[0.08em] text-mute">t 시점에 유효한 Thesis 버전</div>
                   <ul className="mt-1 space-y-0.5">
                     {known.theses.map((t: any) => (
                       <li key={t.thesis_id} className="flex items-center justify-between gap-2">
@@ -193,18 +194,18 @@ function Replay() {
                   </ul>
                 </div>
               )}
-              <Source>candles: {d.integrity.candle_rule ?? 'post-hoc download'} · model input checked against t</Source>
+              <Source>분봉: {d.integrity.candle_rule ? 't 이전에 닫힌 분봉만 사용' : '사후 다운로드'} · 모델 입력의 시점 검사 완료</Source>
             </Panel>
-            <Panel title={<span className="text-warn">After t — post-hoc outcome</span>} className="xl:max-h-[42%]" testId="post-hoc">
+            <Panel title={<span className="text-warn">t 이후 — 사후 결과</span>} className="xl:max-h-[42%]" testId="post-hoc">
               <div className="p-2.5">
-                <p className="text-[11.5px] leading-relaxed text-mute">{post.note}</p>
+                <p className="text-[11.5px] leading-relaxed text-mute">{eventId ? '분봉은 2026-11-17에 내려받은 것으로, 발표 당시 실시간으로 알 수 있던 정보가 아닙니다.' : 't 이후에 생긴 정보입니다. t 시점의 어떤 결정에도 쓰일 수 없었습니다.'}</p>
                 {!eventId && (
                   <dl className="mt-1.5">
-                    <KV k="Selected decision final">{post.selected_decision_outcome?.final_status ?? '—'}</KV>
-                    <KV k="Fills">{post.selected_decision_outcome?.fills?.length ?? 0}</KV>
-                    <KV k="Later decisions">{post.later_decisions.length}</KV>
-                    <KV k="Event state now"><Pill t={post.event_final?.state === 'RELEASED' ? 'event' : tone(post.event_final?.state)}>{post.event_final?.state ?? '—'}</Pill></KV>
-                    <KV k="Actual now">{post.event_final?.metrics?.[0]?.actual ?? 'null'}</KV>
+                    <KV k="이 결정의 최종 상태">{koCode(post.selected_decision_outcome?.final_status)}</KV>
+                    <KV k="체결">{post.selected_decision_outcome?.fills?.length ?? 0}</KV>
+                    <KV k="이후 결정">{post.later_decisions.length}</KV>
+                    <KV k="현재 이벤트 상태"><Pill t={post.event_final?.state === 'RELEASED' ? 'event' : tone(post.event_final?.state)}>{post.event_final?.state ?? '—'}</Pill></KV>
+                    <KV k="현재 실제치">{post.event_final?.metrics?.[0]?.actual ?? '없음'}</KV>
                   </dl>
                 )}
               </div>
@@ -212,10 +213,10 @@ function Replay() {
           </div>
 
           <Panel
-            title={eventId ? 'Historical Market Chart — post-hoc data' : 'Historical Market Chart — as known at t'}
+            title={eventId ? '과거 시세 차트 — 사후 데이터' : '과거 시세 차트 — t 시점 기준'}
             bodyClass="!overflow-hidden"
             className="min-h-[340px]"
-            right={<Seg label="Symbol" options={['6BZ26', 'M6BZ26']} value={symbol} onChange={setSymbol} />}
+            right={<Seg label="종목" options={['6BZ26', 'M6BZ26']} value={symbol} onChange={setSymbol} />}
           >
             <MarketChart
               instrument={symbol}
@@ -225,29 +226,29 @@ function Replay() {
               markers={eventId ? [] : markers}
               vlines={vlines}
               status={eventId ? post.candle_status : histCandles.length ? 'HISTORICAL_SNAPSHOT' : 'NO_DATA'}
-              sourceNote={eventId ? 'market_sample.json: NH DEMO bars downloaded 2026-11-17 (not real-time)' : 'only minutes closed at or before t'}
+              sourceNote={eventId ? 'market_sample.json: 2026-11-17에 내려받은 NH DEMO 분봉 (실시간 아님)' : 't 이전에 닫힌 분봉만 표시'}
               onInterval={setInterval_}
             />
           </Panel>
 
-          <Panel title={<span className="text-ai">Decision Inspector</span>} right={cur ? <ActionPill action={cur.llm.action} status={cur.llm.status} /> : undefined} className="min-h-[340px]">
+          <Panel title={<span className="text-ai">결정 상세</span>} right={cur ? <ActionPill action={cur.llm.action} status={cur.llm.status} /> : undefined} className="min-h-[340px]">
             <div className="p-2.5">
-              {cur ? <TraceView trace={cur} /> : <DataState empty emptyLabel="NO_DECISION" emptyHint={eventId ? known.reason : 'No decision had been made at or before t.'} />}
+              {cur ? <TraceView trace={cur} /> : <DataState empty emptyLabel="NO_DECISION" emptyHint={eventId ? '이 과거 발표 때는 엔진이 실행 중이 아니었습니다.' : 't 이전에 내려진 결정이 없습니다.'} />}
             </div>
           </Panel>
         </div>
       )}
 
       {!eventId && known && (
-        <Panel title="Audit Trail — everything recorded at or before t" className="max-h-[26%] shrink-0" testId="audit-trail">
+        <Panel title="감사 기록 — t 이전에 기록된 모든 항목" className="max-h-[26%] shrink-0" testId="audit-trail">
           <table className="grid-table">
-            <thead><tr><th>Time KST</th><th>Type</th><th>Detail</th><th>ID</th></tr></thead>
+            <thead><tr><th>시각 KST</th><th>유형</th><th>내용</th><th>ID</th></tr></thead>
             <tbody>
               {[...known.timeline].reverse().map((r: any, i: number) => (
                 <tr key={i} className={r.id && r.type === 'LLM_DECISION' ? 'cursor-pointer' : ''} onClick={() => r.type === 'LLM_DECISION' && router.replace(`/replay?decision=${r.id}`)}>
                   <td className="num">{kstTime(r.t, true)}</td>
                   <td><Pill t={r.type === 'LLM_DECISION' ? 'ai' : r.type.includes('EVENT') || r.type.includes('ACTUAL') || r.type.includes('CONSENSUS') ? 'event' : tone(r.type)}>{r.type}</Pill></td>
-                  <td className="text-mute">{r.label}{r.type === 'EVENT_SCHEDULED' && new Date(r.t) > new Date(at!) ? ' (schedule known in advance)' : ''}</td>
+                  <td className="text-mute">{String(koText(r.label))}{r.type === 'EVENT_SCHEDULED' && new Date(r.t) > new Date(at!) ? ' (일정은 미리 공개됨)' : ''}</td>
                   <td className="num text-mute">{shortId(r.id, 16)}</td>
                 </tr>
               ))}

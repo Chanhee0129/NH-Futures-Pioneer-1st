@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THESIS TERMINAL</title>
+<style>
+:root{--bg:#0B1118;--bg2:#111820;--panel:#1B2530;--line:#2C3743;--ink:#E8EEF5;--mute:#91A0AF;--pos:#35C9A5;--neg:#E4777D;--event:#E3B96D;--ai:#62A8FF;--warn:#E6A65D;
+--sans:Inter,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono","Cascadia Mono",Consolas,"D2Coding",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--ai);text-decoration:none}a:hover{text-decoration:underline}
+.mute{color:var(--mute)}.pos{color:var(--pos)}.neg{color:var(--neg)}.warn{color:var(--warn)}.ai{color:var(--ai)}.event{color:var(--event)}
+.banner{background:rgba(230,166,93,.13);border-bottom:1px solid rgba(230,166,93,.45);color:var(--warn);padding:6px 16px;font-size:12px;text-align:center}
+.banner b{font-family:var(--mono);letter-spacing:.06em}
+header.top{display:flex;align-items:stretch;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto;min-height:46px}
+.brand{display:flex;flex-direction:column;justify-content:center;padding:0 14px;flex-shrink:0}
+.brand b{letter-spacing:.14em;font-size:13px}.brand span{font-size:10px;color:var(--mute)}
+.stat{display:flex;flex-direction:column;justify-content:center;padding:0 11px;border-left:1px solid var(--line);flex-shrink:0}
+.stat .k{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.stat .v{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+nav.tabs{display:flex;gap:2px;padding:0 10px;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:9px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ai)}
+main{padding:6px}
+section.view{display:none}section.view.on{display:block}
+.grid{display:grid;gap:6px}
+.cockpit{grid-template-columns:20% minmax(0,50%) minmax(0,30%)}
+.stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;min-width:0;display:flex;flex-direction:column}
+.panel>h2{margin:0;height:28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.panel .body{padding:9px 10px;overflow:auto}
+.panel .src{border-top:1px solid var(--line);padding:4px 10px;font-size:10.5px;color:var(--mute)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;line-height:16px;padding:0 6px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.pill.pos{border-color:rgba(53,201,165,.45)}.pill.neg{border-color:rgba(228,119,125,.45)}.pill.warn{border-color:rgba(230,166,93,.45)}.pill.ai{border-color:rgba(98,168,255,.5)}.pill.event{border-color:rgba(227,185,109,.5)}
+dl.kv{margin:0}dl.kv div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+dl.kv dt{color:var(--mute);font-size:11.5px;flex-shrink:0}dl.kv dd{margin:0;font-family:var(--mono);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:500;text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px 8px;border-bottom:1px solid rgba(44,55,67,.55);white-space:nowrap}
+td.r,th.r{text-align:right}table.tight th,table.tight td{padding:4px 3px}tr.click{cursor:pointer}tr.click:hover,tr.sel{background:rgba(44,55,67,.45)}
+.big{font-family:var(--mono);font-size:22px;font-weight:600}
+.chart{height:430px;position:relative}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);font:11px var(--mono);padding:2px 8px;cursor:pointer}.seg button[aria-checked=true]{background:var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:4px 10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute)}
+.vline{position:absolute;top:0;bottom:26px;border-left:1px dashed var(--event);pointer-events:none}
+.vline span{position:absolute;left:4px;top:4px;font:10px var(--mono);color:var(--event);background:rgba(27,37,48,.9);padding:0 3px;white-space:nowrap}
+ol.trace{list-style:none;margin:0;padding:0}
+ol.trace li{position:relative;padding:0 0 12px 18px}
+ol.trace li:before{content:"";position:absolute;left:3px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+ol.trace li.t-ai:before{background:var(--ai)}ol.trace li.t-event:before{background:var(--event)}ol.trace li.t-pos:before{background:var(--pos)}ol.trace li.t-warn:before{background:var(--warn)}ol.trace li.t-neg:before{background:var(--neg)}
+ol.trace h4{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:11px}
+.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps span.s{border:1px solid var(--line);background:var(--bg2);padding:4px 8px;border-radius:2px;font-size:12px}
+.bar{height:9px;background:var(--bg2)}.bar i{display:block;height:100%}
+.empty{padding:6px 0;color:var(--mute);font-size:12px}
+.foot{padding:14px 16px;color:var(--mute);font-size:11px;border-top:1px solid var(--line)}
+@media (max-width:1100px){.cockpit>:nth-child(1){order:3}.cockpit>:nth-child(2){order:1}.cockpit>:nth-child(3){order:2}.cockpit,.cards3,.cards2,.replay,.split{grid-template-columns:1fr!important}.chart{height:340px}}
+</style>
+</head>
+<body>
+<div class="banner"><b>SNAPSHOT</b> — <span id="capt"></span> 시점에 실행 중인 터미널에서 저장한 기록입니다. 실시간이 아니며, 이 파일에는 주문·쓰기 기능이 없습니다.</div>
+<header class="top" id="top"></header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main>
+  <section class="view" id="v-cockpit"></section>
+  <section class="view" id="v-thesis"></section>
+  <section class="view" id="v-replay"></section>
+  <section class="view" id="v-research"></section>
+  <section class="view" id="v-evidence"></section>
+  <section class="view" id="v-health"></section>
+</main>
+<div class="foot" id="foot"></div>
+<script>/*__CHART_LIB__*/</script>
+<script>
+const D = "__SNAPSHOT_DATA__";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KST = 'Asia/Seoul';
+const kt = (iso, ms) => { if (!iso) return '—'; const d = new Date(iso); if (isNaN(d)) return '—'; const s = d.toLocaleTimeString('en-GB', {timeZone: KST, hour12: false}); return ms ? s + '.' + String(d.getMilliseconds()).padStart(3, '0') : s; };
+const kdt = (iso) => iso ? new Date(iso).toLocaleDateString('en-CA', {timeZone: KST}) + ' ' + kt(iso) : '—';
+const px = (v, s) => v == null ? '—' : Number(v).toFixed(String(s || '').startsWith('MGC') ? 1 : 4);
+const usd = (v) => v == null ? '—' : (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(v).toFixed(2);
+const msf = (v) => v == null ? 'not measured' : v >= 1000 ? (v / 1000).toFixed(1) + ' s' : Math.round(v) + ' ms';
+const sid = (x, n = 8) => x ? String(x).slice(0, n) : '—';
+function tone(s) {
+  if (!s) return ''; s = String(s).toUpperCase();
+  if (/^(LIVE|OK|OPEN|CONNECTED|READY|PASSED|RECONCILED|VALID|FILLED|GO|RELEASED|VALID_AT_T|LONG|ENTER_LONG|PASS)$/.test(s)) return 'pos';
+  if (/(DISCONNECTED|ERROR|REJECTED|FAILED|MISMATCH|NO_GO|SHORT|INVALID|REVISION)/.test(s)) return 'neg';
+  if (/(STALE|BLOCKED|AWAIT|CONNECTING|NOT_RECONCILED|UNKNOWN|INSUFFICIENT|UNVERIFIED|NOT_VERIFIED|PENDING|ACCEPTED|NOT_CONNECTED|NO_VERSION|PARTIAL)/.test(s)) return 'warn';
+  return '';
+}
+const pill = (s, t) => `<span class="pill ${t ?? tone(s)}">${esc(s ?? '—')}</span>`;
+const actPill = (a, st) => a ? pill(a === 'LONG' ? 'ENTER_LONG' : a === 'SHORT' ? 'ENTER_SHORT' : a, /LONG/.test(a) ? 'pos' : /SHORT/.test(a) ? 'neg' : 'ai') : pill(st || 'NO_DECISION');
+const kv = (rows) => '<dl class="kv">' + rows.map(([k, v, c]) => `<div><dt>${esc(k)}</dt><dd class="${c || ''}" title="${esc(typeof v === 'string' && !v.startsWith('<') ? v : '')}">${v}</dd></div>`).join('') + '</dl>';
+const panel = (title, body, opts = {}) => `<div class="panel ${opts.cls || ''}" ${opts.style ? `style="${opts.style}"` : ''}><h2><span>${title}</span><span>${opts.right || ''}</span></h2><div class="body ${opts.bodyCls || ''}" ${opts.bodyStyle ? `style="${opts.bodyStyle}"` : ''}>${body}</div>${opts.src ? `<div class="src">source: ${esc(opts.src)}</div>` : ''}</div>`;
+const host = (u) => { try { return new URL(u).hostname; } catch { return u || '—'; } };
+const empty = (label, hint) => `<div class="empty">${pill(label)} ${hint ? '<div style="margin-top:4px">' + esc(hint) + '</div>' : ''}</div>`;
+
+const S = D.status.data, H = D.health.data;
+const decisions = D.decisions.data;
+const traces = D.traces;
+const live = (D.events.data.live || [])[0];
+
+// ---------------------------------------------------------------- header
+$('#capt').textContent = kdt(D.captured_at) + ' KST';
+$('#top').innerHTML = `
+  <div class="brand"><b>THESIS TERMINAL</b><span>Agentic Trading Decision &amp; Execution Workstation</span></div>
+  <div class="stat"><span class="k">Strategy</span><span class="v">${esc(S.active_strategy)}</span></div>
+  <div class="stat"><span class="k">Instrument</span><span class="v">M6BZ26 · 6BZ26</span></div>
+  <div class="stat"><span class="k">Account</span><span class="v">${pill('DEMO', 'warn')} <span class="mute">read-only</span></span></div>
+  <div class="stat"><span class="k">NH Feed @ capture</span><span class="v ${tone(S.feed.status)}">${esc(S.feed.status)}</span></div>
+  <div class="stat"><span class="k">Data age p50</span><span class="v">${msf((S.latency['6BZ26'] || {}).p50_ms)}</span></div>
+  <div class="stat"><span class="k">LLM</span><span class="v ${S.llm.status === 'CONNECTED' ? 'ai' : tone(S.llm.status)}">${esc(S.llm.status)}</span></div>
+  <div class="stat"><span class="k">Risk</span><span class="v ${tone(S.risk.status)}">${esc(S.risk.status)}</span></div>
+  <div class="stat"><span class="k">NH orders</span><span class="v">${esc(S.account.nh_demo_orders ?? 0)} DEMO · ${esc(S.account.nh_live_orders ?? 0)} REAL</span></div>
+  <div class="stat"><span class="k">Captured (KST)</span><span class="v">${kdt(D.captured_at)}</span></div>`;
+
+const VIEWS = [['cockpit', 'Trading Cockpit'], ['thesis', 'Thesis Board'], ['replay', 'Decision Replay'], ['research', 'Strategy Research'], ['evidence', 'Evidence Library'], ['health', 'System Health']];
+$('#tabs').innerHTML = VIEWS.map(([id, l]) => `<button role="tab" data-v="${id}" aria-selected="false">${l}</button>`).join('');
+const rendered = {};
+function show(id) {
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === id)));
+  document.querySelectorAll('section.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + id));
+  if (!rendered[id]) { rendered[id] = true; RENDER[id](); }
+  history.replaceState(null, '', '#' + id);
+}
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+
+// ---------------------------------------------------------------- chart
+const C = {pos: '#35C9A5', neg: '#E4777D', ai: '#62A8FF', mute: '#91A0AF', event: '#E3B96D', line: '#2C3743', bg: '#1B2530', posDeep: '#1F9E80', negDeep: '#C9545B'};
+const KOFF = 9 * 3600;
+function markersFor(step, decs, sigs, orders, fills) {
+  const out = [];
+  const at = (iso) => Math.floor(new Date(iso).getTime() / 1000 / step) * step + KOFF;
+  for (const s of sigs) if (s.signal_time) out.push({time: at(s.signal_time), position: s.side === 'SHORT' ? 'aboveBar' : 'belowBar', shape: 'circle', color: s.side === 'SHORT' ? C.neg : C.pos, text: 'Q ' + s.side, size: 0.6});
+  for (const d of decs) if (d.timestamp) { const a = d.action ?? (d.llm_status === 'VALID' ? 'NO_ACTION' : 'LLM_FAIL'); out.push({time: at(d.timestamp), position: a === 'SHORT' ? 'aboveBar' : 'belowBar', shape: 'square', color: C.ai, text: a === 'LONG' ? 'ENTER_LONG' : a === 'SHORT' ? 'ENTER_SHORT' : a}); }
+  for (const o of orders) if (o.submitted_at) out.push({time: at(o.submitted_at), position: 'inBar', shape: 'circle', color: C.mute, text: 'ORD ' + (o.side === 'LONG' ? 'BUY' : 'SELL')});
+  for (const f of fills) { const t = f.filled_at ?? f.order_submitted_at; if (t) out.push({time: at(t), position: f.side === 'LONG' ? 'belowBar' : 'aboveBar', shape: f.side === 'LONG' ? 'arrowUp' : 'arrowDown', color: f.side === 'LONG' ? C.posDeep : C.negDeep, text: 'FILL ' + f.price}); }
+  return out.sort((a, b) => a.time - b.time);
+}
+function drawChart(host, sym, iv, opts = {}) {
+  const LW = window.LightweightCharts;
+  host.innerHTML = '';
+  const pack = D.candles[sym + ':' + iv] || {rows: [], quote_line: [], status: 'NO_DATA'};
+  let rows = pack.rows, ql = pack.quote_line;
+  if (opts.until) { const u = new Date(opts.until).getTime() / 1000; rows = rows.filter((c) => c.time + 60 <= u); ql = ql.filter((q) => q.time + 60 <= u); }
+  if (!rows.length && !ql.length) { host.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px">${pill('NO_DATA')}<span class="mute">No trade or quote for ${esc(sym)} in this window. Nothing is interpolated.</span></div>`; return; }
+  const step = parseInt(iv, 10) * 60;
+  const ch = LW.createChart(host, {autoSize: true, layout: {background: {color: C.bg}, textColor: C.mute, fontFamily: 'Consolas, monospace', fontSize: 10.5},
+    grid: {vertLines: {color: 'rgba(44,55,67,.45)'}, horzLines: {color: 'rgba(44,55,67,.45)'}}, rightPriceScale: {borderColor: C.line}, timeScale: {borderColor: C.line, timeVisible: true, secondsVisible: false, rightOffset: 4}, crosshair: {mode: 0}});
+  const cs = ch.addSeries(LW.CandlestickSeries, {upColor: C.pos, downColor: C.neg, borderUpColor: C.pos, borderDownColor: C.neg, wickUpColor: C.pos, wickDownColor: C.neg, priceFormat: {type: 'price', precision: 4, minMove: 0.0001}});
+  cs.setData(rows.map((c) => ({time: c.time + KOFF, open: c.open, high: c.high, low: c.low, close: c.close})));
+  const qs = ch.addSeries(LW.LineSeries, {color: 'rgba(145,160,175,.55)', lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false});
+  const qd = []; for (const q of ql) { const t = Math.floor(q.time / step) * step + KOFF; if (qd.length && qd[qd.length - 1].time === t) qd[qd.length - 1].value = q.mid; else qd.push({time: t, value: q.mid}); }
+  qs.setData(qd);
+  const vs = ch.addSeries(LW.HistogramSeries, {priceFormat: {type: 'volume'}, priceLineVisible: false, lastValueVisible: false}, 1);
+  vs.setData(rows.map((c) => ({time: c.time + KOFF, value: c.volume || 0, color: c.close >= c.open ? 'rgba(53,201,165,.45)' : 'rgba(228,119,125,.45)'})));
+  ch.panes()[1]?.setHeight(60);
+  const target = qd.length > rows.length ? qs : cs;
+  const mk = markersFor(step, opts.decisions || [], opts.signals || [], opts.orders || [], opts.fills || []).filter((m) => !opts.until || m.time - KOFF <= new Date(opts.until).getTime() / 1000);
+  LW.createSeriesMarkers(target, mk);
+  ch.timeScale().fitContent();
+  // event vertical lines
+  const times = [...new Set([...rows.map((c) => c.time), ...qd.map((q) => q.time - KOFF)])].sort((a, b) => a - b);
+  const vl = (opts.vlines || []);
+  const place = () => {
+    host.querySelectorAll('.vline').forEach((n) => n.remove());
+    for (const v of vl) {
+      const t = new Date(v.time).getTime() / 1000; const a = times.find((x) => x + step > t); if (a === undefined) continue;
+      const x = ch.timeScale().timeToCoordinate(a + KOFF); if (x == null) continue;
+      const d = document.createElement('div'); d.className = 'vline'; d.style.left = x + 'px'; d.innerHTML = `<span>${esc(v.label)}</span>`; host.appendChild(d);
+    }
+  };
+  ch.timeScale().subscribeVisibleLogicalRangeChange(place); setTimeout(place, 50);
+  const future = vl.filter((v) => new Date(v.time).getTime() / 1000 > (times[times.length - 1] || 0) + step);
+  if (future.length) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;right:70px;top:4px;font:10px var(--mono);color:var(--event);background:rgba(27,37,48,.9);padding:0 3px'; d.textContent = future.map((f) => f.label + ' ' + kt(f.time)).join(' · ') + ' →'; host.appendChild(d); }
+}
+const LEGEND = `<div class="legend"><span><span class="event">┆</span> event</span><span><span class="pos">●</span> quant signal</span><span><span class="ai">■</span> LLM decision</span><span><span class="mute">●</span> order submitted</span><span>▲/▼ fill</span><span>— quote mid</span><span>time axis: KST</span><span style="margin-left:auto">NH WS FA trades → 1m candles (no interpolation) · FB quote mid</span></div>`;
+function eventLines(ev) { const out = []; if (ev?.scheduled_utc) out.push({time: ev.scheduled_utc, label: 'UK CPI release'}); if (ev?.actual_received_at) out.push({time: ev.actual_received_at, label: 'UK CPI actual received'}); return out; }
+
+// ---------------------------------------------------------------- trace
+function traceHtml(t) {
+  const L = t.llm, ev = t.event_snapshot || {}, R = t.risk, M = t.market_snapshot || {};
+  const mk = Object.entries(M.instruments || {}).map(([s, m]) => `<tr><td class="num">${esc(s)}</td><td class="num r">${px(m.quote?.bid)}</td><td class="num r">${px(m.quote?.ask)}</td><td class="num r">${m.spread_ticks ?? '—'}</td><td>${pill(m.quote_fresh ? 'FRESH' : m.quote ? 'STALE' : 'NO_QUOTE', m.quote_fresh ? 'pos' : 'warn')}</td><td class="num mute">${m.features ? 'z=' + Number(m.features.z).toFixed(2) : 'null'}</td></tr>`).join('');
+  const chips = (a, c) => a?.length ? `<div class="chips">${a.map((x) => pill(x, c)).join('')}</div>` : '<span class="mute">none recorded</span>';
+  return `<ol class="trace">
+  <li class="t-event"><h4>1. Event</h4><div class="num mute" style="font-size:10.5px">${esc(t.event_id)}</div>${kv([['Release time', kdt(ev.release_time) + ' KST'], ['Actual (as given to model)', ev.actual ?? 'null — not yet available', ev.actual == null ? 'warn' : ''], ['Consensus / Previous', `${ev.consensus ?? '—'} / ${ev.previous ?? '—'}`], ['Core actual / cons / prev', `${ev.core_actual ?? 'null'} / ${ev.core_consensus ?? '—'} / ${ev.core_previous ?? '—'}`], ['Surprise (pp)', ev.surprise_pp ?? 'null'], ['Bank Rate %', ev.bank_rate_percent ?? 'null']])}</li>
+  <li><h4>2. Market snapshot <span class="num" style="float:right">${kt(M.as_of, 1)}</span></h4><div class="num mute" style="font-size:10.5px">${esc(t.market_snapshot_id)}</div><table><thead><tr><th>Symbol</th><th class="r">Bid</th><th class="r">Ask</th><th class="r">Spread tk</th><th>Fresh</th><th>Features</th></tr></thead><tbody>${mk}</tbody></table></li>
+  <li class="${t.signals.length ? 't-pos' : ''}"><h4>3. Quant signals</h4>${t.signals.length ? t.signals.map((s) => `<div class="num">${esc(s.strategy)} ${pill(s.side)} stop ${s.stop_ticks} · target ${s.target_ticks} · ${s.holding_minutes}m</div>`).join('') : pill('NO_SIGNAL') + ' <span class="mute">The engine packet contained no quant candidate.</span>'}</li>
+  <li><h4>4. Thesis version</h4>${t.thesis_links.map((l) => `<div class="num">${esc(l.thesis_id)} v${l.thesis_version} ${pill(l.link_type, 'warn')}</div>`).join('') || '<span class="mute">none</span>'}<div class="mute" style="font-size:10.5px">The engine does not record a thesis id; links are inferred from the event id.</div></li>
+  <li class="t-ai"><h4>5. LLM output <span class="num" style="float:right">${kt(L.received_at, 1)}</span></h4><div style="margin:4px 0">${actPill(L.action, L.status)} ${pill(L.status)} ${t.engine_decision ? pill('engine: ' + t.engine_decision.action, 'ai') : ''}</div>${kv([['Model (requested)', `${esc(L.model_name ?? '—')} · ${esc(L.provider ?? '—')}`], ['Model version', L.model_version ?? 'not confirmed (' + (L.model_identity_basis ?? 'n/a') + ')', 'mute'], ['Prompt version', L.prompt_version ?? 'not recorded by engine', 'mute'], ['Confidence', L.confidence ?? '—'], ['Reason code', esc(L.reason_code ?? L.error_type ?? '—')], ['Economic channel', esc(L.economic_channel ?? '—')], ['Decision latency', msf(L.latency_ms)], ['Tokens in / out', L.usage ? `${L.usage.input_tokens} / ${L.usage.output_tokens}` : '—']])}<div class="mute" style="font-size:11px;margin-top:4px">Supporting evidence</div>${chips(L.supporting_evidence, 'pos')}<div class="mute" style="font-size:11px;margin-top:4px">Counter evidence</div>${chips(L.counter_evidence, 'warn')}</li>
+  <li class="t-${tone(R.result) || 'x'}"><h4>6. Risk decision</h4>${pill(R.result)} <span class="num">${esc(R.engine_outcome ?? 'no engine outcome recorded')}</span><div class="mute" style="font-size:11.5px">${esc(R.explanation)}</div></li>
+  <li><h4>7. Order</h4>${t.orders.length ? t.orders.map((o) => `<div class="num">${o.side === 'LONG' ? 'BUY' : 'SELL'} ${o.quantity} ${esc(o.symbol)} @ ${px(o.limit)} ${pill(o.status)} ${pill(o.scope, 'warn')}</div>`).join('') : pill('ORDER_' + t.order_state) + ` <span class="mute">NH orders sent: ${t.nh_orders ?? 0}</span>`}</li>
+  <li><h4>8. Fill</h4>${t.fills.length ? t.fills.map((f) => `<div class="num">${f.quantity} @ ${px(f.price)} ${pill(f.scope, 'warn')}</div>`).join('') : pill('NO_FILL')}</li>
+  <li><h4>9. P&amp;L / final status</h4>${kv([['Final status', esc(t.final_status)], ['Position after', t.position_after ?? '—'], ['Realized P&L', t.pnl ?? 'none — no fill', 'mute']])}</li></ol>`;
+}
+
+// ---------------------------------------------------------------- views
+const RENDER = {};
+RENDER.cockpit = () => {
+  const ev = live;
+  const evHtml = ev ? `<div style="font-weight:600;font-size:12.5px">${esc(ev.name)} ${pill(ev.state, ev.state === 'RELEASED' ? 'event' : undefined)}</div><div class="num mute" style="font-size:10.5px">${esc(ev.event_id)}</div>
+    ${kv([['Scheduled KST', kdt(ev.scheduled_utc)], [ev.seconds_since_release != null ? 'Since release @ capture' : 'Until release @ capture', ev.seconds_since_release != null ? Math.round(ev.seconds_since_release / 60) + ' min' : Math.round((ev.seconds_to_release || 0) / 60) + ' min', 'event']])}
+    <table class="tight" style="margin-top:6px"><thead><tr><th>Metric</th><th class="r">Cons</th><th class="r">Prev</th><th class="r">Actual</th><th class="r">Surp</th></tr></thead><tbody>${ev.metrics.map((m) => `<tr><td>${esc(m.metric)}</td><td class="num r">${m.consensus ?? '—'}</td><td class="num r">${m.previous ?? '—'}</td><td class="num r">${m.actual != null ? `<span class="event">${m.actual}</span>` : `<span class="warn">${ev.state === 'SCHEDULED' ? '—' : 'AWAIT'}</span>`}</td><td class="num r">${m.surprise_pp ?? '—'}</td></tr>`).join('')}</tbody></table>
+    ${kv([['Data status', esc(ev.data_status), tone(ev.data_status)], ['Last ONS poll', kt(ev.last_poll?.received_at ?? ev.last_poll?.at) + ' · #' + ev.poll_count], ['Consensus locked', kt(ev.consensus_locked_at)], ['Actual received', ev.actual_received_at ? kt(ev.actual_received_at, 1) : '—'], ['Instruments', ev.instruments.filter(Boolean).join(' · ')]])}
+    <div class="mute" style="font-size:11px;margin-top:6px">Released together</div><div class="chips" style="margin-top:3px">${ev.simultaneous.map((s) => pill(s)).join('')}</div>
+    <div class="mute" style="font-size:11px;margin-top:6px">Related thesis</div>${ev.thesis_ids.map((t) => `<div class="num ai" style="font-size:11.5px">${esc(t)}</div>`).join('')}
+    <div class="mute" style="font-size:11px;margin-top:6px">Sources</div>${ev.sources.map((s) => `<div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}: ${esc(host(s.url))}</a></div>`).join('')}` : empty('NO_DATA');
+  const strat = D.strategies.data.strategies.map((s) => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b style="font-weight:500">${esc(s.label)}</b>${pill(s.signal, s.signal === 'LONG' ? 'pos' : s.signal === 'SHORT' ? 'neg' : '')}</div><div class="mute" style="font-size:11.5px">${esc(s.reason)}</div><div class="num mute" style="font-size:10.5px">${s.as_of ? 'packet ' + kt(s.as_of) + ' · ' : ''}${esc(s.config_version)} · ${esc(s.validation_status)}</div></div>`).join('');
+  const last = decisions[decisions.length - 1];
+  const lt = last ? traces[last.decision_id] : null;
+  const llm = last ? `<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="mute" style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase">Latest action</div><div class="big ${last.action === 'LONG' ? 'pos' : last.action === 'SHORT' ? 'neg' : 'ai'}">${esc(last.action ?? last.llm_status)}</div></div><button id="insp" style="background:rgba(98,168,255,.1);border:1px solid rgba(98,168,255,.6);color:var(--ai);font:inherit;font-size:11.5px;padding:5px 10px;border-radius:2px;cursor:pointer">Inspect Decision</button></div>
+    ${kv([['Decision time', kt(last.timestamp, 1) + ' KST'], ['Model', `${esc(last.model_name)} · ${esc(last.provider)}`], ['Model version', 'not confirmed by server', 'mute'], ['Prompt version', 'not recorded', 'mute'], ['Event', esc(last.event_id)], ['Engine action / side / qty', `${last.engine_action ?? '—'} / ${last.side ?? '—'} / ${last.quantity ?? '—'}`], ['Confidence', last.confidence ?? 'not provided'], ['Rationale code', esc(last.reason_code ?? '—')], ['Economic channel', esc(last.economic_channel ?? '—')], ['Decision latency', msf(last.latency_ms)], ['Thesis', lt?.thesis_links?.[0] ? lt.thesis_links[0].thesis_id + ' v' + lt.thesis_links[0].thesis_version + ' (inferred)' : '—']])}
+    <div class="chain" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="mute">LLM</span>${actPill(last.action, last.llm_status)}<span class="mute">→ RISK</span>${pill(last.risk_result)}<span class="mute">→ ORDER</span>${pill(last.order_state)}<span class="mute">→ FILL</span>${pill(last.fill_ids.length ? 'FILLED' : 'NO_FILL')}</div><div class="num mute" style="font-size:10.5px;margin-top:3px">${esc(last.engine_outcome)}</div>` : empty(S.llm.status === 'LLM_NOT_CONNECTED' ? 'LLM_NOT_CONNECTED' : 'NO_DECISION');
+  const P = D.positions.data, p = P.positions[0], E = D.pnl.data.engine, LIM = D.pnl.data.limits, O = D.orders.data;
+  const exec = p ? `<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="mute" style="font-size:10.5px">POSITION M6B</div><div class="num" style="font-size:17px;font-weight:600">${p.position === 0 ? 'FLAT' : p.position}</div></div><div><div class="mute" style="font-size:10.5px">UNREALIZED</div><div class="num" style="font-size:17px;font-weight:600">${usd(E.unrealized)}</div></div><div><div class="mute" style="font-size:10.5px">DAY P&amp;L</div><div class="num" style="font-size:17px;font-weight:600">${usd(E.day_pnl)}</div></div></div>
+    ${kv([['Avg entry', px(p.average_entry)], ['Order status', O.orders.length ? pill(O.orders[O.orders.length - 1].status) : pill('ORDER_NOT_SUBMITTED')], ['Open orders', O.open_orders.length], ['Entries today', `${p.entries_today} / ${LIM.entries_per_day}`], ['Risk limit / trade · day', `$${LIM.loss_per_trade_usd} · $${LIM.loss_per_day_usd}`], ['Max contracts · hold', `${LIM.max_contracts} · ${LIM.max_holding_minutes}m`], ['Forced exit', p.blocked ? pill('ENTRIES BLOCKED', 'neg') : 'not triggered'], ['Reconciliation', pill(P.reconciliation.status)], ['NH account', `${P.reconciliation.nh_account} · NH orders 0`, 'mute']])}` : empty('NO_ENGINE_STATE');
+  $('#v-cockpit').innerHTML = `<div class="grid cockpit">
+    ${panel('Event &amp; Thesis Monitor', evHtml, {src: 'event_manifest · consensus_snapshot · event_capture'})}
+    <div class="panel"><h2><span>Live Market Chart <span class="mute" style="text-transform:none;letter-spacing:0">(snapshot)</span></span><span id="cst"></span></h2>
+      <div class="toolbar"><div class="seg" id="symseg" role="radiogroup" aria-label="Instrument"><button role="radio" aria-checked="true" data-v="6BZ26">6BZ26</button><button role="radio" aria-checked="false" data-v="M6BZ26">M6BZ26</button></div><div class="seg" id="ivseg" role="radiogroup" aria-label="Interval"><button role="radio" aria-checked="true" data-v="1m">1m</button><button role="radio" aria-checked="false" data-v="5m">5m</button><button role="radio" aria-checked="false" data-v="15m">15m</button></div></div>
+      <div class="chart" id="chart"></div>${LEGEND}</div>
+    <div class="stack">${panel('Strategy Signals', strat, {right: pill('mode ' + D.strategies.data.execution_mode)})}${panel('<span class="ai">LLM Decision</span>', llm, {right: pill(S.llm.status, 'ai'), style: 'border-color:rgba(98,168,255,.4)'})}${panel('Execution Monitor', exec, {right: pill('FAKE_BROKER_ONLY', 'warn'), src: 'engine journal vs FakeBroker · fee: ' + E.fee_basis})}</div>
+  </div><div style="margin-top:6px">${blotter()}</div>`;
+  let sym = '6BZ26', iv = '1m';
+  const redraw = () => { $('#cst').innerHTML = pill(((D.candles[sym + ':' + iv] || {}).status || 'NO_DATA') + ' @ capture'); drawChart($('#chart'), sym, iv, {decisions, signals: D.signals.data, orders: O.orders, fills: D.fills.data.fills, vlines: eventLines(live)}); };
+  const seg = (id, set) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); set(b.dataset.v); redraw(); });
+  seg('#symseg', (v) => sym = v); seg('#ivseg', (v) => iv = v);
+  redraw();
+  $('#insp')?.addEventListener('click', () => { show('replay'); selectDecision(last.decision_id); });
+  wireBlotter();
+};
+
+function blotter() {
+  const rows = [...decisions].reverse().map((d) => `<tr class="click" data-d="${esc(d.decision_id)}"><td class="num">${kt(d.timestamp)}</td><td class="num ai">${sid(d.decision_id)}</td><td class="num mute">${esc(d.model_name)}</td><td>${pill(d.llm_status)}</td><td>${actPill(d.action, d.llm_status)}</td><td class="num r">${d.confidence ?? '—'}</td><td class="num mute">${esc(d.reason_code ?? '—')}</td><td class="num r">${d.signal_count}</td><td>${pill(d.risk_result)}</td><td class="num mute">${esc(d.engine_outcome ?? '—')}</td><td>${pill(d.order_state)}</td><td class="num">${esc(d.final_status)}</td><td class="num r">${msf(d.latency_ms)}</td></tr>`).join('');
+  const O = D.orders.data, F = D.fills.data;
+  const risk = [...D.risk_events.data].reverse().map((r) => `<tr><td class="num r mute">${r.seq}</td><td class="num">${esc(r.kind)}</td><td class="num mute" style="max-width:700px;overflow:hidden;text-overflow:ellipsis">${Object.keys(r.payload || {}).length ? esc(JSON.stringify(r.payload)) : '—'}</td></tr>`).join('');
+  const logs = [...D.timeline].reverse().map((r) => `<tr><td class="num">${kt(r.t)}</td><td>${pill(r.type, r.type === 'LLM_DECISION' ? 'ai' : /EVENT|ACTUAL|CONSENSUS/.test(r.type) ? 'event' : tone(r.type))}</td><td class="mute">${esc(r.label)}</td></tr>`).join('');
+  const tabs = [['dec', `Decisions <span class="mute num">${decisions.length}</span>`, `<table><thead><tr><th>Time KST</th><th>Decision ID</th><th>Model</th><th>LLM</th><th>Action</th><th class="r">Conf</th><th>Reason</th><th class="r">Signals</th><th>Risk gate</th><th>Engine outcome</th><th>Order</th><th>Final</th><th class="r">Latency</th></tr></thead><tbody>${rows}</tbody></table>`],
+    ['ord', `Orders <span class="mute num">${O.orders.length}</span>`, O.orders.length ? '' : empty('ORDER_NOT_SUBMITTED', `No order has been submitted. NH DEMO orders sent: ${O.nh_orders_submitted ?? 0}. ${O.scope_note}`)],
+    ['fil', `Fills <span class="mute num">${F.fills.length}</span>`, F.fills.length ? '' : empty('NO_FILL', 'No fill recorded. An accepted order is never shown as a fill.')],
+    ['risk', 'Risk Events', `<table><thead><tr><th class="r">Seq</th><th>Engine journal record</th><th>Payload</th></tr></thead><tbody>${risk}</tbody></table>`],
+    ['log', 'System Logs', `<table><thead><tr><th>Time KST</th><th>Type</th><th>Detail</th></tr></thead><tbody>${logs}</tbody></table>`]];
+  return `<div class="panel"><h2 style="text-transform:none;letter-spacing:0"><span id="btabs">${tabs.map(([id, l], i) => `<button data-b="${id}" style="background:none;border:0;border-bottom:2px solid ${i ? 'transparent' : 'var(--ai)'};color:${i ? 'var(--mute)' : 'var(--ink)'};font:inherit;font-size:11.5px;padding:5px 9px;cursor:pointer">${l}</button>`).join('')}</span></h2>${tabs.map(([id, , body], i) => `<div class="body" data-bp="${id}" style="max-height:300px;${i ? 'display:none' : ''}">${body}</div>`).join('')}</div>`;
+}
+function wireBlotter() {
+  $('#btabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#btabs button').forEach((x) => { x.style.borderBottomColor = x === b ? 'var(--ai)' : 'transparent'; x.style.color = x === b ? 'var(--ink)' : 'var(--mute)'; }); document.querySelectorAll('[data-bp]').forEach((p) => p.style.display = p.dataset.bp === b.dataset.b ? '' : 'none'); });
+  document.querySelectorAll('tr[data-d]').forEach((tr) => tr.addEventListener('click', () => { show('replay'); selectDecision(tr.dataset.d); }));
+}
+
+RENDER.thesis = () => {
+  const list = D.theses.data;
+  const draw = (id) => {
+    const t = list.find((x) => x.thesis_id === id) || list[0], v = t.current;
+    const docs = Object.fromEntries(D.evidence.data.documents.map((d) => [d.document_id, d]));
+    const refs = (a) => a.length ? a.map((r) => { const d = docs[r]; return `<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="num ai" style="font-size:10.5px">${esc(r)}</span> ${d ? pill(d.kind) : ''}<div>${esc(d ? d.title : 'document not found in library')}</div>${d?.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px">${esc(d.url)}</a>` : ''}${d?.path ? `<div class="num mute" style="font-size:10.5px">${esc(d.path)}</div>` : ''}</div>`; }).join('') : '<span class="mute">none</span>';
+    const ol = (a) => '<ol style="margin:0;padding-left:18px">' + a.map((x) => `<li style="margin:2px 0">${esc(x)}</li>`).join('') + '</ol>';
+    $('#thd').innerHTML = `${panel('Thesis Overview', `<div class="grid split" style="grid-template-columns:1fr 300px;gap:18px"><div><div class="num mute" style="font-size:10.5px">${esc(t.thesis_id)} · version ${v.version}</div><h1 style="margin:2px 0 6px;font-size:16px">${esc(v.title)}</h1><p style="margin:0">${esc(v.economic_hypothesis)}</p><p class="warn" style="margin:8px 0 0;font-size:11.5px">${esc(v.status_reason)}</p></div>${kv([['Instrument', esc(v.instrument)], ['Strategy type', esc(v.strategy_type)], ['Confidence', v.confidence ?? 'not assigned', 'mute'], ['Author type', esc(v.author_type)], ['Generated by model', v.generated_by_model ?? 'no', 'mute'], ['Valid from', kdt(v.valid_from)], ['Valid until', v.valid_until ? kdt(v.valid_until) : 'open'], ['Source', `${esc(v.source_document)} @ ${esc(v.source_commit)}`]])}</div><div class="mute" style="font-size:11px;margin-top:8px">A thesis is context for a decision. It never creates an order; orders come only from the LLM Decision Engine through the risk engine.</div>`, {right: pill(v.status)})}
+      <div style="margin-top:6px">${panel('Economic causal chain', '<div class="steps">' + v.causal_mechanism.map((s, i) => `<span class="s">${esc(s)}</span>${i < v.causal_mechanism.length - 1 ? '<span class="mute">→</span>' : ''}`).join('') + '</div>')}</div>
+      <div class="grid cards3" style="margin-top:6px">${panel('<span class="pos">Bullish scenario</span>', esc(v.bullish_scenario))}${panel('<span class="neg">Bearish scenario</span>', esc(v.bearish_scenario))}${panel('Neutral scenario', esc(v.neutral_scenario))}</div>
+      <div class="grid cards3" style="margin-top:6px">${panel('<span class="event">Catalysts</span>', '<div class="chips">' + v.catalyst.map((c) => pill(c, 'event')).join('') + '</div>')}${panel('Trigger conditions', ol(v.trigger_conditions))}${panel('<span class="neg">Kill conditions</span>', ol(v.invalidation_conditions))}</div>
+      <div class="grid cards2" style="margin-top:6px">${panel('Supporting evidence', refs(v.evidence_refs))}${panel('<span class="warn">Counter-arguments / contradicting evidence</span>', refs(v.counter_evidence_refs))}</div>
+      <div class="grid split" style="grid-template-columns:300px 1fr;margin-top:6px">${panel('Version history', `<table><thead><tr><th>Ver</th><th>Status</th><th>Valid from KST</th><th>Commit</th></tr></thead><tbody>${[...t.versions].reverse().map((x) => `<tr><td class="num">v${x.version}</td><td>${pill(x.status)}</td><td class="num">${kdt(x.valid_from)}</td><td class="num mute">${esc(x.source_commit)}</td></tr>`).join('')}</tbody></table>`, {src: 'corrections are added as new versions, never edited in place'})}
+      ${panel('Related decisions → trades', t.related_decisions.length ? `<table><thead><tr><th>Time KST</th><th>Decision</th><th>Action</th><th>Risk</th><th>Order</th><th>Fill</th><th>Final</th></tr></thead><tbody>${[...t.related_decisions].reverse().map((d) => `<tr class="click" data-d="${esc(d.decision_id)}"><td class="num">${kt(d.timestamp)}</td><td class="num ai">${sid(d.decision_id)}</td><td>${actPill(d.action, d.llm_status)}</td><td>${pill(d.risk_result)}</td><td>${pill(d.order_state)}</td><td>${pill(d.fill_ids.length ? 'FILLED' : 'NO_FILL')}</td><td class="num">${esc(d.final_status)}</td></tr>`).join('')}</tbody></table>` : empty('NO_DECISION', 'No engine decision is linked to this thesis\' catalyst event.'), {right: pill('INFERRED_BY_EVENT_ID', 'warn'), src: 'performance attribution: ' + t.performance_attribution.status})}</div>`;
+    document.querySelectorAll('#thl button').forEach((b) => b.style.background = b.dataset.t === t.thesis_id ? 'rgba(44,55,67,.5)' : 'none');
+    document.querySelectorAll('#thd tr[data-d]').forEach((tr) => tr.addEventListener('click', () => { show('replay'); selectDecision(tr.dataset.d); }));
+  };
+  $('#v-thesis').innerHTML = `<div class="grid split" style="grid-template-columns:260px 1fr">${panel('Theses', `<div id="thl">${list.map((t) => `<button data-t="${esc(t.thesis_id)}" style="display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:8px 2px;cursor:pointer;background:none"><div style="display:flex;justify-content:space-between;gap:6px"><span class="num ai" style="font-size:10.5px">${esc(t.thesis_id)}</span>${pill(t.current.status)}</div><div style="margin-top:3px">${esc(t.current.title)}</div><div class="num mute" style="font-size:10.5px">v${t.current.version} · ${esc(t.current.instrument)} · ${esc(t.current.strategy_type)}</div></button>`).join('')}</div>`)}<div id="thd"></div></div>`;
+  $('#thl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) draw(b.dataset.t); });
+  draw('TH-UKCPI-2026-10');
+};
+
+let selectDecision = () => {};
+RENDER.replay = () => {
+  const tl = D.timeline, times = tl.map((i) => new Date(i.t).getTime()), min = Math.min(...times), max = Math.max(...times, new Date(D.captured_at).getTime()), span = Math.max(1, max - min);
+  const pos = (t) => ((new Date(t).getTime() - min) / span * 100) + '%';
+  const colour = {LLM_DECISION: 'var(--ai)', EVENT_SCHEDULED: 'var(--event)', CONSENSUS_LOCKED: 'var(--event)', FIRST_OBSERVED_OFFICIAL_ACTUAL: 'var(--event)', ORDER_SUBMITTED: 'var(--pos)', STREAM_DISCONNECTED: 'var(--neg)'};
+  const hours = []; for (let h = Math.ceil(min / 3600e3) * 3600e3; h <= max; h += 3600e3) hours.push(h);
+  $('#v-replay').innerHTML = `${panel('Replay Timeline', `<div style="position:relative;height:52px;margin:0 8px">
+      <div style="position:absolute;left:0;right:0;top:26px;height:1px;background:var(--line)"></div>
+      ${hours.map((h) => `<div style="position:absolute;top:26px;height:8px;border-left:1px solid var(--line);left:${pos(new Date(h).toISOString())}"><span class="num mute" style="position:absolute;left:3px;top:8px;font-size:9.5px">${kt(new Date(h).toISOString()).slice(0, 5)}</span></div>`).join('')}
+      ${tl.map((i) => `<button title="${esc(kt(i.t) + ' · ' + i.type + ' · ' + i.label)}" data-d="${i.type === 'LLM_DECISION' ? esc(i.id) : ''}" style="position:absolute;top:${i.type === 'LLM_DECISION' ? 17 : 20}px;left:${pos(i.t)};transform:translateX(-50%);width:${i.type === 'LLM_DECISION' ? 8 : 6}px;height:${i.type === 'LLM_DECISION' ? 18 : 12}px;border:0;padding:0;border-radius:1px;background:${colour[i.type] || 'var(--mute)'};cursor:${i.type === 'LLM_DECISION' ? 'pointer' : 'default'}"></button>`).join('')}
+      <div id="tcur" style="position:absolute;top:0;bottom:0;border-left:1px solid var(--ink);display:none"><span class="num" id="tcurl" style="position:absolute;left:3px;top:-2px;font-size:10px;background:var(--bg2);padding:0 3px;white-space:nowrap"></span></div></div>
+      <div class="legend" style="border:0;padding:0"><span><span class="ai">▮</span> LLM decision (click)</span><span><span class="event">▮</span> event / consensus</span><span><span class="pos">▮</span> order</span><span><span class="neg">▮</span> stream disconnected</span><span style="margin-left:auto">Each decision is shown with only what was known at its own time t.</span></div>`, {right: '<button id="rprev" class="pill" style="background:none;color:var(--ink);cursor:pointer">‹ prev</button> <button id="rnext" class="pill" style="background:none;color:var(--ink);cursor:pointer">next ›</button>'})}
+    <div class="grid replay" style="grid-template-columns:minmax(240px,22%) 1fr minmax(330px,30%);margin-top:6px">
+      <div class="stack"><div id="rknown"></div><div id="rpost"></div></div>
+      <div class="panel"><h2><span>Historical Market Chart — as known at t</span><span id="rst"></span></h2><div class="chart" id="rchart"></div>${LEGEND}</div>
+      <div id="rinsp"></div></div>`;
+  const ids = decisions.map((d) => d.decision_id);
+  let cur = null;
+  selectDecision = (id) => {
+    if (!rendered.replay) { rendered.replay = true; RENDER.replay(); }
+    cur = id; const r = D.replays[id], t = r.decision;
+    $('#tcur').style.display = ''; $('#tcur').style.left = pos(r.at); $('#tcurl').textContent = 't = ' + kt(r.at, 1) + ' KST';
+    const ev = r.event;
+    $('#rknown').innerHTML = panel('Known at t', kv([['t (KST)', kdt(r.at)], ['Decisions so far', r.decisions_so_far], ['This decision', sid(id)], ['Event state at t', pill(ev?.state, ev?.state === 'RELEASED' ? 'event' : undefined)], ...(ev?.metrics || []).map((m) => [m.metric, `cons ${m.consensus ?? '—'} · act ${m.actual ?? 'null'}`]), ['Last closed candle', kt(r.integrity.max_candle_end)]]) + '<div class="mute" style="font-size:11px;margin-top:6px">Thesis versions valid at t</div>' + r.theses.map((x) => `<div style="display:flex;justify-content:space-between;gap:6px"><span class="num" style="font-size:11px">${esc(x.thesis_id)}${x.version_valid_at_t ? ' v' + x.version_valid_at_t : ''}</span>${pill(x.status)}</div>`).join(''), {right: pill(r.integrity.future_data_in_model_input ? 'FUTURE_DATA_LEAK' : 'NO_FUTURE_DATA', r.integrity.future_data_in_model_input ? 'neg' : 'pos'), src: 'only minutes closed at or before t; model input checked against t'});
+    $('#rpost').innerHTML = panel('<span class="warn">After t — post-hoc outcome</span>', '<div class="mute" style="font-size:11.5px">Created after t. Not available to any decision at or before t.</div>' + kv([['Final status', esc(r.outcome?.final_status ?? '—')], ['Fills', (r.outcome?.fills || []).length], ['Later decisions', r.later_decisions]]));
+    $('#rinsp').innerHTML = panel('<span class="ai">Decision Inspector</span>', traceHtml(t), {right: actPill(t.llm.action, t.llm.status), bodyStyle: 'max-height:640px'});
+    $('#rst').innerHTML = pill('HISTORICAL_SNAPSHOT');
+    const known = decisions.filter((d) => new Date(d.timestamp) <= new Date(r.at));
+    drawChart($('#rchart'), '6BZ26', '1m', {until: r.at, decisions: known, signals: t.signals, orders: [], fills: [], vlines: eventLines(ev)});
+  };
+  $('#v-replay').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (b && b.dataset.d) selectDecision(b.dataset.d); });
+  $('#rprev').addEventListener('click', () => { const i = ids.indexOf(cur); if (i > 0) selectDecision(ids[i - 1]); });
+  $('#rnext').addEventListener('click', () => { const i = ids.indexOf(cur); if (i < ids.length - 1) selectDecision(ids[i + 1]); });
+  if (ids.length) selectDecision(ids[ids.length - 1]); else $('#rinsp').innerHTML = panel('Decision Inspector', empty('NO_DECISION'));
+};
+
+RENDER.research = () => {
+  const R = D.research.data;
+  const sc = 'slip_1';
+  const na = '<span class="mute">n/a</span>';
+  const v = (x, f = String) => x == null ? na : f(x);
+  const rows = R.strategies.map((s) => { const c = s.scenarios?.[sc]; const m = c?.metrics || {}; const nt = !c || !c.trades; return `<tr><td>${esc(s.label)}</td><td>${pill(c?.mode ?? s.offline_status, 'warn')}</td><td class="num r">${v(c?.eligible_events)}</td><td class="num r">${v(c?.excluded_events)}</td><td class="num r">${v(c?.signals)}</td><td class="num r">${v(c?.trades)}</td><td class="num r">${nt ? na : usd(m.net_usd)}</td><td class="num r">${v(m.win_rate, (n) => (n * 100).toFixed(0) + '%')}</td><td class="num r">${v(m.profit_factor)}</td><td class="num r">${nt ? na : usd(m.mdd_usd)}</td></tr>`; }).join('');
+  const bars = (obj, col) => { const e = Object.entries(obj || {}); const mx = Math.max(1, ...e.map(([, n]) => n)); return e.map(([k, n]) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 40% 34px;gap:8px;align-items:center;margin:3px 0"><span class="num" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(k)}">${esc(k)}</span><span class="bar"><i style="width:${n / mx * 100}%;background:${col}"></i></span><span class="num" style="text-align:right">${n}</span></div>`).join(''); };
+  const L = R.strategies.find((s) => s.strategy_id === 'LLM_DECISION')?.live || {};
+  $('#v-research').innerHTML = `${panel('Strategy Research &amp; Evaluation', `<div class="grid cards3" style="gap:20px">${kv([['Offline backtest status', esc(R.offline_backtest.status), 'warn'], ['Deployment gate', esc(R.offline_backtest.deployment_gate), 'warn']])}${kv([['Frozen events (historical)', R.historical_recovery.frozen_events], ['Formal (PIT-eligible) events', R.historical_recovery.formal_events, 'warn'], ['Simulated trades', R.historical_recovery.actual_simulated_trades]])}${kv([['Results shown', 'net of costs'], ['Sharpe', esc(R.sharpe.status), 'mute'], ['Cost scenario', sc]])}</div><p class="mute" style="font-size:11.5px;margin:8px 0 0">${esc(R.historical_recovery.uncertainty)} No live shadow LLM process exists; policies are compared only by independent offline re-runs on the same events.</p>`, {right: pill(D.research.status, 'warn')})}
+    <div style="margin-top:6px">${panel('Strategy comparison', `<table><thead><tr><th>Strategy</th><th>Offline status</th><th class="r">Eligible ev.</th><th class="r">Excluded</th><th class="r">Signals</th><th class="r">Trades</th><th class="r">Net P&amp;L</th><th class="r">Win rate</th><th class="r">PF</th><th class="r">MDD</th></tr></thead><tbody>${rows}</tbody></table>`, {src: 'week05/results/backtest.json · "n/a" = not estimable (no eligible event or no trade), never zero'})}</div>
+    <div class="grid cards2" style="margin-top:6px">${panel('Cumulative P&amp;L · Drawdown · Distribution', empty('NOT_COMPUTABLE', 'There are no offline trades and no live fills, so there is no P&L curve, drawdown or return distribution to draw.'))}${panel('<span class="ai">LLM decision attribution — live engine</span>', `<div class="grid cards2" style="gap:18px">${kv([['Model calls recorded', L.model_calls], ['Decisions with engine outcome', L.decisions_recorded], ['Valid model answers', L.valid_decisions], ['With quant candidates', L.decisions_with_quant_candidates]])}${kv([['Orders (FakeBroker)', L.orders], ['Fills (FakeBroker)', L.fills], ['NH orders', L.nh_orders], ['Realized P&L', usd(L.realized_pnl_usd)]])}</div>${bars(L.actions, 'var(--ai)')}`)}</div>
+    <div class="grid cards3" style="margin-top:6px">${panel('Event eligibility grade', bars(Object.fromEntries(Object.entries(R.event_grades).map(([g, n]) => ['grade ' + g, n])), 'var(--event)'), {src: 'A = formal PIT, B = exploratory, C = excluded'})}${panel('Grade by event type', bars(Object.fromEntries(Object.entries(R.grades_by_type).flatMap(([t, g]) => Object.entries(g).map(([k, n]) => [t + ' · ' + k, n]))), 'var(--event)'))}${panel('<span class="warn">Why events are excluded</span>', bars(R.exclusion_reasons, 'var(--warn)'))}</div>`;
+};
+
+RENDER.evidence = () => {
+  const docs = D.evidence.data.documents, G = D.graph;
+  const cols = ['Economic Indicator', 'Event', 'Document', 'Thesis', 'Strategy', 'LLM Decision', 'Order', 'Fill'].map((t) => G.nodes.filter((n) => n.type === t)).filter((c) => c.length);
+  const W = Math.max(720, cols.length * 160), Hh = Math.max(320, Math.max(...cols.map((c) => c.length)) * 46 + 60), P = {};
+  cols.forEach((col, ci) => col.forEach((n, ri) => P[n.id] = {x: 90 + ci * (W - 180) / Math.max(1, cols.length - 1), y: 50 + (ri + .5) * (Hh - 60) / col.length}));
+  const EC = {SUPPORTS: '#35C9A5', CONTRADICTS: '#E4777D', TRIGGERED: '#E3B96D', REFERENCED_BY: '#91A0AF', PRODUCED: '#62A8FF', EXECUTED_AS: '#35C9A5'};
+  const NC = {'Economic Indicator': '#E3B96D', Event: '#E3B96D', Document: '#91A0AF', Thesis: '#E8EEF5', Strategy: '#35C9A5', 'LLM Decision': '#62A8FF', Order: '#91A0AF', Fill: '#35C9A5'};
+  const svg = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Evidence graph"><defs>${Object.entries(EC).map(([k, c]) => `<marker id="a-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${c}"/></marker>`).join('')}</defs>
+    ${cols.map((c) => `<text x="${P[c[0].id].x}" y="18" text-anchor="middle" fill="#91A0AF" font-size="10" letter-spacing=".08em">${esc(c[0].type.toUpperCase())}</text>`).join('')}
+    ${G.edges.map((e) => { const a = P[e.source], b = P[e.target]; if (!a || !b) return ''; const mx = (a.x + b.x) / 2; return `<path d="M${a.x + 7},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x - 9},${b.y}" fill="none" stroke="${EC[e.relation]}" stroke-width="1.1" opacity=".85" ${e.basis === 'RECORDED' ? '' : 'stroke-dasharray="4 3"'} marker-end="url(#a-${e.relation})"><title>${esc(e.relation + ' (' + e.basis + ')')}</title></path>`; }).join('')}
+    ${G.nodes.map((n) => { const p = P[n.id]; return `<g transform="translate(${p.x},${p.y})"><title>${esc(n.type + ': ' + n.label)}</title><circle r="6" fill="#1B2530" stroke="${NC[n.type]}" stroke-width="1.6"/><text y="-11" text-anchor="middle" fill="#E8EEF5" font-size="10.5">${esc(n.label.length > 30 ? n.label.slice(0, 29) + '…' : n.label)}</text></g>`; }).join('')}</svg>`;
+  const list = docs.map((d) => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px"><span class="num ai" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis">${esc(d.document_id)}</span>${pill(d.kind)}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(d.title)}">${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>` : esc(d.title)}</div><div class="num mute" style="font-size:10.5px">${esc(d.source)}${d.system_received_at ? ' · received ' + kdt(d.system_received_at) : ''}${d.content_hash ? ' · sha256 ' + esc(d.content_hash.slice(0, 12)) : ''}</div></div>`).join('');
+  $('#v-evidence').innerHTML = `<div class="grid split" style="grid-template-columns:380px 1fr">${panel('Library', list, {right: `<span class="num">${docs.length}</span>`, bodyStyle: 'max-height:720px', src: 'internal document library: ' + D.evidence.data.adapter.internal_library})}${panel('Evidence Graph — TH-UKCPI-2026-10 subgraph', svg, {bodyStyle: 'overflow:auto', src: G.nodes.length + ' nodes · ' + G.edges.length + ' edges · dashed = inferred link (not recorded by the engine)'})}</div>`;
+};
+
+RENDER.health = () => {
+  const es = H.engine_status, lat = H.latency;
+  const llmLat = decisions.map((d) => d.latency_ms).filter((x) => x != null).sort((a, b) => a - b);
+  const lrow = (k, l) => `<tr><td>${esc(k)}</td><td class="num r">${l ? msf(l.p50_ms) : 'not measured'}</td><td class="num r">${l ? msf(l.p95_ms) : '—'}</td><td class="num r">${l?.n ?? 0}</td><td class="mute">${esc(l?.definition ?? 'no timestamp pair recorded')}</td></tr>`;
+  $('#v-health').innerHTML = `<div class="grid cards3">
+    ${panel('Connections @ capture', kv([['Feed', pill(H.feed.status)], ['Market session (CME FX)', esc(H.feed.session)], ['Last market tick', kt(H.feed.last_market_message_at, 1) + ' KST'], ['Stale threshold', H.feed.stale_after_s + 's without any message'], ['Last decision', kt(H.last_decision_at) + ' KST'], ['Last fill', H.last_fill ? H.last_fill.price : 'none']]), {right: pill(H.feed.status)})}
+    ${panel('Engine process (week05.live_cpi)', kv([['Collector alive', String(H.collector.alive), H.collector.alive ? 'pos' : 'neg'], ['Runs until', kt(H.collector.until) + ' KST'], ['Mode', esc(es.mode)], ['TECH_GO', pill(es.TECH_GO)], ['DATA_GO', pill(es.DATA_GO, 'warn')], ['ORDER_GO', pill(es.ORDER_GO, 'warn')], ['STRATEGY_EVIDENCE', pill(es.STRATEGY_EVIDENCE, 'warn')], ['ONS status', esc(es.ons_status)], ['NH orders enabled', String(H.collector.nh_orders_enabled), H.collector.nh_orders_enabled ? 'neg' : 'pos'], ['NH DEMO / REAL orders sent', `${es.nh_demo_orders} / ${es.nh_live_orders}`]]) + '<div class="chips" style="margin-top:6px">' + (es.blockers || []).map((b) => pill(b, 'warn')).join('') + '</div>')}
+    ${panel('LLM &amp; Risk', kv([['Provider / model (requested)', `${esc(H.llm.provider)} / ${esc(H.llm.model_name)}`], ['Model identity basis', esc(H.llm.model_identity_basis), 'mute'], ['Calls / valid', `${H.llm.calls} / ${H.llm.valid_calls}`], ['Last call', kt(H.llm.last_call_at) + ' · ' + esc(H.llm.last_status)], ['Risk engine', pill(H.risk.status)], ['Reconciled / ownership', `${H.risk.engine_state?.reconciled} / ${H.risk.engine_state?.ownership_ok}`]]), {right: pill(H.llm.status, 'ai')})}
+  </div><div style="margin-top:6px">${panel('Latency — measured values only', `<table><thead><tr><th>Stage</th><th class="r">p50</th><th class="r">p95</th><th class="r">n</th><th>Definition</th></tr></thead><tbody>${lrow('NH source → collector (6BZ26)', lat['6BZ26'])}${lrow('NH source → collector (M6BZ26)', lat['M6BZ26'])}${lrow('Collector → terminal backend', lat.backend_processing)}${lrow('LLM decision', llmLat.length ? {p50_ms: llmLat[Math.floor(llmLat.length / 2)], p95_ms: llmLat[Math.floor(.95 * (llmLat.length - 1))], n: llmLat.length, definition: 'model call start → response received (engine record)'} : null)}${lrow('Quant signal', null)}${lrow('Order submission / acknowledgement', null)}</tbody></table>`, {src: 'stages without a recorded timestamp pair are shown as "not measured", never as 0 ms'})}</div>
+  <div class="grid cards2" style="margin-top:6px">${panel('NH stream counters (engine)', `<table><tbody>${Object.entries(es.stream_counts || {}).map(([k, n]) => `<tr><td class="num">${esc(k)}</td><td class="num r">${Number(n).toLocaleString()}</td></tr>`).join('')}</tbody></table>`)}${panel('NH stream connection log', `<table><thead><tr><th>Time KST</th><th>State</th></tr></thead><tbody>${[...H.connections].reverse().map((c) => `<tr><td class="num">${kt(c.at, 1)}</td><td>${pill(c.connected ? 'CONNECTED' : 'DISCONNECTED', c.connected ? 'pos' : 'neg')}</td></tr>`).join('')}</tbody></table>`)}</div>`;
+};
+
+$('#foot').innerHTML = `THESIS TERMINAL snapshot · captured ${esc(kdt(D.captured_at))} KST · data: NH DEMO market data and engine records of week05.live_cpi (NH orders disabled, FakeBroker) · branch feat/week05-agentic-trading-terminal · no account numbers, credentials or write capability in this file.`;
+show(VIEWS.some(([id]) => '#' + id === location.hash) ? location.hash.slice(1) : 'cockpit');
+</script>
+</body>
+</html>

@@ -18,24 +18,24 @@ test('live stack shows real engine state, no sample banner, honest empty states'
   expect(status.read_only).toBe(true);
   expect(status.account.nh_live_orders ?? 0).toBe(0);
   await page.goto(`${LIVE}/`);
-  await expect(page.getByTestId('stream-conn')).toHaveText('LIVE', { timeout: 20_000 });
+  await expect(page.getByTestId('stream-conn')).toHaveAttribute('data-state', 'LIVE', { timeout: 20_000 });
   await expect(page.getByTestId('sample-banner')).toHaveCount(0);
-  expect(FEED_STATES).toContain(await page.getByTestId('feed-status').innerText());
+  expect(FEED_STATES).toContain(await page.getByTestId('feed-status').getAttribute('data-state'));
   const orders = (await (await request.get(`${LIVE}/api/orders`)).json());
-  await page.getByTestId('dock').getByRole('tab', { name: /Orders/ }).click();
-  if (orders.data.orders.length === 0) await expect(page.getByTestId('dock')).toContainText('ORDER_NOT_SUBMITTED');
+  await page.getByTestId('dock').getByRole('tab', { name: /주문/ }).click();
+  if (orders.data.orders.length === 0) await expect(page.getByTestId('dock')).toContainText('주문 미제출');
   else await expect(page.getByTestId('orders-table').locator('tbody tr')).toHaveCount(orders.data.orders.length);
-  await page.getByTestId('dock').getByRole('tab', { name: /Decisions/ }).click();
+  await page.getByTestId('dock').getByRole('tab', { name: /결정/ }).click();
   const decisions = (await (await request.get(`${LIVE}/api/decisions`)).json()).data;
   await expect(page.getByTestId('decision-row')).toHaveCount(decisions.length);
 });
 
 test('page refresh restores the same server-owned state', async ({ page, request }) => {
   await page.goto(`${LIVE}/`);
-  await expect(page.getByTestId('stream-conn')).toHaveText('LIVE', { timeout: 20_000 });
+  await expect(page.getByTestId('stream-conn')).toHaveAttribute('data-state', 'LIVE', { timeout: 20_000 });
   const before = (await (await request.get(`${LIVE}/api/decisions`)).json()).data.length;
   await page.reload();
-  await expect(page.getByTestId('stream-conn')).toHaveText('LIVE', { timeout: 20_000 });
+  await expect(page.getByTestId('stream-conn')).toHaveAttribute('data-state', 'LIVE', { timeout: 20_000 });
   await expect.poll(async () => page.getByTestId('decision-row').count()).toBeGreaterThanOrEqual(before);
   const after = (await (await request.get(`${LIVE}/api/orders`)).json()).data;
   expect(after.nh_orders_submitted).toBe(0);
@@ -53,7 +53,7 @@ for (const [url, file, testId] of pages) {
   test(`screenshot ${file} (real data)`, async ({ page }) => {
     await page.goto(`${LIVE}${url}`);
     await expect(page.getByTestId(testId)).toBeVisible();
-    await expect(page.getByTestId('stream-conn')).toHaveText('LIVE', { timeout: 20_000 });
+    await expect(page.getByTestId('stream-conn')).toHaveAttribute('data-state', 'LIVE', { timeout: 20_000 });
     await page.waitForTimeout(2500);
     await page.screenshot({ path: path.join(SHOTS, file) });
   });
@@ -64,7 +64,7 @@ test.describe('mobile', () => {
   test('screenshot trading_cockpit_mobile.png (real data)', async ({ page }) => {
     await page.goto(`${LIVE}/`);
     await expect(page.getByTestId('cockpit-mobile')).toBeVisible();
-    await expect(page.getByTestId('stream-conn')).toHaveText('LIVE', { timeout: 20_000 });
+    await expect(page.getByTestId('stream-conn')).toHaveAttribute('data-state', 'LIVE', { timeout: 20_000 });
     await page.waitForTimeout(2500);
     await page.screenshot({ path: path.join(SHOTS, 'trading_cockpit_mobile.png') });
   });

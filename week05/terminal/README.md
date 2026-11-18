@@ -108,6 +108,8 @@ Quant Baseline은 Strategy Signals 패널에 `UNAVAILABLE — 독립 모드, 실
 
 ## 3. 화면
 
+화면 글자는 한국어다. 상태 표시도 한국어로 보이며(예: WAIT → 관망, NOT_SUBMITTED → 미제출), 표시 위에 마우스를 올리면 서버가 준 원래 상태 코드가 보인다. 결정 ID, 종목 코드, 모델 사유 코드, 엔진 판정 코드는 원본 그대로 둔다. 번역 사전은 `frontend/lib/ko.ts`(스냅샷용 `scripts/snapshot_ko.js`와 같은 내용)에 있다.
+
 | # | 경로 | 내용 |
 |---|---|---|
 | 01 | `/` Trading Cockpit | 좌 20% Event & Thesis Monitor · 중앙 50% Live Chart · 우 30% Strategy Signals / LLM Decision / Execution Monitor · 하단 Dock(Decisions, Orders, Fills, Positions, Risk Events, System Logs). 패널 드래그 리사이즈·접기, 레이아웃은 `localStorage`에 저장 |
@@ -228,6 +230,16 @@ bash: `./week05/terminal/scripts/start_terminal.sh`. 필요 환경: Python 3.10+
 
 엔진 디렉터리는 자동으로 찾는다: `THESIS_LIVE_CPI_ROOT` 환경변수 → `git worktree` 중 `week05/live_cpi/runtime/market_ticks.jsonl`이 가장 최근에 바뀐 곳 → 이 브랜치에 커밋된 사본(이때는 `SNAPSHOT`으로 표시되고 실시간이 아니다).
 
+## 9-1. 공유용 HTML 스냅샷
+
+실행 중인 터미널의 현재 상태를 HTML 파일 하나로 저장해 다른 사람에게 보낼 수 있다. 서버·설치·인터넷 없이 더블클릭으로 열리며, 저장 시각이 화면 상단에 표시된다(실시간 아님).
+
+```powershell
+week05	erminal\.venv\Scripts\python week05/terminal/scripts/export_snapshot.py --lang ko --out week05/terminal/snapshot/THESIS_TERMINAL_snapshot_ko.html
+```
+
+`--lang en`은 영문판이다. 한국어 템플릿은 `scripts/make_ko_template.py`가 영문 템플릿에서 만든다. 파일에는 접근 토큰, 계좌번호, 이 PC의 경로가 들어가지 않는다. 결과 폴더 `snapshot/`은 git에서 제외된다.
+
 ## 10. 테스트
 
 ```powershell
@@ -239,7 +251,7 @@ week05\terminal\.venv\Scripts\python week05/terminal/scripts/collect_results.py 
 | 묶음 | 실행 | 통과 | 대상 |
 |---|---:|---:|---|
 | Backend pytest | 49 | 49 | SAMPLE DATA fixture(엔진과 같은 파일 형식) + 실제 HTTP SSE |
-| Playwright E2E | 24 | 24 | SAMPLE 스택(8711/3006) 14개 + 실제 스택(3005) 읽기 전용 확인 2개 + 스크린샷 8개. 설치된 Chrome 사용 |
+| Playwright E2E | 24 | 24 | SAMPLE 스택(8711/3006) 14개 + SAMPLE 스크린샷 1개 + 실제 스택(3005) 읽기 전용 확인 2개 + 스크린샷 7개. 설치된 Chrome 사용, 한국어 화면 기준 |
 
 요구 항목과 테스트: 시세 수신·중복 제거·역순 메시지·STALE·봉 생성·시간대·tail 재개(`test_market.py`),
 Quant 신호·LLM 결정·LLM 미연결·NO_TRADE 기록·Risk 거부·결정↔주문 연결·SHADOW 경로 부재·접수/체결 구분·부분 체결·취소·포지션 일치·대사 불일치(`test_decisions_orders.py`),

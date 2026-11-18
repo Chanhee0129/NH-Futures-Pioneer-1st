@@ -38,7 +38,7 @@ export interface PriceLevel {
 }
 
 const C = { bg: '#1B2530', line: '#2C3743', ink: '#E8EEF5', mute: '#91A0AF', pos: '#35C9A5', neg: '#E4777D', event: '#E3B96D', ai: '#62A8FF', posDeep: '#1F9E80', negDeep: '#C9545B' };
-const RANGES = { '30m': 30, '2h': 120, '6h': 360, All: 0 } as const;
+const RANGES = { '30분': 30, '2시간': 120, '6시간': 360, 전체: 0 } as const;
 type RangeKey = keyof typeof RANGES;
 
 const shift = (sec: number) => (sec + KST_OFFSET_S) as UTCTimestamp; // axis shows KST
@@ -95,7 +95,7 @@ export function MarketChart({
   const series = useRef<{ c: ISeriesApi<'Candlestick'>; v: ISeriesApi<'Histogram'>; q: ISeriesApi<'Line'> } | null>(null);
   const markerApi = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const lastTimes = useRef<{ c: number; q: number }>({ c: 0, q: 0 });
-  const [range, setRange] = useState<RangeKey>('2h');
+  const [range, setRange] = useState<RangeKey>('2시간');
   const [hover, setHover] = useState<Candle | null>(null);
   const [lines, setLines] = useState<{ x: number; label: string; dashed?: boolean }[]>([]);
   const step = parseInt(interval, 10) * 60;
@@ -239,22 +239,22 @@ export function MarketChart({
         <span className="num text-[12.5px] font-semibold">{instrument}</span>
         {live && (
           <span className="num flex items-center gap-2 text-[11.5px]">
-            <span title="last trade">{px(trade?.last, instrument)}</span>
-            <span className="text-pos" title="bid">{px(quote?.bid, instrument)}</span>
+            <span title="최근 체결가">{px(trade?.last, instrument)}</span>
+            <span className="text-pos" title="매수호가">{px(quote?.bid, instrument)}</span>
             <span className="text-mute">×</span>
-            <span className="text-neg" title="ask">{px(quote?.ask, instrument)}</span>
+            <span className="text-neg" title="매도호가">{px(quote?.ask, instrument)}</span>
           </span>
         )}
         {shown && (
           <span className="num hidden text-[10.5px] text-mute md:inline">
-            O {px(shown.open, instrument)} H {px(shown.high, instrument)} L {px(shown.low, instrument)} C {px(shown.close, instrument)} V {shown.volume ?? 0}
-            {shown.engine_invalidated ? ' · engine: INVALIDATED' : shown.engine_confirmed ? ' · engine: confirmed' : ''}
+            시 {px(shown.open, instrument)} 고 {px(shown.high, instrument)} 저 {px(shown.low, instrument)} 종 {px(shown.close, instrument)} 량 {shown.volume ?? 0}
+            {shown.engine_invalidated ? ' · 엔진: 무효 봉' : shown.engine_confirmed ? ' · 엔진: 확정 봉' : ''}
           </span>
         )}
         <div className="flex-1" />
         {status && <Pill>{status}</Pill>}
-        <Seg label="Visible range" options={Object.keys(RANGES) as RangeKey[]} value={range} onChange={setRange} />
-        {onInterval && <Seg label="Interval" options={['1m', '5m', '15m']} value={interval} onChange={onInterval} />}
+        <Seg label="표시 범위" options={Object.keys(RANGES) as RangeKey[]} value={range} onChange={setRange} />
+        {onInterval && <Seg label="봉 간격" options={['1m', '5m', '15m']} value={interval} onChange={onInterval} />}
       </div>
       <div className="relative min-h-0 flex-1">
         <div ref={host} className="absolute inset-0" />
@@ -270,18 +270,18 @@ export function MarketChart({
         {empty && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-panel">
             <Pill>{status && status !== 'OK' ? status : 'NO_DATA'}</Pill>
-            <span className="text-[11.5px] text-mute">No trade or quote received for {instrument} in this window. Nothing is interpolated.</span>
+            <span className="text-[11.5px] text-mute">이 구간에는 {instrument}의 체결·호가가 없습니다. 빈 구간을 임의로 채우지 않습니다.</span>
           </div>
         )}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-0.5 border-t border-line px-2.5 py-1 text-[10px] text-mute">
-        <span><span className="text-event">┆</span> event</span>
-        <span><span className="text-pos">●</span> quant signal</span>
-        <span><span className="text-ai">■</span> LLM decision</span>
-        <span><span className="text-mute">●</span> order submitted</span>
-        <span><span style={{ color: C.posDeep }}>▲</span>/<span style={{ color: C.negDeep }}>▼</span> fill</span>
-        <span>— quote mid</span>
-        <span className="num">time axis: KST</span>
+        <span><span className="text-event">┆</span> 이벤트</span>
+        <span><span className="text-pos">●</span> Quant 신호</span>
+        <span><span className="text-ai">■</span> LLM 결정</span>
+        <span><span className="text-mute">●</span> 주문 제출</span>
+        <span><span style={{ color: C.posDeep }}>▲</span>/<span style={{ color: C.negDeep }}>▼</span> 체결</span>
+        <span>— 호가 중간값</span>
+        <span className="num">시간축: KST</span>
         {sourceNote && <span className="ml-auto truncate" title={sourceNote}>{sourceNote}</span>}
       </div>
     </div>

@@ -3,11 +3,14 @@ import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { ApiError } from '@/lib/api';
 import { kstTime, tone, toneText, type Tone } from '@/lib/format';
+import { koCode } from '@/lib/ko';
 
 export function Pill({ children, t, className }: { children: ReactNode; t?: Tone; className?: string }) {
   const tn = t ?? (typeof children === 'string' ? tone(children) : 'mute');
   return (
     <span
+      title={typeof children === 'string' ? children : undefined}
+      data-code={typeof children === 'string' ? children : undefined}
       className={clsx(
         'num inline-flex items-center rounded-sm border px-1.5 py-px text-[10.5px] leading-4 tracking-wide',
         toneText[tn],
@@ -15,7 +18,7 @@ export function Pill({ children, t, className }: { children: ReactNode; t?: Tone
         className,
       )}
     >
-      {children}
+      {typeof children === 'string' ? koCode(children) : children}
     </span>
   );
 }
@@ -77,19 +80,19 @@ export function DataState({
   if (loading)
     return (
       <div className="p-3 text-mute" role="status">
-        <span className="num text-[11px]">LOADING…</span>
+        <span className="num text-[11px]">불러오는 중…</span>
       </div>
     );
   if (error) {
     const code = error instanceof ApiError ? error.code : error.message;
     return (
       <div className="p-3" role="alert">
-        <Pill t="neg">ERROR</Pill>
+        <Pill t="neg">오류</Pill>
         <div className="num mt-1.5 text-[11.5px] text-neg">{code}</div>
         <div className="mt-1 text-[11.5px] text-mute">
           {code === 'BACKEND_UNREACHABLE' || code === 'FRONTEND_PROXY_UNREACHABLE'
-            ? 'Terminal backend is not reachable. The trading engine is unaffected.'
-            : 'The backend returned an error for this panel.'}
+            ? '터미널 백엔드에 연결할 수 없습니다. 거래 엔진은 영향을 받지 않습니다.'
+            : '이 패널의 데이터를 불러오는 중 백엔드가 오류를 반환했습니다.'}
         </div>
       </div>
     );
@@ -104,16 +107,16 @@ export function DataState({
   return null;
 }
 
-export function AsOf({ at, label = 'as of' }: { at?: string | null; label?: string }) {
+export function AsOf({ at, label = '기준' }: { at?: string | null; label?: string }) {
   return (
     <span className="num text-[10.5px] text-mute">
-      {label} {kstTime(at)} KST
+      {kstTime(at)} KST {label}
     </span>
   );
 }
 
 export function Source({ children }: { children: ReactNode }) {
-  return <div className="border-t border-line px-2.5 py-1 text-[10.5px] leading-snug text-mute">source: {children}</div>;
+  return <div className="border-t border-line px-2.5 py-1 text-[10.5px] leading-snug text-mute">출처: {children}</div>;
 }
 
 export function Tabs<T extends string>({

@@ -9,7 +9,7 @@ const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], 
 
 export const metadata: Metadata = {
   title: 'THESIS TERMINAL',
-  description: 'Agentic Trading Decision & Execution Workstation (read-only monitor)',
+  description: 'AI 매매 의사결정·실행 워크스테이션 (읽기 전용 모니터)',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0B1118' };
 

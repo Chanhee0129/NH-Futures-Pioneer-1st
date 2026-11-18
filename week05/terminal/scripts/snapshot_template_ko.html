@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THESIS TERMINAL · 스냅샷</title>
+<style>
+:root{--bg:#0B1118;--bg2:#111820;--panel:#1B2530;--line:#2C3743;--ink:#E8EEF5;--mute:#91A0AF;--pos:#35C9A5;--neg:#E4777D;--event:#E3B96D;--ai:#62A8FF;--warn:#E6A65D;
+--sans:Inter,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono","Cascadia Mono",Consolas,"D2Coding",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--ai);text-decoration:none}a:hover{text-decoration:underline}
+.mute{color:var(--mute)}.pos{color:var(--pos)}.neg{color:var(--neg)}.warn{color:var(--warn)}.ai{color:var(--ai)}.event{color:var(--event)}
+.banner{background:rgba(230,166,93,.13);border-bottom:1px solid rgba(230,166,93,.45);color:var(--warn);padding:6px 16px;font-size:12px;text-align:center}
+.banner b{font-family:var(--mono);letter-spacing:.06em}
+header.top{display:flex;align-items:stretch;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto;min-height:46px}
+.brand{display:flex;flex-direction:column;justify-content:center;padding:0 14px;flex-shrink:0}
+.brand b{letter-spacing:.14em;font-size:13px}.brand span{font-size:10px;color:var(--mute)}
+.stat{display:flex;flex-direction:column;justify-content:center;padding:0 11px;border-left:1px solid var(--line);flex-shrink:0}
+.stat .k{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.stat .v{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+nav.tabs{display:flex;gap:2px;padding:0 10px;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:9px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ai)}
+main{padding:6px}
+section.view{display:none}section.view.on{display:block}
+.grid{display:grid;gap:6px}
+.cockpit{grid-template-columns:20% minmax(0,50%) minmax(0,30%)}
+.stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;min-width:0;display:flex;flex-direction:column}
+.panel>h2{margin:0;height:28px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.panel .body{padding:9px 10px;overflow:auto}
+.panel .src{border-top:1px solid var(--line);padding:4px 10px;font-size:10.5px;color:var(--mute)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;line-height:16px;padding:0 6px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.pill.pos{border-color:rgba(53,201,165,.45)}.pill.neg{border-color:rgba(228,119,125,.45)}.pill.warn{border-color:rgba(230,166,93,.45)}.pill.ai{border-color:rgba(98,168,255,.5)}.pill.event{border-color:rgba(227,185,109,.5)}
+dl.kv{margin:0}dl.kv div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+dl.kv dt{color:var(--mute);font-size:11.5px;flex-shrink:0}dl.kv dd{margin:0;font-family:var(--mono);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:500;text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px 8px;border-bottom:1px solid rgba(44,55,67,.55);white-space:nowrap}
+td.r,th.r{text-align:right}table.tight th,table.tight td{padding:4px 3px}tr.click{cursor:pointer}tr.click:hover,tr.sel{background:rgba(44,55,67,.45)}
+.big{font-family:var(--mono);font-size:22px;font-weight:600}
+.chart{height:430px;position:relative}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);font:11px var(--mono);padding:2px 8px;cursor:pointer}.seg button[aria-checked=true]{background:var(--line);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:4px 10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute)}
+.vline{position:absolute;top:0;bottom:26px;border-left:1px dashed var(--event);pointer-events:none}
+.vline span{position:absolute;left:4px;top:4px;font:10px var(--mono);color:var(--event);background:rgba(27,37,48,.9);padding:0 3px;white-space:nowrap}
+ol.trace{list-style:none;margin:0;padding:0}
+ol.trace li{position:relative;padding:0 0 12px 18px}
+ol.trace li:before{content:"";position:absolute;left:3px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+ol.trace li.t-ai:before{background:var(--ai)}ol.trace li.t-event:before{background:var(--event)}ol.trace li.t-pos:before{background:var(--pos)}ol.trace li.t-warn:before{background:var(--warn)}ol.trace li.t-neg:before{background:var(--neg)}
+ol.trace h4{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:11px}
+.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps span.s{border:1px solid var(--line);background:var(--bg2);padding:4px 8px;border-radius:2px;font-size:12px}
+.bar{height:9px;background:var(--bg2)}.bar i{display:block;height:100%}
+.empty{padding:6px 0;color:var(--mute);font-size:12px}
+.foot{padding:14px 16px;color:var(--mute);font-size:11px;border-top:1px solid var(--line)}
+@media (max-width:1100px){.cockpit>:nth-child(1){order:3}.cockpit>:nth-child(2){order:1}.cockpit>:nth-child(3){order:2}.cockpit,.cards3,.cards2,.replay,.split{grid-template-columns:1fr!important}.chart{height:340px}}
+</style>
+</head>
+<body>
+<div class="banner"><b>저장본</b> — <span id="capt"></span>에 실행 중인 터미널에서 저장한 기록입니다. 실시간으로 바뀌지 않으며, 이 파일에는 주문·쓰기 기능이 없습니다.</div>
+<header class="top" id="top"></header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main>
+  <section class="view" id="v-cockpit"></section>
+  <section class="view" id="v-thesis"></section>
+  <section class="view" id="v-replay"></section>
+  <section class="view" id="v-research"></section>
+  <section class="view" id="v-evidence"></section>
+  <section class="view" id="v-health"></section>
+</main>
+<div class="foot" id="foot"></div>
+<script>/*__CHART_LIB__*/</script>
+<script>
+// 한국어 표시 계층: 스냅샷 데이터의 영어 문구와 상태 코드를 한국어로 바꿔 보여 준다.
+// 원본 값(상태 코드, ID)은 판정과 색상 계산에 그대로 쓰고, 화면 글자만 바꾼다.
+
+const KO_CODE = {
+  // 연결·상태
+  LIVE: '실시간', STALE: '지연', DISCONNECTED: '연결 끊김', MARKET_CLOSED: '장 마감', NO_DATA: '데이터 없음', SNAPSHOT: '저장본',
+  CONNECTED: '연결됨', LLM_NOT_CONNECTED: 'LLM 미연결', LAST_CALL_FAILED: '최근 호출 실패', READY: '준비', BLOCKED: '차단',
+  NOT_RECONCILED: '대사 전', NO_ENGINE_STATE: '엔진 상태 없음', RECONCILED: '대사 일치', MISMATCH: '대사 불일치',
+  OPEN: '거래 중', OK: '정상', GO: '가능', RUNNING: '실행 중', NOT_RUNNING: '중지', UNKNOWN: '알 수 없음',
+  HISTORICAL_SNAPSHOT: '과거 저장본', 'FRESH': '최신', 'NO_QUOTE': '호가 없음',
+  // 이벤트
+  SCHEDULED: '발표 전', AWAITING_DATA: '수신 대기', RELEASED: '발표됨', REVISION_DETECTED: '수정 감지',
+  PRE_RELEASE_ACTUAL_NULL: '발표 전 · 실제치 없음', WAITING_FOR_OFFICIAL_RELEASE: '공식 발표 대기', CAPTURED: '수집 완료',
+  // 결정
+  WAIT: '관망', LONG: '매수 진입', SHORT: '매도 진입', EXIT: '청산', ENTER_LONG: '매수 진입', ENTER_SHORT: '매도 진입',
+  NO_TRADE: '거래 안 함', HOLD: '보유 유지', NO_DECISION: '결정 없음', NO_ACTION: '행동 없음', LLM_FAIL: 'LLM 실패',
+  VALID: '유효', LLM_FAILED_NO_ENTRY: 'LLM 실패 · 진입 없음', LLM_FAILED_NO_ORDER: 'LLM 실패 · 주문 없음',
+  ENGINE_OUTCOME_NOT_RECORDED: '엔진 결과 미기록', AS_OF_T: 't 시점 상태',
+  // 위험·주문·체결
+  PASSED: '통과', REJECTED: '거부', NOT_EVALUATED: '평가 불필요', NOT_REACHED: '도달 안 함', NOT_RECORDED: '기록 없음',
+  NOT_YET_RECORDED_AT_T: 't 시점 미기록', UNCLASSIFIED: '미분류',
+  NOT_SUBMITTED: '미제출', ORDER_NOT_SUBMITTED: '주문 미제출', ORDER_NOT_SUBMITTED_AT_T: 't 시점 미제출', SUBMITTED: '제출됨',
+  ACCEPTED: '접수', FILLED: '체결', CANCELLED: '취소', REJECTED_BY_BROKER: '브로커 거부', REQUESTED: '요청됨',
+  ACKNOWLEDGED: '확인됨', NO_FILL: '체결 없음', FAKE_BROKER_ONLY: '가상 브로커 전용', 'ENTRIES BLOCKED': '진입 차단',
+  // 신호·검증
+  NO_SIGNAL: '신호 없음', UNAVAILABLE: '사용 불가', NEUTRAL: '중립', INVALID: '무효',
+  UNVERIFIED: '미검증', NOT_VERIFIED: '미검증', ACTIVE_OBSERVATION: '관찰 중', INSUFFICIENT: '근거 부족',
+  NOT_COMPUTABLE: '계산 불가', NOT_CONNECTED: '연결 안 됨', NOTHING_SELECTED: '선택 없음',
+  VALID_AT_T: 't 시점 유효', NO_VERSION_VALID_AT_T: 't 시점 유효 버전 없음', INFERRED_BY_EVENT_ID: '이벤트 ID로 추론',
+  NO_FUTURE_DATA: '미래 데이터 없음', FUTURE_DATA_LEAK: '미래 데이터 혼입',
+  PARTIAL_PRE_RELEASE: '부분 · 발표 전', NO_GO_NH_ORDERS_DISABLED: '불가 · NH 주문 꺼짐',
+  NO_VALIDATED_OUT_OF_SAMPLE_EDGE: '검증된 표본 외 우위 없음', ACTUAL_ACCOUNT_FEES_NOT_VERIFIED: '실제 수수료 미검증',
+  OFFICIAL_ACTUAL_PENDING: '공식 실제치 대기', BLOCKED_NO_ELIGIBLE_EVENTS: '차단 · 적격 이벤트 없음',
+  VALIDATED_POLICY_REPLAY: '검증 정책 재실행', RESEARCH_UNVALIDATED: '연구용 · 미검증',
+  BLOCKED_NO_PIT_ELIGIBLE_TEST_EVENTS: '차단 · 시점 적격 시험 이벤트 없음', BLOCKED_NO_A_OR_B_EVENTS: '차단 · A/B 등급 이벤트 없음',
+  STRATEGY_REPORT: '전략 보고서', RESEARCH_NOTE: '연구 노트', THESIS_DOCUMENT: 'Thesis 문서', SYSTEM_STATUS: '시스템 상태',
+  ECONOMIC_CALENDAR: '경제 캘린더', ECONOMIC_RELEASE: '경제지표 발표', POLICY_ANNOUNCEMENT: '정책 발표', DECISION_RECORD: '결정 기록',
+  CONNECTING: '연결 중', DEMO: 'DEMO', BUY: '매수', SELL: '매도',
+};
+
+const KO_TEXT = {
+  // 전략 신호 사유
+  'Reaction features are only computed from release + 3 min': '반응 지표는 발표 3분 뒤부터 계산됩니다',
+  'Candidate in engine packet': '엔진 입력 패킷에 후보가 있습니다',
+  'Engine computed features but produced no candidate': '엔진이 지표를 계산했지만 후보가 없습니다',
+  'No engine decision packet recorded': '엔진 결정 패킷이 기록되지 않았습니다',
+  'Reaction features missing in engine packet': '엔진 패킷에 반응 지표가 없습니다',
+  'Independent QUANT_BASELINE mode is not running; the live process runs LLM_DECISION only (no background shadow). Offline results are in Strategy Research.':
+    '독립 QUANT_BASELINE 모드는 실행되지 않습니다. 실시간 프로세스는 LLM_DECISION 모드만 실행하며 백그라운드 SHADOW도 없습니다. 오프라인 결과는 전략 연구 화면에 있습니다.',
+  'UNVERIFIED (no eligible OOS events)': '미검증 (적격 표본 외 이벤트 없음)',
+  Continuation: '지속형 (Continuation)', Reversal: '반전형 (Reversal)', 'Quant Baseline': 'Quant 기준선',
+  // 위험 판정 설명
+  'Model chose no trade; risk gate not needed': '모델이 거래하지 않기로 해 위험 검사가 필요 없었습니다',
+  'Model chose to keep the current position': '모델이 현재 포지션 유지를 선택했습니다',
+  'Model call failed; engine waits, no Quant fallback order': '모델 호출 실패. 엔진은 관망하며 Quant 대체 주문은 내지 않습니다',
+  'Model call failed; no entry': '모델 호출 실패. 진입하지 않습니다',
+  'Model unavailable; no entry': '모델을 쓸 수 없어 진입하지 않습니다',
+  'Model answer older than 40 s; no order authority': '모델 응답이 40초보다 오래되어 주문 권한이 없습니다',
+  'Answer did not match the frozen input packet': '응답이 고정된 입력 패킷과 일치하지 않았습니다',
+  'Engine guard: no fresh executable quote': '엔진 보호 장치: 체결 가능한 최신 호가 없음',
+  'Engine guard: official Actual not yet captured': '엔진 보호 장치: 공식 실제치 미수집',
+  'Engine guard: ONS revision detected': '엔진 보호 장치: ONS 수정 감지',
+  'Engine guard: market stream disconnected': '엔진 보호 장치: 시세 스트림 끊김',
+  'Engine guard: data unavailable': '엔진 보호 장치: 데이터 없음',
+  'Model direction has no validated policy': '모델이 고른 방향에 검증된 정책이 없습니다',
+  'Conflicting candidates': '후보 신호가 서로 충돌합니다',
+  'Decision id already used': '이미 사용된 결정 ID입니다',
+  'Order state unknown; entries halted': '주문 상태를 알 수 없어 진입을 멈췄습니다',
+  'Order request written before submission': '제출 전에 주문 요청을 기록했습니다',
+  'Order acknowledged, not filled': '주문이 확인됐지만 체결되지 않았습니다',
+  'Broker rejected the order': '브로커가 주문을 거부했습니다',
+  'Fill reconciled': '체결 대사 완료',
+  'Order reached the broker adapter': '주문이 브로커 어댑터에 도달했습니다',
+  'Engine wrote no outcome for this model call': '이 모델 호출에 대한 엔진 결과가 없습니다',
+  'The engine wrote its outcome after t': '엔진이 결과를 t 이후에 기록했습니다',
+  // 이벤트·지표
+  'Consumer price inflation, UK: October 2026': '영국 2026년 10월 소비자물가 (ONS)',
+  'CPI YoY %': 'CPI 전년비 %', 'Core CPI YoY %': '근원 CPI 전년비 %',
+  'core CPI': '근원 CPI', 'services inflation': '서비스 물가', 'producer price inflation': '생산자물가', 'services CPI': '서비스 CPI',
+  'ONS release page': 'ONS 발표 페이지', 'Consensus source': '예상치 출처',
+  'UK CPI YoY / Core CPI YoY': '영국 CPI 전년비 / 근원 CPI 전년비',
+  // 타임라인
+  'UK CPI scheduled release': '영국 CPI 발표 예정 시각', 'Consensus snapshot locked': '사전 예상치 고정',
+  'NH stream connected': 'NH 스트림 연결', 'NH stream disconnected': 'NH 스트림 끊김', SUPERVISOR_START: '감독 프로세스 시작',
+  // 연구
+  'No-trade baseline (theoretical zero)': '무거래 기준선 (이론상 0)',
+  'Quant baseline: initial momentum after t0+3m': 'Quant 기준선: 발표 3분 뒤 초기 모멘텀',
+  'Week05 Continuation / Reversal rules': 'Week05 지속형·반전형 규칙',
+  'LLM decision policy': 'LLM 결정 정책',
+  'No A/B sample means profitability, win rate, net P&L and MDD are not estimable, not zero.':
+    'A/B 등급 표본이 없어 수익성·승률·순손익·MDD를 추정할 수 없습니다. 0이라는 뜻이 아닙니다.',
+  'live engine session(s) on 2026-11-18, FakeBroker': '2026-11-18 실시간 엔진 세션, 가상 브로커',
+  // 실행
+  'assumed USD 1 per side (not a verified account fee)': '편도 USD 1 가정 (검증된 계좌 수수료 아님)',
+  'Engine runs with FakeBroker: these are NOT NH DEMO orders. NH order API is never called.':
+    '엔진은 가상 브로커(FakeBroker)로 동작합니다. NH DEMO 주문이 아니며 NH 주문 API는 호출되지 않습니다.',
+  NOT_QUERIED: '조회 안 함',
+  // 지연 정의
+  'collector receive time minus NH source time (1-second resolution); not a pure exchange->backend network latency':
+    '수집기 수신 시각 − NH 원천 시각 (1초 해상도). 거래소→백엔드 순수 네트워크 지연이 아닙니다',
+  'terminal processing time minus collector receive time (includes file-tail polling interval)':
+    '터미널 처리 시각 − 수집기 수신 시각 (파일 읽기 주기 포함)',
+  // 근거 문서
+  'Week05 macro event study (research report)': 'Week05 거시 이벤트 연구 보고서',
+  'Week05 cost-aware backtest result': 'Week05 비용 반영 백테스트 결과',
+  'Week05 completion verdict (NO_GO)': 'Week05 최종 판정 (NO_GO)',
+  'Historical PIT recovery of 48 UK releases': '영국 지표 48건 시점 기준(PIT) 과거 복원',
+  'Historical recovery backtest summary (BLOCKED)': '과거 복원 백테스트 요약 (차단)',
+  'UK CPI 2026-11-18 live capture design': '2026-11-18 영국 CPI 실시간 수집 설계',
+  'Live capture status (ORDER_GO / STRATEGY_EVIDENCE)': '실시간 수집 상태 (ORDER_GO / STRATEGY_EVIDENCE)',
+  'Locked pre-release consensus snapshot (headline 3.7 / core 2.8)': '발표 전 고정 예상치 (헤드라인 3.7 / 근원 2.8)',
+  'BoE Monetary Policy Summary, November 2026 (Bank Rate 4%)': '영란은행 2026년 11월 통화정책 요약 (기준금리 4%)',
+  'ONS release page: Consumer price inflation, UK: October 2026': 'ONS 발표 페이지: 영국 2026년 10월 소비자물가',
+  'repository file': '저장소 파일',
+  'HTTP capture (week05.live_cpi.sources)': 'HTTP 수집 (week05.live_cpi.sources)',
+  'No authorised API to an internal document library is configured; evidence comes from repository files and captured public sources.':
+    '사내 문서 라이브러리에 연결할 승인된 API가 없습니다. 근거는 저장소 파일과 수집한 공개 자료에서 가져옵니다.',
+};
+
+// 사전에 없는 문장은 앞부분이 일치하는 규칙으로 바꾼다.
+const KO_PATTERNS = [
+  [/^Consensus source: (.*)$/, '예상치 출처: $1'],
+  [/^engine session end: (.*)$/, '엔진 세션 종료: $1'],
+  [/^Decision record (\w+) \((.*)\)$/, '결정 기록 $1 ($2)'],
+  [/^Risk engine rejected: (.*)$/, '위험 엔진 거부: $1'],
+  [/^(WAIT|LONG|SHORT|EXIT|LLM_FAILED_NO_ENTRY|VALID) -> (.*)$/, (m, a, b) => `${KO_CODE[a] ?? a} → ${KO_CODE[b] ?? b}`],
+];
+
+function koText(s) {
+  if (typeof s !== 'string') return s;
+  if (KO_TEXT[s] !== undefined) return KO_TEXT[s];
+  for (const [re, rep] of KO_PATTERNS) if (re.test(s)) return s.replace(re, rep);
+  return s;
+}
+const koCode = (s) => (s == null ? s : KO_CODE[s] ?? KO_CODE[String(s).toUpperCase()] ?? koText(String(s)));
+
+// Thesis 본문 한국어판 (week05/README.md §1, week05/live_cpi/README.md 기준)
+const THESIS_KO = {
+  'TH-W05-H1-CONTINUATION': {
+    title: '영국 거시지표 발표 충격이 GBP 선물에서 이어진다',
+    economic_hypothesis: '영국 CPI·소매판매 발표가 영란은행 정책 기대를 바꾸고, 정보가 점진적으로 반영되면 발표 직후 GBP의 첫 움직임이 5~30분간 이어진다.',
+    causal_mechanism: ['영국 지표 발표 (CPI·소매판매)', '영란은행 금리 경로 기대 수정', 'GBP 재평가', '주문 유입이 첫 방향을 유지', '발표 후 3분 극값 돌파'],
+    bullish_scenario: '예상보다 높은 물가에 근원·서비스 물가가 동조하고, 확정 봉 기준으로 GBP가 발표 전 범위와 3분 고점을 1틱 이상 돌파한다.',
+    bearish_scenario: '예상보다 낮은 지표로 확정 봉 기준 GBP가 발표 전 범위와 3분 저점을 1틱 이상 하향 돌파한다.',
+    neutral_scenario: '|Z| < 1.5이거나 확정 봉 돌파가 없으면 후보 없음 (SMALL_IMPULSE / WAIT_CONFIRMATION).',
+    catalyst: ['영국 CPI', '영국 소매판매'],
+    trigger_conditions: ['|Z| ≥ 1.5, Z = log(P[t0+3분]/Ppre) / (sigma_1분 × √3)', '종가가 발표 전 범위를 벗어남', 't0+3분 이후 확정 봉이 첫 극값을 1틱 이상, 직전 종가를 넘어섬'],
+    invalidation_conditions: ['손절 = ceil(1.5 × sigma × √3 × 가격 / 틱) 틱', '최대 보유 30분', '구조 붕괴', '일일 손실 USD 75', '17:30 KST 이후 진입 금지'],
+    status_reason: 'README §1 표: H1 미검증. 백테스트 상태 BLOCKED_NO_PIT_ELIGIBLE_TEST_EVENTS, 적격 이벤트 창 없음.',
+  },
+  'TH-W05-H2-REVERSAL': {
+    title: '영국 지표 발표 직후의 과잉 반응은 되돌려진다',
+    economic_hypothesis: '참가자가 헤드라인에 과잉 반응한 뒤 세부 내용(근원·서비스 물가, PPI, 성장 위험)을 읽으면서 첫 움직임이 발표 전 가격 쪽으로 되돌아간다.',
+    causal_mechanism: ['영국 지표 발표', '헤드라인 중심의 첫 충격', '세부 내용이 헤드라인과 상충', '50% 이상 되돌림', '첫 충격 반대 방향 종가'],
+    bullish_scenario: '첫 GBP 급락이 50% 이상 되돌려지고 아직 발표 전 가격 아래에서 상승 종가가 나오면 발표 전 가격 쪽으로 매수.',
+    bearish_scenario: '첫 GBP 급등이 50% 이상 되돌려지고 아직 발표 전 가격 위에서 하락 종가가 나오면 발표 전 가격 쪽으로 매도.',
+    neutral_scenario: '되돌림이 50% 미만이거나 발표 전 가격까지 남은 공간이 없으면 후보 없음.',
+    catalyst: ['영국 CPI', '영국 소매판매'],
+    trigger_conditions: ['유의미한 첫 충격 (|Z| ≥ 1.5)', '되돌림 ≥ 0.5', '직전 종가 대비 충격 반대 방향 이동', '가격이 현재가와 발표 전 가격 사이에 있음'],
+    invalidation_conditions: ['변동성 손절', '목표 = 발표 전 가격까지의 틱 수', '최대 보유 30분', '지속형 후보와 충돌하면 거래 안 함'],
+    status_reason: 'README §1 표: H2 미검증.',
+  },
+  'TH-W05-H3-SURPRISE': {
+    title: '발표 시점 기준 예상치 대비 서프라이즈가 가격 규칙을 개선한다',
+    economic_hypothesis: '실제치 − 발표 전 예상치(같은 단위)를 조건으로 쓰면, 같은 이벤트에서 가격만 쓰는 기준선보다 표본 외 성과가 나아진다.',
+    causal_mechanism: ['발표 전 예상치 고정', '최초 발표 실제치 관측', '%p 단위 서프라이즈', '기대 충격의 크기', '서프라이즈에 따른 가격 반응'],
+    bullish_scenario: '근원·서비스 물가가 동조하고 성장 우려가 없는 양(+)의 CPI 서프라이즈.',
+    bearish_scenario: '음(−)의 서프라이즈, 또는 스태그플레이션으로 읽히는 양의 서프라이즈.',
+    neutral_scenario: '예상 부합: 서프라이즈 ≈ 0.',
+    catalyst: ['영국 CPI'],
+    trigger_conditions: ['예상치 확보 시각 < 발표 시각', '최초 발표값 검증, 수정 없음', '실제치 이용 가능 시각 ≤ 판단 시각'],
+    invalidation_conditions: ['예상치 스냅숏 변경', '수정 감지', '단위 불일치'],
+    status_reason: 'README §1 표: H3는 예상치 부재로 차단. 과거 복원: 정식 이벤트 0건.',
+  },
+  'TH-UKCPI-2026-10': {
+    title: '영국 2026년 10월 CPI (11/18 16:00 KST) — GBP 반응, 방향 자동 결정 없음',
+    economic_hypothesis: '10월 CPI가 고정된 발표 전 예상치(헤드라인 3.7%, 근원 2.8%, 이전 3.5% / 2.8%)와 다르면 영란은행 기대(기준금리 4%)가 바뀌어 GBP가 재평가될 수 있다. 높은 CPI를 자동으로 GBP 매수로 연결하지 않는다.',
+    causal_mechanism: ['ONS 공식 실제치 수집', '서프라이즈 = 실제치 − 고정 예상치 (%p)', '영란은행 기대 경로 (가설)', 'M6B/6B 확정 봉 가격 반응', '기존 지속형·반전형 후보', 'LLM LONG/SHORT/WAIT/EXIT', '위험 엔진', '가상 브로커'],
+    bullish_scenario: '헤드라인·근원이 예상을 웃돌고 서비스 물가가 동조하면 t0+3분 이후 지속형 매수 후보.',
+    bearish_scenario: '예상 하회, 또는 에너지 주도·성장 부담으로 읽히는 예상 상회면 지속형 매도 또는 반전형.',
+    neutral_scenario: '예상 부합이거나 확정 봉이 부족하면(MISSING_BARS) 관망 → 거래 안 함.',
+    catalyst: ['UK_CPI_OCT_2026_RELEASE_2026_11_18'],
+    trigger_conditions: ['공식 실제치 수집·검증 (CPIH·전월비 아님)', '체결 가능한 최신 M6B 호가', '기존 전략 후보 존재', '모델이 후보 방향을 선택'],
+    invalidation_conditions: ['ONS 수정 → 신규 진입 차단', '오래된 호가', '17:30 KST 진입 마감', '17:55 KST 전량 정리', '검증된 표본 외 우위 없음'],
+    status_reason: '실시간 수집 중. ORDER_GO = NO_GO_NH_ORDERS_DISABLED, STRATEGY_EVIDENCE = INSUFFICIENT.',
+  },
+};
+
+function localize(D) {
+  for (const t of D.theses.data) {
+    const ko = THESIS_KO[t.thesis_id];
+    if (!ko) continue;
+    for (const v of t.versions) Object.assign(v, ko);
+    Object.assign(t.current, ko);
+  }
+  const deep = (o) => {
+    if (Array.isArray(o)) return o.map(deep);
+    if (o && typeof o === 'object') { for (const k of Object.keys(o)) o[k] = deep(o[k]); return o; }
+    return koText(o);
+  };
+  // 사람이 읽는 문장만 번역한다. ID, 상태 코드, 숫자, URL은 바뀌지 않는다(사전에 없는 값은 그대로).
+  deep(D.strategies); deep(D.traces); deep(D.events); deep(D.timeline); deep(D.research); deep(D.evidence); deep(D.graph);
+  deep(D.pnl); deep(D.orders); deep(D.health); deep(D.status); deep(D.replays); deep(D.decisions);
+  const titleById = Object.fromEntries(D.theses.data.map((t) => [t.thesis_id, t.current.title]));
+  for (const n of D.graph.nodes) if (n.type === 'Thesis' && titleById[n.id]) n.label = titleById[n.id];
+  return D;
+}
+
+</script>
+<script>
+const D = localize("__SNAPSHOT_DATA__");
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KST = 'Asia/Seoul';
+const kt = (iso, ms) => { if (!iso) return '—'; const d = new Date(iso); if (isNaN(d)) return '—'; const s = d.toLocaleTimeString('en-GB', {timeZone: KST, hour12: false}); return ms ? s + '.' + String(d.getMilliseconds()).padStart(3, '0') : s; };
+const kdt = (iso) => iso ? new Date(iso).toLocaleDateString('en-CA', {timeZone: KST}) + ' ' + kt(iso) : '—';
+const px = (v, s) => v == null ? '—' : Number(v).toFixed(String(s || '').startsWith('MGC') ? 1 : 4);
+const usd = (v) => v == null ? '—' : (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(v).toFixed(2);
+const msf = (v) => v == null ? '측정 안 함' : v >= 1000 ? (v / 1000).toFixed(1) + ' s' : Math.round(v) + ' ms';
+const sid = (x, n = 8) => x ? String(x).slice(0, n) : '—';
+function tone(s) {
+  if (!s) return ''; s = String(s).toUpperCase();
+  if (/^(LIVE|OK|OPEN|CONNECTED|READY|PASSED|RECONCILED|VALID|FILLED|GO|RELEASED|VALID_AT_T|LONG|ENTER_LONG|PASS)$/.test(s)) return 'pos';
+  if (/(DISCONNECTED|ERROR|REJECTED|FAILED|MISMATCH|NO_GO|SHORT|INVALID|REVISION)/.test(s)) return 'neg';
+  if (/(STALE|BLOCKED|AWAIT|CONNECTING|NOT_RECONCILED|UNKNOWN|INSUFFICIENT|UNVERIFIED|NOT_VERIFIED|PENDING|ACCEPTED|NOT_CONNECTED|NO_VERSION|PARTIAL)/.test(s)) return 'warn';
+  return '';
+}
+const pill = (s, t) => `<span class="pill ${t ?? tone(s)}" title="${esc(s ?? '')}">${esc(koCode(s) ?? '—')}</span>`;
+const actPill = (a, st) => a ? pill(a === 'LONG' ? 'ENTER_LONG' : a === 'SHORT' ? 'ENTER_SHORT' : a, /LONG/.test(a) ? 'pos' : /SHORT/.test(a) ? 'neg' : 'ai') : pill(st || 'NO_DECISION');
+const actText = (a, st) => koCode(a === 'LONG' ? 'ENTER_LONG' : a === 'SHORT' ? 'ENTER_SHORT' : a ?? st);
+const kv = (rows) => '<dl class="kv">' + rows.map(([k, v, c]) => `<div><dt>${esc(k)}</dt><dd class="${c || ''}" title="${esc(typeof v === 'string' && !v.startsWith('<') ? v : '')}">${v}</dd></div>`).join('') + '</dl>';
+const panel = (title, body, opts = {}) => `<div class="panel ${opts.cls || ''}" ${opts.style ? `style="${opts.style}"` : ''}><h2><span>${title}</span><span>${opts.right || ''}</span></h2><div class="body ${opts.bodyCls || ''}" ${opts.bodyStyle ? `style="${opts.bodyStyle}"` : ''}>${body}</div>${opts.src ? `<div class="src">출처: ${esc(opts.src)}</div>` : ''}</div>`;
+const host = (u) => { try { return new URL(u).hostname; } catch { return u || '—'; } };
+const empty = (label, hint) => `<div class="empty">${pill(label)} ${hint ? '<div style="margin-top:4px">' + esc(hint) + '</div>' : ''}</div>`;
+
+const S = D.status.data, H = D.health.data;
+const decisions = D.decisions.data;
+const traces = D.traces;
+const live = (D.events.data.live || [])[0];
+
+// ---------------------------------------------------------------- header
+$('#capt').textContent = kdt(D.captured_at) + ' KST';
+$('#top').innerHTML = `
+  <div class="brand"><b>THESIS TERMINAL</b><span>AI 매매 의사결정·실행 워크스테이션</span></div>
+  <div class="stat"><span class="k">전략</span><span class="v">${esc(S.active_strategy)}</span></div>
+  <div class="stat"><span class="k">상품</span><span class="v">M6BZ26 · 6BZ26</span></div>
+  <div class="stat"><span class="k">계좌</span><span class="v">${pill('DEMO', 'warn')} <span class="mute">읽기 전용</span></span></div>
+  <div class="stat"><span class="k">NH 시세 (저장 시점)</span><span class="v ${tone(S.feed.status)}">${esc(koCode(S.feed.status))}</span></div>
+  <div class="stat"><span class="k">데이터 지연 중앙값</span><span class="v">${msf((S.latency['6BZ26'] || {}).p50_ms)}</span></div>
+  <div class="stat"><span class="k">LLM</span><span class="v ${S.llm.status === 'CONNECTED' ? 'ai' : tone(S.llm.status)}">${esc(koCode(S.llm.status))}</span></div>
+  <div class="stat"><span class="k">위험관리</span><span class="v ${tone(S.risk.status)}">${esc(koCode(S.risk.status))}</span></div>
+  <div class="stat"><span class="k">NH 주문</span><span class="v">모의 ${esc(S.account.nh_demo_orders ?? 0)} · 실계좌 ${esc(S.account.nh_live_orders ?? 0)}</span></div>
+  <div class="stat"><span class="k">저장 시각 (KST)</span><span class="v">${kdt(D.captured_at)}</span></div>`;
+
+const VIEWS = [['cockpit', '트레이딩 콕핏'], ['thesis', 'Thesis 보드'], ['replay', '결정 재현'], ['research', '전략 연구'], ['evidence', '근거 라이브러리'], ['health', '시스템 상태']];
+$('#tabs').innerHTML = VIEWS.map(([id, l]) => `<button role="tab" data-v="${id}" aria-selected="false">${l}</button>`).join('');
+const rendered = {};
+function show(id) {
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === id)));
+  document.querySelectorAll('section.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + id));
+  if (!rendered[id]) { rendered[id] = true; RENDER[id](); }
+  history.replaceState(null, '', '#' + id);
+}
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+
+// ---------------------------------------------------------------- chart
+const C = {pos: '#35C9A5', neg: '#E4777D', ai: '#62A8FF', mute: '#91A0AF', event: '#E3B96D', line: '#2C3743', bg: '#1B2530', posDeep: '#1F9E80', negDeep: '#C9545B'};
+const KOFF = 9 * 3600;
+function markersFor(step, decs, sigs, orders, fills) {
+  const out = [];
+  const at = (iso) => Math.floor(new Date(iso).getTime() / 1000 / step) * step + KOFF;
+  for (const s of sigs) if (s.signal_time) out.push({time: at(s.signal_time), position: s.side === 'SHORT' ? 'aboveBar' : 'belowBar', shape: 'circle', color: s.side === 'SHORT' ? C.neg : C.pos, text: 'Q ' + koCode(s.side), size: 0.6});
+  for (const d of decs) if (d.timestamp) { const a = d.action ?? (d.llm_status === 'VALID' ? 'NO_ACTION' : 'LLM_FAIL'); out.push({time: at(d.timestamp), position: a === 'SHORT' ? 'aboveBar' : 'belowBar', shape: 'square', color: C.ai, text: actText(a)}); }
+  for (const o of orders) if (o.submitted_at) out.push({time: at(o.submitted_at), position: 'inBar', shape: 'circle', color: C.mute, text: '주문 ' + (o.side === 'LONG' ? '매수' : '매도')});
+  for (const f of fills) { const t = f.filled_at ?? f.order_submitted_at; if (t) out.push({time: at(t), position: f.side === 'LONG' ? 'belowBar' : 'aboveBar', shape: f.side === 'LONG' ? 'arrowUp' : 'arrowDown', color: f.side === 'LONG' ? C.posDeep : C.negDeep, text: '체결 ' + f.price}); }
+  return out.sort((a, b) => a.time - b.time);
+}
+function drawChart(host, sym, iv, opts = {}) {
+  const LW = window.LightweightCharts;
+  host.innerHTML = '';
+  const pack = D.candles[sym + ':' + iv] || {rows: [], quote_line: [], status: 'NO_DATA'};
+  let rows = pack.rows, ql = pack.quote_line;
+  if (opts.until) { const u = new Date(opts.until).getTime() / 1000; rows = rows.filter((c) => c.time + 60 <= u); ql = ql.filter((q) => q.time + 60 <= u); }
+  if (!rows.length && !ql.length) { host.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px">${pill('NO_DATA')}<span class="mute">이 구간에는 ${esc(sym)}의 체결·호가가 없습니다. 빈 구간을 임의로 채우지 않습니다.</span></div>`; return; }
+  const step = parseInt(iv, 10) * 60;
+  const ch = LW.createChart(host, {autoSize: true, layout: {background: {color: C.bg}, textColor: C.mute, fontFamily: 'Consolas, monospace', fontSize: 10.5},
+    grid: {vertLines: {color: 'rgba(44,55,67,.45)'}, horzLines: {color: 'rgba(44,55,67,.45)'}}, rightPriceScale: {borderColor: C.line}, timeScale: {borderColor: C.line, timeVisible: true, secondsVisible: false, rightOffset: 4}, crosshair: {mode: 0}});
+  const cs = ch.addSeries(LW.CandlestickSeries, {upColor: C.pos, downColor: C.neg, borderUpColor: C.pos, borderDownColor: C.neg, wickUpColor: C.pos, wickDownColor: C.neg, priceFormat: {type: 'price', precision: 4, minMove: 0.0001}});
+  cs.setData(rows.map((c) => ({time: c.time + KOFF, open: c.open, high: c.high, low: c.low, close: c.close})));
+  const qs = ch.addSeries(LW.LineSeries, {color: 'rgba(145,160,175,.55)', lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false});
+  const qd = []; for (const q of ql) { const t = Math.floor(q.time / step) * step + KOFF; if (qd.length && qd[qd.length - 1].time === t) qd[qd.length - 1].value = q.mid; else qd.push({time: t, value: q.mid}); }
+  qs.setData(qd);
+  const vs = ch.addSeries(LW.HistogramSeries, {priceFormat: {type: 'volume'}, priceLineVisible: false, lastValueVisible: false}, 1);
+  vs.setData(rows.map((c) => ({time: c.time + KOFF, value: c.volume || 0, color: c.close >= c.open ? 'rgba(53,201,165,.45)' : 'rgba(228,119,125,.45)'})));
+  ch.panes()[1]?.setHeight(60);
+  const target = qd.length > rows.length ? qs : cs;
+  const mk = markersFor(step, opts.decisions || [], opts.signals || [], opts.orders || [], opts.fills || []).filter((m) => !opts.until || m.time - KOFF <= new Date(opts.until).getTime() / 1000);
+  LW.createSeriesMarkers(target, mk);
+  ch.timeScale().fitContent();
+  // event vertical lines
+  const times = [...new Set([...rows.map((c) => c.time), ...qd.map((q) => q.time - KOFF)])].sort((a, b) => a - b);
+  const vl = (opts.vlines || []);
+  const place = () => {
+    host.querySelectorAll('.vline').forEach((n) => n.remove());
+    for (const v of vl) {
+      const t = new Date(v.time).getTime() / 1000; const a = times.find((x) => x + step > t); if (a === undefined) continue;
+      const x = ch.timeScale().timeToCoordinate(a + KOFF); if (x == null) continue;
+      const d = document.createElement('div'); d.className = 'vline'; d.style.left = x + 'px'; d.innerHTML = `<span>${esc(v.label)}</span>`; host.appendChild(d);
+    }
+  };
+  ch.timeScale().subscribeVisibleLogicalRangeChange(place); setTimeout(place, 50);
+  const future = vl.filter((v) => new Date(v.time).getTime() / 1000 > (times[times.length - 1] || 0) + step);
+  if (future.length) { const d = document.createElement('div'); d.style.cssText = 'position:absolute;right:70px;top:4px;font:10px var(--mono);color:var(--event);background:rgba(27,37,48,.9);padding:0 3px'; d.textContent = future.map((f) => f.label + ' ' + kt(f.time)).join(' · ') + ' →'; host.appendChild(d); }
+}
+const LEGEND = `<div class="legend"><span><span class="event">┆</span> 이벤트</span><span><span class="pos">●</span> Quant 신호</span><span><span class="ai">■</span> LLM 결정</span><span><span class="mute">●</span> 주문 제출</span><span>▲/▼ 체결</span><span>— 호가 중간값</span><span>시간축: KST</span><span style="margin-left:auto">NH 실시간 체결(FA) → 1분봉 (보간 없음) · 호가(FB) 중간값</span></div>`;
+function eventLines(ev) { const out = []; if (ev?.scheduled_utc) out.push({time: ev.scheduled_utc, label: '영국 CPI 발표'}); if (ev?.actual_received_at) out.push({time: ev.actual_received_at, label: '영국 CPI 실제치 수신'}); return out; }
+
+// ---------------------------------------------------------------- trace
+function traceHtml(t) {
+  const L = t.llm, ev = t.event_snapshot || {}, R = t.risk, M = t.market_snapshot || {};
+  const mk = Object.entries(M.instruments || {}).map(([s, m]) => `<tr><td class="num">${esc(s)}</td><td class="num r">${px(m.quote?.bid)}</td><td class="num r">${px(m.quote?.ask)}</td><td class="num r">${m.spread_ticks ?? '—'}</td><td>${pill(m.quote_fresh ? 'FRESH' : m.quote ? 'STALE' : 'NO_QUOTE', m.quote_fresh ? 'pos' : 'warn')}</td><td class="num mute">${m.features ? 'z=' + Number(m.features.z).toFixed(2) : '없음'}</td></tr>`).join('');
+  const chips = (a, c) => a?.length ? `<div class="chips">${a.map((x) => pill(x, c)).join('')}</div>` : '<span class="mute">기록 없음</span>';
+  return `<ol class="trace">
+  <li class="t-event"><h4>1. 이벤트</h4><div class="num mute" style="font-size:10.5px">${esc(t.event_id)}</div>${kv([['발표 시각', kdt(ev.release_time) + ' KST'], ['실제치 (모델에 전달된 값)', ev.actual ?? '없음 — 아직 발표 전', ev.actual == null ? 'warn' : ''], ['예상치 / 이전치', `${ev.consensus ?? '—'} / ${ev.previous ?? '—'}`], ['근원 실제 / 예상 / 이전', `${ev.core_actual ?? '없음'} / ${ev.core_consensus ?? '—'} / ${ev.core_previous ?? '—'}`], ['서프라이즈 (%p)', ev.surprise_pp ?? '없음'], ['영란은행 기준금리 %', ev.bank_rate_percent ?? '없음']])}</li>
+  <li><h4>2. 시장 스냅숏 <span class="num" style="float:right">${kt(M.as_of, 1)}</span></h4><div class="num mute" style="font-size:10.5px">${esc(t.market_snapshot_id)}</div><table><thead><tr><th>종목</th><th class="r">매수호가</th><th class="r">매도호가</th><th class="r">스프레드(틱)</th><th>최신 여부</th><th>반응 지표</th></tr></thead><tbody>${mk}</tbody></table></li>
+  <li class="${t.signals.length ? 't-pos' : ''}"><h4>3. Quant 신호</h4>${t.signals.length ? t.signals.map((s) => `<div class="num">${esc(s.strategy)} ${pill(s.side)} 손절 ${s.stop_ticks}틱 · 목표 ${s.target_ticks}틱 · ${s.holding_minutes}분</div>`).join('') : pill('NO_SIGNAL') + ' <span class="mute">엔진 입력 패킷에 Quant 후보가 없었습니다.</span>'}</li>
+  <li><h4>4. Thesis 버전</h4>${t.thesis_links.map((l) => `<div class="num">${esc(l.thesis_id)} v${l.thesis_version} ${pill(l.link_type, 'warn')}</div>`).join('') || '<span class="mute">없음</span>'}<div class="mute" style="font-size:10.5px">엔진은 thesis ID를 기록하지 않습니다. 연결은 이벤트 ID로 추론한 것입니다.</div></li>
+  <li class="t-ai"><h4>5. LLM 출력 <span class="num" style="float:right">${kt(L.received_at, 1)}</span></h4><div style="margin:4px 0">${actPill(L.action, L.status)} ${pill(L.status)} ${t.engine_decision ? pill('엔진: ' + koCode(t.engine_decision.action), 'ai') : ''}</div>${kv([['모델 (요청값)', `${esc(L.model_name ?? '—')} · ${esc(L.provider ?? '—')}`], ['모델 버전', L.model_version ?? '확인 안 됨 (' + (L.model_identity_basis ?? '—') + ')', 'mute'], ['프롬프트 버전', L.prompt_version ?? '엔진 미기록', 'mute'], ['확신도', L.confidence ?? '—'], ['사유 코드', esc(L.reason_code ?? L.error_type ?? '—')], ['경제적 경로', esc(L.economic_channel ?? '—')], ['결정 소요 시간', msf(L.latency_ms)], ['토큰 입력 / 출력', L.usage ? `${L.usage.input_tokens} / ${L.usage.output_tokens}` : '—']])}<div class="mute" style="font-size:11px;margin-top:4px">근거</div>${chips(L.supporting_evidence, 'pos')}<div class="mute" style="font-size:11px;margin-top:4px">반대 근거</div>${chips(L.counter_evidence, 'warn')}</li>
+  <li class="t-${tone(R.result) || 'x'}"><h4>6. 위험 판정</h4>${pill(R.result)} <span class="num">${esc(R.engine_outcome ?? '엔진 결과 기록 없음')}</span><div class="mute" style="font-size:11.5px">${esc(R.explanation)}</div></li>
+  <li><h4>7. 주문</h4>${t.orders.length ? t.orders.map((o) => `<div class="num">${o.side === 'LONG' ? '매수' : '매도'} ${o.quantity} ${esc(o.symbol)} @ ${px(o.limit)} ${pill(o.status)} ${pill(o.scope, 'warn')}</div>`).join('') : pill(t.order_state) + ` <span class="mute">NH로 보낸 주문: ${t.nh_orders ?? 0}건</span>`}</li>
+  <li><h4>8. 체결</h4>${t.fills.length ? t.fills.map((f) => `<div class="num">${f.quantity} @ ${px(f.price)} ${pill(f.scope, 'warn')}</div>`).join('') : pill('NO_FILL')}</li>
+  <li><h4>9. 손익 / 최종 상태</h4>${kv([['최종 상태', esc(koCode(t.final_status))], ['결정 후 포지션', t.position_after ?? '—'], ['실현 손익', t.pnl ?? '없음 — 체결 없음', 'mute']])}</li></ol>`;
+}
+
+// ---------------------------------------------------------------- views
+const RENDER = {};
+RENDER.cockpit = () => {
+  const ev = live;
+  const evHtml = ev ? `<div style="font-weight:600;font-size:12.5px">${esc(ev.name)} ${pill(ev.state, ev.state === 'RELEASED' ? 'event' : undefined)}</div><div class="num mute" style="font-size:10.5px">${esc(ev.event_id)}</div>
+    ${kv([['발표 예정 (KST)', kdt(ev.scheduled_utc)], [ev.seconds_since_release != null ? '발표 후 경과 (저장 시점)' : '발표까지 (저장 시점)', ev.seconds_since_release != null ? Math.round(ev.seconds_since_release / 60) + '분' : Math.round((ev.seconds_to_release || 0) / 60) + '분', 'event']])}
+    <table class="tight" style="margin-top:6px"><thead><tr><th>지표</th><th class="r">예상</th><th class="r">이전</th><th class="r">실제</th><th class="r">차이</th></tr></thead><tbody>${ev.metrics.map((m) => `<tr><td>${esc(m.metric)}</td><td class="num r">${m.consensus ?? '—'}</td><td class="num r">${m.previous ?? '—'}</td><td class="num r">${m.actual != null ? `<span class="event">${m.actual}</span>` : `<span class="warn">${ev.state === 'SCHEDULED' ? '—' : '대기'}</span>`}</td><td class="num r">${m.surprise_pp ?? '—'}</td></tr>`).join('')}</tbody></table>
+    ${kv([['데이터 상태', esc(koCode(ev.data_status)), tone(ev.data_status)], ['최근 ONS 확인', kt(ev.last_poll?.received_at ?? ev.last_poll?.at) + ' · ' + ev.poll_count + '회'], ['예상치 고정 시각', kt(ev.consensus_locked_at)], ['실제치 수신', ev.actual_received_at ? kt(ev.actual_received_at, 1) : '—'], ['관련 상품', ev.instruments.filter(Boolean).join(' · ')]])}
+    <div class="mute" style="font-size:11px;margin-top:6px">동시 발표</div><div class="chips" style="margin-top:3px">${ev.simultaneous.map((s) => pill(s)).join('')}</div>
+    <div class="mute" style="font-size:11px;margin-top:6px">관련 Thesis</div>${ev.thesis_ids.map((t) => `<div class="num ai" style="font-size:11.5px">${esc(t)}</div>`).join('')}
+    <div class="mute" style="font-size:11px;margin-top:6px">출처</div>${ev.sources.map((s) => `<div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}: ${esc(host(s.url))}</a></div>`).join('')}` : empty('NO_DATA');
+  const strat = D.strategies.data.strategies.map((s) => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b style="font-weight:500">${esc(s.label)}</b>${pill(s.signal, s.signal === 'LONG' ? 'pos' : s.signal === 'SHORT' ? 'neg' : '')}</div><div class="mute" style="font-size:11.5px">${esc(s.reason)}</div><div class="num mute" style="font-size:10.5px">${s.as_of ? '패킷 ' + kt(s.as_of) + ' · ' : ''}${esc(s.config_version)} · ${esc(koText(s.validation_status))}</div></div>`).join('');
+  const last = decisions[decisions.length - 1];
+  const lt = last ? traces[last.decision_id] : null;
+  const llm = last ? `<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="mute" style="font-size:10.5px;letter-spacing:.08em">최근 결정</div><div class="big ${last.action === 'LONG' ? 'pos' : last.action === 'SHORT' ? 'neg' : 'ai'}">${esc(actText(last.action, last.llm_status))}</div></div><button id="insp" style="background:rgba(98,168,255,.1);border:1px solid rgba(98,168,255,.6);color:var(--ai);font:inherit;font-size:11.5px;padding:5px 10px;border-radius:2px;cursor:pointer">결정 상세 보기</button></div>
+    ${kv([['결정 시각', kt(last.timestamp, 1) + ' KST'], ['모델', `${esc(last.model_name)} · ${esc(last.provider)}`], ['모델 버전', '서버 확인 안 됨', 'mute'], ['프롬프트 버전', '기록 없음', 'mute'], ['이벤트', esc(last.event_id)], ['엔진 행동 / 방향 / 수량', `${koCode(last.engine_action) ?? '—'} / ${last.side ?? '—'} / ${last.quantity ?? '—'}`], ['확신도', last.confidence ?? '제공 안 됨'], ['사유 코드', esc(last.reason_code ?? '—')], ['경제적 경로', esc(last.economic_channel ?? '—')], ['결정 소요 시간', msf(last.latency_ms)], ['Thesis', lt?.thesis_links?.[0] ? lt.thesis_links[0].thesis_id + ' v' + lt.thesis_links[0].thesis_version + ' (추론)' : '—']])}
+    <div class="chain" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="mute">LLM</span>${actPill(last.action, last.llm_status)}<span class="mute">→ 위험</span>${pill(last.risk_result)}<span class="mute">→ 주문</span>${pill(last.order_state)}<span class="mute">→ 체결</span>${pill(last.fill_ids.length ? 'FILLED' : 'NO_FILL')}</div><div class="num mute" style="font-size:10.5px;margin-top:3px">${esc(last.engine_outcome)}</div>` : empty(S.llm.status === 'LLM_NOT_CONNECTED' ? 'LLM_NOT_CONNECTED' : 'NO_DECISION');
+  const P = D.positions.data, p = P.positions[0], E = D.pnl.data.engine, LIM = D.pnl.data.limits, O = D.orders.data;
+  const exec = p ? `<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="mute" style="font-size:10.5px">포지션 M6B</div><div class="num" style="font-size:17px;font-weight:600">${p.position === 0 ? '없음' : p.position}</div></div><div><div class="mute" style="font-size:10.5px">평가 손익</div><div class="num" style="font-size:17px;font-weight:600">${usd(E.unrealized)}</div></div><div><div class="mute" style="font-size:10.5px">당일 손익</div><div class="num" style="font-size:17px;font-weight:600">${usd(E.day_pnl)}</div></div></div>
+    ${kv([['평균 진입가', px(p.average_entry)], ['주문 상태', O.orders.length ? pill(O.orders[O.orders.length - 1].status) : pill('ORDER_NOT_SUBMITTED')], ['미체결 주문', O.open_orders.length + '건'], ['당일 진입', `${p.entries_today} / ${LIM.entries_per_day}회`], ['손실 한도 거래당 · 일', `$${LIM.loss_per_trade_usd} · $${LIM.loss_per_day_usd}`], ['최대 계약 · 보유', `${LIM.max_contracts}계약 · ${LIM.max_holding_minutes}분`], ['강제 청산', p.blocked ? pill('ENTRIES BLOCKED', 'neg') : '발동 안 함'], ['계좌 대사', pill(P.reconciliation.status)], ['NH 계좌', `${koText(P.reconciliation.nh_account)} · NH 주문 0건`, 'mute']])}` : empty('NO_ENGINE_STATE');
+  $('#v-cockpit').innerHTML = `<div class="grid cockpit">
+    ${panel('이벤트 · Thesis 모니터', evHtml, {src: 'event_manifest · consensus_snapshot · event_capture'})}
+    <div class="panel"><h2><span>시세 차트 <span class="mute" style="text-transform:none;letter-spacing:0">(저장본)</span></span><span id="cst"></span></h2>
+      <div class="toolbar"><div class="seg" id="symseg" role="radiogroup" aria-label="상품"><button role="radio" aria-checked="true" data-v="6BZ26">6BZ26</button><button role="radio" aria-checked="false" data-v="M6BZ26">M6BZ26</button></div><div class="seg" id="ivseg" role="radiogroup" aria-label="간격"><button role="radio" aria-checked="true" data-v="1m">1m</button><button role="radio" aria-checked="false" data-v="5m">5m</button><button role="radio" aria-checked="false" data-v="15m">15m</button></div></div>
+      <div class="chart" id="chart"></div>${LEGEND}</div>
+    <div class="stack">${panel('전략 신호', strat, {right: '<span class="pill">모드 ' + esc(D.strategies.data.execution_mode) + '</span>'})}${panel('<span class="ai">LLM 결정</span>', llm, {right: pill(S.llm.status, 'ai'), style: 'border-color:rgba(98,168,255,.4)'})}${panel('실행 모니터', exec, {right: pill('FAKE_BROKER_ONLY', 'warn'), src: '엔진 저널과 가상 브로커 대조 · 수수료: ' + E.fee_basis})}</div>
+  </div><div style="margin-top:6px">${blotter()}</div>`;
+  let sym = '6BZ26', iv = '1m';
+  const redraw = () => { $('#cst').innerHTML = '<span class="pill">' + esc(koCode((D.candles[sym + ':' + iv] || {}).status || 'NO_DATA')) + ' (저장 시점)</span>'; drawChart($('#chart'), sym, iv, {decisions, signals: D.signals.data, orders: O.orders, fills: D.fills.data.fills, vlines: eventLines(live)}); };
+  const seg = (id, set) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); set(b.dataset.v); redraw(); });
+  seg('#symseg', (v) => sym = v); seg('#ivseg', (v) => iv = v);
+  redraw();
+  $('#insp')?.addEventListener('click', () => { show('replay'); selectDecision(last.decision_id); });
+  wireBlotter();
+};
+
+function blotter() {
+  const rows = [...decisions].reverse().map((d) => `<tr class="click" data-d="${esc(d.decision_id)}"><td class="num">${kt(d.timestamp)}</td><td class="num ai">${sid(d.decision_id)}</td><td class="num mute">${esc(d.model_name)}</td><td>${pill(d.llm_status)}</td><td>${actPill(d.action, d.llm_status)}</td><td class="num r">${d.confidence ?? '—'}</td><td class="num mute">${esc(d.reason_code ?? '—')}</td><td class="num r">${d.signal_count}</td><td>${pill(d.risk_result)}</td><td class="num mute">${esc(d.engine_outcome ?? '—')}</td><td>${pill(d.order_state)}</td><td class="num">${esc(koCode(d.final_status))}</td><td class="num r">${msf(d.latency_ms)}</td></tr>`).join('');
+  const O = D.orders.data, F = D.fills.data;
+  const risk = [...D.risk_events.data].reverse().map((r) => `<tr><td class="num r mute">${r.seq}</td><td class="num">${esc(r.kind)}</td><td class="num mute" style="max-width:700px;overflow:hidden;text-overflow:ellipsis">${Object.keys(r.payload || {}).length ? esc(JSON.stringify(r.payload)) : '—'}</td></tr>`).join('');
+  const logs = [...D.timeline].reverse().map((r) => `<tr><td class="num">${kt(r.t)}</td><td>${pill(r.type, r.type === 'LLM_DECISION' ? 'ai' : /EVENT|ACTUAL|CONSENSUS/.test(r.type) ? 'event' : tone(r.type))}</td><td class="mute">${esc(r.label)}</td></tr>`).join('');
+  const tabs = [['dec', `결정 <span class="mute num">${decisions.length}</span>`, `<table><thead><tr><th>시각 KST</th><th>결정 ID</th><th>모델</th><th>LLM</th><th>행동</th><th class="r">확신도</th><th>사유</th><th class="r">신호</th><th>위험 판정</th><th>엔진 결과</th><th>주문</th><th>최종</th><th class="r">소요</th></tr></thead><tbody>${rows}</tbody></table>`],
+    ['ord', `주문 <span class="mute num">${O.orders.length}</span>`, O.orders.length ? '' : empty('ORDER_NOT_SUBMITTED', `제출된 주문이 없습니다. NH DEMO로 보낸 주문: ${O.nh_orders_submitted ?? 0}건. ${O.scope_note}`)],
+    ['fil', `체결 <span class="mute num">${F.fills.length}</span>`, F.fills.length ? '' : empty('NO_FILL', '체결 기록이 없습니다. 접수된 주문을 체결로 표시하지 않습니다.')],
+    ['risk', '위험 이벤트', `<table><thead><tr><th class="r">순번</th><th>엔진 저널 기록</th><th>내용</th></tr></thead><tbody>${risk}</tbody></table>`],
+    ['log', '시스템 로그', `<table><thead><tr><th>시각 KST</th><th>유형</th><th>내용</th></tr></thead><tbody>${logs}</tbody></table>`]];
+  return `<div class="panel"><h2 style="text-transform:none;letter-spacing:0"><span id="btabs">${tabs.map(([id, l], i) => `<button data-b="${id}" style="background:none;border:0;border-bottom:2px solid ${i ? 'transparent' : 'var(--ai)'};color:${i ? 'var(--mute)' : 'var(--ink)'};font:inherit;font-size:11.5px;padding:5px 9px;cursor:pointer">${l}</button>`).join('')}</span></h2>${tabs.map(([id, , body], i) => `<div class="body" data-bp="${id}" style="max-height:300px;${i ? 'display:none' : ''}">${body}</div>`).join('')}</div>`;
+}
+function wireBlotter() {
+  $('#btabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#btabs button').forEach((x) => { x.style.borderBottomColor = x === b ? 'var(--ai)' : 'transparent'; x.style.color = x === b ? 'var(--ink)' : 'var(--mute)'; }); document.querySelectorAll('[data-bp]').forEach((p) => p.style.display = p.dataset.bp === b.dataset.b ? '' : 'none'); });
+  document.querySelectorAll('tr[data-d]').forEach((tr) => tr.addEventListener('click', () => { show('replay'); selectDecision(tr.dataset.d); }));
+}
+
+RENDER.thesis = () => {
+  const list = D.theses.data;
+  const draw = (id) => {
+    const t = list.find((x) => x.thesis_id === id) || list[0], v = t.current;
+    const docs = Object.fromEntries(D.evidence.data.documents.map((d) => [d.document_id, d]));
+    const refs = (a) => a.length ? a.map((r) => { const d = docs[r]; return `<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="num ai" style="font-size:10.5px">${esc(r)}</span> ${d ? pill(d.kind) : ''}<div>${esc(d ? d.title : '라이브러리에 없는 문서')}</div>${d?.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px">${esc(d.url)}</a>` : ''}${d?.path ? `<div class="num mute" style="font-size:10.5px">${esc(d.path)}</div>` : ''}</div>`; }).join('') : '<span class="mute">없음</span>';
+    const ol = (a) => '<ol style="margin:0;padding-left:18px">' + a.map((x) => `<li style="margin:2px 0">${esc(x)}</li>`).join('') + '</ol>';
+    $('#thd').innerHTML = `${panel('Thesis 개요', `<div class="grid split" style="grid-template-columns:1fr 300px;gap:18px"><div><div class="num mute" style="font-size:10.5px">${esc(t.thesis_id)} · 버전 ${v.version}</div><h1 style="margin:2px 0 6px;font-size:16px">${esc(v.title)}</h1><p style="margin:0">${esc(v.economic_hypothesis)}</p><p class="warn" style="margin:8px 0 0;font-size:11.5px">${esc(v.status_reason)}</p></div>${kv([['상품', esc(v.instrument)], ['전략 유형', esc(v.strategy_type)], ['확신도', v.confidence ?? '지정 안 됨', 'mute'], ['작성 주체', '연구 문서 가져오기'], ['모델 생성 여부', v.generated_by_model ?? '아니오', 'mute'], ['유효 시작', kdt(v.valid_from)], ['유효 종료', v.valid_until ? kdt(v.valid_until) : '열림'], ['원문', `${esc(v.source_document)} @ ${esc(v.source_commit)}`]])}</div><div class="mute" style="font-size:11px;margin-top:8px">Thesis는 판단의 근거일 뿐 주문을 만들지 않습니다. 주문은 LLM 결정 엔진이 내리고 위험 엔진을 통과해야만 나갑니다.</div>`, {right: pill(v.status)})}
+      <div style="margin-top:6px">${panel('경제적 인과관계', '<div class="steps">' + v.causal_mechanism.map((s, i) => `<span class="s">${esc(s)}</span>${i < v.causal_mechanism.length - 1 ? '<span class="mute">→</span>' : ''}`).join('') + '</div>')}</div>
+      <div class="grid cards3" style="margin-top:6px">${panel('<span class="pos">강세 시나리오</span>', esc(v.bullish_scenario))}${panel('<span class="neg">약세 시나리오</span>', esc(v.bearish_scenario))}${panel('중립 시나리오', esc(v.neutral_scenario))}</div>
+      <div class="grid cards3" style="margin-top:6px">${panel('<span class="event">촉매</span>', '<div class="chips">' + v.catalyst.map((c) => pill(c, 'event')).join('') + '</div>')}${panel('진입 조건', ol(v.trigger_conditions))}${panel('<span class="neg">무효화 조건</span>', ol(v.invalidation_conditions))}</div>
+      <div class="grid cards2" style="margin-top:6px">${panel('근거 자료', refs(v.evidence_refs))}${panel('<span class="warn">반대 논거 · 상충 근거</span>', refs(v.counter_evidence_refs))}</div>
+      <div class="grid split" style="grid-template-columns:300px 1fr;margin-top:6px">${panel('버전 이력', `<table><thead><tr><th>버전</th><th>상태</th><th>유효 시작 KST</th><th>커밋</th></tr></thead><tbody>${[...t.versions].reverse().map((x) => `<tr><td class="num">v${x.version}</td><td>${pill(x.status)}</td><td class="num">${kdt(x.valid_from)}</td><td class="num mute">${esc(x.source_commit)}</td></tr>`).join('')}</tbody></table>`, {src: '정정은 기존 내용을 고치지 않고 새 버전으로 추가'})}
+      ${panel('관련 결정 → 거래', t.related_decisions.length ? `<table><thead><tr><th>시각 KST</th><th>결정</th><th>행동</th><th>위험</th><th>주문</th><th>체결</th><th>최종</th></tr></thead><tbody>${[...t.related_decisions].reverse().map((d) => `<tr class="click" data-d="${esc(d.decision_id)}"><td class="num">${kt(d.timestamp)}</td><td class="num ai">${sid(d.decision_id)}</td><td>${actPill(d.action, d.llm_status)}</td><td>${pill(d.risk_result)}</td><td>${pill(d.order_state)}</td><td>${pill(d.fill_ids.length ? 'FILLED' : 'NO_FILL')}</td><td class="num">${esc(koCode(d.final_status))}</td></tr>`).join('')}</tbody></table>` : empty('NO_DECISION', '이 Thesis의 촉매 이벤트에 연결된 엔진 결정이 없습니다.'), {right: pill('INFERRED_BY_EVENT_ID', 'warn'), src: '성과 귀속: ' + koCode(t.performance_attribution.status)})}</div>`;
+    document.querySelectorAll('#thl button').forEach((b) => b.style.background = b.dataset.t === t.thesis_id ? 'rgba(44,55,67,.5)' : 'none');
+    document.querySelectorAll('#thd tr[data-d]').forEach((tr) => tr.addEventListener('click', () => { show('replay'); selectDecision(tr.dataset.d); }));
+  };
+  $('#v-thesis').innerHTML = `<div class="grid split" style="grid-template-columns:260px 1fr">${panel('Thesis 목록', `<div id="thl">${list.map((t) => `<button data-t="${esc(t.thesis_id)}" style="display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:8px 2px;cursor:pointer;background:none"><div style="display:flex;justify-content:space-between;gap:6px"><span class="num ai" style="font-size:10.5px">${esc(t.thesis_id)}</span>${pill(t.current.status)}</div><div style="margin-top:3px">${esc(t.current.title)}</div><div class="num mute" style="font-size:10.5px">v${t.current.version} · ${esc(t.current.instrument)} · ${esc(t.current.strategy_type)}</div></button>`).join('')}</div>`)}<div id="thd"></div></div>`;
+  $('#thl').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) draw(b.dataset.t); });
+  draw('TH-UKCPI-2026-10');
+};
+
+let selectDecision = () => {};
+RENDER.replay = () => {
+  const tl = D.timeline, times = tl.map((i) => new Date(i.t).getTime()), min = Math.min(...times), max = Math.max(...times, new Date(D.captured_at).getTime()), span = Math.max(1, max - min);
+  const pos = (t) => ((new Date(t).getTime() - min) / span * 100) + '%';
+  const colour = {LLM_DECISION: 'var(--ai)', EVENT_SCHEDULED: 'var(--event)', CONSENSUS_LOCKED: 'var(--event)', FIRST_OBSERVED_OFFICIAL_ACTUAL: 'var(--event)', ORDER_SUBMITTED: 'var(--pos)', STREAM_DISCONNECTED: 'var(--neg)'};
+  const hours = []; for (let h = Math.ceil(min / 3600e3) * 3600e3; h <= max; h += 3600e3) hours.push(h);
+  $('#v-replay').innerHTML = `${panel('재현 타임라인', `<div style="position:relative;height:52px;margin:0 8px">
+      <div style="position:absolute;left:0;right:0;top:26px;height:1px;background:var(--line)"></div>
+      ${hours.map((h) => `<div style="position:absolute;top:26px;height:8px;border-left:1px solid var(--line);left:${pos(new Date(h).toISOString())}"><span class="num mute" style="position:absolute;left:3px;top:8px;font-size:9.5px">${kt(new Date(h).toISOString()).slice(0, 5)}</span></div>`).join('')}
+      ${tl.map((i) => `<button title="${esc(kt(i.t) + ' · ' + i.type + ' · ' + i.label)}" data-d="${i.type === 'LLM_DECISION' ? esc(i.id) : ''}" style="position:absolute;top:${i.type === 'LLM_DECISION' ? 17 : 20}px;left:${pos(i.t)};transform:translateX(-50%);width:${i.type === 'LLM_DECISION' ? 8 : 6}px;height:${i.type === 'LLM_DECISION' ? 18 : 12}px;border:0;padding:0;border-radius:1px;background:${colour[i.type] || 'var(--mute)'};cursor:${i.type === 'LLM_DECISION' ? 'pointer' : 'default'}"></button>`).join('')}
+      <div id="tcur" style="position:absolute;top:0;bottom:0;border-left:1px solid var(--ink);display:none"><span class="num" id="tcurl" style="position:absolute;left:3px;top:-2px;font-size:10px;background:var(--bg2);padding:0 3px;white-space:nowrap"></span></div></div>
+      <div class="legend" style="border:0;padding:0"><span><span class="ai">▮</span> LLM 결정 (클릭)</span><span><span class="event">▮</span> 이벤트·예상치</span><span><span class="pos">▮</span> 주문</span><span><span class="neg">▮</span> 스트림 끊김</span><span style="margin-left:auto">각 결정은 그 시점 t에 알 수 있던 정보만으로 보여 줍니다.</span></div>`, {right: '<button id="rprev" class="pill" style="background:none;color:var(--ink);cursor:pointer">‹ 이전</button> <button id="rnext" class="pill" style="background:none;color:var(--ink);cursor:pointer">다음 ›</button>'})}
+    <div class="grid replay" style="grid-template-columns:minmax(240px,22%) 1fr minmax(330px,30%);margin-top:6px">
+      <div class="stack"><div id="rknown"></div><div id="rpost"></div></div>
+      <div class="panel"><h2><span>과거 시세 차트 — t 시점 기준</span><span id="rst"></span></h2><div class="chart" id="rchart"></div>${LEGEND}</div>
+      <div id="rinsp"></div></div>`;
+  const ids = decisions.map((d) => d.decision_id);
+  let cur = null;
+  selectDecision = (id) => {
+    if (!rendered.replay) { rendered.replay = true; RENDER.replay(); }
+    cur = id; const r = D.replays[id], t = r.decision;
+    $('#tcur').style.display = ''; $('#tcur').style.left = pos(r.at); $('#tcurl').textContent = 't = ' + kt(r.at, 1) + ' KST';
+    const ev = r.event;
+    $('#rknown').innerHTML = panel('t 시점에 알던 정보', kv([['t (KST)', kdt(r.at)], ['그때까지 결정 수', r.decisions_so_far], ['이 결정', sid(id)], ['t 시점 이벤트 상태', pill(ev?.state, ev?.state === 'RELEASED' ? 'event' : undefined)], ...(ev?.metrics || []).map((m) => [m.metric, `예상 ${m.consensus ?? '—'} · 실제 ${m.actual ?? '없음'}`]), ['마지막 확정 봉', kt(r.integrity.max_candle_end)]]) + '<div class="mute" style="font-size:11px;margin-top:6px">t 시점에 유효한 Thesis 버전</div>' + r.theses.map((x) => `<div style="display:flex;justify-content:space-between;gap:6px"><span class="num" style="font-size:11px">${esc(x.thesis_id)}${x.version_valid_at_t ? ' v' + x.version_valid_at_t : ''}</span>${pill(x.status)}</div>`).join(''), {right: pill(r.integrity.future_data_in_model_input ? 'FUTURE_DATA_LEAK' : 'NO_FUTURE_DATA', r.integrity.future_data_in_model_input ? 'neg' : 'pos'), src: 't 이전에 닫힌 분봉만 사용 · 모델 입력의 시점 검사 완료'});
+    $('#rpost').innerHTML = panel('<span class="warn">t 이후 — 사후 결과</span>', '<div class="mute" style="font-size:11.5px">t 이후에 생긴 정보입니다. t 시점의 어떤 결정에도 쓰일 수 없었습니다.</div>' + kv([['최종 상태', esc(koCode(r.outcome?.final_status ?? '—'))], ['체결', (r.outcome?.fills || []).length + '건'], ['이후 결정', r.later_decisions + '건']]));
+    $('#rinsp').innerHTML = panel('<span class="ai">결정 상세</span>', traceHtml(t), {right: actPill(t.llm.action, t.llm.status), bodyStyle: 'max-height:640px'});
+    $('#rst').innerHTML = pill('HISTORICAL_SNAPSHOT');
+    const known = decisions.filter((d) => new Date(d.timestamp) <= new Date(r.at));
+    drawChart($('#rchart'), '6BZ26', '1m', {until: r.at, decisions: known, signals: t.signals, orders: [], fills: [], vlines: eventLines(ev)});
+  };
+  $('#v-replay').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (b && b.dataset.d) selectDecision(b.dataset.d); });
+  $('#rprev').addEventListener('click', () => { const i = ids.indexOf(cur); if (i > 0) selectDecision(ids[i - 1]); });
+  $('#rnext').addEventListener('click', () => { const i = ids.indexOf(cur); if (i < ids.length - 1) selectDecision(ids[i + 1]); });
+  if (ids.length) selectDecision(ids[ids.length - 1]); else $('#rinsp').innerHTML = panel('결정 상세', empty('NO_DECISION'));
+};
+
+RENDER.research = () => {
+  const R = D.research.data;
+  const sc = 'slip_1';
+  const na = '<span class="mute">n/a</span>';
+  const v = (x, f = String) => x == null ? na : f(x);
+  const rows = R.strategies.map((s) => { const c = s.scenarios?.[sc]; const m = c?.metrics || {}; const nt = !c || !c.trades; return `<tr><td>${esc(s.label)}</td><td>${pill(c?.mode ?? s.offline_status, 'warn')}</td><td class="num r">${v(c?.eligible_events)}</td><td class="num r">${v(c?.excluded_events)}</td><td class="num r">${v(c?.signals)}</td><td class="num r">${v(c?.trades)}</td><td class="num r">${nt ? na : usd(m.net_usd)}</td><td class="num r">${v(m.win_rate, (n) => (n * 100).toFixed(0) + '%')}</td><td class="num r">${v(m.profit_factor)}</td><td class="num r">${nt ? na : usd(m.mdd_usd)}</td></tr>`; }).join('');
+  const bars = (obj, col) => { const e = Object.entries(obj || {}); const mx = Math.max(1, ...e.map(([, n]) => n)); return e.map(([k, n]) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 40% 34px;gap:8px;align-items:center;margin:3px 0"><span class="num" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(k)}">${esc(k)}</span><span class="bar"><i style="width:${n / mx * 100}%;background:${col}"></i></span><span class="num" style="text-align:right">${n}</span></div>`).join(''); };
+  const L = R.strategies.find((s) => s.strategy_id === 'LLM_DECISION')?.live || {};
+  $('#v-research').innerHTML = `${panel('전략 연구 · 평가', `<div class="grid cards3" style="gap:20px">${kv([['오프라인 백테스트', esc(koCode(R.offline_backtest.status)), 'warn'], ['배포 승인', esc(koCode(R.offline_backtest.deployment_gate)), 'warn']])}${kv([['고정한 과거 이벤트', R.historical_recovery.frozen_events + '건'], ['시점 적격(정식) 이벤트', R.historical_recovery.formal_events + '건', 'warn'], ['모의 거래', R.historical_recovery.actual_simulated_trades + '건']])}${kv([['표시 기준', '비용 차감 후'], ['샤프 지수', esc(koCode(R.sharpe.status)), 'mute'], ['비용 시나리오', '슬리피지 편도 1틱']])}</div><p class="mute" style="font-size:11.5px;margin:8px 0 0">${esc(R.historical_recovery.uncertainty)} 실시간 SHADOW LLM 프로세스는 없으며, 정책 비교는 같은 이벤트를 독립적으로 오프라인 재실행해서만 합니다.</p>`, {right: pill(D.research.status, 'warn')})}
+    <div style="margin-top:6px">${panel('전략 비교', `<table><thead><tr><th>전략</th><th>오프라인 상태</th><th class="r">적격 이벤트</th><th class="r">제외</th><th class="r">신호</th><th class="r">거래</th><th class="r">순손익</th><th class="r">승률</th><th class="r">손익비</th><th class="r">MDD</th></tr></thead><tbody>${rows}</tbody></table>`, {src: 'week05/results/backtest.json · "n/a" = 추정 불가(적격 이벤트나 거래 없음), 0이 아님'})}</div>
+    <div class="grid cards2" style="margin-top:6px">${panel('누적 손익 · 낙폭 · 수익 분포', empty('NOT_COMPUTABLE', '오프라인 거래와 실시간 체결이 모두 없어 손익 곡선, 낙폭, 수익 분포를 그릴 수 없습니다.'))}${panel('<span class="ai">LLM 결정 기여 — 실시간 엔진</span>', `<div class="grid cards2" style="gap:18px">${kv([['기록된 모델 호출', L.model_calls + '건'], ['엔진 결과가 있는 결정', L.decisions_recorded + '건'], ['유효한 모델 응답', L.valid_decisions + '건'], ['Quant 후보가 있던 결정', L.decisions_with_quant_candidates + '건']])}${kv([['주문 (가상 브로커)', L.orders + '건'], ['체결 (가상 브로커)', L.fills + '건'], ['NH 주문', L.nh_orders + '건'], ['실현 손익', usd(L.realized_pnl_usd)]])}</div>${bars(Object.fromEntries(Object.entries(L.actions || {}).map(([k, n]) => [koCode(k), n])), 'var(--ai)')}`)}</div>
+    <div class="grid cards3" style="margin-top:6px">${panel('이벤트 적격 등급', bars(Object.fromEntries(Object.entries(R.event_grades).map(([g, n]) => [g + '등급', n])), 'var(--event)'), {src: 'A = 정식 시점 기준, B = 탐색용, C = 제외'})}${panel('이벤트 유형별 등급', bars(Object.fromEntries(Object.entries(R.grades_by_type).flatMap(([t, g]) => Object.entries(g).map(([k, n]) => [t + ' · ' + k, n]))), 'var(--event)'))}${panel('<span class="warn">이벤트 제외 사유</span>', bars(R.exclusion_reasons, 'var(--warn)'))}</div>`;
+};
+
+RENDER.evidence = () => {
+  const docs = D.evidence.data.documents, G = D.graph;
+  const cols = ['Economic Indicator', 'Event', 'Document', 'Thesis', 'Strategy', 'LLM Decision', 'Order', 'Fill'].map((t) => G.nodes.filter((n) => n.type === t)).filter((c) => c.length);
+  const W = Math.max(720, cols.length * 160), Hh = Math.max(320, Math.max(...cols.map((c) => c.length)) * 46 + 60), P = {};
+  cols.forEach((col, ci) => col.forEach((n, ri) => P[n.id] = {x: 90 + ci * (W - 180) / Math.max(1, cols.length - 1), y: 50 + (ri + .5) * (Hh - 60) / col.length}));
+  const EC = {SUPPORTS: '#35C9A5', CONTRADICTS: '#E4777D', TRIGGERED: '#E3B96D', REFERENCED_BY: '#91A0AF', PRODUCED: '#62A8FF', EXECUTED_AS: '#35C9A5'};
+  const NC = {'Economic Indicator': '#E3B96D', Event: '#E3B96D', Document: '#91A0AF', Thesis: '#E8EEF5', Strategy: '#35C9A5', 'LLM Decision': '#62A8FF', Order: '#91A0AF', Fill: '#35C9A5'};
+  const svg = `<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Evidence graph"><defs>${Object.entries(EC).map(([k, c]) => `<marker id="a-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${c}"/></marker>`).join('')}</defs>
+    ${cols.map((c) => `<text x="${P[c[0].id].x}" y="18" text-anchor="middle" fill="#91A0AF" font-size="10" letter-spacing=".08em">${esc(c[0].type.toUpperCase())}</text>`).join('')}
+    ${G.edges.map((e) => { const a = P[e.source], b = P[e.target]; if (!a || !b) return ''; const mx = (a.x + b.x) / 2; return `<path d="M${a.x + 7},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x - 9},${b.y}" fill="none" stroke="${EC[e.relation]}" stroke-width="1.1" opacity=".85" ${e.basis === 'RECORDED' ? '' : 'stroke-dasharray="4 3"'} marker-end="url(#a-${e.relation})"><title>${esc(e.relation + ' (' + e.basis + ')')}</title></path>`; }).join('')}
+    ${G.nodes.map((n) => { const p = P[n.id]; return `<g transform="translate(${p.x},${p.y})"><title>${esc(n.type + ': ' + n.label)}</title><circle r="6" fill="#1B2530" stroke="${NC[n.type]}" stroke-width="1.6"/><text y="-11" text-anchor="middle" fill="#E8EEF5" font-size="10.5">${esc(n.label.length > 30 ? n.label.slice(0, 29) + '…' : n.label)}</text></g>`; }).join('')}</svg>`;
+  const list = docs.map((d) => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:6px"><span class="num ai" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis">${esc(d.document_id)}</span>${pill(d.kind)}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(d.title)}">${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>` : esc(d.title)}</div><div class="num mute" style="font-size:10.5px">${esc(d.source)}${d.system_received_at ? ' · 수신 ' + kdt(d.system_received_at) : ''}${d.content_hash ? ' · sha256 ' + esc(d.content_hash.slice(0, 12)) : ''}</div></div>`).join('');
+  $('#v-evidence').innerHTML = `<div class="grid split" style="grid-template-columns:380px 1fr">${panel('문서 라이브러리', list, {right: `<span class="num">${docs.length}</span>`, bodyStyle: 'max-height:720px', src: '사내 문서 라이브러리: ' + koCode(D.evidence.data.adapter.internal_library)})}${panel('근거 그래프 — TH-UKCPI-2026-10 관련 부분', svg, {bodyStyle: 'overflow:auto', src: '노드 ' + G.nodes.length + '개 · 연결 ' + G.edges.length + '개 · 점선 = 추론 연결 (엔진 미기록)'})}</div>`;
+};
+
+RENDER.health = () => {
+  const es = H.engine_status, lat = H.latency;
+  const llmLat = decisions.map((d) => d.latency_ms).filter((x) => x != null).sort((a, b) => a - b);
+  const lrow = (k, l) => `<tr><td>${esc(k)}</td><td class="num r">${l ? msf(l.p50_ms) : '측정 안 함'}</td><td class="num r">${l ? msf(l.p95_ms) : '—'}</td><td class="num r">${l?.n ?? 0}</td><td class="mute">${esc(l?.definition ?? '시각 쌍이 기록되지 않음')}</td></tr>`;
+  $('#v-health').innerHTML = `<div class="grid cards3">
+    ${panel('연결 상태 (저장 시점)', kv([['시세 수신', pill(H.feed.status)], ['거래 세션 (CME FX)', esc(koCode(H.feed.session))], ['마지막 시세', kt(H.feed.last_market_message_at, 1) + ' KST'], ['지연 판정 기준', H.feed.stale_after_s + '초 무수신'], ['마지막 결정', kt(H.last_decision_at) + ' KST'], ['마지막 체결', H.last_fill ? H.last_fill.price : '없음']]), {right: pill(H.feed.status)})}
+    ${panel('엔진 프로세스 (week05.live_cpi)', kv([['수집기 실행', H.collector.alive ? '실행 중' : '중지', H.collector.alive ? 'pos' : 'neg'], ['실행 종료 예정', kt(H.collector.until) + ' KST'], ['모드', esc(koCode(es.mode))], ['TECH_GO', pill(es.TECH_GO)], ['DATA_GO', pill(es.DATA_GO, 'warn')], ['ORDER_GO', pill(es.ORDER_GO, 'warn')], ['STRATEGY_EVIDENCE', pill(es.STRATEGY_EVIDENCE, 'warn')], ['ONS 상태', esc(koCode(es.ons_status))], ['NH 주문 허용', H.collector.nh_orders_enabled ? '켜짐' : '꺼짐', H.collector.nh_orders_enabled ? 'neg' : 'pos'], ['NH 주문 (모의 / 실계좌)', `${es.nh_demo_orders} / ${es.nh_live_orders}건`]]) + '<div class="chips" style="margin-top:6px">' + (es.blockers || []).map((b) => pill(b, 'warn')).join('') + '</div>')}
+    ${panel('LLM · 위험관리', kv([['제공자 / 모델 (요청값)', `${esc(H.llm.provider)} / ${esc(H.llm.model_name)}`], ['모델 식별 근거', esc(H.llm.model_identity_basis), 'mute'], ['호출 / 유효', `${H.llm.calls} / ${H.llm.valid_calls}건`], ['마지막 호출', kt(H.llm.last_call_at) + ' · ' + esc(koCode(H.llm.last_status))], ['위험 엔진', pill(H.risk.status)], ['대사 / 소유권 확인', `${H.risk.engine_state?.reconciled ? '완료' : '미완료'} / ${H.risk.engine_state?.ownership_ok ? '정상' : '확인 필요'}`]]), {right: pill(H.llm.status, 'ai')})}
+  </div><div style="margin-top:6px">${panel('지연 시간 — 측정한 값만 표시', `<table><thead><tr><th>구간</th><th class="r">중앙값</th><th class="r">95%</th><th class="r">표본</th><th>정의</th></tr></thead><tbody>${lrow('NH 원천 → 수집기 (6BZ26)', lat['6BZ26'])}${lrow('NH 원천 → 수집기 (M6BZ26)', lat['M6BZ26'])}${lrow('수집기 → 터미널 백엔드', lat.backend_processing)}${lrow('LLM 결정', llmLat.length ? {p50_ms: llmLat[Math.floor(llmLat.length / 2)], p95_ms: llmLat[Math.floor(.95 * (llmLat.length - 1))], n: llmLat.length, definition: '모델 호출 시작 → 응답 수신 (엔진 기록)'} : null)}${lrow('Quant 신호', null)}${lrow('주문 제출 / 확인', null)}</tbody></table>`, {src: '시각 쌍이 없는 구간은 0 ms가 아니라 "측정 안 함"으로 표시'})}</div>
+  <div class="grid cards2" style="margin-top:6px">${panel('NH 스트림 수신 건수 (엔진)', `<table><tbody>${Object.entries(es.stream_counts || {}).map(([k, n]) => `<tr><td class="num">${esc(k)}</td><td class="num r">${Number(n).toLocaleString()}</td></tr>`).join('')}</tbody></table>`)}${panel('NH 스트림 연결 기록', `<table><thead><tr><th>시각 KST</th><th>상태</th></tr></thead><tbody>${[...H.connections].reverse().map((c) => `<tr><td class="num">${kt(c.at, 1)}</td><td>${pill(c.connected ? 'CONNECTED' : 'DISCONNECTED', c.connected ? 'pos' : 'neg')}</td></tr>`).join('')}</tbody></table>`)}</div>`;
+};
+
+$('#foot').innerHTML = `THESIS TERMINAL 저장본 · ${esc(kdt(D.captured_at))} KST 저장 · 데이터: NH DEMO 시세와 week05.live_cpi 엔진 기록 (NH 주문 꺼짐, 가상 브로커) · 브랜치 feat/week05-agentic-trading-terminal · 이 파일에는 계좌번호, 인증 정보, 쓰기 기능이 없습니다. 상태 표시는 한국어이며, 마우스를 올리면 원래 상태 코드가 보입니다.`;
+show(VIEWS.some(([id]) => '#' + id === location.hash) ? location.hash.slice(1) : 'cockpit');
+</script>
+</body>
+</html>

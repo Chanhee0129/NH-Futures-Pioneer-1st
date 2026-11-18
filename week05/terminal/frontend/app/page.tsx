@@ -37,7 +37,7 @@ function LiveChart() {
   const quoteLine = (candles.data as any)?.quote_line ?? [];
 
   return (
-    <Panel title="Live Market Chart" className="h-full" bodyClass="!overflow-hidden" testId="chart-panel">
+    <Panel title="실시간 시세 차트" className="h-full" bodyClass="!overflow-hidden" testId="chart-panel">
       {candles.isLoading || (candles.isError && !candles.data) ? (
         <DataState loading={candles.isLoading} error={candles.isError ? candles.error : null} />
       ) : (
@@ -51,7 +51,7 @@ function LiveChart() {
           levels={levels}
           live
           status={candles.data?.status}
-          sourceNote="NH WS FA trades → 1m candles (no interpolation) · FB quote mid"
+          sourceNote="NH 실시간 체결(FA) → 1분봉 (보간 없음) · 호가(FB) 중간값"
           onInterval={(i) => set({ interval: i })}
         />
       )}
