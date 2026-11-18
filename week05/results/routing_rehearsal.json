@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "provider": "DETERMINISTIC_FAKE",
+  "broker": "IN_MEMORY_FAKE",
+  "real_nh_orders": 0,
+  "real_model_calls": 0,
+  "scenarios": [
+    {
+      "scenario": "model_no_trade",
+      "status": "NO_TRADE",
+      "submitted_to_fake_broker": [],
+      "position_after_ack": 0,
+      "real_nh_orders": 0
+    },
+    {
+      "scenario": "model_long",
+      "status": "ORDER_ACKNOWLEDGED_NOT_FILLED",
+      "submitted_to_fake_broker": [
+        {
+          "side": "LONG",
+          "quantity": 1,
+          "price": 1.3042
+        }
+      ],
+      "position_after_ack": 0,
+      "real_nh_orders": 0
+    },
+    {
+      "scenario": "model_opposite_unvalidated",
+      "status": "MODEL_DIRECTION_POLICY_BLOCKED",
+      "submitted_to_fake_broker": [],
+      "position_after_ack": 0,
+      "real_nh_orders": 0
+    },
+    {
+      "scenario": "model_failed",
+      "status": "LLM_PROVIDER_FAILURE",
+      "submitted_to_fake_broker": [],
+      "position_after_ack": 0,
+      "real_nh_orders": 0
+    }
+  ]
+}
