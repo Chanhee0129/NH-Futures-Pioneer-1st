@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-11-18T06:32:55.873667+00:00",
+ "product": "6B",
+ "source": "Massive Futures REST v1",
+ "plan_cost_usd": 0,
+ "events_eligible": 5,
+ "by_partition": {
+  "train": {
+   "target": 28,
+   "eligible": 3,
+   "gaps_only_proven_no_trade": 24
+  },
+  "validation": {
+   "target": 10,
+   "eligible": 1,
+   "gaps_only_proven_no_trade": 9
+  },
+  "sealed_test": {
+   "target": 10,
+   "eligible": 1,
+   "gaps_only_proven_no_trade": 9
+  }
+ },
+ "status_counts": {
+  "PRICE_WINDOW_COMPLETE": 5,
+  "BLOCKED_MISSING_BARS": 43
+ },
+ "data_period_utc": [
+  "2024-11-20T06:30:00+00:00",
+  "2026-10-23T07:04:00+00:00"
+ ],
+ "bars_recovered": 4385,
+ "nh_overlap_check": [
+  {
+   "event_id": "consumerpriceinflationukaugust2026",
+   "massive": "6BZ6",
+   "nh": "6BZ26",
+   "overlap": 90,
+   "ohlc_equal": 86,
+   "volume_equal": 70,
+   "massive_only": [],
+   "nh_only": []
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2026",
+   "massive": "6BZ6",
+   "nh": "6BZ26",
+   "overlap": 89,
+   "ohlc_equal": 87,
+   "volume_equal": 82,
+   "massive_only": [
+    -11
+   ],
+   "nh_only": []
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2026",
+   "massive": "6BZ6",
+   "nh": "6BZ26",
+   "overlap": 89,
+   "ohlc_equal": 87,
+   "volume_equal": 87,
+   "massive_only": [],
+   "nh_only": []
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2026",
+   "massive": "6BZ6",
+   "nh": "6BZ26",
+   "overlap": 88,
+   "ohlc_equal": 87,
+   "volume_equal": 82,
+   "massive_only": [],
+   "nh_only": []
+  }
+ ],
+ "timezone_basis": "window_start nanoseconds UTC (vendor); NH bars converted from KST labels",
+ "gap_policy": "no bar generated; NO_TRADE_CONSISTENT only when session minute volume sum == 1session volume"
+}

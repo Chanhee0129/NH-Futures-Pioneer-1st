@@ -1,5 +1,262 @@
 {
- "checked_at": "2026-11-18T05:30:09.552200+00:00",
- "status": "BLOCKED_NO_KEY",
- "api_calls": 0
+ "checked_at": "2026-11-18T06:32:55.755070+00:00",
+ "api_calls": 0,
+ "events": [
+  {
+   "event_id": "consumerpriceinflationukoctober2024",
+   "partition": "train",
+   "event_time": "2024-11-20T07:00:00+00:00",
+   "product": "6B",
+   "contracts_returned": 66,
+   "candidates": [
+    {
+     "ticker": "6BZ4",
+     "first_trade_date": "2019-12-16",
+     "last_trade_date": "2024-12-16",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BF5",
+     "first_trade_date": "2024-08-19",
+     "last_trade_date": "2025-01-13",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BG5",
+     "first_trade_date": "2024-10-11",
+     "last_trade_date": "2025-02-14",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BH5",
+     "first_trade_date": "2020-03-16",
+     "last_trade_date": "2025-03-17",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BJ5",
+     "first_trade_date": "2024-11-18",
+     "last_trade_date": "2025-04-14",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BM5",
+     "first_trade_date": "2020-06-15",
+     "last_trade_date": "2025-06-16",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BU5",
+     "first_trade_date": "2020-09-14",
+     "last_trade_date": "2025-09-15",
+     "settlement_date": null
+    },
+    {
+     "ticker": "6BZ5",
+     "first_trade_date": "2020-12-14",
+     "last_trade_date": "2025-12-15",
+     "settlement_date": null
+    }
+   ],
+   "selection": {
+    "session_end_date": "2024-11-19",
+    "volume_lead_x": 565.7
+   },
+   "selected": "6BZ4",
+   "last_trade_date": "2024-12-16",
+   "settlement_date": null,
+   "present": 94,
+   "required": 95,
+   "gaps_rel": [
+    -27
+   ],
+   "bad_ohlcv_rel": [],
+   "gap_class": "NO_TRADE_CONSISTENT",
+   "session_volume_reconciled": true,
+   "complete_95": false,
+   "sources": [
+    {
+     "url": "https://api.massive.com/futures/v1/contracts?product_code=6B&date=2024-11-20&active=true&limit=1000",
+     "sha256": "0a1c844e186a7193fd4a6f2a5b19f967fbe17e7030ac2b43495656f73bac30b6",
+     "received_at": "2026-11-18T06:05:07.510127+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BZ4?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "536a88ad802ee127879f966e9de9ff5d2efe6eaf39b36aeb2852822bec99b0a4",
+     "received_at": "2026-11-18T06:06:42.120945+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BF5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "2b1c63980b19375c8fe7fddb6acddaba07b2351a0891d2bcd06671790c952b3e",
+     "received_at": "2026-11-18T06:06:42.345097+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BG5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "2a553f2735f7927081309c6241d202e4d9f829d9c5c5055b43c94dd35bcdbb53",
+     "received_at": "2026-11-18T06:07:09.018065+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BH5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "528691a10479bde71d82f4913e0ca0f8be925303e81dc8b0f3e7ac3a3dea22e0",
+     "received_at": "2026-11-18T06:07:09.765457+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BJ5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "b12f557e1b5a4cf00523c6c7f1163098708042d617a933495f6bd39083c71f02",
+     "received_at": "2026-11-18T06:07:10.062814+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BM5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "f53ec72f46f804fe6b1913c2d708cb9a3aee60e21821553a8f8209aab8f81a0f",
+     "received_at": "2026-11-18T06:07:42.335175+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BU5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "8e3d9ad94eefb717632d6a078295e716ddae08dd2883131ca9388e98508a4c39",
+     "received_at": "2026-11-18T06:07:43.400227+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BZ5?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "2a6bc3c515654b80530970a4786316b90c7f53293aacbc93392bbb3a9ca36f7d",
+     "received_at": "2026-11-18T06:08:09.944007+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BZ4?resolution=1min&window_start.gte=1732035600000000000&window_start.lt=1732147200000000000&limit=50000&sort=window_start.asc",
+     "sha256": "d786fde28e8898d320e431bb7ac06e2a653b1997e84666505a4cbe46b892aacd",
+     "received_at": "2026-11-18T06:08:11.019051+00:00"
+    }
+   ],
+   "status": "BLOCKED_MISSING_BARS"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2026",
+   "partition": "sealed_test",
+   "event_time": "2026-09-16T06:00:00+00:00",
+   "product": "6B",
+   "contracts_returned": 95,
+   "candidates": [
+    {
+     "ticker": "6BV6",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2026-10-19",
+     "settlement_date": "2026-10-19"
+    },
+    {
+     "ticker": "6BX6",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2026-11-16",
+     "settlement_date": "2026-11-16"
+    },
+    {
+     "ticker": "6BZ6",
+     "first_trade_date": "2021-12-14",
+     "last_trade_date": "2026-12-14",
+     "settlement_date": "2026-12-14"
+    },
+    {
+     "ticker": "6BF7",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2027-01-15",
+     "settlement_date": "2027-01-15"
+    },
+    {
+     "ticker": "6BG7",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2027-02-12",
+     "settlement_date": "2027-02-12"
+    },
+    {
+     "ticker": "6BH7",
+     "first_trade_date": "2022-03-15",
+     "last_trade_date": "2027-03-15",
+     "settlement_date": "2027-03-15"
+    },
+    {
+     "ticker": "6BJ7",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2027-04-19",
+     "settlement_date": "2027-04-19"
+    },
+    {
+     "ticker": "6BK7",
+     "first_trade_date": "2026-05-11",
+     "last_trade_date": "2027-05-17",
+     "settlement_date": "2027-05-17"
+    }
+   ],
+   "selection": {
+    "session_end_date": "2026-09-15",
+    "volume_lead_x": 1318.8
+   },
+   "selected": "6BZ6",
+   "last_trade_date": "2026-12-14",
+   "settlement_date": "2026-12-14",
+   "present": 90,
+   "required": 95,
+   "gaps_rel": [
+    -24,
+    -21,
+    -19,
+    -17,
+    -11
+   ],
+   "bad_ohlcv_rel": [],
+   "gap_class": "NO_TRADE_CONSISTENT",
+   "session_volume_reconciled": true,
+   "complete_95": false,
+   "sources": [
+    {
+     "url": "https://api.massive.com/futures/v1/contracts?product_code=6B&date=2026-09-16&active=true&limit=1000",
+     "sha256": "06032c142c866bd17f9295d4a6826a2eed75106473eedabc67d622afa16a36a2",
+     "received_at": "2026-11-18T06:05:08.695660+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BV6?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "16778ec4af3906c86c4d707bf44b681886a8c12eb2720bbad35eb90e2621c5e3",
+     "received_at": "2026-11-18T06:08:11.267857+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BX6?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "f1a1ca28593e0b1fc161c9db213f0b617593aef97433a8130f8841778c75ae75",
+     "received_at": "2026-11-18T06:08:43.311051+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BZ6?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "74257f4a93c92eda94774e75d0f7c0853df67525f030ba05a00f6bd97528c6d9",
+     "received_at": "2026-11-18T06:08:44.385956+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BF7?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "093694a036cdb84b23c105a32a5f63c668685c8aeefa08871eb8a35a81a99e91",
+     "received_at": "2026-11-18T06:09:10.951009+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BG7?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "16e3dc1a1c87a818c49a4bca28dee9b8a1f431f8b63c4678adb3e6aefb1c6a00",
+     "received_at": "2026-11-18T06:09:11.852516+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BH7?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "fecebc4c45b6b0f41515eab730cef2f32c1e7c0ad15b0e256642fb5da582900c",
+     "received_at": "2026-11-18T06:09:12.464209+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BJ7?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "2dda3608b58fa1e0505f26345b156fa0da8bf51c65c62e7023d0e3018cd435ac",
+     "received_at": "2026-11-18T06:09:44.309958+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BK7?resolution=1session&window_start.gte=2024-10-01&window_start.lt=2026-11-01&limit=50000&sort=window_start.asc",
+     "sha256": "7ef6b108ef489cf49ade2fe48f88508de630df4c24c46c1dcde9965019b68d61",
+     "received_at": "2026-11-18T06:09:45.421682+00:00"
+    },
+    {
+     "url": "https://api.massive.com/futures/v1/aggs/6BZ6?resolution=1min&window_start.gte=1789488000000000000&window_start.lt=1789599600000000000&limit=50000&sort=window_start.asc",
+     "sha256": "6b0449e19b37504cf4a80e00a62413b1a3b8dd0d3507eef37d4f861140fa16ce",
+     "received_at": "2026-11-18T06:10:11.997647+00:00"
+    }
+   ],
+   "status": "BLOCKED_MISSING_BARS"
+  }
+ ]
 }

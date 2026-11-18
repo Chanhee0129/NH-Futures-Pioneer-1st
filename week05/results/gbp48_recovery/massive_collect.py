@@ -75,9 +75,27 @@ def load_events():
 
 
 # ------------------------------------------------------------------ HTTP layer
+KEY_FILE = PRIVATE / "key.txt"   # gitignored (_private/); optional alternative to the env var
+
+
+def _valid_key(v):
+    v = (v or "").strip().lstrip("﻿")
+    return v if len(v) >= 16 and all(33 <= ord(ch) <= 126 for ch in v) else None
+
+
+def load_key():
+    for name in ("MASSIVE_API_KEY", "POLYGON_API_KEY"):
+        v = _valid_key(os.environ.get(name))
+        if v:
+            return v
+    if KEY_FILE.exists():
+        return _valid_key(KEY_FILE.read_text(encoding="utf-8-sig", errors="replace"))
+    return None
+
+
 class Client:
     def __init__(self, key=None, session=None, sleep=time.sleep, clock=time.time):
-        self.key = key if key is not None else (os.environ.get("MASSIVE_API_KEY") or os.environ.get("POLYGON_API_KEY"))
+        self.key = key if key is not None else load_key()
         if not self.key:
             raise AccessBlocked("BLOCKED_NO_KEY")
         if session is None:
@@ -151,7 +169,7 @@ def outright(c) -> bool:
     return c.get("type") in (None, "single") and "-" not in c["ticker"] and ":" not in c["ticker"]
 
 
-def candidates(contracts, event_day: date, product: str, n=2):
+def candidates(contracts, event_day: date, product: str, n=8):
     live = [c for c in contracts if outright(c) and c.get("product_code") == product
             and c.get("last_trade_date") and date.fromisoformat(c["last_trade_date"]) >= event_day
             and (not c.get("first_trade_date") or date.fromisoformat(c["first_trade_date"]) <= event_day)]
@@ -202,15 +220,26 @@ def contracts_for(c, product, day: date):
     return res, rec
 
 
-def sessions_for(c, ticker, start: date, end: date):
+SESSION_SPAN = (date(2024, 10, 1), date(2026, 11, 1))
+_SESSION_MEMO: dict = {}
+
+
+def sessions_for(c, ticker, start: date = None, end: date = None):
+    """Whole-span 1session bars per ticker, fetched once and reused by every event."""
+    if ticker not in _SESSION_MEMO:
+        _SESSION_MEMO[ticker] = _sessions_raw(c, ticker, *SESSION_SPAN)
+    return _SESSION_MEMO[ticker]
+
+
+def _sessions_raw(c, ticker, start: date, end: date):
     return c.get_all(f"/futures/v1/aggs/{ticker}", {"resolution": "1session", "window_start.gte": start.isoformat(),
                                                     "window_start.lt": end.isoformat(), "limit": 50000,
                                                     "sort": "window_start.asc"})
 
 
 def minutes_for(c, ticker, t: datetime):
-    return c.get_all(f"/futures/v1/aggs/{ticker}", {"resolution": "1min", "window_start.gte": ns(t - timedelta(hours=12)),
-                                                    "window_start.lt": ns(t + timedelta(hours=12)), "limit": 50000,
+    return c.get_all(f"/futures/v1/aggs/{ticker}", {"resolution": "1min", "window_start.gte": ns(t - timedelta(hours=14)),
+                                                    "window_start.lt": ns(t + timedelta(hours=17)), "limit": 50000,
                                                     "sort": "window_start.asc"})
 
 
@@ -228,7 +257,7 @@ def recover_event(c, ev, product):
         return out
     sess, srec = {}, []
     for x in cands:
-        bars, r = sessions_for(c, x["ticker"], day - timedelta(days=10), day + timedelta(days=1))
+        bars, r = sessions_for(c, x["ticker"])
         sess[x["ticker"]], srec = bars, srec + r
     sel, evidence = select_contract(sess, day)
     out["selection"] = evidence
@@ -257,9 +286,14 @@ def cmd_probe(c):
     for eid in picks:
         try:
             r = recover_event(c, evs[eid], "6B")
-        except AccessBlocked as e:
-            r = {"event_id": eid, "status": str(e)}
+        except (AccessBlocked, RuntimeError) as e:
+            r = {"event_id": eid, "status": str(e)[:400]}
         r.pop("bars", None)
+        # licence: committed summaries carry no vendor volumes/prices
+        r.pop("session_volume", None); r.pop("session_minute_volume_sum", None)
+        if r.get("selection"):
+            r["selection"] = {"session_end_date": r["selection"].get("session_end_date"),
+                              "volume_lead_x": _lead(r["selection"].get("volumes", {}))}
         res.append(r)
     write("massive_probe.json", {"checked_at": datetime.now(UTC).isoformat(), "api_calls": c.calls, "events": res})
     print(json.dumps([{k: r.get(k) for k in ("event_id", "status", "selected", "present", "gaps_rel", "gap_class")}
@@ -283,6 +317,13 @@ def cmd_collect(c, product):
             done[ev["event_id"]] = {"event_id": ev["event_id"], "status": f"ERROR_{type(e).__name__}: {e}"[:300]}
         out_path.write_text(json.dumps(done), encoding="utf-8")
         print(ev["event_id"], done[ev["event_id"]]["status"], f"calls={c.calls}", flush=True)
+
+
+def _lead(vols):
+    v = sorted((x for x in vols.values() if x is not None), reverse=True)
+    if not v:
+        return ""
+    return "inf" if len(v) == 1 or v[1] == 0 else round(v[0] / v[1], 1)
 
 
 def nh_overlap(rec):
@@ -324,18 +365,19 @@ def cmd_attach(product):
     for ev in load_events():
         r = rec.get(ev["event_id"], {"status": "NOT_COLLECTED"})
         ok = r.get("status") == "PRICE_WINDOW_COMPLETE"
+        only_no_trade = (not ok and r.get("gap_class") == "NO_TRADE_CONSISTENT" and not r.get("bad_ohlcv_rel"))
         p = ev["partition"]
-        by_part.setdefault(p, {"target": 0, "eligible": 0})
+        by_part.setdefault(p, {"target": 0, "eligible": 0, "gaps_only_proven_no_trade": 0})
         by_part[p]["target"] += 1
         by_part[p]["eligible"] += ok
+        by_part[p]["gaps_only_proven_no_trade"] += only_no_trade
         rows.append({"event_id": ev["event_id"], "partition": p, "event_time": ev["event_time"], "product": product,
                      "selected_contract": r.get("selected", ""), "last_trade_date": r.get("last_trade_date", ""),
                      "selection_session": (r.get("selection") or {}).get("session_end_date", ""),
-                     "selection_volumes": json.dumps((r.get("selection") or {}).get("volumes", {})),
+                     "selection_volume_lead_x": _lead((r.get("selection") or {}).get("volumes", {})),
                      "present": r.get("present", 0), "required": END - FIRST,
                      "gaps_rel": json.dumps(r.get("gaps_rel", [])), "gap_class": r.get("gap_class", ""),
                      "session_volume_reconciled": r.get("session_volume_reconciled", ""),
-                     "window_volume": sum(b["volume"] for b in r.get("bars", [])),
                      "source_pages": len(r.get("sources", [])), "status": r.get("status")})
     with open(HERE / f"massive_window_coverage_{product}.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

@@ -43,7 +43,8 @@ class HttpLayer(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         self.p = [mock.patch.object(mc, "PRIVATE", root), mock.patch.object(mc, "PAGES", root / "pages"),
-                  mock.patch.object(mc, "STATE", root / "rate.json")]
+                  mock.patch.object(mc, "STATE", root / "rate.json"),
+                  mock.patch.object(mc, "KEY_FILE", root / "absent_key.txt")]
         for x in self.p:
             x.start()
 

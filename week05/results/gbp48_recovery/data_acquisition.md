@@ -94,3 +94,14 @@ python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect attach
 ```powershell
 python -B -X utf8 -m week05.results.gbp48_recovery.massive_collect backtest
 ```
+
+## 6. Massive Basic 실제 수집 결과 (6B, 2026-11-18 15:35 KST)
+
+- **비용 $0**, API 107회(5회/61초). 원시 응답은 `_private/massive/`에만 있고 커밋 파일에는 공급자 가격·거래량을 넣지 않았다(라이선스).
+- **확보 기간:** 2024-11-20 06:30 ~ 2026-10-23 07:04 UTC 사건 창. **48/48 사건**에서 실제 만기 월물 1분봉 4,385개를 확보했다.
+- **월물:** Contracts API의 당일 유효 outright 중 발표 전 마지막 완결 세션 거래량 1위다. 6BZ4×2, H5/M5/U5/Z5/H6/M6/U6 각 6, Z6×4이며 모두 분기물이다. 1위와 2위 거래량 배율은 최소 11배다. 월간 상장물(6BV6 등)은 후보에 포함했으나 거래량 순위에서 탈락했다.
+- **적격 (기존 엔진 기준 95봉 전부, 거래량 > 0):** 48건 중 **5건**이다. train 3 / validation 1 / sealed_test 1.
+- **결측 분류:** 나머지 43건 중 42건은 빈 분이 모두 `NO_TRADE_CONSISTENT`다. 사건 세션 1분봉 거래량 합이 `1session` 거래량과 정확히 일치한다. 빈 분 175개 중 147개가 발표 전 30분(아시아→런던 전환 시간대)이다. 1건(2025-06-20 소매판매, t−9)은 합이 맞지 않아 `UNEXPLAINED`다. 봉은 생성하지 않았다.
+- **NH 교차검증 (6BZ26 4건, 겹치는 분 88~90개):** OHLC 일치 86~87분, 차이는 최대 1 tick(분 경계 체결 귀속 차이로 추정)이다. 2026-09-16 빈 5분은 NH와 Massive가 동일해 무거래를 두 공급원이 독립적으로 뒷받침한다. 2026-09-18 t−11은 Massive에만 있어 NH 피드 누락으로 보인다. 거래량은 공급원 간 차이가 크며(2026-09-16 NH가 수배), 집계 정의 차이로 보인다. 거래량 기반 특징은 공급원 의존적이다.
+- **백테스트 (train 3 + validation 1, sealed_test 미평가):** [massive_backtest_6B.json](massive_backtest_6B.json). 기본 비용(왕복 $27 가정)에서 모든 전략이 순손실이다. 4건은 사전 기준(train·validation 각 12건)에 크게 못 미쳐 **EXPLORATORY_NO_GO**다. 수익성 근거가 아니다.
+- **남은 결정:** 기존 엔진은 무거래 분을 허용하지 않는다. 증명된 무거래 분을 거래량 0·직전 종가 유지로 표현하는 별도 계약(예: `GBP48_EXECUTION_95_NTP_V1`)을 쓰면 47건(train 27 / validation 10 / test 10)이 후보가 된다. 다만 이는 봉을 새로 만드는 일이라 사용자 결정 전에는 적용하지 않았다.
