@@ -1,5 +1,36 @@
 # Week05 LLM_DECISION 통합 + GBP48 과거 연구 — 2026-11-18
 
+## 0. 15:47 KST 방향 전환: 오늘 목적은 기술적 E2E 검증
+
+- **오늘의 목적은 수익성 입증이 아니라 LLM → NH 해외선물 모의주문 경로의 기술적 E2E 검증이다.** 실제 수익성과 LLM 추가 효과(LLM vs Quant)는 **미검증(UNVALIDATED)**으로 남는다.
+- Massive GBP48 Train 27·Validation 10 연구 결과(아래 5절, `gbp48_research.json`)는 그대로 보존한다. **수익성 미입증(EXPLORATORY_NO_GO)**이며, 추가 864개 파라미터 탐색은 **중단**한다. Test 10건은 계속 봉인한다.
+- SHADOW 경로는 쓰지 않는다. FakeBroker는 사전 통합 테스트에만 쓰며, FakeBroker 체결을 NH 체결로 보고하지 않는다.
+- 16:00 CPI 수집기(Claude A, `nh-week05-uk-cpi-live`)는 수정·재시작하지 않았고, 별도 NH WebSocket 수집기도 만들지 않았다. NH 로그인은 A의 토큰과 충돌할 수 있어 A 세션이 끝나기 전에는 하지 않는다.
+
+### 추가된 것 (기존 게이트는 그대로)
+
+| 항목 | 내용 |
+|---|---|
+| 실제 LLM provider | `WEEK05_LLM_PROVIDER=claude_cli`, `CLAUDE_CLI_MODEL=<모델>`: 로컬 `claude -p`(도구 0개, `--json-schema` 구조화 출력, 호스트 세션 환경변수 제거). 기존 `openai`/`anthropic` API provider도 유지. 대체 모델 없음 |
+| 탐색적 모의주문 별도 게이트 | `--research-exploration-approval <파일>` (`--demo-orders --decision-mode llm`과 함께만). 기존 `llm_demo_admission`의 **EDGE_EVIDENCE_MISSING 한 항목만** 대체하고 나머지(DEMO 호스트, M6B, 만기, enabled, explicit_demo_approval, instrument/fees/bar_labels verified, 실수수료)는 그대로 요구 |
+| 승인 파일 조건 | 사용자 작성 문구, `acknowledges_unvalidated_edge=true`, 종목 일치, 1계약·1회 진입, 유효 창 ≤ 4시간이며 현재 시각 포함 (`config/llm_exploration_approval.example.json`은 미승인 템플릿) |
+| 안전성 검증 조건 | `python -m week05.results.safety_suite`가 **실행 중인 커밋**(week05 트리 clean)에서 전체 테스트 통과, 12시간 이내 기록 (`week05/runtime/safety_suite_record.json`, Git 제외) |
+| 탐색 실행 제한 | `Limits(max_contracts=1, entries_per_day=1)`, edge=None으로 기록(검증된 것으로 표시하지 않음), NHBroker `research_demo` + write_guard |
+| 테스트 | `tests/test_llm_exploration_gate.py` 28건: 승인·안전성·기존 게이트 유지, 차단 시 NH 클라이언트 미생성, CLI provider(인증 실패 → 신규 진입 0), LLM 장애 중 손절 청산, 1회 진입 제한 |
+
+### 실행 결과 기록 (15:55 KST 기준)
+
+| 구분 | 값 |
+|---|---|
+| 실제 LLM 호출 | **0회 성공**. `claude` CLI 호출 3회 시도(연결 점검용, 거래 결정 아님) 모두 401 인증 만료. API 키 환경변수 없음 |
+| LONG / SHORT / NO_TRADE / HOLD / EXIT | 0 / 0 / 0 / 0 / 0 |
+| NH 모의주문 제출 | **0** (사용자 탐색 승인 파일 없음, A 실행 중 NH 로그인 보류) |
+| NH 체결 / 청산 | 0 / 없음 |
+| 순손익 | 없음 (주문 0) |
+| FakeBroker 통합 테스트 | week05/tests 162 passed (기존 134 + 신규 28), data_massive 24 passed |
+
+남은 차단 사유: (1) LLM 자격 증명(`claude` CLI 재로그인 또는 API 키), (2) 사용자 탐색 승인 파일, (3) 실수수료·종목·봉 라벨 확인 후 `demo.json`의 플래그, (4) A 세션 종료 후 NH 인증·주문가능수량 조회.
+
 **판정: EXPLORATORY_NO_GO.** NH 해외선물 모의투자 실제 주문 **NH_MOCK_ORDERS = 0**이다.
 LLM의 결정이 주문 경로를 직접 제어하는 코드는 완성됐고, FakeBroker 통합 테스트로 입증했다. 그러나 수익성 게이트(검증된 OOS edge)와 승인·수수료 게이트를 통과하지 못해 NH DEMO 전송 전에 차단된다. FakeBroker 체결은 NH 모의 체결이 아니다.
 

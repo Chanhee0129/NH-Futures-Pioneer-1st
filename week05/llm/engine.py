@@ -116,8 +116,55 @@ def _transport(original, archived):
     return import_module(archived)
 
 
+def _clean_cli_env():
+    # A parent Claude Code host injects its own session variables; the child CLI must use the
+    # user's own CLI login instead, so host-session variables are dropped (no values are logged).
+    return {k:v for k,v in os.environ.items()
+            if not (k.startswith('CLAUDE_CODE_') or k in ('CLAUDECODE','CLAUDE_PID','ANTHROPIC_BASE_URL'))}
+
+
+class ClaudeCliProvider:
+    """Real model call through the local ``claude`` CLI (print mode, no tools, schema-validated).
+
+    WEEK05_LLM_PROVIDER=claude_cli, CLAUDE_CLI_MODEL=<model id or alias>. No fallback model:
+    an authentication or transport failure becomes LLM_PROVIDER_FAILURE (no new entry).
+    """
+    calls=0
+
+    def __init__(self,model=None,runner=None,executable='claude'):
+        self.provider='claude_cli'
+        self.model=model or os.getenv('CLAUDE_CLI_MODEL')
+        if not self.model:raise ValueError('LLM_NOT_CONFIGURED')
+        self.runner=runner; self.executable=executable
+
+    def command(self):
+        return [self.executable,'-p','--output-format','json','--model',self.model,'--tools','',
+                '--no-session-persistence','--disable-slash-commands','--strict-mcp-config',
+                '--system-prompt',SYSTEM,'--json-schema',json.dumps(SCHEMA,separators=(',',':'))]
+
+    def complete(self,packet,timeout):
+        import subprocess, tempfile
+        content=json.dumps(packet,ensure_ascii=False,allow_nan=False)
+        type(self).calls+=1
+        run=self.runner or subprocess.run
+        with tempfile.TemporaryDirectory(prefix='week05-llm-') as cwd:
+            proc=run(self.command(),input=content,capture_output=True,text=True,encoding='utf-8',
+                     timeout=timeout,cwd=cwd,env=_clean_cli_env())
+        if proc.returncode!=0 and not proc.stdout:raise ValueError('MODEL_UNAVAILABLE')
+        body=json.loads(proc.stdout)
+        if body.get('is_error') or body.get('subtype')!='success':raise ValueError('MODEL_UNAVAILABLE')
+        out=body.get('structured_output')
+        if out is None:out=body.get('result','')
+        return out
+
+
 class ConfiguredProvider:
     """Reuse existing provider transports; explicit model and credential, no fallback."""
+    def __new__(cls,*a,**k):
+        if os.getenv('WEEK05_LLM_PROVIDER')=='claude_cli':
+            return ClaudeCliProvider()
+        return super().__new__(cls)
+
     def __init__(self):
         self.provider=os.getenv('WEEK05_LLM_PROVIDER','openai')
         if self.provider not in ('openai','anthropic'):raise ValueError('UNSUPPORTED_PROVIDER')

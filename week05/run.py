@@ -66,7 +66,8 @@ async def start(event, config, args):
         args.seconds = seconds
         args.mode = 'LLM_DECISION'
         args.runtime = args.runtime / 'llm_demo'
-        state = await run_demo.run_llm_demo(config, args, event=event, on_status=display_status)
+        state = await run_demo.run_llm_demo(config, args, event=event, on_status=display_status,
+                                            exploration_approval=getattr(args, 'research_exploration_approval', None))
     elif args.demo_orders:
         args.seconds = seconds
         args.mode = 'QUANT_BASELINE'
@@ -118,6 +119,9 @@ def main(argv=None):
     parser.add_argument('--commission-per-side', type=float, help='연구용 편도 수수료 USD 가정, 기본 1달러')
     parser.add_argument('--decision-mode', choices=('quant','llm'), default='quant',
                         help='quant: 기존 규칙 주문(LLM 호출 0). llm: LLM 결정이 주문·보류·청산을 직접 결정')
+    parser.add_argument('--research-exploration-approval', type=Path, default=None,
+                        help='수익성 미입증(edge UNVALIDATED) 상태의 LLM 탐색적 모의주문 승인 파일. '
+                             '--demo-orders --decision-mode llm 과 함께만 유효, 1계약·1회 진입, 안전성 검증 기록 필수')
     args = parser.parse_args(argv)
     try:
         if not math.isfinite(args.z_threshold):
@@ -131,7 +135,13 @@ def main(argv=None):
                                         stop_vol_multiplier=args.stop_vol_multiplier)
         config = json.loads(args.config.read_text(encoding='utf-8-sig'))
         now = datetime.now(timezone.utc)
-        if args.demo_orders and args.decision_mode == 'llm':
+        if args.research_exploration_approval is not None and not (args.demo_orders and args.decision_mode == 'llm'):
+            raise ValueError('--research-exploration-approval 는 --demo-orders --decision-mode llm 과 함께만 사용할 수 있습니다.')
+        if args.research_exploration_approval is not None:
+            reasons, _ = run_demo.exploration_admission(config, args.research_exploration_approval, now)
+            if reasons:
+                raise ValueError('LLM 탐색적 모의주문 차단 - 승인·안전성 조건 미충족 (' + ', '.join(reasons) + ')')
+        elif args.demo_orders and args.decision_mode == 'llm':
             reasons = run_demo.llm_demo_admission(config)
             if reasons:
                 raise ValueError('LLM 모의주문 차단 - NH 전송 전 게이트 미충족 (' + ', '.join(reasons) + ')')

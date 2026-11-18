@@ -17,6 +17,7 @@ from week05.features import reaction,carry_forward_pre_bars
 from week05.strategies import Parameters,candidates
 from week05.backtest.costs import Costs
 from week05.llm.engine import ConfiguredProvider,DecisionEngine,context
+from week05.risk import Limits
 
 
 def admission(config):
@@ -84,25 +85,94 @@ def load_train_stats(path=TRAIN_STATS):
             'caveat':'historical train aggregates; no validated edge; not an order instruction'}
 
 
-async def run_llm_demo(config,args,*,event,on_status=None,provider=None,client_factory=None,broker_factory=None):
-    """LLM decides real NH DEMO orders. Blocked before any NH transport unless every gate passes."""
-    reasons=llm_demo_admission(config)
-    if reasons:
-        raise ValueError('LLM_DEMO_BLOCKED: '+', '.join(reasons))
-    edge,reason=load_edge(config)
-    if reason:raise ValueError('LLM_DEMO_BLOCKED: '+reason)
-    llm=DecisionEngine(provider or ConfiguredProvider())
+EXPLORATION_KIND='LLM_RESEARCH_EXPLORATION_DEMO'
+EXPLORATION_LIMITS=Limits(max_contracts=1,entries_per_day=1)
+SAFETY_RECORD=Path(__file__).resolve().parent/'runtime'/'safety_suite_record.json'
+
+
+def _git_head():
+    import subprocess
+    root=Path(__file__).resolve().parents[1]
+    head=subprocess.run(['git','rev-parse','HEAD'],cwd=root,capture_output=True,text=True).stdout.strip()
+    dirty=subprocess.run(['git','status','--porcelain','--','week05'],cwd=root,capture_output=True,text=True).stdout.strip()
+    return head,bool(dirty)
+
+
+def exploration_admission(config,approval_path,now,*,safety_record=SAFETY_RECORD,git_head=_git_head):
+    """Separate, explicit gate for UNVALIDATED-edge LLM DEMO exploration (technical E2E only).
+
+    It never marks the edge as validated. It replaces only EDGE_EVIDENCE_MISSING, and only when a
+    user-written approval file for this window and symbol exists and the safety suite passed on
+    the exact committed code that is running. Every other DEMO admission condition still applies.
+    """
+    now=instant(now)
+    reasons=[r for r in llm_demo_admission(config) if r not in ('EDGE_EVIDENCE_MISSING',)]
+    try:
+        approval=json.loads(Path(approval_path).read_text(encoding='utf-8-sig'))
+    except (OSError,ValueError,TypeError):
+        return sorted(set(reasons+['EXPLORATION_APPROVAL_MISSING'])),None
+    if approval.get('kind')!=EXPLORATION_KIND:reasons.append('EXPLORATION_APPROVAL_KIND')
+    if approval.get('approved') is not True or not str(approval.get('approved_by_user_statement','')).strip():
+        reasons.append('EXPLORATION_NOT_APPROVED_BY_USER')
+    if approval.get('acknowledges_unvalidated_edge') is not True:reasons.append('UNVALIDATED_EDGE_NOT_ACKNOWLEDGED')
+    if approval.get('symbol')!=config.get('symbol'):reasons.append('EXPLORATION_SYMBOL_MISMATCH')
+    if approval.get('max_contracts')!=1 or approval.get('max_entries')!=1:reasons.append('EXPLORATION_SIZE_NOT_ONE')
+    try:
+        start,end=instant(datetime.fromisoformat(approval['valid_from'])),instant(datetime.fromisoformat(approval['valid_until']))
+        if not start<=now<=end:reasons.append('EXPLORATION_WINDOW_CLOSED')
+        if end-start>timedelta(hours=4):reasons.append('EXPLORATION_WINDOW_TOO_LONG')
+    except (KeyError,ValueError,TypeError):
+        reasons.append('EXPLORATION_WINDOW_INVALID')
+    try:
+        record=json.loads(Path(safety_record).read_text(encoding='utf-8'))
+        head,dirty=git_head()
+        if record.get('passed') is not True or record.get('failed',1)!=0:reasons.append('SAFETY_SUITE_NOT_PASSED')
+        if record.get('commit')!=head or dirty:reasons.append('SAFETY_SUITE_NOT_FOR_RUNNING_CODE')
+        if now-instant(datetime.fromisoformat(record['generated_at']))>timedelta(hours=12):reasons.append('SAFETY_SUITE_STALE')
+    except (OSError,ValueError,TypeError,KeyError):
+        reasons.append('SAFETY_SUITE_MISSING')
+    return sorted(set(reasons)),approval
+
+
+async def run_llm_demo(config,args,*,event,on_status=None,provider=None,client_factory=None,broker_factory=None,
+                       exploration_approval=None,now=None,safety_record=SAFETY_RECORD,git_head=_git_head):
+    """LLM decides real NH DEMO orders. Blocked before any NH transport unless every gate passes.
+
+    Default: validated OOS edge required. With ``exploration_approval`` (explicit CLI path) the
+    separate exploration gate applies instead: 1 contract, 1 entry, edge stays UNVALIDATED.
+    """
+    exploring=exploration_approval is not None
+    if exploring:
+        reasons,_=exploration_admission(config,exploration_approval,now or datetime.now(timezone.utc),
+                                        safety_record=safety_record,git_head=git_head)
+        if reasons:raise ValueError('LLM_EXPLORATION_BLOCKED: '+', '.join(reasons))
+        edge=None
+    else:
+        reasons=llm_demo_admission(config)
+        if reasons:
+            raise ValueError('LLM_DEMO_BLOCKED: '+', '.join(reasons))
+        edge,reason=load_edge(config)
+        if reason:raise ValueError('LLM_DEMO_BLOCKED: '+reason)
+    import os
+    llm=DecisionEngine(provider or ConfiguredProvider(),timeout=min(15.0,float(os.getenv('WEEK05_LLM_TIMEOUT','10'))))
     client=(client_factory or DemoClient)(args.runtime,budget=20000)
-    broker=(broker_factory or NHBroker)(client,config)
+    if exploring:
+        broker=(broker_factory or NHBroker)(client,config,research_demo=True,explicit_cli_approval=True)
+    else:
+        broker=(broker_factory or NHBroker)(client,config)
     broker.write_guard()
     if client.authenticate()!='PASS':raise RuntimeError('NH_AUTH_FAILED')
     instrument=Instrument(symbol=config['symbol'],expiry=config['expiry_date'])
     cost=Costs(float(config['commission_per_side_usd']),2,1)
+    if exploring and on_status is not None:
+        on_status('LLM_EXPLORATION_ADMITTED',datetime.now(timezone.utc),edge='UNVALIDATED',
+                  purpose='TECHNICAL_E2E_ONLY',max_contracts=1,max_entries=1)
     return await run_session(event,broker,instrument,cost,args.seconds,args.runtime/'orders.sqlite',
                              labels_verified=config['bar_labels_verified'],edge=edge,llm=llm,on_status=on_status,
                              strategy_params=getattr(args,'strategy_params',None),
                              carry_pre_close=getattr(args,'carry_pre_close',False),
-                             history_stats=load_train_stats())
+                             history_stats=load_train_stats(),research_demo=exploring,
+                             limits=EXPLORATION_LIMITS if exploring else None)
 
 
 async def run_research_demo(config,args,*,event,on_status=None):
@@ -161,21 +231,21 @@ async def run(config,args,*,event=None,on_status=None):
 
 async def run_session(event,broker,instrument,cost,session_seconds,journal_path,*,
                       labels_verified,edge=None,paper=False,llm=None,on_status=None,
-                      strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None):
+                      strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None,limits=None):
     """Use the same signal and execution rules with either broker."""
     journal = Journal(journal_path)
     try:
         return await _drive_session(event,broker,instrument,cost,session_seconds,journal,
                                     labels_verified,edge,paper,llm,on_status,
-                                    strategy_params,carry_pre_close,research_demo,history_stats)
+                                    strategy_params,carry_pre_close,research_demo,history_stats,limits)
     finally:
         journal.close()
 
 
 async def _drive_session(event,broker,instrument,cost,seconds,journal,labels_verified,edge,paper,llm,on_status,
-                         strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None):
+                         strategy_params=None,carry_pre_close=False,research_demo=False,history_stats=None,limits=None):
     mode = 'LLM_DECISION' if llm is not None else 'QUANT_BASELINE'
-    engine = TradingEngine(broker,journal,instrument,cost,mode,llm,paper=paper,research_demo=research_demo)
+    engine = TradingEngine(broker,journal,instrument,cost,mode,llm,limits or Limits(),paper=paper,research_demo=research_demo)
     feed = MarketFeed(broker,instrument.symbol)
     broker.current_quote = lambda: feed.quote
     params = strategy_params or (Parameters(holding_minutes=edge.holding_minutes) if edge else Parameters())
