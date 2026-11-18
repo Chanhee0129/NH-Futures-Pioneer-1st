@@ -1,0 +1,134 @@
+{
+  "generated_at_utc": "2026-11-18T05:11:59.051395+00:00",
+  "provider": "NH Investment & Securities overseas-futures DEMO REST minute bars (captured by week05.collect_data)",
+  "capture_received_at_utc": {
+    "first": "2026-11-17T15:20:45.584000+00:00",
+    "last": "2026-11-17T15:30:20.217000+00:00",
+    "note": "historical download time; NOT used as point-in-time availability"
+  },
+  "data_license": "NH DEMO API data for the account holder's research. Redistribution rights not verified: raw bars and verified CSVs stay git-ignored.",
+  "source_files": {
+    "dataset_json": {
+      "path_hint": "week05/runtime/dataset.json (copy)",
+      "bytes": 92600499,
+      "sha256": "8323f570b28023933f8937a71807fe0871435444b74204c1a57219ff3179e141"
+    },
+    "holidays": {
+      "source": "https://www.gov.uk/bank-holidays.json",
+      "sha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6"
+    },
+    "macro_calendar": {
+      "sha256": "589671c4873a00fbbaadb538815cc5d5754186e4099127b3fdbcc6626747e393",
+      "confirmed_rows": 69,
+      "scope_complete_flag": true,
+      "coverage": [
+        "2026-05-18",
+        "2026-11-17"
+      ]
+    },
+    "latency_evidence": {
+      "sha256": "9393c12bbcd3419fffb3e9c0ac2ea780f098015b5911a00f41480a743de8c274",
+      "mgc_bar_label_status": "EMPIRICAL_START_KST",
+      "mgc_label_independent_full_minutes": 1,
+      "mgc_p95_receipt_minus_feed_seconds": 0.914,
+      "mgc_live_median_spread": 0.20000000000027285
+    }
+  },
+  "bar_label": "NH minute bar timestamp = minute START in KST, empirically matched to live ticks (1 full minute, 2026-11-17 15:00 UTC); converted KST->UTC with zoneinfo",
+  "utc_to_kst": "KST = UTC+9 (no DST). 08:00 Europe/London = 07:00 UTC = 16:00 KST under BST (to 2026-10-24); 08:00 UTC = 17:00 KST under GMT (from 2026-10-26). Computed per date with zoneinfo.",
+  "market_available_at_model": "bar end + 2s (live p95 receipt latency 0.914s + 1s timestamp resolution). Modeled, not a historical receipt log.",
+  "zero_volume_vs_missing": "NH emits no bar for a minute without trades; a missing minute is NO_RECORD (no-trade and feed loss are indistinguishable) and is never filled. zero_volume bars in data: 0",
+  "spread": "No historical bid/ask. Spread is an explicit assumption (base 2 ticks; live median on 2026-11-17 was 0.20 = 2 ticks).",
+  "contract_rule": {
+    "liquidity_min_window_volume": 2000,
+    "roll_transition_sessions_excluded": 3,
+    "front_month_by_volume": "NOT_VERIFIED: other MGC months' history unavailable"
+  },
+  "summary": {
+    "dates_audited": 132,
+    "actual_91bar_complete_any_contract_state": 80,
+    "actual_91bar_eligible": 76,
+    "eligible_first": "2026-08-03",
+    "eligible_last": "2026-11-17",
+    "eligible_macro_event_sessions": 17,
+    "eligible_non_macro_sessions": 59,
+    "placebo_all_three_windows_complete": 76,
+    "months_with_eligible_sessions": [
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "exclusion_reason_counts": {
+      "NO_GO_INCOMPLETE_91_MINUTE_WINDOW": 52,
+      "LSE_HOLIDAY": 2,
+      "ROLL_TRANSITION": 3
+    },
+    "no_go_incomplete_91_minute_window_dates": [
+      "2026-05-18",
+      "2026-05-19",
+      "2026-05-20",
+      "2026-05-21",
+      "2026-05-22",
+      "2026-05-25",
+      "2026-05-26",
+      "2026-05-27",
+      "2026-05-28",
+      "2026-05-29",
+      "2026-06-01",
+      "2026-06-02",
+      "2026-06-03",
+      "2026-06-04",
+      "2026-06-05",
+      "2026-06-08",
+      "2026-06-09",
+      "2026-06-10",
+      "2026-06-11",
+      "2026-06-12",
+      "2026-06-15",
+      "2026-06-16",
+      "2026-06-17",
+      "2026-06-18",
+      "2026-06-19",
+      "2026-06-22",
+      "2026-06-23",
+      "2026-06-24",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-29",
+      "2026-06-30",
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-20",
+      "2026-07-21",
+      "2026-07-22",
+      "2026-07-23",
+      "2026-07-24",
+      "2026-07-27",
+      "2026-07-28"
+    ],
+    "bar_duplicates_identical": 0,
+    "bar_conflicts": 0,
+    "invalid_rows": 0
+  },
+  "published_sha256": {
+    "verified_mgc_bars.csv": "6b734093e1fd50ba9bff858df94721f4998f57cad9e5340000d997a93a52cc19",
+    "verified_sessions.csv": "dcbebc50f66d30e9d5d4660cfdfbbb6f7895a7da35753d10d3c5ed8c1cb804b4"
+  },
+  "audit_sha256": {
+    "session_coverage.csv": "0512c1ca9575fe590ecb8d3c6fc059815e6d170971456c6a73ef69cf1de0b68d",
+    "contract_selection_audit.csv": "c16edc6e34da0abc2fa289921330d08a537cd166590122015c0bc9bedadc8353",
+    "macro_calendar_audit.csv": "020d2c13219ca71eb68bc4d8d34c46222dbe58760785d58ce3648346798b2cad"
+  }
+}

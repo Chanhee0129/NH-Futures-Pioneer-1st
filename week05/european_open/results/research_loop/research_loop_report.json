@@ -1,0 +1,317 @@
+{
+  "status": "NO_GO_VALIDATION_VETO",
+  "split_counts": {
+    "train": 45,
+    "validation": 15,
+    "test": 16
+  },
+  "matched_candidate_budget": 4,
+  "cohorts": {
+    "PREREGISTERED_FIXED": {
+      "candidate_ids": [
+        "1b94c8351e31",
+        "45d8595a6d08",
+        "582b4b430ae4",
+        "f4cd5d3e38cf"
+      ],
+      "train_selected_id": "1b94c8351e31",
+      "train_selected_params": {
+        "strategy": "opening_breakout",
+        "break_ticks": 3,
+        "reentry_ticks": 1,
+        "volume_ratio_min": 1.5,
+        "stop_atr_multiplier": 1.5,
+        "reward_risk": 2,
+        "holding_minutes": 10,
+        "macro_policy": "exclude",
+        "hypothesis": "Strong participation might make the first price discovery move persist",
+        "falsifier": "Stronger volume does not improve next-bar returns"
+      },
+      "train": {
+        "eligible_sessions": 45,
+        "trade_count": 7,
+        "net_usd": -60.0,
+        "mean_session_usd": -1.3333,
+        "win_rate": 0.2857,
+        "mdd_usd": 60.0,
+        "paired_baseline_delta_usd": 32.0
+      },
+      "validation": {
+        "eligible_sessions": 15,
+        "trade_count": 5,
+        "net_usd": -71.0,
+        "mean_session_usd": -4.7333,
+        "win_rate": 0.2,
+        "mdd_usd": 71.0,
+        "paired_baseline_delta_usd": 68.0,
+        "paired_delta_mean_95ci": [
+          -5.6,
+          14.9333
+        ]
+      },
+      "validation_2x_cost_net_usd": -95.0,
+      "validation_pass": false,
+      "veto_reasons": [
+        "TRAIN_NET_NOT_POSITIVE_AFTER_COST",
+        "VALIDATION_TRADES_LT_10",
+        "VALIDATION_CI_INCLUDES_ZERO",
+        "VALIDATION_NET_NOT_POSITIVE",
+        "VALIDATION_2X_COST_NOT_POSITIVE"
+      ]
+    },
+    "ACTUAL_LLM_PROPOSED": {
+      "candidate_ids": [
+        "14f90edd50c3",
+        "a8c146b282ce",
+        "4dc63f55e0bf",
+        "e7ca4aea9f09"
+      ],
+      "train_selected_id": "14f90edd50c3",
+      "train_selected_params": {
+        "strategy": "failed_breakout_fade",
+        "break_ticks": 6,
+        "reentry_ticks": 4,
+        "volume_ratio_min": 0.8,
+        "stop_atr_multiplier": 0.8,
+        "reward_risk": 2.5,
+        "holding_minutes": 30,
+        "macro_policy": "exclude",
+        "hypothesis": "Wide opening ranges (>median 53 ticks) paired with 6+ tick breakout extensions suggest overextension at European open, creating mean-reversion opportunity over 30-minute holding period with tight stops relative to ATR",
+        "falsifier": "If opening ranges above 60 ticks do not indicate exhaustion, fading 6-tick extensions will face continued trending that exceeds stop loss tolerance"
+      },
+      "train": {
+        "eligible_sessions": 45,
+        "trade_count": 15,
+        "net_usd": -18.0,
+        "mean_session_usd": -0.4,
+        "win_rate": 0.3333,
+        "mdd_usd": 98.0,
+        "paired_baseline_delta_usd": 74.0
+      },
+      "validation": {
+        "eligible_sessions": 15,
+        "trade_count": 3,
+        "net_usd": -7.0,
+        "mean_session_usd": -0.4667,
+        "win_rate": 0.3333,
+        "mdd_usd": 31.0,
+        "paired_baseline_delta_usd": 132.0,
+        "paired_delta_mean_95ci": [
+          -2.7333,
+          20.4
+        ]
+      },
+      "validation_2x_cost_net_usd": -58.0,
+      "validation_pass": false,
+      "veto_reasons": [
+        "TRAIN_NET_NOT_POSITIVE_AFTER_COST",
+        "VALIDATION_TRADES_LT_10",
+        "VALIDATION_CI_INCLUDES_ZERO",
+        "VALIDATION_NET_NOT_POSITIVE",
+        "VALIDATION_2X_COST_NOT_POSITIVE"
+      ]
+    }
+  },
+  "llm_calls": 2,
+  "model": "anthropic:claude-sonnet-4-5",
+  "rounds": 2,
+  "reproposed_rejected_candidates": 0,
+  "rejected_in_signal_validation": [
+    {
+      "candidate_id": "8a3c83813245",
+      "params": {
+        "strategy": "opening_breakout",
+        "break_ticks": 4,
+        "reentry_ticks": 2,
+        "volume_ratio_min": 2.0,
+        "stop_atr_multiplier": 1.8,
+        "reward_risk": 2.5,
+        "holding_minutes": 5,
+        "macro_policy": "only"
+      },
+      "train_trades": 0,
+      "train_net_usd_base_cost": 0.0,
+      "train_net_usd_2x_cost": 0.0,
+      "train_win_rate": null,
+      "train_paired_delta_vs_baseline_usd": 92.0,
+      "quant_verdict": "REJECT_TOO_FEW_TRAIN_SIGNALS"
+    },
+    {
+      "candidate_id": "35e1f24f012b",
+      "params": {
+        "strategy": "opening_breakout",
+        "break_ticks": 8,
+        "reentry_ticks": 4,
+        "volume_ratio_min": 1.8,
+        "stop_atr_multiplier": 3.5,
+        "reward_risk": 1.8,
+        "holding_minutes": 30,
+        "macro_policy": "include"
+      },
+      "train_trades": 3,
+      "train_net_usd_base_cost": -114.0,
+      "train_net_usd_2x_cost": -128.0,
+      "train_win_rate": 0.3333,
+      "train_paired_delta_vs_baseline_usd": -22.0,
+      "quant_verdict": "REJECT_TOO_FEW_TRAIN_SIGNALS"
+    }
+  ],
+  "comparison_note": "Same validation sessions, costs, fill rule and candidate budget; validation is the only OOS scored. Budget parity does not equalise prior knowledge or search cost.",
+  "orders_sent": 0,
+  "oos_consumed": false,
+  "holdout": "SEALED",
+  "holdout_decision": {
+    "consumed": false,
+    "data_sha256": "38cedb4c2fbbc1b6591fdf2a68de840d3a5079b9c0457b560b3275158f2e2590",
+    "reason": "NOT_REQUESTED"
+  },
+  "model_audit": [
+    {
+      "timestamp": "2026-11-18T05:14:24.264237+00:00",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "request_sha256": "aa6ccca97447027cd0b3c44e56f28b05d31aa7b58a9f62b9a8e0d5dd3c4218ff",
+      "response_sha256": "4d3da0cff549a93c8220ef7db15823676b373f345ecbc1cf3cc9fc1503046cb5",
+      "usage": {
+        "input_tokens": 1331,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 601,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "proposals": [
+        {
+          "strategy": "opening_breakout",
+          "break_ticks": 3,
+          "reentry_ticks": 2,
+          "volume_ratio_min": 1.5,
+          "stop_atr_multiplier": 1.5,
+          "reward_risk": 2.0,
+          "holding_minutes": 15,
+          "macro_policy": "exclude",
+          "hypothesis": "High opening volume ratio (>1.5x pre-open) suggests institutional repositioning at London equity open, creating momentum continuation through first 15 minutes when breakout exceeds 3 ticks above first 5-minute range",
+          "falsifier": "If European equity open volatility does not create sustained directional movement after initial breakout, breakout trades will reverse before targets"
+        },
+        {
+          "strategy": "failed_breakout_fade",
+          "break_ticks": 5,
+          "reentry_ticks": 3,
+          "volume_ratio_min": 0.0,
+          "stop_atr_multiplier": 2.0,
+          "reward_risk": 1.5,
+          "holding_minutes": 10,
+          "macro_policy": "include",
+          "hypothesis": "Low opening volume ratio (<1.0x pre-open) indicates lack of conviction, making breakouts above 5 ticks from first 5-minute range susceptible to quick reversal as liquidity providers fade extended moves",
+          "falsifier": "If false breakouts do not reliably reverse within 10 minutes, fade entries will be stopped out before mean-reversion occurs"
+        },
+        {
+          "strategy": "opening_breakout",
+          "break_ticks": 2,
+          "reentry_ticks": 1,
+          "volume_ratio_min": 1.2,
+          "stop_atr_multiplier": 1.0,
+          "reward_risk": 1.0,
+          "holding_minutes": 5,
+          "macro_policy": "only",
+          "hypothesis": "During macro event sessions only, narrow 2-tick breakouts from compressed pre-open ranges (<15 tick mean) signal information-driven directional flow requiring quick 5-minute capture before retracement",
+          "falsifier": "If macro event sessions exhibit different microstructure with wider initial ranges that persist, tight breakout thresholds will generate excessive whipsaw losses"
+        },
+        {
+          "strategy": "failed_breakout_fade",
+          "break_ticks": 6,
+          "reentry_ticks": 4,
+          "volume_ratio_min": 0.8,
+          "stop_atr_multiplier": 0.8,
+          "reward_risk": 2.5,
+          "holding_minutes": 30,
+          "macro_policy": "exclude",
+          "hypothesis": "Wide opening ranges (>median 53 ticks) paired with 6+ tick breakout extensions suggest overextension at European open, creating mean-reversion opportunity over 30-minute holding period with tight stops relative to ATR",
+          "falsifier": "If opening ranges above 60 ticks do not indicate exhaustion, fading 6-tick extensions will face continued trending that exceeds stop loss tolerance"
+        }
+      ],
+      "run_index": 0
+    },
+    {
+      "timestamp": "2026-11-18T05:14:40.722966+00:00",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "request_sha256": "b4c171d9998b6b2534d8fcefc48fd082598e437304674f691f493edc5f1c9882",
+      "response_sha256": "17c9b851fe1e2485e8c884dc448c7d23043f4cc3b992e0a500fe811d9fbbeec2",
+      "usage": {
+        "input_tokens": 2172,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 589,
+        "service_tier": "standard",
+        "inference_geo": "not_available",
+        "speed": "standard"
+      },
+      "proposals": [
+        {
+          "strategy": "opening_breakout",
+          "break_ticks": 1,
+          "reentry_ticks": 1,
+          "volume_ratio_min": 1.0,
+          "stop_atr_multiplier": 2.5,
+          "reward_risk": 1.5,
+          "holding_minutes": 10,
+          "macro_policy": "include",
+          "hypothesis": "Minimal break threshold captures institutional order flow immediately at 08:00 when European desks execute accumulated overnight positioning in MGC, before liquidity providers fade the move",
+          "falsifier": "If London 08:00 open breakouts fail rapidly due to liquidity provision patterns, immediate 1-tick breaks should underperform wider confirmation thresholds on training PnL"
+        },
+        {
+          "strategy": "failed_breakout_fade",
+          "break_ticks": 7,
+          "reentry_ticks": 5,
+          "volume_ratio_min": 0.5,
+          "stop_atr_multiplier": 1.2,
+          "reward_risk": 3.0,
+          "holding_minutes": 15,
+          "macro_policy": "exclude",
+          "hypothesis": "Large 7-tick false breaks at 08:00 signal trapped institutional flow when volume ratio remains unremarkable, creating mean-reversion as early participants exit before European cash equity open",
+          "falsifier": "If opening volatility exhausts quickly regardless of initial magnitude, holding failed fades for 30 minutes should show worse drawdown-adjusted returns than 15-minute exits in training"
+        },
+        {
+          "strategy": "opening_breakout",
+          "break_ticks": 4,
+          "reentry_ticks": 2,
+          "volume_ratio_min": 2.0,
+          "stop_atr_multiplier": 1.8,
+          "reward_risk": 2.5,
+          "holding_minutes": 5,
+          "macro_policy": "only",
+          "hypothesis": "Macro event sessions concentrate positioning uncertainty at 08:00 open, creating 4-tick breakout opportunities that resolve quickly as European survey/data interpretation clarifies directional consensus",
+          "falsifier": "If macro event days exhibit different microstructure autocorrelation, restricting to only those sessions should produce materially different trade frequency and baseline-relative performance in training"
+        },
+        {
+          "strategy": "opening_breakout",
+          "break_ticks": 8,
+          "reentry_ticks": 4,
+          "volume_ratio_min": 1.8,
+          "stop_atr_multiplier": 3.5,
+          "reward_risk": 1.8,
+          "holding_minutes": 30,
+          "macro_policy": "include",
+          "hypothesis": "Extreme 8-tick moves at open with elevated volume ratio represent genuine information arrival from Asian session gaps or overnight developments, sustaining directional bias through European morning",
+          "falsifier": "If pre-open range descriptives indicate 08:00 continuation rather than exhaustion, requiring high volume confirmation with maximum break threshold should not improve training win-rate versus looser entry"
+        }
+      ],
+      "run_index": 1
+    }
+  ],
+  "inputs": {
+    "bars_sha256": "6b734093e1fd50ba9bff858df94721f4998f57cad9e5340000d997a93a52cc19",
+    "sessions_sha256": "dcbebc50f66d30e9d5d4660cfdfbbb6f7895a7da35753d10d3c5ed8c1cb804b4",
+    "registry": "week05\\european_open\\runtime\\experiment_registry.jsonl"
+  }
+}
