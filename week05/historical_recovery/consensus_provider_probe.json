@@ -1,0 +1,67 @@
+{
+  "captured_at": "2026-11-18T02:03:46.547500+00:00",
+  "credentials_present": {
+    "TE_API_KEY": false,
+    "TRADINGECONOMICS_API_KEY": false,
+    "ECONODAY_API_KEY": false
+  },
+  "authenticated_licensed_pit": "BLOCKED_CREDENTIALS",
+  "paid_calls": 0,
+  "nh_calls": 0,
+  "probes": [
+    {
+      "name": "TE_PIT_DOCUMENTATION",
+      "url": "https://docs.tradingeconomics.com/economic_calendar/point-in-time/",
+      "requested_at": "2026-11-18T02:03:32.688040+00:00",
+      "retry_count": 0,
+      "authentication": "NONE",
+      "http_status": 200,
+      "bytes": 97444,
+      "retrieved_at": "2026-11-18T02:03:33.025970+00:00",
+      "sha256": "688534b61979137ffc8419ead46da74fc067dc2df26cbcddaec92480d19831ee",
+      "evidence_file": "_private/consensus_sources/te_pit_documentation.txt",
+      "elapsed_seconds": 0.344
+    },
+    {
+      "name": "TE_PUBLIC_GUEST_UK_HISTORY",
+      "url": "https://api.tradingeconomics.com/calendar/country/united%20kingdom/2024-11-20/2024-11-22",
+      "requested_at": "2026-11-18T02:03:34.037983+00:00",
+      "retry_count": 0,
+      "authentication": "DOCUMENTED_PUBLIC_GUEST",
+      "http_status": 410,
+      "bytes": 214,
+      "retrieved_at": "2026-11-18T02:03:35.016312+00:00",
+      "sha256": "9ee1640ff8031f4aa0c5b52e3c1740d8048f3069ce967078f2a30bd409f5bd73",
+      "evidence_file": "_private/consensus_sources/te_public_guest_uk_history.txt",
+      "body_summary": "<p>We are sorry, but the guest account has been discontinued.</p>\n<p>Please subscribe to a plan at <a href=\"https://tradingeconomics.com/api/pricing.aspx\">\n    https://tradingeconomics.com/api/pricing.aspx</a>.</p>",
+      "elapsed_seconds": 0.969
+    },
+    {
+      "name": "TE_PRICING",
+      "url": "https://tradingeconomics.com/api/pricing.aspx",
+      "requested_at": "2026-11-18T02:03:36.023180+00:00",
+      "retry_count": 0,
+      "authentication": "NONE",
+      "http_status": 403,
+      "bytes": 1257,
+      "retrieved_at": "2026-11-18T02:03:36.320016+00:00",
+      "sha256": "e3bced57ef19b7ee10ae7aa0c88bf53c33d29d6ecc0fb85879da78fea1fe8e53",
+      "evidence_file": "_private/consensus_sources/te_pricing.txt",
+      "elapsed_seconds": 0.296
+    },
+    {
+      "name": "CME_DIRECT_HTTP",
+      "url": "https://www.cmegroup.com/education/events/econoday/640138",
+      "requested_at": "2026-11-18T02:03:37.331116+00:00",
+      "retry_count": 0,
+      "authentication": "NONE",
+      "failure_reason": "ReadTimeout",
+      "elapsed_seconds": 8.204
+    }
+  ],
+  "interpretation": {
+    "TE": "Forecast and TEForecast are different fields. Documentation advertises PIT but example gives release-date range, no explicit asof/version selector. No licensed authenticated historical query available. Public guest does not establish PIT entitlements.",
+    "CME": "Direct timeout is distinct from successful Exa extraction of public archive pages. Archive consensus lacks a pre-release version timestamp.",
+    "ARTICLES": "Publisher datePublished/dateModified before release support a dated expectation; do not establish immutable archive or final consensus immediately before release. Raw copyrighted content is gitignored."
+  }
+}

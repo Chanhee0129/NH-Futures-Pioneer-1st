@@ -1,0 +1,51 @@
+{
+  "executed_at": "2026-11-18T02:16:28.956810+00:00",
+  "test_command": "python -X utf8 -m pytest -p week05.historical_recovery.tests.offline_guard week05/historical_recovery/tests week05/tests/test_data_strategy.py week05/tests/test_evaluation.py -q",
+  "test_exit_code": 0,
+  "test_counts": {
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "total": 80,
+    "passed": 80
+  },
+  "network_disabled_in_test_subprocess": true,
+  "artifact_audits": {
+    "ons_first_release.csv": {
+      "rows": 96,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    },
+    "consensus_pit.csv": {
+      "rows": 209,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    },
+    "futures_contract_map.csv": {
+      "rows": 96,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    },
+    "market_data_coverage.csv": {
+      "rows": 96,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    },
+    "recovery_status.csv": {
+      "rows": 48,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    },
+    "backtest_results.csv": {
+      "rows": 432,
+      "unique_events": 48,
+      "exact_frozen_ids": true
+    }
+  },
+  "excluded_events_with_non_null_performance": [],
+  "grade_counts": {
+    "C": 48
+  },
+  "synthetic_data_policy": "Existing strategy unit tests use explicitly synthetic fixtures; no fixture appears in recovery CSVs or P&L.",
+  "status": "PASS"
+}

@@ -1,0 +1,7 @@
+# Preserve source/measurement byte hashes across Windows and Linux checkouts.
+*.csv -text
+*.json -text
+raw/** -text
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
