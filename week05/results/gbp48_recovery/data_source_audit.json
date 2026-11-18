@@ -1,0 +1,2210 @@
+{
+  "generated_at": "2026-11-18T04:39:29.327745+00:00",
+  "summary": {
+    "target_events": 48,
+    "eligible_price_events": 0,
+    "eligible_surprise_events": 0,
+    "contract_verified_count": 0,
+    "actual_first_release_verified": 46,
+    "actual_decision_time_usable_count": 0,
+    "consensus_pit_verified": 0,
+    "backtest_real_event_count": 0,
+    "orders_sent": 0,
+    "real_model_calls": 0,
+    "new_nh_requests": 0,
+    "inherited_pre_release_primary_poll_candidate_events": 15
+  },
+  "repositories": {
+    "windows_repo_head": "2a512840af742363f8750c571067cb509e1996df",
+    "shared_week05_head": "3a7520a508cd9a64136484aa633ae98dbbf7ea27",
+    "branch_base_sha": "3a7520a508cd9a64136484aa633ae98dbbf7ea27",
+    "protocol_files": {
+      "00_START_HERE.md": "NOT_FOUND_USER_PATH_REQUESTED",
+      "01_SHARED_PROTOCOL.md": "NOT_FOUND_USER_PATH_REQUESTED",
+      "contracts_handoff.schema.json": "NOT_FOUND_USER_PATH_REQUESTED"
+    },
+    "shared_source_files": [
+      {
+        "path": "week05/results/economic_events.csv",
+        "sha256": "e49401988641f3b25da025142d9b99390aedef9ccfc32614d595cdd464dd6980",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/results/window_coverage.json",
+        "sha256": "3f1b589a487a031cf20fcbe9a248bb7f077aa499674bb86b88188f2ee5f9e907",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/results/data_inventory.json",
+        "sha256": "4017b34c6ca4d5a9f16ce2b1fd56870860a26b989d58b631ae08fa6d610a3070",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/results/provider_comparison.csv",
+        "sha256": "7ba14aa661c12b77aed5189db20d3bba6bd82f5b93750916f8a53302ca69c587",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/results/completion.json",
+        "sha256": "38deb69b1127c229f4d66febc8b4ef849b17c59270ad1bff0aabb20a313b944f",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/data/feasibility/validate_event_windows.py",
+        "sha256": "d2e20873c5603c02801d1d63082aecc0c33c13e72a46d534ceb6c7add9cac561",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/data/quality.py",
+        "sha256": "dfa593f0c74a4a4ff2d849c9e0101bf159ccb2cbe41e7a689f081f54184604b2",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/data/dataset.py",
+        "sha256": "ce265606ee630ff9d2296e9589eef2ddb9e695cdba1cb7d92bc70525eb2377e7",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/backtest/engine.py",
+        "sha256": "d83ed550e3f3b20428c457c057faff0167051ae341d0cd79b9e5554dc2b60589",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/backtest/costs.py",
+        "sha256": "122f81a7900b53b028f987e7cfe6ef070bb55fd112637d8052f9aaee4d7d6742",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/backtest/study.py",
+        "sha256": "c40b9ac7e886caa66c30fe4773d652f98d0d3484f7fa155b1af22bc9ddf40cd5",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/run_event_study.py",
+        "sha256": "bd7205ed5a981abe2ec8e8392df7fb2ea5a7cfd2c4290ff8b98809de6309ef80",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/run_backtest.py",
+        "sha256": "1d1fda09ddfd2276a0e510755ba9d3c66f4503aee5473aebd1a77beb44487df0",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/features/__init__.py",
+        "sha256": "1d49e317fa2ecba90b376c11d85a1d3616c2fe0461a7e10c7c26f8c50f60674c",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      },
+      {
+        "path": "week05/strategies/__init__.py",
+        "sha256": "6004807b1af7e76166deb0f4d28a333a597a4a9f7d486585f65e3435d9d3281b",
+        "present_at_windows_working_tree": false,
+        "present_at_windows_head": false
+      }
+    ],
+    "available_zip": {
+      "path": "D:\\PycharmProjects\\nhrestapipionner\\NH-Futures-Pioneer-1st-feat-week03-standalone-run.zip",
+      "sha256": "c80dc1d3680b5ca5e45722b081ecc0ddf56c3ad558eaa54b74e133c568b8804c",
+      "requested_week05_snapshot": false,
+      "entries": 790,
+      "week05_entries": 0,
+      "assessment": "Available archive is Week03; requested first Week05 ZIP not located. No equivalence claimed."
+    }
+  },
+  "files": [
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\economic_events.csv",
+      "snapshot_path": "_private\\shared\\results\\economic_events.csv",
+      "bytes": 44057,
+      "sha256": "e49401988641f3b25da025142d9b99390aedef9ccfc32614d595cdd464dd6980",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\window_coverage.json",
+      "snapshot_path": "_private\\shared\\results\\window_coverage.json",
+      "bytes": 34191,
+      "sha256": "3f1b589a487a031cf20fcbe9a248bb7f077aa499674bb86b88188f2ee5f9e907",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\data_inventory.json",
+      "snapshot_path": "_private\\shared\\results\\data_inventory.json",
+      "bytes": 2221,
+      "sha256": "4017b34c6ca4d5a9f16ce2b1fd56870860a26b989d58b631ae08fa6d610a3070",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\provider_comparison.csv",
+      "snapshot_path": "_private\\shared\\results\\provider_comparison.csv",
+      "bytes": 2472,
+      "sha256": "7ba14aa661c12b77aed5189db20d3bba6bd82f5b93750916f8a53302ca69c587",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\completion.json",
+      "snapshot_path": "_private\\shared\\results\\completion.json",
+      "bytes": 2698,
+      "sha256": "38deb69b1127c229f4d66febc8b4ef849b17c59270ad1bff0aabb20a313b944f",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\data\\feasibility\\validate_event_windows.py",
+      "snapshot_path": "_private\\shared\\data\\feasibility\\validate_event_windows.py",
+      "bytes": 18151,
+      "sha256": "d2e20873c5603c02801d1d63082aecc0c33c13e72a46d534ceb6c7add9cac561",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\data\\quality.py",
+      "snapshot_path": "_private\\shared\\data\\quality.py",
+      "bytes": 1845,
+      "sha256": "dfa593f0c74a4a4ff2d849c9e0101bf159ccb2cbe41e7a689f081f54184604b2",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\data\\dataset.py",
+      "snapshot_path": "_private\\shared\\data\\dataset.py",
+      "bytes": 1840,
+      "sha256": "ce265606ee630ff9d2296e9589eef2ddb9e695cdba1cb7d92bc70525eb2377e7",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\backtest\\engine.py",
+      "snapshot_path": "_private\\shared\\backtest\\engine.py",
+      "bytes": 7978,
+      "sha256": "d83ed550e3f3b20428c457c057faff0167051ae341d0cd79b9e5554dc2b60589",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\backtest\\costs.py",
+      "snapshot_path": "_private\\shared\\backtest\\costs.py",
+      "bytes": 1244,
+      "sha256": "122f81a7900b53b028f987e7cfe6ef070bb55fd112637d8052f9aaee4d7d6742",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\backtest\\study.py",
+      "snapshot_path": "_private\\shared\\backtest\\study.py",
+      "bytes": 5140,
+      "sha256": "c40b9ac7e886caa66c30fe4773d652f98d0d3484f7fa155b1af22bc9ddf40cd5",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\run_event_study.py",
+      "snapshot_path": "_private\\shared\\run_event_study.py",
+      "bytes": 724,
+      "sha256": "bd7205ed5a981abe2ec8e8392df7fb2ea5a7cfd2c4290ff8b98809de6309ef80",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\run_backtest.py",
+      "snapshot_path": "_private\\shared\\run_backtest.py",
+      "bytes": 4559,
+      "sha256": "1d1fda09ddfd2276a0e510755ba9d3c66f4503aee5473aebd1a77beb44487df0",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\features\\__init__.py",
+      "snapshot_path": "_private\\shared\\features\\__init__.py",
+      "bytes": 2643,
+      "sha256": "1d49e317fa2ecba90b376c11d85a1d3616c2fe0461a7e10c7c26f8c50f60674c",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\strategies\\__init__.py",
+      "snapshot_path": "_private\\shared\\strategies\\__init__.py",
+      "bytes": 2446,
+      "sha256": "6004807b1af7e76166deb0f4d28a333a597a4a9f7d486585f65e3435d9d3281b",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\inherited\\ons_calendar_entries.json",
+      "snapshot_path": "_private\\ons\\calendar_entries.json",
+      "bytes": 262422,
+      "sha256": "eeae8e4e73df582242bbba0e30542e7826f94917da21448e4cea71b562693a63",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\week05\\data_feasibility\\results\\nh_api_probe.json",
+      "snapshot_path": "_private\\nh\\source_0.json",
+      "bytes": 14683212,
+      "sha256": "46ab16dc45e94bb080241d88037390b37b80e1f96fa4a41c92c9feeae61424ab",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\inherited\\nh_api_probe.json",
+      "snapshot_path": "_private\\nh\\source_1.json",
+      "bytes": 14683212,
+      "sha256": "46ab16dc45e94bb080241d88037390b37b80e1f96fa4a41c92c9feeae61424ab",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\fresh\\nh_api_probe.json",
+      "snapshot_path": "_private\\nh\\source_2.json",
+      "bytes": 112050853,
+      "sha256": "ee0a3337626873ec3857af83b26d8a046fe6d49a6451cebe86ced1bef5c4e08f",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\websocket_inherited.json",
+      "snapshot_path": "_private\\shared\\results\\websocket_inherited.json",
+      "bytes": 5234,
+      "sha256": "9393c12bbcd3419fffb3e9c0ac2ea780f098015b5911a00f41480a743de8c274",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\results\\websocket_fresh.json",
+      "snapshot_path": "_private\\shared\\results\\websocket_fresh.json",
+      "bytes": 4172,
+      "sha256": "e5db81f301fcfc75296c76c706dec646622aa4464576864c76954d253dc0f802",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\ons_first_release.csv",
+      "snapshot_path": "_private\\prior\\ons_first_release.csv",
+      "bytes": 170893,
+      "sha256": "cd4c7a79025360543b9810e0c883ff20e0940e8f86c32be43e63496e6fa75eb4",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\ons_cpi_vintage_cells.json",
+      "snapshot_path": "_private\\prior\\ons_cpi_vintage_cells.json",
+      "bytes": 79233,
+      "sha256": "96ac6fadd9cba6ef2b78062de153f33c0294ee18ead515aed708f812405a6c16",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\ons_dataset_cells.json",
+      "snapshot_path": "_private\\prior\\ons_dataset_cells.json",
+      "bytes": 67848,
+      "sha256": "407e67a72af218587833c500652a8c26518cc37e8882b7d1709b49ececcac003",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\raw\\ons\\cpi_version_index.html",
+      "snapshot_path": "_private\\ons\\cpi_version_index.html",
+      "bytes": 291572,
+      "sha256": "11a88a797c68a394e323d102ace4d44176e455ab9a72ba293c225adf09f1e900",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\raw\\ons\\retail_version_index.html",
+      "snapshot_path": "_private\\ons\\retail_version_index.html",
+      "bytes": 267702,
+      "sha256": "ec8c81514e684fe270f1e4b4de0303361971d9aaed8bb041f4fb5ad91bfedad4",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2024-10.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2024-10.xlsx",
+      "bytes": 2231248,
+      "sha256": "d8330da34bf696fb7e86a6436ba895815bd62163dfdc1263a486d977e356983c",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2024-10.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2024-10.xlsx",
+      "bytes": 11101052,
+      "sha256": "d18683a7090625b829eb789476b602e9c61478ab8049ea1c2ea23d2b4ece18ea",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2024-11.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2024-11.xlsx",
+      "bytes": 2236373,
+      "sha256": "7762982f97b922e98db0ebad57d0e2df47d4c0f55c1734a50d19085f21cfb90d",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2024-11.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2024-11.xlsx",
+      "bytes": 11100391,
+      "sha256": "ae29b47533b32009423864cce8de02b2362740126c61424e1668a7c8afa9f955",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2024-12.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2024-12.xlsx",
+      "bytes": 2246737,
+      "sha256": "ef868163a3c3d0da60966cbb4ba1f8968cd308fabd523356b43003d4beaea538",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2024-12.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2024-12.xlsx",
+      "bytes": 11101161,
+      "sha256": "a6c2ec78b67388b902e9345c209802de89cec8ba8d4762d66c43c53eb27357f0",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-01.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-01.xlsx",
+      "bytes": 2241932,
+      "sha256": "47da97c0a97325816d4f6e7595f80a40daca1e32e72b4a1d9a776b1eeb06a489",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-01.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-01.xlsx",
+      "bytes": 11141317,
+      "sha256": "9503737824ec6a4f765eed77b07dc1edb1cfd54e26baa971007be5c60fb51ed1",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-02.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-02.xlsx",
+      "bytes": 2014174,
+      "sha256": "58ae7d934a892e392acc71d729c281531d653cef849489b5361895885ab5bc27",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-02.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-02.xlsx",
+      "bytes": 11184642,
+      "sha256": "3251f340f802ab14f23203b7f90611c7e3680f897b83fe640d9f0e65c8b0c257",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-03.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-03.xlsx",
+      "bytes": 2015667,
+      "sha256": "df61c3a1136cf825878bd38b4b6206722ad179a12eb09e549d17c44b18adf9f2",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-03.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-03.xlsx",
+      "bytes": 11112004,
+      "sha256": "fc67d8e469e2e15f1ec1c1af33b555585ce4a0aab0b4c04df19a15ff72a9fbb7",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-04.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-04.xlsx",
+      "bytes": 2026626,
+      "sha256": "b47c9bf8ba01b58440b398272034af61b8e342f8a974a7f5b4f81c4eade9dc40",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-04.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-04.xlsx",
+      "bytes": 11111990,
+      "sha256": "5f8d28b48494b58087f16e1ae1ba061ba819b8adc9d1f97d409cf42520393510",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-05.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-05.xlsx",
+      "bytes": 2034399,
+      "sha256": "845408f9b866b64062f95377b10950557f8b6c53f2dac379f3f539765f2192ff",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-05.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-05.xlsx",
+      "bytes": 11113317,
+      "sha256": "2a790d1e229f33bc5112c6cd2fc92f53e183fb75a13ad27496c2565aacae47e7",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-06.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-06.xlsx",
+      "bytes": 2037056,
+      "sha256": "5bbee95672f790e562b47cea3a911e70410e2e1bbe6c572b410acb3a46eebf28",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-06.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-06.xlsx",
+      "bytes": 11120555,
+      "sha256": "92472ebb501695eb021efad357800c8a2897b3f1522e2bd9f18305f35c6590c0",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-07.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-07.xlsx",
+      "bytes": 2050333,
+      "sha256": "8022bdc7f8a49f97422f6b3eb4f6b0cbc3f93623c53b8145baac532a60f8a405",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-07.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-07.xlsx",
+      "bytes": 11203680,
+      "sha256": "245310fab255cfde43429ab9463e01e1ee3da310bc4cceeca6f04a7e3b8405ef",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-08.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-08.xlsx",
+      "bytes": 2068750,
+      "sha256": "1c33b38c19661b2f032d62dc6b950779a0c050fe71dbf9d44f18fdbab0676468",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-08.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-08.xlsx",
+      "bytes": 11144011,
+      "sha256": "9484b9642bc00a3d282464cb127c7b92261801cfc0b97cebf4c5684a53fb7be3",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-09.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-09.xlsx",
+      "bytes": 2076206,
+      "sha256": "b7a734a78ed9db9b85d09bc42b609f59704b89f15209ec0781fee2f89e8b6a62",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-09.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-09.xlsx",
+      "bytes": 11136508,
+      "sha256": "ea08a84dc5180de59eb338b9b52494fdeed1beb363fa5bbebc37f71d064bbca3",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-10.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-10.xlsx",
+      "bytes": 2081384,
+      "sha256": "4ccd2756df43cf92a90e77e3fb826ac8fc49329e7318c7a8798aae42e9014f43",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-10.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-10.xlsx",
+      "bytes": 11218828,
+      "sha256": "196c008200fb3fa5dac24b2bd4c9eae6ed4f381d86a764174e69bbd791098a33",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-11.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-11.xlsx",
+      "bytes": 2080316,
+      "sha256": "e82729028051c748a0969135844c2396a0bc52f3f5636a9d3a6dd57b758537b7",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-11.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-11.xlsx",
+      "bytes": 11226890,
+      "sha256": "276039ec6ec3ed8dbc167e60e5c54138a6cd091415147cf17ce8e4a65a5a7ade",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2025-12.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2025-12.xlsx",
+      "bytes": 2085369,
+      "sha256": "7d3b3d7a706a7a1231ea353fd57067f603a89bd7023f6eabd533519a9e7dab57",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2025-12.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2025-12.xlsx",
+      "bytes": 11248198,
+      "sha256": "aac58fedbdac354f699d944026c07d5a419528c488225454723deabef69ccd3e",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-01.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-01.xlsx",
+      "bytes": 2096965,
+      "sha256": "b0edd408524c3596004ce1592284351ce8a3b8bd222f88700f6fb117c288875b",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-01.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-01.xlsx",
+      "bytes": 11232460,
+      "sha256": "081838d242373c12b033e2e175232f58c10d0e6b874dd5d20094478ff5fee61c",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-02.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-02.xlsx",
+      "bytes": 2106894,
+      "sha256": "c39e8b0acdbd696869e7acdfedaa86fe4112b94059f9828cd9204361b4311a49",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-02.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-02.xlsx",
+      "bytes": 11230978,
+      "sha256": "7bb043afed7ccff902b19fd528aa14bf542ac210d5bbfeb640eaa3e21cdffb15",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-03.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-03.xlsx",
+      "bytes": 2108006,
+      "sha256": "6bd5285eaffb0738bf0ea674096667c38436067921febe89604c8428aa4dccdb",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-03.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-03.xlsx",
+      "bytes": 11233530,
+      "sha256": "a197555fd30f66c6b0b423dd2a421ad72615c5bb03f37c541c4dea199460e620",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-04.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-04.xlsx",
+      "bytes": 2115142,
+      "sha256": "7fdcda8dde24419200ad6aab3f4be7a9a5493fd364ddc2bcdf7d92dea0e29d57",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-04.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-04.xlsx",
+      "bytes": 11225965,
+      "sha256": "f662ac79010701671bc733e5b56c95330de0f29664174530125e3ca1c829d066",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-05.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-05.xlsx",
+      "bytes": 2118271,
+      "sha256": "a8fd437ca842004525b01afa02f7c46c7a3ea01f5bfa63dabccfbc3de9443b30",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-05.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-05.xlsx",
+      "bytes": 11224241,
+      "sha256": "adeaf8dcb9b6a71079133a4c969b0fd566924b10788e114b52f254451d2875ed",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-06.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-06.xlsx",
+      "bytes": 2115356,
+      "sha256": "fa06e6060d5b697dd01b1e24f5b1d5c5a8e5236b2ea66022c9e2d3cdac2b990f",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-06.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-06.xlsx",
+      "bytes": 11271124,
+      "sha256": "2a542e9c2db779fdf2fde86c5985fda2133b2783cce59e070031ea998769575a",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-07.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-07.xlsx",
+      "bytes": 2120799,
+      "sha256": "a4da62c5e91e6ae728c06268bf408d11aa9e5d6a9b5d756e159b88836cee8843",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-07.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-07.xlsx",
+      "bytes": 11226552,
+      "sha256": "33e1864c1c5576a97955afedca73320ba038551fb4b4908fa57f34210458df73",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-08.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-08.xlsx",
+      "bytes": 2131452,
+      "sha256": "e67d4d269ddbd613b24a54462a8b234e9af8395922e6982afbb7c5c994edcdb1",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-08.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-08.xlsx",
+      "bytes": 11246749,
+      "sha256": "ac8325c1872e7437af3553252b8538a4c70ef7234036f3cc0a88ade35040bdfa",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\cpi_vintages\\2026-09.xlsx",
+      "snapshot_path": "_private\\ons\\CPI_2026-09.xlsx",
+      "bytes": 2133619,
+      "sha256": "09f14d43828713c26397d6dd97b14aa7d49230391f1852a07ffdc58f6c86a145",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\ons_vintages\\2026-09.xlsx",
+      "snapshot_path": "_private\\ons\\RETAIL_SALES_2026-09.xlsx",
+      "bytes": 11230744,
+      "sha256": "3c05485a2318e17b879ce2ee80b1aab4b8e8eaecde3e3afa98c53092cebf41f8",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "ONS Open Government Licence; attribution required",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\consensus_pit.csv",
+      "snapshot_path": "_private\\prior\\consensus_pit.csv",
+      "bytes": 141616,
+      "sha256": "255c5480eadd70c77a7f62e9247339193b2c898e89edddf36f165705f02a8bd8",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\kaohoon_api_page2.json",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\kaohoon_api_page2.json",
+      "bytes": 147755,
+      "sha256": "6641316e71357acfcbf059f5c592b16c6a6812f9b14f2128afdcb11a773520b8",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_24.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_24.html",
+      "bytes": 267318,
+      "sha256": "eac2689219c4a96489af63e206fcd19444f876a8c2d29c75912ebac9eb300312",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640131.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640131.md",
+      "bytes": 3759,
+      "sha256": "5fc0619e6c49dbde2c9df4365d8a31fdf3a6704a68c2769ed630f95a46849596",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640294.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640294.md",
+      "bytes": 3605,
+      "sha256": "ac196fe4f765465da1301e7270370b87759e53ab58a5d77d374cf742f80ac665",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640132.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640132.md",
+      "bytes": 4168,
+      "sha256": "4892113527d6b3a7e032429cf891fdce7d282259f00e92af78a61082a0017fbc",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640295.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640295.md",
+      "bytes": 3693,
+      "sha256": "7b926108c9c6e8eba0da823de07d8ab4f6411b336e8831359cdf7a9805283739",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640133.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640133.md",
+      "bytes": 4097,
+      "sha256": "c8066d897191523539a0a1e7e2a52b1bf20071539a4b61c80bd0a35974149ed1",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_01.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_01.html",
+      "bytes": 229761,
+      "sha256": "28b4c9ffca8b36626114f8b586758a6365f40838e711e984e88aeaf2532570af",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640296.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640296.md",
+      "bytes": 3642,
+      "sha256": "d46a3477169e07ede2c656da75a095d650d2d0d8b2c6d8ed04e04047e37860c2",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640134.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640134.md",
+      "bytes": 4054,
+      "sha256": "5149082488a4f3ecca0b7c1cfde9a032d7d3e57d1d5f92e3e9d4e8c705a9d077",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_02.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_02.html",
+      "bytes": 231673,
+      "sha256": "c7e6a2f43f10a420593e29a39b60ad235eb2ae31493a4083f823100f87ae356d",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640297.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640297.md",
+      "bytes": 3730,
+      "sha256": "c55434b6f7539471a46bdd4e01caaf82923b246ca0ce377656dd4f3c067fe064",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640135.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640135.md",
+      "bytes": 4225,
+      "sha256": "7d038b4479f8277d7cb8916a3bd58964cae7f8ece6c6ad7cc8752577648f8aed",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\kaohoon_api_page1.json",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\kaohoon_api_page1.json",
+      "bytes": 531693,
+      "sha256": "c27493312d7cb52b47f3e9e9b5201fe885eaf65be0b0b553bb445016207a2949",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640298.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640298.md",
+      "bytes": 3690,
+      "sha256": "49d1557b30c051a19419fc8e451058b9e84e1e2c92b6b837dd72d3740f262249",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640136.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640136.md",
+      "bytes": 4184,
+      "sha256": "7c65459863551f6b668cfacf28d7ea08c83d149204d54e56487887633e29b0df",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640299.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640299.md",
+      "bytes": 3255,
+      "sha256": "e7290a8c3d4f0d1d23551f8f3534c69e41ed8db97ebe5f7402932dd847d638e9",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640137.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640137.md",
+      "bytes": 4258,
+      "sha256": "dcffba3a516eaac0feefca130ed55e5d9c63a4dd4dab66f4a894caaecf935251",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640300.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640300.md",
+      "bytes": 3841,
+      "sha256": "f6fa7cb75a3a4f08b9a1c39b7f7e700a3a3ac9d53f118c677c4736178cc0c4d5",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640138.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640138.md",
+      "bytes": 4228,
+      "sha256": "4521447e955aa647c920b2bf0a195b2bc3fd3e4ef80be0312e6b7ca8c13c9ba9",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640301.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640301.md",
+      "bytes": 3879,
+      "sha256": "9041fc0e171f953c115460c70d61434278bfce1c777d30e21ebfa0fc49e22eca",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640139.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640139.md",
+      "bytes": 4121,
+      "sha256": "12a7ef99c5b4fd38c22e1a13032d5f312d8d32ffcd29413637379f3169a2f24c",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640302.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640302.md",
+      "bytes": 3592,
+      "sha256": "1804aa1afdd3e33d86512a6c694c06ebb0f8564b86f07c7c235e45db57fe65d1",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640140.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640140.md",
+      "bytes": 4010,
+      "sha256": "87d13cd01e184845735ed4f0aba18bc60ceab041705e2362a7e95641d4283e20",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_05.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_05.html",
+      "bytes": 233289,
+      "sha256": "1f75605e7eb3984bc3c8252396a2a4faa4be14ab1553aaeadde5a1f74b7c7924",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640303.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640303.md",
+      "bytes": 3930,
+      "sha256": "9e17499d2e082e75c2ac3585b6c23f7203532613dac33f8b8254e52193b6537a",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640141.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640141.md",
+      "bytes": 4311,
+      "sha256": "ff6071905e136558c8336d823f19f81537d62a93f59e50a8c3c8a9cdf80227c4",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_06.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_06.html",
+      "bytes": 136513,
+      "sha256": "23303fb24ff7be7e33e00f86c3b08f215a65a8c16ff02ec26480f21283a3c132",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640304.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640304.md",
+      "bytes": 3723,
+      "sha256": "c82094b033aa019ea146722e8f08adc314d194a3a21206f23effe96b64cf2b91",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_07.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_07.html",
+      "bytes": 231054,
+      "sha256": "1d9154bac59fb86e87f3b51fa50e7358bfde905b4f213e2b84a8c53a8f312c69",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_640142.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_640142.md",
+      "bytes": 4212,
+      "sha256": "47d7357261bc3be76abf46761bb070d97a196efdbddca53be515a7eccd5a6dd0",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_08.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_08.html",
+      "bytes": 238059,
+      "sha256": "c67e8eaccaea546728ddcedc477ab0fe4d0760cce1c5ef2b0cb1dad24f6674df",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_675710.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_675710.md",
+      "bytes": 3394,
+      "sha256": "eb3f8b27accaf620b2c34afff9148470059b266b216e079459f0deacea632607",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674535.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674535.md",
+      "bytes": 4064,
+      "sha256": "a34999e543a58d05ebb9780d786ad088d6120577178a3f1d5bfb6ecee3e51470",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674608.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674608.md",
+      "bytes": 3892,
+      "sha256": "775eb2cc6fdf0a6a2b051fd7323f872276eaf5d7349d8909b91c520b4310f2d8",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_10.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_10.html",
+      "bytes": 234857,
+      "sha256": "aeb1ad26ad7da968f40e1ca689d5eef6fe52e7c994eb18f4611b23768c76b77f",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674536.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674536.md",
+      "bytes": 3992,
+      "sha256": "5293ce33ce50120ab930a509572a1727f535bcef90e313af678f1afbb992de1a",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_11.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_11.html",
+      "bytes": 734081,
+      "sha256": "9503d0207966c233687bdc3515c8035fadb4418d42e354c6467a9f22b51ab261",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674609.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674609.md",
+      "bytes": 3679,
+      "sha256": "f4787c69f17e51d3c677d433ae66eb09fafc6b74638a6c212bf255a6860e7f6e",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_12.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_12.html",
+      "bytes": 732317,
+      "sha256": "c4a28fd6af32ff27c9adb2d020dab02d5b7fda4e9a93cbdeb75460f59bd027d2",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674537.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674537.md",
+      "bytes": 3550,
+      "sha256": "2cfd9a3214f3527d4b68931498dee7ed13d3984f06c50300f2a6ebddca571f6b",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_13.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_13.html",
+      "bytes": 239448,
+      "sha256": "6f90d7987f5464dc7bf6fd25fb0c55c5df5d8b29345e0e884f7d9065e4b36d36",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674610.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674610.md",
+      "bytes": 3072,
+      "sha256": "e143c1f9ed1ba05eb6c491d9a7b655faf7cdd61fde8d0feeee4c6714785a46a3",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_14.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_14.html",
+      "bytes": 731075,
+      "sha256": "2b3ea8977ff063cb46efbce03cbbc477b2ce103628f1a9605c91869a285ac6c6",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674538.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674538.md",
+      "bytes": 4147,
+      "sha256": "944bf6757c70c20caa2d77a58b5a84b69769669f442acd1a54a2c4b7d114d003",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_16.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_16.html",
+      "bytes": 236022,
+      "sha256": "17e16f9aae3307cf5ccb5800ae4f1599baa09116b5cc4a073005017287530b46",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674611.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674611.md",
+      "bytes": 3997,
+      "sha256": "d7cab20e018ff2d47b3e013ff2d89731f8714f28c73f8ed539ec6b5479a77e41",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_17.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_17.html",
+      "bytes": 737706,
+      "sha256": "cb410c2cd3c779e1fb1c2a71adb8e2d8d8b306a8b0e4cf4578ea7c4bac820fe6",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674539.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674539.md",
+      "bytes": 4166,
+      "sha256": "324c6d20e187f72bbf5dc69d04ab346cef2b313de2939359174d63bad80776ad",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_18.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_18.html",
+      "bytes": 130740,
+      "sha256": "0be004b589d5117fbfbd87d0454bb106f5bcc21aff2123cde952274ac7033dc7",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674612.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674612.md",
+      "bytes": 3489,
+      "sha256": "01ba7b463e600612bb48d633c911778269fbe1706fe097931a7beeb84cc1205a",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\newsquawk_april2026_result.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\newsquawk_april2026_result.md",
+      "bytes": 932,
+      "sha256": "8f14bcd41d943d759b951128fdb841555fc3b08f476ff69e95df1531e521a052",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674540.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674540.md",
+      "bytes": 4191,
+      "sha256": "d0bc95d19d447cc1365c9fa7cc56f0944311598cce6009678dfd4e17cc34650b",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674613.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674613.md",
+      "bytes": 3759,
+      "sha256": "a467da32db8df26423a98dbb9bdab87555f125303f7f6374da114306b63aa758",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674541.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674541.md",
+      "bytes": 4143,
+      "sha256": "fc296adbd6145b922d1e4721b8bb166a7b80cf3e3477bdf168b4f50238798a51",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_19.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_19.html",
+      "bytes": 740974,
+      "sha256": "9e633d03f7bb9156c0e24e1ecfaa386bf7c686f4139c65bebb94771a3332fd62",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674614.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674614.md",
+      "bytes": 3693,
+      "sha256": "967672972c0ac436de8ead6b7f3f4014a8d4d76257ddba19ea10a75578e2143e",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674542.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674542.md",
+      "bytes": 4139,
+      "sha256": "2046533442c877178e06dca8b163608033fc6561425d10db4103da68a851d1dc",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\article_22.html",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\article_22.html",
+      "bytes": 241477,
+      "sha256": "d00a6c478eb0138556afea1e5b6cafd5860d60e30573596016ad9b9f0547368f",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674615.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674615.md",
+      "bytes": 3460,
+      "sha256": "579fcbe800c8a9c4f314e6f295c3aedf198ac0782ee36c38d20f9fb5072375d0",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674543.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674543.md",
+      "bytes": 4176,
+      "sha256": "e4a4f64a5aef0cd818c10c9f3c7a9092b2960a06ebccb8a84d70868e02ea58f1",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674616.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674616.md",
+      "bytes": 3911,
+      "sha256": "5166eea058274cc2c4cb14a73533b6669b4147d604340d38368656dddfe0e6f0",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674544.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674544.md",
+      "bytes": 4002,
+      "sha256": "e8042dfbe6d381f660c34c8f5455828d9ccdfe5ba67ef21bcbfdd41e06607c4f",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\consensus_sources\\cme_674617.md",
+      "snapshot_path": "_private\\prior\\_private\\consensus_sources\\cme_674617.md",
+      "bytes": 3742,
+      "sha256": "e1d2f8973428e9dcb01086562be2195bb7ab14ccb09e840c337617793fb19b70",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\inherited\\websocket_market.jsonl",
+      "snapshot_path": "_private\\nh\\inherited_websocket_market.jsonl",
+      "bytes": 1971197,
+      "sha256": "a15b15aff11e060888c1493f5d3aade19e62efb79e9a80dddbeb062cf93cb23e",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\fresh\\websocket_market.jsonl",
+      "snapshot_path": "_private\\nh\\fresh_websocket_market.jsonl",
+      "bytes": 1016861,
+      "sha256": "f344168b2cff282797f8f39076ed68d9fd6db498ffcc6d3370cd27cae08013c5",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nh-week05-historical-recovery\\week05\\historical_recovery\\_private\\market_sources\\firstrate_b6_free.zip",
+      "snapshot_path": "_private\\providers\\firstrate_b6_free.zip",
+      "bytes": 133720,
+      "sha256": "6fe43de8e0c30a530167160106a49e790af0d9a5584b3adfd060b04925e0bf90",
+      "source_unchanged": true,
+      "provenance_owner": "INHERITED_RECOVERY_A37AA99_SAMPLE_DOWNLOAD",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\week05\\data_feasibility\\results\\sample_1min.csv",
+      "snapshot_path": "_private\\nh\\sample_1min.csv",
+      "bytes": 2638276,
+      "sha256": "a1eafe4e0e9615d0307b709223306aa6b47bea4dad038be87fac0718bd77ebd9",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\week05\\data_feasibility\\results\\sample_observations.csv",
+      "snapshot_path": "_private\\nh\\sample_observations.csv",
+      "bytes": 5676573,
+      "sha256": "e11676e31f11cc6c6055880b1896e5facc025bcd136cb25206628e1299d40a1a",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T225909176838\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_0.sqlite",
+      "bytes": 94208,
+      "sha256": "1bed82a0f995aba9b378c11fa791c5b23dba195ddcff110f865161c288aeba41",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T225420338225\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_2.sqlite",
+      "bytes": 110592,
+      "sha256": "a16f4addd8b1672afbb86730ad56f6a983be75777d888fc8f236e4516939bf21",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T225202735766\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_3.sqlite",
+      "bytes": 102400,
+      "sha256": "5f66c5100c639d6efeaf8a1235786fafc20365b2aeaad1b149b469945484cf3c",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T225048448587\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_4.sqlite",
+      "bytes": 126976,
+      "sha256": "e20fe60d5f2a2fe0a43d0b863051df245a3ee38e0d54be74c7a4775ea06e98de",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T224951716961\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_5.sqlite",
+      "bytes": 122880,
+      "sha256": "ad0f1bc399914888c06ad68bb7fffd878a43606cc3582d7611e266b0ca8deafa",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T224651492643\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_6.sqlite",
+      "bytes": 102400,
+      "sha256": "183ba748edeaf6213a096e220b9f35eec358a47498a806476cccebe75591bb6b",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T223436142181\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_8.sqlite",
+      "bytes": 122880,
+      "sha256": "3f694b62c8490399a77ce293f05465ffea0c360699ebf7f15cc3ea07cd31fa00",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T222849121648\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_9.sqlite",
+      "bytes": 73728,
+      "sha256": "8cded674c066cb73164ca9fbd4e03aebcb39dd1be5c95e5eb1f1e166fad1938c",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T222802192657\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_10.sqlite",
+      "bytes": 122880,
+      "sha256": "59e4512282e92ff63512f5d6c4e7df9c82dcaa1c64140cf29a42d461e40a3823",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T222743676972\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_11.sqlite",
+      "bytes": 61440,
+      "sha256": "fd9b1d7aa61cba41203d5484dc976e330dc153264ac1474d35871ea8d6b50db7",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\opportunity\\20261108T222532727072\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_12.sqlite",
+      "bytes": 61440,
+      "sha256": "fd9b1d7aa61cba41203d5484dc976e330dc153264ac1474d35871ea8d6b50db7",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\mock\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_13.sqlite",
+      "bytes": 77824,
+      "sha256": "9d27481d5979f18dbaea37cda4c1d33ab145ea6d3541f21a7a8a379a794b389b",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\mock\\20261108T142641986249\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_14.sqlite",
+      "bytes": 69632,
+      "sha256": "6112c198940837c6f124695b8fd1441e5a975e8afbc647041d3e1f42528d4d46",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\mock\\20261108T142453116568\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_15.sqlite",
+      "bytes": 114688,
+      "sha256": "7d1faf0a6ed2a34628635121f58285e7f6439505228427de2fc09aa059084201",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_16.sqlite",
+      "bytes": 200704,
+      "sha256": "d81a0eff7620b6e8769216614f8ce859dfe933529358f36cf30371b986fda713",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\final_rehearsal\\20261109T231918090825\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_18.sqlite",
+      "bytes": 73728,
+      "sha256": "050b091edc46359cc57e83ef9128d9664ea83d3a7b2d215359f11367fd0f57fc",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\final_rehearsal\\20261109T013223394571\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_20.sqlite",
+      "bytes": 86016,
+      "sha256": "c8449f77d785339ce50bb447c30e1c35ebaea552c0ed8bb02ec5284f77f11ce3",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\final_rehearsal\\20261109T012214920711\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_21.sqlite",
+      "bytes": 94208,
+      "sha256": "658b610f238561545159f5c3522861fc204327dd15224732f317b6bbd08337f7",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    },
+    {
+      "source_path": "D:\\PycharmProjects\\nhrestapipionner\\data\\week04_decision\\final_rehearsal\\20261109T012206518475\\audit\\index.sqlite",
+      "snapshot_path": "_private\\archives\\store_22.sqlite",
+      "bytes": 86016,
+      "sha256": "732623da3455abc17526b7c86cfcdef68542f60ce763403f8db885a4d6bdf78a",
+      "source_unchanged": true,
+      "provenance_owner": "PRE_EXISTING_LOCAL_ARCHIVE",
+      "rights": "RESEARCH_STORAGE_RIGHTS_NOT_VERIFIED; NO_REDISTRIBUTION",
+      "raw_pushed": false
+    }
+  ],
+  "quality": {
+    "M6BZ26": {
+      "unique_timestamps": 19623,
+      "duplicate_observations": 13371,
+      "zero_volume_timestamps": 0,
+      "missing_volume_timestamps": 0,
+      "negative_volume_timestamps": 0,
+      "nonpositive_price_timestamps": 0,
+      "nonfinite_price_timestamps": 0,
+      "valid_complete_bars": 19623,
+      "range_over_5pct_diagnostic": 0,
+      "off_tick_price_diagnostic": 0,
+      "incomplete_timestamps": 0,
+      "conflicting_closed_timestamps": 0,
+      "invalid_or_nonpositive_volume_timestamps": 0,
+      "first_utc": "2026-07-06T23:07:00+00:00",
+      "last_utc": "2026-11-17T15:15:00+00:00",
+      "label_verified": false,
+      "receipt_policy": "DOWNLOAD_TIME_RETAINED"
+    },
+    "6BZ26": {
+      "unique_timestamps": 65501,
+      "duplicate_observations": 7440,
+      "zero_volume_timestamps": 0,
+      "missing_volume_timestamps": 0,
+      "negative_volume_timestamps": 0,
+      "nonpositive_price_timestamps": 0,
+      "nonfinite_price_timestamps": 0,
+      "valid_complete_bars": 65500,
+      "range_over_5pct_diagnostic": 0,
+      "off_tick_price_diagnostic": 0,
+      "incomplete_timestamps": 1,
+      "conflicting_closed_timestamps": 0,
+      "invalid_or_nonpositive_volume_timestamps": 0,
+      "first_utc": "2026-05-17T22:16:00+00:00",
+      "last_utc": "2026-11-17T15:17:00+00:00",
+      "label_verified": true,
+      "receipt_policy": "DOWNLOAD_TIME_RETAINED"
+    }
+  },
+  "raw_gbp_observations": 105935,
+  "unique_closed_valid_gbp_bars": 85123,
+  "request_response": {
+    "historical_calls_inspected": 228,
+    "new_nh_calls": 0,
+    "calls_with_rows_outside_requested_interval": 216
+  },
+  "market_data_source_status": "ONLY_LOCAL_DATED_Z26_RESPONSES; NOT_HISTORICAL_ACTIVE_CONTRACT_PROOF",
+  "quote_audit": {
+    "target_event_quote_windows": 0,
+    "stale_quotes": null,
+    "crossed_quotes": null,
+    "bid_ask_bounce": "UNMEASURABLE_WITHOUT_HISTORICAL_BBO",
+    "current_quotes_used_for_history": false
+  },
+  "rights_policy": "Raw provider files remain ignored locally; public outputs contain audit metadata only",
+  "additional_sources": {
+    "sources": [
+      {
+        "source": "inherited_websocket_market.jsonl",
+        "kind": "NH_ARCHIVED_WS",
+        "gbp_messages": 638,
+        "first_receipt": "2026-11-17 14:59:42.260000+00:00",
+        "last_receipt": "2026-11-17 15:02:51.906000+00:00",
+        "target_window_messages": 0,
+        "target_window_books": 0,
+        "availability_basis": "Original receipt timestamp; no present-day quote backprojection"
+      },
+      {
+        "source": "fresh_websocket_market.jsonl",
+        "kind": "NH_ARCHIVED_WS",
+        "gbp_messages": 426,
+        "first_receipt": "2026-11-17 15:16:08.405000+00:00",
+        "last_receipt": "2026-11-17 15:18:18.440000+00:00",
+        "target_window_messages": 0,
+        "target_window_books": 0,
+        "availability_basis": "Original receipt timestamp; no present-day quote backprojection"
+      },
+      {
+        "source": "B6_1min_sample.csv",
+        "kind": "INHERITED_FIRSTRATE_SAMPLE",
+        "rows": 13630,
+        "first_utc": "2026-11-01 23:00:00+00:00",
+        "last_utc": "2026-11-16 23:29:00+00:00",
+        "target_window_rows": 0,
+        "contract_identity_verified": false,
+        "price_adjustment_verified": false,
+        "timezone_basis": "Existing sample README US Eastern; bar label START",
+        "status": "OUTSIDE_FROZEN48; NO_CONTRACT_ID; NOT_ADMITTED"
+      },
+      {
+        "source": "sample_1min.csv",
+        "kind": "DERIVED_CSV_DUPLICATE_OF_INSPECTED_RAW",
+        "gbp_rows": 10395,
+        "symbols": [
+          "6BZ26",
+          "M6BZ26"
+        ],
+        "first_utc": "2026-10-20 02:07:00+00:00",
+        "last_utc": "2026-11-17 15:05:00+00:00",
+        "admission": "RAW_RESPONSE_AUDIT_OWNS_DEDUPLICATION"
+      },
+      {
+        "source": "sample_observations.csv",
+        "kind": "DERIVED_CSV_DUPLICATE_OF_INSPECTED_RAW",
+        "gbp_rows": 21289,
+        "symbols": [
+          "6BZ26",
+          "M6BZ26"
+        ],
+        "first_utc": "2026-10-20 02:07:00+00:00",
+        "last_utc": "2026-11-17 15:05:00+00:00",
+        "admission": "RAW_RESPONSE_AUDIT_OWNS_DEDUPLICATION"
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T225909176838\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 94208,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\llm_risk\\oil_month_20261102\\observations.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 7665274880,
+        "status": "SKIPPED_POTENTIALLY_ACTIVE_OR_WAL_STORE"
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T225420338225\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 110592,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T225202735766\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 102400,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T225048448587\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 126976,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T224951716961\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 122880,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T224651492643\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 102400,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\llm_risk\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 194052096,
+        "status": "SKIPPED_SIZE_BUDGET_OUTSIDE_WEEK05; NOT_CLAIMED_EXHAUSTIVE"
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T223436142181\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 122880,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T222849121648\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 73728,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T222802192657\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 122880,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T222743676972\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 61440,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\opportunity\\20261108T222532727072\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 61440,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\mock\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 77824,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\mock\\20261108T142641986249\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 69632,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\mock\\20261108T142453116568\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 114688,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 200704,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "request_budget",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\final_design_live\\websocket_shadow\\llm_audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 61440,
+        "status": "SKIPPED_POTENTIALLY_ACTIVE_OR_WAL_STORE"
+      },
+      {
+        "source": "data\\week04_decision\\final_rehearsal\\20261109T231918090825\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 73728,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\final_design_live\\probe_audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 122880,
+        "status": "SKIPPED_POTENTIALLY_ACTIVE_OR_WAL_STORE"
+      },
+      {
+        "source": "data\\week04_decision\\final_rehearsal\\20261109T013223394571\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 86016,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\final_rehearsal\\20261109T012214920711\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 94208,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      },
+      {
+        "source": "data\\week04_decision\\final_rehearsal\\20261109T012206518475\\audit\\index.sqlite",
+        "kind": "SQLITE_DISCOVERY",
+        "bytes": 86016,
+        "status": "BOUNDED_READ_ONLY_PAYLOAD_SYMBOL_SCAN",
+        "table_names": [
+          "jobs",
+          "links",
+          "records",
+          "state",
+          "w4_candidates",
+          "w4_leases"
+        ],
+        "max_records_scanned": 1000,
+        "gbp_symbols_found": []
+      }
+    ],
+    "scope": "Week05 raw responses/CSV/JSONL and existing provider sample; bounded older SQLite discovery",
+    "excluded_scope": "live_cpi, live-named/WAL stores, test fixtures, nested unrelated worktrees and large non-Week05 databases",
+    "global_filesystem_exhaustiveness_claim": false,
+    "new_external_data_downloads": 0,
+    "new_nh_requests": 0
+  },
+  "prior_work_attribution": "A37AA99 historical_recovery supplied ONS/consensus evidence; B independently audited, did not acquire it or cherry-pick code"
+}

@@ -1,0 +1,111 @@
+{
+  "contract_id": "GBP48_EXECUTION_95_V1",
+  "strategies": [
+    "no_trade",
+    "price_trend",
+    "price_reversal",
+    "week05_continuation",
+    "week05_reversal",
+    "week05_combined"
+  ],
+  "parameters": {
+    "z_threshold": 1.5,
+    "breakout_ticks": 1,
+    "reversal_fraction": 0.5,
+    "stop_vol_multiplier": 1.5,
+    "reward_risk": 2,
+    "holding_minutes": 15
+  },
+  "simple_price_rule": {
+    "signal": "sign of initial three-minute close/pre-event close; reversal negates sign",
+    "stop_ticks": 10,
+    "target_ticks": 20,
+    "holding_minutes": 15
+  },
+  "costs": {
+    "zero": {
+      "commission_per_side": 0,
+      "spread_ticks": 0,
+      "slippage_ticks_per_side": 0,
+      "label": "ASSUMPTION_NOT_ACCOUNT_FEE"
+    },
+    "base": {
+      "commission_per_side": 1,
+      "spread_ticks": 2,
+      "slippage_ticks_per_side": 1,
+      "label": "ASSUMPTION_NOT_ACCOUNT_FEE"
+    },
+    "2x": {
+      "commission_per_side": 2,
+      "spread_ticks": 4,
+      "slippage_ticks_per_side": 2,
+      "label": "ASSUMPTION_NOT_ACCOUNT_FEE"
+    },
+    "4x": {
+      "commission_per_side": 4,
+      "spread_ticks": 8,
+      "slippage_ticks_per_side": 4,
+      "label": "ASSUMPTION_NOT_ACCOUNT_FEE"
+    }
+  },
+  "fee_status": "ASSUMPTION_NOT_NH_ACCOUNT_FEE",
+  "split": {
+    "consumerpriceinflationukoctober2024": "train",
+    "retailsalesgreatbritainoctober2024": "train",
+    "consumerpriceinflationuknovember2024": "train",
+    "retailsalesgreatbritainnovember2024": "train",
+    "consumerpriceinflationukdecember2024": "train",
+    "retailsalesgreatbritaindecember2024": "train",
+    "consumerpriceinflationukjanuary2025": "train",
+    "retailsalesgreatbritainjanuary2025": "train",
+    "consumerpriceinflationukfebruary2025": "train",
+    "retailsalesgreatbritainfebruary2025": "train",
+    "consumerpriceinflationukmarch2025": "train",
+    "retailsalesgreatbritainmarch2025": "train",
+    "consumerpriceinflationukapril2025": "train",
+    "retailsalesgreatbritainapril2025": "train",
+    "consumerpriceinflationukmay2025": "train",
+    "retailsalesgreatbritainmay2025": "train",
+    "consumerpriceinflationukjune2025": "train",
+    "retailsalesgreatbritainjune2025": "train",
+    "consumerpriceinflationukjuly2025": "train",
+    "retailsalesgreatbritainjuly2025": "train",
+    "consumerpriceinflationukaugust2025": "train",
+    "retailsalesgreatbritainaugust2025": "train",
+    "consumerpriceinflationukseptember2025": "train",
+    "retailsalesgreatbritainseptember2025": "train",
+    "consumerpriceinflationukoctober2025": "train",
+    "retailsalesgreatbritainoctober2025": "train",
+    "consumerpriceinflationuknovember2025": "train",
+    "retailsalesgreatbritainnovember2025": "train",
+    "consumerpriceinflationukdecember2025": "validation",
+    "retailsalesgreatbritaindecember2025": "validation",
+    "consumerpriceinflationukjanuary2026": "validation",
+    "retailsalesgreatbritainjanuary2026": "validation",
+    "consumerpriceinflationukfebruary2026": "validation",
+    "retailsalesgreatbritainfebruary2026": "validation",
+    "consumerpriceinflationukmarch2026": "validation",
+    "retailsalesgreatbritainmarch2026": "validation",
+    "consumerpriceinflationukapril2026": "validation",
+    "retailsalesgreatbritainapril2026": "validation",
+    "consumerpriceinflationukmay2026": "sealed_test",
+    "retailsalesgreatbritainmay2026": "sealed_test",
+    "consumerpriceinflationukjune2026": "sealed_test",
+    "retailsalesgreatbritainjune2026": "sealed_test",
+    "consumerpriceinflationukjuly2026": "sealed_test",
+    "retailsalesgreatbritainjuly2026": "sealed_test",
+    "consumerpriceinflationukaugust2026": "sealed_test",
+    "retailsalesgreatbritainaugust2026": "sealed_test",
+    "consumerpriceinflationukseptember2026": "sealed_test",
+    "retailsalesgreatbritainseptember2026": "sealed_test"
+  },
+  "test_state": "SEALED_NO_PERFORMANCE_READ",
+  "parameter_trials": 0,
+  "oos_minimum": {
+    "train_events": 12,
+    "validation_events": 12
+  },
+  "test_release_policy": "Requires a separate recorded validation decision; this runner never evaluates sealed_test",
+  "same_day_grouping": "Europe/London calendar date",
+  "mode": "post_announcement_price_only"
+}

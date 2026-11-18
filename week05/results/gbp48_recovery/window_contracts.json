@@ -1,0 +1,47 @@
+{
+  "canonical": "GBP48_EXECUTION_95_V1",
+  "contracts": [
+    {
+      "contract_id": "W05_DESCRIPTION_64_V1",
+      "first_minute": -30,
+      "end_minute_exclusive": 34,
+      "purpose": "Legacy ex-post response only",
+      "source": "week05/backtest/study.py:price_response",
+      "required_bars": 64,
+      "bar_interval": "[start,start+1minute)",
+      "labels": "UTC minute starts",
+      "completion_required": true,
+      "interpolation_allowed": false
+    },
+    {
+      "contract_id": "W05_FEASIBILITY_90_V1",
+      "first_minute": -30,
+      "end_minute_exclusive": 60,
+      "purpose": "Legacy recovery diagnostics; never trading eligibility",
+      "source": "week05/data/feasibility/validate_event_windows.py:window_coverage",
+      "required_bars": 90,
+      "bar_interval": "[start,start+1minute)",
+      "labels": "UTC minute starts",
+      "completion_required": true,
+      "interpolation_allowed": false
+    },
+    {
+      "contract_id": "GBP48_EXECUTION_95_V1",
+      "first_minute": -30,
+      "end_minute_exclusive": 65,
+      "purpose": "Canonical common cohort for all trading comparisons",
+      "source": "week05/backtest/engine.py:replay",
+      "required_bars": 95,
+      "bar_interval": "[start,start+1minute)",
+      "labels": "UTC minute starts",
+      "completion_required": true,
+      "interpolation_allowed": false
+    }
+  ],
+  "legacy_90_gate": "Feasibility accepted >=95% overall plus selected metric bars; not complete execution history",
+  "legacy_64": "[-30,+34) includes 3-minute impulse and 30-minute forward close at +32, plus +33 padding",
+  "canonical_95": "Preserves existing replay [-30,+65), signal +3..+30, next open and <=30min hold plus margin; no shrinkage",
+  "decision_contract": ">=event+3min+1ms; every feature completed and available; entry strictly after decision",
+  "actual_receipt_policy": "Download time never relabelled as historical market availability",
+  "latency_policy": "No synthetic market_available_at; historical provider receipt evidence required"
+}

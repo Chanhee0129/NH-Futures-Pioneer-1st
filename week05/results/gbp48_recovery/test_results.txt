@@ -1,0 +1,39 @@
+test_all_cost_components_scale (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_any_strategy_failure_excludes_entire_paired_event (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_equal_cohort_and_synthetic_never_counted_as_real (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_incomplete_audit_cannot_reuse_stale_success (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_modified_audit_output_cannot_enter_replay (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_no_signal_close_fill (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_real_quote_does_not_double_charge_spread (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_sealed_test_never_accesses_price_rows (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_short_stop_gap_uses_adverse_open (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_stale_crossed_and_future_quotes_fail (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_stop_first_when_ohlc_hits_both (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_structure_exit_waits_until_receipt (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_zero_cost_does_not_imply_zero_real_spread (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_zero_eligible_events_are_not_zero_return_performance (week05.results.gbp48_recovery.test_recovery.ExecutionTests) ... ok
+test_archive_superseded_date_is_not_publication_date (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_cpi_edition_sheet_rename_preserves_metric_identity (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_cpi_full_month_label_is_not_a_different_period (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_feature_formula_matches_existing_week05 (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_feature_waits_for_receipt (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_first_actual_and_consensus_are_independent_gates (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_future_receipt_excludes_price (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_price_only_does_not_require_actual_or_consensus (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_same_day_is_never_split (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_schedule_download_cannot_be_used_as_historical_schedule (week05.results.gbp48_recovery.test_recovery.PointInTimeTests) ... ok
+test_continuous_and_wrong_response_symbol_excluded (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_download_time_is_not_backdated (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_duplicate_conflict_fails_closed (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_future_month_never_becomes_historical_candidate (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_gmt_bst_conversion (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_missing_minutes_remain_missing (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_nonpositive_and_unfinished_bars_excluded (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_response_period_is_derived_from_rows (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_three_distinct_window_contracts (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+test_unexpired_does_not_prove_active (week05.results.gbp48_recovery.test_recovery.WindowAndDataTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.034s
+
+OK
