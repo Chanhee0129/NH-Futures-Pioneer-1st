@@ -48,3 +48,7 @@ python -B -X utf8 -m week05.results.gbp48_recovery.report --implementation-sha <
 ```
 
 `implementation_sha` identifies the tested code and audit content. A later delivery-metadata commit has its own HEAD; use `git rev-parse HEAD` and `git ls-remote origin refs/heads/feat/week05-gbp48-history` for the final commit. Self-referential Git hashes are not fabricated.
+
+## Second-pass ZIP cross-check
+
+A separate second pass compared the supplied Week05 ZIP and re-parsed the original NH captures independently. See [zip_crosscheck.md](zip_crosscheck.md) and `handoff_B_zip_crosscheck.json`. It confirms the first-pass counts and NO_GO. It adds the A 60-bar window contract and four expiry-rule-determined Z26 events. Run `python -B -X utf8 -m week05.results.gbp48_recovery.zip_crosscheck`.

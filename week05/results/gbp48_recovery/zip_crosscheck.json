@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-11-18T05:06:05.103489+00:00",
+  "verifier": "zip_crosscheck.py (independent second pass; separate parser from audit.py)",
+  "network_connections": 0,
+  "orders_sent": 0,
+  "real_model_calls": 0,
+  "new_nh_requests": 0,
+  "capture_stats": {
+    "calls": 593,
+    "gbp_minute_calls": 220,
+    "rows": 106430,
+    "incomplete_rows": 17,
+    "non_positive_or_bad_ohlc_rows": 0,
+    "files": [
+      {
+        "path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\inherited\\nh_api_probe.json",
+        "sha256": "46ab16dc45e94bb080241d88037390b37b80e1f96fa4a41c92c9feeae61424ab",
+        "bytes": 14683212
+      },
+      {
+        "path": "D:\\PycharmProjects\\nh-week05-macro-event\\week05\\runtime\\fresh\\nh_api_probe.json",
+        "sha256": "ee0a3337626873ec3857af83b26d8a046fe6d49a6451cebe86ced1bef5c4e08f",
+        "bytes": 112050853
+      }
+    ],
+    "non_1min_calls_skipped": 2,
+    "unique_complete_bars": {
+      "M6BZ26": 19623,
+      "6BZ26": 65500
+    },
+    "closed_version_conflicts": {
+      "M6BZ26": 0,
+      "6BZ26": 0
+    },
+    "range_utc": {
+      "M6BZ26": [
+        "2026-07-06T23:07:00+00:00",
+        "2026-11-17T15:15:00+00:00"
+      ],
+      "6BZ26": [
+        "2026-05-17T22:16:00+00:00",
+        "2026-11-17T15:17:00+00:00"
+      ]
+    }
+  },
+  "recount_vs_prior_mismatches": [],
+  "recount_matches_prior": true,
+  "complete_windows_by_contract": {
+    "W05_DESCRIPTION_64_V1": {
+      "6BZ26": 0,
+      "M6BZ26": 0
+    },
+    "W05_FEASIBILITY_90_V1": {
+      "6BZ26": 0,
+      "M6BZ26": 0
+    },
+    "GBP48_EXECUTION_95_V1": {
+      "6BZ26": 0,
+      "M6BZ26": 0
+    },
+    "A_LIVE_CPI_HISTORY_60_V1": {
+      "6BZ26": 0,
+      "M6BZ26": 0
+    }
+  },
+  "max_present_by_contract": {
+    "W05_DESCRIPTION_64_V1": {
+      "6BZ26": 60,
+      "M6BZ26": 26
+    },
+    "W05_FEASIBILITY_90_V1": {
+      "6BZ26": 85,
+      "M6BZ26": 29
+    },
+    "GBP48_EXECUTION_95_V1": {
+      "6BZ26": 90,
+      "M6BZ26": 32
+    },
+    "A_LIVE_CPI_HISTORY_60_V1": {
+      "6BZ26": 56,
+      "M6BZ26": 23
+    }
+  },
+  "front_rule_events": [
+    "consumerpriceinflationukaugust2026",
+    "consumerpriceinflationukseptember2026",
+    "retailsalesgreatbritainaugust2026",
+    "retailsalesgreatbritainseptember2026"
+  ],
+  "front_rule_canonical_coverage": [
+    {
+      "event_id": "consumerpriceinflationukaugust2026",
+      "symbol": "6BZ26",
+      "present_bars": 90,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-24, -21, -19, -17, -11]"
+    },
+    {
+      "event_id": "consumerpriceinflationukaugust2026",
+      "symbol": "M6BZ26",
+      "present_bars": 32,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -29, -27, -26, -25, -24, -23, -22, -21, -18, -17, -16, -13, -12, -11, -10, -9, -4, -3, -2, -1, 2, 5, 7, 11, 13, 16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 55, 56, 57, 58, 62, 64]"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2026",
+      "symbol": "6BZ26",
+      "present_bars": 89,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-27, -15, -13, -11, 13, 24]"
+    },
+    {
+      "event_id": "retailsalesgreatbritainaugust2026",
+      "symbol": "M6BZ26",
+      "present_bars": 21,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -29, -28, -27, -25, -24, -23, -22, -21, -20, -19, -18, -17, -15, -14, -13, -12, -11, -10, -9, -8, -6, -5, -4, -3, -2, 1, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 23, 24, 26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 39, 40, 42, 44, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2026",
+      "symbol": "6BZ26",
+      "present_bars": 89,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -28, -22, -20, 17, 38]"
+    },
+    {
+      "event_id": "consumerpriceinflationukseptember2026",
+      "symbol": "M6BZ26",
+      "present_bars": 30,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -28, -27, -26, -25, -24, -23, -22, -20, -19, -17, -16, -15, -13, -12, -11, -8, -7, -6, -5, -4, -2, 4, 5, 6, 10, 11, 14, 16, 17, 18, 21, 22, 23, 25, 27, 28, 29, 31, 32, 33, 34, 36, 37, 38, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 61, 63, 64]"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2026",
+      "symbol": "6BZ26",
+      "present_bars": 88,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -27, -21, -20, 37, 46, 55]"
+    },
+    {
+      "event_id": "retailsalesgreatbritainseptember2026",
+      "symbol": "M6BZ26",
+      "present_bars": 20,
+      "required_bars": 95,
+      "missing_minutes_rel": "[-30, -29, -28, -27, -26, -25, -24, -23, -22, -20, -19, -18, -17, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 31, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55]"
+    }
+  ],
+  "contract_rule_disagreements_with_prior": [],
+  "eligible_price_events_canonical": 0,
+  "window_contract_sources": {
+    "W05_DESCRIPTION_64_V1": "week05/backtest/study.py:price_response",
+    "W05_FEASIBILITY_90_V1": "week05/data/feasibility/validate_event_windows.py:window_coverage",
+    "GBP48_EXECUTION_95_V1": "week05/backtest/engine.py:replay (canonical)",
+    "A_LIVE_CPI_HISTORY_60_V1": "ZIP week05/live_cpi/history.py:43-47 (agent A; diagnostic only)"
+  },
+  "zip_identity": {
+    "path": "D:\\hyunj\\Documents\\NH-Futures-Pioneer-1st-feat-week05-uk-cpi-20261118-live.zip",
+    "sha256": "11f4f84b77e861d9ead5bbb1434fe25f9972b540b14438df9ebe551fecd6a3f5",
+    "compared_ref": "origin/feat/week05-uk-cpi-20261118-live",
+    "compared_ref_sha": "d80fa3d9991cf50711f09fb8858284ea62d11469",
+    "files": 419,
+    "identical": 419,
+    "differing": 0,
+    "absent_in_ref": 0,
+    "absent_in_ref_files": [],
+    "differing_files": [],
+    "raw_capture_files_in_zip": [],
+    "inventory_capture_sha256": [
+      "46ab16dc45e94bb080241d88037390b37b80e1f96fa4a41c92c9feeae61424ab",
+      "ee0a3337626873ec3857af83b26d8a046fe6d49a6451cebe86ced1bef5c4e08f"
+    ],
+    "inventory_hashes_equal_recount_inputs": true
+  }
+}

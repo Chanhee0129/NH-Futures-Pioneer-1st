@@ -1,0 +1,52 @@
+{
+  "agent": "B",
+  "workstream": "GBP48_HISTORY_ZIP_CROSSCHECK",
+  "branch": "feat/week05-gbp48-zip-verify",
+  "base_sha": "b089dfe67b799673fe6b6c60697887fd8c31e47b",
+  "supersedes": null,
+  "relationship": "Addendum to handoff_B.json (first-pass audit 1beafb5/b089dfe by a separate session). First-pass results are not claimed here.",
+  "schema_validation": {
+    "status": "BLOCKED_SCHEMA_UNAVAILABLE",
+    "required_file": "contracts_handoff.schema.json",
+    "reason": "Not in supplied ZIP or reachable local paths; conformance not claimed"
+  },
+  "verdict": "NO_GO",
+  "backtest_status": "NOT_RUN_INSUFFICIENT_DATA",
+  "test_status": "SEALED_NOT_RUN",
+  "metrics": {
+    "target_events": 48,
+    "eligible_price_events": 0,
+    "eligible_surprise_events": 0,
+    "contract_verified_count_strict": 0,
+    "contract_determined_by_expiry_rule_events": 4,
+    "actual_first_release_verified": 46,
+    "consensus_pit_verified": 0,
+    "backtest_real_event_count": 0,
+    "orders_sent": 0,
+    "real_model_calls": 0,
+    "new_nh_requests": 0,
+    "network_connections": 0
+  },
+  "new_findings": [
+    "Supplied Week05 ZIP (sha256 11f4f84b...) is byte-identical (419/419) to origin/feat/week05-uk-cpi-20261118-live d80fa3d and contains no raw market captures",
+    "Independent parser recount of original NH captures equals first-pass counts: 6BZ26 65,500 / M6BZ26 19,623 complete bars, 0 conflicts, 0 per-window mismatches",
+    "Fourth window definition A_LIVE_CPI_HISTORY_60_V1 [t-30,t+30) found in ZIP live_cpi/history.py; diagnostic only, 0 complete windows",
+    "6BU26 last trade 2026-09-14, so Z26 is the only nearer-unexpired quarterly for the 4 events 2026-09-16, 09-18, 10-21, 10-23; observed pre-event Z26 trading; NH historical orderability and BBO still unverified",
+    "Those 4 events still miss 5-7 6B minutes in the canonical 95-bar window (cause NO_TRADE vs FEED_LOSS unknown) and all lie in sealed_test; train/validation have 0 usable events"
+  ],
+  "cheapest_next_data": "6BZ26/M6BZ26 tick or BBO for 4 x 95-minute windows (2026-09-16, 09-18, 10-21, 10-23 05:30-07:05 UTC) to classify missing minutes",
+  "artifacts": [
+    "week05/results/gbp48_recovery/zip_crosscheck.py",
+    "week05/results/gbp48_recovery/test_zip_crosscheck.py",
+    "week05/results/gbp48_recovery/zip_crosscheck.json",
+    "week05/results/gbp48_recovery/zip_crosscheck_coverage.csv",
+    "week05/results/gbp48_recovery/zip_crosscheck_contracts.csv",
+    "week05/results/gbp48_recovery/zip_crosscheck.md"
+  ],
+  "tests": {"ran": 43, "failures": 0, "errors": 0, "new": 9, "first_pass": 34},
+  "scope_constraints": [
+    "A live collector/process/auth/WS/token untouched; ZIP live_cpi read as static files only",
+    "No MGC coverage claim; not European Open Train evidence",
+    "No raw files pushed; no cherry-pick from other agents"
+  ]
+}
