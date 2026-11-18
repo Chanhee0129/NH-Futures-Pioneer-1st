@@ -9,6 +9,11 @@ LLM 실제 행동 경로, DEMO 주문 어댑터와 안전장치를 구현했다.
 
 새 코드의 자동 테스트 **77개 통과**, 기존 회귀 테스트 **418개 통과·1개 건너뜀·148개 subtest 통과**.
 실제 Week05 NH 주문 **0건**, 실제 모델 호출 **0건**이다. 합성 테스트의 주문을 모의계좌 체결로 표시하지 않는다.
+> **2026-11-18 16시대 추가 (`feat/week05-llm-decision`)**: `run.py --decision-mode llm`이 LLM 결정을 실제 주문 경로에 연결한다.
+> 코드 경로 LLM → Risk Gate → NH REST 해외 모의주문은 FakeBroker 통합 테스트로 검증했다(158개 통과).
+> 실제 NH 모의투자 서버 주문은 **0건**(NH_MOCK_ORDERS=0)이며, 수익성·승인 게이트 미충족으로 전송 전에 차단된다.
+> GBP48 과거 연구 판정은 **EXPLORATORY_NO_GO**다. 상세: [LLM_DECISION_REPORT.md](results/LLM_DECISION_REPORT.md).
+
 근거: [자동 테스트](results/week05_tests.txt), [기존 회귀 테스트](results/regression_tests.txt),
 [30개 필수 시나리오 매핑](results/test_matrix.csv), [최종 판정](results/completion.json).
 
@@ -166,6 +171,21 @@ Quant 후보는 구조화 입력이고, 모델의 NO_TRADE·EXIT가 실제 주�
 실제 외부 모델 호출과 실제 DEMO 체결은 **NOT_VERIFIED**이다. 자동 테스트에서 같은 주문 엔진과 가짜 broker를 통해
 NO_TRADE→주문 없음, ENTER_LONG→매수 요청, 검증된 ENTER_SHORT→매도 요청, EXIT→청산 요청,
 모델 실패→우회 주문 없음이 확인됐다. [명시적 합성 실행 기록](results/routing_rehearsal.json).
+
+### 7.1 `run.py` LLM_DECISION 모드와 GBP48 과거 연구 (2026-11-18 추가)
+
+| 실행 | 명령 | 주문 결정 | NH 전송 조건 |
+|---|---|---|---|
+| Quant 연구 모의주문(기존, 변경 없음) | `python week05/run.py --demo-orders --z-threshold 1.5 --holding-minutes 15 --reversal-fraction 0.5 --stop-vol-multiplier 1.5 --carry-pre-close` | 규칙, LLM 호출 0 | 기존 연구 승인 |
+| LLM 모의주문 | 위 명령 + `--decision-mode llm` | LLM 행동 | 전체 승인 설정 + 검증된 EdgeEvidence(12건 이상), 연구용 우회 없음 |
+| LLM 로컬 모의 | `--decision-mode llm` (`--demo-orders` 없음) | LLM 행동 | NH 주문 없음(PaperBroker) |
+
+- LLM의 ENTER는 같은 방향·전략·보유시간의 Quant 후보 1개와 일치할 때만 Risk Engine으로 간다. NO_TRADE·HOLD는 주문 0건이고, EXIT는 실제 포지션 청산 주문으로 이어진다. 실패하면 신규 진입이 없고 Quant로 대체하지 않는다.
+- 모델 입력 전체와 SHA-256을 `LLM_REQUEST`, 출력을 `LLM_DECISION`으로 주문 저널에 남긴다. `--carry-pre-close` 합성 분 수와 Train 전용 GBP48 집계를 근거로 함께 전달한다. Validation·Test 결과는 전달하지 않는다.
+- GBP48 과거 데이터는 Claude B가 확보한 Massive 6B 만기 월물 1분봉이다(`feat/week05-gbp48-zip-verify` 00df3b7, 원시 데이터는 로컬 `_private`에만 있다). 무거래로 확인된 분은 분석용 합성 봉이며 체결가로 쓰지 않는다. Train 27 / Validation 10 / Test 10(봉인)으로 나눴다.
+- 결과: 기존 규칙은 Train 3거래 −$16, Validation 0거래였다. Train 선택 규칙은 Train 5거래 −$20, Validation 1거래 −$7이었다(M6B, 가정 비용). 12/12 기준 미달로 **EXPLORATORY_NO_GO**다. 손절 3~5틱이 M6B 왕복 비용 약 9틱보다 작다.
+- 2026-11-18 CPI 기록은 Claude A 엔진의 읽기 전용 Export다([cpi_20261118_decision_trace.json](results/cpi_20261118_decision_trace.json)). A는 FakeBroker 전용 모드라 NH 주문이 0이다. 이 브랜치의 실제 모델 호출도 0이다.
+- 실제 NH 모의주문을 열 조건: 검증된 EdgeEvidence, 계좌 실수수료, M6B 주문가능수량 > 0, 비공개 승인 설정, 사용자의 실행 시간대 승인. [게이트 기록](results/llm_demo_gate_20261118.json)
 
 ## 8. 위험관리와 주문 흐름
 

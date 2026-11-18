@@ -175,6 +175,37 @@ async def run_llm_demo(config,args,*,event,on_status=None,provider=None,client_f
                              limits=EXPLORATION_LIMITS if exploring else None)
 
 
+async def run_paper_e2e(config,args,*,event,on_status=None,provider=None):
+    """PAPER_E2E_TEST: technical end-to-end check on the NH DEMO server with a real LLM (Codex CLI).
+
+    Only the profitability (EdgeEvidence) gate is separated. Real-account block, M6B-only risk,
+    orderable-quantity check, duplicate-order block and stop/time exits stay active. One contract,
+    one entry. The strategy verdict remains EXPLORATORY_NO_GO.
+    """
+    reasons=research_admission(config)
+    if reasons:raise ValueError('PAPER_E2E_BLOCKED: '+', '.join(reasons))
+    from week05.llm.codex import CodexProvider
+    args.runtime.mkdir(parents=True,exist_ok=True)
+    llm=DecisionEngine(provider or CodexProvider(args.runtime),timeout=90)
+    client=DemoClient(args.runtime,budget=20000)
+    broker=NHBroker(client,config,research_demo=True,explicit_cli_approval=True)
+    broker.write_guard()
+    if client.authenticate()!='PASS':raise RuntimeError('NH_AUTH_FAILED')
+    instrument=Instrument(symbol=config['symbol'],expiry=config['expiry_date'])
+    cost=Costs(1.0,2,1)
+    if on_status is not None:
+        on_status('PAPER_E2E_TEST_ASSUMPTIONS',datetime.now(timezone.utc),environment='DEMO',
+                  host='https://apidemo.futures.co.kr',quantity=1,max_entries=1,
+                  profitability_gate='SEPARATED_FOR_TECHNICAL_E2E',strategy_verdict='EXPLORATORY_NO_GO',
+                  llm_provider='codex_cli',llm_timeout_s=90,signal_max_age_s=120)
+    return await run_session(event,broker,instrument,cost,args.seconds,args.runtime/'orders.sqlite',
+                             labels_verified=True,on_status=on_status,research_demo=True,llm=llm,
+                             strategy_params=getattr(args,'strategy_params',None),
+                             carry_pre_close=getattr(args,'carry_pre_close',False),
+                             history_stats=load_train_stats(),
+                             limits=Limits(max_contracts=1,entries_per_day=1,signal_max_age_seconds=120))
+
+
 async def run_research_demo(config,args,*,event,on_status=None):
     """명시적 CLI 요청으로 해외 모의계좌의 연구용 1계약 매매를 실행합니다."""
     if getattr(args,'demo_orders',False) is not True:

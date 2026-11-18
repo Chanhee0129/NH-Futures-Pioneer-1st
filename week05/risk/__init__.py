@@ -14,6 +14,7 @@ class Limits:
     max_notional: float = 10000
     max_spread_ticks: float = 3
     safety_buffer_usd: float = 1
+    signal_max_age_seconds: float = 15
 
 
 def limit_price(quote,side,instrument,protection_ticks=1):
@@ -32,7 +33,7 @@ def check_entry(candidate,event,instrument,quote,state,edge,cost,now,limits=Limi
     if not event.event_time+timedelta(minutes=3)<=now<=event.event_time+timedelta(minutes=30):return 'EVENT_ENTRY_WINDOW'
     if local.time().replace(tzinfo=None)>=time(17,30):return 'ENTRY_CUTOFF'
     if local.date()!=event.event_time.astimezone(KST).date():return 'EVENT_DATE_MISMATCH'
-    if candidate.signal_time>now or now-candidate.signal_time>timedelta(seconds=15):return 'STALE_OR_FUTURE_SIGNAL'
+    if candidate.signal_time>now or now-candidate.signal_time>timedelta(seconds=limits.signal_max_age_seconds):return 'STALE_OR_FUTURE_SIGNAL'
     if quote.symbol!=instrument.symbol or not quote.valid(now):return 'INVALID_OR_STALE_QUOTE'
     if (quote.ask-quote.bid)/instrument.tick>limits.max_spread_ticks+1e-8:return 'WIDE_SPREAD'
     if state.get('blocked') or state.get('pending'):return 'ORDER_STATE_UNKNOWN'

@@ -61,7 +61,12 @@ async def start(event, config, args):
         raise RuntimeError('진입 구간이 종료되어 실행할 수 없습니다.')
     seconds = math.ceil((end_at - now).total_seconds())
 
-    if args.demo_orders and llm_mode:
+    if args.demo_orders and llm_mode and getattr(args,'paper_e2e_test',False):
+        args.seconds = seconds
+        args.mode = 'LLM_DECISION'
+        args.runtime = args.runtime / 'paper_e2e'
+        state = await run_demo.run_paper_e2e(config, args, event=event, on_status=display_status)
+    elif args.demo_orders and llm_mode:
         # The model's action decides real NH DEMO orders; no research-demo edge bypass.
         args.seconds = seconds
         args.mode = 'LLM_DECISION'
@@ -117,6 +122,8 @@ def main(argv=None):
     parser.add_argument('--stop-vol-multiplier', type=float, default=1.5, help='사전 변동성 기준 손절 거리 배수')
     parser.add_argument('--carry-pre-close', action='store_true', help='발표 전 결측 분을 과거 마지막 종가로 보완')
     parser.add_argument('--commission-per-side', type=float, help='연구용 편도 수수료 USD 가정, 기본 1달러')
+    parser.add_argument('--paper-e2e-test', action='store_true',
+                        help='기술 검증 전용 PAPER_E2E_TEST: 수익성 게이트만 분리, 실제 LLM(Codex CLI)이 NH 모의주문 결정, 1계약 1회')
     parser.add_argument('--decision-mode', choices=('quant','llm'), default='quant',
                         help='quant: 기존 규칙 주문(LLM 호출 0). llm: LLM 결정이 주문·보류·청산을 직접 결정')
     parser.add_argument('--research-exploration-approval', type=Path, default=None,
@@ -135,7 +142,13 @@ def main(argv=None):
                                         stop_vol_multiplier=args.stop_vol_multiplier)
         config = json.loads(args.config.read_text(encoding='utf-8-sig'))
         now = datetime.now(timezone.utc)
-        if args.research_exploration_approval is not None and not (args.demo_orders and args.decision_mode == 'llm'):
+        if args.paper_e2e_test and not (args.demo_orders and args.decision_mode == 'llm'):
+            raise ValueError('--paper-e2e-test는 --demo-orders --decision-mode llm과 함께만 사용합니다')
+        if args.paper_e2e_test:
+            reasons = run_demo.research_admission(config)
+            if reasons:
+                raise ValueError('PAPER_E2E 차단 (' + ', '.join(reasons) + ')')
+        elif args.research_exploration_approval is not None and not (args.demo_orders and args.decision_mode == 'llm'):
             raise ValueError('--research-exploration-approval 는 --demo-orders --decision-mode llm 과 함께만 사용할 수 있습니다.')
         if args.research_exploration_approval is not None:
             reasons, _ = run_demo.exploration_admission(config, args.research_exploration_approval, now)
