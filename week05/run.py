@@ -162,7 +162,7 @@ def main(argv=None):
             reasons = run_demo.research_admission(config)
             if reasons:
                 raise ValueError('NH 연구 모의계좌 설정을 확인하세요 (' + ', '.join(reasons) + ')')
-        if args.decision_mode == 'llm':
+        if args.decision_mode == 'llm' and not args.paper_e2e_test:
             run_demo.ConfiguredProvider()  # fail fast: model and credential must be configured
         if args.event_time is not None:
             event = manual_event(args.event_time, now)
