@@ -1,0 +1,119 @@
+{
+  "run_id": "mgc_240d_train230_test10_ff7fc465a455",
+  "fingerprint": "ff7fc465a455a5a911e6143bd75a7193281f9753ba41b61ac0d8a4beb27e0685",
+  "configuration": {
+    "schema": 3,
+    "mode": "OFFLINE_TRAIN_TEST_COMPARISON_ONLY",
+    "features": [
+      "return_5m",
+      "return_15m",
+      "return_30m",
+      "ema_gap",
+      "ema20_distance",
+      "ema20_slope_15m",
+      "volatility_60m",
+      "range_ratio",
+      "body_ratio",
+      "relative_volume",
+      "time_sin",
+      "time_cos"
+    ],
+    "horizon_minutes": 30,
+    "threshold": 0.5,
+    "split_days": [
+      230,
+      10
+    ],
+    "split_names": [
+      "train",
+      "test"
+    ],
+    "automatic_model_selection": false,
+    "sampling_hours_kst": {
+      "decision_from": "07:00",
+      "decision_through": "23:20",
+      "exit_by": "23:50"
+    },
+    "jobs": 4,
+    "parameters": {
+      "random_forest": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4,
+        "warm_start": true
+      },
+      "xgboost": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5.0,
+        "min_child_weight": 10,
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "verbosity": 0
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.2.0",
+      "joblib": "1.6.0",
+      "python": "3.11.9"
+    },
+    "sources": {
+      "data\\bars_5min\\MGC_2025-12-17_2026-11-17_240days_5min.csv": {
+        "sha256": "e8d1fcfd0cd1a59ff49e7586a96fd1efd248c502661792e3787630a46ac9d686",
+        "bytes": 8555625
+      },
+      "data\\bars_5min\\MGC_2025-12-17_2026-11-17_240days_5min.json": {
+        "sha256": "af91332590e327b36a4eb9204fb467ab4d89f0036df34102a215ac6cb048f752",
+        "bytes": 12801846
+      },
+      "data\\bars_5min\\MGC_2026-06-03_2026-11-17_120days_5min.csv": {
+        "sha256": "2ecfe4320bc8a63ce8a17a75d74363b46d250ba9dee9650b4722abcf2f634128",
+        "bytes": 4339433
+      },
+      "data\\bars_5min\\MGC_2026-06-03_2026-11-17_120days_5min.json": {
+        "sha256": "d5b0e38d3c3675d003d1b4482e41d1921d21b59025b9c9e9da9fd4d31f7700f1",
+        "bytes": 10924946
+      },
+      "data\\bars_5min\\MGCZ6_2026-10-21_2026-11-17_5min.csv": {
+        "sha256": "8ef00a7b8ea92ba61d7e9116322a6707117de55eb1a4f6dc9a9d91b6a8e4a235",
+        "bytes": 631351
+      },
+      "data\\bars_5min\\MGCZ6_2026-10-21_2026-11-17_5min.json": {
+        "sha256": "e2e5f916e25dc510873a933c5dae1928f03d92a4480a6b8dcec87bddf3c77157",
+        "bytes": 1882170
+      },
+      "data\\reference\\contract_check_2026-11-17_20sessions.json": {
+        "sha256": "fb6ac6be4a29444a750934264f7bdd2f8c2065b618a54960df919ef160ad07e6",
+        "bytes": 37085
+      },
+      "data\\reference\\MGC_2025-12-17_2026-11-17_240days.json": {
+        "sha256": "9147570aaf60796646bc9a0ec4a8fb45498c9e34964087e7cc87f1fab9f8cd8d",
+        "bytes": 1192942
+      },
+      "data\\reference\\MGC_2026-06-03_2026-11-17_120days.json": {
+        "sha256": "552a3c8151849a3f208bde77ba1561178913b42166e41627515c437c92590318",
+        "bytes": 524215
+      }
+    },
+    "code_sha256": {
+      "dataset.py": "7c4a786cbfe7d8b48434cd996a2fa7e73d2a2db8aa30b4cce6f64c2ba021f75c",
+      "evaluation.py": "6a687210dd13acd122cfc2ae41047c1a08659ef53897a06a8e96f4c6b8a20b0a",
+      "pipeline.py": "d064220e0802e6754e7ef5d8d0b36d87d3904e86e761245b22ab13cb0a25e25d",
+      "training.py": "91fe0d247a6c3d877c34425d68cafec12a8408f33ba54bc8211b76548b490cea"
+    }
+  }
+}

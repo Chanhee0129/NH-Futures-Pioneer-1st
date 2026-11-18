@@ -1,0 +1,99 @@
+{
+  "run_id": "mgc_120d_rf_xgb_9b3aea004337",
+  "fingerprint": "9b3aea004337c4bbcc07d2486d73dc9a45d816307934b1fe220628d4630870dd",
+  "selected_model": "random_forest",
+  "selection": {
+    "used_split": "validation",
+    "primary_metric": "balanced_accuracy",
+    "secondary_metric": "roc_auc",
+    "tie_break_order": [
+      "random_forest",
+      "xgboost"
+    ],
+    "threshold": 0.5,
+    "scores": {
+      "random_forest": {
+        "samples": 3680,
+        "up_samples": 1716,
+        "nonup_samples": 1964,
+        "flat_samples": 21,
+        "accuracy": 0.5168478260869566,
+        "balanced_accuracy": 0.5157473212463028,
+        "roc_auc": 0.5193488622714691,
+        "precision_up": 0.48254504504504503,
+        "recall_up": 0.4994172494172494,
+        "precision_nonup": 0.5488445378151261,
+        "recall_nonup": 0.5320773930753564,
+        "tp": 857,
+        "tn": 1045,
+        "fp": 919,
+        "fn": 859,
+        "predicted_up": 1776,
+        "predicted_nonup": 1904,
+        "predicted_up_share": 0.4826086956521739,
+        "log_loss": 0.6930624002137131,
+        "brier_score": 0.24995219245271527,
+        "mean_forward_return": -8.766329749090493e-05,
+        "mean_signed_forward_return": 4.758091113154729e-05
+      },
+      "xgboost": {
+        "samples": 3680,
+        "up_samples": 1716,
+        "nonup_samples": 1964,
+        "flat_samples": 21,
+        "accuracy": 0.5165760869565217,
+        "balanced_accuracy": 0.5150880178884252,
+        "roc_auc": 0.5174077450044863,
+        "precision_up": 0.48205128205128206,
+        "recall_up": 0.493006993006993,
+        "precision_nonup": 0.548051948051948,
+        "recall_nonup": 0.5371690427698574,
+        "tp": 846,
+        "tn": 1055,
+        "fp": 909,
+        "fn": 870,
+        "predicted_up": 1755,
+        "predicted_nonup": 1925,
+        "predicted_up_share": 0.47690217391304346,
+        "log_loss": 0.6985545467500658,
+        "brier_score": 0.2525454884275962,
+        "mean_forward_return": -8.766329749090493e-05,
+        "mean_signed_forward_return": 4.288597341818036e-05
+      }
+    },
+    "test_used_for_selection": false
+  },
+  "model": {
+    "path": "models\\artifacts\\mgc_120d_rf_xgb_9b3aea004337\\random_forest.joblib",
+    "sha256": "a18051319483458ea0157e99ddce969f867f39a3d82dfe32024d8ba4c06539c3"
+  },
+  "models": {
+    "random_forest": {
+      "path": "models\\artifacts\\mgc_120d_rf_xgb_9b3aea004337\\random_forest.joblib",
+      "sha256": "a18051319483458ea0157e99ddce969f867f39a3d82dfe32024d8ba4c06539c3"
+    },
+    "xgboost": {
+      "path": "models\\artifacts\\mgc_120d_rf_xgb_9b3aea004337\\xgboost.json",
+      "sha256": "2db671b34b94f60fff3e9cf682066bcbbd297fa4f7adb866a3fe368fc4de4555"
+    }
+  },
+  "features": [
+    "return_5m",
+    "return_15m",
+    "return_30m",
+    "ema_gap",
+    "ema20_distance",
+    "ema20_slope_15m",
+    "volatility_60m",
+    "range_ratio",
+    "body_ratio",
+    "relative_volume",
+    "time_sin",
+    "time_cos"
+  ],
+  "threshold": 0.5,
+  "label": "next_open_to_open_30_minutes_later_up_vs_non_up",
+  "training_scope": "FIRST_80_DAYS_ONLY_NO_FULL_120_DAY_REFIT",
+  "metadata": "models\\artifacts\\mgc_120d_rf_xgb_9b3aea004337\\metadata.json",
+  "note": "매매 중 재학습하지 않는 고정 모델. 실제 주문 연결은 이 명령에 포함되지 않음."
+}

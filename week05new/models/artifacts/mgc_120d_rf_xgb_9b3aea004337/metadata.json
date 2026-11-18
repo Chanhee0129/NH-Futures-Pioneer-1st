@@ -1,0 +1,99 @@
+{
+  "run_id": "mgc_120d_rf_xgb_9b3aea004337",
+  "fingerprint": "9b3aea004337c4bbcc07d2486d73dc9a45d816307934b1fe220628d4630870dd",
+  "configuration": {
+    "schema": 1,
+    "mode": "OFFLINE_TRAIN_VALIDATE_TEST_ONLY",
+    "features": [
+      "return_5m",
+      "return_15m",
+      "return_30m",
+      "ema_gap",
+      "ema20_distance",
+      "ema20_slope_15m",
+      "volatility_60m",
+      "range_ratio",
+      "body_ratio",
+      "relative_volume",
+      "time_sin",
+      "time_cos"
+    ],
+    "horizon_minutes": 30,
+    "threshold": 0.5,
+    "split_days": [
+      80,
+      20,
+      20
+    ],
+    "selection": [
+      "validation_balanced_accuracy",
+      "validation_roc_auc",
+      "random_forest"
+    ],
+    "jobs": 4,
+    "parameters": {
+      "random_forest": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 4,
+        "warm_start": true
+      },
+      "xgboost": {
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5.0,
+        "min_child_weight": 10,
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "verbosity": 0
+      }
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.2.0",
+      "joblib": "1.6.0",
+      "python": "3.11.9"
+    },
+    "sources": {
+      "data\\bars_5min\\MGC_2026-06-03_2026-11-17_120days_5min.csv": {
+        "sha256": "2ecfe4320bc8a63ce8a17a75d74363b46d250ba9dee9650b4722abcf2f634128",
+        "bytes": 4339433
+      },
+      "data\\bars_5min\\MGC_2026-06-03_2026-11-17_120days_5min.json": {
+        "sha256": "d5b0e38d3c3675d003d1b4482e41d1921d21b59025b9c9e9da9fd4d31f7700f1",
+        "bytes": 10924946
+      },
+      "data\\bars_5min\\MGCZ6_2026-10-21_2026-11-17_5min.csv": {
+        "sha256": "8ef00a7b8ea92ba61d7e9116322a6707117de55eb1a4f6dc9a9d91b6a8e4a235",
+        "bytes": 631351
+      },
+      "data\\bars_5min\\MGCZ6_2026-10-21_2026-11-17_5min.json": {
+        "sha256": "e2e5f916e25dc510873a933c5dae1928f03d92a4480a6b8dcec87bddf3c77157",
+        "bytes": 1882170
+      },
+      "data\\reference\\MGC_2026-06-03_2026-11-17_120days.json": {
+        "sha256": "552a3c8151849a3f208bde77ba1561178913b42166e41627515c437c92590318",
+        "bytes": 524215
+      }
+    },
+    "code_sha256": {
+      "dataset.py": "d594539db9800802b2ea9ecdaa7a34b083643efec1b399e16cae572de8422358",
+      "evaluation.py": "d28a50c37367e8505e93f496eed623dbc14f071a45379ae690873e26d79c444a",
+      "pipeline.py": "47b77af37f998e2ed7bb3722785a99199473c35db46c25d530bc5e684f1692b9",
+      "training.py": "91fe0d247a6c3d877c34425d68cafec12a8408f33ba54bc8211b76548b490cea"
+    }
+  }
+}

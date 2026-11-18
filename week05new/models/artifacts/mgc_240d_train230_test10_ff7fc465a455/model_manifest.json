@@ -1,0 +1,47 @@
+{
+  "run_id": "mgc_240d_train230_test10_ff7fc465a455",
+  "fingerprint": "ff7fc465a455a5a911e6143bd75a7193281f9753ba41b61ac0d8a4beb27e0685",
+  "comparison_protocol": {
+    "mode": "TRAIN_THEN_TEST",
+    "validation_used": false,
+    "automatic_model_selection": false,
+    "ranking_applied": false,
+    "prediction_threshold": 0.5,
+    "threshold_tuned": false,
+    "reporting_order": [
+      "random_forest",
+      "xgboost"
+    ],
+    "training_metrics_role": "DIAGNOSTIC_ONLY",
+    "purpose": "같은 학습 자료로 학습한 두 모델을 같은 평가 구간에서 나란히 보고한다."
+  },
+  "models": {
+    "random_forest": {
+      "path": "models\\artifacts\\mgc_240d_train230_test10_ff7fc465a455\\random_forest.joblib",
+      "sha256": "3e8608ca41092a89012cba79d382ac1319adfe2d95f4f94caa2a22939176b339"
+    },
+    "xgboost": {
+      "path": "models\\artifacts\\mgc_240d_train230_test10_ff7fc465a455\\xgboost.json",
+      "sha256": "55542af42bd5163fbe8e787b265d305c3bbc419f59e76c6bc092284137176424"
+    }
+  },
+  "features": [
+    "return_5m",
+    "return_15m",
+    "return_30m",
+    "ema_gap",
+    "ema20_distance",
+    "ema20_slope_15m",
+    "volatility_60m",
+    "range_ratio",
+    "body_ratio",
+    "relative_volume",
+    "time_sin",
+    "time_cos"
+  ],
+  "threshold": 0.5,
+  "label": "next_open_to_open_30_minutes_later_up_vs_non_up",
+  "training_scope": "FIRST_230_DAYS_ONLY_NO_FULL_240_DAY_REFIT",
+  "metadata": "models\\artifacts\\mgc_240d_train230_test10_ff7fc465a455\\metadata.json",
+  "note": "두 모델을 모두 저장하고 평가 결과만 비교한다. 실제 주문 연결은 이 명령에 포함되지 않음."
+}

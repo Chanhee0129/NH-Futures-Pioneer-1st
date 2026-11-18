@@ -1,0 +1,18 @@
+{
+  "type": "xgboost",
+  "run_id": "mgc_240d_train230_test10_train24h_cd35483a5aa3",
+  "model_path": "models/artifacts/mgc_240d_train230_test10_train24h_cd35483a5aa3/xgboost.json",
+  "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4",
+  "metadata_path": "models/artifacts/mgc_240d_train230_test10_train24h_cd35483a5aa3/metadata.json",
+  "manifest_path": "models/artifacts/mgc_240d_train230_test10_train24h_cd35483a5aa3/model_manifest.json",
+  "symbol": "MGCZ26",
+  "data_ticker": "MGCZ6",
+  "last_trade_date": "2026-12-29",
+  "threshold": 0.5,
+  "holding_minutes": 30,
+  "quantity": 1,
+  "decision_hours_kst": ["07:00", "23:20"],
+  "liquidation_by_kst": "23:50",
+  "selection_basis": "검토한 결과 중 균형정확도와 AUC가 가장 높은 24시간 학습 XGBoost를 이번 모의 실행에 고정한다.",
+  "evaluation_scope": "같은 평가 10일을 반복 비교한 탐색 결과이며 독립 성능 검증을 추가한 것은 아니다."
+}
