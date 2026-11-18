@@ -1,0 +1,371 @@
+{
+ "generated_at": "2026-11-18T06:49:33.562950+00:00",
+ "attribution": "Data, model calls and decisions below were produced by agent A's live_cpi engine (read-only export)",
+ "a_files_sha256": {
+  "event_report.json": "7cf9ba2a8349e7204389abfaeab932554de100aec7af700096383fe4c465042d",
+  "decision_log.jsonl": "4165b031b8b63a2a01047569dfd2405847cfa32cf0b204b8aaff0cf9d2f83797",
+  "event_capture.jsonl": "a86015dc24d11f88010ba162ee24975d0b8d77adff30d82c4a46e448434e8963"
+ },
+ "event": "UK CPI October 2026, 2026-11-18 07:00 UTC / 16:00 KST",
+ "cpi": {
+  "official_actual": null,
+  "ons_status": "WAITING_FOR_OFFICIAL_RELEASE",
+  "first_release_poll": null,
+  "pre_release_consensus": {
+   "actual": null,
+   "actual_available_at": null,
+   "consensus": 3.7,
+   "previous": 3.5,
+   "core_actual": null,
+   "core_consensus": 2.8,
+   "surprise_pp": null,
+   "core_surprise_pp": null
+  }
+ },
+ "a_engine": {
+  "mode": "RUNNING",
+  "ORDER_GO": "NO_GO_NH_ORDERS_DISABLED",
+  "DATA_GO": "PARTIAL_PRE_RELEASE",
+  "STRATEGY_EVIDENCE": "INSUFFICIENT",
+  "blockers": [
+   "NO_VALIDATED_OUT_OF_SAMPLE_EDGE",
+   "ACTUAL_ACCOUNT_FEES_NOT_VERIFIED",
+   "OFFICIAL_ACTUAL_PENDING"
+  ],
+  "fake_order_count": 0,
+  "fake_position": 0,
+  "nh_demo_orders": 0,
+  "nh_live_orders": 0,
+  "real_model_calls_valid": 1
+ },
+ "decision_trace": [
+  {
+   "at": "2026-11-18T01:36:55.667721+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "17352d205f794504889c4b1146d262ce",
+   "quant_candidates": [],
+   "llm_status": "LLM_FAILED_NO_ENTRY",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "40f64d8a8f91c7b95b7e93610dcd1ac3ffc8978050a90e7135a9ef1eab1623ab",
+   "llm_output": null,
+   "risk_and_execution_result": "LLM_FAILED_WAIT_NO_ENTRY",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:38:13.826506+00:00",
+   "kind": "FAKE_SESSION_END",
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:40:50.802098+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "c1fa92aec5de4aab8d2503647bd4d4a7",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "6cac08c4ad6199eb7cf488fc1649e71d0daf8b83afff7daa9073094b37bed635",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE",
+     "COST_OR_LIQUIDITY"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:43:08.971318+00:00",
+   "kind": "FAKE_SESSION_END",
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:45:38.820702+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "16968829d30848628bda13c71c96ea6d",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "0fd7e54abca9fb9099c59ca918701596498890e68c8a929ef444769722e4909b",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE",
+     "COST_OR_LIQUIDITY"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:47:27.397485+00:00",
+   "kind": "FAKE_SESSION_END",
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:50:36.599996+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "3d85980802e844a5a3d56c8b32416ad9",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "165e36052077c15d8f167ab4d5ced32ecc7a4abc2c7178d8a4302582efe0eb9e",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:52:02.923439+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "29c6359682194bf5b5b51f919079787b",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "6029311adafde9420051796e6cc80002f38ed2e80f6528b30d647b70d36437e6",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T01:57:03.935848+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "2b481ecf04694360bae157fe818f382b",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "f43ca53bb5635d9824105458c1be4f73e18594b27ccc99978b894d2f064d1aab",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE",
+     "COST_OR_LIQUIDITY"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T02:51:02.400092+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "e3f5032ec6e64cb59e12e0c6fe4561b3",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "10c9826b6069f0fd91ef522c57dde114ecb54138906d7b66b79ad97dc7d4c58e",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE",
+     "COST_OR_LIQUIDITY",
+     "SIMULTANEOUS_RELEASES"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
+   "fake_position": 0,
+   "nh_orders": 0
+  }
+ ],
+ "separation": {
+  "real_llm_calls_by_A_engine": 8,
+  "real_llm_calls_by_this_branch": 0,
+  "fakebroker_integration_tests_this_branch": "158 passed (20 LLM_DECISION tests)",
+  "fakebroker_fills_are_nh_fills": false,
+  "nh_overseas_demo_orders_by_A": 0,
+  "nh_overseas_demo_orders_by_this_branch": 0,
+  "NH_MOCK_ORDERS": 0
+ },
+ "path_verification": {
+  "llm_decision_to_risk_gate": "CODE_VERIFIED_FAKEBROKER_TESTS",
+  "risk_gate_to_nh_rest_order": "CODE_PATH_PRESENT_STATICALLY_VERIFIED_NOT_EXERCISED",
+  "nh_server_order_submitted": false,
+  "blocked_by": "llm_demo_admission + EXPLORATORY_NO_GO (see llm_demo_gate_20261118.json)"
+ }
+}
