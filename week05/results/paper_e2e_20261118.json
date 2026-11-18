@@ -1,0 +1,26 @@
+{
+ "generated_at": "2026-11-18T07:38:58.339917+00:00",
+ "run": "PAPER_E2E_TEST (technical E2E only; strategy verdict EXPLORATORY_NO_GO)",
+ "user_approval": "chat 2026-11-18: '그래도 거래 하라고', AskUserQuestion '위험 감수하고 진행', E2E instruction, 'Allow, then proceed' (16:05 KST)",
+ "commit": "3e96a13 (safety suite passed on clean tree)",
+ "event": "UK CPI Oct 2026, 16:00 KST; actual 3.6 vs consensus 3.7 (A export)",
+ "nh_server": "https://apidemo.futures.co.kr (DEMO); auth + open-interest/order-history reconciliation OK at 16:08:28",
+ "symbol": "M6BZ26",
+ "max_contracts": 1,
+ "max_entries": 1,
+ "entry_window_kst": "16:03-16:30 (session started 16:08:27)",
+ "journal_event_counts": {
+  "ACCOUNT_RECONCILED": 1,
+  "STRATEGY_PARAMETERS": 1,
+  "WAITING_FOR_FRESH_QUOTE": 11,
+  "MISSING_BARS": 11
+ },
+ "llm_calls": 0,
+ "llm_decisions": 0,
+ "orders_requested": 0,
+ "NH_MOCK_ORDERS": 0,
+ "nh_fills": 0,
+ "blocking_cause": "M6BZ26 minute bars missing after release (no-trade minutes) -> features MISSING_BARS each minute; M6B quote not fresh within 3 s; the LLM is only called once a feature window exists",
+ "fakebroker_results_are_not_nh": true,
+ "broker_diagnostic_order": "NOT_RUN (needs separate user approval)"
+}

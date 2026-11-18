@@ -1,15 +1,34 @@
 {
- "generated_at": "2026-11-18T06:49:33.562950+00:00",
+ "generated_at": "2026-11-18T07:38:44.036459+00:00",
  "attribution": "Data, model calls and decisions below were produced by agent A's live_cpi engine (read-only export)",
  "a_files_sha256": {
-  "event_report.json": "7cf9ba2a8349e7204389abfaeab932554de100aec7af700096383fe4c465042d",
-  "decision_log.jsonl": "4165b031b8b63a2a01047569dfd2405847cfa32cf0b204b8aaff0cf9d2f83797",
-  "event_capture.jsonl": "a86015dc24d11f88010ba162ee24975d0b8d77adff30d82c4a46e448434e8963"
+  "event_report.json": "13efd85a9ee9eaa1f16386692402f975128e6fe96aa5521b4cfdf72e7148ab6d",
+  "decision_log.jsonl": "72b57787295e1459a15a891a1c0418b38624c40375f6eaaea58a12461650cedb",
+  "event_capture.jsonl": "6752326853c358cc4c5106ae3dbf58f246e5425ca8da6dcf687d207ab7b22ae2"
  },
  "event": "UK CPI October 2026, 2026-11-18 07:00 UTC / 16:00 KST",
  "cpi": {
-  "official_actual": null,
-  "ons_status": "WAITING_FOR_OFFICIAL_RELEASE",
+  "official_actual": {
+   "actual": 3.6,
+   "available_at": "2026-11-18T07:00:30.698882+00:00",
+   "consensus_snapshot_sha256": "5ec61acfe25a1c778932d095f2663a472e77d3be51f52ee35de9dfd18113faab",
+   "core_actual": 2.8,
+   "core_surprise_pp": 0.0,
+   "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+   "event_time": "2026-11-18T07:00:00+00:00",
+   "first_observed_not_archival_proof": true,
+   "published_at": "2026-11-18T07:00:00+00:00",
+   "published_at_basis": "ONS release schedule and bulletin release date; subsecond publication unobserved",
+   "raw_path": "runtime/ons/dd70d70c9a658d5292d09e5c89914b3c9120c030218a33167b8fdbcaac414a31.html",
+   "received_at": "2026-11-18T07:00:30.698882+00:00",
+   "reference_month": "2026-10",
+   "release_page_sha256": "1aafb0fd49473e4830c463485b8f6650eca86fc50f640f7aee1309183be6c4b2",
+   "revision_flag": false,
+   "sha256": "dd70d70c9a658d5292d09e5c89914b3c9120c030218a33167b8fdbcaac414a31",
+   "source": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+   "surprise_pp": -0.1
+  },
+  "ons_status": "CAPTURED",
   "first_release_poll": null,
   "pre_release_consensus": {
    "actual": null,
@@ -25,18 +44,17 @@
  "a_engine": {
   "mode": "RUNNING",
   "ORDER_GO": "NO_GO_NH_ORDERS_DISABLED",
-  "DATA_GO": "PARTIAL_PRE_RELEASE",
+  "DATA_GO": "PARTIAL_DATA",
   "STRATEGY_EVIDENCE": "INSUFFICIENT",
   "blockers": [
    "NO_VALIDATED_OUT_OF_SAMPLE_EDGE",
-   "ACTUAL_ACCOUNT_FEES_NOT_VERIFIED",
-   "OFFICIAL_ACTUAL_PENDING"
+   "ACTUAL_ACCOUNT_FEES_NOT_VERIFIED"
   ],
   "fake_order_count": 0,
   "fake_position": 0,
   "nh_demo_orders": 0,
   "nh_live_orders": 0,
-  "real_model_calls_valid": 1
+  "real_model_calls_valid": 8
  },
  "decision_trace": [
   {
@@ -351,10 +369,344 @@
    "risk_and_execution_result": "WAIT_NO_FRESH_MARKET_QUOTE",
    "fake_position": 0,
    "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:00:18.848197+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "96778993029c4db198e7f4f97daae61d",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": null,
+    "actual_available_at": null,
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": null,
+    "core_consensus": 2.8,
+    "surprise_pp": null,
+    "core_surprise_pp": null
+   },
+   "llm_input_sha256": "938e67871c009be5bf5e38f8f10ea6bcc6bf713da6abbbab6e4bcd791821a55c",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+     "ACTUAL_NOT_AVAILABLE",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "NO_VALIDATED_OOS_EDGE",
+     "COST_OR_LIQUIDITY",
+     "SIMULTANEOUS_RELEASES"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:00:48.517065+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "331adde0e7c24182b711c443c34fca2d",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "d9224e6cba273896712fd10ec3f4c826601ec45aa0cb3798206b616fd93a090e",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:03:16.748322+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "90bbca352a724702b8fac153fd3552f0",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "a00301c1f424f0a0e4a9b57e1b0f6027c8c7424b1327b09700cebc8318564827",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:05:17.029518+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "a405fbce47ef44d789eb55da3ee9197f",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "d0d7a04988db918a1a31519767ebf2b8166c0a8e7d97c0fc7a7164744bc22e61",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:10:18.915500+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "9cef5e6352404d278aaa3f2f64495a80",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "c4d7f94ccb81e49d3e00810ad431d6bd4d62b36dfd2b754bbd2d133fa2a012ee",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:15:22.030358+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "24e492735b7c40169e1a4ca7c034c7b8",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "169655ec53ee0b7fdb2b82e1e433a58c6fc8566dc3f0431d3ce2b2a68417fe40",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
+  },
+  {
+   "at": "2026-11-18T07:30:18.492376+00:00",
+   "mode": "LLM_DECISION_FAKE_ONLY",
+   "call_id": "251f28765ee6423ba56368caf44b7bf1",
+   "quant_candidates": [],
+   "llm_status": "VALID",
+   "llm_action": "WAIT",
+   "llm_model": {
+    "provider": "codex_cli",
+    "model_requested": "gpt-6-astra",
+    "real_model_call": true
+   },
+   "llm_input_event": {
+    "actual": 3.6,
+    "actual_available_at": "2026-11-18T07:00:30.698882+00:00",
+    "consensus": 3.7,
+    "previous": 3.5,
+    "core_actual": 2.8,
+    "core_consensus": 2.8,
+    "surprise_pp": -0.1,
+    "core_surprise_pp": 0.0
+   },
+   "llm_input_sha256": "496cdbe4b2b1363a87dd546c943a6a8f976af8e230b5c487bd57ad588ea915ad",
+   "llm_output": {
+    "action": "WAIT",
+    "confidence": 0.99,
+    "counterevidence": [
+     "CORE_HEADLINE_DIVERGENCE",
+     "SIMULTANEOUS_RELEASES",
+     "PRICE_RESPONSE_UNCONFIRMED",
+     "COST_OR_LIQUIDITY",
+     "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "POLICY_REPRICING",
+    "evidence_refs": [
+     "consensus",
+     "market",
+     "policy",
+     "official_actual",
+     "boe_policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+   },
+   "risk_and_execution_result": "NO_TRADE",
+   "fake_position": 0,
+   "nh_orders": 0
   }
  ],
  "separation": {
-  "real_llm_calls_by_A_engine": 8,
+  "real_llm_calls_by_A_engine": 15,
   "real_llm_calls_by_this_branch": 0,
   "fakebroker_integration_tests_this_branch": "158 passed (20 LLM_DECISION tests)",
   "fakebroker_fills_are_nh_fills": false,

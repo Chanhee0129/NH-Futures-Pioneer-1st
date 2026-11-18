@@ -138,3 +138,29 @@ LLM(DecisionEngine, ConfiguredProvider) -> TradingEngine(mode='LLM_DECISION')
 5. 사용자의 실행 시간대 명시 승인
 
 위 조건 없이 이 브랜치는 주문하지 않는다.
+
+## 9. 2026-11-18 16:00 CPI 실제 NH 모의투자 E2E 시도 (PAPER_E2E_TEST)
+
+**결과: NH_MOCK_ORDERS = 0, 실제 LLM 호출 0회(이 세션), 체결 0.** 기술 검증과 수익성 검증을 분리해 기록한다.
+
+| 구분 | 결과 |
+|---|---|
+| 사용자 승인 | 채팅 "그래도 거래 하라고", 질문 응답 "위험 감수하고 진행", E2E 지시, "Allow, then proceed" (16:05 KST) |
+| 실행 코드 | `3e96a13`. 깨끗한 트리에서 안전성 스위트 163 passed |
+| 명령 | `python week05/run.py --demo-orders --decision-mode llm --paper-e2e-test --z-threshold 1.5 --holding-minutes 15 --reversal-fraction 0.5 --stop-vol-multiplier 1.5 --carry-pre-close` |
+| 분리된 게이트 | 수익성(EdgeEvidence)만 분리했다. 실계좌 차단, M6B 전용, 주문가능수량, 중복 주문, 손절·시간 청산은 유지했다. 신호 유효시간 15→120초(LLM 지연 반영, 호가 3초 신선도는 유지) |
+| LLM | 로컬 Codex CLI(ChatGPT 로그인, 도구 비활성). 사전 시험 호출 성공(7.8~9.9초) |
+| CPI (A 읽기 전용 Export) | 10월 CPI 3.6% / 컨센서스 3.7% / 서프라이즈 −0.1%p, 근원 2.8% / 2.8%, 수신 16:00:30 |
+| NH 모의서버 | `apidemo.futures.co.kr` 인증, 포지션·주문내역 대사 정상(16:08:28, 포지션 0) |
+| 진입 창 16:03~16:30 | 매 분 `MISSING_BARS` 11회, `WAITING_FOR_FRESH_QUOTE` 11회 → 특징 계산 불가로 LLM 미호출, 주문 0 |
+| 원인 | M6BZ26 발표 직후 무거래 분과 3초 내 호가 갱신 부재. 엔진은 완성된 분봉 창이 있어야 LLM을 호출한다 |
+| A 엔진(참고, A의 결과) | 발표 후 실제 LLM 결정 전부 WAIT, Quant 후보 0, NH 주문 0 (FakeBroker 전용 모드) |
+| 같은 시각 Quant 연구 세션 | 15:57 시작, 16:03 `MISSING_BARS`, 주문 0. E2E 전환을 위해 16:04 중지 |
+
+기록: [paper_e2e_20261118.json](paper_e2e_20261118.json), [cpi_20261118_decision_trace.json](cpi_20261118_decision_trace.json).
+
+남은 기술 검증(별도 승인 필요):
+1. `BROKER_DIAGNOSTIC_ORDER`: LLM 거래가 아닌 별도 표시의 M6B 1계약 진입·청산으로 NH 접수→체결→청산→대사를 확인한다.
+2. 신호 기준 상품을 유동성 높은 6BZ26으로 하고 주문은 M6B로 내는 설계: 코드 변경과 테스트가 필요하다.
+
+전략 수익성 판정은 **EXPLORATORY_NO_GO**를 유지한다. FakeBroker 테스트 결과를 NH 모의 체결로 표시하지 않는다.
