@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b1118;
+  --color-bg2: #111820;
+  --color-panel: #1b2530;
+  --color-line: #2c3743;
+  --color-ink: #e8eef5;
+  --color-mute: #91a0af;
+  --color-pos: #35c9a5;
+  --color-neg: #e4777d;
+  --color-event: #e3b96d;
+  --color-ai: #62a8ff;
+  --color-warn: #e6a65d;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 13px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-ai);
+  outline-offset: 1px;
+}
+
+[data-separator] {
+  background: var(--color-bg);
+  transition: background 120ms;
+}
+[data-separator]:hover,
+[data-separator][data-separator='active'],
+[data-separator][data-separator='hover'] {
+  background: var(--color-line);
+}
+
+table.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.grid-table th {
+  position: sticky;
+  top: 0;
+  background: var(--color-panel);
+  color: var(--color-mute);
+  font-weight: 500;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+table.grid-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+  white-space: nowrap;
+}
+table.grid-table td.r,
+table.grid-table th.r {
+  text-align: right;
+}
+table.grid-table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-line) 35%, transparent);
+}

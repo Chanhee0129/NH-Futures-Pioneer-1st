@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-11-18T03:43:41.137337+00:00",
+  "source": "week05.live_cpi (GIT_WORKTREE_RUNTIME)",
+  "terminal_logs_in_to_nh": false,
+  "feed_status": "LIVE",
+  "market_session": "OPEN",
+  "last_market_message_at": "2026-11-18T03:43:40.885181+00:00",
+  "age_s": 0.3,
+  "collector_alive": true,
+  "instruments": [
+    {
+      "instrument": "M6BZ26",
+      "last_quote": {
+        "bid": 1.3201,
+        "ask": 1.3202,
+        "received_at_utc": "2026-11-18T03:39:29.383932+00:00"
+      },
+      "last_trade": {
+        "last": 1.3201,
+        "volume": 2.0,
+        "event_time_utc": "2026-11-18T03:25:14+00:00"
+      }
+    },
+    {
+      "instrument": "6BZ26",
+      "last_quote": {
+        "bid": 1.3201,
+        "ask": 1.3202,
+        "received_at_utc": "2026-11-18T03:39:40.420266+00:00"
+      },
+      "last_trade": {
+        "last": 1.3201,
+        "volume": 1.0,
+        "event_time_utc": "2026-11-18T03:38:33+00:00"
+      }
+    }
+  ],
+  "candles_1m_6BZ26": {
+    "count": 76,
+    "first": 1794965820,
+    "last": 1794973080,
+    "interpolated": 0
+  },
+  "latency_measured": {
+    "M6BZ26": {
+      "n": 600,
+      "p50_ms": 154.5,
+      "p95_ms": 646.3,
+      "max_ms": 820.4,
+      "definition": "collector receive time minus NH source time (1-second resolution); not a pure exchange->backend network latency"
+    },
+    "6BZ26": {
+      "n": 600,
+      "p50_ms": 279.9,
+      "p95_ms": 708.6,
+      "max_ms": 931.8,
+      "definition": "collector receive time minus NH source time (1-second resolution); not a pure exchange->backend network latency"
+    },
+    "backend_processing": {
+      "n": 600,
+      "p50_ms": 248.4,
+      "p95_ms": 485.2,
+      "definition": "terminal processing time minus collector receive time (includes file-tail polling interval)"
+    }
+  },
+  "stream_listen": {
+    "listen_seconds": 240,
+    "events_by_channel": {
+      "hello": 1,
+      "market_tick": 286,
+      "system_health": 48,
+      "economic_event": 4,
+      "candle_update": 6
+    },
+    "events": 344,
+    "seq_first": 2825,
+    "seq_last": 3168,
+    "seq_strictly_increasing": true,
+    "duplicate_seq": 0,
+    "publish_to_client_ms_p50": 4.0,
+    "publish_to_client_ms_max": 13.0
+  },
+  "engine_stream_counts": {
+    "6BZ26_FA": 123,
+    "6BZ26_FB": 4824,
+    "M6BZ26_FA": 6,
+    "M6BZ26_FB": 411,
+    "duplicates": 72,
+    "incomplete_minutes": 31,
+    "stale_or_future": 1869,
+    "volume_or_late_gap": 33
+  },
+  "nh_connection_log_tail": [
+    {
+      "at": "2026-11-18T01:47:27.467001+00:00",
+      "connected": false
+    },
+    {
+      "at": "2026-11-18T01:50:27.484265+00:00",
+      "connected": true
+    },
+    {
+      "at": "2026-11-18T01:51:54.524739+00:00",
+      "connected": true
+    },
+    {
+      "at": "2026-11-18T01:56:53.450737+00:00",
+      "connected": true
+    },
+    {
+      "at": "2026-11-18T02:50:27.088923+00:00",
+      "connected": false
+    },
+    {
+      "at": "2026-11-18T02:50:50.893586+00:00",
+      "connected": true
+    }
+  ],
+  "verdict": {
+    "real_ticks_received_during_listen": true,
+    "stream_ordered_no_duplicates": true
+  }
+}

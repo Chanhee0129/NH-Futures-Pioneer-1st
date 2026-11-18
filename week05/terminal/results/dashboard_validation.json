@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-11-18T03:43:41.231345+00:00",
+  "allowed_status": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_VERIFIED"
+  ],
+  "criteria": [
+    {
+      "item": "Design: professional trading dashboard",
+      "status": "PASS",
+      "evidence": "six screens rendered in a real browser; screenshots in week05/terminal/screenshots"
+    },
+    {
+      "item": "Market data: real NH quotes/trades connected",
+      "status": "PASS",
+      "evidence": "286 tick events in 240s from the engine's NH FA/FB capture; feed LIVE"
+    },
+    {
+      "item": "Realtime chart: real candles keep updating",
+      "status": "PASS",
+      "evidence": "6 candle updates in 240s; 76 1m candles, 0 interpolated"
+    },
+    {
+      "item": "Quant: wired to the existing signals",
+      "status": "NOT_VERIFIED",
+      "evidence": "Signals are read from the engine model-input packets; the engine has produced 0 candidates so far (features exist only after release + 3 min). Path verified with the SAMPLE DATA fixture only."
+    },
+    {
+      "item": "LLM: real decisions recorded and on the order path",
+      "status": "NOT_VERIFIED",
+      "evidence": "7 real VALID model decisions recorded and shown (all WAIT -> no order). The engine runs mode LLM_DECISION with no shadow process, but no real ENTER/EXIT has gone through the order path yet."
+    },
+    {
+      "item": "Risk: real risk-engine results shown",
+      "status": "PASS",
+      "evidence": "engine outcomes (NO_TRADE, WAIT_NO_FRESH_MARKET_QUOTE, LLM_FAILED_WAIT_NO_ENTRY) and journal shown; a real rejection of an entry has not occurred"
+    },
+    {
+      "item": "Orders: NH order status shown",
+      "status": "BLOCKED",
+      "evidence": "NH orders are disabled in the engine (ORDER_GO=NO_GO_NH_ORDERS_DISABLED); broker is FakeBroker; 0 orders exist. Standing instruction: no DEMO orders are started by the assistant."
+    },
+    {
+      "item": "Fills: real fills separated from orders",
+      "status": "BLOCKED",
+      "evidence": "0 fills exist (no order was sent). Order/fill separation verified with the SAMPLE DATA fixture."
+    },
+    {
+      "item": "Thesis: versioned and linked to evidence",
+      "status": "PASS",
+      "evidence": "4 structured theses imported from week05 README files with versions, evidence refs and event links; decision links are INFERRED_BY_EVENT_ID because the engine records no thesis id"
+    },
+    {
+      "item": "Replay: past decisions reproduced as of t",
+      "status": "PASS",
+      "evidence": "real decisions replayed with the as-of filter; future-data check clean; 9 replay tests"
+    },
+    {
+      "item": "Research: real strategy comparison",
+      "status": "BLOCKED",
+      "evidence": "committed backtests have 0 PIT-eligible events and 0 trades (BLOCKED_NO_PIT_ELIGIBLE_TEST_EVENTS); the screen shows that state, not numbers"
+    },
+    {
+      "item": "Stability: reconnect / error / recovery",
+      "status": "PASS",
+      "evidence": "SSE resume with Last-Event-ID, restart idempotency, offline/online and backend restart covered by tests"
+    },
+    {
+      "item": "Security: DEMO only, no credential exposure",
+      "status": "PASS",
+      "evidence": "unauthenticated backend request -> 401; GET-only API; token stays server-side; NH REAL orders 0, NH DEMO orders 0"
+    },
+    {
+      "item": "Run: verified in a real browser",
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:3005 served; Playwright with installed Chrome"
+    },
+    {
+      "item": "Git: commit and remote push",
+      "status": "NOT_VERIFIED",
+      "evidence": "filled in after push; see README"
+    }
+  ],
+  "live_state": {
+    "feed": "LIVE",
+    "llm": "CONNECTED",
+    "risk": "READY",
+    "reconciliation": "RECONCILED",
+    "engine": {
+      "mode": "RUNNING",
+      "TECH_GO": "GO",
+      "DATA_GO": "PARTIAL_PRE_RELEASE",
+      "ORDER_GO": "NO_GO_NH_ORDERS_DISABLED",
+      "STRATEGY_EVIDENCE": "INSUFFICIENT",
+      "ons_status": "WAITING_FOR_OFFICIAL_RELEASE"
+    }
+  }
+}

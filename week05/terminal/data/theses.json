@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "note": "Structured import of hypotheses already written in week05/README.md and week05/live_cpi/README.md. Text is condensed from those files; nothing here is model-generated. A thesis never creates an order: orders come only from the LLM Decision Engine through the risk engine.",
+  "theses": [
+    {
+      "thesis_id": "TH-W05-H1-CONTINUATION",
+      "versions": [
+        {
+          "version": 1,
+          "title": "UK macro release shock continues in GBP futures",
+          "instrument": "M6BZ26",
+          "strategy_type": "continuation",
+          "economic_hypothesis": "A UK CPI / retail-sales release revises BoE policy expectations; if the information is absorbed gradually, the first post-release GBP move keeps going for 5-30 minutes.",
+          "causal_mechanism": ["UK release (CPI / retail sales)", "BoE rate-path expectation revised", "GBP repriced", "order-flow arrival keeps the initial direction", "breakout beyond the 3-minute extreme"],
+          "bullish_scenario": "Upside inflation surprise with core/services confirming; GBP breaks above pre-release range and the 3-minute high by >= 1 tick on a completed bar.",
+          "bearish_scenario": "Downside surprise; GBP breaks below the pre-release range and the 3-minute low by >= 1 tick on a completed bar.",
+          "neutral_scenario": "|Z| < 1.5 or no completed-bar breakout: no candidate (SMALL_IMPULSE / WAIT_CONFIRMATION).",
+          "catalyst": ["UK CPI", "UK retail sales"],
+          "trigger_conditions": ["abs(Z) >= 1.5 where Z = log(P[t0+3m]/Ppre) / (sigma_1m*sqrt(3))", "close beyond pre-release range", "completed bar after t0+3m beyond initial extreme by >= 1 tick and beyond previous close"],
+          "invalidation_conditions": ["stop = ceil(1.5*sigma*sqrt(3)*price/tick) ticks", "max holding 30 min", "structure break", "daily loss USD 75", "entry after 17:30 KST"],
+          "evidence_refs": ["DOC-W05-README", "DOC-W05-BACKTEST"],
+          "counter_evidence_refs": ["DOC-W05-COMPLETION", "DOC-HR-BACKTEST-SUMMARY"],
+          "confidence": null,
+          "author_type": "HUMAN_RESEARCH_DOC_IMPORT",
+          "generated_by_model": null,
+          "status": "UNVERIFIED",
+          "status_reason": "README section 1 table: H1 '미검증'. Backtest status BLOCKED_NO_PIT_ELIGIBLE_TEST_EVENTS; no eligible event windows.",
+          "source_document": "week05/README.md#1",
+          "source_commit": "b02de57",
+          "created_at": "2026-11-17T15:46:43+00:00",
+          "updated_at": "2026-11-17T15:46:43+00:00",
+          "valid_from": "2026-11-17T15:46:43+00:00",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "thesis_id": "TH-W05-H2-REVERSAL",
+      "versions": [
+        {
+          "version": 1,
+          "title": "Initial over-reaction to UK releases reverses",
+          "instrument": "M6BZ26",
+          "strategy_type": "reversal",
+          "economic_hypothesis": "Participants over-react to the headline; once the details (core, services, PPI, growth risk) are read, the first move retraces toward the pre-release price.",
+          "causal_mechanism": ["UK release", "headline-driven first impulse", "details contradict headline", ">= 50% retracement", "close moving against the first impulse"],
+          "bullish_scenario": "Initial GBP sell-off retraces >= 50% with a new up-close still below the pre-release price: LONG back toward Ppre.",
+          "bearish_scenario": "Initial GBP rally retraces >= 50% with a new down-close still above the pre-release price: SHORT back toward Ppre.",
+          "neutral_scenario": "Retracement < 50% or no room left to the pre-release price: no candidate.",
+          "catalyst": ["UK CPI", "UK retail sales"],
+          "trigger_conditions": ["significant initial impulse (abs(Z) >= 1.5)", "retracement >= 0.5", "close vs previous close against the impulse", "price still between current and Ppre"],
+          "invalidation_conditions": ["volatility stop", "target = ticks to pre-release price", "max holding 30 min", "conflicting continuation candidate => no trade"],
+          "evidence_refs": ["DOC-W05-README", "DOC-W05-BACKTEST"],
+          "counter_evidence_refs": ["DOC-W05-COMPLETION", "DOC-HR-BACKTEST-SUMMARY"],
+          "confidence": null,
+          "author_type": "HUMAN_RESEARCH_DOC_IMPORT",
+          "generated_by_model": null,
+          "status": "UNVERIFIED",
+          "status_reason": "README section 1 table: H2 '미검증'.",
+          "source_document": "week05/README.md#1",
+          "source_commit": "b02de57",
+          "created_at": "2026-11-17T15:46:43+00:00",
+          "updated_at": "2026-11-17T15:46:43+00:00",
+          "valid_from": "2026-11-17T15:46:43+00:00",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "thesis_id": "TH-W05-H3-SURPRISE",
+      "versions": [
+        {
+          "version": 1,
+          "title": "Point-in-time consensus surprise improves the price-only rules",
+          "instrument": "M6BZ26",
+          "strategy_type": "surprise_conditional",
+          "economic_hypothesis": "Conditioning on Actual minus pre-release Consensus (same unit) improves out-of-sample results versus the price-only baseline on the same events.",
+          "causal_mechanism": ["pre-release consensus fixed", "first-release Actual observed", "surprise in %p", "expectation shock size", "price reaction conditional on surprise"],
+          "bullish_scenario": "Positive CPI surprise with confirming core/services and no growth scare.",
+          "bearish_scenario": "Negative surprise, or positive surprise read as stagflationary.",
+          "neutral_scenario": "In-line release: surprise ~ 0.",
+          "catalyst": ["UK CPI"],
+          "trigger_conditions": ["consensus_available_at < event_time", "first release verified, not revised", "actual available_at <= decision_time"],
+          "invalidation_conditions": ["consensus snapshot changed", "revision detected", "unit mismatch"],
+          "evidence_refs": ["DOC-W05-README", "DOC-HR-README"],
+          "counter_evidence_refs": ["DOC-HR-BACKTEST-SUMMARY"],
+          "confidence": null,
+          "author_type": "HUMAN_RESEARCH_DOC_IMPORT",
+          "generated_by_model": null,
+          "status": "BLOCKED",
+          "status_reason": "README section 1 table: H3 'Consensus 부재로 차단'. Historical recovery: formal_events 0.",
+          "source_document": "week05/README.md#1",
+          "source_commit": "b02de57",
+          "created_at": "2026-11-17T15:46:43+00:00",
+          "updated_at": "2026-11-17T15:46:43+00:00",
+          "valid_from": "2026-11-17T15:46:43+00:00",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "thesis_id": "TH-UKCPI-2026-10",
+      "versions": [
+        {
+          "version": 1,
+          "title": "UK October 2026 CPI (16:00 KST 18 Nov) - GBP reaction, no automatic direction",
+          "instrument": "M6BZ26",
+          "strategy_type": "event_llm_decision",
+          "economic_hypothesis": "The October CPI print versus a fixed pre-release consensus (headline 3.7%, core 2.8%; previous 3.5% / 2.8%) can move BoE expectations (Bank Rate 4%) and reprice GBP. A high print is NOT mapped to GBP buy automatically.",
+          "causal_mechanism": ["ONS official Actual captured", "surprise = Actual - locked consensus (%p)", "BoE expectation channel (hypothesis)", "M6B/6B price reaction on completed bars", "existing continuation/reversal candidates", "LLM LONG/SHORT/WAIT/EXIT", "risk engine", "FakeBroker"],
+          "bullish_scenario": "Headline and core above consensus with services confirming; continuation candidate LONG after t0+3m.",
+          "bearish_scenario": "Below-consensus print, or an above-consensus print read as energy-driven / growth-negative; continuation SHORT or reversal.",
+          "neutral_scenario": "In-line print or missing completed bars (MISSING_BARS): WAIT -> NO_TRADE.",
+          "catalyst": ["UK_CPI_OCT_2026_RELEASE_2026_11_18"],
+          "trigger_conditions": ["official Actual captured and verified (not CPIH, not MoM)", "fresh executable M6B quote", "existing strategy candidate", "model chooses the candidate direction"],
+          "invalidation_conditions": ["ONS revision -> new entries blocked", "stale quote", "17:30 KST entry cutoff", "17:55 KST flat", "no validated OOS edge"],
+          "evidence_refs": ["DOC-CPI-CONSENSUS", "DOC-BOE-NOV-2026", "DOC-ONS-RELEASE-OCT-2026", "DOC-LIVE-README"],
+          "counter_evidence_refs": ["DOC-LIVE-STATUS"],
+          "confidence": null,
+          "author_type": "HUMAN_RESEARCH_DOC_IMPORT",
+          "generated_by_model": null,
+          "status": "ACTIVE_OBSERVATION",
+          "status_reason": "Live capture running; ORDER_GO = NO_GO_NH_ORDERS_DISABLED; STRATEGY_EVIDENCE = INSUFFICIENT.",
+          "source_document": "week05/live_cpi/README.md",
+          "source_commit": "d80fa3d",
+          "created_at": "2026-11-18T01:58:10+00:00",
+          "updated_at": "2026-11-18T01:58:10+00:00",
+          "valid_from": "2026-11-18T01:58:10+00:00",
+          "valid_until": "2026-11-18T09:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "event_links": {
+    "UK_CPI_OCT_2026_RELEASE_2026_11_18": ["TH-UKCPI-2026-10", "TH-W05-H1-CONTINUATION", "TH-W05-H2-REVERSAL", "TH-W05-H3-SURPRISE"]
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "generated_at": "2026-11-18T03:43:41.172340+00:00",
+  "suites": [
+    {
+      "suite": "backend (pytest, SAMPLE DATA fixture)",
+      "run_at": "2026-11-18T12:36:09.645811+09:00",
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_quant_signals_are_exposed_exactly_as_the_engine_recorded_them",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_llm_decisions_are_listed_with_their_real_outcome",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_llm_not_connected_shows_no_invented_decision",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_no_trade_is_a_complete_decision_record_without_order_ids",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_failed_model_call_never_becomes_an_order",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_risk_rejection_is_shown_as_llm_enter_risk_rejected_order_not_submitted",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_model_decision_is_linked_to_its_order_and_fill",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_every_order_comes_from_a_valid_model_decision_no_shadow_path",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_unknown_decision_is_404_not_a_fake_record",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_accepted_order_is_not_a_fill",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_partial_fill_shows_filled_and_remaining",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_cancelled_and_rejected_orders_are_not_open_and_not_filled",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_position_view_matches_engine_and_broker",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_reconciliation_mismatch_is_flagged",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_event_actual_only_after_capture",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_decisions_orders::test_evidence_graph_is_a_small_deduplicated_subgraph",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_live_ticks_are_ingested_and_normalized",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_duplicate_messages_are_dropped",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_out_of_order_trade_is_kept_out_of_candles",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_late_trade_inside_a_minute_updates_range_but_not_close",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_stale_disconnected_closed_and_no_data_are_distinct",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_candles_are_built_without_interpolation",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_engine_bar_flags_reach_the_chart",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_time_zone_conversion_and_sessions",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_candles_reject_bad_interval_and_unknown_feed",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_tail_resumes_after_partial_line_and_truncation",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_market::test_new_ticks_after_start_are_published_once",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_point_in_time_filter",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_no_future_market_or_event_data",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_model_input_newer_than_t_is_flagged",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_thesis_version_valid_at_t",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_replay_by_decision_id_links_the_whole_chain",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_past_order_state_is_restored_without_later_fill",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_latest_state_is_never_mixed_into_known_at_t",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_historical_release_replay_has_no_decision_and_marks_bars_post_hoc",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_replay::test_replay_requires_timezone_aware_time",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_sequence_is_monotonic_and_uid_publishing_is_idempotent",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_resume_from_cursor_returns_only_missed_events",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_cursor_outside_retention_forces_resync",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_store_survives_restart_and_does_not_republish",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_sse_delivers_live_events_and_resumes_with_last_event_id",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_sse_requires_token_and_rejects_unknown_channel",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_unauthenticated_access_is_blocked",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_api_is_read_only",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_foreign_host_header_is_rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_responses_carry_no_token_or_account_secret",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_reading_never_modifies_engine_files",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_backend_has_no_order_or_network_capability",
+          "status": "PASS"
+        },
+        {
+          "name": "week05.terminal.tests.test_stream_security::test_browser_code_never_sees_the_token",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "browser E2E (Playwright, installed Chrome)",
+      "run_at": "2026-11-18T03:38:44.882Z",
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "sample-shot.spec.ts :: screenshot sample_data_cockpit.png (SAMPLE DATA)",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > layout: sample banner, all panels, no overlap, no page scroll",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > chart: candles, separate markers per fact, event lines, interval filter",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > live stream updates the chart without reload",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > LLM decision card, chain and Decision Inspector",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > blotter: decisions, risk rejection, orders vs fills, positions",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > panel resize is applied and restored after reload",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > thesis board links thesis \u2192 evidence \u2192 decisions \u2192 trades",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > decision replay: state at t, no future data, post-hoc separated, prev/next",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > research and evidence filters",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > loading and error states are explicit",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > stream reconnects after an outage and does not duplicate events",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > browser is read-only and never receives the token",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: desktop 1440x900 > two tabs and refreshes never create orders",
+          "status": "PASS"
+        },
+        {
+          "name": "sample.spec.ts :: mobile 390x844 > priority order, all trading state reachable, no horizontal overflow",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: live stack shows real engine state, no sample banner, honest empty states",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: page refresh restores the same server-owned state",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot trading_cockpit_desktop.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot thesis_board.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot decision_replay.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot strategy_research.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot evidence_library.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: screenshot system_health.png (real data)",
+          "status": "PASS"
+        },
+        {
+          "name": "zz-live.spec.ts :: mobile > screenshot trading_cockpit_mobile.png (real data)",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "not_verified": [
+    "A real NH DEMO order / fill (the monitored engine runs FakeBroker; NH order API is never called)",
+    "A real model ENTER/EXIT decision routed to an order (all real model answers so far are WAIT)",
+    "Partial fills, cancels and rejects from a real broker (covered only with the SAMPLE DATA fixture)",
+    "NH token expiry and DB reconnect while the terminal is attached",
+    "Memory growth over a multi-hour session"
+  ]
+}

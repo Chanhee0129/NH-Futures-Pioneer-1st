@@ -1,0 +1,299 @@
+{
+  "generated_at": "2026-11-18T03:43:41.171340+00:00",
+  "source": "results/model_calls + decision_log.jsonl + engine journal via week05.live_cpi (GIT_WORKTREE_RUNTIME)",
+  "llm": {
+    "status": "CONNECTED",
+    "last_call_at": "2026-11-18T02:51:02.345736+00:00",
+    "provider": "codex_cli",
+    "model_name": "gpt-6-astra",
+    "model_identity_basis": "CLI_request_not_server_snapshot",
+    "last_status": "VALID",
+    "calls": 8,
+    "valid_calls": 7,
+    "basis": "status of the most recent recorded model call (the terminal itself never calls a model)"
+  },
+  "total_decisions": 8,
+  "note": "Real records from the running engine. Every real model answer so far is WAIT, so no trace contains an order or a fill. The ENTER -> risk -> order -> fill chain is exercised only by the SAMPLE DATA fixture in the automated tests.",
+  "samples": [
+    {
+      "decision_id": "3d85980802e844a5a3d56c8b32416ad9",
+      "timestamp": "2026-11-18T01:50:36.537991+00:00",
+      "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+      "execution_mode": "LLM_DECISION_FAKE_ONLY",
+      "market_snapshot_id": "mkt:165e36052077c15d",
+      "signal_ids": [],
+      "thesis_links": [
+        {
+          "thesis_id": "TH-UKCPI-2026-10",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H1-CONTINUATION",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H2-REVERSAL",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H3-SURPRISE",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        }
+      ],
+      "risk_check_id": "risk:3d85980802e844a5a3d56c8b32416ad9",
+      "risk": {
+        "result": "BLOCKED",
+        "engine_outcome": "WAIT_NO_FRESH_MARKET_QUOTE",
+        "explanation": "Engine guard: no fresh executable quote",
+        "recorded_at": "2026-11-18T01:50:36.599996+00:00"
+      },
+      "order_ids": [],
+      "order_state": "NOT_SUBMITTED",
+      "fill_ids": [],
+      "position_id": null,
+      "nh_orders": 0,
+      "final_status": "NO_TRADE",
+      "llm": {
+        "llm_request_id": "3d85980802e844a5a3d56c8b32416ad9:req:165e36052077",
+        "llm_response_id": "3d85980802e844a5a3d56c8b32416ad9:resp",
+        "provider": "codex_cli",
+        "model_name": "gpt-6-astra",
+        "model_identity_basis": "CLI_request_not_server_snapshot",
+        "real_model_call": true,
+        "status": "VALID",
+        "action": "WAIT",
+        "confidence": 1.0,
+        "reason_code": "INSUFFICIENT_EDGE",
+        "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+        "supporting_evidence": [
+          "consensus",
+          "market",
+          "policy"
+        ],
+        "counter_evidence": [
+          "ACTUAL_NOT_AVAILABLE",
+          "PRICE_RESPONSE_UNCONFIRMED",
+          "COST_OR_LIQUIDITY",
+          "NO_VALIDATED_OOS_EDGE"
+        ],
+        "latency_ms": 11132.3,
+        "input_sha256": "165e36052077c15d8f167ab4d5ced32ecc7a4abc2c7178d8a4302582efe0eb9e"
+      },
+      "engine_decision": null
+    },
+    {
+      "decision_id": "29c6359682194bf5b5b51f919079787b",
+      "timestamp": "2026-11-18T01:52:02.782046+00:00",
+      "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+      "execution_mode": "LLM_DECISION_FAKE_ONLY",
+      "market_snapshot_id": "mkt:6029311adafde942",
+      "signal_ids": [],
+      "thesis_links": [
+        {
+          "thesis_id": "TH-UKCPI-2026-10",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H1-CONTINUATION",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H2-REVERSAL",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H3-SURPRISE",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        }
+      ],
+      "risk_check_id": "risk:29c6359682194bf5b5b51f919079787b",
+      "risk": {
+        "result": "BLOCKED",
+        "engine_outcome": "WAIT_NO_FRESH_MARKET_QUOTE",
+        "explanation": "Engine guard: no fresh executable quote",
+        "recorded_at": "2026-11-18T01:52:02.923439+00:00"
+      },
+      "order_ids": [],
+      "order_state": "NOT_SUBMITTED",
+      "fill_ids": [],
+      "position_id": null,
+      "nh_orders": 0,
+      "final_status": "NO_TRADE",
+      "llm": {
+        "llm_request_id": "29c6359682194bf5b5b51f919079787b:req:6029311adafd",
+        "llm_response_id": "29c6359682194bf5b5b51f919079787b:resp",
+        "provider": "codex_cli",
+        "model_name": "gpt-6-astra",
+        "model_identity_basis": "CLI_request_not_server_snapshot",
+        "real_model_call": true,
+        "status": "VALID",
+        "action": "WAIT",
+        "confidence": 1.0,
+        "reason_code": "INSUFFICIENT_EDGE",
+        "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+        "supporting_evidence": [
+          "consensus",
+          "market",
+          "policy"
+        ],
+        "counter_evidence": [
+          "ACTUAL_NOT_AVAILABLE",
+          "PRICE_RESPONSE_UNCONFIRMED",
+          "NO_VALIDATED_OOS_EDGE"
+        ],
+        "latency_ms": 10356.9,
+        "input_sha256": "6029311adafde9420051796e6cc80002f38ed2e80f6528b30d647b70d36437e6"
+      },
+      "engine_decision": null
+    },
+    {
+      "decision_id": "2b481ecf04694360bae157fe818f382b",
+      "timestamp": "2026-11-18T01:57:03.716095+00:00",
+      "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+      "execution_mode": "LLM_DECISION_FAKE_ONLY",
+      "market_snapshot_id": "mkt:f43ca53bb5635d98",
+      "signal_ids": [],
+      "thesis_links": [
+        {
+          "thesis_id": "TH-UKCPI-2026-10",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H1-CONTINUATION",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H2-REVERSAL",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H3-SURPRISE",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        }
+      ],
+      "risk_check_id": "risk:2b481ecf04694360bae157fe818f382b",
+      "risk": {
+        "result": "BLOCKED",
+        "engine_outcome": "WAIT_NO_FRESH_MARKET_QUOTE",
+        "explanation": "Engine guard: no fresh executable quote",
+        "recorded_at": "2026-11-18T01:57:03.935848+00:00"
+      },
+      "order_ids": [],
+      "order_state": "NOT_SUBMITTED",
+      "fill_ids": [],
+      "position_id": null,
+      "nh_orders": 0,
+      "final_status": "NO_TRADE",
+      "llm": {
+        "llm_request_id": "2b481ecf04694360bae157fe818f382b:req:f43ca53bb563",
+        "llm_response_id": "2b481ecf04694360bae157fe818f382b:resp",
+        "provider": "codex_cli",
+        "model_name": "gpt-6-astra",
+        "model_identity_basis": "CLI_request_not_server_snapshot",
+        "real_model_call": true,
+        "status": "VALID",
+        "action": "WAIT",
+        "confidence": 1.0,
+        "reason_code": "INSUFFICIENT_EDGE",
+        "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+        "supporting_evidence": [
+          "consensus",
+          "market",
+          "policy"
+        ],
+        "counter_evidence": [
+          "ACTUAL_NOT_AVAILABLE",
+          "PRICE_RESPONSE_UNCONFIRMED",
+          "NO_VALIDATED_OOS_EDGE",
+          "COST_OR_LIQUIDITY"
+        ],
+        "latency_ms": 12348.8,
+        "input_sha256": "f43ca53bb5635d9824105458c1be4f73e18594b27ccc99978b894d2f064d1aab"
+      },
+      "engine_decision": null
+    },
+    {
+      "decision_id": "e3f5032ec6e64cb59e12e0c6fe4561b3",
+      "timestamp": "2026-11-18T02:51:02.345736+00:00",
+      "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+      "execution_mode": "LLM_DECISION_FAKE_ONLY",
+      "market_snapshot_id": "mkt:10c9826b6069f0fd",
+      "signal_ids": [],
+      "thesis_links": [
+        {
+          "thesis_id": "TH-UKCPI-2026-10",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H1-CONTINUATION",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H2-REVERSAL",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        },
+        {
+          "thesis_id": "TH-W05-H3-SURPRISE",
+          "thesis_version": 1,
+          "link_type": "INFERRED_BY_EVENT_ID"
+        }
+      ],
+      "risk_check_id": "risk:e3f5032ec6e64cb59e12e0c6fe4561b3",
+      "risk": {
+        "result": "BLOCKED",
+        "engine_outcome": "WAIT_NO_FRESH_MARKET_QUOTE",
+        "explanation": "Engine guard: no fresh executable quote",
+        "recorded_at": "2026-11-18T02:51:02.400092+00:00"
+      },
+      "order_ids": [],
+      "order_state": "NOT_SUBMITTED",
+      "fill_ids": [],
+      "position_id": null,
+      "nh_orders": 0,
+      "final_status": "NO_TRADE",
+      "llm": {
+        "llm_request_id": "e3f5032ec6e64cb59e12e0c6fe4561b3:req:10c9826b6069",
+        "llm_response_id": "e3f5032ec6e64cb59e12e0c6fe4561b3:resp",
+        "provider": "codex_cli",
+        "model_name": "gpt-6-astra",
+        "model_identity_basis": "CLI_request_not_server_snapshot",
+        "real_model_call": true,
+        "status": "VALID",
+        "action": "WAIT",
+        "confidence": 1.0,
+        "reason_code": "INSUFFICIENT_EDGE",
+        "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+        "supporting_evidence": [
+          "consensus",
+          "market",
+          "policy"
+        ],
+        "counter_evidence": [
+          "ACTUAL_NOT_AVAILABLE",
+          "PRICE_RESPONSE_UNCONFIRMED",
+          "NO_VALIDATED_OOS_EDGE",
+          "COST_OR_LIQUIDITY",
+          "SIMULTANEOUS_RELEASES"
+        ],
+        "latency_ms": 13625.4,
+        "input_sha256": "10c9826b6069f0fd91ef522c57dde114ecb54138906d7b66b79ad97dc7d4c58e"
+      },
+      "engine_decision": null
+    }
+  ]
+}
