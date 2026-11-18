@@ -1,0 +1,2025 @@
+{
+ "generated_at": "2026-11-18T05:18:12.970506+00:00",
+ "dataset": "GLBX.MDP3",
+ "window_contract": "GBP48_EXECUTION_95_V1",
+ "requests": [
+  {
+   "event_id": "consumerpriceinflationukoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2024-11-13T00:00:00+00:00",
+   "end": "2024-11-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2024-11-20T06:30:00+00:00",
+   "end": "2024-11-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2024-11-20T06:30:00+00:00",
+   "end": "2024-11-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2024-11-15T00:00:00+00:00",
+   "end": "2024-11-22T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2024-11-22T06:30:00+00:00",
+   "end": "2024-11-22T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2024-11-22T06:30:00+00:00",
+   "end": "2024-11-22T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2024-12-11T00:00:00+00:00",
+   "end": "2024-12-18T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2024-12-18T06:30:00+00:00",
+   "end": "2024-12-18T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2024-12-18T06:30:00+00:00",
+   "end": "2024-12-18T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2024-12-13T00:00:00+00:00",
+   "end": "2024-12-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2024-12-20T06:30:00+00:00",
+   "end": "2024-12-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2024-12-20T06:30:00+00:00",
+   "end": "2024-12-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-01-08T00:00:00+00:00",
+   "end": "2025-01-15T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-01-15T06:30:00+00:00",
+   "end": "2025-01-15T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-01-15T06:30:00+00:00",
+   "end": "2025-01-15T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-01-10T00:00:00+00:00",
+   "end": "2025-01-17T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-01-17T06:30:00+00:00",
+   "end": "2025-01-17T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2024",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-01-17T06:30:00+00:00",
+   "end": "2025-01-17T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-02-12T00:00:00+00:00",
+   "end": "2025-02-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-02-19T06:30:00+00:00",
+   "end": "2025-02-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-02-19T06:30:00+00:00",
+   "end": "2025-02-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-02-14T00:00:00+00:00",
+   "end": "2025-02-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-02-21T06:30:00+00:00",
+   "end": "2025-02-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-02-21T06:30:00+00:00",
+   "end": "2025-02-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-03-19T00:00:00+00:00",
+   "end": "2025-03-26T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-03-26T06:30:00+00:00",
+   "end": "2025-03-26T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-03-26T06:30:00+00:00",
+   "end": "2025-03-26T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-03-21T00:00:00+00:00",
+   "end": "2025-03-28T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-03-28T06:30:00+00:00",
+   "end": "2025-03-28T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-03-28T06:30:00+00:00",
+   "end": "2025-03-28T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-04-09T00:00:00+00:00",
+   "end": "2025-04-16T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-04-16T05:30:00+00:00",
+   "end": "2025-04-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-04-16T05:30:00+00:00",
+   "end": "2025-04-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-04-18T00:00:00+00:00",
+   "end": "2025-04-25T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-04-25T05:30:00+00:00",
+   "end": "2025-04-25T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-04-25T05:30:00+00:00",
+   "end": "2025-04-25T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-05-14T00:00:00+00:00",
+   "end": "2025-05-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-05-21T05:30:00+00:00",
+   "end": "2025-05-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-05-21T05:30:00+00:00",
+   "end": "2025-05-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-05-16T00:00:00+00:00",
+   "end": "2025-05-23T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-05-23T05:30:00+00:00",
+   "end": "2025-05-23T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-05-23T05:30:00+00:00",
+   "end": "2025-05-23T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-06-11T00:00:00+00:00",
+   "end": "2025-06-18T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-06-18T05:30:00+00:00",
+   "end": "2025-06-18T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-06-18T05:30:00+00:00",
+   "end": "2025-06-18T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-06-13T00:00:00+00:00",
+   "end": "2025-06-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-06-20T05:30:00+00:00",
+   "end": "2025-06-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-06-20T05:30:00+00:00",
+   "end": "2025-06-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-07-09T00:00:00+00:00",
+   "end": "2025-07-16T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-07-16T05:30:00+00:00",
+   "end": "2025-07-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-07-16T05:30:00+00:00",
+   "end": "2025-07-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-07-18T00:00:00+00:00",
+   "end": "2025-07-25T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-07-25T05:30:00+00:00",
+   "end": "2025-07-25T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-07-25T05:30:00+00:00",
+   "end": "2025-07-25T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-08-13T00:00:00+00:00",
+   "end": "2025-08-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-08-20T05:30:00+00:00",
+   "end": "2025-08-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-08-20T05:30:00+00:00",
+   "end": "2025-08-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-08-29T00:00:00+00:00",
+   "end": "2025-09-05T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-09-05T05:30:00+00:00",
+   "end": "2025-09-05T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-09-05T05:30:00+00:00",
+   "end": "2025-09-05T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-09-10T00:00:00+00:00",
+   "end": "2025-09-17T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-09-17T05:30:00+00:00",
+   "end": "2025-09-17T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-09-17T05:30:00+00:00",
+   "end": "2025-09-17T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-09-12T00:00:00+00:00",
+   "end": "2025-09-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-09-19T05:30:00+00:00",
+   "end": "2025-09-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-09-19T05:30:00+00:00",
+   "end": "2025-09-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-10-15T00:00:00+00:00",
+   "end": "2025-10-22T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-10-22T05:30:00+00:00",
+   "end": "2025-10-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-10-22T05:30:00+00:00",
+   "end": "2025-10-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-10-17T00:00:00+00:00",
+   "end": "2025-10-24T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-10-24T05:30:00+00:00",
+   "end": "2025-10-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-10-24T05:30:00+00:00",
+   "end": "2025-10-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-11-12T00:00:00+00:00",
+   "end": "2025-11-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-11-19T06:30:00+00:00",
+   "end": "2025-11-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-11-19T06:30:00+00:00",
+   "end": "2025-11-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-11-14T00:00:00+00:00",
+   "end": "2025-11-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-11-21T06:30:00+00:00",
+   "end": "2025-11-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainoctober2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-11-21T06:30:00+00:00",
+   "end": "2025-11-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-12-10T00:00:00+00:00",
+   "end": "2025-12-17T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-12-17T06:30:00+00:00",
+   "end": "2025-12-17T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationuknovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-12-17T06:30:00+00:00",
+   "end": "2025-12-17T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2025-12-12T00:00:00+00:00",
+   "end": "2025-12-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2025-12-19T06:30:00+00:00",
+   "end": "2025-12-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainnovember2025",
+   "partition": "train",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2025-12-19T06:30:00+00:00",
+   "end": "2025-12-19T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-01-14T00:00:00+00:00",
+   "end": "2026-01-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-01-21T06:30:00+00:00",
+   "end": "2026-01-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukdecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-01-21T06:30:00+00:00",
+   "end": "2026-01-21T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-01-16T00:00:00+00:00",
+   "end": "2026-01-23T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-01-23T06:30:00+00:00",
+   "end": "2026-01-23T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritaindecember2025",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-01-23T06:30:00+00:00",
+   "end": "2026-01-23T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-02-11T00:00:00+00:00",
+   "end": "2026-02-18T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-02-18T06:30:00+00:00",
+   "end": "2026-02-18T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-02-18T06:30:00+00:00",
+   "end": "2026-02-18T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-02-13T00:00:00+00:00",
+   "end": "2026-02-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-02-20T06:30:00+00:00",
+   "end": "2026-02-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjanuary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-02-20T06:30:00+00:00",
+   "end": "2026-02-20T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-03-18T00:00:00+00:00",
+   "end": "2026-03-25T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-03-25T06:30:00+00:00",
+   "end": "2026-03-25T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-03-25T06:30:00+00:00",
+   "end": "2026-03-25T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-03-20T00:00:00+00:00",
+   "end": "2026-03-27T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-03-27T06:30:00+00:00",
+   "end": "2026-03-27T08:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainfebruary2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-03-27T06:30:00+00:00",
+   "end": "2026-03-27T08:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-04-15T00:00:00+00:00",
+   "end": "2026-04-22T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-04-22T05:30:00+00:00",
+   "end": "2026-04-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-04-22T05:30:00+00:00",
+   "end": "2026-04-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-04-17T00:00:00+00:00",
+   "end": "2026-04-24T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-04-24T05:30:00+00:00",
+   "end": "2026-04-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmarch2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-04-24T05:30:00+00:00",
+   "end": "2026-04-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-05-13T00:00:00+00:00",
+   "end": "2026-05-20T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-05-20T05:30:00+00:00",
+   "end": "2026-05-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-05-20T05:30:00+00:00",
+   "end": "2026-05-20T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-05-15T00:00:00+00:00",
+   "end": "2026-05-22T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-05-22T05:30:00+00:00",
+   "end": "2026-05-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainapril2026",
+   "partition": "validation",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-05-22T05:30:00+00:00",
+   "end": "2026-05-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-06-10T00:00:00+00:00",
+   "end": "2026-06-17T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-06-17T05:30:00+00:00",
+   "end": "2026-06-17T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-06-17T05:30:00+00:00",
+   "end": "2026-06-17T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-06-12T00:00:00+00:00",
+   "end": "2026-06-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-06-19T05:30:00+00:00",
+   "end": "2026-06-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainmay2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-06-19T05:30:00+00:00",
+   "end": "2026-06-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-07-15T00:00:00+00:00",
+   "end": "2026-07-22T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-07-22T05:30:00+00:00",
+   "end": "2026-07-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-07-22T05:30:00+00:00",
+   "end": "2026-07-22T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-07-17T00:00:00+00:00",
+   "end": "2026-07-24T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-07-24T05:30:00+00:00",
+   "end": "2026-07-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjune2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-07-24T05:30:00+00:00",
+   "end": "2026-07-24T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-08-12T00:00:00+00:00",
+   "end": "2026-08-19T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-08-19T05:30:00+00:00",
+   "end": "2026-08-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-08-19T05:30:00+00:00",
+   "end": "2026-08-19T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-08-14T00:00:00+00:00",
+   "end": "2026-08-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-08-21T05:30:00+00:00",
+   "end": "2026-08-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainjuly2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-08-21T05:30:00+00:00",
+   "end": "2026-08-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-09-09T00:00:00+00:00",
+   "end": "2026-09-16T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-09-16T05:30:00+00:00",
+   "end": "2026-09-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-09-16T05:30:00+00:00",
+   "end": "2026-09-16T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-09-11T00:00:00+00:00",
+   "end": "2026-09-18T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-09-18T05:30:00+00:00",
+   "end": "2026-09-18T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainaugust2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-09-18T05:30:00+00:00",
+   "end": "2026-09-18T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-10-14T00:00:00+00:00",
+   "end": "2026-10-21T00:00:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-10-21T05:30:00+00:00",
+   "end": "2026-10-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "consumerpriceinflationukseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-10-21T05:30:00+00:00",
+   "end": "2026-10-21T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "contract_selection_prior_sessions",
+   "schema": "ohlcv-1d",
+   "start": "2026-10-16T00:00:00+00:00",
+   "end": "2026-10-23T00:00:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "ohlcv-1m",
+   "start": "2026-10-23T05:30:00+00:00",
+   "end": "2026-10-23T07:05:00+00:00"
+  },
+  {
+   "event_id": "retailsalesgreatbritainseptember2026",
+   "partition": "sealed_test",
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "6B.FUT",
+    "M6B.FUT"
+   ],
+   "stype_in": "parent",
+   "purpose": "event_window_95",
+   "schema": "tbbo",
+   "start": "2026-10-23T05:30:00+00:00",
+   "end": "2026-10-23T07:05:00+00:00"
+  }
+ ],
+ "request_count": 144,
+ "selection_rule": "highest-volume outright on last full session before event date"
+}
