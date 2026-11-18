@@ -1,0 +1,447 @@
+{
+ "checked_at": "2026-11-18T23:34:11.936815+09:00",
+ "orders_sent": 0,
+ "token_source": "issued",
+ "candidates": {
+  "mini_kospi200": {
+   "symbol": "A056C000",
+   "name": "미니코스피200 F 202612",
+   "multiplier": 50000.0,
+   "tick_size": 0.02,
+   "fee_rate": 1.45e-05,
+   "price": {
+    "sym_exch": "A056C000",
+    "sym_nm": "미니코스피 F 202612",
+    "last_pric": "786.46",
+    "ask_pric": "786.50",
+    "bid_pric": "786.40",
+    "trd_qty": "163605",
+    "pd_trd_qty": "183115",
+    "opint": "59181",
+    "up": "828.56",
+    "lo": "705.84",
+    "lst_trd_dt": "20261210",
+    "rem_dy": "23",
+    "mltplr": "50000",
+    "pd_sett_pric": "767.20",
+    "open_pric": "793.50"
+   },
+   "notional_per_contract_krw": 39323000.0,
+   "notional_ok_1e8": true,
+   "orderable_qty": {
+    "BUY": 12,
+    "SELL": 12
+   },
+   "tick_value_krw": 1000.0
+  },
+  "kosdaq150": {
+   "symbol": "A066C000",
+   "name": "코스닥150 F 202612",
+   "multiplier": 10000.0,
+   "tick_size": 0.1,
+   "fee_rate": 1.45e-05,
+   "price": {
+    "sym_exch": "A066C000",
+    "sym_nm": "코스닥150 F 202612",
+    "last_pric": "1092.00",
+    "ask_pric": "1092.00",
+    "bid_pric": "1091.50",
+    "trd_qty": "244216",
+    "pd_trd_qty": "225755",
+    "opint": "475874",
+    "up": "1148.40",
+    "lo": "978.40",
+    "lst_trd_dt": "20261210",
+    "rem_dy": "23",
+    "mltplr": "10000",
+    "pd_sett_pric": "1063.40",
+    "open_pric": "1089.00"
+   },
+   "notional_per_contract_krw": 10920000.0,
+   "notional_ok_1e8": true,
+   "orderable_qty": {
+    "BUY": 43,
+    "SELL": 43
+   },
+   "tick_value_krw": 1000.0
+  },
+  "samsung": {
+   "symbol": "A116C000",
+   "name": "삼성전자 주식선물 202612",
+   "multiplier": 10.0,
+   "tick_size": 100.0,
+   "fee_rate": 8.5e-05,
+   "price": {
+    "sym_exch": "A116C000",
+    "sym_nm": "삼성전자   F 202612 (  10)",
+    "last_pric": "194900",
+    "ask_pric": "194900",
+    "bid_pric": "194800",
+    "trd_qty": "1899833",
+    "pd_trd_qty": "1894448",
+    "opint": "4093249",
+    "up": "209500",
+    "lo": "171500",
+    "lst_trd_dt": "20261210",
+    "rem_dy": "23",
+    "mltplr": "10",
+    "pd_sett_pric": "190500",
+    "open_pric": "198100"
+   },
+   "notional_per_contract_krw": 1949000.0,
+   "notional_ok_1e8": true,
+   "orderable_qty": {
+    "BUY": 135,
+    "SELL": 135
+   },
+   "tick_value_krw": 1000.0
+  }
+ },
+ "errors": [],
+ "product_detail": [
+  {
+   "name": "미니 코스피200선물",
+   "tick": "0.02",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000050000.0000000000",
+   "hours": "08:45~15:45",
+   "init_margin_rate": "21.00%",
+   "maint_margin_rate": "14.00%",
+   "init_margin_per_contract": "8270955",
+   "expiry": "20261210"
+  },
+  {
+   "name": "미니 코스피200옵션",
+   "tick": "0.01",
+   "tick_value": "0000000000500.00000000",
+   "multiplier": "00000050000.0000000000",
+   "hours": "08:45~15:45",
+   "init_margin_rate": "",
+   "maint_margin_rate": "",
+   "init_margin_per_contract": "",
+   "expiry": "20261210"
+  },
+  {
+   "name": "코스닥150선물",
+   "tick": "0.1",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000010000.0000000000",
+   "hours": "08:45~15:45",
+   "init_margin_rate": "21.00%",
+   "maint_margin_rate": "14.00%",
+   "init_margin_per_contract": "2283351",
+   "expiry": ""
+  },
+  {
+   "name": "코스닥150옵션",
+   "tick": "0.1",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000010000.0000000000",
+   "hours": "08:45~15:45",
+   "init_margin_rate": "",
+   "maint_margin_rate": "",
+   "init_margin_per_contract": "",
+   "expiry": ""
+  },
+  {
+   "name": "코스피200변동성지수선물(VKOSPI)",
+   "tick": "0.05",
+   "tick_value": "0000000012500.00000000",
+   "multiplier": "00000250000.0000000000",
+   "hours": "09:00~15:45",
+   "init_margin_rate": "54.45%",
+   "maint_margin_rate": "36.30%",
+   "init_margin_per_contract": "7526351.25",
+   "expiry": ""
+  },
+  {
+   "name": "코스닥 글로벌 지수",
+   "tick": "0.1",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000010000.0000000000",
+   "hours": "08:45~15:45",
+   "init_margin_rate": "24.00%",
+   "maint_margin_rate": "16.00%",
+   "init_margin_per_contract": "3552264",
+   "expiry": "20261210"
+  },
+  {
+   "name": "(야간)미니 코스피200선물",
+   "tick": "0.02",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000050000.0000000000",
+   "hours": "18:00~익일05:00",
+   "init_margin_rate": "21.00%",
+   "maint_margin_rate": "14.00%",
+   "init_margin_per_contract": "8270955",
+   "expiry": ""
+  },
+  {
+   "name": "(야간)미니 코스피200옵션",
+   "tick": "0.01",
+   "tick_value": "0000000000500.00000000",
+   "multiplier": "00000050000.0000000000",
+   "hours": "18:00~익일06:00",
+   "init_margin_rate": "",
+   "maint_margin_rate": "",
+   "init_margin_per_contract": "",
+   "expiry": ""
+  },
+  {
+   "name": "(야간)코스닥150선물",
+   "tick": "0.1",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000010000.0000000000",
+   "hours": "18:00~익일06:00",
+   "init_margin_rate": "21.00%",
+   "maint_margin_rate": "14.00%",
+   "init_margin_per_contract": "2283351",
+   "expiry": ""
+  },
+  {
+   "name": "(야간)코스닥150옵션",
+   "tick": "0.1",
+   "tick_value": "0000000001000.00000000",
+   "multiplier": "00000010000.0000000000",
+   "hours": "18:00~익일06:00",
+   "init_margin_rate": "",
+   "maint_margin_rate": "",
+   "init_margin_per_contract": "",
+   "expiry": ""
+  }
+ ],
+ "boards": {
+  "05": [
+   {
+    "sym": "A056C000",
+    "name": "미니코스피 F 202612",
+    "exp_mon": "26/12",
+    "last": "786.46",
+    "bid": "786.40",
+    "ask": "786.50",
+    "bid_qty": "1",
+    "ask_qty": "2",
+    "volume": "163605",
+    "prev_volume": "183115",
+    "open_interest": "59181"
+   },
+   {
+    "sym": "A0571000",
+    "name": "미니코스피 F 202701",
+    "exp_mon": "27/01",
+    "last": "778.70",
+    "bid": "777.00",
+    "ask": "780.96",
+    "bid_qty": "2",
+    "ask_qty": "2",
+    "volume": "473",
+    "prev_volume": "517",
+    "open_interest": "4905"
+   },
+   {
+    "sym": "A0572000",
+    "name": "미니코스피 F 202702",
+    "exp_mon": "27/02",
+    "last": "780.00",
+    "bid": "769.74",
+    "ask": "831.74",
+    "bid_qty": "4",
+    "ask_qty": "4",
+    "volume": "9",
+    "prev_volume": "11",
+    "open_interest": "44"
+   },
+   {
+    "sym": "A0573000",
+    "name": "미니코스피 F 202703",
+    "exp_mon": "27/03",
+    "last": "778.00",
+    "bid": "772.42",
+    "ask": "784.20",
+    "bid_qty": "4",
+    "ask_qty": "4",
+    "volume": "5",
+    "prev_volume": "13",
+    "open_interest": "57"
+   },
+   {
+    "sym": "A0574000",
+    "name": "미니코스피 F 202704",
+    "exp_mon": "27/04",
+    "last": "774.30",
+    "bid": "765.26",
+    "ask": "778.50",
+    "bid_qty": "4",
+    "ask_qty": "1",
+    "volume": "0",
+    "prev_volume": "1",
+    "open_interest": "27"
+   },
+   {
+    "sym": "A0575000",
+    "name": "미니코스피 F 202705",
+    "exp_mon": "27/05",
+    "last": "768.24",
+    "bid": "764.12",
+    "ask": "790.88",
+    "bid_qty": "4",
+    "ask_qty": "4",
+    "volume": "1",
+    "prev_volume": "1",
+    "open_interest": "2"
+   }
+  ],
+  "06": [
+   {
+    "sym": "A066C000",
+    "name": "코스닥150 F 202612",
+    "exp_mon": "26/12",
+    "last": "1092.00",
+    "bid": "1091.50",
+    "ask": "1092.00",
+    "bid_qty": "2",
+    "ask_qty": "304",
+    "volume": "244216",
+    "prev_volume": "225755",
+    "open_interest": "475874"
+   },
+   {
+    "sym": "A0673000",
+    "name": "코스닥150 F 202703",
+    "exp_mon": "27/03",
+    "last": "1096.70",
+    "bid": "1086.00",
+    "ask": "1118.80",
+    "bid_qty": "1",
+    "ask_qty": "3",
+    "volume": "92",
+    "prev_volume": "38",
+    "open_interest": "131"
+   },
+   {
+    "sym": "A0676000",
+    "name": "코스닥150 F 202706",
+    "exp_mon": "27/06",
+    "last": "1079.40",
+    "bid": "0.00",
+    "ask": "0.00",
+    "bid_qty": "0",
+    "ask_qty": "0",
+    "volume": "0",
+    "prev_volume": "0",
+    "open_interest": "0"
+   },
+   {
+    "sym": "A0679000",
+    "name": "코스닥150 F 202709",
+    "exp_mon": "27/09",
+    "last": "1088.90",
+    "bid": "0.00",
+    "ask": "0.00",
+    "bid_qty": "0",
+    "ask_qty": "0",
+    "volume": "0",
+    "prev_volume": "0",
+    "open_interest": "0"
+   },
+   {
+    "sym": "A067C000",
+    "name": "코스닥150 F 202712",
+    "exp_mon": "27/12",
+    "last": "1098.60",
+    "bid": "0.00",
+    "ask": "0.00",
+    "bid_qty": "0",
+    "ask_qty": "0",
+    "volume": "0",
+    "prev_volume": "0",
+    "open_interest": "0"
+   },
+   {
+    "sym": "A0686000",
+    "name": "코스닥150 F 202806",
+    "exp_mon": "28/06",
+    "last": "1113.10",
+    "bid": "0.00",
+    "ask": "0.00",
+    "bid_qty": "0",
+    "ask_qty": "0",
+    "volume": "0",
+    "prev_volume": "0",
+    "open_interest": "0"
+   },
+   {
+    "sym": "A068C000",
+    "name": "코스닥150 F 202812",
+    "exp_mon": "28/12",
+    "last": "1133.30",
+    "bid": "0.00",
+    "ask": "0.00",
+    "bid_qty": "0",
+    "ask_qty": "0",
+    "volume": "0",
+    "prev_volume": "0",
+    "open_interest": "0"
+   }
+  ]
+ },
+ "account": {
+  "positions": [],
+  "pending_orders": 0,
+  "orders_today": 0,
+  "deposit": {
+   "business_date": "20261118",
+   "ord_psb_tot_amt": "100000000.000",
+   "ord_psb_csh_amt": "100000000.000",
+   "fee": "0.000",
+   "nght_fee": "0.000",
+   "dps_tot_amt": null,
+   "dps_csh_amt": "100000000.000"
+  }
+ },
+ "websocket": [
+  {
+   "symbol": "A056C000",
+   "seconds": 15.0,
+   "counts": {
+    "KA": 0,
+    "KB": 0
+   },
+   "sample": {},
+   "disconnects": [],
+   "error": null,
+   "disconnect_details": {
+    "reason": "stream_stopped"
+   }
+  },
+  {
+   "symbol": "A066C000",
+   "seconds": 15.0,
+   "counts": {
+    "KA": 0,
+    "KB": 0
+   },
+   "sample": {},
+   "disconnects": [],
+   "error": null,
+   "disconnect_details": {
+    "reason": "stream_stopped"
+   }
+  },
+  {
+   "symbol": "A116C000",
+   "seconds": 15.0,
+   "counts": {
+    "KA": 0,
+    "KB": 0
+   },
+   "sample": {},
+   "disconnects": [],
+   "error": null,
+   "disconnect_details": {
+    "reason": "stream_stopped"
+   }
+  }
+ ],
+ "requests_attempted": 15
+}
