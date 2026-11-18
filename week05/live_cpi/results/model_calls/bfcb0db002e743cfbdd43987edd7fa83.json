@@ -1,0 +1,110 @@
+{
+  "analysis": {
+    "action": "WAIT",
+    "confidence": 1.0,
+    "counterevidence": [
+      "ACTUAL_NOT_AVAILABLE",
+      "PRICE_RESPONSE_UNCONFIRMED",
+      "NO_VALIDATED_OOS_EDGE"
+    ],
+    "economic_channel": "INSUFFICIENT_RELEASE_INFORMATION",
+    "evidence_refs": [
+      "consensus",
+      "market",
+      "policy"
+    ],
+    "reason_code": "INSUFFICIENT_EDGE",
+    "strategy_type": "none"
+  },
+  "call_id": "bfcb0db002e743cfbdd43987edd7fa83",
+  "input": {
+    "allowed_reasons": [
+      "INSUFFICIENT_EDGE",
+      "UNCERTAIN"
+    ],
+    "as_of": "2026-11-18T01:37:55.938879+00:00",
+    "candidates": [],
+    "event": {
+      "actual": null,
+      "actual_available_at": null,
+      "consensus": 3.7,
+      "core_actual": null,
+      "core_consensus": 2.8,
+      "core_previous": 2.8,
+      "core_surprise_pp": null,
+      "current_BoE_rate_or_market_curve": null,
+      "previous": 3.5,
+      "reference_month": "2026-10",
+      "release_time": "2026-11-18T07:00:00+00:00",
+      "simultaneous": [
+        "core CPI",
+        "CPIH",
+        "services CPI",
+        "PPI"
+      ],
+      "surprise_pp": null
+    },
+    "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+    "evidence": {
+      "consensus": {
+        "available_at": "2026-11-18T01:31:41.532512+00:00",
+        "core": 2.8,
+        "headline": 3.7,
+        "source_hashes": [
+          "a1f81e78c676a31adfd269184f0e8183e1107ea6e1452737ac83ca9d9141e2d2",
+          "8b1d1286f2a5543a9036a3fa351d4955e6c7f8b0921348d56882845721780be0",
+          "d4113276ff0f1526e2c3780dded93e5afac731b02a64c9a7341deef35b611e77"
+        ]
+      },
+      "market": {
+        "available_at": "2026-11-18T01:37:55.938879+00:00",
+        "limitations": {},
+        "source": "NH_DEMO_READ_ONLY"
+      },
+      "policy": {
+        "actual_fees_verified": false,
+        "available_at": "2026-11-18T01:31:41.532512+00:00",
+        "validated_oos_edge": false
+      }
+    },
+    "execution_scope": "FAKE_BROKER_ONLY",
+    "market": {
+      "6BZ26": {
+        "features": null,
+        "quote": null,
+        "quote_fresh": false,
+        "spread_ticks": null
+      },
+      "M6BZ26": {
+        "features": null,
+        "quote": null,
+        "quote_fresh": false,
+        "spread_ticks": null
+      }
+    },
+    "portfolio": {
+      "entries_today": 0,
+      "entry_cutoff": "17:30 KST",
+      "order_status": "NONE",
+      "position": 0,
+      "remaining_risk_usd": 75.0
+    },
+    "validated_edge": false
+  },
+  "input_sha256": "c44861f0830a1fe61a4c60cd81b335ca0b8b0ca62e733204d71054bfdca416fe",
+  "model_identity_basis": "CLI_request_not_server_snapshot",
+  "model_requested": "gpt-6-astra",
+  "provider": "codex_cli",
+  "real_model_call": true,
+  "received_at": "2026-11-18T01:38:06.089675+00:00",
+  "started_at": "2026-11-18T01:37:55.941954+00:00",
+  "status": "VALID",
+  "transport_status": "completed",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 0,
+    "input_tokens": 10244,
+    "output_tokens": 258,
+    "reasoning_output_tokens": 175
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "DATA_GO": "PARTIAL_PRE_RELEASE",
+  "ORDER_GO": "NO_GO_NH_ORDERS_DISABLED",
+  "STRATEGY_EVIDENCE": "INSUFFICIENT",
+  "TECH_GO": "GO",
+  "at": "2026-11-18T01:57:51.750614+00:00",
+  "blockers": [
+    "NO_VALIDATED_OUT_OF_SAMPLE_EDGE",
+    "ACTUAL_ACCOUNT_FEES_NOT_VERIFIED",
+    "OFFICIAL_ACTUAL_PENDING"
+  ],
+  "commission_per_side_usd_assumed": 1.0,
+  "complete_observed_bars": 0,
+  "descriptive_quote_reactions": {
+    "baseline": {
+      "6BZ26": {
+        "ask": 1.3206,
+        "bid": 1.3205,
+        "observed_at": "2026-11-18 01:57:51+00:00",
+        "received_at": "2026-11-18 01:57:51.480570+00:00",
+        "symbol": "6BZ26"
+      },
+      "M6BZ26": {
+        "ask": 1.3206,
+        "bid": 1.3205,
+        "observed_at": "2026-11-18 01:57:50+00:00",
+        "received_at": "2026-11-18 01:57:50.283068+00:00",
+        "symbol": "M6BZ26"
+      }
+    },
+    "horizons": {}
+  },
+  "event_minute_quality": {
+    "6BZ26": {},
+    "M6BZ26": {}
+  },
+  "fake_order_count": 0,
+  "fake_position": 0,
+  "fees_verified": false,
+  "mode": "RUNNING",
+  "nh_demo_orders": 0,
+  "nh_live_orders": 0,
+  "official_actual": null,
+  "ons_status": "WAITING_FOR_OFFICIAL_RELEASE",
+  "parameters_sha256": "fd7bb66626a055560b3e9cbc45dfa9f33e110f76fe3454dc136d15bde86afec3",
+  "performance": {
+    "event_captured": false,
+    "fake_entries": 0,
+    "fake_realized_pnl_assumed_fees": 0.0,
+    "historical_oos_eligible_events": 0,
+    "nh_realized_pnl": null,
+    "oos_return": null,
+    "status": "INSUFFICIENT_STRATEGY_EVIDENCE",
+    "win_rate": null
+  },
+  "pid": 7560,
+  "quotes": {
+    "6BZ26": {
+      "fresh": true,
+      "present": true
+    },
+    "M6BZ26": {
+      "fresh": true,
+      "present": true
+    }
+  },
+  "real_model_calls_valid": 1,
+  "stream_connected": true,
+  "stream_counts": {
+    "6BZ26_FA": 8,
+    "6BZ26_FB": 115,
+    "M6BZ26_FB": 11,
+    "stale_or_future": 49,
+    "volume_or_late_gap": 1
+  },
+  "stream_healthy": true
+}

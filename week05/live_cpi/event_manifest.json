@@ -1,0 +1,35 @@
+{
+  "actual_location": "event_capture.jsonl / results/first_actual.json",
+  "actual_value": null,
+  "allow_nh_demo_orders": false,
+  "allow_nh_live_orders": false,
+  "capture_target_start": "2026-11-18T15:00:00+09:00",
+  "code_freeze_at": "2026-11-18T15:30:00+09:00",
+  "core_actual_value": null,
+  "event_id": "UK_CPI_OCT_2026_RELEASE_2026_11_18",
+  "event_name": "Consumer price inflation, UK: October 2026",
+  "liquidity_reference": "6BZ26",
+  "order_mode": "READ_ONLY_AND_FAKE_BROKER_ONLY",
+  "parameters": {
+    "breakout_ticks": 1,
+    "holding_minutes": 15,
+    "reversal_fraction": 0.5,
+    "reward_risk": 2,
+    "stop_vol_multiplier": 1.5,
+    "z_threshold": 1.5
+  },
+  "primary_contract": "M6BZ26",
+  "primary_metric": "CPI_YOY_PERCENT",
+  "reference_month": "2026-10",
+  "release_time_kst": "2026-11-18T16:00:00+09:00",
+  "release_time_utc": "2026-11-18T07:00:00+00:00",
+  "secondary_metric": "CORE_CPI_YOY_PERCENT",
+  "simultaneous_information": [
+    "core CPI",
+    "CPIH",
+    "services inflation",
+    "producer price inflation"
+  ],
+  "source_release_url": "https://www.ons.gov.uk/releases/consumerpriceinflationukoctober2026",
+  "strategy_evidence": "INSUFFICIENT"
+}

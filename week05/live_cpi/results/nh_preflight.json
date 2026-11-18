@@ -1,0 +1,80 @@
+{
+  "at": "2026-11-18T01:56:41.410718+00:00",
+  "orders_enabled": false,
+  "symbols": {
+    "6BZ26": {
+      "bid-price": {
+        "api_error": false,
+        "ask": "1.3207",
+        "bid": "1.3205",
+        "http_status": 200,
+        "rows": 0
+      },
+      "expiry": "20261214",
+      "price": {
+        "api_error": false,
+        "http_status": 200,
+        "rows": 1
+      },
+      "product-detail": {
+        "api_error": false,
+        "contract_spec": {
+          "occurs1_ctr_unt": "00000000000062500.00000000",
+          "occurs1_prd_cd": "6B",
+          "occurs1_tick_unt": "00000000000000000000.000100000",
+          "occurs1_tick_val": "00000000000000006.25000000"
+        },
+        "http_status": 200,
+        "rows": 1
+      },
+      "product-expiry": {
+        "api_error": false,
+        "http_status": 200,
+        "rows": 1
+      },
+      "rest_bar_reference": {
+        "label_verified": false,
+        "received_at": "2026-11-18T01:56:51.328+00:00",
+        "rows": 495,
+        "used_by_strategy": false
+      }
+    },
+    "M6BZ26": {
+      "bid-price": {
+        "api_error": false,
+        "ask": "1.3206",
+        "bid": "1.3205",
+        "http_status": 200,
+        "rows": 0
+      },
+      "expiry": "20261214",
+      "price": {
+        "api_error": false,
+        "http_status": 200,
+        "rows": 1
+      },
+      "product-detail": {
+        "api_error": false,
+        "contract_spec": {
+          "occurs1_ctr_unt": "00000000000006250.00000000",
+          "occurs1_prd_cd": "M6B",
+          "occurs1_tick_unt": "00000000000000000000.000100000",
+          "occurs1_tick_val": "00000000000000000.62500000"
+        },
+        "http_status": 200,
+        "rows": 1
+      },
+      "product-expiry": {
+        "api_error": false,
+        "http_status": 200,
+        "rows": 1
+      },
+      "rest_bar_reference": {
+        "label_verified": false,
+        "received_at": "2026-11-18T01:56:46.209+00:00",
+        "rows": 149,
+        "used_by_strategy": false
+      }
+    }
+  }
+}
