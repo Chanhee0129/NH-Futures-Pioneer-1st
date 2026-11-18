@@ -1,0 +1,64 @@
+{
+  "registered_at": "2026-11-18",
+  "status_vocabulary": ["REJECTED", "RESEARCH_CANDIDATE_NOT_TESTED", "BLOCKED_DATA"],
+  "rules": [
+    "Registered BEFORE any test on purchased or forward data; parameters below are frozen per hypothesis.",
+    "Evaluation only on new Train/Validation (purchased history + already-viewed 2026-08..10 sessions).",
+    "Test = the 16 sealed sessions (2026-10-27..11-17) + forward sessions from 2026-11-19; opened once, via the shared registry.",
+    "None of these is connected to orders. No SHADOW mode."
+  ],
+  "rejected": [
+    {
+      "id": "H1_opening_breakout_continuation_0800",
+      "status": "REJECTED",
+      "evidence": "Train+Validation, frozen arms: B1 gross +$0.37/trade (95% CI -9.0..+10.0, n=41), hit rate 39%, stop-out 56%, median MFE = median MAE = 31 ticks. Validation net is negative even at zero cost (-$92.5). 08:00 gross is below the 07:00 placebo (+$6.77/trade). Filtered B2 gross -$5.67/trade, stop-out 73%.",
+      "interpretation": "After the 08:05-08:30 breakout the next 15 minutes look like a random walk; there is no gross edge for costs to erode."
+    },
+    {
+      "id": "H2_failed_breakout_fade_0800",
+      "status": "REJECTED",
+      "evidence": "R1 gross +$0.22/trade at 08:00 (CI -7.9..+8.4, n=27), stop-out 63%; 09:00 placebo is better (+$4.81/trade). LLM-proposed fade variants were vetoed in validation.",
+      "interpretation": "Re-entry into the opening range does not predict reversal at 08:00 more than at other clocks."
+    }
+  ],
+  "confirmed_fact_not_a_strategy": {
+    "id": "F1_volatility_expansion_0800",
+    "evidence": "Post/pre 1-minute range ratio 08:00 minus 07:00 = +0.22 (CI 0.15..0.28); minus 09:00 = +0.07 (CI 0.004..0.14). Volume ratio and directional moves not different from placebo clocks.",
+    "mechanism_hypothesis": "European cash-equity, FX and bullion desks become active at 08:00 London, raising quote updating and realised range without a persistent directional order imbalance.",
+    "why_strategies_failed": "Stops sized from the quieter pre-open ATR (median 28 ticks for B1) sit inside the post-open noise band (median MAE 31 ticks), so noise stops trades out before any drift."
+  },
+  "candidates": [
+    {
+      "id": "H3_vol_regime_risk_filter",
+      "status": "RESEARCH_CANDIDATE_NOT_TESTED",
+      "mechanism": "F1 is a volatility regime, not a direction. Use it to size or suppress other intraday MGC strategies, not as an entry signal.",
+      "frozen_test": "On new Train: compare stop-out rates of B1 with stops = 1.0x opening-5-minute range vs 1.5x pre-open ATR; no other parameters.",
+      "falsifier": "Stop-out rate and gross per trade unchanged, or gross per trade < $6 after the stop change.",
+      "data": "1-minute MGC front month, purchased history"
+    },
+    {
+      "id": "H4_asia_drift_reversal_at_london_open",
+      "status": "RESEARCH_CANDIDATE_NOT_TESTED",
+      "mechanism": "Thin Asia-session liquidity lets gold drift on small flows; when London bullion market makers and European desks arrive, inventory is re-priced and part of the overnight drift reverts (liquidity-provision premium).",
+      "frozen_test": "Signal = sign of MGC change 00:00->07:30 London; trade opposite at first executable minute after 08:00, exit 09:00; 1 contract; base costs. Correlation check is descriptive only.",
+      "falsifier": "corr(overnight drift, 08:00->09:00 return) >= 0, or net <= 0 after $6 cost on new Train and Validation.",
+      "data": "1-minute bars 00:00-10:00 London (current verified CSV only holds 06:30-10:00, so this was NOT computed)"
+    },
+    {
+      "id": "H5_fx_led_gold_repricing",
+      "status": "RESEARCH_CANDIDATE_NOT_TESTED",
+      "mechanism": "Gold is USD-priced; at the European open EUR/GBP vs USD reprice first in deeper FX futures, and MGC may adjust with a lag of one or more minutes.",
+      "frozen_test": "Signal = 6E (or 6B) 08:00->08:03 return sign; trade MGC in the implied USD-weakness direction at the next executable minute; exit 08:30.",
+      "falsifier": "No lead-lag (MGC 08:03->08:30 return uncorrelated with the 6E signal) or net <= 0 after cost.",
+      "data": "Synchronous 1-minute 6E/6B and MGC with verified timestamps (6BZ26 exists only for the NH capture period)"
+    },
+    {
+      "id": "H6_macro_surprise_conditional",
+      "status": "BLOCKED_DATA",
+      "mechanism": "On ONS 07:00 and flash-PMI days the European open aggregates new information; a surprise vs consensus could set the direction.",
+      "frozen_test": "Sign of standardized surprise -> MGC direction 08:05->08:30 on macro days only.",
+      "falsifier": "Hit rate <= 50% or net <= 0 after cost.",
+      "data": "Point-in-time consensus values (not available; consensus_status CONSENSUS_NOT_AVAILABLE in the ONS export)"
+    }
+  ]
+}
