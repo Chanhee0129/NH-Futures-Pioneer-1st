@@ -1,0 +1,46 @@
+{"time_utc": "2026-11-18T18:40:36.160799+00:00", "elapsed_seconds": 0, "stage": 1, "stage_title": "원자료·환경 확인", "message": "원자료·환경 확인"}
+{"time_utc": "2026-11-18T18:40:36.160799+00:00", "elapsed_seconds": 0, "stage": 1, "stage_title": "원자료·환경 확인", "message": "실행 구분: mgc_240d_train230_test10_ff7fc465a455; CPU 작업 수: 4"}
+{"time_utc": "2026-11-18T18:40:36.160799+00:00", "elapsed_seconds": 0, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "입력·30분 정답 구성"}
+{"time_utc": "2026-11-18T18:40:36.165043+00:00", "elapsed_seconds": 0, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "중첩 원자료·품질 기록과 SHA-256 확인"}
+{"time_utc": "2026-11-18T18:40:37.912393+00:00", "elapsed_seconds": 1, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "토요일 새벽을 포함한 원본 분봉 병합·검사 완료"}
+{"time_utc": "2026-11-18T18:40:37.920015+00:00", "elapsed_seconds": 1, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "과거 이력 65,130봉의 공통 입력 12개 계산"}
+{"time_utc": "2026-11-18T18:40:39.051586+00:00", "elapsed_seconds": 2, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "유효 시점과 30분 정답 확인: 대상 61,681행 → 38,251행"}
+{"time_utc": "2026-11-18T18:40:39.721802+00:00", "elapsed_seconds": 3, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "학습·평가 자료 구성 완료: train 36,531행, test 1,720행"}
+{"time_utc": "2026-11-18T18:40:40.515733+00:00", "elapsed_seconds": 4, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "유효 행 수: train=36,531, test=1,720"}
+{"time_utc": "2026-11-18T18:40:40.523065+00:00", "elapsed_seconds": 4, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "입력·정답 검사와 캐시 저장을 완료했습니다. 모델 학습은 실행하지 않았습니다."}
+{"time_utc": "2026-11-18T18:42:37.736122+00:00", "elapsed_seconds": 0, "stage": 1, "stage_title": "원자료·환경 확인", "message": "원자료·환경 확인"}
+{"time_utc": "2026-11-18T18:42:37.736122+00:00", "elapsed_seconds": 0, "stage": 1, "stage_title": "원자료·환경 확인", "message": "실행 구분: mgc_240d_train230_test10_ff7fc465a455; CPU 작업 수: 4"}
+{"time_utc": "2026-11-18T18:42:37.736122+00:00", "elapsed_seconds": 0, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "입력·30분 정답 구성"}
+{"time_utc": "2026-11-18T18:42:38.233655+00:00", "elapsed_seconds": 0, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "입력·정답 캐시의 해시를 확인하여 재사용합니다."}
+{"time_utc": "2026-11-18T18:42:38.243139+00:00", "elapsed_seconds": 0, "stage": 2, "stage_title": "입력·30분 정답 구성", "message": "유효 행 수: train=36,531, test=1,720"}
+{"time_utc": "2026-11-18T18:42:38.245902+00:00", "elapsed_seconds": 0, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트 학습·저장"}
+{"time_utc": "2026-11-18T18:42:39.100065+00:00", "elapsed_seconds": 1, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 학습 시작 (0/300개 나무)"}
+{"time_utc": "2026-11-18T18:42:39.454336+00:00", "elapsed_seconds": 1, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 50/300개 나무 학습·저장 완료 (17%)"}
+{"time_utc": "2026-11-18T18:42:39.796244+00:00", "elapsed_seconds": 2, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 100/300개 나무 학습·저장 완료 (33%)"}
+{"time_utc": "2026-11-18T18:42:40.127429+00:00", "elapsed_seconds": 2, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 150/300개 나무 학습·저장 완료 (50%)"}
+{"time_utc": "2026-11-18T18:42:40.489976+00:00", "elapsed_seconds": 2, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 200/300개 나무 학습·저장 완료 (67%)"}
+{"time_utc": "2026-11-18T18:42:40.851719+00:00", "elapsed_seconds": 3, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 250/300개 나무 학습·저장 완료 (83%)"}
+{"time_utc": "2026-11-18T18:42:41.224605+00:00", "elapsed_seconds": 3, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 300/300개 나무 학습·저장 완료 (100%)"}
+{"time_utc": "2026-11-18T18:42:41.296565+00:00", "elapsed_seconds": 3, "stage": 3, "stage_title": "랜덤포레스트 학습·저장", "message": "랜덤포레스트: 최종 모델 저장 완료 — random_forest.joblib"}
+{"time_utc": "2026-11-18T18:42:41.297564+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost 학습·저장"}
+{"time_utc": "2026-11-18T18:42:41.319902+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 학습 시작 (0/300회)"}
+{"time_utc": "2026-11-18T18:42:41.419886+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 50/300회 학습·저장 완료 (17%)"}
+{"time_utc": "2026-11-18T18:42:41.440395+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 100/300회 학습·저장 완료 (33%)"}
+{"time_utc": "2026-11-18T18:42:41.468254+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 150/300회 학습·저장 완료 (50%)"}
+{"time_utc": "2026-11-18T18:42:41.496251+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 200/300회 학습·저장 완료 (67%)"}
+{"time_utc": "2026-11-18T18:42:41.510295+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 250/300회 학습·저장 완료 (83%)"}
+{"time_utc": "2026-11-18T18:42:41.534392+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 300/300회 학습·저장 완료 (100%)"}
+{"time_utc": "2026-11-18T18:42:41.570327+00:00", "elapsed_seconds": 3, "stage": 4, "stage_title": "XGBoost 학습·저장", "message": "XGBoost: 최종 모델 저장 완료 — xgboost.json"}
+{"time_utc": "2026-11-18T18:42:41.571326+00:00", "elapsed_seconds": 3, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "학습·평가 구간 예측"}
+{"time_utc": "2026-11-18T18:42:41.572326+00:00", "elapsed_seconds": 3, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "random_forest: 학습·평가 구간 예측값 계산"}
+{"time_utc": "2026-11-18T18:42:41.629403+00:00", "elapsed_seconds": 3, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "xgboost: 학습·평가 구간 예측값 계산"}
+{"time_utc": "2026-11-18T18:42:41.844058+00:00", "elapsed_seconds": 4, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "같은 학습·평가 구간에서 두 모델의 분류 지표를 계산합니다."}
+{"time_utc": "2026-11-18T18:42:42.063813+00:00", "elapsed_seconds": 4, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "구간·날짜별 지표 계산 완료: random_forest"}
+{"time_utc": "2026-11-18T18:42:42.273391+00:00", "elapsed_seconds": 4, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "구간·날짜별 지표 계산 완료: xgboost"}
+{"time_utc": "2026-11-18T18:42:42.482606+00:00", "elapsed_seconds": 4, "stage": 5, "stage_title": "학습·평가 구간 예측", "message": "구간·날짜별 지표 계산 완료: majority_baseline"}
+{"time_utc": "2026-11-18T18:42:42.490929+00:00", "elapsed_seconds": 4, "stage": 6, "stage_title": "평가·비교 결과 저장", "message": "평가·비교 결과 저장"}
+{"time_utc": "2026-11-18T18:42:42.842068+00:00", "elapsed_seconds": 5, "stage": 6, "stage_title": "평가·비교 결과 저장", "message": "비교표·날짜별 지표·예측·요약 저장 완료"}
+{"time_utc": "2026-11-18T18:42:42.842068+00:00", "elapsed_seconds": 5, "stage": 7, "stage_title": "저장 모델·재현 정보 정리", "message": "저장 모델·재현 정보 정리"}
+{"time_utc": "2026-11-18T18:42:42.842068+00:00", "elapsed_seconds": 5, "stage": 7, "stage_title": "저장 모델·재현 정보 정리", "message": "완료: 랜덤포레스트·XGBoost의 10일 평가 결과 비교·저장"}
+{"time_utc": "2026-11-18T18:42:42.842068+00:00", "elapsed_seconds": 5, "stage": 7, "stage_title": "저장 모델·재현 정보 정리", "message": "비교 결과: D:\\Projects\\NH-Futures-Pioneer-1st\\week05new\\results\\models\\mgc_240d_train230_test10_ff7fc465a455\\summary.md"}
+{"time_utc": "2026-11-18T18:42:42.842068+00:00", "elapsed_seconds": 5, "stage": 7, "stage_title": "저장 모델·재현 정보 정리", "message": "저장 모델: D:\\Projects\\NH-Futures-Pioneer-1st\\week05new\\models\\artifacts\\mgc_240d_train230_test10_ff7fc465a455"}

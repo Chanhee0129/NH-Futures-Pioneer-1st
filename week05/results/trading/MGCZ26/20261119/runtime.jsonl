@@ -1,0 +1,771 @@
+{"time_kst": "2026-11-19T04:09:07+09:00", "status": "STARTUP_FAILED", "detail": "NH 통신 결과를 확인할 수 없습니다."}
+{"time_kst": "2026-11-19T08:42:11+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:12+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:13+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:13+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:13+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1484, "latest_bar_start": "2026-11-18 23:35:00+00:00"}
+{"time_kst": "2026-11-19T08:42:13+09:00", "status": "DATA_NOT_READY", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다."}
+{"time_kst": "2026-11-19T08:42:14+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:15+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:15+09:00", "status": "ACCOUNT_READ_ONLY", "position": 0, "pending_orders": 0}
+{"time_kst": "2026-11-19T08:42:16+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:42:16+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T08:42:17+09:00", "status": "MARKET_STREAM_READY", "quote": {"symbol": "MGCZ26", "last": 3743.9, "bid": 3743.8, "ask": 3744.1, "observed_at": "2026-11-18T23:42:17+00:00", "received_at": "2026-11-18T23:42:17.095524+00:00", "connected": true}}
+{"time_kst": "2026-11-19T08:42:17+09:00", "status": "PROBE_COMPLETE", "orders_enabled": false, "model_ready": false, "stream_ready": true}
+{"time_kst": "2026-11-19T08:42:17+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
+{"time_kst": "2026-11-19T08:43:06+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:07+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:07+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:08+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:08+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1484, "latest_bar_start": "2026-11-18 23:35:00+00:00"}
+{"time_kst": "2026-11-19T08:43:08+09:00", "status": "DATA_NOT_READY", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다."}
+{"time_kst": "2026-11-19T08:43:09+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:10+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:10+09:00", "status": "ACCOUNT_READ_ONLY", "position": 0, "pending_orders": 0}
+{"time_kst": "2026-11-19T08:43:11+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:43:11+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T08:43:12+09:00", "status": "MARKET_STREAM_READY", "quote": {"symbol": "MGCZ26", "last": 3744.1, "bid": 3744.1, "ask": 3744.4, "observed_at": "2026-11-18T23:43:12+00:00", "received_at": "2026-11-18T23:43:12.749507+00:00", "connected": true}}
+{"time_kst": "2026-11-19T08:43:12+09:00", "status": "PROBE_COMPLETE", "orders_enabled": false, "model_ready": false, "stream_ready": true}
+{"time_kst": "2026-11-19T08:43:12+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
+{"time_kst": "2026-11-19T08:47:56+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:47:56+09:00", "status": "SCHEDULED", "mode": "NH_DEMO", "symbol": "MGCZ26", "model_run": "mgc_240d_train230_test10_train24h_cd35483a5aa3", "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "start_kst": "2026-11-19T09:00:00+09:00", "first_decision_kst": "2026-11-19T09:00:00+09:00", "last_entry_kst": "2026-11-19T11:30:00+09:00", "end_kst": "2026-11-19T12:00:00+09:00", "quantity": 1, "threshold": 0.5, "holding_minutes": 30, "bar_timestamp_assumption": "START_OF_MINUTE"}
+{"time_kst": "2026-11-19T08:47:57+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:47:57+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:47:56+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:47:58+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:47:59+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:47:59+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T08:48:00+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:48:01+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:48:01+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1485, "latest_bar_start": "2026-11-18 23:40:00+00:00"}
+{"time_kst": "2026-11-19T08:48:31+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:48:31+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:48:31+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:48:31+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:49:02+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:49:02+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:49:01+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:49:02+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:49:32+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:49:33+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:49:32+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:49:33+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:50:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:50:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:50:03+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:50:04+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:50:34+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:50:35+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:50:34+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:50:35+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:51:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:51:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:51:05+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:51:06+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:51:36+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:51:37+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:51:36+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:51:37+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:52:07+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:52:08+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:52:07+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:52:08+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:52:38+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:52:39+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:52:38+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:52:39+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:53:09+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:53:10+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:53:09+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:53:10+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:53:40+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:53:40+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:53:40+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:53:40+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:54:10+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:54:11+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:54:10+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:54:11+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:54:41+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:54:42+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:54:41+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:54:42+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:55:12+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:55:13+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:55:12+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:55:13+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:55:43+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:55:44+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:55:43+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:55:44+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:56:14+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:56:15+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:56:14+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:56:15+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:56:45+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:56:46+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:56:45+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:56:46+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:57:16+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:57:17+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:57:16+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:57:17+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:57:47+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:57:48+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:57:47+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:57:48+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:58:18+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:58:19+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:58:18+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:58:19+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:58:49+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:58:49+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:58:49+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:58:49+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:59:20+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:59:20+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:59:19+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:59:20+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T08:59:50+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:59:51+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T08:59:50+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T08:59:51+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:00:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:00:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:02+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:04+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:04+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:06+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:06+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:09+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:09+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:11+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:11+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:13+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:13+09:00", "status": "SIGNAL_DATA_WAIT", "detail": "연속 봉 또는 지표 준비가 부족해 12개 입력값이 완성되지 않았습니다.", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:15+09:00", "status": "SIGNAL_EXPIRED", "decision_at": "2026-11-19T00:00:00+00:00"}
+{"time_kst": "2026-11-19T09:00:21+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:22+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:21+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:00:22+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:00:52+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:53+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:00:52+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:00:53+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:01:23+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:01:24+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:01:23+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:01:24+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:01:54+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:01:55+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:01:54+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:01:55+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:02:25+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:02:26+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:02:25+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:02:26+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:02:56+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:02:57+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:02:56+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:02:57+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:03:27+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:03:28+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:03:27+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:03:28+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:03:58+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:03:58+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:03:58+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:03:58+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:04:29+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:04:29+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:04:28+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:04:29+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:04:59+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:00+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:04:59+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:05:00+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:05:00+00:00", "position": 0, "phase": "FLAT_READY"}
+{"time_kst": "2026-11-19T09:05:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:02+09:00", "status": "SIGNAL", "decision_id": "e0591f37d411b6752af8a1eab5011ec68ad11e05db7677e977bbed035884d6d6", "bar_start": "2026-11-19T00:00:00+00:00", "decision_at": "2026-11-19T00:05:00+00:00", "generated_at": "2026-11-19T00:05:02.335136+00:00", "side": "LONG", "probability_up": 0.5175207853317261, "reference_price": 3739.7, "features": {"return_5m": -0.00042775030728419637, "return_15m": -0.0009087507975583702, "return_30m": -0.0008018817921397977, "ema_gap": 0.000963988264348546, "ema20_distance": 0.0005811314576773101, "ema20_slope_15m": 0.0003039524753804806, "volatility_60m": 0.0005938057284507279, "range_ratio": 0.0013904858678503139, "body_ratio": -0.3076923076923884, "relative_volume": 1.0599668524935963, "time_sin": 0.6915130557822694, "time_cos": -0.7223639620597555}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1489, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:05:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T09:05:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "662"}
+{"time_kst": "2026-11-19T09:05:07+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:08+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:07+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3739.8}
+{"time_kst": "2026-11-19T09:05:07+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T09:05:11+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:05:14+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:15+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:21+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:22+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:28+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:29+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:31+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:05:35+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:35+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:42+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:42+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:41+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:05:48+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:49+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:55+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:05:56+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:01+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:06:02+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:09+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:10+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:13+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:06:16+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:17+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:23+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:24+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:30+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:31+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:31+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:06:37+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:37+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:43+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:44+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:43+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:06:50+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:51+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:57+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:06:58+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:01+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:07:04+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:05+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:11+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:12+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:15+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:07:18+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:19+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:25+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:26+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:31+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:07:32+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:32+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:39+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:39+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:45+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:46+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:45+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:07:52+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:53+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:07:59+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:00+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:01+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:08:06+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:07+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:13+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:14+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:17+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:08:20+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:21+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:27+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:28+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:32+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:08:34+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:34+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:41+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:41+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:47+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:48+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:47+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:08:54+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:08:55+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:01+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:02+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:02+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:09:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:15+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:16+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:19+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:09:22+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:23+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:29+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:29+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:32+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:10:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:09:36+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:36+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:42+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:43+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:49+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:50+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:49+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:09:56+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:09:57+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:02+09:00", "status": "SIGNAL", "decision_id": "690c8e9fa459c3a578a0f0490035d010935c20b3bac5acc26bf03b91fb209e20", "bar_start": "2026-11-19T00:05:00+00:00", "decision_at": "2026-11-19T00:10:00+00:00", "generated_at": "2026-11-19T00:10:02.548320+00:00", "side": "LONG", "probability_up": 0.501949667930603, "reference_price": 3739.2, "features": {"return_5m": -0.00013370950293354047, "return_15m": -0.0006149157358197567, "return_30m": -0.0010424603004919025, "ema_gap": 0.0007492901885298888, "ema20_distance": 0.0004048725591066021, "ema20_slope_15m": 0.0002164599808900961, "volatility_60m": 0.0005153690325251586, "range_ratio": 0.001096491228070151, "body_ratio": -0.12195121951219783, "relative_volume": 0.8063241106719368, "time_sin": 0.6755902076156604, "time_cos": -0.737277336810124}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1490, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:10:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:02+09:00", "status": "SIGNAL_SKIPPED_BUSY"}
+{"time_kst": "2026-11-19T09:10:04+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:10:09+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:10+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:16+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:16+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:23+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:23+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:22+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:10:29+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:30+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:34+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:10:36+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:37+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:43+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:44+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:50+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:51+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:54+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:10:57+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:10:58+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:04+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:05+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:05+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:11:11+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:11+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:18+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:18+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:24+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:25+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:24+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:11:31+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:32+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:35+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:11:38+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:39+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:45+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:46+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:52+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:53+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:11:56+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:11:59+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:00+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:05+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:12:06+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:07+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:13+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:13+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:20+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:20+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:26+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:27+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:26+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:12:33+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:34+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:35+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:12:40+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:41+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:47+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:48+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:54+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:55+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:12:58+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:13:01+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:02+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:05+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:13:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:08+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:15+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:15+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:21+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:22+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:28+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:29+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:28+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:13:35+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:36+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:36+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:13:42+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:43+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:49+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:50+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:56+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:13:57+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:00+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:14:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:06+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:14:10+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:10+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:16+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:17+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:23+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:24+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:30+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:31+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:30+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:14:36+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:15:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:14:37+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:38+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:44+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:45+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:51+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:52+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:58+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:14:59+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:02+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:15:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:02+09:00", "status": "SIGNAL", "decision_id": "4514bf0402c87b850be6e9dc8de15a3b852a9a5d67df6d9f109b76a4e86d4eba", "bar_start": "2026-11-19T00:10:00+00:00", "decision_at": "2026-11-19T00:15:00+00:00", "generated_at": "2026-11-19T00:15:02.168777+00:00", "side": "SHORT", "probability_up": 0.4819087088108063, "reference_price": 3739.3, "features": {"return_5m": 2.6743330883477672e-05, "return_15m": -0.0005347164793342298, "return_30m": -0.0013362554770407471, "ema_gap": 0.0006022764584965148, "ema20_distance": 0.0003904994949045026, "ema20_slope_15m": 0.00014490051041307438, "volatility_60m": 0.0005093854388830084, "range_ratio": 0.0012569197443371267, "body_ratio": 0.0425531914894214, "relative_volume": 0.9763928234183191, "time_sin": 0.6593458151000686, "time_cos": -0.7518398074789776}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1491, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:15:02+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:02+09:00", "status": "SIGNAL_SKIPPED_BUSY"}
+{"time_kst": "2026-11-19T09:15:06+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:20:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:15:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:15+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:16+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:22+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:23+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:29+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:30+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:33+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:15:36+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:37+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:37+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:20:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:15:43+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:44+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:50+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:50+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:57+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:15:57+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:03+09:00", "status": "HOLDING"}
+{"time_kst": "2026-11-19T09:16:07+09:00", "status": "HEARTBEAT", "mode": "NH_DEMO", "next_decision": "2026-11-19T00:20:00+00:00", "position": 1, "phase": "HOLDING"}
+{"time_kst": "2026-11-19T09:16:10+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:11+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:17+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:18+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:24+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:25+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:31+09:00", "status": "SHUTDOWN_RECONCILING"}
+{"time_kst": "2026-11-19T09:16:31+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:31+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:31+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T09:16:32+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:32+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "663"}
+{"time_kst": "2026-11-19T09:16:34+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:35+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:16:34+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3738.5}
+{"time_kst": "2026-11-19T09:16:34+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T09:16:35+09:00", "status": "SHUTDOWN_FLAT_CONFIRMED"}
+{"time_kst": "2026-11-19T09:16:35+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
+{"time_kst": "2026-11-19T09:22:21+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:21+09:00", "status": "SCHEDULED", "mode": "NH_DEMO", "symbol": "MGCZ26", "model_run": "mgc_240d_train230_test10_train24h_cd35483a5aa3", "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "start_kst": "2026-11-19T09:00:00+09:00", "first_decision_kst": "2026-11-19T09:25:00+09:00", "last_entry_kst": "2026-11-19T11:30:00+09:00", "end_kst": "2026-11-19T12:00:00+09:00", "quantity": 1, "threshold": 0.5, "holding_minutes": 30, "bar_timestamp_assumption": "START_OF_MINUTE"}
+{"time_kst": "2026-11-19T09:22:22+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:22+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:21+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:22:23+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:24+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:24+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T09:22:25+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:26+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:22:26+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1492, "latest_bar_start": "2026-11-19 00:15:00+00:00"}
+{"time_kst": "2026-11-19T09:25:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:25:02+09:00", "status": "SIGNAL", "decision_id": "36d09c124aff7e5a5f3cc841fec22a5c6f012543925cb0a6964f5786a59ce6c4", "bar_start": "2026-11-19T00:20:00+00:00", "decision_at": "2026-11-19T00:25:00+00:00", "generated_at": "2026-11-19T00:25:02.548759+00:00", "side": "SHORT", "probability_up": 0.48125699162483215, "reference_price": 3745.3, "features": {"return_5m": 0.0007211635083314297, "return_15m": 0.0016300357674260617, "return_30m": 0.0010151200316063488, "ema_gap": 0.0009144293733529952, "ema20_distance": 0.001692661338161031, "ema20_slope_15m": 0.00034025978244660256, "volatility_60m": 0.0004380834971617343, "range_ratio": 0.0016554081114996976, "body_ratio": 0.5483870967742243, "relative_volume": 1.1135161135161133, "time_sin": 0.6259234721840592, "time_cos": -0.7798844830928817}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1493, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:25:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:25:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:25:02+09:00", "status": "STALE_QUOTE"}
+{"time_kst": "2026-11-19T09:30:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:30:02+09:00", "status": "SIGNAL", "decision_id": "483d23cd159d2f281a1f076c17c36a13b2f3965c2ff0f00ebfa3071583570798", "bar_start": "2026-11-19T00:25:00+00:00", "decision_at": "2026-11-19T00:30:00+00:00", "generated_at": "2026-11-19T00:30:02.456965+00:00", "side": "LONG", "probability_up": 0.5095736980438232, "reference_price": 3745.3, "features": {"return_5m": 0.0, "return_15m": 0.0016032924365426025, "return_30m": 0.0010685759572085023, "ema_gap": 0.0010126341865594893, "ema20_distance": 0.0015314554964314727, "ema20_slope_15m": 0.0004604262650552992, "volatility_60m": 0.00040812480674507493, "range_ratio": 0.0008811043174112038, "body_ratio": 0.09090909090914102, "relative_volume": 0.9326563335114912, "time_sin": 0.6087614290087204, "time_cos": -0.7933533402912353}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1494, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:30:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:30:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:30:02+09:00", "status": "STALE_QUOTE"}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "SHUTDOWN_RECONCILING"}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "SHUTDOWN_FLAT_CONFIRMED"}
+{"time_kst": "2026-11-19T09:33:50+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
+{"time_kst": "2026-11-19T09:34:04+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:04+09:00", "status": "SCHEDULED", "mode": "NH_DEMO", "symbol": "MGCZ26", "model_run": "mgc_240d_train230_test10_train24h_cd35483a5aa3", "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "start_kst": "2026-11-19T09:00:00+09:00", "first_decision_kst": "2026-11-19T09:35:00+09:00", "last_entry_kst": "2026-11-19T11:30:00+09:00", "end_kst": "2026-11-19T12:00:00+09:00", "quantity": 1, "threshold": 0.5, "holding_minutes": 30, "bar_timestamp_assumption": "START_OF_MINUTE"}
+{"time_kst": "2026-11-19T09:34:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:05+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:05+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T09:34:06+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:07+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:07+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T09:34:08+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:09+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:34:09+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1494, "latest_bar_start": "2026-11-19 00:25:00+00:00"}
+{"time_kst": "2026-11-19T09:35:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:02+09:00", "status": "SIGNAL", "decision_id": "ca22f25812ee8b5ba8a6b401e2a7a6d30a7e5d970499fd1a05f9fe0ad10dcba8", "bar_start": "2026-11-19T00:30:00+00:00", "decision_at": "2026-11-19T00:35:00+00:00", "generated_at": "2026-11-19T00:35:02.256964+00:00", "side": "LONG", "probability_up": 0.501656174659729, "reference_price": 3747.6, "features": {"return_5m": 0.0006139145250136155, "return_15m": 0.0013350780333450537, "return_30m": 0.0021102407895061096, "ema_gap": 0.0011852088805892765, "ema20_distance": 0.0019400282230774538, "ema20_slope_15m": 0.0005433859297851947, "volatility_60m": 0.00042195927237033746, "range_ratio": 0.002214750773828511, "body_ratio": 0.277108433734916, "relative_volume": 1.3013212103992045, "time_sin": 0.5913096483635826, "time_cos": -0.8064446042674824}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1495, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:35:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T09:35:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "664"}
+{"time_kst": "2026-11-19T09:35:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:35:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3746.6}
+{"time_kst": "2026-11-19T09:35:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T09:40:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:40:02+09:00", "status": "SIGNAL", "decision_id": "b80ec3428603975cfcb1fa1630f582599a92ac5435421852b55fab0b67c0a0e2", "bar_start": "2026-11-19T00:35:00+00:00", "decision_at": "2026-11-19T00:40:00+00:00", "generated_at": "2026-11-19T00:40:02.326785+00:00", "side": "LONG", "probability_up": 0.5106199979782104, "reference_price": 3749.9, "features": {"return_5m": 0.000613537865194866, "return_15m": 0.0012274523902083194, "return_30m": 0.0028574881576346254, "ema_gap": 0.0013973184307973464, "ema20_distance": 0.0023091224731999743, "ema20_slope_15m": 0.0006081618569993429, "volatility_60m": 0.00044438406376090203, "range_ratio": 0.0013600362676337793, "body_ratio": 0.5294117647059453, "relative_volume": 0.984812529663028, "time_sin": 0.5735764363510464, "time_cos": -0.8191520442889916}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1496, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:40:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T00:40:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T09:45:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:45:02+09:00", "status": "SIGNAL", "decision_id": "09b352a8e37b992a39d3bcbef325db7bf30c5144a88092bb7f645f5cf1559447", "bar_start": "2026-11-19T00:40:00+00:00", "decision_at": "2026-11-19T00:45:00+00:00", "generated_at": "2026-11-19T00:45:02.347844+00:00", "side": "LONG", "probability_up": 0.5044854283332825, "reference_price": 3754.8, "features": {"return_5m": 0.0013058485206087515, "return_15m": 0.0025333009108172797, "return_30m": 0.004136593347359697, "ema_gap": 0.0017901169446895625, "ema20_distance": 0.0032671905533336533, "ema20_slope_15m": 0.0007904850274655352, "volatility_60m": 0.0005472094311682157, "range_ratio": 0.001811015233834074, "body_ratio": 0.6470588235294078, "relative_volume": 1.8386986884687446, "time_sin": 0.5555702330196022, "time_cos": -0.8314696123025453}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1497, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:45:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T00:45:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T09:50:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:50:02+09:00", "status": "SIGNAL", "decision_id": "ff1e92c44b458f0b1a4d75b5bf126b8b9280ff9d28b1cef52d2949d3849bbb02", "bar_start": "2026-11-19T00:45:00+00:00", "decision_at": "2026-11-19T00:50:00+00:00", "generated_at": "2026-11-19T00:50:02.370697+00:00", "side": "SHORT", "probability_up": 0.4356657564640045, "reference_price": 3756.1, "features": {"return_5m": 0.00034616357906002294, "return_15m": 0.002265549964863667, "return_30m": 0.00360062799820879, "ema_gap": 0.0020530371662498647, "ema20_distance": 0.00326814787252079, "ema20_slope_15m": 0.0009304756382497074, "volatility_60m": 0.0005213872578077943, "range_ratio": 0.001091557732754816, "body_ratio": 0.39024390243896756, "relative_volume": 1.449815666293857, "time_sin": 0.5372996083468238, "time_cos": -0.8433914458128857}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1498, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:50:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T00:50:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T09:55:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T09:55:02+09:00", "status": "SIGNAL", "decision_id": "032ba67bfc16b73095fea61197758664cda069dd4c4f251518ab121e1a22f7b7", "bar_start": "2026-11-19T00:50:00+00:00", "decision_at": "2026-11-19T00:55:00+00:00", "generated_at": "2026-11-19T00:55:02.420791+00:00", "side": "SHORT", "probability_up": 0.46335649490356445, "reference_price": 3755.3, "features": {"return_5m": -0.0002130095596092523, "return_15m": 0.0014390025400596107, "return_30m": 0.0026664549302680652, "ema_gap": 0.0020965572685462046, "ema20_distance": 0.0027647821460657254, "ema20_slope_15m": 0.0009789875560227027, "volatility_60m": 0.0004997426374429948, "range_ratio": 0.0007456128671476917, "body_ratio": -0.3214285714284728, "relative_volume": 0.8849478656091259, "time_sin": 0.5187732581605218, "time_cos": -0.8549118706729464}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1499, "volume_history_count": 20}
+{"time_kst": "2026-11-19T09:55:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T00:55:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T10:00:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:00:02+09:00", "status": "SIGNAL", "decision_id": "8be0b7eaa9e301fb99e3108384b8154e0a114da24cdd1023603e92b71b8684dd", "bar_start": "2026-11-19T00:55:00+00:00", "decision_at": "2026-11-19T01:00:00+00:00", "generated_at": "2026-11-19T01:00:02.452467+00:00", "side": "LONG", "probability_up": 0.5093216896057129, "reference_price": 3754.7, "features": {"return_5m": -0.00015978695107242432, "return_15m": -2.6632931621596743e-05, "return_30m": 0.002506667979195673, "ema_gap": 0.0020182673032479114, "ema20_distance": 0.002357288597900563, "ema20_slope_15m": 0.0008833556851731418, "volatility_60m": 0.0005069425395461848, "range_ratio": 0.001384930886622052, "body_ratio": -0.09615384615384952, "relative_volume": 1.459799925898481, "time_sin": 0.49999999999999994, "time_cos": -0.8660254037844387}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1500, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:00:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:00:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T10:05:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T10:05:01+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:01+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "671"}
+{"time_kst": "2026-11-19T10:05:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:02+09:00", "status": "SIGNAL", "decision_id": "8c996b47c0cca50b128cec7201a5400230e3cfe3b123bafc6f6a4897b4e3009c", "bar_start": "2026-11-19T01:00:00+00:00", "decision_at": "2026-11-19T01:05:00+00:00", "generated_at": "2026-11-19T01:05:02.757170+00:00", "side": "SHORT", "probability_up": 0.47309380769729614, "reference_price": 3747.4, "features": {"return_5m": -0.0019461223668030946, "return_15m": -0.0023189188774847594, "return_30m": -5.33689126209957e-05, "ema_gap": 0.0014466715068702561, "ema20_distance": 0.00037444778820888794, "ema20_slope_15m": 0.0005796777985914326, "volatility_60m": 0.0007853315688248067, "range_ratio": 0.0022949244809734506, "body_ratio": -0.7790697674418475, "relative_volume": 0.9063564131668559, "time_sin": 0.48098876891938763, "time_cos": -0.8767267557075077}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1501, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:05:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:05:00+00:00", "position": 1, "phase": "EXIT_PENDING", "exit_due": "2026-11-19T01:05:00+00:00"}
+{"time_kst": "2026-11-19T10:05:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:05:06+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3747.9}
+{"time_kst": "2026-11-19T10:05:06+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T10:10:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:02+09:00", "status": "SIGNAL", "decision_id": "d1cefaaf3b05ffda67b0118ce83dc6f8357f4e015d22cfddbeeb9ef3157e46ab", "bar_start": "2026-11-19T01:05:00+00:00", "decision_at": "2026-11-19T01:10:00+00:00", "generated_at": "2026-11-19T01:10:02.707173+00:00", "side": "SHORT", "probability_up": 0.4796622693538666, "reference_price": 3756.6, "features": {"return_5m": 0.0024520268149074726, "return_15m": 0.00034611749703220967, "return_30m": 0.0017851200370916699, "ema_gap": 0.001634122338024749, "ema20_distance": 0.0025537391611606, "ema20_slope_15m": 0.0005561438162978321, "volatility_60m": 0.0009979944305725742, "range_ratio": 0.003327476973859341, "body_ratio": 0.7359999999999854, "relative_volume": 1.4691997171984401, "time_sin": 0.4617486132350339, "time_cos": -0.8870108331782217}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1502, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:10:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:04+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T10:10:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "672"}
+{"time_kst": "2026-11-19T10:10:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:10:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3755.6}
+{"time_kst": "2026-11-19T10:10:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T10:15:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:15:02+09:00", "status": "SIGNAL", "decision_id": "ee239afc38c4e3ba1798560273842d1cceb8c920d4c948ad6f8a08f561616976", "bar_start": "2026-11-19T01:10:00+00:00", "decision_at": "2026-11-19T01:15:00+00:00", "generated_at": "2026-11-19T01:15:02.587358+00:00", "side": "SHORT", "probability_up": 0.4940211772918701, "reference_price": 3755.4, "features": {"return_5m": -0.00031948882060887386, "return_15m": 0.00018641562749565884, "return_30m": 0.00015978269587402054, "ema_gap": 0.0016219095082688902, "ema20_distance": 0.002022156718116415, "ema20_slope_15m": 0.00052109073848941, "volatility_60m": 0.0010128831023206001, "range_ratio": 0.001251531128508354, "body_ratio": -0.21276595744679616, "relative_volume": 0.781931861681766, "time_sin": 0.4422886902190013, "time_cos": -0.8968727415326883}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1503, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:15:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:15:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:20:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:20:02+09:00", "status": "SIGNAL", "decision_id": "e7a951e468904f6f7e9ee190154e4f741e8f297869ccb105ccc8ed629a4903e4", "bar_start": "2026-11-19T01:15:00+00:00", "decision_at": "2026-11-19T01:20:00+00:00", "generated_at": "2026-11-19T01:20:02.616527+00:00", "side": "LONG", "probability_up": 0.5466038584709167, "reference_price": 3749.9, "features": {"return_5m": -0.001465631216482871, "return_15m": 0.0006669067778157416, "return_30m": -0.0016520120996689478, "ema_gap": 0.0012158153073164339, "ema20_distance": 0.0005052342912646175, "ema20_slope_15m": 0.0005356483033469686, "volatility_60m": 0.0011144102138355022, "range_ratio": 0.0019467185791621595, "body_ratio": -0.6986301369862715, "relative_volume": 0.7854850654159466, "time_sin": 0.4226182617406995, "time_cos": -0.9063077870366499}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1504, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:20:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:20:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:25:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:25:02+09:00", "status": "SIGNAL", "decision_id": "b88db63ac7794c50f79828f539d456b2b986d6a9e26666071cddc5dd97845bd4", "bar_start": "2026-11-19T01:20:00+00:00", "decision_at": "2026-11-19T01:25:00+00:00", "generated_at": "2026-11-19T01:25:02.687789+00:00", "side": "SHORT", "probability_up": 0.478127658367157, "reference_price": 3748.6, "features": {"return_5m": -0.00034673601734342086, "return_15m": -0.002131856054435156, "return_30m": -0.001785738557403049, "ema_gap": 0.0008485897190411962, "ema20_distance": 0.00014350733235583536, "ema20_slope_15m": 0.0002815517651248, "volatility_60m": 0.0011088604300112095, "range_ratio": 0.0014672144267193086, "body_ratio": -0.25454545454547106, "relative_volume": 0.6213778158544575, "time_sin": 0.4027466898587373, "time_cos": -0.9153114791194471}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1505, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:25:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:25:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:30:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:30:02+09:00", "status": "SIGNAL", "decision_id": "64d39909fc14560c4741c3fb125738c8dca0b964af29e11ed8a3d21f6a7dccce", "bar_start": "2026-11-19T01:25:00+00:00", "decision_at": "2026-11-19T01:30:00+00:00", "generated_at": "2026-11-19T01:30:02.709780+00:00", "side": "LONG", "probability_up": 0.5083292722702026, "reference_price": 3744.5, "features": {"return_5m": -0.0010943402354628175, "return_15m": -0.0029067074692889785, "return_30m": -0.002720291841793445, "ema_gap": 0.00033985192023236986, "ema20_distance": -0.000860677181958159, "ema20_slope_15m": -2.221577058175427e-05, "volatility_60m": 0.0011551794054190582, "range_ratio": 0.0017091734543998106, "body_ratio": -0.6093750000000056, "relative_volume": 0.774809462274849, "time_sin": 0.3826834323650899, "time_cos": -0.9238795325112867}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1506, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:30:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:30:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:35:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:35:02+09:00", "status": "SIGNAL", "decision_id": "d99c41d83c464d2e07991593f477c98a2c3c87a27e6e22f4cdbf90683976e96a", "bar_start": "2026-11-19T01:30:00+00:00", "decision_at": "2026-11-19T01:35:00+00:00", "generated_at": "2026-11-19T01:35:02.280703+00:00", "side": "LONG", "probability_up": 0.5036234855651855, "reference_price": 3740.8, "features": {"return_5m": -0.0009886044116724408, "return_15m": -0.002429680664478671, "return_30m": -0.0017627738866628617, "ema_gap": -0.00021383217397936166, "ema20_distance": -0.0016743720269792432, "ema20_slope_15m": -0.00025179936181104757, "volatility_60m": 0.0011669996971274766, "range_ratio": 0.00200491873396065, "body_ratio": -0.4799999999999879, "relative_volume": 0.9863459358209691, "time_sin": 0.36243803828370175, "time_cos": -0.9320078692827984}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1507, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:35:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:35:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:40:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:00+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:00+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T10:40:01+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:01+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "675"}
+{"time_kst": "2026-11-19T10:40:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:02+09:00", "status": "SIGNAL", "decision_id": "4d89f052503a867e256335791314c077ef088527fb24781bf0b54130732baa6a", "bar_start": "2026-11-19T01:35:00+00:00", "decision_at": "2026-11-19T01:40:00+00:00", "generated_at": "2026-11-19T01:40:02.589993+00:00", "side": "SHORT", "probability_up": 0.4801841676235199, "reference_price": 3748.1, "features": {"return_5m": 0.0019495526211128604, "return_15m": -0.0001333920260225245, "return_30m": -0.0022652480804575834, "ema_gap": -7.643367169560408e-05, "ema20_distance": 0.0002502051618285002, "ema20_slope_15m": -0.0002400796085964401, "volatility_60m": 0.0012917249622884128, "range_ratio": 0.0025879779088070804, "body_ratio": 0.7319587628866023, "relative_volume": 1.2371925473174477, "time_sin": 0.3420201433256689, "time_cos": -0.9396926207859083}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1508, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:40:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:40:00+00:00", "position": -1, "phase": "EXIT_PENDING", "exit_due": "2026-11-19T01:40:00+00:00"}
+{"time_kst": "2026-11-19T10:40:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:40:06+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3749.1}
+{"time_kst": "2026-11-19T10:40:06+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T10:45:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:02+09:00", "status": "SIGNAL", "decision_id": "fd817d4674ac58c36c4177c719552f370a8899d047b1cc701a71767affe59ff1", "bar_start": "2026-11-19T01:40:00+00:00", "decision_at": "2026-11-19T01:45:00+00:00", "generated_at": "2026-11-19T01:45:02.544935+00:00", "side": "SHORT", "probability_up": 0.455324649810791, "reference_price": 3754.8, "features": {"return_5m": 0.001785976563974756, "return_15m": 0.0027469247734149818, "return_30m": -0.00015978269587404726, "ema_gap": 0.00043345451418254924, "ema20_distance": 0.0018404136086628128, "ema20_slope_15m": 4.44256083814653e-05, "volatility_60m": 0.0013393506732590787, "range_ratio": 0.002183871311388041, "body_ratio": 0.7926829268292859, "relative_volume": 1.3914703652750091, "time_sin": 0.32143946530316175, "time_cos": -0.9469301294951056}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1509, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:45:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T10:45:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "678"}
+{"time_kst": "2026-11-19T10:45:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:45:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3754.6}
+{"time_kst": "2026-11-19T10:45:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T10:50:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:50:02+09:00", "status": "SIGNAL", "decision_id": "12757ff1b13aa6ef01f677646c14a8f262fc4b57a005e40c1f20787ab4ddf43b", "bar_start": "2026-11-19T01:45:00+00:00", "decision_at": "2026-11-19T01:50:00+00:00", "generated_at": "2026-11-19T01:50:02.434818+00:00", "side": "SHORT", "probability_up": 0.4785503149032593, "reference_price": 3753.9, "features": {"return_5m": -0.00023972192371782297, "return_15m": 0.0034958072613695845, "return_30m": 0.0010661265968909697, "ema_gap": 0.0006702542400598766, "ema20_distance": 0.0014486180764175544, "ema20_slope_15m": 0.000372557000562641, "volatility_60m": 0.0013365177058589648, "range_ratio": 0.0011188364101334127, "body_ratio": -0.1190476190476242, "relative_volume": 0.7170452789367949, "time_sin": 0.30070579950427334, "time_cos": -0.9537169507482268}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1510, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:50:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:50:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T10:55:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T10:55:02+09:00", "status": "SIGNAL", "decision_id": "5e8981595daa38f74bb5219903f6825e6daba1b70263eb31b991f54a10711516", "bar_start": "2026-11-19T01:50:00+00:00", "decision_at": "2026-11-19T01:55:00+00:00", "generated_at": "2026-11-19T01:55:02.471219+00:00", "side": "SHORT", "probability_up": 0.48045435547828674, "reference_price": 3753.2, "features": {"return_5m": -0.00018649012322447342, "return_15m": 0.0013597645170324813, "return_30m": 0.0012263724910098594, "ema_gap": 0.0007474863414328067, "ema20_distance": 0.0011421540037480102, "ema20_slope_15m": 0.00046655162532832764, "volatility_60m": 0.0013362662965219932, "range_ratio": 0.001145689012043105, "body_ratio": -0.2325581395348739, "relative_volume": 0.6225101214574899, "time_sin": 0.2798290140309923, "time_cos": -0.9600498543859286}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1511, "volume_history_count": 20}
+{"time_kst": "2026-11-19T10:55:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T01:55:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T11:00:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:00:02+09:00", "status": "SIGNAL", "decision_id": "54b2a7aa92a202ab9bac3cd0e192467a1bc25d787fb07ad1523ea94733ca9917", "bar_start": "2026-11-19T01:55:00+00:00", "decision_at": "2026-11-19T02:00:00+00:00", "generated_at": "2026-11-19T02:00:02.547777+00:00", "side": "SHORT", "probability_up": 0.4796265661716461, "reference_price": 3755.7, "features": {"return_5m": 0.0006658765178316897, "return_15m": 0.00023966447088953944, "return_30m": 0.00298658924430447, "ema_gap": 0.0009282421810614628, "ema20_distance": 0.0016349487284784497, "ema20_slope_15m": 0.0004446596049365638, "volatility_60m": 0.0013498554158393908, "range_ratio": 0.0015709454961791653, "body_ratio": 0.5254237288135358, "relative_volume": 0.829790851895936, "time_sin": 0.258819045102521, "time_cos": -0.9659258262890682}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1512, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:00:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:00:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T11:05:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:05:02+09:00", "status": "SIGNAL", "decision_id": "09abf6ec77462ff3b3ce7c27d2efbbdd28ecad6fef4b09a91edfb0b7f0763f6e", "bar_start": "2026-11-19T02:00:00+00:00", "decision_at": "2026-11-19T02:05:00+00:00", "generated_at": "2026-11-19T02:05:02.601195+00:00", "side": "SHORT", "probability_up": 0.47236818075180054, "reference_price": 3748.5, "features": {"return_5m": -0.0019189259906094332, "return_15m": -0.0014395395960021522, "return_30m": 0.002056267665367356, "ema_gap": 0.0005527121696871172, "ema20_distance": -0.00025575739055765535, "ema20_slope_15m": 0.00026588608125093714, "volatility_60m": 0.0013465676033268647, "range_ratio": 0.002107509670534905, "body_ratio": -0.8607594936708992, "relative_volume": 1.149890005351091, "time_sin": 0.23768589232617293, "time_cos": -0.9713420698132614}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1513, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:05:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:05:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T11:10:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:10:02+09:00", "status": "SIGNAL", "decision_id": "df8a6d537d50568fb45ab6110ba69f854bd70f1d7fe983bfef5fac96eec744bd", "bar_start": "2026-11-19T02:05:00+00:00", "decision_at": "2026-11-19T02:10:00+00:00", "generated_at": "2026-11-19T02:10:02.657267+00:00", "side": "SHORT", "probability_up": 0.49594151973724365, "reference_price": 3748.0, "features": {"return_5m": -0.0001333955848039726, "return_15m": -0.001386445057581714, "return_30m": -2.668054054927158e-05, "ema_gap": 0.0002758582235668919, "ema20_distance": -0.00035212970716566583, "ema20_slope_15m": 0.00010846172607367367, "volatility_60m": 0.0011304027338311675, "range_ratio": 0.0009071504802561609, "body_ratio": -0.14705882352940783, "relative_volume": 0.6902681992337165, "time_sin": 0.21643961393810318, "time_cos": -0.9762960071199333}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1514, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:10:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:10:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T11:15:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T11:15:02+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:02+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "681"}
+{"time_kst": "2026-11-19T11:15:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:02+09:00", "status": "SIGNAL", "decision_id": "9cb4f11368bcc2ae5939adacf196aab4fcaf2506ad711189572d1a5eb8480c47", "bar_start": "2026-11-19T02:10:00+00:00", "decision_at": "2026-11-19T02:15:00+00:00", "generated_at": "2026-11-19T02:15:02.946652+00:00", "side": "SHORT", "probability_up": 0.47800302505493164, "reference_price": 3752.3, "features": {"return_5m": 0.0011466209274603404, "return_15m": -0.0009057006479531984, "return_30m": -0.0006660361770636963, "ema_gap": 0.00037279893087435793, "ema20_distance": 0.0007185959505892982, "ema20_slope_15m": 1.1723304146964136e-05, "volatility_60m": 0.0011876904712288098, "range_ratio": 0.0018122218372731876, "body_ratio": 0.6323529411764804, "relative_volume": 1.1592746157389957, "time_sin": 0.19509032201612816, "time_cos": -0.9807852804032304}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1515, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:15:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:15:00+00:00", "position": -1, "phase": "EXIT_PENDING", "exit_due": "2026-11-19T02:15:00+00:00"}
+{"time_kst": "2026-11-19T11:15:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:15:06+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3751.8}
+{"time_kst": "2026-11-19T11:15:06+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T11:20:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:02+09:00", "status": "SIGNAL", "decision_id": "617674109ce03d29f440caa41863854353a4192c92cc9577de08bc8a2c16be50", "bar_start": "2026-11-19T02:15:00+00:00", "decision_at": "2026-11-19T02:20:00+00:00", "generated_at": "2026-11-19T02:20:02.346965+00:00", "side": "SHORT", "probability_up": 0.49010947346687317, "reference_price": 3751.7, "features": {"return_5m": -0.0001599147124944499, "return_15m": 0.0008533106301619359, "return_30m": -0.0005862289658402724, "ema_gap": 0.000381616028333314, "ema20_distance": 0.0005055659100892383, "ema20_slope_15m": 9.184151094507876e-05, "volatility_60m": 0.0011121466220582403, "range_ratio": 0.0007729829144121574, "body_ratio": -0.17241379310344288, "relative_volume": 0.7221467709455345, "time_sin": 0.17364817766693028, "time_cos": -0.984807753012208}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1516, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:20:02+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T11:20:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "683"}
+{"time_kst": "2026-11-19T11:20:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:20:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3751.1}
+{"time_kst": "2026-11-19T11:20:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T11:25:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:25:02+09:00", "status": "SIGNAL", "decision_id": "6e09eab64735f9e37a1a8775b74ff442be7a34b96f4a053847f57192a0280fd5", "bar_start": "2026-11-19T02:20:00+00:00", "decision_at": "2026-11-19T02:25:00+00:00", "generated_at": "2026-11-19T02:25:02.714656+00:00", "side": "LONG", "probability_up": 0.505530834197998, "reference_price": 3748.1, "features": {"return_5m": -0.0009600256744166148, "return_15m": 2.668054054938317e-05, "return_30m": -0.0013597645170324603, "ema_gap": 0.0001464561990569597, "ema20_distance": -0.0004111556093467453, "ema20_slope_15m": 8.571548169353256e-05, "volatility_60m": 0.0011424233658685588, "range_ratio": 0.001253968677463321, "body_ratio": -0.8085106382978641, "relative_volume": 0.8481743999046994, "time_sin": 0.15212338618991708, "time_cos": -0.9883615104677607}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1517, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:25:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:25:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:50:00+00:00"}
+{"time_kst": "2026-11-19T11:30:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:30:02+09:00", "status": "SIGNAL", "decision_id": "cd865b8973d43d8342174f95bd5931707d76f556eb6c68a30557612fe097476a", "bar_start": "2026-11-19T02:25:00+00:00", "decision_at": "2026-11-19T02:30:00+00:00", "generated_at": "2026-11-19T02:30:02.303287+00:00", "side": "SHORT", "probability_up": 0.4371884763240814, "reference_price": 3746.5, "features": {"return_5m": -0.00042697409449672365, "return_15m": -0.0015469144814076485, "return_30m": -0.002452615129360878, "ema_gap": -0.00010193904128118337, "ema20_distance": -0.0007585491785788827, "ema20_slope_15m": -6.985397492544365e-05, "volatility_60m": 0.001103933202190111, "range_ratio": 0.0007473642065928685, "body_ratio": -0.7857142857141697, "relative_volume": 0.6017175007403021, "time_sin": 0.13052619222005157, "time_cos": -0.9914448613738104}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1518, "volume_history_count": 20}
+{"time_kst": "2026-11-19T11:30:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T02:30:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T02:50:00+00:00"}
+{"time_kst": "2026-11-19T11:50:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:50:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:50:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T11:50:01+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T11:50:01+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "684"}
+{"time_kst": "2026-11-19T11:50:04+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:50:05+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T11:50:05+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3728.3}
+{"time_kst": "2026-11-19T11:50:05+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T12:00:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T12:00:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T12:00:01+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T12:00:01+09:00", "status": "SESSION_FLAT_CONFIRMED"}
+{"time_kst": "2026-11-19T12:00:01+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
+{"time_kst": "2026-11-19T21:43:08+09:00", "status": "NH_API", "endpoint": "token", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:08+09:00", "status": "SCHEDULED", "mode": "NH_DEMO", "symbol": "MGCZ26", "model_run": "mgc_240d_train230_test10_train24h_cd35483a5aa3", "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "start_kst": "2026-11-19T21:50:00+09:00", "first_decision_kst": "2026-11-19T21:50:00+09:00", "last_entry_kst": "2026-11-19T23:20:00+09:00", "end_kst": "2026-11-19T23:50:00+09:00", "quantity": 1, "threshold": 0.5, "holding_minutes": 30, "bar_timestamp_assumption": "START_OF_MINUTE"}
+{"time_kst": "2026-11-19T21:43:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:09+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T21:43:10+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:11+09:00", "status": "NH_API", "endpoint": "web-socket-key", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:11+09:00", "status": "NH_STREAM", "code": "OK", "api_status": "SUBSCRIBED"}
+{"time_kst": "2026-11-19T21:43:12+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:12+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:43:12+09:00", "status": "FIVE_MINUTE_BARS_READY", "bars": 1640, "latest_bar_start": "2026-11-19 12:35:00+00:00"}
+{"time_kst": "2026-11-19T21:50:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:02+09:00", "status": "SIGNAL", "decision_id": "c850597c2a8b26caa747fa66137e31459ab24aa014d401e1639cff803698f22e", "bar_start": "2026-11-19T12:45:00+00:00", "decision_at": "2026-11-19T12:50:00+00:00", "generated_at": "2026-11-19T12:50:02.520995+00:00", "side": "SHORT", "probability_up": 0.4995898902416229, "reference_price": 3718.5, "features": {"return_5m": 0.0010224399534624845, "return_15m": 0.00013447186196548542, "return_30m": 0.00016136840441655353, "ema_gap": -0.0012809353658004214, "ema20_distance": -0.0009873365480315259, "ema20_slope_15m": -0.0005410870610856458, "volatility_60m": 0.0006859796998990871, "range_ratio": 0.0014253059029177698, "body_ratio": 0.7735849056604001, "relative_volume": 0.6548390681136338, "time_sin": -0.5372996083468242, "time_cos": 0.8433914458128855}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1642, "volume_history_count": 20}
+{"time_kst": "2026-11-19T21:50:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T21:50:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "743"}
+{"time_kst": "2026-11-19T21:50:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:50:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3717.7}
+{"time_kst": "2026-11-19T21:50:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T21:55:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T21:55:02+09:00", "status": "SIGNAL", "decision_id": "25e8fe5deada72c45f886eaae022bb09a7463f07bdaaa43ab160f54293b354d9", "bar_start": "2026-11-19T12:50:00+00:00", "decision_at": "2026-11-19T12:55:00+00:00", "generated_at": "2026-11-19T12:55:02.392472+00:00", "side": "LONG", "probability_up": 0.513906717300415, "reference_price": 3720.0, "features": {"return_5m": 0.00040330712383724736, "return_15m": 0.0011296700951220554, "return_30m": 0.0006453694964236529, "ema_gap": -0.0009925917687848684, "ema20_distance": -0.0005281209437179489, "ema20_slope_15m": -0.0003818306771158957, "volatility_60m": 0.0006968666226002592, "range_ratio": 0.0009677419354838466, "body_ratio": 0.5000000000000632, "relative_volume": 0.772122320430763, "time_sin": -0.5187732581605222, "time_cos": 0.8549118706729462}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1643, "volume_history_count": 20}
+{"time_kst": "2026-11-19T21:55:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T12:55:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:00:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:00:02+09:00", "status": "SIGNAL", "decision_id": "b270eac798ea05885b2ed26f1f2655967fc176a0ebf3197e49c0d19926cc0065", "bar_start": "2026-11-19T12:55:00+00:00", "decision_at": "2026-11-19T13:00:00+00:00", "generated_at": "2026-11-19T13:00:02.429183+00:00", "side": "SHORT", "probability_up": 0.4931524991989136, "reference_price": 3721.2, "features": {"return_5m": 0.0003225286272112579, "return_15m": 0.0017482757045109813, "return_30m": 0.0002418867175671937, "ema_gap": -0.0007104368390056503, "ema20_distance": -0.0001859050626525296, "ema20_slope_15m": -0.0001789974593263235, "volatility_60m": 0.0005864002218162828, "range_ratio": 0.0008868107062238477, "body_ratio": 0.30303030303028633, "relative_volume": 0.815355165813027, "time_sin": -0.5000000000000004, "time_cos": 0.8660254037844384}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1644, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:00:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:00:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:05:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:05:02+09:00", "status": "SIGNAL", "decision_id": "f8af8e6931bda173f09ae667a53d48368bbbca866bba739ed01296b420359788", "bar_start": "2026-11-19T13:00:00+00:00", "decision_at": "2026-11-19T13:05:00+00:00", "generated_at": "2026-11-19T13:05:02.459687+00:00", "side": "SHORT", "probability_up": 0.49713629484176636, "reference_price": 3715.9, "features": {"return_5m": -0.0014252869793926416, "return_15m": -0.0006994512283439206, "return_30m": -0.0005649793663783784, "ema_gap": -0.0008582223304232668, "ema20_distance": -0.001458904507703773, "ema20_slope_15m": -0.000228818777060386, "volatility_60m": 0.0006948679783619524, "range_ratio": 0.002987163271347428, "body_ratio": -0.5045045045045005, "relative_volume": 1.2333262506787543, "time_sin": -0.48098876891938774, "time_cos": 0.8767267557075077}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1645, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:05:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:05:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:10:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:10:02+09:00", "status": "SIGNAL", "decision_id": "056e72ac2df115b802cc04c0f27ac503216822f6b104c11242d655a4312c1ebc", "bar_start": "2026-11-19T13:05:00+00:00", "decision_at": "2026-11-19T13:10:00+00:00", "generated_at": "2026-11-19T13:10:02.515117+00:00", "side": "LONG", "probability_up": 0.5529484748840332, "reference_price": 3722.7, "features": {"return_5m": 0.001828301533672732, "return_15m": 0.0007255431814913743, "return_30m": 0.0018552132766132077, "ema_gap": -0.00048291464474139014, "ema20_distance": 0.00033511619263347123, "ema20_slope_15m": -0.00013757406209137865, "volatility_60m": 0.0008802844688063925, "range_ratio": 0.0022027023396996317, "body_ratio": 0.8170731707317033, "relative_volume": 1.1749089337531642, "time_sin": -0.46174861323503363, "time_cos": 0.8870108331782218}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1646, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:10:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:10:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:15:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:15:02+09:00", "status": "SIGNAL", "decision_id": "1c5bc2a9cf43ff64da8cda410277c0bc105a459c1167836f6641179fd85694d8", "bar_start": "2026-11-19T13:10:00+00:00", "decision_at": "2026-11-19T13:15:00+00:00", "generated_at": "2026-11-19T13:15:02.550103+00:00", "side": "LONG", "probability_up": 0.5001322627067566, "reference_price": 3719.8, "features": {"return_5m": -0.000779308067657042, "return_15m": -0.0003762935133770175, "return_30m": 0.0013719821911338946, "ema_gap": -0.0004279641713982862, "ema20_distance": -0.00040192632020645194, "ema20_slope_15m": -0.00016041303114099398, "volatility_60m": 0.0008494567545539952, "range_ratio": 0.0013172751223184285, "body_ratio": -0.551020408163218, "relative_volume": 0.6192754106871362, "time_sin": -0.4422886902190014, "time_cos": 0.8968727415326883}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1647, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:15:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:15:00+00:00", "position": -1, "phase": "HOLDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:20:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T22:20:02+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:02+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "747"}
+{"time_kst": "2026-11-19T22:20:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:02+09:00", "status": "SIGNAL", "decision_id": "974b53156068677cdc67c1c3542ca055a23817a3db1375b7e319eaedbb6249cb", "bar_start": "2026-11-19T13:15:00+00:00", "decision_at": "2026-11-19T13:20:00+00:00", "generated_at": "2026-11-19T13:20:02.822197+00:00", "side": "LONG", "probability_up": 0.5435903668403625, "reference_price": 3715.3, "features": {"return_5m": -0.0012104747883601582, "return_15m": -0.00016148132234464023, "return_30m": -0.0008609325506885803, "ema_gap": -0.0006698504559172523, "ema20_distance": -0.0014599426694015464, "ema20_slope_15m": -0.0001606918043088831, "volatility_60m": 0.0009161526076679465, "range_ratio": 0.0013457863429601916, "body_ratio": -0.8, "relative_volume": 0.7773781634605867, "time_sin": -0.4226182617407, "time_cos": 0.9063077870366497}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1648, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:20:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:20:00+00:00", "position": -1, "phase": "EXIT_PENDING", "exit_due": "2026-11-19T13:20:00+00:00"}
+{"time_kst": "2026-11-19T22:20:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:20:06+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3715.7}
+{"time_kst": "2026-11-19T22:20:06+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T22:25:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:02+09:00", "status": "SIGNAL", "decision_id": "fd4cb51a6613ea825d4430567b6293f735da3a600995029062a0b496ed7a2795", "bar_start": "2026-11-19T13:20:00+00:00", "decision_at": "2026-11-19T13:25:00+00:00", "generated_at": "2026-11-19T13:25:02.281180+00:00", "side": "LONG", "probability_up": 0.5144149661064148, "reference_price": 3715.8, "features": {"return_5m": 0.000134569579404095, "return_15m": -0.001855213276613264, "return_30m": -0.0011296700951219697, "ema_gap": -0.0007620272835216699, "ema20_distance": -0.0011989775321461788, "ema20_slope_15m": -0.00032221923562469494, "volatility_60m": 0.0009176447012164493, "range_ratio": 0.0013456052532429086, "body_ratio": 0.06000000000003638, "relative_volume": 0.8660237195360355, "time_sin": -0.40274668985873824, "time_cos": 0.9153114791194467}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1649, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:25:02+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:03+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:03+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T22:25:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "748"}
+{"time_kst": "2026-11-19T22:25:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:25:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3715.8}
+{"time_kst": "2026-11-19T22:25:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T22:30:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:30:02+09:00", "status": "SIGNAL", "decision_id": "b4b71a176c9c246a453cf53fd2185f078f641087cd8ace0ca580f90896a7bdc2", "bar_start": "2026-11-19T13:25:00+00:00", "decision_at": "2026-11-19T13:30:00+00:00", "generated_at": "2026-11-19T13:30:02.675343+00:00", "side": "LONG", "probability_up": 0.5028587579727173, "reference_price": 3723.8, "features": {"return_5m": 0.0021506540898816365, "return_15m": 0.0010747488809254033, "return_30m": 0.0006984553675484584, "ema_gap": -0.0002802740837095373, "ema20_distance": 0.0008612802901666358, "ema20_slope_15m": -0.00018860332736088896, "volatility_60m": 0.0010858537607711407, "range_ratio": 0.0026585745743595494, "body_ratio": 0.8080808080808006, "relative_volume": 1.209995892964332, "time_sin": -0.38268343236508956, "time_cos": 0.9238795325112868}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1650, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:30:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:30:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:35:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:35:02+09:00", "status": "SIGNAL", "decision_id": "4b181b4c1e6891cc9dd8cc0eb2ed97b7d9eed49245a894cd0664c155212c7f68", "bar_start": "2026-11-19T13:30:00+00:00", "decision_at": "2026-11-19T13:35:00+00:00", "generated_at": "2026-11-19T13:35:02.731678+00:00", "side": "SHORT", "probability_up": 0.4519715905189514, "reference_price": 3720.9, "features": {"return_5m": -0.0007790777725583709, "return_15m": 0.001506145896727336, "return_30m": 0.0013446645743826246, "ema_gap": -0.000167335439047939, "ema20_distance": 7.470639266648861e-05, "ema20_slope_15m": -2.743960227374936e-05, "volatility_60m": 0.0010953114587588164, "range_ratio": 0.0027412722728371677, "body_ratio": -0.3333333333333482, "relative_volume": 0.6493446874928271, "time_sin": -0.36243803828370186, "time_cos": 0.9320078692827984}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1651, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:35:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:35:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:40:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:40:02+09:00", "status": "SIGNAL", "decision_id": "5b354920b9802fb53dc81eb515fd7b04baeac729c88de31c12b81f0c0adc2a00", "bar_start": "2026-11-19T13:35:00+00:00", "decision_at": "2026-11-19T13:40:00+00:00", "generated_at": "2026-11-19T13:40:02.296045+00:00", "side": "LONG", "probability_up": 0.502782940864563, "reference_price": 3716.0, "features": {"return_5m": -0.0013177535556644592, "return_15m": 5.3822761658737444e-05, "return_30m": -0.0018013905149544527, "ema_gap": -0.0004078510304190837, "ema20_distance": -0.0011253584843792747, "ema20_slope_15m": -1.9733203981584654e-05, "volatility_60m": 0.0011486602096305305, "range_ratio": 0.0017222820236814022, "body_ratio": -0.7968749999999745, "relative_volume": 0.4255930067475953, "time_sin": -0.3420201433256686, "time_cos": 0.9396926207859084}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1652, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:40:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:40:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:45:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:45:02+09:00", "status": "SIGNAL", "decision_id": "797bf3879b16965e21986277c373dd93ecf19ebb889bd7f3346900895ef3776b", "bar_start": "2026-11-19T13:40:00+00:00", "decision_at": "2026-11-19T13:45:00+00:00", "generated_at": "2026-11-19T13:45:02.335779+00:00", "side": "LONG", "probability_up": 0.5089633464813232, "reference_price": 3715.4, "features": {"return_5m": -0.0001614769764252914, "return_15m": -0.002258308304648158, "return_30m": -0.001183559423722738, "ema_gap": -0.0005783803659707363, "ema20_distance": -0.0011644559251597346, "ema20_slope_15m": -0.00023317675381899516, "volatility_60m": 0.0011463252655527203, "range_ratio": 0.0016956451526079902, "body_ratio": -0.14285714285716347, "relative_volume": 0.7007497734201202, "time_sin": -0.32143946530316186, "time_cos": 0.9469301294951056}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1653, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:45:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:45:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:50:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:50:02+09:00", "status": "SIGNAL", "decision_id": "d9d7567747cfa0a7cd105978daa2b5a52ff37fc266fcc162ea199393fb84bd0e", "bar_start": "2026-11-19T13:45:00+00:00", "decision_at": "2026-11-19T13:50:00+00:00", "generated_at": "2026-11-19T13:50:02.384083+00:00", "side": "SHORT", "probability_up": 0.47913727164268494, "reference_price": 3716.7, "features": {"return_5m": 0.0003498338324989454, "return_15m": -0.0011293966995908297, "return_30m": 0.000376749197136564, "ema_gap": -0.0005793272768325799, "ema20_distance": -0.000736725888972656, "ema20_slope_15m": -0.0003185180057531856, "volatility_60m": 0.0011116490038655742, "range_ratio": 0.0012376570613716225, "body_ratio": 0.34782608695650885, "relative_volume": 0.3752232419146641, "time_sin": -0.30070579950427384, "time_cos": 0.9537169507482267}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1654, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:50:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:50:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:55:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T22:55:01+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:01+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "757"}
+{"time_kst": "2026-11-19T22:55:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:02+09:00", "status": "SIGNAL", "decision_id": "a16d958335066b1dd0ffe14c318ebb257ca7c7eb9e1181b0e5db3804cbc9260c", "bar_start": "2026-11-19T13:50:00+00:00", "decision_at": "2026-11-19T13:55:00+00:00", "generated_at": "2026-11-19T13:55:02.700237+00:00", "side": "LONG", "probability_up": 0.5077018737792969, "reference_price": 3713.4, "features": {"return_5m": -0.0008882788164319867, "return_15m": -0.000699921960358231, "return_30m": -0.000646099198699429, "ema_gap": -0.0007737171327389537, "ema20_distance": -0.0014711917600779558, "ema20_slope_15m": -0.000355121626024617, "volatility_60m": 0.0011259181854667186, "range_ratio": 0.001238756934345858, "body_ratio": -0.717391304347781, "relative_volume": 0.3758779978485098, "time_sin": -0.27982901403099325, "time_cos": 0.9600498543859284}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1655, "volume_history_count": 20}
+{"time_kst": "2026-11-19T22:55:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T13:55:00+00:00", "position": 1, "phase": "EXIT_PENDING", "exit_due": "2026-11-19T13:55:00+00:00"}
+{"time_kst": "2026-11-19T22:55:05+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:06+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T22:55:06+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3713.7}
+{"time_kst": "2026-11-19T22:55:06+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T23:00:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:02+09:00", "status": "SIGNAL", "decision_id": "75d98d8c3dba5648fb4c3d0c1943196c86419bb4f24bbcb7535f2ee8b3afc7b5", "bar_start": "2026-11-19T13:55:00+00:00", "decision_at": "2026-11-19T14:00:00+00:00", "generated_at": "2026-11-19T14:00:02.622661+00:00", "side": "LONG", "probability_up": 0.5064402222633362, "reference_price": 3715.5, "features": {"return_5m": 0.000565359624153005, "return_15m": 2.6914640220177742e-05, "return_30m": -0.0022313936644279622, "ema_gap": -0.000731034267250284, "ema20_distance": -0.000818954651435628, "ema20_slope_15m": -0.000318555655209122, "volatility_60m": 0.0011363267811925193, "range_ratio": 0.0012918853451756645, "body_ratio": 0.4583333333332781, "relative_volume": 0.5019807740255423, "time_sin": -0.2588190451025207, "time_cos": 0.9659258262890683}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1656, "volume_history_count": 20}
+{"time_kst": "2026-11-19T23:00:03+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:04+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:04+09:00", "status": "ENTRY_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T23:00:04+09:00", "status": "NH_API", "endpoint": "orderable-quantity", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:05+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:05+09:00", "status": "ENTRY_ACKNOWLEDGED_NOT_FILLED", "order_id": "758"}
+{"time_kst": "2026-11-19T23:00:08+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:09+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:00:09+09:00", "status": "ENTRY_FILL_RECONCILED", "average_price": 3715.1}
+{"time_kst": "2026-11-19T23:00:09+09:00", "status": "ENTRY_FILLED"}
+{"time_kst": "2026-11-19T23:05:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:05:02+09:00", "status": "SIGNAL", "decision_id": "e809e3e3e32a3a15ea43eaf5d0d0685b6bf60bbc9906f065e4d9af314fa44c76", "bar_start": "2026-11-19T14:00:00+00:00", "decision_at": "2026-11-19T14:05:00+00:00", "generated_at": "2026-11-19T14:05:02.555550+00:00", "side": "LONG", "probability_up": 0.507677435874939, "reference_price": 3714.4, "features": {"return_5m": -0.000296100891811981, "return_15m": -0.0006190200840908134, "return_30m": -0.0017484167836815643, "ema_gap": -0.0007530581048351687, "ema20_distance": -0.001009118875070112, "ema20_slope_15m": -0.0003472749197673848, "volatility_60m": 0.0010697871961151792, "range_ratio": 0.0011576566874865878, "body_ratio": -0.1627906976743694, "relative_volume": 0.35992733328287035, "time_sin": -0.2376858923261735, "time_cos": 0.9713420698132613}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1657, "volume_history_count": 20}
+{"time_kst": "2026-11-19T23:05:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T14:05:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T14:30:00+00:00"}
+{"time_kst": "2026-11-19T23:10:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:10:02+09:00", "status": "SIGNAL", "decision_id": "1df755a6be9d59cf4dc69366a2fe04b0a69ec1e769789a3d7601ea62451e91bd", "bar_start": "2026-11-19T14:05:00+00:00", "decision_at": "2026-11-19T14:10:00+00:00", "generated_at": "2026-11-19T14:10:02.619092+00:00", "side": "SHORT", "probability_up": 0.4857596158981323, "reference_price": 3714.7, "features": {"return_5m": 8.076348418062616e-05, "return_15m": 0.00035002221652175757, "return_30m": -0.000349899743836597, "ema_gap": -0.0007230165621551709, "ema20_distance": -0.0008398698073631595, "ema20_slope_15m": -0.00028084612713323424, "volatility_60m": 0.0009140152178296131, "range_ratio": 0.0007268420060840103, "body_ratio": 0.2592592592591657, "relative_volume": 0.39070394072078135, "time_sin": -0.21643961393810288, "time_cos": 0.9762960071199334}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1658, "volume_history_count": 20}
+{"time_kst": "2026-11-19T23:10:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T14:10:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T14:30:00+00:00"}
+{"time_kst": "2026-11-19T23:15:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:15:02+09:00", "status": "SIGNAL", "decision_id": "b65566ad82f40d1ccf8f307e0a5f0f56ebd9d88500a9d126d5593b2a8f789cc3", "bar_start": "2026-11-19T14:10:00+00:00", "decision_at": "2026-11-19T14:15:00+00:00", "generated_at": "2026-11-19T14:15:02.661921+00:00", "side": "LONG", "probability_up": 0.5149600505828857, "reference_price": 3712.1, "features": {"return_5m": -0.0007001669914948876, "return_15m": -0.0009155043991262962, "return_30m": -0.0008885897589062454, "ema_gap": -0.0008492225116470803, "ema20_distance": -0.0013941206824891468, "ema20_slope_15m": -0.00034150767003615347, "volatility_60m": 0.0009099383007759373, "range_ratio": 0.001643274696263546, "body_ratio": -0.42622950819671274, "relative_volume": 1.3552184007343018, "time_sin": -0.19509032201612872, "time_cos": 0.9807852804032303}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1659, "volume_history_count": 20}
+{"time_kst": "2026-11-19T23:15:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T14:15:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T14:30:00+00:00"}
+{"time_kst": "2026-11-19T23:20:02+09:00", "status": "NH_API", "endpoint": "chart-minute", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:20:02+09:00", "status": "SIGNAL", "decision_id": "c794f09c91f640ad651b83d06ae512459207f9da409c4e085edb69d2499a7d05", "bar_start": "2026-11-19T14:15:00+00:00", "decision_at": "2026-11-19T14:20:00+00:00", "generated_at": "2026-11-19T14:20:02.694472+00:00", "side": "SHORT", "probability_up": 0.4713318645954132, "reference_price": 3710.9, "features": {"return_5m": -0.0003233194154528857, "return_15m": -0.0009427229227673222, "return_30m": -0.0015617430068580978, "ema_gap": -0.0009753655104091589, "ema20_distance": -0.0015543295532707971, "ema20_slope_15m": -0.0003989085155428123, "volatility_60m": 0.0008571239744673496, "range_ratio": 0.0009970627071600616, "body_ratio": -0.2972972972972508, "relative_volume": 0.590991374720477, "time_sin": -0.17364817766693127, "time_cos": 0.9848077530122079}, "model_hash": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4", "history_count": 1660, "volume_history_count": 20}
+{"time_kst": "2026-11-19T23:20:02+09:00", "status": "SIGNAL_SKIPPED_BUSY", "decision_at": "2026-11-19T14:20:00+00:00", "position": 1, "phase": "HOLDING", "exit_due": "2026-11-19T14:30:00+00:00"}
+{"time_kst": "2026-11-19T23:30:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:30:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:30:01+09:00", "status": "EXIT_REQUEST_DURABLE"}
+{"time_kst": "2026-11-19T23:30:01+09:00", "status": "NH_API", "endpoint": "order", "code": "00000", "api_status": 200}
+{"time_kst": "2026-11-19T23:30:01+09:00", "status": "EXIT_ACKNOWLEDGED_NOT_FILLED", "order_id": "764"}
+{"time_kst": "2026-11-19T23:30:04+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:30:05+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:30:05+09:00", "status": "EXIT_FILL_RECONCILED", "average_price": 3712.2}
+{"time_kst": "2026-11-19T23:30:05+09:00", "status": "EXIT_FILLED"}
+{"time_kst": "2026-11-19T23:50:00+09:00", "status": "NH_API", "endpoint": "open-interest", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:50:01+09:00", "status": "NH_API", "endpoint": "order-history", "code": "OK", "api_status": 200}
+{"time_kst": "2026-11-19T23:50:01+09:00", "status": "ACCOUNT_RECONCILED"}
+{"time_kst": "2026-11-19T23:50:01+09:00", "status": "SESSION_FLAT_CONFIRMED"}
+{"time_kst": "2026-11-19T23:50:01+09:00", "status": "NH_STREAM", "code": "STREAM_ERROR", "api_status": "DISCONNECTED"}
