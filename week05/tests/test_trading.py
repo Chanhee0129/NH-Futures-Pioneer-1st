@@ -16,7 +16,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent))
-sys.path.insert(0, str(ROOT / "models" / "code"))
 
 from week05.trading.engine import JsonStore, TradingEngine
 from week05.trading.model import (
@@ -567,8 +566,8 @@ class ModelInputTests(unittest.TestCase):
     def test_selection_cannot_substitute_another_model(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            (root / "models").mkdir()
-            (root / "models" / "selected_model.json").write_text(
+            (root / "trading" / "assets").mkdir(parents=True)
+            (root / "trading" / "assets" / "selected_model.json").write_text(
                 json.dumps({"type": "logistic", "symbol": SYMBOL, "threshold": 0.5}),
                 encoding="utf-8")
             with self.assertRaises(ModelError):

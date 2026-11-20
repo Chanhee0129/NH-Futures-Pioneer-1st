@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from pipeline import exclusive_run, PipelineError
+from .locks import exclusive_run, RunLockError
 from .engine import JsonStore, TradingEngine, ExecutionError
 from .model import FrozenModel, DataNotReady, ModelError
 from .nh import DemoBroker, BrokerError
@@ -142,7 +142,7 @@ def save_bars(path, bars):
 
 
 def safe_problem(exc):
-    if isinstance(exc, (BrokerError, ModelError, DataNotReady, ExecutionError, PipelineError)):
+    if isinstance(exc, (BrokerError, ModelError, DataNotReady, ExecutionError, RunLockError)):
         return str(exc)
     # requests의 일반 예외는 URL·인증정보를 담을 수 있어 원문을 출력하지 않는다.
     return type(exc).__name__
@@ -290,12 +290,11 @@ def main(argv=None):
     try:
         with exclusive_run(destination / "engine.lock"):
             model = FrozenModel(ROOT)
-            selected = json.loads((ROOT / "models" / "selected_model.json").read_text(encoding="utf-8"))
-            if now.astimezone(KST).date().isoformat() > selected["last_trade_date"]:
+            if now.astimezone(KST).date().isoformat() > model.last_trade_date:
                 raise ModelError("선택한 12월물의 최종 거래일이 지났습니다. 월물·모델 설정을 검토하세요.")
             broker = DemoBroker(ROOT, enable_orders=args.demo_orders, emit=emit)
             broker.authenticate()
-            path = ROOT / "data" / "bars_5min" / "nh_live" / "MGCZ26.csv"
+            path = ROOT / "trading" / "runtime" / "MGCZ26.csv"
             bars = read_bars(path)
             if args.probe:
                 return probe(broker, model, bars, path, emit)
@@ -308,7 +307,7 @@ def main(argv=None):
             if first > cutoff:
                 emit("RECOVERY_ONLY", detail="신규 진입 시각이 지나 기존 주문·포지션 확인과 청산만 수행합니다.")
             try:
-                if start.astimezone(KST).date().isoformat() > selected["last_trade_date"]:
+                if start.astimezone(KST).date().isoformat() > model.last_trade_date:
                     raise ModelError("예약 운영일이 선택한 12월물의 최종 거래일을 넘습니다.")
                 if args.demo_orders:
                     store = JsonStore(destination / "state.json")

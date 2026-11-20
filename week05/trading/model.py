@@ -10,10 +10,11 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from dataset import FEATURES, compute_features
+from .features import FEATURES, compute_features
 
 
 FROZEN_RUN_ID = "mgc_240d_train230_test10_train24h_cd35483a5aa3"
+FROZEN_MODEL_SHA256 = "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4"
 SYMBOL = "MGCZ26"
 DATA_SYMBOL = "MGCZ6"
 KST = "Asia/Seoul"
@@ -185,12 +186,20 @@ class FrozenModel:
         self.root = Path(week_root).resolve()
         self.symbol = SYMBOL
         self.feature_names = tuple(FEATURES)
-        selection = _json(_path(self.root, selection_file or "models/selected_model.json", ".json"))
+        selection = _json(_path(self.root, selection_file or "trading/assets/selected_model.json", ".json"))
         if (selection.get("type") != "xgboost" or selection.get("run_id") != FROZEN_RUN_ID
-                or selection.get("symbol") != SYMBOL or selection.get("threshold") != 0.5):
+                or selection.get("symbol") != SYMBOL or selection.get("threshold") != 0.5
+                or selection.get("data_ticker") != DATA_SYMBOL or selection.get("quantity") != 1
+                or selection.get("holding_minutes") != 30 or selection.get("last_trade_date") != "2026-12-29"):
             raise ModelError("선택 파일은 지정된 24시간 학습 XGBoost·MGCZ26·기준 0.5를 가리켜야 합니다.")
         self.run_id = selection["run_id"]
         self.threshold = 0.5
+        self.last_trade_date = selection["last_trade_date"]
+        runtime = _json(_path(self.root, "trading/assets/runtime_manifest.json", ".json"))
+        if (runtime.get("schema_version") != 1 or runtime.get("run_id") != self.run_id
+                or runtime.get("feature_names") != list(FEATURES)
+                or runtime.get("source_ticker") != DATA_SYMBOL):
+            raise ModelError("매매용 자산 명세의 실행·특징·종목 정보가 다릅니다.")
         model_path = _path(self.root, selection.get("model_path"), ".json")
         metadata_path = _path(self.root, selection.get("metadata_path"), ".json")
         manifest_path = _path(self.root, selection.get("manifest_path"), ".json")
@@ -210,31 +219,46 @@ class FrozenModel:
             raise ModelError("모델 출처·특징 순서·학습 시간·230/10 분할 기록이 고정 설정과 다릅니다.")
         listed = manifest.get("models", {}).get("xgboost", {})
         self.model_hash = _sha(model_path)
-        if (self.model_hash != selection.get("model_sha256") or self.model_hash != listed.get("sha256")
-                or _path(self.root, listed.get("path"), ".json") != model_path
-                or _path(self.root, manifest.get("metadata"), ".json") != metadata_path):
+        # 학습 명세의 경로는 원본 기록이다. 실행 시 연구 폴더를 열지 않는다.
+        original_folder = f"models/artifacts/{self.run_id}"
+        if (self.model_hash != FROZEN_MODEL_SHA256
+                or self.model_hash != selection.get("model_sha256")
+                or self.model_hash != runtime.get("model_sha256")
+                or self.model_hash != listed.get("sha256")
+                or str(listed.get("path", "")).replace("\\", "/") != f"{original_folder}/xgboost.json"
+                or str(manifest.get("metadata", "")).replace("\\", "/") != f"{original_folder}/metadata.json"):
             raise ModelError("고정 모델의 실제 SHA-256과 선택·목록 기록이 일치하지 않습니다.")
         for label, path in (("metadata", metadata_path), ("manifest", manifest_path)):
             expected = selection.get(label + "_sha256")
-            if expected is not None and _sha(path) != expected:
+            if not expected or _sha(path) != expected or _sha(path) != runtime.get(label + "_sha256"):
                 raise ModelError("고정 모델 설정 파일의 저장된 SHA-256이 다릅니다.")
         expected_code = config.get("code_sha256", {}).get("dataset.py")
-        if expected_code is not None and _sha(_path(self.root, "models/code/dataset.py", ".py")) != expected_code:
+        runtime_code = runtime.get("runtime_features_sha256")
+        if (not expected_code or expected_code != runtime.get("training_dataset_sha256")
+                or not runtime_code
+                or _sha(_path(self.root, "trading/features.py", ".py")) != runtime_code
+                or _sha(Path(__file__).with_name("features.py")) != runtime_code):
             raise ModelError("실시간 특징 계산 코드가 선택 모델 학습 당시 코드와 다릅니다.")
         sources = [(path, item) for path, item in config.get("sources", {}).items()
                    if str(path).replace("\\", "/").endswith("_240days_5min.csv")]
         if len(sources) != 1:
             raise ModelError("상대 거래량 기준으로 사용할 학습 원본 240일 CSV가 하나여야 합니다.")
-        source_path = _path(self.root, sources[0][0], ".csv")
-        self.source_csv_hash = _sha(source_path)
-        if self.source_csv_hash != sources[0][1].get("sha256"):
+        self.source_csv_hash = sources[0][1].get("sha256")
+        if not self.source_csv_hash or self.source_csv_hash != runtime.get("source_csv_sha256"):
             raise ModelError("상대 거래량 기준 CSV의 SHA-256이 학습 출처와 다릅니다.")
+        source_path = _path(self.root, runtime.get("volume_history_path"), ".csv")
+        if _sha(source_path) != runtime.get("volume_history_sha256"):
+            raise ModelError("매매용 상대 거래량 기준 CSV의 SHA-256이 다릅니다.")
         try:
             history = pd.read_csv(source_path, encoding="utf-8-sig", usecols=["start_utc", "ticker", "volume"])
             history["start_utc"] = pd.to_datetime(history["start_utc"], utc=True, errors="raise")
             history["volume"] = pd.to_numeric(history["volume"], errors="raise")
-            history = history.loc[history["ticker"].eq(DATA_SYMBOL)].sort_values("start_utc").reset_index(drop=True)
-            if history.empty or history["start_utc"].duplicated().any():
+            if not history["ticker"].eq(DATA_SYMBOL).all():
+                raise ValueError("source ticker")
+            history = history.sort_values("start_utc").reset_index(drop=True)
+            if (history.empty or history["start_utc"].isna().any()
+                    or len(history) != runtime.get("volume_history_rows")
+                    or history["start_utc"].duplicated().any()):
                 raise ValueError("source history")
             if (history["start_utc"].astype("int64") % STEP.value != 0).any():
                 raise ValueError("source interval")

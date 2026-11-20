@@ -3,21 +3,20 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent / "data" / "code"))
+if "--trade" not in sys.argv:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "data" / "code"))
 
 if "--trade" in sys.argv:
     sys.argv.remove("--trade")
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    sys.path.insert(0, str(Path(__file__).resolve().parent / "models" / "code"))
     from week05.trading.run import main
 elif "--check-trading" in sys.argv:
     sys.argv.remove("--check-trading")
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    sys.path.insert(0, str(Path(__file__).resolve().parent / "models" / "code"))
     def main():
         import unittest
         tests = unittest.defaultTestLoader.discover(
-            str(Path(__file__).resolve().parent / "tests"), pattern="test_trading.py")
+            str(Path(__file__).resolve().parent / "tests"), pattern="test_trading*.py")
         return 0 if unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful() else 1
 elif "--analyze-profitability" in sys.argv:
     sys.argv.remove("--analyze-profitability")
