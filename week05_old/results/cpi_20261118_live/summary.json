@@ -1,0 +1,49 @@
+{
+  "as_of_kst": "2026-11-18T16:50:38+09:00",
+  "event_kst": "2026-11-18T16:00:00+09:00",
+  "symbol": "6BZ26",
+  "round_trips": 2,
+  "filled_orders": 4,
+  "gross_usd": "-56.2500",
+  "actual_commission_usd": null,
+  "assumed_commission_per_side_usd": "1.00",
+  "net_with_assumed_fee_usd": "-60.2500",
+  "bot_recorded_net_usd": -20.75,
+  "bot_position": 0,
+  "bot_pending": false,
+  "bot_blocked": true,
+  "latest_account_response_kst": "2026-11-18T16:30:20.417000+09:00",
+  "latest_account_symbol_rows": 0,
+  "independent_macro_events": 1,
+  "uninterrupted_automated_round_trips": 1,
+  "last_actual_minute_bar_kst": "2026-11-18T16:22:00+09:00",
+  "audit_counts": {
+    "ACCOUNT_RECONCILED": 3,
+    "STRATEGY_PARAMETERS": 3,
+    "SIGNAL_SOURCE": 3,
+    "CONTRACT_RISK_PROFILE": 3,
+    "NO_TRADE": 15,
+    "TARGET_BELOW_COST_BUFFER": 5,
+    "ENTRY_FILTER_POLICY": 2,
+    "WAITING_FOR_FRESH_QUOTE": 3,
+    "RULES_ONLY_SIGNAL_ACCEPTED": 2,
+    "ORDER_REQUEST_DURABLE": 3,
+    "ORDER_REJECTED": 1,
+    "ORDER_ACKNOWLEDGED_NOT_FILLED": 2,
+    "WAITING_FOR_FILL": 1,
+    "FILL_RECONCILED": 2,
+    "ORDER_TERMINAL_RECONCILED": 2,
+    "DATA_UNAVAILABLE_ENTRIES_HALTED": 24,
+    "STOP_EXIT": 1,
+    "ORDER_STATE_UNKNOWN": 1
+  },
+  "source": {
+    "probe": "week05\\runtime\\cpi_6B_20261118_1600\\research_demo\\nh_api_probe.json",
+    "probe_sha256": "9f958f63d34a1e67500a9f5218a7d9362762e1c4078d333b196329574ca71b13",
+    "journal": "week05\\runtime\\cpi_6B_20261118_1600\\research_demo\\orders.sqlite"
+  },
+  "notes": [
+    "첫 거래는 응답 오분류 후 수동 청산이므로 순수 자동 전략 성과와 구분한다.",
+    "실제 체결가에 반영된 스프레드·슬리피지를 손익에서 다시 차감하지 않는다."
+  ]
+}
