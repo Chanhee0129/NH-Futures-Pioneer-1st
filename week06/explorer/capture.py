@@ -81,6 +81,7 @@ class Worker:
         self.last_status_events = None
         self._pw = self._browser = self._page = None
         self.started = datetime.now(UTC)
+        self.engine_running = False
 
     # ---- 브라우저 --------------------------------------------------------------------
     def page(self):
@@ -151,7 +152,8 @@ class Worker:
             items.append({**c, "capture_key": key, "page": spec["page"], "label": spec["label"],
                           "priority": spec["priority"]})
         now = datetime.now(UTC)
-        if self.args.mode == "live" and not self.args.event:
+        # 주기·보유 상태 캡처는 엔진 프로세스가 실제로 확인될 때만(발생하지 않은 상황을 찍지 않음)
+        if self.args.mode == "live" and not self.args.event and self.engine_running:
             for trade in data.get("open_trades", []):
                 entry = parse_time(trade["entry_filled_at"])
                 if not entry or not trade.get("entry_event_id"):
@@ -174,7 +176,7 @@ class Worker:
                           "source_mode": data["source_mode"], "source": "summary.json/trades.csv",
                           "capture_key": f"FINAL_RISK_ANALYSIS|{data['date']}", "page": "risk",
                           "label": "final_risk_analysis", "priority": 2})
-        if self.args.mode == "live" and not self.args.event:
+        if self.args.mode == "live" and not self.args.event and self.engine_running:
             bucket = now.astimezone(KST).strftime("%Y%m%d%H") + f"{now.astimezone(KST).minute // 15 * 15:02d}"
             count = len(data["candidates"])
             if bucket != self.last_status_bucket and count != self.last_status_events:
@@ -192,7 +194,8 @@ class Worker:
             return "TEST_FIXTURE_CAPTURE", "POST_EVENT_RECONSTRUCTION"
         if item.get("evidence_status") == "REPORT_DERIVED":
             return "REPORT_DERIVED_CAPTURE", "POST_EVENT_RECONSTRUCTION"
-        if self.args.mode == "live" and item["source_mode"] == "LIVE_DEMO" and delay_s is not None and delay_s <= REALTIME_LIMIT_S:
+        if (self.args.mode == "live" and self.engine_running and item["source_mode"] == "LIVE_DEMO"
+                and delay_s is not None and delay_s <= REALTIME_LIMIT_S):
             return "LIVE_DEMO_CAPTURE", "REALTIME"
         return "HISTORICAL_REPLAY_CAPTURE", "POST_EVENT_RECONSTRUCTION"
 
@@ -243,6 +246,7 @@ class Worker:
                  "real_trade": item["source_mode"] in ("LIVE_DEMO", "HISTORICAL_REPLAY") and not self.fixture
                  and data["dataset"] == "week06",
                  "url": url, "explorer_url": f"/#/decisions?{query}", "browser_errors": errors[:5],
+                 "explorer_status_at_capture": getattr(self, "status_label", None),
                  "viewport": "1920x1080"}
         manifest.add(entry)
         if status == "OK":
@@ -256,6 +260,9 @@ class Worker:
                          ensure_ascii=False), flush=True)
 
     def poll(self, date):
+        status = get_json(self.base, "/api/status", dataset=self.args.dataset, date=date)
+        self.engine_running = bool((status.get("engine") or {}).get("running")) and status.get("mode") == "live"
+        self.status_label = status.get("label")
         data = get_json(self.base, "/api/capture-candidates", dataset=self.args.dataset, date=date)
         day = get_json(self.base, "/api/day", dataset=data["dataset"], date=date, noisy="0")
         trade_nos = {t["trade_id"]: t.get("trade_no") for t in day["trades"]}
@@ -271,7 +278,8 @@ class Worker:
         atomic_json(self.out / "capture_worker_status.json", {
             "pid": os.getpid(), "mode": self.args.mode, "url": self.base, "date": date,
             "started_at": self.started.isoformat(), "last_poll_at": datetime.now(UTC).isoformat(),
-            "ok": self.ok, "failed": self.failed})
+            "ok": self.ok, "failed": self.failed, "explorer_status": getattr(self, "status_label", None),
+            "engine_running": self.engine_running})
 
     def run(self):
         date = self.args.date
