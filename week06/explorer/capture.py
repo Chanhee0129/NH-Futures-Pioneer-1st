@@ -194,8 +194,10 @@ class Worker:
             return "TEST_FIXTURE_CAPTURE", "POST_EVENT_RECONSTRUCTION"
         if item.get("evidence_status") == "REPORT_DERIVED":
             return "REPORT_DERIVED_CAPTURE", "POST_EVENT_RECONSTRUCTION"
-        if (self.args.mode == "live" and self.engine_running and item["source_mode"] == "LIVE_DEMO"
-                and delay_s is not None and delay_s <= REALTIME_LIMIT_S):
+        # 실시간 판정: live 서버에서 이벤트 발생 후 180초 이내 촬영(이벤트 자체가 방금 실행된 프로세스의 기록).
+        # 주기 상태 캡처는 plan()에서 엔진 프로세스가 확인될 때만 만든다.
+        if (self.args.mode == "live" and item["source_mode"] == "LIVE_DEMO"
+                and delay_s is not None and 0 <= delay_s <= REALTIME_LIMIT_S):
             return "LIVE_DEMO_CAPTURE", "REALTIME"
         return "HISTORICAL_REPLAY_CAPTURE", "POST_EVENT_RECONSTRUCTION"
 
