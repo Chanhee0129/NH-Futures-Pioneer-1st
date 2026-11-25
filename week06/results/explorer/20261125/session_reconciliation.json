@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-25",
+  "status": "PASS_REPORT_DERIVED",
+  "basis": "보고서 기록(원본 로그 없음)",
+  "terminal_event": {
+    "event_type": "REPORT_SESSION_FLAT_CONFIRMED",
+    "event_time_kst": "2026-11-25T23:50:01.000+09:00",
+    "evidence_status": "REPORT_DERIVED",
+    "sources": [
+      {
+        "file": "week06/docs/2026-11-25-trading-report.md:30"
+      }
+    ]
+  },
+  "order_unknown_count": 0,
+  "last_engine_position": null,
+  "last_engine_phase": null,
+  "state_snapshot": null,
+  "state_read_at": null,
+  "state_skipped_reason": null,
+  "pass_conditions": {
+    "position_zero": true,
+    "open_orders_zero": true,
+    "order_unknown_zero": true,
+    "account_confirmed": false
+  }
+}

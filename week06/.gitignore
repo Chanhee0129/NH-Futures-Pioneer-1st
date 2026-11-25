@@ -1,3 +1,11 @@
 /results/trading/*/cache/
 /results/trading/*/state.json
 /results/trading/**/*.lock
+# PECO Risk Explorer: 원본 엔진 로그·관측 스냅샷은 로컬 보존(주문번호 등 포함), 집계·마스킹 결과만 커밋
+/results/trading/**/runtime.jsonl
+/results/trading/**/events.jsonl
+/results/trading/**/observation.jsonl
+/results/explorer/test_fixture/trading/
+/results/explorer/runtime/
+/screenshots/**/capture_worker_status.json
+*.tmp

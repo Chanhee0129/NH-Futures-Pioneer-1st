@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-25",
+  "generated_at": "2026-11-25T23:37:59.798139+00:00",
+  "symbol": "MGCZ26",
+  "source_root": "results/trading/MGCZ26",
+  "engine_running_when_generated": false,
+  "inventory": {
+    "runtime.jsonl": false,
+    "trades.csv": true,
+    "observation.jsonl": false,
+    "events.jsonl(root)": false,
+    "state.json(root)": false,
+    "cache/MGCZ26.csv": false
+  },
+  "sessions": [],
+  "signals": {
+    "signal_events": 0,
+    "entry_requests": 0,
+    "entry_acks": 0,
+    "entry_fills": 8,
+    "exit_requests": 0,
+    "exit_fills": 8,
+    "blocked_total": 0,
+    "blocked_by_reason": {},
+    "order_unknown": 0,
+    "risk_triggers": 0,
+    "book_unavailable": 0,
+    "monitor_recovered": 0
+  },
+  "order_success": {
+    "entry_ack_rate": null,
+    "entry_fill_rate": null,
+    "exit_fill_rate": null
+  },
+  "performance": {
+    "trade_count": 8,
+    "wins": 4,
+    "losses": 4,
+    "win_rate_pct": 50.0,
+    "gross_profit_usd": 443.0,
+    "gross_loss_usd": -604.0,
+    "gross_pnl_usd": -161.0,
+    "avg_pnl_usd": -20.125,
+    "avg_win_usd": 110.75,
+    "avg_loss_usd": -151.0,
+    "max_drawdown_usd": 555.0,
+    "stop_loss_count": 4,
+    "take_profit_count": 1,
+    "time_exit_count": 3,
+    "avg_holding_seconds": 1019.6505521250001,
+    "fee": {
+      "basis": "ESTIMATE",
+      "per_trade_round_trip_usd": 4.0,
+      "estimated_total_usd": 32.0,
+      "note": "원장 net_pnl_usd가 비어 있어 실제 부과 수수료 미확인. 엔진 ROUND_TRIP_FEE_USD=$4 추정치"
+    },
+    "estimated_net_pnl_usd": -193.0,
+    "actual_fee_recorded": false,
+    "exit_reasons": {
+      "TAKE_PROFIT": {
+        "count": 1,
+        "gross_pnl_usd": 151.0
+      },
+      "TIME_EXIT": {
+        "count": 3,
+        "gross_pnl_usd": 292.0
+      },
+      "STOP_LOSS": {
+        "count": 4,
+        "gross_pnl_usd": -604.0
+      }
+    }
+  },
+  "planned_vs_actual_stop": [
+    {
+      "trade_no": 5,
+      "planned_loss_usd": 120,
+      "actual_gross_usd": -157.0,
+      "level_to_trigger_ticks": 11,
+      "level_to_trigger_usd": 11.0,
+      "trigger_to_fill_ticks": 26,
+      "trigger_to_fill_usd": 26.0,
+      "evidence": {
+        "stop_price": "REPORT_DERIVED",
+        "trigger_price": "REPORT_DERIVED",
+        "exit_price": "LEDGER"
+      }
+    }
+  ],
+  "open_or_unresolved_trades": [],
+  "session_windows": [
+    {
+      "window": "morning",
+      "from": "07:00",
+      "to": "19:59",
+      "stop": "1.2258",
+      "target": "1.8672",
+      "calibrated": "09:00~12:00"
+    },
+    {
+      "window": "evening",
+      "from": "20:00",
+      "to": "23:30",
+      "stop": "1.2956",
+      "target": "1.9547",
+      "calibrated": "21:00~24:00"
+    }
+  ],
+  "notes": [
+    "손익은 체결 원장 gross_pnl_usd(수수료 전). 비용은 엔진 ROUND_TRIP_FEE_USD $4 추정치이며 실제 부과 수수료가 아니다.",
+    "백테스트($6 왕복 비용)·별도 검증 5일·전체 217일 결과와 합산하지 않는다."
+  ]
+}

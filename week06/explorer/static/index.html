@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PECO Risk Explorer — Week 06</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="brand-sub">NH Futures Pioneer</div>
+    <div class="brand-main"><b>PECO Risk Explorer</b> <span class="wk">Week 06</span></div>
+  </div>
+  <div class="chips">
+    <span class="chip sym">MGCZ26</span>
+    <span class="chip mode" id="modeChip">…</span>
+    <span class="chip ro">READ-ONLY · 주문 기능 없음</span>
+  </div>
+  <div class="statusgrid" id="statusGrid"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a data-page="live">Live Trading</a>
+  <a data-page="decisions">Decision Explorer</a>
+  <a data-page="risk">Risk Analysis</a>
+  <a data-page="audit">Execution Audit</a>
+  <a data-page="gallery">Evidence Gallery</a>
+  <span class="grow"></span>
+  <span class="tabnote" id="tabNote"></span>
+</nav>
+<section class="replaybar" id="replayBar"></section>
+<div class="capbanner hidden" id="capBanner"></div>
+<main id="main"><div class="loading">불러오는 중…</div></main>
+<footer class="foot" id="foot"></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

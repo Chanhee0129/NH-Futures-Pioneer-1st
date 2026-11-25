@@ -1,0 +1,710 @@
+{
+  "capture_mapping": [
+    {
+      "capture": "PRECHECK_COMPLETE",
+      "statuses": [
+        "PROBE_COMPLETE"
+      ],
+      "page": "live",
+      "label": "precheck",
+      "priority": 1,
+      "note": "run.py probe() 종료 이벤트. model_ready/stream_ready 값을 그대로 표시"
+    },
+    {
+      "capture": "SESSION_STARTED",
+      "statuses": [
+        "SCHEDULED"
+      ],
+      "page": "live",
+      "label": "session_start",
+      "priority": 2,
+      "note": "추가 분류. 실행 구간·모드·모델 해시 기록"
+    },
+    {
+      "capture": "SIGNAL_GENERATED",
+      "statuses": [
+        "SIGNAL"
+      ],
+      "page": "decisions",
+      "label": "signal",
+      "priority": 3,
+      "note": "보유 중에는 run.py가 예측하지 않고 SIGNAL_SKIPPED_BUSY만 남긴다"
+    },
+    {
+      "capture": "ENTRY_ORDER_REQUESTED",
+      "statuses": [
+        "ENTRY_REQUEST_DURABLE"
+      ],
+      "page": "decisions",
+      "label": "entry_request",
+      "priority": 1,
+      "note": "주문 전송 전 영속 기록(risk_plan 포함)"
+    },
+    {
+      "capture": "ENTRY_ACKNOWLEDGED",
+      "statuses": [
+        "ENTRY_ACKNOWLEDGED_NOT_FILLED"
+      ],
+      "page": "decisions",
+      "label": "entry_ack",
+      "priority": 2,
+      "note": "접수(체결 아님)"
+    },
+    {
+      "capture": "RISK_PLAN_READY",
+      "statuses": [
+        "ENTRY_FILL_RECONCILED"
+      ],
+      "page": "live",
+      "label": "atr_risk_plan",
+      "priority": 1,
+      "note": "실제 체결가 기준 stop_price/target_price 확정 시점"
+    },
+    {
+      "capture": "ENTRY_FILLED",
+      "statuses": [
+        "ENTRY_FILLED",
+        "LEDGER_ENTRY_FILL"
+      ],
+      "page": "live",
+      "label": "entry_fill",
+      "priority": 1,
+      "note": "LEDGER_ENTRY_FILL은 원장 기반(원본 로그 없음)"
+    },
+    {
+      "capture": "POSITION_MONITORING",
+      "statuses": [
+        "@HOLDING_INTERVAL"
+      ],
+      "page": "live",
+      "label": "position_monitoring",
+      "priority": 3,
+      "note": "보유 중 10분 간격 상태 캡처(실시간 세션 전용). 이벤트 ID는 보유 거래의 ENTRY_FILLED"
+    },
+    {
+      "capture": "STOP_LOSS_TRIGGERED",
+      "statuses": [
+        "RISK_EXIT_TRIGGERED:STOP_LOSS"
+      ],
+      "page": "live",
+      "label": "stop_loss_trigger",
+      "priority": 1,
+      "note": "watch_risk() 최초 발동"
+    },
+    {
+      "capture": "TAKE_PROFIT_TRIGGERED",
+      "statuses": [
+        "RISK_EXIT_TRIGGERED:TAKE_PROFIT"
+      ],
+      "page": "live",
+      "label": "take_profit_trigger",
+      "priority": 1,
+      "note": "watch_risk() 최초 발동"
+    },
+    {
+      "capture": "TIME_EXIT_REQUESTED",
+      "statuses": [
+        "EXIT_REQUEST_DURABLE:TIME_EXIT",
+        "EXIT_REQUEST_DURABLE:PROCESS_SHUTDOWN_EXIT"
+      ],
+      "page": "live",
+      "label": "time_exit",
+      "priority": 1,
+      "note": "ATR 발동 없이 시간·종료 사유로 청산 요청"
+    },
+    {
+      "capture": "EXIT_FILLED",
+      "statuses": [
+        "EXIT_FILLED",
+        "LEDGER_EXIT_FILL"
+      ],
+      "page": "audit",
+      "label": "exit_fill",
+      "priority": 1,
+      "note": "LEDGER_EXIT_FILL은 원장 기반(원본 로그 없음)"
+    },
+    {
+      "capture": "ENTRY_BLOCKED",
+      "statuses": [
+        "DUPLICATE_SIGNAL",
+        "ENTRY_NOT_FILLED",
+        "ENTRY_REJECTED",
+        "FUTURE_SIGNAL",
+        "HALTED",
+        "INVALID_SIGNAL",
+        "ORDERS_DISABLED",
+        "OUTSIDE_ENTRY_WINDOW",
+        "OWNERSHIP_NOT_VERIFIED",
+        "QUOTE_UNAVAILABLE",
+        "RISK_ENTRY_BOOK_UNAVAILABLE",
+        "RISK_PLAN_UNAVAILABLE",
+        "SIGNAL_EXPIRED",
+        "SIGNAL_SKIPPED_BUSY",
+        "STALE_QUOTE",
+        "STALE_SIGNAL"
+      ],
+      "page": "decisions",
+      "label": "entry_blocked",
+      "priority": 2,
+      "note": "같은 5분 판단·같은 사유는 1회만 캡처"
+    },
+    {
+      "capture": "RISK_MONITOR_UNAVAILABLE",
+      "statuses": [
+        "RISK_EXIT_BOOK_UNAVAILABLE",
+        "RISK_EXIT_LEVELS_UNAVAILABLE"
+      ],
+      "page": "live",
+      "label": "risk_monitor_unavailable",
+      "priority": 2,
+      "note": "호가 감시 중단"
+    },
+    {
+      "capture": "RISK_MONITOR_RECOVERED",
+      "statuses": [
+        "RISK_EXIT_MONITOR_READY"
+      ],
+      "page": "live",
+      "label": "risk_monitor_recovered",
+      "priority": 2,
+      "note": "호가 감시 복구"
+    },
+    {
+      "capture": "ORDER_STATE_UNKNOWN",
+      "statuses": [
+        "ACCOUNT_STATE_INVALID",
+        "ACCOUNT_TAG_MISMATCH",
+        "CANCEL_STATE_UNKNOWN",
+        "EXIT_STATE_UNKNOWN",
+        "FILL_POSITION_MISMATCH",
+        "FOREIGN_ACTIVE_ORDER",
+        "MANUAL_CLOSE_EXIT_RACE",
+        "ORDER_STATE_UNKNOWN",
+        "POSITION_MISMATCH"
+      ],
+      "page": "decisions",
+      "label": "order_state_unknown",
+      "priority": 1,
+      "note": "안전 정지 계열"
+    },
+    {
+      "capture": "SESSION_FLAT_CONFIRMED",
+      "statuses": [
+        "SESSION_FLAT_CONFIRMED",
+        "SHUTDOWN_FLAT_CONFIRMED",
+        "REPORT_SESSION_FLAT_CONFIRMED"
+      ],
+      "page": "audit",
+      "label": "session_reconciliation",
+      "priority": 1,
+      "note": "포지션 0·미체결 0 확인"
+    },
+    {
+      "capture": "SESSION_UNRESOLVED",
+      "statuses": [
+        "UNRESOLVED_ACCOUNT_STATE"
+      ],
+      "page": "audit",
+      "label": "session_unresolved",
+      "priority": 1,
+      "note": "확인 실패. 정상 청산으로 표시하지 않음"
+    },
+    {
+      "capture": "FINAL_RISK_ANALYSIS",
+      "statuses": [
+        "@SESSION_END"
+      ],
+      "page": "risk",
+      "label": "final_risk_analysis",
+      "priority": 2,
+      "note": "세션 종료 확인 후 1회"
+    }
+  ],
+  "engine_status_to_stage": {
+    "FIVE_MINUTE_BARS_READY": {
+      "stage": "MARKET_DATA",
+      "category": "info",
+      "severity": "info"
+    },
+    "MARKET_STREAM_READY": {
+      "stage": "MARKET_DATA",
+      "category": "pass",
+      "severity": "info"
+    },
+    "MARKET_STREAM_NOT_READY": {
+      "stage": "MARKET_DATA",
+      "category": "error",
+      "severity": "warn"
+    },
+    "BOOTSTRAP_DATA_WAIT": {
+      "stage": "MARKET_DATA",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "SIGNAL_DATA_WAIT": {
+      "stage": "MARKET_DATA",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "DATA_NOT_READY": {
+      "stage": "MARKET_DATA",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "SIGNAL": {
+      "stage": "XGBOOST_SIGNAL",
+      "category": "info",
+      "severity": "info"
+    },
+    "MODEL_READY": {
+      "stage": "XGBOOST_SIGNAL",
+      "category": "pass",
+      "severity": "info"
+    },
+    "OBSERVATION_ONLY": {
+      "stage": "XGBOOST_SIGNAL",
+      "category": "info",
+      "severity": "info"
+    },
+    "SIGNAL_EXPIRED": {
+      "stage": "XGBOOST_SIGNAL",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "SIGNAL_SKIPPED_BUSY": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "info"
+    },
+    "DUPLICATE_SIGNAL": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "info"
+    },
+    "INVALID_SIGNAL": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "FUTURE_SIGNAL": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "RISK_PLAN_UNAVAILABLE": {
+      "stage": "ATR_RISK_PLAN",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "STALE_SIGNAL": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "STALE_QUOTE": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "QUOTE_UNAVAILABLE": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "RISK_ENTRY_BOOK_UNAVAILABLE": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "OUTSIDE_ENTRY_WINDOW": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "info"
+    },
+    "OWNERSHIP_NOT_VERIFIED": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "error"
+    },
+    "ORDERS_DISABLED": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "info"
+    },
+    "HALTED": {
+      "stage": "ENTRY_VALIDATION",
+      "category": "blocked",
+      "severity": "error"
+    },
+    "ENTRY_REQUEST_DURABLE": {
+      "stage": "ORDER_REQUEST",
+      "category": "pass",
+      "severity": "info"
+    },
+    "ENTRY_ACKNOWLEDGED_NOT_FILLED": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "pass",
+      "severity": "info"
+    },
+    "ENTRY_REJECTED": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "blocked",
+      "severity": "error"
+    },
+    "WAITING_ORDER_VISIBILITY": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "info",
+      "severity": "info"
+    },
+    "WAITING_ACCOUNT_ORDER_SYNC": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "info",
+      "severity": "info"
+    },
+    "WAITING_FOR_FILL": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "info",
+      "severity": "info"
+    },
+    "ENTRY_FILL_RECONCILED": {
+      "stage": "ENTRY_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "ENTRY_FILLED": {
+      "stage": "ENTRY_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "ENTRY_NOT_FILLED": {
+      "stage": "ENTRY_FILL",
+      "category": "blocked",
+      "severity": "warn"
+    },
+    "HOLDING": {
+      "stage": "POSITION_MONITORING",
+      "category": "info",
+      "severity": "info"
+    },
+    "RISK_EXIT_MONITOR_READY": {
+      "stage": "POSITION_MONITORING",
+      "category": "pass",
+      "severity": "info"
+    },
+    "RISK_EXIT_BOOK_UNAVAILABLE": {
+      "stage": "POSITION_MONITORING",
+      "category": "risk",
+      "severity": "warn"
+    },
+    "RISK_EXIT_LEVELS_UNAVAILABLE": {
+      "stage": "POSITION_MONITORING",
+      "category": "error",
+      "severity": "error"
+    },
+    "RISK_EXIT_TRIGGERED": {
+      "stage": "EXIT_TRIGGER",
+      "category": "risk",
+      "severity": "risk"
+    },
+    "EXIT_REQUEST_DURABLE": {
+      "stage": "EXIT_ORDER",
+      "category": "pass",
+      "severity": "info"
+    },
+    "EXIT_ACKNOWLEDGED_NOT_FILLED": {
+      "stage": "EXIT_ORDER",
+      "category": "pass",
+      "severity": "info"
+    },
+    "EXIT_REJECTED": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "EXIT_NOT_FILLED": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "warn"
+    },
+    "EXIT_RETRY_LIMIT_ATTENTION": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "CANCEL_REQUEST_DURABLE": {
+      "stage": "EXIT_ORDER",
+      "category": "info",
+      "severity": "warn"
+    },
+    "CANCEL_REQUESTED": {
+      "stage": "EXIT_ORDER",
+      "category": "info",
+      "severity": "warn"
+    },
+    "CANCEL_REJECTED": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "CANCEL_PENDING_CONFIRMATION": {
+      "stage": "EXIT_ORDER",
+      "category": "info",
+      "severity": "warn"
+    },
+    "CANCEL_REQUIRES_ATTENTION": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "EXIT_FILL_RECONCILED": {
+      "stage": "EXIT_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "EXIT_FILLED": {
+      "stage": "EXIT_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "MANUAL_CLOSED": {
+      "stage": "EXIT_FILL",
+      "category": "error",
+      "severity": "warn"
+    },
+    "MANUAL_CLOSE_EXIT_PENDING": {
+      "stage": "EXIT_FILL",
+      "category": "error",
+      "severity": "warn"
+    },
+    "ACCOUNT_RECONCILED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "pass",
+      "severity": "info"
+    },
+    "ACCOUNT_READ_ONLY": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "pass",
+      "severity": "info"
+    },
+    "SESSION_FLAT_CONFIRMED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "pass",
+      "severity": "info"
+    },
+    "SHUTDOWN_FLAT_CONFIRMED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "pass",
+      "severity": "info"
+    },
+    "SHUTDOWN_RECONCILING": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "info",
+      "severity": "info"
+    },
+    "SHUTDOWN_READ_FAILED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "UNRESOLVED_ACCOUNT_STATE": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "SNAPSHOT_UNAVAILABLE": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "warn"
+    },
+    "ORDER_STATE_UNKNOWN": {
+      "stage": "ORDER_ACKNOWLEDGED",
+      "category": "error",
+      "severity": "error"
+    },
+    "EXIT_STATE_UNKNOWN": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "CANCEL_STATE_UNKNOWN": {
+      "stage": "EXIT_ORDER",
+      "category": "error",
+      "severity": "error"
+    },
+    "FILL_POSITION_MISMATCH": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "POSITION_MISMATCH": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "FOREIGN_ACTIVE_ORDER": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "ACCOUNT_STATE_INVALID": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "ACCOUNT_TAG_MISMATCH": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "MANUAL_CLOSE_EXIT_RACE": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "HALTED_REQUIRES_ATTENTION": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "EXECUTION_HALTED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "EXECUTION_ERROR": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "error",
+      "severity": "error"
+    },
+    "SCHEDULED": {
+      "stage": "MARKET_DATA",
+      "category": "info",
+      "severity": "info"
+    },
+    "RISK_POLICY": {
+      "stage": "ATR_RISK_PLAN",
+      "category": "info",
+      "severity": "info"
+    },
+    "RECOVERY_ONLY": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "info",
+      "severity": "warn"
+    },
+    "PROBE_COMPLETE": {
+      "stage": "MARKET_DATA",
+      "category": "info",
+      "severity": "info"
+    },
+    "STARTUP_FAILED": {
+      "stage": "MARKET_DATA",
+      "category": "error",
+      "severity": "error"
+    },
+    "STARTUP_INTERRUPTED": {
+      "stage": "MARKET_DATA",
+      "category": "error",
+      "severity": "warn"
+    },
+    "OBSERVATION_COMPLETE": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "info",
+      "severity": "info"
+    },
+    "NH_API": {
+      "stage": "MARKET_DATA",
+      "category": "info",
+      "severity": "info"
+    },
+    "NH_STREAM": {
+      "stage": "MARKET_DATA",
+      "category": "info",
+      "severity": "info"
+    },
+    "LEDGER_DECISION": {
+      "stage": "XGBOOST_SIGNAL",
+      "category": "info",
+      "severity": "info"
+    },
+    "LEDGER_ENTRY_FILL": {
+      "stage": "ENTRY_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "LEDGER_EXIT_FILL": {
+      "stage": "EXIT_FILL",
+      "category": "fill",
+      "severity": "info"
+    },
+    "REPORT_SESSION_FLAT_CONFIRMED": {
+      "stage": "TRADE_RECONCILIATION",
+      "category": "pass",
+      "severity": "info"
+    }
+  },
+  "stages": [
+    [
+      "MARKET_DATA",
+      "시장 데이터"
+    ],
+    [
+      "XGBOOST_SIGNAL",
+      "XGBoost 신호"
+    ],
+    [
+      "ATR_RISK_PLAN",
+      "ATR 위험계획"
+    ],
+    [
+      "ENTRY_VALIDATION",
+      "진입 검증"
+    ],
+    [
+      "ORDER_REQUEST",
+      "주문 요청"
+    ],
+    [
+      "ORDER_ACKNOWLEDGED",
+      "주문 접수"
+    ],
+    [
+      "ENTRY_FILL",
+      "진입 체결"
+    ],
+    [
+      "POSITION_MONITORING",
+      "포지션 감시"
+    ],
+    [
+      "EXIT_TRIGGER",
+      "청산 발동"
+    ],
+    [
+      "EXIT_ORDER",
+      "청산 주문"
+    ],
+    [
+      "EXIT_FILL",
+      "청산 체결"
+    ],
+    [
+      "TRADE_RECONCILIATION",
+      "거래 대사"
+    ]
+  ],
+  "evidence_status": {
+    "RAW_LOG": "엔진 원본 로그(runtime.jsonl/events.jsonl)",
+    "OBSERVATION": "관측 계측(observation.jsonl, 엔진 메모리 스냅샷)",
+    "LEDGER": "체결 원장(trades.csv)",
+    "REPORT_DERIVED": "사후 보고서(docs/*.md)에 기록된 값",
+    "DERIVED": "원본 값으로 결정론적 계산",
+    "TEST_FIXTURE": "테스트 픽스처(실제 거래 아님)"
+  },
+  "capture_classes": {
+    "LIVE_DEMO_CAPTURE": "LIVE_DEMO 세션 중 이벤트 후 180초 이내 실시간 촬영",
+    "HISTORICAL_REPLAY_CAPTURE": "원본 로그·원장 사후 재생 촬영",
+    "REPORT_DERIVED_CAPTURE": "보고서 값으로 보완한 이벤트 촬영",
+    "TEST_FIXTURE_CAPTURE": "테스트 데이터(별도 폴더)"
+  },
+  "note": "statuses의 '이름:사유'는 event_payload.reason 조건, '@'는 Worker가 만드는 주기·종료 캡처"
+}

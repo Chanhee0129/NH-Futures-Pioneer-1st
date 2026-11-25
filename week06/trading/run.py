@@ -16,6 +16,7 @@ from .locks import exclusive_run, RunLockError
 from .engine import JsonStore, TradingEngine, ExecutionError, QUOTE_MAX_AGE
 from .model import FrozenModel, DataNotReady, ModelError
 from .nh import DemoBroker, BrokerError
+from .observe import ObservationTap
 from .risk import ENTRY_START_KST, HOLD_TIME, SESSION_ATR, SESSION_END_KST, build_risk_plan, latest_entry_at
 
 
@@ -43,6 +44,8 @@ def parser():
     cli.add_argument("--date", help="운영일(한국시간 YYYY-MM-DD); 기본 오늘")
     cli.add_argument("--start", help="진입 시작 HH:MM (07:00~23:30); 기본 현재 이후 첫 5분 경계")
     cli.add_argument("--end", default="23:50", help="전체 청산 시각 HH:MM; 기본 23:50")
+    cli.add_argument("--observe", action="store_true",
+                     help="PECO Risk Explorer용 observation.jsonl 기록(메모리 시세·상태 복사, 판단 불변)")
     return cli
 
 
@@ -216,7 +219,7 @@ def next_account_check(engine, now, end):
     return end
 
 
-def loop(broker, model, bars, bar_path, engine, emit, first, cutoff, end):
+def loop(broker, model, bars, bar_path, engine, emit, first, cutoff, end, tap=None):
     next_signal = first
     next_read = utc_now()
     # 평소에는 소켓 호가만 읽고, 청산이 발동하면 계좌를 다시 확인한다.
@@ -260,6 +263,8 @@ def loop(broker, model, bars, bar_path, engine, emit, first, cutoff, end):
                     incoming = broker.fetch_bars(now=utc_now(), max_pages=1)
                     bars = merge_bars(bars, incoming)
                     save_bars(bar_path, bars)
+                    if tap:
+                        tap.offer_bars(bars)
                     generated = utc_now()
                     signal = model.predict(bars, generated)
                     decision = pd.Timestamp(signal["decision_at"]).to_pydatetime()
@@ -283,6 +288,8 @@ def loop(broker, model, bars, bar_path, engine, emit, first, cutoff, end):
             # 내부 연결 확인만 수행한다. 주기 상태 로그와 계좌 조회는 만들지 않는다.
             broker.start_stream()
             stream_check = time.monotonic()
+        if tap:
+            tap.offer_tick(broker, engine)
         time.sleep(.5)
 
 
@@ -293,7 +300,7 @@ def main(argv=None):
     now = utc_now()
     destination = ROOT / "results" / "trading" / "MGCZ26"
     emit = Events(destination / now.astimezone(KST).strftime("%Y%m%d") / "runtime.jsonl")
-    broker = engine = store = None
+    broker = engine = store = tap = None
     try:
         with exclusive_run(destination / "engine.lock"):
             model = FrozenModel(ROOT)
@@ -315,6 +322,9 @@ def main(argv=None):
             emit("RISK_POLICY", strategy="ATR_ONLY",
                  sessions={name: {"stop_atr": str(stop), "target_atr": str(target)}
                            for _, _, name, stop, target in SESSION_ATR})
+            if args.observe:
+                tap = ObservationTap(destination / now.astimezone(KST).strftime("%Y%m%d") / "observation.jsonl")
+                emit("OBSERVATION_TAP", path="observation.jsonl", interval_seconds=tap.interval)
             if first > cutoff:
                 emit("RECOVERY_ONLY", detail="신규 진입 시각이 지나 기존 주문·포지션 확인과 청산만 수행합니다.")
             try:
@@ -333,10 +343,12 @@ def main(argv=None):
                     try:
                         bars = merge_bars(bars, broker.fetch_bars(now=utc_now(), max_pages=3))
                         save_bars(path, bars)
+                        if tap:
+                            tap.offer_bars(bars)
                         emit("FIVE_MINUTE_BARS_READY", bars=len(bars), latest_bar_start=str(bars["start_utc"].iloc[-1]) if len(bars) else None)
                     except BrokerError as exc:
                         emit("BOOTSTRAP_DATA_WAIT", detail=str(exc))
-                return loop(broker, model, bars, path, engine, emit, first, cutoff, end)
+                return loop(broker, model, bars, path, engine, emit, first, cutoff, end, tap=tap)
             except KeyboardInterrupt:
                 return cleanup(engine, emit) if engine else 0
             except Exception as exc:
@@ -344,6 +356,8 @@ def main(argv=None):
                 return cleanup(engine, emit) if engine else 1
             finally:
                 # 계좌 정리는 잠금을 해제하기 전에 끝낸다.
+                if tap:
+                    tap.close()
                 if broker:
                     broker.stop_stream()
                 if store:
