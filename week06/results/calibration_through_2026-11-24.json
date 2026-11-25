@@ -1,0 +1,110 @@
+{
+  "state": "COMPLETE",
+  "requested_through_kst": "2026-11-24",
+  "massive_original_through_kst": "2026-11-17",
+  "original_trading_weekdays": 240,
+  "recent_coverage_kst": {
+    "2026-11-18": {
+      "source": "Massive",
+      "bars_by_window": {
+        "09:00–12:00": 36,
+        "21:00–24:00": 36
+      },
+      "complete": true
+    },
+    "2026-11-19": {
+      "source": "Massive",
+      "bars_by_window": {
+        "09:00–12:00": 36,
+        "21:00–24:00": 36
+      },
+      "complete": true
+    },
+    "2026-11-20": {
+      "source": "Massive",
+      "bars_by_window": {
+        "09:00–12:00": 36,
+        "21:00–24:00": 36
+      },
+      "complete": true
+    },
+    "2026-11-23": {
+      "source": "Massive",
+      "bars_by_window": {
+        "09:00–12:00": 36,
+        "21:00–24:00": 36
+      },
+      "complete": true
+    },
+    "2026-11-24": {
+      "source": "Massive",
+      "bars_by_window": {
+        "09:00–12:00": 36,
+        "21:00–24:00": 36
+      },
+      "complete": true
+    }
+  },
+  "incomplete_dates": [],
+  "method": {
+    "atr_completed_5m_bars": 12,
+    "holding_minutes": 30,
+    "entry": "5분봉 시가",
+    "stop_excursion_percentile": 60,
+    "target_excursion_percentile": 70,
+    "model": "5주차 고정 XGBoost, 예측 0.5 기준",
+    "role": "계수 산정, 독립 수익성 검증과 별개"
+  },
+  "massive_original_only": {
+    "09:00–12:00": {
+      "trades": 1055,
+      "trading_days": 211,
+      "first_day": "2025-12-24",
+      "last_day": "2026-11-17",
+      "long_trades": 451,
+      "median_atr_ticks": 60.75,
+      "stop_atr_multiplier": 1.2196,
+      "target_atr_multiplier": 1.8751,
+      "stop_ticks_at_median_atr": 75,
+      "target_ticks_at_median_atr": 114
+    },
+    "21:00–24:00": {
+      "trades": 1060,
+      "trading_days": 212,
+      "first_day": "2025-12-24",
+      "last_day": "2026-11-17",
+      "long_trades": 452,
+      "median_atr_ticks": 66.92,
+      "stop_atr_multiplier": 1.2755,
+      "target_atr_multiplier": 1.9561,
+      "stop_ticks_at_median_atr": 86,
+      "target_ticks_at_median_atr": 131
+    }
+  },
+  "including_available_recent_complete_days": {
+    "09:00–12:00": {
+      "trades": 1080,
+      "trading_days": 216,
+      "first_day": "2025-12-24",
+      "last_day": "2026-11-24",
+      "long_trades": 466,
+      "median_atr_ticks": 61.17,
+      "stop_atr_multiplier": 1.2258,
+      "target_atr_multiplier": 1.8672,
+      "stop_ticks_at_median_atr": 75,
+      "target_ticks_at_median_atr": 115
+    },
+    "21:00–24:00": {
+      "trades": 1085,
+      "trading_days": 217,
+      "first_day": "2025-12-24",
+      "last_day": "2026-11-24",
+      "long_trades": 464,
+      "median_atr_ticks": 66.42,
+      "stop_atr_multiplier": 1.2956,
+      "target_atr_multiplier": 1.9547,
+      "stop_ticks_at_median_atr": 87,
+      "target_ticks_at_median_atr": 130
+    }
+  }
+}

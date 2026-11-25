@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "mgc_240d_train230_test10_train24h_cd35483a5aa3",
+  "model_sha256": "46d748cc310d493312c7df5e54371c117b7cbf54e4faf81b761fc5a4a21a8cf4",
+  "metadata_sha256": "29fe7be308876567d083829b2580875bffe40ec48e2f2a9cf2302209b9e8dbda",
+  "manifest_sha256": "dbeb230fd1e085f92f815c3da2b6c6ad0c3945e3b1de29beea0bb0f15a9a09d0",
+  "training_dataset_sha256": "7cc635e5de85bf7703ce9f6ad08a6d67a753ee873e0b331958196ec9298a3385",
+  "source_csv_sha256": "e8d1fcfd0cd1a59ff49e7586a96fd1efd248c502661792e3787630a46ac9d686",
+  "volume_history_path": "trading/assets/volume_history.csv",
+  "volume_history_sha256": "27024a633db81106ba88595b7a0d10e329d32af6cc4313654ad425481f7dbead",
+  "volume_history_rows": 20514,
+  "source_ticker": "MGCZ6",
+  "feature_names": [
+    "return_5m",
+    "return_15m",
+    "return_30m",
+    "ema_gap",
+    "ema20_distance",
+    "ema20_slope_15m",
+    "volatility_60m",
+    "range_ratio",
+    "body_ratio",
+    "relative_volume",
+    "time_sin",
+    "time_cos"
+  ],
+  "runtime_features_sha256": "b134a860afd03e62fb59023092c5f6841d6dcd5b345440f1c908685cb54c11cc",
+  "volume_history_columns": [
+    "start_utc",
+    "ticker",
+    "volume"
+  ],
+  "source_csv_path": "data/bars_5min/MGC_2025-12-17_2026-11-17_240days_5min.csv"
+}
