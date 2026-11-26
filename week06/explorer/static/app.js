@@ -198,8 +198,13 @@ function datasetNote(day) {
 }
 
 /* ---------- 가격 차트 ---------- */
+function chartWidth() {
+  const main = document.querySelector('main');
+  const inner = (main ? main.clientWidth : window.innerWidth) - 36;
+  return Math.max(700, Math.round(inner - 420 - 12 - 2));
+}
 function priceChart(day, opts = {}) {
-  const W = opts.w || 1240, H = opts.h || 470, L = 58, R = 64, T = 14, B = 28;
+  const W = opts.w || chartWidth(), H = opts.h || 500, L = 58, R = 64, T = 14, B = 28;
   const bars = day.bars || [];
   const trades = day.trades.filter(t => t.entry_filled_at && t.entry_price);
   const lo = tms(day.date + 'T00:00:00+09:00');
@@ -220,38 +225,43 @@ function priceChart(day, opts = {}) {
   for (let v = Math.ceil(y0 / stepY) * stepY; v <= y1; v += stepY) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef1f4"/><text x="${W - R + 6}" y="${Y(v) + 4}" font-size="11" fill="#7a8592" font-family="Consolas">${v.toFixed(1)}</text>`;
   const span = x1 - x0, stepX = [5, 10, 15, 30, 60, 120, 180][[5, 10, 15, 30, 60, 120, 180].findIndex(m => span / (m * 60e3) <= 14)] || 240;
   for (let t = Math.ceil(x0 / (stepX * 60e3)) * stepX * 60e3; t <= x1; t += stepX * 60e3) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}" stroke="#f2f4f7"/><text x="${X(t)}" y="${H - 9}" font-size="11" fill="#7a8592" text-anchor="middle" font-family="Consolas">${kst(new Date(t).toISOString(), 'hm')}</text>`;
-  // 보유 구간과 손익절선
+  // 보유 구간과 손익절선(가격 글자는 선택 거래 또는 가장 최근 거래만 표시해 겹침 방지)
+  const labelled = new Set([S.tradeId, trades.length ? trades[trades.length - 1].trade_id : null]);
   for (const t of trades) {
+    const lab = labelled.has(t.trade_id);
     const a = tms(t.entry_filled_at), b = t.exit_filled_at ? tms(t.exit_filled_at) : (day.as_of ? tms(day.as_of) : Date.now());
     const sel = t.trade_id === S.tradeId;
     g += `<rect x="${X(a)}" y="${T}" width="${Math.max(1, X(b) - X(a))}" height="${H - T - B}" fill="${t.side === 'LONG' ? '#17824c' : '#c4332b'}" opacity="${sel ? .10 : .05}"/>`;
-    if (t.stop_price) g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(+t.stop_price)}" y2="${Y(+t.stop_price)}" stroke="#c4332b" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${X(a) + 3}" y="${Y(+t.stop_price) - 3}" font-size="10.5" fill="#c4332b" font-family="Consolas">SL ${price(t.stop_price)}</text>`;
-    if (t.target_price) g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(+t.target_price)}" y2="${Y(+t.target_price)}" stroke="#17824c" stroke-width="1.6" stroke-dasharray="5 3"/><text x="${X(a) + 3}" y="${Y(+t.target_price) - 3}" font-size="10.5" fill="#17824c" font-family="Consolas">TP ${price(t.target_price)}</text>`;
+    if (t.stop_price) g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(+t.stop_price)}" y2="${Y(+t.stop_price)}" stroke="#c4332b" stroke-width="1.6" stroke-dasharray="5 3"/>` + (lab ? `<text x="${X(a) + 3}" y="${Y(+t.stop_price) + 12}" font-size="11" fill="#c4332b" font-family="Consolas">SL ${price(t.stop_price)}</text>` : '');
+    if (t.target_price) g += `<line x1="${X(a)}" x2="${X(b)}" y1="${Y(+t.target_price)}" y2="${Y(+t.target_price)}" stroke="#17824c" stroke-width="1.6" stroke-dasharray="5 3"/>` + (lab ? `<text x="${X(a) + 3}" y="${Y(+t.target_price) - 4}" font-size="11" fill="#17824c" font-family="Consolas">TP ${price(t.target_price)}</text>` : '');
     if (t.exit_due && (!t.exit_filled_at || t.reason === 'TIME_EXIT')) { const d = tms(t.exit_due); if (d >= x0 && d <= x1) g += `<line x1="${X(d)}" x2="${X(d)}" y1="${T}" y2="${H - B}" stroke="#34475e" stroke-dasharray="2 3"/><text x="${X(d) + 2}" y="${T + 10}" font-size="10" fill="#34475e">시간청산 ${kst(t.exit_due, 'hm')}</text>`; }
   }
   // 캔들
   const cw = Math.max(2, Math.min(9, (X(300e3 + x0) - X(x0)) * 0.7));
   for (const b of bars) {
-    const t = tms(b.start_utc) + 150e3, up = b.close >= b.open, c = up ? '#17824c' : '#c4332b';
-    g += `<line x1="${X(t)}" x2="${X(t)}" y1="${Y(b.high)}" y2="${Y(b.low)}" stroke="${c}"/><rect x="${X(t) - cw / 2}" y="${Y(Math.max(b.open, b.close))}" width="${cw}" height="${Math.max(1, Math.abs(Y(b.open) - Y(b.close)))}" fill="${up ? '#fff' : c}" stroke="${c}"/>`;
+    // 국내 표기: 양봉(종가 ≥ 시가) 빨강, 음봉 파랑
+    const t = tms(b.start_utc) + 150e3, up = b.close >= b.open, c = up ? CANDLE_UP : CANDLE_DOWN;
+    g += `<line x1="${X(t)}" x2="${X(t)}" y1="${Y(b.high)}" y2="${Y(b.low)}" stroke="${c}"/><rect x="${X(t) - cw / 2}" y="${Y(Math.max(b.open, b.close))}" width="${cw}" height="${Math.max(1, Math.abs(Y(b.open) - Y(b.close)))}" fill="${c}" stroke="${c}"/>`;
   }
   // 관측 최종가(실제 수신값만, 점으로)
   if (obs.length && !bars.length) for (const o of obs) if (o.quote && o.quote.last) g += `<circle cx="${X(tms(o.time_utc))}" cy="${Y(+o.quote.last)}" r="1.4" fill="#7a8592"/>`;
   // 체결 표식
   for (const t of trades) {
+    const lab = labelled.has(t.trade_id);
     const a = tms(t.entry_filled_at), ey = Y(+t.entry_price), up = t.side === 'LONG';
     const sel = t.trade_id === S.tradeId;
     g += `<path d="${up ? `M${X(a)},${ey - 1} l-7,12 l14,0 z` : `M${X(a)},${ey + 1} l-7,-12 l14,0 z`}" fill="${up ? '#17824c' : '#c4332b'}" stroke="#fff" stroke-width="1"/>`;
     g += `<text x="${X(a)}" y="${up ? ey + 24 : ey - 16}" font-size="11" font-weight="700" text-anchor="middle" fill="${sel ? '#1f5fbf' : '#13294b'}" font-family="Consolas">${t.trade_no ? '#' + t.trade_no : ''}</text>`;
-    if (t.trigger_price && t.trigger_at) { const tt = tms(t.trigger_at); g += `<circle cx="${X(tt)}" cy="${Y(+t.trigger_price)}" r="5" fill="#fff" stroke="#d9480f" stroke-width="2"/><text x="${X(tt) + 7}" y="${Y(+t.trigger_price) + 4}" font-size="10.5" fill="#d9480f" font-family="Consolas">발동 ${price(t.trigger_price)}</text>`; }
+    if (t.trigger_price && t.trigger_at) { const tt = tms(t.trigger_at); g += `<circle cx="${X(tt)}" cy="${Y(+t.trigger_price)}" r="5" fill="#fff" stroke="#d9480f" stroke-width="2"/>` + (lab ? `<text x="${X(tt) + 7}" y="${Y(+t.trigger_price) + 16}" font-size="11" fill="#d9480f" font-family="Consolas">발동 ${price(t.trigger_price)}</text>` : ''); }
     else if (t.trigger_price && t.exit_filled_at) { const tt = tms(t.exit_filled_at); g += `<line x1="${X(tt) - 14}" x2="${X(tt)}" y1="${Y(+t.trigger_price)}" y2="${Y(+t.trigger_price)}" stroke="#d9480f" stroke-width="2"/><text x="${X(tt) - 16}" y="${Y(+t.trigger_price) + 4}" font-size="10.5" fill="#d9480f" text-anchor="end" font-family="Consolas">발동호가 ${price(t.trigger_price)} (보고서·시각 미상)</text>`; }
-    if (t.exit_filled_at && t.exit_price) { const b = tms(t.exit_filled_at), y = Y(+t.exit_price); g += `<path d="M${X(b) - 5},${y - 5} l10,10 M${X(b) + 5},${y - 5} l-10,10" stroke="#13294b" stroke-width="2.4"/><text x="${X(b) + 7}" y="${y + 4}" font-size="11" fill="#13294b" font-family="Consolas">${price(t.exit_price)} ${({ STOP_LOSS: 'SL', TAKE_PROFIT: 'TP', TIME_EXIT: 'T' })[t.reason] || ''}</text>`; }
+    if (t.exit_filled_at && t.exit_price) { const b = tms(t.exit_filled_at), y = Y(+t.exit_price); g += `<path d="M${X(b) - 5},${y - 5} l10,10 M${X(b) + 5},${y - 5} l-10,10" stroke="#13294b" stroke-width="2.4"/>` + (lab ? `<text x="${X(b) + 7}" y="${y + 4}" font-size="11" fill="#13294b" font-family="Consolas">${price(t.exit_price)} ${({ STOP_LOSS: 'SL', TAKE_PROFIT: 'TP', TIME_EXIT: 'T' })[t.reason] || ''}</text>` : ''); }
   }
   if (day.as_of) { const a = tms(day.as_of); g += `<line x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B}" stroke="#1f5fbf" stroke-width="1.5"/><text x="${X(a) - 3}" y="${H - B - 4}" font-size="10.5" fill="#1f5fbf" text-anchor="end">재생 기준 ${kst(day.as_of, 'time')}</text>`; }
   if (opts.focusEvent) { const a = tms(opts.focusEvent); if (a >= x0 && a <= x1) g += `<line x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B}" stroke="#d9480f" stroke-width="1" stroke-dasharray="3 2"/>`; }
   g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="#dfe4ea"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;height:auto">${g}</svg>`;
 }
+const CANDLE_UP = '#d6303a', CANDLE_DOWN = '#1f5fbf';
 function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
 
 /* ---------- Live Trading ---------- */
@@ -298,7 +308,7 @@ function riskMonitor(day) {
     ['청산 가능 호가', exitPx ? `${price(exitPx)} (${t.executable_basis})` : '—', exitPx ? 'OBSERVATION' : null],
     ['손절선까지', t && t.ticks_to_stop !== undefined ? tk(t.ticks_to_stop) : '—', t && t.ticks_to_stop !== undefined ? 'DERIVED' : null],
     ['익절선까지', t && t.ticks_to_target !== undefined ? tk(t.ticks_to_target) : '—', t && t.ticks_to_target !== undefined ? 'DERIVED' : null],
-    ['시간 청산 예정', tr.exit_due ? kst(tr.exit_due, 'time') + (t && t.remaining_hold_s !== null ? ` (남은 ${secs(t.remaining_hold_s)})` : '') : '—', tr.exit_due ? 'LEDGER' : null],
+    ['시간 청산 예정', (t && t.exit_due) || tr.exit_due ? kst((t && t.exit_due) || tr.exit_due, 'time') + (t && t.remaining_hold_s !== null && t.remaining_hold_s !== undefined ? ` (남은 ${secs(t.remaining_hold_s)})` : '') : '—', t && t.exit_due ? t.exit_due_basis : (tr.exit_due ? 'LEDGER' : null)],
     ['현재 손익', t && t.unrealized_usd_at_book !== undefined ? `<span class="${sgn(t.unrealized_usd_at_book)}">${usd(t.unrealized_usd_at_book)}</span> (호가 기준 추정)` : (tr.gross_pnl_usd ? `<span class="${sgn(tr.gross_pnl_usd)}">${usd(tr.gross_pnl_usd)}</span> 실현` : '—'), t ? 'DERIVED' : ev.gross_pnl_usd],
   ];
   let meter = '';
@@ -345,7 +355,7 @@ function renderLive(day) {
   $('#main').innerHTML = `${datasetNote(day)}${kpiTiles(day)}
   <div class="livegrid"><div class="grid">
     <div class="panel chartbox"><h3>MGCZ26 5분봉 · 진입/청산·ATR 손익절선 <span class="grow"></span><span class="small muted">${barNote}</span></h3>${priceChart(day, { focusEvent: focusEv && focusEv.event_time_utc })}
-      <div class="legend"><span><i style="border-color:#17824c"></i>LONG 진입 ▲</span><span><i style="border-color:#c4332b"></i>SHORT 진입 ▼</span><span><i style="border-color:#c4332b;border-top-style:dashed"></i>ATR 손절가(SL)</span><span><i style="border-color:#17824c;border-top-style:dashed"></i>ATR 익절가(TP)</span><span>○ 청산 발동 호가</span><span>✕ 실제 청산 체결가</span><span><i style="border-color:#34475e;border-top-style:dotted"></i>시간 청산 예정</span><span>음영 = 포지션 보유 구간</span></div></div>
+      <div class="legend"><span><b style="display:inline-block;width:9px;height:11px;background:#d6303a;vertical-align:middle;margin-right:4px"></b>양봉</span><span><b style="display:inline-block;width:9px;height:11px;background:#1f5fbf;vertical-align:middle;margin-right:4px"></b>음봉</span><span><i style="border-color:#17824c"></i>LONG 진입 ▲</span><span><i style="border-color:#c4332b"></i>SHORT 진입 ▼</span><span><i style="border-color:#c4332b;border-top-style:dashed"></i>ATR 손절가(SL)</span><span><i style="border-color:#17824c;border-top-style:dashed"></i>ATR 익절가(TP)</span><span>○ 청산 발동 호가</span><span>✕ 실제 청산 체결가</span><span><i style="border-color:#34475e;border-top-style:dotted"></i>시간 청산 예정</span><span>음영 = 포지션 보유 구간</span></div></div>
     <div class="panel"><h3>거래 원장 <span class="grow"></span><span class="small muted">행 클릭 → 거래 선택</span></h3>${tradeStrip(day)}</div>
   </div><div class="grid">${riskMonitor(day)}<div class="panel"><h3>최근 판단 이벤트</h3>${recentEvents(day)}</div></div></div>`;
   bindRows();
@@ -626,4 +636,6 @@ async function boot() {
     }
   }, 3000);
 }
+let resizeTimer = null;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (S.day && S.page === 'live') renderLive(S.day); }, 200); });
 boot().catch(e => { document.getElementById('main').innerHTML = `<div class="note bad">초기화 실패: ${esc(e.message)}</div>`; });

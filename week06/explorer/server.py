@@ -61,7 +61,7 @@ class Dataset:
             if row.get("kind") == "bars":
                 continue
             when = parse_time(row["time_utc"])
-            if last is None or (when - last).total_seconds() >= 5:
+            if last is None or (when - last).total_seconds() >= 2:
                 thinned.append(row)
                 last = when
         if model["observations"] and (not thinned or thinned[-1] is not model["observations"][-1]):

@@ -331,6 +331,13 @@ def risk_monitor(day: dict, cut) -> dict:
     monitor = {"position": state.get("position") if obs else None, "observation_at": (obs or {}).get("time_utc"),
                "observation_age_s": round((now - parse_time(obs["time_utc"])).total_seconds(), 1) if obs else None,
                "quote": quote or None, "state": state or None, "trade": None, "evidence": "OBSERVATION" if obs else None}
+    # 관측 행보다 최신인 엔진 이벤트(events.jsonl의 position)가 있으면 그 값을 쓴다(관측은 1~2초 간격 복사본).
+    engine_rows = [e for e in day["events"] if e.get("log_kind") == "events" and "position" in e["event_payload"]]
+    if engine_rows:
+        last_engine = engine_rows[-1]
+        if not obs or parse_time(last_engine["event_time_utc"]) > parse_time(obs["time_utc"]):
+            monitor["position"] = last_engine["event_payload"]["position"]
+            monitor["position_source"] = "RAW_LOG"
     book_at = parse_time(quote.get("book_received_at")) if quote else None
     monitor["book_age_s"] = round((now - book_at).total_seconds(), 1) if book_at else None
     monitor["book_fresh"] = monitor["book_age_s"] is not None and 0 <= monitor["book_age_s"] <= 15
@@ -343,6 +350,16 @@ def risk_monitor(day: dict, cut) -> dict:
             "exit_due": trade["exit_due"] or state.get("exit_due"), "window": trade.get("window"),
             "planned_loss_usd": trade.get("planned_loss_usd"), "executable_exit_price": exit_price,
             "executable_basis": "BEST_BID" if side == "LONG" else "BEST_ASK"}
+    info["exit_due_basis"] = "LEDGER" if trade["exit_due"] else ("OBSERVATION" if state.get("exit_due") else None)
+    if not info["exit_due"] and trade.get("decision_at"):
+        # 엔진 규칙: min(신호+30분, 실행 종료, 당일 23:50). 실행 종료는 SCHEDULED end_kst.
+        decision = parse_time(trade["decision_at"])
+        ends = [parse_time(s["scheduled"]["end_kst"]) for s in day.get("sessions", [])
+                if s.get("scheduled") and s["scheduled"].get("end_kst") and parse_time(s["start_utc"]) <= decision]
+        due_at = decision + timedelta(minutes=30)
+        if ends:
+            due_at = min(due_at, ends[-1])
+        info["exit_due"], info["exit_due_basis"] = iso_utc(due_at), "DERIVED"
     due = parse_time(info["exit_due"])
     info["remaining_hold_s"] = round((due - now).total_seconds()) if due else None
     if exit_price is not None and trade["entry_price"]:

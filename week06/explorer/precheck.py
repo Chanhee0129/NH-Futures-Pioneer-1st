@@ -96,6 +96,31 @@ def run_probe(timeout=150):
             "stderr_tail": proc.stderr[-600:] if proc.returncode else ""}
 
 
+def stream_check(seconds=45):
+    """probe의 12초 대기가 짧을 때 쓰는 보조 점검: 주문 경로를 끈 브로커로 실시간 체결·호가만 확인한다."""
+    import time
+    from week06.trading.nh import DemoBroker
+    broker = DemoBroker(WEEK06, enable_orders=False, emit=lambda *a, **k: None)
+    broker.authenticate()
+    broker.start_stream()
+    started, deadline = time.monotonic(), time.monotonic() + seconds
+    try:
+        while time.monotonic() < deadline:
+            q = broker.get_quote()
+            if q and q.get("book_received_at") and q.get("observed_at"):
+                now = datetime.now(UTC)
+                book = (now - parse_time(q["book_received_at"])).total_seconds()
+                trade = (now - parse_time(q["observed_at"])).total_seconds()
+                if book <= 15 and trade <= 15:
+                    return {"ok": True, "first_fresh_after_s": round(time.monotonic() - started, 1),
+                            "book_age_s": round(book, 2), "trade_age_s": round(trade, 2),
+                            "bid": q.get("bid"), "ask": q.get("ask"), "last": q.get("last")}
+            time.sleep(0.5)
+        return {"ok": False, "detail": f"{seconds}초 안에 신선한 체결·호가 없음"}
+    finally:
+        broker.stop_stream()
+
+
 def summarize(probe):
     by = {}
     for e in probe["events"]:
@@ -164,6 +189,9 @@ def main(argv=None):
         checks["atr_ready"] = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"}
     p = checks["probe"]
     quote_ok = p.get("stream_ready") is True and p.get("quote_age_at_probe_s") is not None and p["quote_age_at_probe_s"] <= 15
+    if not quote_ok and p.get("exit_code") is not None and checks["env"]["ok"]:
+        checks["stream_supplement"] = stream_check()
+        quote_ok = checks["stream_supplement"].get("ok") is True
     required = {
         "DEMO 환경(NH_ENV=DEMO, 모의 호스트, 키 존재)": checks["env"]["ok"],
         "모델 파일·해시 검증(FrozenModel)": checks["model"]["ok"],
@@ -171,11 +199,10 @@ def main(argv=None):
         "복구 상태 정상(포지션 0·미체결 없음·정지 아님)": checks["recovery_state"]["ok"],
         "계약 유효(최종 거래일 이전)": bool(checks["contract"]["ok"]),
         "평일·신규 진입 마감 전": checks["session_window"]["ok"],
-        "probe 종료 코드 0": p.get("exit_code") == 0,
+        "probe 실행(주문 없음)": p.get("exit_code") in (0, 2) and not p.get("startup_failed"),
         "NH REST 인증·분봉 조회": bool(p.get("bars")),
         "모델 예측 준비(model_ready)": p.get("model_ready") is True,
-        "WebSocket 체결·호가 수신(stream_ready)": p.get("stream_ready") is True,
-        "호가 신선도 ≤15초": quote_ok,
+        "WebSocket 체결·호가 수신·신선도 ≤15초(probe 또는 보조 점검)": quote_ok,
         "계좌 조회: 포지션 0": p.get("account_position") == 0,
         "계좌 조회: 미체결 0": p.get("account_pending_orders") == 0,
         "ATR 계산 완성봉 확보": checks["atr_ready"].get("ok") is True,

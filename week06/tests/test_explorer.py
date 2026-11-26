@@ -254,7 +254,14 @@ class GoldenNovember25Tests(unittest.TestCase):
     def test_no_fabricated_signal_or_quotes(self):
         self.assertFalse(any(e["event_type"] == "SIGNAL" for e in self.day["events"]))
         self.assertTrue(all(t["probability_up"] is None for t in self.day["trades"]))
-        self.assertEqual(self.day["bars"], [])
+        # 5분봉은 NH 캐시(엔진이 실제로 받은 봉)에서만 온다. 캐시가 없으면 비어 있어야 한다.
+        self.assertIn(self.day["bar_source"], ("NONE", "CACHE"))
+        if self.day["bar_source"] == "NONE":
+            self.assertEqual(self.day["bars"], [])
+        else:
+            from week06.explorer.collector import read_bars_csv
+            cached = {b["start_utc"]: b for b in read_bars_csv(WEEK06 / "results/trading/MGCZ26/cache/MGCZ26.csv")}
+            self.assertTrue(all(cached.get(b["start_utc"]) == b for b in self.day["bars"]))
         self.assertEqual(self.day["reconciliation"]["status"], "PASS_REPORT_DERIVED")
 
 
