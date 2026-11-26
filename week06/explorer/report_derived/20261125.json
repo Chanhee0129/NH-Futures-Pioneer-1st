@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-25",
+  "evidence_status": "REPORT_DERIVED",
+  "source": "week06/docs/2026-11-25-trading-report.md",
+  "note": "11월 25일은 trades.csv만 저장소에 있고 runtime.jsonl, events.jsonl, state.json, NH 5분봉 캐시는 없다. 아래 값은 사후 보고서에서 옮긴 것이며 원본 로그로 확인한 값이 아니다.",
+  "trades": [
+    {
+      "trade_id": "31bf7328e4aab3855f60d07d025bceb66e926e0f849bd4e8f10d610dc3973be0",
+      "trade_no": 5,
+      "stop_price": "3478.8",
+      "trigger_price": "3477.7",
+      "trigger_side": "BID",
+      "citation": "week06/docs/2026-11-25-trading-report.md:29",
+      "trigger_time": null,
+      "trigger_time_note": "보고서에 발동 시각이 없다. 청산 체결(22:39:19) 이전이라는 것만 알 수 있다."
+    }
+  ],
+  "session": {
+    "flat_confirmed_kst": "2026-11-25T23:50:01+09:00",
+    "flat_citation": "week06/docs/2026-11-25-trading-report.md:30",
+    "final_position": 0,
+    "final_open_orders": 0,
+    "final_citation": "week06/docs/2026-11-25-trading-report.md:3",
+    "window_kst": "21:00~23:50",
+    "window_citation": "week06/docs/2026-11-25-trading-report.md:3"
+  },
+  "risk_monitor": {
+    "book_unavailable_count": 9,
+    "recovered_count": 9,
+    "longest_gap_seconds": 8.5,
+    "citation": "week06/docs/2026-11-25-trading-report.md:30"
+  },
+  "stop_excess_total_usd": 54,
+  "stop_excess_citation": "week06/docs/2026-11-25-trading-report.md:29",
+  "fee_estimate_per_trade_usd": 4,
+  "fee_citation": "week06/docs/2026-11-25-trading-report.md:3",
+  "loss_limits": "거래당·일일 금액 손실 한도 해제(ATR_ONLY)",
+  "loss_limits_citation": "week06/docs/2026-11-25-trading-report.md:9"
+}
