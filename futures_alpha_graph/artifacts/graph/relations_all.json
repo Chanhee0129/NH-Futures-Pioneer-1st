@@ -1,0 +1,1380 @@
+{
+  "llm": [
+    {
+      "relation_id": "R01",
+      "source_product": "CL",
+      "target_product": "HO",
+      "relationship_type": "SUPPLY_CHAIN",
+      "economic_mechanism": "Crude is the main refinery input and heating oil (ULSD) is a major distillate output. The HO-CL crack spread reflects refining margins. Crude-wide shocks (OPEC, geopolitics, macro) move both legs. Distillate-specific shocks (European diesel tightness, refinery outages) move the crack.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Expect positive co-movement of returns. Crude-wide news should hit both legs nearly simultaneously. In European hours, distillate-specific news may show up in HO first. Testable as a lead-lag in 5-min returns or as mean reversion of the crack spread residual.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P05",
+        "D03"
+      ],
+      "applicability_conditions": [
+        "Both contracts liquid in the front month",
+        "No roll mismatch between legs (use same delivery month or adjust)"
+      ],
+      "potential_failure_conditions": [
+        "Refinery outages or seasonal distillate shocks that move the crack structurally",
+        "Roll dates differing between CL and HO continuous series",
+        "Thin European-morning liquidity makes stale prices look like lead-lag"
+      ],
+      "required_data": [
+        "CL and HO 5-min close/ret",
+        "Contract months per bar for roll alignment",
+        "Volume per bar for liquidity filter"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "CL is quoted in USD/bbl on 1,000 bbl. HO is quoted in USD/gal on 42,000 gal, which also equals 1,000 bbl. Multiply HO by 42 to get USD/bbl. Crack = 42*HO - CL. One-to-one contracts are volume-matched. Verify NH price scaling via D02/D03.",
+      "intraday_relevance": "Moderate. The 06:00-09:00 UTC window overlaps European diesel trading (ICE gasoil is not in the universe), so distillate news may be priced in HO before CL. P05's abstract reports fast-decaying cross-commodity predictability. Any effect is likely concentrated in the first 5-15 minutes after news.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R01",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. HO tick 0.0001 = 4.2 USD on 42,000 gal implies USD/gal. 42,000 gal = 1,000 bbl, so crack = 42*HO - CL in USD/bbl and 1:1 contracts are volume-matched. NH price scaling still needs D02/D03 confirmation.",
+        "issues": [
+          "P05 was read as abstract only. It reports generic cross-commodity 1-min predictability, not the crack-spread mechanism or HO leading in European hours. D03 is a spec source, not evidence for the mechanism.",
+          "The 5-15 minute concentration claim is not in any cited source.",
+          "Uncertainty LOW fits contemporaneous co-movement but not the lead-lag or crack-reversion claims.",
+          "European distillate news is mostly priced in ICE gasoil, which is outside the universe. The HO-first claim is therefore untestable as a channel."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R02",
+      "source_product": "CL",
+      "target_product": "RB",
+      "relationship_type": "SUPPLY_CHAIN",
+      "economic_mechanism": "Gasoline is the largest refined product from crude. The RB-CL gasoline crack reflects refining margin and US driving-season demand. Crude-level shocks transmit to RB through input costs.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive co-movement. CL, as the more liquid and globally watched leg, is hypothesised to lead RB on crude-wide news. RB-specific deviations in the crack may mean-revert intraday.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P05",
+        "D03"
+      ],
+      "applicability_conditions": [
+        "Crude-driven rather than gasoline-specific news",
+        "Adequate RB volume in the window"
+      ],
+      "potential_failure_conditions": [
+        "RBOB seasonal specification changes (summer/winter grade) around rolls",
+        "US-specific gasoline inventory news, which is released outside this window",
+        "Very low RB volume in Asian/European hours"
+      ],
+      "required_data": [
+        "CL and RB 5-min ret",
+        "Volume",
+        "Roll/contract-month mapping"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "RB is quoted in USD/gal on 42,000 gal (1,000 bbl). Multiply by 42 for USD/bbl to compare with CL. Crack = 42*RB - CL.",
+      "intraday_relevance": "Low to moderate. RB is a US-centric product and is thin during 15:00-18:00 KST, so a lag from CL to RB is plausible. However, wide spreads may eat any edge.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R02",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. RB is USD/gal on 42,000 gal (1,000 bbl), so crack = 42*RB - CL.",
+        "issues": [
+          "P05 (abstract only) does not establish CL leading RB specifically.",
+          "RB is thin in 15:00-18:00 KST, so stale RB prices can mimic lag. Spread costs are likely to dominate.",
+          "Seasonal RVP grade changes create roll discontinuities in continuous RB series."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R03",
+      "source_product": "ZS",
+      "target_product": "ZM",
+      "relationship_type": "SUPPLY_CHAIN",
+      "economic_mechanism": "Soybeans are crushed into meal (about 44 lb/bu) and oil (about 11 lb/bu). The board crush margin ties the three prices together.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive co-movement. Deviations of the crush margin from its recent level may revert as processors arbitrage.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P03"
+      ],
+      "applicability_conditions": [
+        "All crush legs trading (CBOT overnight session)",
+        "Use the crush margin rather than the raw price ratio"
+      ],
+      "potential_failure_conditions": [
+        "Meal-specific demand shocks such as Argentine export disruptions",
+        "Crush margin is non-stationary over long horizons",
+        "Very thin overnight liquidity"
+      ],
+      "required_data": [
+        "ZS, ZM, ZL 5-min close",
+        "Volume",
+        "Contract months"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "ZS is in USD/bu on 5,000 bu (per NH tick 0.0025 = 12.5 USD). ZM is in USD/short ton on 100 tons. Board crush per bu = 0.022*ZM + 0.11*ZL(cents/lb) - ZS. Confirm NH price scaling in D02/D03 because CBOT quotes ZS in cents.",
+      "intraday_relevance": "Probably weak. Grains are thin in the 06:00-09:00 UTC window (CBOT overnight session). P03 pairs/cointegration logic applies in principle but was tested on Chinese index series, not CBOT.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R03",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "Formula is correct if ZS is in USD/bu, ZM in USD/short ton and ZL in cents/lb. Check: 44 lb/2000 = 0.022 tons, and 11 lb x cents/lb /100 = 0.11*ZL USD. NH metadata implies mixed scaling: ZS is USD/bu (tick 0.0025 = 12.5 on 5,000) and ZL is cents/lb (unit 600). This must be verified in D02/D03.",
+        "issues": [
+          "P03 tested cointegration on Chinese commodity index series. It does not cover the CBOT crush or processor arbitrage.",
+          "Processor arbitrage operates over days to weeks. It does not imply intraday reversion of the crush margin.",
+          "The relation is labelled ZS->ZM but requires ZL as a third leg.",
+          "Board crush uses conventional yields (44/11). Actual meal yield is higher, so the level is approximate.",
+          "Thin overnight CBOT liquidity in the window."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R04",
+      "source_product": "ZS",
+      "target_product": "ZL",
+      "relationship_type": "SUPPLY_CHAIN",
+      "economic_mechanism": "Soybean oil is a co-product of crushing. Bean supply shocks move oil through crush economics. Oil also has an independent vegetable-oil and biofuel demand component.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive co-movement, weaker than ZS-ZM when energy or palm oil drives ZL.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Soy-complex-wide news (weather, US-China trade)"
+      ],
+      "potential_failure_conditions": [
+        "Biofuel policy news (RVO/RIN) that moves ZL alone",
+        "Palm oil moves in Asian hours"
+      ],
+      "required_data": [
+        "ZS and ZL 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "ZL is quoted in US cents/lb. NH lists unit 600 with tick 0.01 = 6 USD, consistent with a 60,000 lb contract. Contribution to crush = 0.11*ZL/100 USD per bu of ZS. Verify scaling.",
+      "intraday_relevance": "Weak in the window. However, Malaysian palm oil trades in Asian hours and could make ZL the information-rich leg early in the window. This is a hypothesis only; palm oil is not in the universe.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R04",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "ERROR: if ZL is in cents/lb, the oil contribution is 11 lb x ZL cents /100 = 0.11*ZL USD per bu, not 0.11*ZL/100. This is inconsistent with R03 and off by a factor of 100. A return-based co-movement test is unaffected.",
+        "issues": [
+          "Unit note has a 100x scaling error; fix before any crush-level computation.",
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "Palm oil is outside the universe, so the hypothesised ZL-leading channel cannot be conditioned on."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R05",
+      "source_product": "HO",
+      "target_product": "ZL",
+      "relationship_type": "SUBSTITUTE",
+      "economic_mechanism": "Soybean oil is a major feedstock for US biodiesel and renewable diesel, which substitute for petroleum diesel. Higher diesel prices raise the value of soybean oil as a feedstock.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive co-movement. HO, which is more liquid during European hours, is hypothesised to lead ZL.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Biofuel blending economics binding",
+        "Energy-driven rather than ag-driven moves"
+      ],
+      "potential_failure_conditions": [
+        "Policy (RIN/RVO, tax credits) dominates feedstock value",
+        "The link is regime-dependent and may be weak at 5-min horizons",
+        "ZL illiquidity"
+      ],
+      "required_data": [
+        "HO and ZL 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "HIGH",
+      "unit_note": "HO is in USD/gal. ZL is in cents/lb. Roughly 7.5-7.7 lb of soybean oil per gallon of biodiesel. Compare HO USD/gal against ZL*7.5/100 USD per gallon-equivalent.",
+      "intraday_relevance": "Speculative. A lag is possible because ZL is thin in the window, but the economic link is mostly a slow-moving, multi-day effect.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R05",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. ZL (cents/lb) x 7.5 lb/gal /100 gives USD/gal-equivalent, comparable to HO in USD/gal. The feedstock yield is approximate.",
+        "issues": [
+          "The proposal itself concedes the link is a slow, multi-day, policy-driven effect (RIN/RVO, tax credits). The 5-min HO->ZL lead is not supported by the mechanism.",
+          "Classing this as SUBSTITUTE is loose: ZL is a feedstock for a substitute fuel, not a direct substitute for HO.",
+          "ZL illiquidity in the window makes lag tests prone to stale-price artefacts."
+        ],
+        "verdict": "WEAK"
+      },
+      "status": "HYPOTHESIS",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R06",
+      "source_product": "ZC",
+      "target_product": "ZW",
+      "relationship_type": "SUBSTITUTE",
+      "economic_mechanism": "Corn and feed-quality wheat substitute in livestock rations. Both share weather, freight, USD and macro exposure.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive co-movement. The wheat-corn spread may mean-revert absent wheat-specific shocks.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P02"
+      ],
+      "applicability_conditions": [
+        "No major Black Sea or geopolitical wheat shock"
+      ],
+      "potential_failure_conditions": [
+        "Wheat-specific export or geopolitical news, which may arrive in European hours",
+        "Thin overnight trading"
+      ],
+      "required_data": [
+        "ZC and ZW 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "Both are on 5,000 bu with the same NH price scaling (USD/bu per NH tick). Corn is 56 lb/bu and wheat 60 lb/bu, so per-weight comparisons need adjustment.",
+      "intraday_relevance": "Possibly relevant because Black Sea and European wheat news arrives in this window and may move ZW before ZC. Liquidity is low.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R06",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Both are 5,000 bu with the same NH scaling. The 56 vs 60 lb/bu adjustment is correctly noted for per-weight comparisons.",
+        "issues": [
+          "P02 was read as abstract only. It covers network momentum across 32 commodities, not corn-wheat substitution or spread reversion; the project's factor is its own design.",
+          "Wheat-corn spread mean reversion is not assured, because the spread trends over long periods.",
+          "Thin overnight liquidity."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R07",
+      "source_product": "CL",
+      "target_product": "CL:M2",
+      "relationship_type": "TERM_STRUCTURE",
+      "economic_mechanism": "Front and next-month crude are linked by storage and carry. Prompt supply news moves the front more than the back. Index roll flows trade the spread around scheduled roll windows.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Expect very high correlation. The front month, being more liquid, is hypothesised to lead M2. Calendar spread deviations may revert unless prompt fundamentals shift.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "D02"
+      ],
+      "applicability_conditions": [
+        "Both months liquid (away from expiry)",
+        "M2 bars available from the NH listing"
+      ],
+      "potential_failure_conditions": [
+        "Near expiry, the front decouples (physical delivery squeeze)",
+        "M2 may be too illiquid in 5-min bars, giving stale prices",
+        "Continuous-series roll logic creates artefacts"
+      ],
+      "required_data": [
+        "Front and second-month CL 5-min close (separate contracts)",
+        "Volume per contract",
+        "Expiry calendar from D02"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "Same units (USD/bbl, 1,000 bbl). The spread is a direct price difference; no conversion is needed.",
+      "intraday_relevance": "Moderate for spread mean reversion. Major index roll flows occur in US hours, so they are probably less relevant in this window.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R07",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Same units, so the calendar spread is a direct price difference. However, CL:M2 is not a separate product in NH metadata. It requires per-contract 5-min bars, and historical M2 bar availability from NH is unverified (D02 only lists contracts and expiries).",
+        "issues": [
+          "Data availability for the second-month contract history must be confirmed first.",
+          "The front month is not always the more liquid leg. Liquidity migrates to M2 before expiry, so the 'front leads' assumption flips in roll periods.",
+          "Uncertainty LOW is fine for correlation but not for lead-lag."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R08",
+      "source_product": "FGBL",
+      "target_product": "ZN",
+      "relationship_type": "INFORMATION_DIFFUSION",
+      "economic_mechanism": "During the European morning the Bund is the primary venue for global duration price discovery. Euro-area data (flash PMIs, German state CPI, ECB speakers) are priced in the Bund first. Through global term-premium and rate-expectation linkages, the move transmits to US Treasuries.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive price co-movement. Bund moves during the window are hypothesised to lead ZN at 5-15 minute horizons, with a beta below 1.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "European data or ECB news in the window",
+        "Eurex trading active (after Eurex open, roughly 06:00-07:00 UTC depending on DST)"
+      ],
+      "potential_failure_conditions": [
+        "US-specific news (Fed speakers, Treasury supply) dominates",
+        "Correlation regimes shift when policy divergence is high",
+        "Simultaneous pricing by cross-market arbitrageurs leaves no exploitable lag"
+      ],
+      "required_data": [
+        "FGBL and ZN 5-min ret",
+        "Economic calendar timestamps (external)",
+        "Volume"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "FGBL is in EUR on 100,000 EUR notional with a 6% coupon (tick 0.01 = 10 EUR). ZN is in USD on 100,000 USD notional (tick 1/64 = 15.625 USD). Compare yield or DV01-weighted returns. Hedge ratio = DV01_ZN/DV01_FGBL, adjusted by EURUSD (6E) for P&L.",
+      "intraday_relevance": "High. This is the most natural lead-lag hypothesis for the 15:00-18:00 KST window, since European rates news arrives while US markets are quiet.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R08",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "Computable. FGBL: 100k EUR, 6% coupon, tick 10 EUR. ZN: 100k USD, tick 1/64 = 15.625 USD. DV01 weighting plus EURUSD (6E) for P&L is correct in principle, but the hedge-ratio orientation is ambiguous: ZN per FGBL = DV01_FGBL/DV01_ZN. DV01/CTD inputs are external.",
+        "issues": [
+          "Factual error: Eurex Bund trading starts 01:10 CET (NH 09:10 KST), not 06:00-07:00 UTC. That time is the cash/European-open liquidity ramp, not the exchange open.",
+          "No cited source; the Bund-leads literature is not in the evidence set.",
+          "An exploitable 5-15 min lag may be arbitraged to seconds."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R09",
+      "source_product": "FGBL",
+      "target_product": "FOAT",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Both are 10-year euro-area government bond futures sharing the ECB rate and Bund term-premium factor. The OAT-Bund spread adds French sovereign/political risk.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Strong positive co-movement. Spread residuals may revert intraday unless French-specific risk news arrives.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P03"
+      ],
+      "applicability_conditions": [
+        "Calm French political/fiscal backdrop"
+      ],
+      "potential_failure_conditions": [
+        "French political or fiscal events, rating actions",
+        "Spread trending regimes"
+      ],
+      "required_data": [
+        "FGBL and FOAT 5-min close/ret",
+        "Volume"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "Both are in EUR on 100,000 EUR notional with 0.01 = 10 EUR ticks. Duration and CTD differ, so weight by DV01 ratio rather than 1:1.",
+      "intraday_relevance": "High. Both trade actively in the European morning, so spread mean reversion at 5-60 minutes is testable.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R09",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Both are 100k EUR notional with 10 EUR ticks. The DV01 ratio requires CTD/duration estimates not supplied by NH.",
+        "issues": [
+          "P03 is cointegration on Chinese commodity indices with costs not quantified. It does not cover sovereign spread dynamics.",
+          "Uncertainty LOW is optimistic given recent French political spread-trending regimes."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R10",
+      "source_product": "ZF",
+      "target_product": "ZN",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Adjacent points on the US Treasury curve load heavily on the same level factor (expected policy path plus term premium).",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Very high positive correlation. The DV01-neutral 5s10s spread may show mean-reverting residuals.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "No curve-specific event such as a 5y/10y auction"
+      ],
+      "potential_failure_conditions": [
+        "Curve steepening/flattening trends on policy repricing",
+        "CTD switches altering futures DV01"
+      ],
+      "required_data": [
+        "ZF and ZN 5-min ret",
+        "CTD/DV01 estimates (not from NH; approximate)"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "Both are on 100,000 USD notional. ZF ticks are 1/128 (7.8125 USD); ZN ticks are 1/64 (15.625 USD). Weight by DV01 ratio, roughly 1.4-1.6 ZF per ZN. The exact ratio depends on CTD and must be estimated.",
+      "intraday_relevance": "Moderate. Spread residual reversion is testable, but in the window US curve moves are mostly driven by spillover from Europe.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R10",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. ZF tick 1/128 = 7.8125 and ZN tick 1/64 = 15.625 on 100k notional. A DV01 ratio of about 1.5 ZF per ZN is plausible but must be estimated from CTD.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "CTD/DV01 data are external and approximate."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R11",
+      "source_product": "SR3",
+      "target_product": "ZT",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "Both are priced off the expected Fed policy path. SR3 reflects compounded SOFR over its quarter, and ZT reflects 2-year yields dominated by policy expectations.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive price co-movement, since lower expected rates raise both SR3 (100 - rate) and ZT.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Use the SR3 contract months covering a 1-2 year horizon"
+      ],
+      "potential_failure_conditions": [
+        "Front SR3 is pinned by a near-certain next meeting",
+        "Term premium or funding events move ZT alone"
+      ],
+      "required_data": [
+        "SR3 (chosen months) and ZT 5-min ret"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "SR3 price = 100 - rate. Unit 2,500 gives 25 USD per bp; the tick is 0.0025 = 6.25 USD. ZT is on 200,000 USD notional with ticks of 1/256 (7.8125 USD). Compare in bp-equivalent via the ZT DV01 estimate.",
+      "intraday_relevance": "Low to moderate. Without US data in the window, moves are small and driven by spillover from European rates.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R11",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. SR3 = 100 - rate at 25 USD/bp. The 0.0025 = 6.25 USD tick applies to the nearest month; deferred months may have a larger tick. ZT is 200k notional with tick 1/256 = 7.8125. A bp comparison needs an external ZT DV01.",
+        "issues": [
+          "Requires deferred SR3 contract-month bars. NH availability via D02 is unverified.",
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R12",
+      "source_product": "FGBS",
+      "target_product": "6E",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "The Schatz prices 2-year ECB rate expectations. A hawkish ECB repricing (lower Schatz price) widens the EUR-USD short-rate differential and supports EUR.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Negative correlation between FGBS price returns and 6E returns on euro-area policy news. The sign is cleaner if measured against the ZT differential.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Euro-area data or ECB communication in the window",
+        "US rates relatively quiet"
+      ],
+      "potential_failure_conditions": [
+        "Risk-off episodes where both Bunds and USD rally",
+        "Fiscal or sovereign-risk-driven moves reverse the sign"
+      ],
+      "required_data": [
+        "FGBS, ZT, 6E 5-min ret",
+        "Event timestamps (external)"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "FGBS is in EUR on 100,000 EUR notional (tick 0.005 = 5 EUR). 6E is in USD per EUR on 125,000 EUR. Convert FGBS price change to a yield change via an approximate DV01 before relating it to the FX percentage move.",
+      "intraday_relevance": "High during euro-area releases in 06:00-09:00 UTC. Rate futures may react a few minutes before or alongside FX.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R12",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "Computable with an approximate Schatz DV01. The sign is correct: hawkish news lowers FGBS price and raises EUR, giving negative correlation.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "Event timestamps are external.",
+          "The risk-off sign reversal is correctly flagged."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R13",
+      "source_product": "6E",
+      "target_product": "DX",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "The DX index is a geometric basket with about a 57.6% EUR weight. The euro leg mechanically drives most of DX's variation.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Strong negative correlation: DX % change is about -0.576 times the 6E % change, plus other legs. 6E is more liquid, so it is hypothesised to lead DX.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "D03"
+      ],
+      "applicability_conditions": [
+        "DX trading (NH hours from 10:00 KST)",
+        "Other basket currencies (6J, 6B, 6C, 6S) available to reconstruct fair value"
+      ],
+      "potential_failure_conditions": [
+        "Any arbitrage gap is too small relative to DX spread and costs",
+        "Non-EUR legs (JPY) dominate on some days"
+      ],
+      "required_data": [
+        "6E, 6J, 6B, 6C, 6S, DX 5-min close",
+        "SEK is not available, so the residual is ignored"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "6E is in USD per EUR (inverse of DX orientation). DX is index points times 1,000 USD. Use log returns and the basket weights (EUR 57.6, JPY 13.6, GBP 11.9, CAD 9.1, SEK 4.2, CHF 3.6) with the sign flipped for USD-per-foreign quotes.",
+      "intraday_relevance": "High as a fair-value check. Exploitable lag is unlikely beyond seconds to minutes, but a DX residual versus the reconstructed basket can be tested at 5-min bars.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R13",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. DXY weights are correct, with a -0.576 elasticity to EURUSD. All CME legs are quoted USD per foreign, so all signs flip. Caveats: the 4.2% SEK leg is missing, and futures embed carry and basis, so expiry alignment matters.",
+        "issues": [
+          "NH metadata classes DX as EQUITY_INDEX. It should be FX; fix the metadata.",
+          "D03 is a spec source and does not support the mechanism.",
+          "The SEK residual plus futures basis may be comparable to any 5-min residual signal.",
+          "DX spread and costs are likely to exceed the arbitrage gap."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R14",
+      "source_product": "6E",
+      "target_product": "6S",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Both are European currencies against USD sharing the USD factor and European macro exposure. CHF adds a safe-haven component and SNB policy.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive co-movement on USD-driven moves. EURCHF-implied divergence occurs in risk-off episodes (CHF up relative to EUR).",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "USD-driven news days"
+      ],
+      "potential_failure_conditions": [
+        "SNB intervention or policy surprises",
+        "Risk-off shocks"
+      ],
+      "required_data": [
+        "6E and 6S 5-min ret"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "6E is in USD per EUR on 125,000 EUR; 6S is in USD per CHF on 125,000 CHF. Implied EURCHF = 6E/6S. Notional USD values differ, so beta-weight the legs.",
+      "intraday_relevance": "Moderate to high. Both trade actively in the European morning, and SNB/Swiss data arrive in this window.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R14",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Implied EURCHF = 6E/6S, with both on 125k foreign units. The NH 6S tick (0.0001 = 12.5) should be checked against the current CME spec.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R15",
+      "source_product": "6A",
+      "target_product": "6N",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "AUD and NZD share commodity-exporter, China-demand and Asia-Pacific risk exposure and are both high-beta to global risk.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Strong positive co-movement. AUDNZD-implied deviations may revert absent RBA/RBNZ news.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "No country-specific policy announcement"
+      ],
+      "potential_failure_conditions": [
+        "RBA/RBNZ divergence",
+        "Dairy versus metals commodity shocks"
+      ],
+      "required_data": [
+        "6A and 6N 5-min ret"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "Both are in USD per local currency on 100,000 units with ticks of 0.00005 = 5 USD. Implied AUDNZD = 6A/6N. USD notionals differ slightly, so beta-weight.",
+      "intraday_relevance": "Moderate. The window falls after the Asian session, so local news has already been absorbed and residual reversion is testable.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R15",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Implied AUDNZD = 6A/6N, with both on 100k units and 5 USD ticks.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R16",
+      "source_product": "HCUS",
+      "target_product": "6A",
+      "relationship_type": "INFORMATION_DIFFUSION",
+      "economic_mechanism": "CNH reflects China growth, policy and capital-flow news. AUD is a liquid proxy for China exposure. China-related news may be priced first in USD/CNH, especially around PBoC actions and Chinese equity moves, before spreading to AUD.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Negative correlation between HCUS (CNH per USD) and 6A (USD per AUD). A rise in HCUS (weaker CNH) is hypothesised to precede 6A weakness.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "HCUS trading (NH hours until 17:30 KST, so only the first 2.5 hours of the window)",
+        "China-specific news flow"
+      ],
+      "potential_failure_conditions": [
+        "Generic USD moves hit both simultaneously with no lead",
+        "HCUS on HKEX is less liquid than OTC CNH, so it may lag rather than lead",
+        "The overlap window is short"
+      ],
+      "required_data": [
+        "HCUS and 6A 5-min ret",
+        "HCUS volume"
+      ],
+      "uncertainty": "HIGH",
+      "unit_note": "HCUS is quoted in CNH per USD on 100,000 USD, with P&L in CNH (tick 0.0001 = 10 CNH). 6A is in USD per AUD. Invert HCUS or flip the sign, and convert CNH P&L to USD.",
+      "intraday_relevance": "Relevant only 15:00-17:30 KST. Liquidity of HCUS futures is a key check before testing.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R16",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "Computable. HCUS is CNH per USD with CNH P&L, so flip the sign versus 6A. CNH must be converted to USD for P&L; no CNH/USD conversion series is listed other than HCUS itself.",
+        "issues": [
+          "HKEX USD/CNH futures are likely less liquid than OTC CNH, so the source-to-target lead direction is doubtful.",
+          "NH lists the day session only, giving just a 2.5 h overlap with the window.",
+          "Only GENERAL_KNOWLEDGE is cited, and the proposal itself rates uncertainty HIGH."
+        ],
+        "verdict": "WEAK"
+      },
+      "status": "HYPOTHESIS",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R17",
+      "source_product": "HG",
+      "target_product": "6A",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Australia is a major metals exporter. Copper and AUD both price global, and particularly Chinese, industrial demand.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Positive co-movement on growth or China news.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Growth- or China-driven news rather than mine-supply shocks"
+      ],
+      "potential_failure_conditions": [
+        "Copper supply disruptions (mines, smelters)",
+        "RBA-specific news"
+      ],
+      "required_data": [
+        "HG and 6A 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "HG is in USD/lb on 25,000 lb (tick 0.0005 = 12.5 USD). 6A is in USD per AUD on 100,000 AUD. Compare via return beta, not price levels.",
+      "intraday_relevance": "Moderate. LME opens in this window and may inject metals news into HG first. This is a hypothesis only; LME is not in the universe.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R17",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Return beta only. HG tick 0.0005 = 12.5 USD on 25,000 lb.",
+        "issues": [
+          "'LME opens in this window' is imprecise. LMEselect trades from 01:00 London; the window covers the London-morning volume ramp and the SHFE day close.",
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R18",
+      "source_product": "HCUS",
+      "target_product": "HG",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "China is the largest copper consumer. CNH weakness signals weaker Chinese growth expectations or capital outflow, which lowers expected copper demand. A strong USD also mechanically pressures dollar-priced metals.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Negative correlation: HCUS up (CNH weaker) is associated with HG down.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "HCUS session open (until 17:30 KST)",
+        "China-driven news"
+      ],
+      "potential_failure_conditions": [
+        "Copper supply news dominates",
+        "HCUS illiquidity",
+        "Policy-managed CNH damps the signal"
+      ],
+      "required_data": [
+        "HCUS and HG 5-min ret"
+      ],
+      "uncertainty": "HIGH",
+      "unit_note": "HCUS is in CNH per USD (P&L in CNH). HG is in USD/lb. Use return correlations with the sign flipped.",
+      "intraday_relevance": "Limited to 15:00-17:30 KST and speculative. Test after confirming HCUS volume.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R18",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK for return correlation with the sign flipped.",
+        "issues": [
+          "Managed CNH and HCUS illiquidity weaken the signal.",
+          "The relation conflates a China-demand channel with a generic USD channel, so they cannot be separated without a USD control (e.g. DX).",
+          "The overlap is limited to 15:00-17:30 KST.",
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "WEAK"
+      },
+      "status": "HYPOTHESIS",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R19",
+      "source_product": "CL",
+      "target_product": "6C",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Canada is a large crude exporter. Oil prices affect its terms of trade and the CAD.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive correlation between CL returns and 6C (USD per CAD) returns. CL is hypothesised to lead on oil-specific news.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Oil-specific news",
+        "No Bank of Canada or Canadian data events"
+      ],
+      "potential_failure_conditions": [
+        "Correlation is unstable over years (WCS discount, pipeline constraints)",
+        "USD-wide moves dominate"
+      ],
+      "required_data": [
+        "CL and 6C 5-min ret"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "CL is in USD/bbl on 1,000 bbl. 6C is in USD per CAD on 100,000 CAD. Use return beta.",
+      "intraday_relevance": "Moderate. Oil headlines in the European morning can move CL while Canadian markets are closed, making a CAD lag plausible but small.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R19",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Return beta only.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "The CL-CAD correlation is known to be unstable across regimes."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R20",
+      "source_product": "MES",
+      "target_product": "MNQ",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Both indices share the US large-cap equity factor. The Nasdaq-100 has higher tech and duration beta.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Very high positive correlation. The beta-hedged spread is sensitive to rate moves (NQ outperforms when yields fall).",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Overnight session in the window, with lower liquidity than US cash hours"
+      ],
+      "potential_failure_conditions": [
+        "Single mega-cap news",
+        "Beta drift"
+      ],
+      "required_data": [
+        "MES and MNQ 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "MES is 5 USD times the S&P 500 index; MNQ is 2 USD times the Nasdaq-100 index. Hedge ratio = (beta * 5 * S&P level)/(2 * NDX level) in notional terms.",
+      "intraday_relevance": "Moderate. Mostly useful as a factor control. European-hours rate moves (R08) may show up in the NQ/ES spread.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R20",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. MES notional = 5 x SPX and MNQ = 2 x NDX. The hedge ratio formula is fine if beta is defined as the NQ-on-ES regression slope in the correct direction; define it explicitly.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "Best used as a factor control rather than as a signal."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R21",
+      "source_product": "ZN",
+      "target_product": "6J",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "USDJPY is highly sensitive to US yields through the rate differential with Japan. Higher US yields (lower ZN) weaken JPY. Risk-off episodes can also lift both ZN and JPY.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive correlation between ZN price returns and 6J (USD per JPY) returns. Rates are hypothesised to lead FX on rates news.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Rate-driven days; no BoJ/MoF action"
+      ],
+      "potential_failure_conditions": [
+        "Japanese intervention or BoJ news",
+        "JGB yield moves dominate"
+      ],
+      "required_data": [
+        "ZN and 6J 5-min ret"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "6J is in USD per JPY on 12.5M JPY (tick 0.0000005 = 6.25 USD), the inverse of the USDJPY quote. ZN is in price points on 100,000 USD. Use return beta or yield change versus FX percentage.",
+      "intraday_relevance": "Moderate to high. Spillover from European rates (R08) into US yields may carry through to 6J within minutes.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R21",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. 6J is USD per JPY (12.5M JPY, tick 5e-7 = 6.25 USD). The sign is correct: ZN down (yields up) and 6J down give positive correlation.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "The R08->ZN->6J chain compounds two unverified lags."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R22",
+      "source_product": "SNK",
+      "target_product": "6J",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Japanese equities are export-heavy. A weaker yen raises exporters' earnings, and both respond to global risk appetite with opposite signs.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Negative correlation between SNK returns and 6J (USD per JPY) returns.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "SNK trading (NH hours until 15:30 KST, so only a 30-minute overlap)"
+      ],
+      "potential_failure_conditions": [
+        "Correlation is regime-dependent",
+        "Minimal overlap with the window",
+        "The SNK close may serve only as a lagged signal"
+      ],
+      "required_data": [
+        "SNK and 6J 5-min ret",
+        "SNK last close before 15:30 KST"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "SNK is 500 JPY times the index, with P&L in JPY. 6J is in USD per JPY. Convert SNK P&L to USD using the 6J price.",
+      "intraday_relevance": "Mostly does not apply, apart from 15:00-15:30 KST or using the SNK close as a state variable for 6J later in the window.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R22",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. SNK P&L in JPY times 6J (USD/JPY) gives USD. The negative sign is correct.",
+        "issues": [
+          "NH lists only the SGX day session (to 15:30 KST), so overlap with the window is about 30 min.",
+          "As a state variable it is a different, untested daily-to-intraday hypothesis.",
+          "Only GENERAL_KNOWLEDGE is cited."
+        ],
+        "verdict": "WEAK"
+      },
+      "status": "HYPOTHESIS",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R23",
+      "source_product": "MGC",
+      "target_product": "SI",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "Both are precious metals priced off real rates, USD and safe-haven demand. Silver adds an industrial-demand component and has higher beta.",
+      "directionality": "BIDIRECTIONAL",
+      "expected_effect": "Strong positive co-movement. The beta-adjusted gold-silver spread may mean-revert intraday.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE",
+        "P05"
+      ],
+      "applicability_conditions": [
+        "Macro or precious-metals-driven moves"
+      ],
+      "potential_failure_conditions": [
+        "Industrial shocks to silver",
+        "Ratio trending"
+      ],
+      "required_data": [
+        "MGC and SI 5-min ret",
+        "Volume"
+      ],
+      "uncertainty": "LOW",
+      "unit_note": "Both are in USD/oz. MGC is 10 oz and SI is 5,000 oz. Gold/silver ratio = MGC/SI. Hedge in notional times beta (one SI is roughly hundreds of MGC-oz equivalents in dollar terms).",
+      "intraday_relevance": "Moderate to high. The London precious-metals market is active during 06:00-09:00 UTC.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R23",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "Ratio MGC/SI is correct in USD/oz. ERROR in the sizing claim: one SI (5,000 oz) is worth tens of gold ounces (about 5-8 MGC contracts at recent prices), not 'hundreds of MGC-oz'.",
+        "issues": [
+          "Hedge-sizing statement is numerically wrong.",
+          "P05 (abstract only) does not cover gold-silver spread reversion.",
+          "MGC is a micro contract and less liquid than GC (not in the universe), so MGC prices may lag."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    },
+    {
+      "relation_id": "R24",
+      "source_product": "ZN",
+      "target_product": "MGC",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "Gold has no yield, so its opportunity cost rises with real yields. Falling US yields (rising ZN) tend to support gold. Nominal yields are only a proxy for real yields.",
+      "directionality": "SOURCE_TO_TARGET",
+      "expected_effect": "Positive correlation between ZN price returns and MGC returns on rates-driven news.",
+      "supporting_evidence": [
+        "GENERAL_KNOWLEDGE"
+      ],
+      "applicability_conditions": [
+        "Rate-driven days; no geopolitical safe-haven shock"
+      ],
+      "potential_failure_conditions": [
+        "Central-bank gold buying or geopolitical demand decouples gold from yields",
+        "Inflation-expectation moves change the sign relative to nominal yields"
+      ],
+      "required_data": [
+        "ZN and MGC 5-min ret"
+      ],
+      "uncertainty": "MEDIUM",
+      "unit_note": "ZN is in price points on 100,000 USD; MGC is in USD/oz on 10 oz. Use return beta, or approximate ZN yield change from duration.",
+      "intraday_relevance": "Moderate. European-hour rate spillovers (R08) could pass through to gold within minutes.",
+      "spec_issues": [],
+      "review": {
+        "relation_id": "R24",
+        "mechanism_is_standard": true,
+        "evidence_consistency": "PARTIAL",
+        "unit_check": "OK. Return beta, or ZN yield change via duration.",
+        "issues": [
+          "Only GENERAL_KNOWLEDGE is cited.",
+          "Nominal yield is a proxy for real yield. The sign caveat on inflation-driven moves is correctly noted."
+        ],
+        "verdict": "KEEP_AS_ECONOMIC_HYPOTHESIS"
+      },
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "origin": "LLM",
+      "llm_call_id": "76b8aa90f053439d",
+      "usable": true
+    }
+  ],
+  "brief": [
+    {
+      "relation_id": "H01",
+      "source_product": "CL",
+      "target_product": "RB",
+      "relationship_type": "SUPPLY_CHAIN",
+      "economic_mechanism": "crude oil is refined into gasoline (crack spread)",
+      "directionality": "SOURCE_TO_TARGET",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "usable": true
+    },
+    {
+      "relation_id": "H02",
+      "source_product": "CL",
+      "target_product": "CL_M2",
+      "relationship_type": "TERM_STRUCTURE",
+      "economic_mechanism": "near vs next month crude (storage, carry)",
+      "directionality": "UNDIRECTED",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "usable": true
+    },
+    {
+      "relation_id": "H03",
+      "source_product": "MGC",
+      "target_product": "SI",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "precious-metal common demand",
+      "directionality": "UNDIRECTED",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "usable": true
+    },
+    {
+      "relation_id": "H04",
+      "source_product": "MES",
+      "target_product": "MNQ",
+      "relationship_type": "COMMON_EXPOSURE",
+      "economic_mechanism": "common US equity market exposure",
+      "directionality": "UNDIRECTED",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "usable": true
+    },
+    {
+      "relation_id": "H05",
+      "source_product": "MGC",
+      "target_product": "ZN",
+      "relationship_type": "MACRO_SENSITIVITY",
+      "economic_mechanism": "gold and Treasury futures both respond to real-rate changes",
+      "directionality": "UNDIRECTED",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "usable": true
+    }
+  ],
+  "statistical": [
+    {
+      "relation_id": "S01",
+      "source_product": "FGBL",
+      "target_product": "FOAT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.85"
+    },
+    {
+      "relation_id": "S02",
+      "source_product": "UB",
+      "target_product": "ZB",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.81"
+    },
+    {
+      "relation_id": "S03",
+      "source_product": "ZF",
+      "target_product": "ZT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.80"
+    },
+    {
+      "relation_id": "S04",
+      "source_product": "ZF",
+      "target_product": "ZN",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "relation_id": "S05",
+      "source_product": "TN",
+      "target_product": "ZN",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "relation_id": "S06",
+      "source_product": "TN",
+      "target_product": "ZF",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "relation_id": "S07",
+      "source_product": "TN",
+      "target_product": "ZB",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.78"
+    },
+    {
+      "relation_id": "S08",
+      "source_product": "FGBM",
+      "target_product": "FOAT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.78"
+    },
+    {
+      "relation_id": "S09",
+      "source_product": "MES",
+      "target_product": "MNQ",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.77"
+    },
+    {
+      "relation_id": "S10",
+      "source_product": "TN",
+      "target_product": "UB",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.77"
+    },
+    {
+      "relation_id": "S11",
+      "source_product": "FGBL",
+      "target_product": "FGBM",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.76"
+    },
+    {
+      "relation_id": "S12",
+      "source_product": "CL",
+      "target_product": "RB",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.76"
+    },
+    {
+      "relation_id": "S13",
+      "source_product": "6B",
+      "target_product": "6E",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.75"
+    },
+    {
+      "relation_id": "S14",
+      "source_product": "FGBM",
+      "target_product": "FGBS",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.74"
+    },
+    {
+      "relation_id": "S15",
+      "source_product": "MGC",
+      "target_product": "SI",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.74"
+    },
+    {
+      "relation_id": "S16",
+      "source_product": "FGBX",
+      "target_product": "FOAT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.71"
+    },
+    {
+      "relation_id": "S17",
+      "source_product": "ZN",
+      "target_product": "ZT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.70"
+    },
+    {
+      "relation_id": "S18",
+      "source_product": "ZB",
+      "target_product": "ZN",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "relation_id": "S19",
+      "source_product": "FGBL",
+      "target_product": "FGBX",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "relation_id": "S20",
+      "source_product": "FGBL",
+      "target_product": "FGBS",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "relation_id": "S21",
+      "source_product": "6E",
+      "target_product": "6S",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.68"
+    },
+    {
+      "relation_id": "S22",
+      "source_product": "HO",
+      "target_product": "RB",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.68"
+    },
+    {
+      "relation_id": "S23",
+      "source_product": "6B",
+      "target_product": "DX",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.67"
+    },
+    {
+      "relation_id": "S24",
+      "source_product": "FGBS",
+      "target_product": "FOAT",
+      "relationship_type": "STATISTICAL",
+      "directionality": "UNDIRECTED",
+      "origin": "STATISTICAL",
+      "status": "STATISTICAL_SCREEN",
+      "usable": true,
+      "economic_mechanism": "|corr| of training 5-minute returns = 0.67"
+    }
+  ]
+}

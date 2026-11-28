@@ -1,0 +1,61 @@
+{
+  "_comment": "Addendum registered 2026-11-29 ~04:05 KST after the Universe Integrity amendment and BEFORE any universe-v2 track result. Supersedes the 'Daily Research Universe (23, mixed domestic/overseas)' entry of overnight_tracks.json for Track A/C; that mixed run is kept as artifacts/track_a/mixed_exploratory_v0 (exploratory, superseded).",
+  "version": "overnight-1 / universe-v2",
+  "track_a": {
+    "OV": {
+      "universe": "OV_DAILY (51, artifacts/universe/universe_v2.json)",
+      "data": "NH chart-daily stitched listed contracts (data/daily_panel.py)",
+      "splits": {
+        "train": [
+          "start",
+          "2026-06-30"
+        ],
+        "validation": [
+          "2026-07-01",
+          "2026-10-21"
+        ],
+        "retrospective": [
+          "2026-10-23",
+          "2026-11-27"
+        ]
+      },
+      "labels": {
+        "validation": "first evaluation on universe-v2; overlaps dates examined by the v1 paper track (37-product subset)",
+        "retrospective": "RETROSPECTIVE (opened holdout)"
+      },
+      "pit": "daily rule (trailing 40 sessions, >= 23 with volume >= 100)"
+    },
+    "KR": {
+      "universe": "KR_DAILY (13 domestic connected series)",
+      "data": "NH domestic chart-daily cidx_yn=1, fut_cidx_exp_mod=1",
+      "splits": {
+        "train": [
+          "start",
+          "2025-06-30"
+        ],
+        "validation": [
+          "2025-07-01",
+          "2026-06-30"
+        ],
+        "test": [
+          "2026-07-01",
+          "2026-11-27"
+        ]
+      },
+      "labels": {
+        "validation": "never examined",
+        "test": "never examined for domestic products (first evaluation)"
+      },
+      "pit": "kr_daily rule (trailing 120 sessions, >= 70 with volume >= 100)"
+    }
+  },
+  "track_c": {
+    "universe": "TRACK_C (16) = OV_DAILY_raw ∩ OV_INTRADAY_raw, family de-duplicated",
+    "pit": "intraday rule (trailing 20 days: >= 12 days with >= 80% window bars, median window volume per bar >= 20) AND daily rule",
+    "skip_product_days": "none: the same-day gap class is only known after the window (look-ahead), so it is never used to choose trades; entry and exit must still have real bars, and trades on days classed *_UNVERIFIED are counted and reported separately",
+    "costs": "C0..C4 as registered plus C3L = commission + liquidity-tier ticks per side (1 / 2 / 3 ticks for bar volume >=50 / 10-49 / <10) and C4L = 1.5x commission + 2x C3L ticks + adverse fill"
+  },
+  "track_b": {
+    "recost": "existing v2 trades re-priced with C3L/C4L using the actual bar volume of each leg at entry and exit (no signal change)"
+  }
+}

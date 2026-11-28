@@ -1,0 +1,734 @@
+[
+  {
+    "factor_id": "B1-01-IMVSI",
+    "row": 1,
+    "abbr": "IMVSI",
+    "factor_name": "Innovative Momentum Volatility Sentiment Indicator",
+    "paper_description": "Momentum = 5-day MA of close minus 20-day MA of close. Volatility = 10-day standard deviation of daily returns. Sentiment = ratio of futures premium to spot price. Normalize the three and combine into IMVSI (combination weights NOT STATED).",
+    "paper_inputs": [
+      "close",
+      "futures premium and discount",
+      "spot price",
+      "daily returns (source column NOT STATED; 'return' is not in the prompt schema, so presumably derived from close)"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore(ts_mean(cl(\"X\"), 5) - ts_mean(cl(\"X\"), 20), 60) + zscore(ts_std(ret(\"X\"), 10), 60)",
+    "implementation_note": "sentiment component (premium/spot) removed; equal-weight sum of normalised parts assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-02-ALOWS",
+    "row": 2,
+    "abbr": "ALOWS",
+    "factor_name": "Adjusted Liquidity Oscillation Weighted Sentiment",
+    "paper_description": "Liquidity = volume / open price. Price oscillation = 14-day ATR / spot price. Adjusted sentiment = 10-day EMA of the futures premium-and-discount ratio. Combine and normalize to form ALOWS.",
+    "paper_inputs": [
+      "volume",
+      "open",
+      "spot price",
+      "futures premium and discount",
+      "ATR(14) (ATR input columns NOT STATED)"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore(vol(\"X\") / op(\"X\"), 60) + zscore(ts_mean(max2(max2(hi(\"X\") - lo(\"X\"), abs(hi(\"X\") - lag(cl(\"X\"), 1))), abs(lo(\"X\") - lag(cl(\"X\"), 1))), 14) / cl(\"X\"), 60)",
+    "implementation_note": "ATR(14)/spot -> ATR(14)/close; premium EMA removed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-03-CMDI",
+    "row": 3,
+    "abbr": "CMDI",
+    "factor_name": "Comprehensive Market Dynamics Indicator",
+    "paper_description": "Price trend strength = |close - 60-day MA|. Volume volatility = 30-day rolling std of volume. Market volatility = 30-day rolling std of percentage price changes. Multiply the three to form CMDI.",
+    "paper_inputs": [
+      "close",
+      "volume",
+      "price for percentage changes (column NOT STATED)"
+    ],
+    "status": "REPRODUCED",
+    "expr": "abs(cl(\"X\") - ts_mean(cl(\"X\"), 60)) * ts_std(vol(\"X\"), 30) * ts_std(ret(\"X\"), 30)",
+    "implementation_note": "as described (unit-dependent, as in the paper)",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-04-FSI",
+    "row": 4,
+    "abbr": "FSI",
+    "factor_name": "Futures Sentiment Indicator",
+    "paper_description": "Compute Basis Impact (BI), futures Premium/Discount Impact (FPDI), Price Momentum (PM) and Volume and Amount Impact (VAI); combine and normalize into FSI. Formulas and windows for each component NOT STATED.",
+    "paper_inputs": [
+      "basis",
+      "futures premium and discount",
+      "price (column NOT STATED)",
+      "volume",
+      "amount"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "needs basis and premium; component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-05-AATI",
+    "row": 5,
+    "abbr": "AATI",
+    "factor_name": "Autocorrelation Anomaly Trend Indicator",
+    "paper_description": "Anomaly Volatility Indicator = 10-day rolling std / 30-day rolling std (series NOT STATED). Trend Continuity Indicator = short-term price change / long-term price change (horizons NOT STATED). Multiply to form AATI.",
+    "paper_inputs": [
+      "price (column NOT STATED)"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "(ts_std(ret(\"X\"), 10) / ts_std(ret(\"X\"), 30)) * (cumret(\"X\", 5) / cumret(\"X\", 20))",
+    "implementation_note": "short/long price-change horizons not stated: 5 and 20 days assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-06-MRSI",
+    "row": 6,
+    "abbr": "MRSI",
+    "factor_name": "Market Reversal and Sentiment Indicator",
+    "paper_description": "Extreme price movement = sum of deviations from the 10-day maximum and 10-day minimum price. Volume anomaly = deviation from 10-day average volume. Sentiment score = correlation of price changes and volume changes (window NOT STATED). Multiply the three to form MRSI.",
+    "paper_inputs": [
+      "price (column NOT STATED; max/min could be high/low or close)",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "((cl(\"X\") - ts_max(hi(\"X\"), 10)) + (cl(\"X\") - ts_min(lo(\"X\"), 10))) * (vol(\"X\") - ts_mean(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 10)",
+    "implementation_note": "max/min taken on high/low; correlation window not stated: 10 days assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-07-ABMI",
+    "row": 7,
+    "abbr": "ABMI",
+    "factor_name": "Adjusted Basis Momentum Indicator",
+    "paper_description": "Basis Movement (BM) = basis minus previous day's basis. Volume-Adjusted Basis Change (VABC) = BM normalized by volume. Combine BM, VABC and Price Momentum (PM; definition NOT STATED) into ABMI, then normalize.",
+    "paper_inputs": [
+      "basis",
+      "volume",
+      "price (column NOT STATED)"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis movement is the core input",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-08-FPS",
+    "row": 8,
+    "abbr": "FPS",
+    "factor_name": "Futures Positioning Signal",
+    "paper_description": "Basis Strength Index (BSI) = basis / spot price, 7-day rolling mean. Volume Intensity (VI) = volume / its 7-day average. Price Volatility (PV) = daily range / average of open and close. Normalize components, combine into FPS, normalize again.",
+    "paper_inputs": [
+      "basis",
+      "spot price",
+      "volume",
+      "high",
+      "low",
+      "open",
+      "close"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore(vol(\"X\") / ts_mean(vol(\"X\"), 7), 60) + zscore((hi(\"X\") - lo(\"X\")) / ((op(\"X\") + cl(\"X\")) / 2), 60)",
+    "implementation_note": "basis-strength component removed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-09-FTVA",
+    "row": 9,
+    "abbr": "FTVA",
+    "factor_name": "Trend and Volume Analysis (abbreviation printed as FTVA)",
+    "paper_description": "Trend Score (TS) = position of close within the daily range, 7-day rolling mean. Volume Confirmation (VC) = volume / its 7-day average, counting only increases. Combine, normalize, form FTVA.",
+    "paper_inputs": [
+      "close",
+      "high",
+      "low",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "zscore(ts_mean((cl(\"X\") - lo(\"X\")) / (hi(\"X\") - lo(\"X\")), 7), 60) + zscore(max2(vol(\"X\") / ts_mean(vol(\"X\"), 7), 1), 60)",
+    "implementation_note": "'counting only increases' implemented as max(volume/MA7, 1); equal-weight combination assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-10-MMLI",
+    "row": 10,
+    "abbr": "MMLI",
+    "factor_name": "Market Momentum and Liquidity Indicator",
+    "paper_description": "Momentum Score (MS) = 7-day rolling mean of the daily price movement percentage. Liquidity Ratio (LR) = volume / amount, normalized. Combine normalized scores and normalize the result to form MMLI.",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "volume",
+      "amount"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "zscore(ts_mean(ret(\"X\"), 7), 60) + zscore(vol(\"X\") / amt(\"X\"), 60)",
+    "implementation_note": "amount derived from volume x close x multiplier, so volume/amount reduces to 1/(close x multiplier)",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-11-FPDI",
+    "row": 11,
+    "abbr": "FPDI",
+    "factor_name": "Futures Price Dynamics Indicator",
+    "paper_description": "Basis Movement Index (BMI) = change in normalized basis (basis/spot). Price Range Volume Index (PRVI) = normalized daily range ((high-low)/close) times volume, normalized. Combine BMI and PRVI, normalize, form FPDI.",
+    "paper_inputs": [
+      "basis",
+      "spot price",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore((hi(\"X\") - lo(\"X\")) / cl(\"X\") * vol(\"X\"), 60)",
+    "implementation_note": "basis-movement component removed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-12-FMSI",
+    "row": 12,
+    "abbr": "FMSI",
+    "factor_name": "Futures Market Sentiment Indicator",
+    "paper_description": "Premium/Discount Factor (PDF) = futures premium or discount as a percentage of spot price. Volume-Weighted Price Movement (VWPM) = 7-day sum of volume-weighted daily price movements divided by total volume. Combine PDF and normalized VWPM, normalize, form FMSI.",
+    "paper_inputs": [
+      "futures premium and discount",
+      "spot price",
+      "volume",
+      "price (column NOT STATED)"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore(ts_sum(vol(\"X\") * ret(\"X\"), 7) / ts_sum(vol(\"X\"), 7), 60)",
+    "implementation_note": "premium/spot component removed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-13-LPAI",
+    "row": 13,
+    "abbr": "LPAI",
+    "factor_name": "Liquidity and Price Action Indicator",
+    "paper_description": "Intraday Price Amplitude = (high-low)/open. Closing Price Pressure Index = close minus mean(high, low). Volume-Weighted Deviation = deviation of close from its 10-day average, weighted by volume. Amount Momentum Trend = percentage change in amount. Multiply the four to form LPAI.",
+    "paper_inputs": [
+      "high",
+      "low",
+      "open",
+      "close",
+      "volume",
+      "amount"
+    ],
+    "status": "REPRODUCED",
+    "expr": "((hi(\"X\") - lo(\"X\")) / op(\"X\")) * (cl(\"X\") - (hi(\"X\") + lo(\"X\")) / 2) * ((cl(\"X\") - ts_mean(cl(\"X\"), 10)) * vol(\"X\")) * (diff(amt(\"X\"), 1) / lag(amt(\"X\"), 1))",
+    "implementation_note": "as described; amount derived",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-14-FPMI",
+    "row": 14,
+    "abbr": "FPMI",
+    "factor_name": "Futures Price Momentum Indicator",
+    "paper_description": "Price Momentum (PM) = 5-day percentage change in close. Volume Momentum (VM) = 5-day percentage change in volume. Combine (operation NOT STATED) to form FPMI; optionally z-score it over time.",
+    "paper_inputs": [
+      "close",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "zscore(diff(cl(\"X\"), 5) / lag(cl(\"X\"), 5), 60) + zscore(diff(vol(\"X\"), 5) / lag(vol(\"X\"), 5), 60)",
+    "implementation_note": "combination not stated: sum of normalised parts assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-15-FBVI",
+    "row": 15,
+    "abbr": "FBVI",
+    "factor_name": "Futures Basis Volatility Indicator",
+    "paper_description": "Basis Volatility (BV) = 10-day rolling std of basis. Volume Weight (VW) = normalized volume. Combine BV and VW equally, normalize, form FBVI.",
+    "paper_inputs": [
+      "basis",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis volatility is the core input",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-16-FVMDI",
+    "row": 16,
+    "abbr": "FVMDI",
+    "factor_name": "Fundamental Value and Market Distortion Indicator",
+    "paper_description": "Basis Value Deviation = deviation of basis from spot price. Premium/Discount Adjustment = |futures premium and discount|. Price Stability Index = 1 / daily price range. Trading Momentum Amount Correlation = correlation between volume momentum and amount change (window NOT STATED). Multiply all four to form FVMDI.",
+    "paper_inputs": [
+      "basis",
+      "spot price",
+      "futures premium and discount",
+      "daily price range (columns NOT STATED; row 21 defines daily range as high-low)",
+      "volume",
+      "amount"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "two of four multiplicative terms need basis/premium; product undefined without them",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-17-SVI",
+    "row": 17,
+    "abbr": "SVI",
+    "factor_name": "Stability and Volume Indicator",
+    "paper_description": "Price Stability = 1 / 20-day rolling std of price changes. Volume Change = 10-day percentage change in volume. Combine with the 20-day rolling correlation between price changes and volume changes to form SVI (combination operation NOT STATED).",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "(1 / ts_std(ret(\"X\"), 20)) * (diff(vol(\"X\"), 10) / lag(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 20)",
+    "implementation_note": "combination not stated: product assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-18-VASI",
+    "row": 18,
+    "abbr": "VASI",
+    "factor_name": "Volatility Asymmetry Synergy Indicator",
+    "paper_description": "Volatility Ratio = 5-day volatility / 30-day volatility. Price Asymmetry = sum of positive price changes / sum of negative price changes over 5 days. Volume Synergy = 5-day rolling correlation of price changes and volume changes. Combine to form VASI (operation NOT STATED).",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "(ts_std(ret(\"X\"), 5) / ts_std(ret(\"X\"), 30)) * (ts_sum(max2(ret(\"X\"), 0), 5) / (abs(ts_sum(min2(ret(\"X\"), 0), 5)) + 0.000001)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 5)",
+    "implementation_note": "combination not stated: product assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-19-FMSO",
+    "row": 19,
+    "abbr": "FMSO",
+    "factor_name": "Futures Market Sentiment Oscillator",
+    "paper_description": "Spot-Premium Ratio (SPR) = spot price / (spot price + futures premium/discount). Volume Impact Factor (VIF) = volume / its maximum (max window NOT STATED). Combine SPR and VIF into FMSO, normalize to the FMSO Index.",
+    "paper_inputs": [
+      "spot price",
+      "futures premium and discount",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "spot/premium ratio is the core input",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-20-FIG",
+    "row": 20,
+    "abbr": "FIG",
+    "factor_name": "Futures Insight Gauge",
+    "paper_description": "Daily Price Range (DPR) = (high-low)/open. Premium/Discount Influence (PDI) = futures premium/discount / spot price. Volume Significance Score (VSS) normalized using maximum volume and DPR. Combine DPR, PDI and VSS into FIG, normalize to the FIG Index.",
+    "paper_inputs": [
+      "high",
+      "low",
+      "open",
+      "futures premium and discount",
+      "spot price",
+      "volume"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore((hi(\"X\") - lo(\"X\")) / op(\"X\"), 60) + zscore(vol(\"X\") / ts_max(vol(\"X\"), 20), 60)",
+    "implementation_note": "premium component removed; max-volume window 20 days assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-21-LSI",
+    "row": 21,
+    "abbr": "LSI",
+    "factor_name": "Liquidity Shock Indicator",
+    "paper_description": "Daily Price Range = high - low; Daily Volume Change Percentage per contract. Smooth both with a rolling std (window NOT STATED), z-score each, LSI = product of the z-scores, then normalize to the LSI Factor.",
+    "paper_inputs": [
+      "high",
+      "low",
+      "volume"
+    ],
+    "status": "REPRODUCED_ASSUMED",
+    "expr": "zscore(ts_std(hi(\"X\") - lo(\"X\"), 10), 60) * zscore(ts_std(diff(vol(\"X\"), 1) / lag(vol(\"X\"), 1), 10), 60)",
+    "implementation_note": "rolling-std window not stated: 10 days assumed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-22-MMM",
+    "row": 22,
+    "abbr": "MMM",
+    "factor_name": "Market Momentum Meter",
+    "paper_description": "Premium/Discount Momentum (PDM) = rate of change of futures premium/discount. Volatility Gauge (VG) = high-low range. Volume Trend Indicator (VTI) = change in volume. Normalize and combine equally to form MMM.",
+    "paper_inputs": [
+      "futures premium and discount",
+      "high",
+      "low",
+      "volume"
+    ],
+    "status": "VARIANT",
+    "expr": "zscore(hi(\"X\") - lo(\"X\"), 60) + zscore(diff(vol(\"X\"), 1), 60)",
+    "implementation_note": "premium-momentum component removed",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_VARIANT"
+  },
+  {
+    "factor_id": "B1-23-PSVCI",
+    "row": 23,
+    "abbr": "PSVCI",
+    "factor_name": "Price Stability and Volume Coordination Indicator",
+    "paper_description": "Per futuresname group: intraday price stability, volume change rate, price-volume coordination; PSVCI = product of the three. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "futuresname",
+      "price (columns NOT STATED; 'intraday' suggests open/high/low/close)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-24-BVI",
+    "row": 24,
+    "abbr": "BVI",
+    "factor_name": "Basis Volatility Impact Factor",
+    "paper_description": "Standardized basis volatility x price-basis correlation x volume adjustment. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "basis",
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis-based; formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-25-FMAT",
+    "row": 25,
+    "abbr": "FMAT",
+    "factor_name": "Futures Market Analytics Tool",
+    "paper_description": "Compute Daily Price Movement Indicator (DPMI), Basis Indicator (BI) and Liquidity Indicator (LI); normalize each and average. Component formulas NOT STATED.",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "basis",
+      "liquidity inputs (columns NOT STATED; volume and/or amount)"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis component; formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-26-BVS",
+    "row": 26,
+    "abbr": "BVS",
+    "factor_name": "Basis Volatility Spread",
+    "paper_description": "Basis Volatility (BV) = rolling std of basis; Mean futures Premium/Discount (MFPD) = rolling mean of premium/discount; BVS = BV - MFPD. Windows NOT STATED.",
+    "paper_inputs": [
+      "basis",
+      "futures premium and discount"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis and premium only",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-27-MMDI",
+    "row": 27,
+    "abbr": "MMDI",
+    "factor_name": "Multidimensional Market Dynamics Indicator",
+    "paper_description": "Per futuresname group: price momentum x volume dynamics x adjusted volatility. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "futuresname",
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-28-MVO",
+    "row": 28,
+    "abbr": "MVO",
+    "factor_name": "Momentum-Volume Oscillator",
+    "paper_description": "Per futuresname group: price momentum x volume dynamics x volatility. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "futuresname",
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-29-BAVO",
+    "row": 29,
+    "abbr": "BAVO",
+    "factor_name": "Basis-Adjusted Volume Oscillator",
+    "paper_description": "Volume oscillator = short-term EMA of volume - long-term EMA of volume (spans NOT STATED). Normalized basis = basis / spot price. BAVO = volume oscillator x normalized basis.",
+    "paper_inputs": [
+      "volume",
+      "basis",
+      "spot price"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "normalised basis is a multiplicative term",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-30-SRMI",
+    "row": 30,
+    "abbr": "SRMI",
+    "factor_name": "Spot-Relative Momentum Indicator",
+    "paper_description": "Daily percentage changes of futures price and spot price; daily price change ratio; adjust by a volume-weighted ratio; apply an EMA (span NOT STATED) to the volume-weighted ratio to get SRMI.",
+    "paper_inputs": [
+      "futures price (column NOT STATED; presumably close)",
+      "spot price",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "needs spot price changes",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-31-BMI",
+    "row": 31,
+    "abbr": "BMI",
+    "factor_name": "Behavioral Momentum Indicator",
+    "paper_description": "Per futuresname group: BMI = trend intensity x (volume acceleration + price acceleration). Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "futuresname",
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-32-BMVI",
+    "row": 32,
+    "abbr": "BMVI",
+    "factor_name": "Basis Momentum Volatility Indicator",
+    "paper_description": "Basis volatility, momentum score and average volume over a 20-day period (whether 20 days applies to all three is ambiguous in the text). Volume amplification = current volume / average volume. BMVI = basis volatility x momentum score x volume amplification.",
+    "paper_inputs": [
+      "basis",
+      "price (column NOT STATED)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis volatility is a multiplicative term",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-33-SFCD",
+    "row": 33,
+    "abbr": "SFCD",
+    "factor_name": "Spot-futures Convergence Divergence",
+    "paper_description": "Convergence Divergence Ratio (CDR) = basis / moving average of basis (window NOT STATED). Volume trend = percentage change in volume over 10 periods. SFCD = CDR x volume trend.",
+    "paper_inputs": [
+      "basis",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis convergence ratio is a multiplicative term",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-34-FPRTI",
+    "row": 34,
+    "abbr": "FPRTI",
+    "factor_name": "Price Range Trend Indicator (abbreviation printed as FPRTI; description says futures Price Range Trend Indicator)",
+    "paper_description": "Daily Price Range (DPR) and Price Range Movement (PRM); average volume over a specified period (length NOT STATED) and a volume weighting; FPRTI = DPR x PRM x volume weighting.",
+    "paper_inputs": [
+      "daily price range (columns NOT STATED; presumably high, low)",
+      "volume"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "price-range movement and volume weighting not defined",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-35-AMEI",
+    "row": 35,
+    "abbr": "AMEI",
+    "factor_name": "Advanced Market Efficiency Indicator",
+    "paper_description": "Per futuresname group: AMEI = efficiency ratio x normalized deviation from moving average / volatility adjustment. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "futuresname",
+      "price (column NOT STATED)"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-36-FMS",
+    "row": 36,
+    "abbr": "FMS",
+    "factor_name": "Futures Momentum Score",
+    "paper_description": "Price momentum, volume intensity and volatility range; normalize each and average to form FMS. Formulas/windows NOT STATED.",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "volume",
+      "range (columns NOT STATED; presumably high, low)"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "component formulas not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-37-DMP",
+    "row": 37,
+    "abbr": "DMP",
+    "factor_name": "Dynamic Market Pulse",
+    "paper_description": "Compute high-low average, volume average, STVT and LSI (STVT and LSI are not defined in the row; LSI here is not stated to be row 21). DMP = STVT x LSI / basis.",
+    "paper_inputs": [
+      "high",
+      "low",
+      "volume",
+      "basis"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "STVT/LSI undefined and basis in denominator",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-38-FCSR",
+    "row": 38,
+    "abbr": "FCSR",
+    "factor_name": "Futures Close-to-Spot Ratio",
+    "paper_description": "FCSR = close / spot price - 1.",
+    "paper_inputs": [
+      "close",
+      "spot price"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "close/spot - 1 needs spot price",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-39-CMSI",
+    "row": 39,
+    "abbr": "CMSI",
+    "factor_name": "Composite Market Strength Indicator",
+    "paper_description": "Price momentum, Relative Strength Index (RSI) and sentiment score combined with specified weights (weights, RSI window and sentiment definition NOT STATED).",
+    "paper_inputs": [
+      "price (column NOT STATED)",
+      "sentiment inputs (columns NOT STATED)"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "weights, RSI window and sentiment not stated",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  },
+  {
+    "factor_id": "B1-40-FLABT",
+    "row": 40,
+    "abbr": "FLABT",
+    "factor_name": "Futures Liquidity-Adjusted Basis Trend",
+    "paper_description": "EMA of basis (span NOT STATED); liquidity ratio from normalized volume and amount; adjusted basis trend (operation NOT STATED); normalize to get the FLABT score.",
+    "paper_inputs": [
+      "basis",
+      "volume",
+      "amount"
+    ],
+    "status": "NOT_REPRODUCIBLE",
+    "expr": null,
+    "implementation_note": "basis EMA is the core input",
+    "origin": "PAPER_REPRODUCTION",
+    "group": "B1",
+    "factor_category": "PAPER_ORIGINAL"
+  }
+]

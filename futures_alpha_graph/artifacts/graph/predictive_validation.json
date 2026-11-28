@@ -1,0 +1,854 @@
+{
+  "generated_at": "2026-11-29T03:04:29+09:00",
+  "train": [
+    "2026-07-02",
+    "2026-09-14"
+  ],
+  "validation": [
+    "2026-09-16",
+    "2026-10-21"
+  ],
+  "note": "lead-lag regressions (k=3 source bars -> h=3 forward bars, own lags + US equity factor controls, HAC t). Holdout not used. Statistical predictability is not economic causality.",
+  "edges": [
+    {
+      "source": "6A",
+      "target": "6N",
+      "train_t": 1.3147544959715254,
+      "train_beta": 0.09650725805991162,
+      "val_t": 1.0378053014373558,
+      "val_beta": 0.05938854753246998,
+      "val_n": 2268,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "6A",
+      "target": "HCUS",
+      "train_t": -0.23842381852106032,
+      "train_beta": -0.0027151054764673914,
+      "val_t": 0.23015550634786636,
+      "val_beta": 0.002131737903098552,
+      "val_n": 1743,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6A",
+      "target": "HG",
+      "train_t": -0.6288846033279331,
+      "train_beta": -0.09191197727370001,
+      "val_t": 0.6359944261375859,
+      "val_beta": 0.051317664774445035,
+      "val_n": 2272,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6B",
+      "target": "6E",
+      "train_t": 0.22035794619857085,
+      "train_beta": 0.013400077493954912,
+      "val_t": -1.0704700997051488,
+      "val_beta": -0.04860974335401343,
+      "val_n": 2273,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6B",
+      "target": "DX",
+      "train_t": -2.2435749411379224,
+      "train_beta": -0.18372459402545435,
+      "val_t": 0.5169338343369551,
+      "val_beta": 0.02759388375717238,
+      "val_n": 2087,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6C",
+      "target": "CL",
+      "train_t": -0.6151704651370855,
+      "train_beta": -0.09846675424712809,
+      "val_t": 0.6555901214660962,
+      "val_beta": 0.17053646335256528,
+      "val_n": 2241,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6E",
+      "target": "6B",
+      "train_t": 1.4816632775341145,
+      "train_beta": 0.12206210595229074,
+      "val_t": 0.9526292086620731,
+      "val_beta": 0.04825506360212916,
+      "val_n": 2272,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "6E",
+      "target": "6S",
+      "train_t": 1.3532914793894597,
+      "train_beta": 0.1821253509422806,
+      "val_t": -0.5140363119632828,
+      "val_beta": -0.025445635570602865,
+      "val_n": 2267,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6E",
+      "target": "DX",
+      "train_t": -3.261036552429542,
+      "train_beta": -0.4348291930557652,
+      "val_t": -0.7402556214448206,
+      "val_beta": -0.06556412072893246,
+      "val_n": 2087,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "6E",
+      "target": "FGBS",
+      "train_t": 0.6218150327809956,
+      "train_beta": 0.008159234656748901,
+      "val_t": 0.2978706102335013,
+      "val_beta": 0.00305067314559325,
+      "val_n": 1878,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "6J",
+      "target": "SNK",
+      "train_t": 0.09390348674322956,
+      "train_beta": 0.009435954839985985,
+      "val_t": -0.004043291041027088,
+      "val_beta": -0.00042735233603082294,
+      "val_n": 2105,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6J",
+      "target": "ZN",
+      "train_t": -1.0146069438009766,
+      "train_beta": -0.016191455305632558,
+      "val_t": 1.580082022543775,
+      "val_beta": 0.03642584428162953,
+      "val_n": 2272,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6N",
+      "target": "6A",
+      "train_t": 2.284088764500362,
+      "train_beta": 0.08203021840869502,
+      "val_t": -0.6440401689850971,
+      "val_beta": -0.019896848978418688,
+      "val_n": 2269,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "6S",
+      "target": "6E",
+      "train_t": 0.7274236545547507,
+      "train_beta": 0.030969836338581653,
+      "val_t": 0.06394711996906743,
+      "val_beta": 0.0018565227697375346,
+      "val_n": 2270,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "CL",
+      "target": "6C",
+      "train_t": 1.4303290766193022,
+      "train_beta": 0.006813425932006611,
+      "val_t": -0.4318474598263937,
+      "val_beta": -0.0012487279486187123,
+      "val_n": 2253,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "CL",
+      "target": "CL_M2",
+      "train_t": 6.208873690090959,
+      "train_beta": 0.3343652990372908,
+      "val_t": 7.088953747105738,
+      "val_beta": 0.481688289710361,
+      "val_n": 2009,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "CL",
+      "target": "HO",
+      "train_t": 1.5343978211245102,
+      "train_beta": 0.04769413348251977,
+      "val_t": 1.0558111909627421,
+      "val_beta": 0.058171444333433006,
+      "val_n": 2117,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "CL",
+      "target": "RB",
+      "train_t": 1.315465982033649,
+      "train_beta": 0.04575832194257812,
+      "val_t": 1.1323627357058825,
+      "val_beta": 0.04905940551179443,
+      "val_n": 2103,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "CL_M2",
+      "target": "CL",
+      "train_t": 3.644929034787277,
+      "train_beta": 0.1606292383082215,
+      "val_t": 0.047341691443501525,
+      "val_beta": 0.003827812855410925,
+      "val_n": 2097,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "DX",
+      "target": "6B",
+      "train_t": 1.3832722488453888,
+      "train_beta": 0.15878729490729376,
+      "val_t": -1.2596727298920807,
+      "val_beta": -0.07925434915221902,
+      "val_n": 2104,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "DX",
+      "target": "6E",
+      "train_t": 2.1181941255838423,
+      "train_beta": 0.1589252383377277,
+      "val_t": -0.01615002525568978,
+      "val_beta": -0.00162899269525563,
+      "val_n": 2105,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FGBL",
+      "target": "FGBM",
+      "train_t": 2.0617269472981428,
+      "train_beta": 0.0731245947250639,
+      "val_t": 1.9590053752456387,
+      "val_beta": 0.11023968262093493,
+      "val_n": 1936,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBL",
+      "target": "FGBS",
+      "train_t": 1.874802829114345,
+      "train_beta": 0.0383960540747203,
+      "val_t": 1.6386015717126812,
+      "val_beta": 0.02200522101100843,
+      "val_n": 1878,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBL",
+      "target": "FGBX",
+      "train_t": 2.0313377809328714,
+      "train_beta": 0.28099555789598457,
+      "val_t": 1.6958832552039924,
+      "val_beta": 0.20218674823981753,
+      "val_n": 1932,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBL",
+      "target": "FOAT",
+      "train_t": 3.3373032405509844,
+      "train_beta": 0.4147756256515234,
+      "val_t": 1.6325243726107264,
+      "val_beta": 0.12409896192589429,
+      "val_n": 1936,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBL",
+      "target": "ZN",
+      "train_t": -0.012781051810765911,
+      "train_beta": -0.0007238993785250586,
+      "val_t": 1.2405531199080122,
+      "val_beta": 0.05705060870521691,
+      "val_n": 1963,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FGBM",
+      "target": "FGBL",
+      "train_t": 0.48699698288680815,
+      "train_beta": 0.054494747185866936,
+      "val_t": 0.9699076530094828,
+      "val_beta": 0.14179143889044676,
+      "val_n": 1940,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBM",
+      "target": "FGBS",
+      "train_t": 0.7491259566226867,
+      "train_beta": 0.02552201444123929,
+      "val_t": 2.587153132884001,
+      "val_beta": 0.06999811772721769,
+      "val_n": 1877,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "FGBM",
+      "target": "FOAT",
+      "train_t": 0.4996269427602249,
+      "train_beta": 0.06832809189342448,
+      "val_t": 1.242984022370517,
+      "val_beta": 0.13837835976017202,
+      "val_n": 1934,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBS",
+      "target": "6E",
+      "train_t": -1.000184019435772,
+      "train_beta": -0.15662194456334516,
+      "val_t": 0.005872163415390534,
+      "val_beta": 0.0005750711308445212,
+      "val_n": 1926,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FGBS",
+      "target": "FGBL",
+      "train_t": 0.8751580106143417,
+      "train_beta": 0.18620683644823466,
+      "val_t": -0.3404982968619566,
+      "val_beta": -0.061004604039091394,
+      "val_n": 1907,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FGBS",
+      "target": "FGBM",
+      "train_t": 2.105458646107382,
+      "train_beta": 0.40092220593704153,
+      "val_t": 0.9825070903129413,
+      "val_beta": 0.14207749513745285,
+      "val_n": 1903,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBS",
+      "target": "FOAT",
+      "train_t": 1.3822751328711491,
+      "train_beta": 0.2958669549210685,
+      "val_t": -0.17172184407564345,
+      "val_beta": -0.04106933836874051,
+      "val_n": 1901,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FGBX",
+      "target": "FGBL",
+      "train_t": 1.6460142568610103,
+      "train_beta": 0.03528247027051709,
+      "val_t": 0.48564092318985513,
+      "val_beta": 0.015496942739835264,
+      "val_n": 1938,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FGBX",
+      "target": "FOAT",
+      "train_t": 0.5828588190810382,
+      "train_beta": 0.02126999245998247,
+      "val_t": 1.781730112445797,
+      "val_beta": 0.06839280299026947,
+      "val_n": 1933,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FOAT",
+      "target": "FGBL",
+      "train_t": 1.3053288205140312,
+      "train_beta": 0.08405561332452298,
+      "val_t": 0.10557304705645557,
+      "val_beta": 0.0029967529232517998,
+      "val_n": 1940,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "FOAT",
+      "target": "FGBM",
+      "train_t": 1.4340630927128137,
+      "train_beta": 0.05404846150842342,
+      "val_t": -0.8882125007793353,
+      "val_beta": -0.01576370812303081,
+      "val_n": 1935,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FOAT",
+      "target": "FGBS",
+      "train_t": 1.7282078828020133,
+      "train_beta": 0.027353401532913196,
+      "val_t": -1.675544616220639,
+      "val_beta": -0.012354969711188768,
+      "val_n": 1876,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "FOAT",
+      "target": "FGBX",
+      "train_t": -0.096918147228928,
+      "train_beta": -0.01121177074327686,
+      "val_t": 0.37314630189216225,
+      "val_beta": 0.019408288812185277,
+      "val_n": 1930,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "HCUS",
+      "target": "6A",
+      "train_t": -1.9472502480453813,
+      "train_beta": -0.3542601799764559,
+      "val_t": 0.4749967079787065,
+      "val_beta": 0.069928513753547,
+      "val_n": 1791,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "HCUS",
+      "target": "HG",
+      "train_t": 1.0982705886924957,
+      "train_beta": 0.33070292630177256,
+      "val_t": -0.9170722637186777,
+      "val_beta": -0.30208940124408207,
+      "val_n": 1791,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "HG",
+      "target": "6A",
+      "train_t": 2.4419857935485325,
+      "train_beta": 0.021473786207413817,
+      "val_t": -2.2079731710958743,
+      "val_beta": -0.021035854522188674,
+      "val_n": 2271,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "HG",
+      "target": "HCUS",
+      "train_t": -0.7585742725301384,
+      "train_beta": -0.0016113764050019372,
+      "val_t": 0.78938343413737,
+      "val_beta": 0.002934517044542274,
+      "val_n": 1743,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "HO",
+      "target": "CL",
+      "train_t": 0.9737599686280547,
+      "train_beta": 0.022480950909921957,
+      "val_t": 0.3950655690399025,
+      "val_beta": 0.010661599319063476,
+      "val_n": 2168,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "HO",
+      "target": "RB",
+      "train_t": 1.8192205386788498,
+      "train_beta": 0.046104141078205346,
+      "val_t": 0.9464472268616015,
+      "val_beta": 0.026386777391220598,
+      "val_n": 2060,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "HO",
+      "target": "ZL",
+      "train_t": 0.23066977412850212,
+      "train_beta": 0.003511776495190252,
+      "val_t": 1.1929361539327514,
+      "val_beta": 0.02062134637901654,
+      "val_n": 1695,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "MES",
+      "target": "MNQ",
+      "train_t": 1.7112725637390074,
+      "train_beta": 0.1404691366132022,
+      "val_t": 1.2456561176289374,
+      "val_beta": 0.11838586930989722,
+      "val_n": 2273,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "MGC",
+      "target": "SI",
+      "train_t": 1.9856030829856948,
+      "train_beta": 0.13184611029049084,
+      "val_t": 0.53737467601403,
+      "val_beta": 0.04314144546543962,
+      "val_n": 2272,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "MGC",
+      "target": "ZN",
+      "train_t": 0.5677690661199721,
+      "train_beta": 0.0038655219612337135,
+      "val_t": -0.001564761015703049,
+      "val_beta": -1.6538579914602853e-05,
+      "val_n": 2272,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "MNQ",
+      "target": "MES",
+      "train_t": 4.876188352477923,
+      "train_beta": 0.09956476181587554,
+      "val_t": -1.5987356640369885,
+      "val_beta": -0.06236072018504826,
+      "val_n": 2273,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "RB",
+      "target": "CL",
+      "train_t": 2.212293317731671,
+      "train_beta": 0.07574901007238728,
+      "val_t": 0.6600429546908384,
+      "val_beta": 0.02429224460339197,
+      "val_n": 2155,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "RB",
+      "target": "HO",
+      "train_t": 2.6877614276187836,
+      "train_beta": 0.08974234260613409,
+      "val_t": 0.7979796608453606,
+      "val_beta": 0.03955461548969776,
+      "val_n": 2060,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "SI",
+      "target": "MGC",
+      "train_t": 1.0713017013382358,
+      "train_beta": 0.016369157522520987,
+      "val_t": 0.14325017257382142,
+      "val_beta": 0.004113250935527448,
+      "val_n": 2273,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "SNK",
+      "target": "6J",
+      "train_t": -0.5840705243624866,
+      "train_beta": -0.016875067464211937,
+      "val_t": -2.877567062358578,
+      "val_beta": -0.027299414354366478,
+      "val_n": 2120,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "SR3",
+      "target": "ZT",
+      "train_t": 0.6314246798508127,
+      "train_beta": 0.07398880918497572,
+      "val_t": 1.2806019099537638,
+      "val_beta": 0.11180387586841556,
+      "val_n": 2029,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "TN",
+      "target": "UB",
+      "train_t": 3.075198854986324,
+      "train_beta": 0.4006404859445258,
+      "val_t": 3.420493672951676,
+      "val_beta": 0.43604251573984587,
+      "val_n": 2265,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "TN",
+      "target": "ZB",
+      "train_t": 2.824269649756154,
+      "train_beta": 0.2770910850647533,
+      "val_t": 4.007411394776426,
+      "val_beta": 0.4563849421411964,
+      "val_n": 2270,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "TN",
+      "target": "ZF",
+      "train_t": 1.5852932547624177,
+      "train_beta": 0.06354479769671192,
+      "val_t": 0.9274685539555496,
+      "val_beta": 0.042059099987457806,
+      "val_n": 2271,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "TN",
+      "target": "ZN",
+      "train_t": 1.488538306900357,
+      "train_beta": 0.08566627315660166,
+      "val_t": 3.6083491759139283,
+      "val_beta": 0.24886281352168027,
+      "val_n": 2272,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "UB",
+      "target": "TN",
+      "train_t": 1.3269470182210557,
+      "train_beta": 0.03483346103784417,
+      "val_t": -0.8327479324933412,
+      "val_beta": -0.03855437312084793,
+      "val_n": 2267,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "UB",
+      "target": "ZB",
+      "train_t": 1.4482397777659493,
+      "train_beta": 0.08371608317383038,
+      "val_t": 1.73946198790515,
+      "val_beta": 0.1373617717195756,
+      "val_n": 2268,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZB",
+      "target": "TN",
+      "train_t": 3.4387021959042436,
+      "train_beta": 0.10067406841515716,
+      "val_t": 0.08641317795158199,
+      "val_beta": 0.004060984242624677,
+      "val_n": 2270,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZB",
+      "target": "UB",
+      "train_t": 4.118699420524462,
+      "train_beta": 0.3463768340914273,
+      "val_t": 0.9189403199480897,
+      "val_beta": 0.07079639768768868,
+      "val_n": 2265,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZB",
+      "target": "ZN",
+      "train_t": 1.4493332403458152,
+      "train_beta": 0.04149513313551879,
+      "val_t": 1.1245629404432076,
+      "val_beta": 0.0384751489468529,
+      "val_n": 2272,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZC",
+      "target": "ZW",
+      "train_t": 1.0489247845674021,
+      "train_beta": 0.04736494922249227,
+      "val_t": 2.608043688219264,
+      "val_beta": 0.14472838822004322,
+      "val_n": 1728,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZF",
+      "target": "TN",
+      "train_t": 2.208930556636515,
+      "train_beta": 0.31843597408255986,
+      "val_t": 1.7930482541820123,
+      "val_beta": 0.2500415001376491,
+      "val_n": 2270,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZF",
+      "target": "ZN",
+      "train_t": 1.3130965639285992,
+      "train_beta": 0.12582881311217115,
+      "val_t": 2.456646176825161,
+      "val_beta": 0.3746982317246557,
+      "val_n": 2272,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZF",
+      "target": "ZT",
+      "train_t": 1.7575216628712544,
+      "train_beta": 0.057584365980305065,
+      "val_t": 0.9756775559903362,
+      "val_beta": 0.032953345317782615,
+      "val_n": 2271,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZL",
+      "target": "HO",
+      "train_t": 3.1782714543387507,
+      "train_beta": 0.08435033322841555,
+      "val_t": 0.2900195362476552,
+      "val_beta": 0.019629096046821858,
+      "val_n": 1714,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZL",
+      "target": "ZS",
+      "train_t": 1.886048993925759,
+      "train_beta": 0.03422915394232595,
+      "val_t": -0.22869691816336238,
+      "val_beta": -0.005939896703781533,
+      "val_n": 1688,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "ZM",
+      "target": "ZS",
+      "train_t": 0.35476537730970215,
+      "train_beta": 0.009309957887627339,
+      "val_t": 2.150692083235739,
+      "val_beta": 0.04957665104730101,
+      "val_n": 1688,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZN",
+      "target": "6J",
+      "train_t": -0.2377044292373575,
+      "train_beta": -0.023958181375639563,
+      "val_t": 1.4730240240762147,
+      "val_beta": 0.042614440807401746,
+      "val_n": 2272,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "ZN",
+      "target": "FGBL",
+      "train_t": 2.1662570631986493,
+      "train_beta": 0.10132254028267249,
+      "val_t": 1.3851804987964955,
+      "val_beta": 0.06226871161498301,
+      "val_n": 1942,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZN",
+      "target": "MGC",
+      "train_t": -0.6705292687612876,
+      "train_beta": -0.10920154735422195,
+      "val_t": 2.1083941578968015,
+      "val_beta": 0.20826251480009617,
+      "val_n": 2273,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "ZN",
+      "target": "TN",
+      "train_t": 2.5669366697040727,
+      "train_beta": 0.22372037065154826,
+      "val_t": 1.001870993576237,
+      "val_beta": 0.11162518872439738,
+      "val_n": 2271,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZN",
+      "target": "ZB",
+      "train_t": 1.4294926477225507,
+      "train_beta": 0.15422241459822683,
+      "val_t": 2.417282380972803,
+      "val_beta": 0.30826751853680945,
+      "val_n": 2271,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZN",
+      "target": "ZF",
+      "train_t": 0.5560035085808189,
+      "train_beta": 0.031141116947370713,
+      "val_t": 0.9963578915437861,
+      "val_beta": 0.06746738773832713,
+      "val_n": 2272,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZN",
+      "target": "ZT",
+      "train_t": 1.3993616856146331,
+      "train_beta": 0.025728320818084554,
+      "val_t": -0.3965330664820994,
+      "val_beta": -0.005840202559790984,
+      "val_n": 2271,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "ZS",
+      "target": "ZL",
+      "train_t": -2.528771720333544,
+      "train_beta": -0.11281365607091555,
+      "val_t": 2.2593836183073535,
+      "val_beta": 0.10626455649804806,
+      "val_n": 1705,
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "source": "ZS",
+      "target": "ZM",
+      "train_t": 1.934002528769235,
+      "train_beta": 0.07343838630878617,
+      "val_t": 0.37922988667631446,
+      "val_beta": 0.030855822441586907,
+      "val_n": 1705,
+      "status": "SAME_SIGN_WEAK"
+    },
+    {
+      "source": "ZT",
+      "target": "SR3",
+      "train_t": 4.783978466160144,
+      "train_beta": 0.14738466356738125,
+      "val_t": 8.07287745831618,
+      "val_beta": 0.1346492770640121,
+      "val_n": 1910,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZT",
+      "target": "ZF",
+      "train_t": 1.3003081625261754,
+      "train_beta": 0.25853103076451833,
+      "val_t": 2.62127935405694,
+      "val_beta": 0.399564638595556,
+      "val_n": 2271,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZT",
+      "target": "ZN",
+      "train_t": 1.8082932427546812,
+      "train_beta": 0.4510741242725602,
+      "val_t": 2.887562616381906,
+      "val_beta": 0.5844316428361315,
+      "val_n": 2271,
+      "status": "CONFIRMED_IN_VALIDATION"
+    },
+    {
+      "source": "ZW",
+      "target": "ZC",
+      "train_t": 2.0840633619220092,
+      "train_beta": 0.04089841282741506,
+      "val_t": -0.1934712076798048,
+      "val_beta": -0.008012449230634806,
+      "val_n": 1729,
+      "status": "NOT_CONFIRMED"
+    }
+  ]
+}

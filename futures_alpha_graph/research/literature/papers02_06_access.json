@@ -1,0 +1,146 @@
+[
+  {
+    "paper_id": "P02",
+    "title": "Commodity network and predictable returns",
+    "doi": "10.1002/fut.22420",
+    "date_accessed": "2026-11-29",
+    "urls_tried": [
+      {"url": "https://doi.org/10.1002/fut.22420", "status": "FAILED"},
+      {"url": "https://onlinelibrary.wiley.com/doi/10.1002/fut.22420", "status": "FAILED"},
+      {"url": "https://ideas.repec.org/a/wly/jfutmk/v43y2023i10p1423-1449.html", "status": "ABSTRACT_ONLY"},
+      {"url": "https://econpapers.repec.org/RePEc:wly:jfutmk:v:43:y:2023:i:10:p:1423-1449", "status": "ABSTRACT_ONLY"},
+      {"url": "https://www.researchgate.net/search/publication?q=Commodity%20network%20and%20predictable%20returns", "status": "FAILED"}
+    ],
+    "full_text_read": false,
+    "methods_extracted": [
+      "ABSTRACT ONLY: 32 commodities",
+      "ABSTRACT ONLY: dynamic and directional networks estimated across commodities",
+      "ABSTRACT ONLY: predictor 'commodity network momentum' capturing cross-commodity information spillover",
+      "ABSTRACT ONLY: predicts returns controlling for commodity characteristics; consistent with overreaction, not underreaction",
+      "NOT READ: network estimation method (Granger/correlation), window, momentum formula, edge direction, data frequency, validation, costs"
+    ],
+    "limitations": [
+      "Full text not accessible (Wiley 403); no method details can be cited",
+      "Paper's own limitations not read"
+    ]
+  },
+  {
+    "paper_id": "P03",
+    "title": "An innovative high-frequency statistical arbitrage in Chinese futures market",
+    "doi": "10.1016/j.jik.2023.100429",
+    "date_accessed": "2026-11-29",
+    "urls_tried": [
+      {"url": "https://doi.org/10.1016/j.jik.2023.100429", "status": "FAILED"},
+      {"url": "https://linkinghub.elsevier.com/retrieve/pii/S2444569X23001257", "status": "FAILED"},
+      {"url": "https://www.sciencedirect.com/science/article/pii/S2444569X23001257", "status": "FAILED"},
+      {"url": "https://elsevier.es/es-revista-journal-innovation-knowledge-376-articulo-an-innovative-high-frequency-statistical-arbitrage-S2444569X23001257", "status": "FULL_TEXT"}
+    ],
+    "full_text_read": true,
+    "methods_extracted": [
+      "47 Chinese commodity futures, JoinQuant price indices, 5-minute OHLCV+OI, night session removed (45 bars/day)",
+      "IS 2019-12-09 to 2021-08-03 (80%), OOS 2021-08-04 to 2021-12-29 (20%)",
+      "All 1,081 pairs screened by ADF on spread + Engle-Granger cointegration; text says 95 pairs, Table 2 lists 98",
+      "Hurst exponent H < 0.5 filter via adaptive fractal analysis (AFA)",
+      "Kalman filter for dynamic hedge ratio; generic state-space description only, Q/R/initialization not given in text (equations are images)",
+      "Spread = Y - ratio*X; half-life from Kalman regression of spread on lagged spread; z-score over half-life rolling window",
+      "Entry |z| crosses 2.0, exit z = 0, no stop-loss; equal market value per pair",
+      "Transaction costs claimed but no rate/slippage numbers given",
+      "Table 3: cum return IS 0.811 / OOS 0.214; daily Sharpe 34.25 / 37.43; MDD 0.01 / 0.02"
+    ],
+    "limitations": [
+      "Author: entry/exit z-scores not optimized or stress-tested",
+      "Author: only 5-minute data tested",
+      "Author: no comparison with other filters",
+      "Author: training length and Kalman recalibration frequency not studied",
+      "Author: backtest on main continuous contract rather than actual monthly contracts",
+      "Ours: z-entry and MA window tuned using both IS and OOS data (OOS contamination)",
+      "Ours: non-tradable index data; cost assumptions undisclosed; implausible Sharpe; no multiple-testing correction over 1,081 pairs"
+    ]
+  },
+  {
+    "paper_id": "P04",
+    "title": "AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay",
+    "doi": "10.1145/3711896.3736838",
+    "date_accessed": "2026-11-29",
+    "urls_tried": [
+      {"url": "https://doi.org/10.1145/3711896.3736838", "status": "FAILED"},
+      {"url": "https://dl.acm.org/doi/10.1145/3711896.3736838", "status": "FAILED"},
+      {"url": "https://arxiv.org/abs/2502.16789", "status": "ABSTRACT_ONLY"},
+      {"url": "https://arxiv.org/html/2502.16789v2", "status": "FULL_TEXT"}
+    ],
+    "full_text_read": true,
+    "methods_extracted": [
+      "Objective: argmax L(f(X),y) - lambda*R_g(f,h), alternating optimization",
+      "Factors as ASTs assembled from an operator library over OHLCV leaves",
+      "Complexity: R_g = a1*SL(f) + a2*PC(f) + a3*ER(f,h); weights not reported",
+      "Originality: s(fi,fj) = node count of largest isomorphic common subtree; S(f) = max over alpha zoo (e.g., Alpha101); no duplicate threshold given",
+      "Alignment: C = 0.5*c1(h,d) + 0.5*c2(d,f), LLM-scored in [0,1]",
+      "ER = b1*S + b2*C + b3*log(1+|features|); 'lower is better' conflicts with sign of C",
+      "Agent loop: idea agent (hypothesis) -> factor agent (candidates, filter, knowledge base) -> eval agent (backtest, feedback)",
+      "CSI 500 / S&P 500 daily, train 2015-2019, val 2020, test 2021-01 to 2025-01; LightGBM depth 4; top-50 dropout 5; fees CSI 0.0005 buy/0.0015 sell, S&P 0.0005 sell",
+      "20 trials x 5 rounds; Table 2 CSI 500 IC 0.0212, AR 11.00%, IR 1.488; S&P 500 IC 0.0056, AR 8.74%"
+    ],
+    "limitations": [
+      "No dedicated limitations section",
+      "alpha/beta/lambda weights, SL formula, similarity normalization, duplicate threshold not disclosed",
+      "LLM judge model/prompt not disclosed; LLM stochasticity",
+      "Internal inconsistencies: 30% vs 23% token saving, test period wording, ER sign",
+      "Ours: best-of-many-trials reporting without selection-bias correction; equities not futures; KDD version vs arXiv v2 not compared"
+    ]
+  },
+  {
+    "paper_id": "P05",
+    "title": "Intraday predictability in commodity futures: New evidence from China's retail-dominated market",
+    "doi": "10.1016/j.jbankfin.2026.107834",
+    "date_accessed": "2026-11-29",
+    "urls_tried": [
+      {"url": "https://doi.org/10.1016/j.jbankfin.2026.107834", "status": "FAILED"},
+      {"url": "https://linkinghub.elsevier.com/retrieve/pii/S0378426626002086", "status": "FAILED"},
+      {"url": "https://www.sciencedirect.com/science/article/pii/S0378426626002086", "status": "FAILED"},
+      {"url": "https://www.sciencedirect.com/science/article/abs/pii/S0378426626002086", "status": "FAILED"},
+      {"url": "https://n.ebiotrade.com/newsf/2026-10/20261002085336382.htm", "status": "ABSTRACT_ONLY"}
+    ],
+    "full_text_read": false,
+    "methods_extracted": [
+      "ABSTRACT/INTRO (third-party Chinese translation): 36 Chinese commodity futures, 1-minute returns, 2018-2024",
+      "Predictors: lagged cross-sectional returns of all contracts (extends Chinco et al. 2019)",
+      "Models: Lasso, Elastic Net vs random forest, GBRT, neural nets; rolling-window estimation, OOS evaluation, hyperparameter tuning",
+      "Predictability strongest at 1-minute horizon, decays quickly; sparse linear beats nonlinear",
+      "Claims signals survive reasonable transaction costs with meaningful Sharpe; robustness incl. trading delay and order-book variables",
+      "Key cross-contract signals concentrated among same-industry peers",
+      "NOT READ: Lasso/EN specification, OOS R2 values and definition, cost numbers, strategy construction"
+    ],
+    "limitations": [
+      "Full text not accessible (ScienceDirect 403); only abstract, introduction and section openers via a translated reprint",
+      "Translation accuracy not verifiable; author romanization not confirmed",
+      "Paper's own limitations not read"
+    ]
+  },
+  {
+    "paper_id": "P06",
+    "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+    "doi": "10.3905/jpm.2014.40.5.094",
+    "date_accessed": "2026-11-29",
+    "urls_tried": [
+      {"url": "https://doi.org/10.3905/jpm.2014.40.5.094", "status": "FAILED"},
+      {"url": "https://www.pm-research.com/content/iijpormgmt/40/5/94", "status": "FAILED"},
+      {"url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551", "status": "FAILED"},
+      {"url": "http://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf", "status": "FULL_TEXT"}
+    ],
+    "full_text_read": true,
+    "methods_extracted": [
+      "Eq.1: E[max SR_n] ~ E[SR_n] + sqrt(V[SR_n]) * ((1-gamma) Z^-1[1-1/N] + gamma Z^-1[1-1/(N e)]), gamma = Euler-Mascheroni 0.5772",
+      "Eq.2: DSR = PSR(SR0) = Z[(SR - SR0) sqrt(T-1) / sqrt(1 - g3 SR + (g4-1)/4 SR^2)], SR0 = Eq.1 with zero mean",
+      "g4 is raw kurtosis (normal = 3); SR, SR0, V, T in same non-annualized frequency",
+      "A.3: implied independent trials N_hat = rho_hat + (1-rho_hat) M from average pairwise correlation",
+      "Numerical example N=100, V=1/2, T=1250, g3=-3, g4=10, SR=2.5 ann -> SR0 0.1132, DSR 0.9004 (reproduced)",
+      "Holdout/k-fold do not control backtest overfitting; number of trials must be reported"
+    ],
+    "limitations": [
+      "Assumes trial SRs normally distributed; E[max] approximation needs N >> 1 (slight overestimate for N < 50)",
+      "Estimating number of independent trials is hard: correlation is linear-only and ill-conditioned when M > T",
+      "Authors present DSR as complementary to Harvey-Liu FDR thresholds",
+      "Author copy dated 2014-07-31; differences from JPM published version not checked"
+    ]
+  }
+]

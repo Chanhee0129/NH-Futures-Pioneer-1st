@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-11-29T02:50:38+09:00",
+  "runtime_s": 63.7,
+  "assumptions": [
+    "equal weight inside the long and the short leg (paper does not state the weighting)",
+    "k = max(1, floor(0.1 * n_eligible)); with ~37 products this is 3 long and 3 short",
+    "eligible at t = product has a finite factor score at t (decided with information at t only)",
+    "composite = average of polarity-signed cross-sectional z-scores; z-scores clipped to [-3, 3]",
+    "polarity 0 (no information yet) excludes the factor from the dynamic composite on that date",
+    "costs = turnover x (commission + (half spread + slippage) ticks x tick value) / contract notional",
+    "a missing forward return (roll day or no bar) contributes 0 return but the position is still counted",
+    "daily session = KST time minus 7 hours (CME/Eurex sessions map to one date); sessions with < 12 five-minute bars dropped",
+    "amount = sum over bars of volume x close x multiplier x USD rate (NH overseas daily has no amount)",
+    "where the paper says 'normalize' we use a 60-day time-series z-score; cross-sectional z-scores are used to combine factors",
+    "static polarity = sign of the factor's mean net long-short return on the training split",
+    "dynamic polarity = sign of cumulative realised net return up to the last fully known period (2 sessions back for open-to-open, 1 for close-to-close)",
+    "intraday book: decisions every 30 minutes 15:00-17:00 KST, hold 30 minutes, fixed (no tuning)"
+  ],
+  "b1_status_counts": {
+    "NOT_REPRODUCIBLE": 23,
+    "REPRODUCED_ASSUMED": 8,
+    "VARIANT": 7,
+    "REPRODUCED": 2
+  },
+  "llm": {
+    "B2_daily_cost_usd": 0.3155,
+    "B2_intraday_cost_usd": 0.2256,
+    "B2_calls": [
+      {
+        "call_id": "7ee4373012d14b0f",
+        "cost_usd": 0.133
+      },
+      {
+        "call_id": "8ee677890a6b4faa",
+        "cost_usd": 0.1825
+      }
+    ],
+    "B2i_calls": [
+      {
+        "call_id": "394a6f5211e9463c",
+        "cost_usd": 0.1137
+      },
+      {
+        "call_id": "775c508913484bbd",
+        "cost_usd": 0.1119
+      }
+    ]
+  },
+  "splits": {
+    "train": {
+      "first": "2026-07-02",
+      "last": "2026-09-14",
+      "n": 53
+    },
+    "validation": {
+      "first": "2026-09-16",
+      "last": "2026-10-21",
+      "n": 26
+    },
+    "oos": {
+      "first": "2026-10-23",
+      "last": "2026-11-27",
+      "n": 26
+    }
+  },
+  "universe": [
+    "6A",
+    "6B",
+    "6C",
+    "6E",
+    "6J",
+    "6M",
+    "6N",
+    "6S",
+    "CL",
+    "DX",
+    "FGBL",
+    "FGBM",
+    "FGBS",
+    "FGBX",
+    "FOAT",
+    "HCUS",
+    "HG",
+    "HO",
+    "MES",
+    "MGC",
+    "MNQ",
+    "NG",
+    "RB",
+    "SI",
+    "SNK",
+    "SR3",
+    "TN",
+    "UB",
+    "ZB",
+    "ZC",
+    "ZF",
+    "ZL",
+    "ZM",
+    "ZN",
+    "ZS",
+    "ZT",
+    "ZW"
+  ],
+  "dsr_daily_oo": {
+    "B0": {
+      "best_factor": "B0-STREV",
+      "sr_daily": 0.23928309924516064,
+      "sr0_daily": 0.29764806450773923,
+      "n_trials": 6,
+      "n_effective": 6,
+      "var_trial_sr": 0.05241135158286121,
+      "psr_vs_0": 0.886700475843766,
+      "dsr": 0.38402180696948934,
+      "t_days": 26
+    },
+    "B1": {
+      "best_factor": "B1-11-FPDI",
+      "sr_daily": 0.34428777129359883,
+      "sr0_daily": 0.35711472645729786,
+      "n_trials": 17,
+      "n_effective": 17,
+      "var_trial_sr": 0.03816089824082755,
+      "psr_vs_0": 0.9579961692363885,
+      "dsr": 0.4743357453723634,
+      "t_days": 26
+    },
+    "B2": {
+      "best_factor": "B2-F20",
+      "sr_daily": 0.28935939353360834,
+      "sr0_daily": 0.2443626090985425,
+      "n_trials": 13,
+      "n_effective": 13,
+      "var_trial_sr": 0.020581172238421683,
+      "psr_vs_0": 0.9286985570732893,
+      "dsr": 0.5901753267692513,
+      "t_days": 26
+    }
+  },
+  "dsr_intraday": {
+    "B0i": {
+      "best_factor": "B0i-RANGE",
+      "sr_daily": 0.03493425901361504,
+      "sr0_daily": 0.16484677470527404,
+      "n_trials": 6,
+      "n_effective": 6,
+      "var_trial_sr": 0.016076079401754116,
+      "psr_vs_0": 0.6551082607923918,
+      "dsr": 0.06885890783900654,
+      "t_days": 130
+    },
+    "B2i": {
+      "best_factor": "B2i-F19",
+      "sr_daily": -0.0343532167143976,
+      "sr0_daily": 0.19359385824772124,
+      "n_trials": 20,
+      "n_effective": 20,
+      "var_trial_sr": 0.01037414628064799,
+      "psr_vs_0": 0.3487903590742931,
+      "dsr": 0.004962435311748153,
+      "t_days": 130
+    }
+  }
+}

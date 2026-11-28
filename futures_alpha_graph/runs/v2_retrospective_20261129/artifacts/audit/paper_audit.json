@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-11-29T03:14:20+09:00",
+  "b1_classification": {
+    "VARIANT": 7,
+    "REPRODUCED": 2,
+    "NOT_REPRODUCIBLE": 23,
+    "REPRODUCED_ASSUMED": 8
+  },
+  "faithful_reproduction_claim": "only the 2 REPRODUCED factors (CMDI, LPAI) follow the text exactly; LPAI uses the amount proxy, CMDI ranks raw price-unit values. No factor is reported as a successful reproduction of the paper's results.",
+  "normalisation_window": {
+    "v1_60d_states": {
+      "('B0', 'VALID')": 6,
+      "('B1', 'FORMULA_INVALID')": 10,
+      "('B1', 'VALID')": 7,
+      "('B1', 'NOT_REPRODUCIBLE')": 23,
+      "('B2', 'VALID')": 13,
+      "('B2', 'FORMULA_INVALID')": 7
+    },
+    "sensitivity_20d_states": {
+      "('B0', 'VALID')": 6,
+      "('B1', 'VALID')": 17,
+      "('B1', 'NOT_REPRODUCIBLE')": 23,
+      "('B2', 'VALID')": 13,
+      "('B2', 'FORMULA_INVALID')": 7
+    },
+    "b1_valid_v1": 7,
+    "b1_valid_20d": 17,
+    "b1_multi_v1": {
+      "static_ls_base": {
+        "validation": -0.17485612705497633,
+        "oos": -0.19870448781118086
+      },
+      "dynamic_ls_ls_base": {
+        "validation": 0.09321505729215196,
+        "oos": 0.19967537651240932
+      },
+      "dynamic_lo_ls_base": {
+        "validation": -0.023835498405808,
+        "oos": 0.5142729174852535
+      }
+    },
+    "b1_multi_20d": {
+      "static_ls_base": {
+        "validation": -0.33776811012608504,
+        "oos": 0.22015295376339417
+      },
+      "dynamic_ls_ls_base": {
+        "validation": -0.00879284169819955,
+        "oos": -0.4727016121380576
+      },
+      "dynamic_lo_ls_base": {
+        "validation": 0.11173297955789041,
+        "oos": 0.6220257084031202
+      }
+    },
+    "note": "20-day results are a post-hoc sensitivity computed after the holdout was seen; not evidence"
+  },
+  "amount_proxy": {
+    "MMLI_liquidity_term_vs_inverse_contract_notional_rank_corr": 0.999769671732683,
+    "MMLI_liquidity_term_vs_inverse_price_rank_corr": -0.09014368921151958,
+    "LPAI_amount_change_vs_volume_change_rank_corr": 0.9978754542002426,
+    "interpretation": "with amount = volume x close x multiplier x FX, volume/amount is exactly 1/(contract notional): MMLI's 'liquidity ratio' becomes a contract-size term, not liquidity. LPAI's amount momentum is almost the same as volume momentum. Both are kept as REPRODUCED_ASSUMED / proxy, never as faithful reproductions."
+  }
+}

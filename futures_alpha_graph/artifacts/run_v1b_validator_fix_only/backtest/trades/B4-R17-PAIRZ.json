@@ -1,0 +1,794 @@
+[
+  {
+    "signal_time": "2026-09-04T07:20:00.000Z",
+    "entry_time": "2026-09-04T07:25:00.000Z",
+    "exit_time": "2026-09-04T08:25:00.000Z",
+    "z": -2.0816292786,
+    "side": 1,
+    "gross": -575.0,
+    "cost": 105.0,
+    "net": -680.0,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.71905,
+        "exit": 0.7188,
+        "gross": -125.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.659,
+        "exit": 6.677,
+        "gross": -450.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "train"
+  },
+  {
+    "signal_time": "2026-09-04T08:30:00.000Z",
+    "entry_time": "2026-09-04T08:35:00.000Z",
+    "exit_time": "2026-09-04T08:55:00.000Z",
+    "z": -2.887299985,
+    "side": 1,
+    "gross": 312.5,
+    "cost": 105.0,
+    "net": 207.5,
+    "hold_min": 25.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.71885,
+        "exit": 0.71895,
+        "gross": 50.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.684,
+        "exit": 6.6735,
+        "gross": 262.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "train"
+  },
+  {
+    "signal_time": "2026-09-14T06:45:00.000Z",
+    "entry_time": "2026-09-14T06:50:00.000Z",
+    "exit_time": "2026-09-14T07:50:00.000Z",
+    "z": -2.0538263728,
+    "side": 1,
+    "gross": 437.5,
+    "cost": 105.0,
+    "net": 332.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.7129,
+        "exit": 0.7129,
+        "gross": 0.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.4725,
+        "exit": 6.455,
+        "gross": 437.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "train"
+  },
+  {
+    "signal_time": "2026-09-14T08:10:00.000Z",
+    "entry_time": "2026-09-14T08:15:00.000Z",
+    "exit_time": "2026-09-14T08:55:00.000Z",
+    "z": -2.0198075959,
+    "side": 1,
+    "gross": -162.5,
+    "cost": 105.0,
+    "net": -267.5,
+    "hold_min": 45.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.71225,
+        "exit": 0.712,
+        "gross": -125.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.454,
+        "exit": 6.4555,
+        "gross": -37.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "train"
+  },
+  {
+    "signal_time": "2026-09-16T07:30:00.000Z",
+    "entry_time": "2026-09-16T07:35:00.000Z",
+    "exit_time": "2026-09-16T08:35:00.000Z",
+    "z": 2.2250447884,
+    "side": -1,
+    "gross": -162.5,
+    "cost": 105.0,
+    "net": -267.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.71255,
+        "exit": 0.7116,
+        "gross": 475.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.5,
+        "exit": 6.4745,
+        "gross": -637.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-23T07:05:00.000Z",
+    "entry_time": "2026-09-23T07:10:00.000Z",
+    "exit_time": "2026-09-23T08:10:00.000Z",
+    "z": -2.685017911,
+    "side": 1,
+    "gross": -975.0,
+    "cost": 105.0,
+    "net": -1080.0,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.70785,
+        "exit": 0.7073,
+        "gross": -275.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.805,
+        "exit": 6.833,
+        "gross": -700.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-23T08:10:00.000Z",
+    "entry_time": "2026-09-23T08:15:00.000Z",
+    "exit_time": "2026-09-23T08:55:00.000Z",
+    "z": -2.4798819919,
+    "side": 1,
+    "gross": 350.0,
+    "cost": 105.0,
+    "net": 245.0,
+    "hold_min": 45.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.7073,
+        "exit": 0.70795,
+        "gross": 325.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.8365,
+        "exit": 6.8355,
+        "gross": 25.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-24T06:00:00.000Z",
+    "entry_time": "2026-09-24T06:05:00.000Z",
+    "exit_time": "2026-09-24T07:05:00.000Z",
+    "z": 2.0993544237,
+    "side": -1,
+    "gross": 287.5,
+    "cost": 105.0,
+    "net": 182.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.70265,
+        "exit": 0.70265,
+        "gross": 0.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.752,
+        "exit": 6.7635,
+        "gross": 287.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-24T08:15:00.000Z",
+    "entry_time": "2026-09-24T08:20:00.000Z",
+    "exit_time": "2026-09-24T08:55:00.000Z",
+    "z": 2.3521900126,
+    "side": -1,
+    "gross": 287.5,
+    "cost": 105.0,
+    "net": 182.5,
+    "hold_min": 40.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.70275,
+        "exit": 0.7022,
+        "gross": 275.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.7465,
+        "exit": 6.747,
+        "gross": 12.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-25T07:10:00.000Z",
+    "entry_time": "2026-09-25T07:15:00.000Z",
+    "exit_time": "2026-09-25T08:15:00.000Z",
+    "z": 2.4486253202,
+    "side": -1,
+    "gross": 412.5,
+    "cost": 105.0,
+    "net": 307.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.70155,
+        "exit": 0.70205,
+        "gross": -250.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.7365,
+        "exit": 6.763,
+        "gross": 662.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-29T06:00:00.000Z",
+    "entry_time": "2026-09-29T06:05:00.000Z",
+    "exit_time": "2026-09-29T07:05:00.000Z",
+    "z": -4.1456043742,
+    "side": 1,
+    "gross": 212.5,
+    "cost": 105.0,
+    "net": 107.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.69835,
+        "exit": 0.6984,
+        "gross": 25.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.635,
+        "exit": 6.6275,
+        "gross": 187.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-29T07:05:00.000Z",
+    "entry_time": "2026-09-29T07:10:00.000Z",
+    "exit_time": "2026-09-29T08:10:00.000Z",
+    "z": -2.5481607956,
+    "side": 1,
+    "gross": 837.5,
+    "cost": 105.0,
+    "net": 732.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.69875,
+        "exit": 0.6978,
+        "gross": -475.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.6405,
+        "exit": 6.588,
+        "gross": 1312.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-09-29T08:10:00.000Z",
+    "entry_time": "2026-09-29T08:15:00.000Z",
+    "exit_time": "2026-09-29T08:55:00.000Z",
+    "z": -2.3929446966,
+    "side": 1,
+    "gross": 62.5,
+    "cost": 105.0,
+    "net": -42.5,
+    "hold_min": 45.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.69795,
+        "exit": 0.69835,
+        "gross": 200.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.5935,
+        "exit": 6.599,
+        "gross": -137.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-01T06:25:00.000Z",
+    "entry_time": "2026-10-01T06:30:00.000Z",
+    "exit_time": "2026-10-01T07:30:00.000Z",
+    "z": 2.1708264688,
+    "side": -1,
+    "gross": -175.0,
+    "cost": 105.0,
+    "net": -280.0,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.6945,
+        "exit": 0.6932,
+        "gross": 650.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.6115,
+        "exit": 6.5785,
+        "gross": -825.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-01T08:05:00.000Z",
+    "entry_time": "2026-10-01T08:10:00.000Z",
+    "exit_time": "2026-10-01T08:55:00.000Z",
+    "z": 2.9812727752,
+    "side": -1,
+    "gross": -525.0,
+    "cost": 105.0,
+    "net": -630.0,
+    "hold_min": 50.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.6934,
+        "exit": 0.69285,
+        "gross": 275.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.5565,
+        "exit": 6.5245,
+        "gross": -800.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-05T08:10:00.000Z",
+    "entry_time": "2026-10-05T08:15:00.000Z",
+    "exit_time": "2026-10-05T08:55:00.000Z",
+    "z": 2.6667712798,
+    "side": -1,
+    "gross": -25.0,
+    "cost": 105.0,
+    "net": -130.0,
+    "hold_min": 45.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.6954,
+        "exit": 0.69545,
+        "gross": -25.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.6075,
+        "exit": 6.6075,
+        "gross": 0.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-07T08:05:00.000Z",
+    "entry_time": "2026-10-07T08:10:00.000Z",
+    "exit_time": "2026-10-07T08:55:00.000Z",
+    "z": -2.552315203,
+    "side": 1,
+    "gross": 650.0,
+    "cost": 105.0,
+    "net": 545.0,
+    "hold_min": 50.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.6957,
+        "exit": 0.6965,
+        "gross": 400.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.6485,
+        "exit": 6.6385,
+        "gross": 250.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-16T06:50:00.000Z",
+    "entry_time": "2026-10-16T06:55:00.000Z",
+    "exit_time": "2026-10-16T07:55:00.000Z",
+    "z": 2.02494734,
+    "side": -1,
+    "gross": -225.0,
+    "cost": 105.0,
+    "net": -330.0,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.6943,
+        "exit": 0.6953,
+        "gross": -500.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.6145,
+        "exit": 6.6255,
+        "gross": 275.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-16T07:55:00.000Z",
+    "entry_time": "2026-10-16T08:00:00.000Z",
+    "exit_time": "2026-10-16T08:55:00.000Z",
+    "z": 2.3471526171,
+    "side": -1,
+    "gross": 137.5,
+    "cost": 105.0,
+    "net": 32.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.69535,
+        "exit": 0.69545,
+        "gross": -50.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.6235,
+        "exit": 6.631,
+        "gross": 187.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-19T08:05:00.000Z",
+    "entry_time": "2026-10-19T08:10:00.000Z",
+    "exit_time": "2026-10-19T08:55:00.000Z",
+    "z": 2.2413872191,
+    "side": -1,
+    "gross": -587.5,
+    "cost": 105.0,
+    "net": -692.5,
+    "hold_min": 50.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.6967,
+        "exit": 0.69715,
+        "gross": -225.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.579,
+        "exit": 6.5645,
+        "gross": -362.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-21T08:00:00.000Z",
+    "entry_time": "2026-10-21T08:05:00.000Z",
+    "exit_time": "2026-10-21T08:55:00.000Z",
+    "z": 3.7175172895,
+    "side": -1,
+    "gross": -900.0,
+    "cost": 105.0,
+    "net": -1005.0,
+    "hold_min": 55.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": -1,
+        "qty": 5,
+        "entry": 0.7019,
+        "exit": 0.7021,
+        "gross": -100.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": 1,
+        "qty": 1,
+        "entry": 6.5655,
+        "exit": 6.5335,
+        "gross": -800.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  },
+  {
+    "signal_time": "2026-10-22T06:30:00.000Z",
+    "entry_time": "2026-10-22T06:35:00.000Z",
+    "exit_time": "2026-10-22T07:35:00.000Z",
+    "z": -2.2353764716,
+    "side": 1,
+    "gross": 1012.5,
+    "cost": 105.0,
+    "net": 907.5,
+    "hold_min": 60.0,
+    "legs": [
+      {
+        "code": "6A",
+        "contract": "6AZ26",
+        "side": 1,
+        "qty": 5,
+        "entry": 0.70015,
+        "exit": 0.70085,
+        "gross": 350.0,
+        "currency": "USD",
+        "usd_rate": 1.0
+      },
+      {
+        "code": "HG",
+        "contract": "HGZ26",
+        "side": -1,
+        "qty": 1,
+        "entry": 6.458,
+        "exit": 6.4315,
+        "gross": 662.5,
+        "currency": "USD",
+        "usd_rate": 1.0
+      }
+    ],
+    "period": "validation"
+  }
+]

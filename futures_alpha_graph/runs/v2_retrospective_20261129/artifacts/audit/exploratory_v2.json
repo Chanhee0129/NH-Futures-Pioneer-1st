@@ -1,0 +1,310 @@
+{
+  "generated_at": "2026-11-29T03:13:37+09:00",
+  "candidates": [
+    {
+      "factor_id": "PROPOSED-F12-v2",
+      "parent": "PROPOSED-F12",
+      "label": "EXPLORATORY_V2 (audit-derived version)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "CL",
+        "short_leg": "CL_M2"
+      },
+      "factor_calculation": "ts_sum(ret(\"CL\"), 12) - ts_sum(ret(\"CL_M2\"), 12)",
+      "expected_direction": 1,
+      "version_note": "v2 changes only the traded instrument (outright -> calendar spread) to match the TERM_STRUCTURE mechanism; formula, horizon and direction text unchanged",
+      "static": {
+        "state": "STATIC_PASSED",
+        "reasons": [],
+        "warnings": [],
+        "parsed_info": {
+          "n_nodes": 8,
+          "depth": 3,
+          "n_params": 0,
+          "max_window": 12,
+          "products": [
+            "CL",
+            "CL_M2"
+          ],
+          "complexity": 11.3,
+          "train_nan_share_tradable_bars": 0.0,
+          "train_tradable_bars": 1502,
+          "max_abs_corr_same_target": 0.0,
+          "most_similar_same_target": null
+        }
+      },
+      "state": "COST_REJECTED",
+      "ic_train": {
+        "ic": 0.12577395853271336,
+        "rank_ic": 0.1057953700155535,
+        "ic_t": 1.317544034224456,
+        "n": 110
+      },
+      "direction_adjusted_ic_t": 1.317544034224456,
+      "cointegration_train": {
+        "n": 1969,
+        "eg_pvalue": 0.19675759081728317,
+        "adf_pvalue": 0.07287141122625782,
+        "hedge_ratio": 1.1473072323218931,
+        "half_life_bars": 56.51575760194561
+      },
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 2.0
+      },
+      "eligible_configs": 12,
+      "train": {
+        "n_trades": 40,
+        "n_days": 53,
+        "gross_pnl": 1339.9999999998468,
+        "net_pnl": -2935.0000000001532,
+        "cost_total": 4275.0,
+        "return_pct": -11.740000000000613,
+        "sharpe": -2.5509703639993893,
+        "max_drawdown_usd": -4190.0000000001455,
+        "max_drawdown_pct": -16.760000000000584,
+        "daily_sr": -0.1606960282151976,
+        "daily_skew": 1.9479929559375526,
+        "daily_kurt": 16.49132383081892,
+        "win_rate": 0.35,
+        "profit_factor": 0.5144747725392752,
+        "avg_trade_net": -73.37500000000382,
+        "avg_trade_gross": 33.499999999996184,
+        "avg_hold_min": 55.0
+      },
+      "validation": {
+        "n_trades": 21,
+        "n_days": 26,
+        "gross_pnl": 3450.0000000000027,
+        "net_pnl": 1500.000000000003,
+        "cost_total": 1949.9999999999998,
+        "return_pct": 6.0000000000000115,
+        "sharpe": 4.504006487158732,
+        "max_drawdown_usd": -369.9999999999875,
+        "max_drawdown_pct": -1.47999999999995,
+        "daily_sr": 0.2837257397248485,
+        "daily_skew": 1.655952382928003,
+        "daily_kurt": 6.326953093102869,
+        "win_rate": 0.47619047619047616,
+        "profit_factor": 2.7441860465116266,
+        "avg_trade_net": 71.42857142857156,
+        "avg_trade_gross": 164.28571428571442,
+        "avg_hold_min": 50.476190476190474
+      },
+      "validation_stressed": {
+        "n_trades": 21,
+        "n_days": 26,
+        "gross_pnl": -207.49999999992497,
+        "net_pnl": -3912.4999999999254,
+        "cost_total": 3705.0000000000005,
+        "return_pct": -15.649999999999704,
+        "sharpe": -13.27545737445579,
+        "max_drawdown_usd": -3717.499999999917,
+        "max_drawdown_pct": -14.869999999999667,
+        "daily_sr": -0.8362752084154403,
+        "daily_skew": -1.3595615237158816,
+        "daily_kurt": 5.279490710792059,
+        "win_rate": 0.09523809523809523,
+        "profit_factor": 0.008866371120978217,
+        "avg_trade_net": -186.30952380952021,
+        "avg_trade_gross": -9.880952380948807,
+        "avg_hold_min": 50.476190476190474
+      },
+      "retrospective_holdout_NOT_USED_FOR_DECISIONS": {
+        "base": {
+          "n_trades": 17,
+          "n_days": 26,
+          "gross_pnl": -429.9999999999784,
+          "net_pnl": -1279.9999999999784,
+          "cost_total": 850.0,
+          "return_pct": -5.119999999999914,
+          "sharpe": -10.534694827693716,
+          "max_drawdown_usd": -1289.9999999999807,
+          "max_drawdown_pct": -5.159999999999923,
+          "daily_sr": -0.6636233964770478,
+          "daily_skew": -1.5701772106104774,
+          "daily_kurt": 5.302430675846205,
+          "win_rate": 0.17647058823529413,
+          "profit_factor": 0.030303030303029124,
+          "avg_trade_net": -75.29411764705755,
+          "avg_trade_gross": -25.294117647057554,
+          "avg_hold_min": 44.705882352941174
+        },
+        "adverse_stress": {
+          "n_trades": 17,
+          "n_days": 26,
+          "gross_pnl": -2035.000000000025,
+          "net_pnl": -3650.0000000000255,
+          "cost_total": 1615.0000000000005,
+          "return_pct": -14.600000000000101,
+          "sharpe": -12.065488103029454,
+          "max_drawdown_usd": -3525.0000000000246,
+          "max_drawdown_pct": -14.1000000000001,
+          "daily_sr": -0.7600543087434379,
+          "daily_skew": -1.2365270793563161,
+          "daily_kurt": 3.982714009416339,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "avg_trade_net": -214.70588235294264,
+          "avg_trade_gross": -119.70588235294265,
+          "avg_hold_min": 44.705882352941174
+        }
+      },
+      "forward_candidate": false
+    },
+    {
+      "factor_id": "PROPOSED-F20-v2",
+      "parent": "PROPOSED-F20",
+      "label": "EXPLORATORY_V2 (audit-derived version)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "SI",
+        "short_leg": "GC"
+      },
+      "factor_calculation": "ts_sum(resid(resid(ret(\"SI\"), ret(\"GC\"), 288), ret(\"HG\"), 288), 6)",
+      "expected_direction": -1,
+      "version_note": "v2 swaps MGC (micro) for GC (same underlying, research universe) only for hedge feasibility; GC margin exceeds the Tradable rule, so this is research-only",
+      "static": {
+        "state": "STATIC_PASSED",
+        "reasons": [],
+        "warnings": [],
+        "parsed_info": {
+          "n_nodes": 10,
+          "depth": 4,
+          "n_params": 0,
+          "max_window": 288,
+          "products": [
+            "GC",
+            "HG",
+            "SI"
+          ],
+          "complexity": 14.16,
+          "train_nan_share_tradable_bars": 0.0,
+          "train_tradable_bars": 1510,
+          "max_abs_corr_same_target": 0.0,
+          "most_similar_same_target": null
+        }
+      },
+      "state": "COST_REJECTED",
+      "ic_train": {
+        "ic": -0.12574944414775063,
+        "rank_ic": -0.16120133747313115,
+        "ic_t": -1.5882434430816013,
+        "n": 159
+      },
+      "direction_adjusted_ic_t": 1.5882434430816013,
+      "cointegration_train": {
+        "n": 2164,
+        "eg_pvalue": 0.012259692928565557,
+        "adf_pvalue": 0.002597281981385792,
+        "hedge_ratio": 1.3601994717901604,
+        "half_life_bars": 244.0056436758216
+      },
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.5
+      },
+      "eligible_configs": 10,
+      "train": {
+        "n_trades": 40,
+        "n_days": 53,
+        "gross_pnl": 36664.99999999998,
+        "net_pnl": 28029.999999999975,
+        "cost_total": 8635.000000000004,
+        "return_pct": 112.1199999999999,
+        "sharpe": 2.490287369950624,
+        "max_drawdown_usd": -18019.999999999454,
+        "max_drawdown_pct": -72.07999999999781,
+        "daily_sr": 0.15687335890415366,
+        "daily_skew": 2.243636706464791,
+        "daily_kurt": 17.245802370450782,
+        "win_rate": 0.525,
+        "profit_factor": 2.2466088503446926,
+        "avg_trade_net": 700.7499999999993,
+        "avg_trade_gross": 916.6249999999993,
+        "avg_hold_min": 53.125
+      },
+      "validation": {
+        "n_trades": 38,
+        "n_days": 26,
+        "gross_pnl": 6420.0000000009595,
+        "net_pnl": 85.00000000095929,
+        "cost_total": 6335.0,
+        "return_pct": 0.3400000000038371,
+        "sharpe": 0.021913561460776016,
+        "max_drawdown_usd": -11939.999999999822,
+        "max_drawdown_pct": -47.75999999999929,
+        "daily_sr": 0.0013804246182129198,
+        "daily_skew": -0.024000106103337835,
+        "daily_kurt": 9.305599164014136,
+        "win_rate": 0.5263157894736842,
+        "profit_factor": 1.0037593984962832,
+        "avg_trade_net": 2.236842105288426,
+        "avg_trade_gross": 168.9473684210779,
+        "avg_hold_min": 53.55263157894737
+      },
+      "validation_stressed": {
+        "n_trades": 38,
+        "n_days": 26,
+        "gross_pnl": -14947.49999999893,
+        "net_pnl": -27214.99999999893,
+        "cost_total": 12267.5,
+        "return_pct": -108.85999999999572,
+        "sharpe": -6.351039922948261,
+        "max_drawdown_usd": -27552.49999999909,
+        "max_drawdown_pct": -110.20999999999637,
+        "daily_sr": -0.4000779095896171,
+        "daily_skew": -1.4637959446185511,
+        "daily_kurt": 6.667324957808232,
+        "win_rate": 0.2894736842105263,
+        "profit_factor": 0.31646364435515534,
+        "avg_trade_net": -716.1842105262878,
+        "avg_trade_gross": -393.35526315786666,
+        "avg_hold_min": 53.55263157894737
+      },
+      "retrospective_holdout_NOT_USED_FOR_DECISIONS": {
+        "base": {
+          "n_trades": 43,
+          "n_days": 26,
+          "gross_pnl": -12729.999999998965,
+          "net_pnl": -21764.999999998967,
+          "cost_total": 9035.000000000002,
+          "return_pct": -87.05999999999587,
+          "sharpe": -6.738252553075063,
+          "max_drawdown_usd": -22414.999999999116,
+          "max_drawdown_pct": -89.65999999999646,
+          "daily_sr": -0.4244700125376827,
+          "daily_skew": -2.025908434104679,
+          "daily_kurt": 9.262018026027107,
+          "win_rate": 0.37209302325581395,
+          "profit_factor": 0.40686742062953163,
+          "avg_trade_net": -506.1627906976503,
+          "avg_trade_gross": -296.0465116278828,
+          "avg_hold_min": 50.58139534883721
+        },
+        "adverse_stress": {
+          "n_trades": 43,
+          "n_days": 26,
+          "gross_pnl": -40430.00000000016,
+          "net_pnl": -57932.50000000015,
+          "cost_total": 17502.499999999993,
+          "return_pct": -231.73000000000062,
+          "sharpe": -13.573336607001794,
+          "max_drawdown_usd": -57932.50000000017,
+          "max_drawdown_pct": -231.73000000000064,
+          "daily_sr": -0.8550398362737142,
+          "daily_skew": -1.8193979072034252,
+          "daily_kurt": 8.436585451071073,
+          "win_rate": 0.18604651162790697,
+          "profit_factor": 0.08819768242538162,
+          "avg_trade_net": -1347.2674418604686,
+          "avg_trade_gross": -940.2325581395385,
+          "avg_hold_min": 50.58139534883721
+        }
+      },
+      "forward_candidate": false
+    }
+  ]
+}

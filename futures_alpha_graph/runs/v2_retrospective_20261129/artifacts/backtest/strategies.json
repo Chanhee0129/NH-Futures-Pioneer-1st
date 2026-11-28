@@ -1,0 +1,66 @@
+[
+  {
+    "strategy_id": "STR-BASE-TSMOM-CL",
+    "version": 1,
+    "frozen_at": "2026-11-29T03:11:08+09:00",
+    "spec_sha256": "d10217df6f4504660443afd9cd96bb0ab8ae5dd17792a5b7467aa0e810307264",
+    "factor_id": "BASE-TSMOM-CL",
+    "group": "BASELINE",
+    "config": {
+      "horizon_bars": 12,
+      "threshold_z": 1.5,
+      "direction": 1
+    },
+    "target": {
+      "type": "single",
+      "product": "CL"
+    },
+    "state": "OOS_REJECTED",
+    "relation_ids": [],
+    "source_references": []
+  },
+  {
+    "strategy_id": "STR-B3-NET-MGC",
+    "version": 1,
+    "frozen_at": "2026-11-29T03:11:08+09:00",
+    "spec_sha256": "5ef401feaa4821558f4ff6e299d84d04f35d0c524a92d297d823b95f0479a45f",
+    "factor_id": "B3-NET-MGC",
+    "group": "B3",
+    "config": {
+      "horizon_bars": 12,
+      "threshold_z": 2.0,
+      "direction": 1
+    },
+    "target": {
+      "type": "single",
+      "product": "MGC"
+    },
+    "state": "OOS_PASSED",
+    "relation_ids": [],
+    "source_references": [
+      "P02"
+    ]
+  },
+  {
+    "strategy_id": "STR-B3-NET-RB",
+    "version": 1,
+    "frozen_at": "2026-11-29T03:11:08+09:00",
+    "spec_sha256": "817a6ded0873e3813fcce0b5ae082c23d798aa7b1b9948ffbd2e574b7b62115f",
+    "factor_id": "B3-NET-RB",
+    "group": "B3",
+    "config": {
+      "horizon_bars": 12,
+      "threshold_z": 1.0,
+      "direction": 1
+    },
+    "target": {
+      "type": "single",
+      "product": "RB"
+    },
+    "state": "OOS_REJECTED",
+    "relation_ids": [],
+    "source_references": [
+      "P02"
+    ]
+  }
+]

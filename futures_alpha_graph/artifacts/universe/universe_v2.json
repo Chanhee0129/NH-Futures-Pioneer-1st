@@ -1,0 +1,544 @@
+{
+  "version": "universe-v2",
+  "built_at": "2026-11-29T03:47:33+09:00",
+  "doc": "universe-v2 (Universe Integrity amendment, 2026-11-29). A separate version: the frozen forward protocol and the\nv1/v2 relation-book universe (37 representatives) are not changed.\n\nProblem with the old universe: the 37 intraday representatives were selected with a rule (\"60 good 15-18 KST window\ndays\") counted over the whole sample INCLUDING the 2026-10-23..11-27 holdout. universe-v2 uses the companion audit's\npre-holdout rule (data 2026-07-01..10-21 only; 46 of 79 days) and keeps four independent universes:\n\n  OV_DAILY     overseas products eligible for the daily track (60) -> one product per exposure family\n  OV_INTRADAY  overseas products eligible for the 15-18 KST intraday track (18), minus products whose settlement\n               currency NH does not report -> one per family (prefer margin <= $10k, then liquidity)\n  TRACK_C      OV_DAILY_raw ∩ OV_INTRADAY_raw, then the same family rule as OV_INTRADAY\n  KR_DAILY     domestic connected futures (cidx_yn=1) eligible under the daily rule (single-stock futures excluded and\n               kept as a separate, unused universe)\nPoint-in-time membership (used inside every backtest): a product can be ranked/traded at date t only if it passes\nthe membership rule on data strictly before t (functions below).\n  run:  python -m futures_alpha_graph.data.universe_v2",
+  "eligibility_window": "2026-07-01..2026-10-21 (no holdout days) for overseas; domestic: data before 2026-07-01",
+  "pit_rules": {
+    "daily": {
+      "window_sessions": 40,
+      "min_sessions_volume_ge_100": 23,
+      "derivation": "companion rule 46 of 79 pre-holdout days (58%) applied to a trailing 40-session window"
+    },
+    "kr_daily": {
+      "window_sessions": 120,
+      "min_sessions_volume_ge_100": 70
+    },
+    "intraday": {
+      "window_sessions": 20,
+      "min_days_80pct_window_bars": 12,
+      "min_median_window_volume_per_bar": 20
+    }
+  },
+  "OV_DAILY": [
+    "6A",
+    "6B",
+    "6C",
+    "6E",
+    "6J",
+    "6M",
+    "6N",
+    "6S",
+    "CL",
+    "DX",
+    "ES",
+    "FBTP",
+    "FBTS",
+    "FESX",
+    "FF",
+    "FGBL",
+    "FGBM",
+    "FGBS",
+    "FGBX",
+    "FOAT",
+    "FVS",
+    "GF",
+    "HE",
+    "HG",
+    "HO",
+    "KW",
+    "LE",
+    "M2K",
+    "MGC",
+    "MNQ",
+    "MYM",
+    "NG",
+    "PA",
+    "PL",
+    "RB",
+    "SI",
+    "SR1",
+    "SR3",
+    "SUC",
+    "TN",
+    "UB",
+    "VX",
+    "ZB",
+    "ZC",
+    "ZF",
+    "ZL",
+    "ZM",
+    "ZN",
+    "ZS",
+    "ZT",
+    "ZW"
+  ],
+  "OV_INTRADAY": [
+    "CL",
+    "HG",
+    "HO",
+    "MGC",
+    "RB",
+    "SI",
+    "SR3",
+    "TN",
+    "UB",
+    "ZB",
+    "ZC",
+    "ZF",
+    "ZL",
+    "ZM",
+    "ZN",
+    "ZW"
+  ],
+  "TRACK_C": [
+    "CL",
+    "HG",
+    "HO",
+    "MGC",
+    "RB",
+    "SI",
+    "SR3",
+    "TN",
+    "UB",
+    "ZB",
+    "ZC",
+    "ZF",
+    "ZL",
+    "ZM",
+    "ZN",
+    "ZW"
+  ],
+  "KR_DAILY": [
+    "EUR",
+    "JPY",
+    "KOSDAQ150",
+    "KOSPI",
+    "NKTB",
+    "NLKTB",
+    "USD",
+    "XA0",
+    "XA1",
+    "XA3",
+    "XAC",
+    "XAD",
+    "XAE"
+  ],
+  "KR_SINGLE_STOCK": "separate universe, not used (domestic stock-futures minute history starts ~2026-10-19)",
+  "raw_counts": {
+    "ov_daily_eligible": 60,
+    "ov_intraday_eligible": 18
+  },
+  "old_37_issue": {
+    "old_37": [
+      "6A",
+      "6B",
+      "6C",
+      "6E",
+      "6J",
+      "6M",
+      "6N",
+      "6S",
+      "CL",
+      "DX",
+      "FGBL",
+      "FGBM",
+      "FGBS",
+      "FGBX",
+      "FOAT",
+      "HCUS",
+      "HG",
+      "HO",
+      "MES",
+      "MGC",
+      "MNQ",
+      "NG",
+      "RB",
+      "SI",
+      "SNK",
+      "SR3",
+      "TN",
+      "UB",
+      "ZB",
+      "ZC",
+      "ZF",
+      "ZL",
+      "ZM",
+      "ZN",
+      "ZS",
+      "ZT",
+      "ZW"
+    ],
+    "kept_in_ov_intraday": [
+      "CL",
+      "HG",
+      "HO",
+      "MGC",
+      "RB",
+      "SI",
+      "SR3",
+      "TN",
+      "UB",
+      "ZB",
+      "ZC",
+      "ZF",
+      "ZL",
+      "ZM",
+      "ZN",
+      "ZW"
+    ],
+    "dropped_from_intraday": [
+      "6A",
+      "6B",
+      "6C",
+      "6E",
+      "6J",
+      "6M",
+      "6N",
+      "6S",
+      "DX",
+      "FGBL",
+      "FGBM",
+      "FGBS",
+      "FGBX",
+      "FOAT",
+      "HCUS",
+      "MES",
+      "MNQ",
+      "NG",
+      "SNK",
+      "ZS",
+      "ZT"
+    ],
+    "note": "old selection counted holdout days; v1/v2 results on the 37 stay as recorded (frozen) and are not re-labelled as clean"
+  },
+  "exclusion_reasons": {
+    "ZO": [
+      "not daily-eligible: daily track: 4 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "ZR": [
+      "not daily-eligible: daily track: 27 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "GAS": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "MCL": [
+      "not daily-eligible: daily track: 43 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 1 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "QG": [
+      "not daily-eligible: daily track: 3 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 1/bar (< 20)"
+    ],
+    "QM": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "EMD": [
+      "not daily-eligible: daily track: 31 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 8 days with >= 80% window bars (< 46) or median window volume 4/bar (< 20)"
+    ],
+    "FCH": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "FDX": [
+      "not daily-eligible: daily track: 34 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 28 days with >= 80% window bars (< 46) or median window volume 166/bar (< 20)"
+    ],
+    "FDXM": [
+      "not daily-eligible: daily track: 33 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 28 days with >= 80% window bars (< 46) or median window volume 156/bar (< 20)"
+    ],
+    "FDXS": [
+      "not daily-eligible: daily track: 41 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 28 days with >= 80% window bars (< 46) or median window volume 114/bar (< 20)"
+    ],
+    "FESB": [
+      "not daily-eligible: daily track: 34 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 29 days with >= 80% window bars (< 46) or median window volume 714/bar (< 20)"
+    ],
+    "FMAU": [
+      "not daily-eligible: daily track: 6 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 38/bar (< 20)"
+    ],
+    "FMCH": [
+      "not daily-eligible: daily track: 36 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 3 days with >= 80% window bars (< 46) or median window volume 7/bar (< 20)"
+    ],
+    "FMED": [
+      "not daily-eligible: daily track: 6 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 6/bar (< 20)"
+    ],
+    "FMGC": [
+      "not daily-eligible: daily track: 2 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 32/bar (< 20)"
+    ],
+    "FMHK": [
+      "not daily-eligible: daily track: 24 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 11/bar (< 20)"
+    ],
+    "FMIN": [
+      "not daily-eligible: daily track: 31 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 5/bar (< 20)"
+    ],
+    "FMSA": [
+      "not daily-eligible: daily track: 5 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 10/bar (< 20)"
+    ],
+    "FMSI": [
+      "not daily-eligible: chart access failed: "
+    ],
+    "FMTW": [
+      "not daily-eligible: daily track: 10 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 25/bar (< 20)"
+    ],
+    "FMWO": [
+      "not daily-eligible: daily track: 32 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 9 days with >= 80% window bars (< 46) or median window volume 20/bar (< 20)"
+    ],
+    "FNG": [
+      "not daily-eligible: daily track: 33 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "FSMI": [
+      "not daily-eligible: daily track: 43 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 28 days with >= 80% window bars (< 46) or median window volume 136/bar (< 20)"
+    ],
+    "FSTB": [
+      "not daily-eligible: daily track: 29 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 6 days with >= 80% window bars (< 46) or median window volume 25/bar (< 20)"
+    ],
+    "FSXE": [
+      "not daily-eligible: chart access failed: "
+    ],
+    "FXXP": [
+      "not daily-eligible: daily track: 33 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 29 days with >= 80% window bars (< 46) or median window volume 382/bar (< 20)"
+    ],
+    "HCEI": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "HSI": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "HTI": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "MCH": [
+      "not daily-eligible: daily track: 4 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "MEM": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "MFS": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "MHI": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "MML": [
+      "not daily-eligible: daily track: 22 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "N2K": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "NDOW": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "NES": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "NIY": [
+      "not daily-eligible: daily track: 42 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 32 days with >= 80% window bars (< 46) or median window volume 66/bar (< 20)"
+    ],
+    "NKD": [
+      "not daily-eligible: daily track: 38 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 31 days with >= 80% window bars (< 46) or median window volume 9/bar (< 20)"
+    ],
+    "NNQ": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SFC": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "SNK": [
+      "not daily-eligible: daily track: 44 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 33 days with >= 80% window bars (< 46) or median window volume 45/bar (< 20)"
+    ],
+    "SSG": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "TWN": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "VXM": [
+      "not daily-eligible: daily track: 10 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 1/bar (< 20)"
+    ],
+    "6L": [
+      "not daily-eligible: daily track: 12 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 3/bar (< 20)"
+    ],
+    "6Z": [
+      "not daily-eligible: daily track: 38 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 12 days with >= 80% window bars (< 46) or median window volume 8/bar (< 20)"
+    ],
+    "E7": [
+      "not daily-eligible: daily track: 37 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 29 days with >= 80% window bars (< 46) or median window volume 7/bar (< 20)"
+    ],
+    "HCUS": [
+      "not daily-eligible: timestamp/OHLC integrity issue on the probed contract"
+    ],
+    "IU": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 1/bar (< 20)"
+    ],
+    "J7": [
+      "not daily-eligible: daily track: 28 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 1/bar (< 20)"
+    ],
+    "KU": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "MKU": [
+      "not daily-eligible: daily track: 9 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "MSF": [
+      "not daily-eligible: daily track: 34 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 4 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "MSUC": [
+      "not daily-eligible: daily track: 6 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "NOK": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "RP": [
+      "not daily-eligible: daily track: 37 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 23 days with >= 80% window bars (< 46) or median window volume 10/bar (< 20)"
+    ],
+    "RY": [
+      "not daily-eligible: daily track: 37 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 11 days with >= 80% window bars (< 46) or median window volume 5/bar (< 20)"
+    ],
+    "SEK": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "L3AH": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "L3CA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "L3NI": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "L3PB": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "L3SN": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "L3ZS": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMAH": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMCA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMNI": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMPB": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMSN": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "LMZS": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=ETR02, overseas/chart-minute HTTP 400 code=ETR0"
+    ],
+    "MHG": [
+      "not daily-eligible: daily track: 44 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 1 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "DA": [
+      "not daily-eligible: daily track: 31 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "MSI": [
+      "not daily-eligible: daily track: 6 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 1/bar (< 20)"
+    ],
+    "CONF": [
+      "not daily-eligible: daily track: 1 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "DHB": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "DHY": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "FBON": [
+      "not daily-eligible: daily track: 6 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 2/bar (< 20)"
+    ],
+    "HYB": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "IQB": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SJB": [
+      "not daily-eligible: daily track: 45 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 4 days with >= 80% window bars (< 46) or median window volume 9/bar (< 20)"
+    ],
+    "Z3N": [
+      "not daily-eligible: daily track: 0 days with volume >= 100 in 2026-07-01..10-21 (< 46); intraday 15-18 KST track: 0 days with >= 80% window bars (< 46) or median window volume 0/bar (< 20)"
+    ],
+    "SAAPL": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SGOOG": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SMETA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SNVDA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SPFE0": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SPLTR": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SSPCX": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "STSLA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XAAPL": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XGOOG": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XMETA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XNVDA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XPFE0": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XPLTR": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XSPCX": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "XTSLA": [
+      "not daily-eligible: chart access failed: overseas/chart-daily HTTP 400 code=EMG_0, overseas/chart-minute HTTP 400 code=EMG_"
+    ],
+    "SUC": [
+      "intraday: settlement currency not reported by NH (PnL cannot be converted)"
+    ],
+    "MES": [
+      "daily: same exposure family as ES (kept the more liquid)"
+    ],
+    "RTY": [
+      "daily: same exposure family as M2K (kept the more liquid)"
+    ],
+    "NQ": [
+      "daily: same exposure family as MNQ (kept the more liquid)"
+    ],
+    "YM": [
+      "daily: same exposure family as MYM (kept the more liquid)"
+    ],
+    "M6A": [
+      "daily: same exposure family as 6A (kept the more liquid)"
+    ],
+    "M6B": [
+      "daily: same exposure family as 6B (kept the more liquid)"
+    ],
+    "MCD": [
+      "daily: same exposure family as 6C (kept the more liquid)"
+    ],
+    "M6E": [
+      "daily: same exposure family as 6E (kept the more liquid)"
+    ],
+    "GC": [
+      "daily: same exposure family as MGC (kept the more liquid)",
+      "intraday: same exposure family as MGC (kept margin <= $10k / liquid)"
+    ]
+  }
+}

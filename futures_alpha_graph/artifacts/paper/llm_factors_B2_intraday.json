@@ -1,0 +1,352 @@
+{
+  "factors": [
+    {
+      "factor_id": "B2i-F01",
+      "factor_name": "Volume-Weighted Close Location Pressure",
+      "economic_meaning": "Measures where each bar closes inside its own high-low range, weighted by that bar's volume, over about one trading day. Closes that sit persistently near the bar highs on heavy volume point to aggressive buyers absorbing supply at the margin. Closes near the lows on heavy volume point to persistent selling. Products with strong positive pressure are expected to keep outperforming in the cross-section.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{47} V_{t-i}\\,\\frac{2C_{t-i}-H_{t-i}-L_{t-i}}{H_{t-i}-L_{t-i}+\\epsilon}}{\\sum_{i=0}^{47}V_{t-i}+1}",
+      "columns_used": [
+        "close",
+        "high",
+        "low",
+        "volume"
+      ],
+      "factor_calculation": "ts_sum(((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-8))*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)",
+      "expr": "ts_sum(((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-8))*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F02",
+      "factor_name": "Session-Gap Drift Share",
+      "economic_meaning": "Separates the price drift that happens between bars from the drift inside bars. Between-bar gaps (open versus the previous close) are concentrated at session breaks and night openings. The factor scales that gap drift by total intrabar body activity. A high value means information is being priced mostly through auction gaps rather than continuous trading. That is typically news-driven repricing that keeps going across sessions.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{95}\\ln(O_{t-i}/C_{t-i-1})}{\\sum_{i=0}^{95}|\\ln(C_{t-i}/O_{t-i})|+\\epsilon}",
+      "columns_used": [
+        "open",
+        "close"
+      ],
+      "factor_calculation": "ts_sum(log(op(\"X\")/lag(cl(\"X\"),1)),96)/(ts_sum(abs(log(cl(\"X\")/op(\"X\"))),96)+1e-6)",
+      "expr": "ts_sum(log(op(\"X\")/lag(cl(\"X\"),1)),96)/(ts_sum(abs(log(cl(\"X\")/op(\"X\"))),96)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F03",
+      "factor_name": "Volume-Weighted Shadow Rejection Balance",
+      "economic_meaning": "Compares lower wicks with upper wicks, each normalized by the bar's range and weighted by volume. Long lower shadows on heavy volume mean sellers pushed price down and were rejected. Long upper shadows mean buyers were rejected. A positive value says dips are being bought with conviction, which signals hidden demand.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{47} V\\,\\frac{(\\min(O,C)-L)-(H-\\max(O,C))}{H-L+\\epsilon}}{\\sum_{i=0}^{47} V+1}",
+      "columns_used": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "ts_sum(vol(\"X\")*((min2(op(\"X\"),cl(\"X\"))-lo(\"X\"))-(hi(\"X\")-max2(op(\"X\"),cl(\"X\"))))/(hi(\"X\")-lo(\"X\")+1e-8),48)/(ts_sum(vol(\"X\"),48)+1)",
+      "expr": "ts_sum(vol(\"X\")*((min2(op(\"X\"),cl(\"X\"))-lo(\"X\"))-(hi(\"X\")-max2(op(\"X\"),cl(\"X\"))))/(hi(\"X\")-lo(\"X\")+1e-8),48)/(ts_sum(vol(\"X\"),48)+1)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F04",
+      "factor_name": "Signed Range Efficiency",
+      "economic_meaning": "Divides the net close-to-close move over 48 bars by the sum of intrabar high-low ranges, keeping the direction of the move. This captures how much of the total traded excursion turned into directional progress. Trends that move efficiently with little wasted range reflect one-sided order flow and tend to persist.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{47} r_{t-i}}{\\sum_{i=0}^{47}\\ln(H_{t-i}/L_{t-i})+\\epsilon}",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "cumret(\"X\",48)/(ts_sum(rng(\"X\"),48)+1e-6)",
+      "expr": "cumret(\"X\",48)/(ts_sum(rng(\"X\"),48)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F05",
+      "factor_name": "Inverse Volume Impact Elasticity",
+      "economic_meaning": "Estimates a rolling slope of absolute bar return on log volume, which approximates price impact per unit of trading activity. A steep slope means the book is thin and liquidity is fragile, so investors demand a liquidity-risk discount. The factor is negated so that deep, resilient markets rank high.",
+      "mathematical_formula": "F=-\\beta_{96}\\big(|r_t|\\sim\\ln(1+V_t)\\big)",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "-1*ts_beta(abs(ret(\"X\")),log(vol(\"X\")+1),96)",
+      "expr": "-1*ts_beta(abs(ret(\"X\")),log(vol(\"X\")+1),96)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F06",
+      "factor_name": "Quiet-Bar versus Loud-Bar Drift Spread",
+      "economic_meaning": "Splits returns into bars with below-average volume and bars with above-average volume, then takes the difference. Patient informed traders tend to work orders in quiet bars, while high-volume bars carry noise, liquidation and overreaction. A positive spread means the informed-like drift is upward.",
+      "mathematical_formula": "F=\\sum_{i=0}^{47} r_{t-i}\\mathbb{1}[V_{t-i}<\\bar V_{48}]-\\sum_{i=0}^{47} r_{t-i}\\mathbb{1}[V_{t-i}>\\bar V_{48}]",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "ts_sum(where(lt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)-ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)",
+      "expr": "ts_sum(where(lt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)-ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F07",
+      "factor_name": "Choppiness-Scaled Reversal",
+      "economic_meaning": "Takes a short-term reversal signal and scales it by the ratio of average intrabar range to close-to-close volatility. When bars travel widely but close-to-close changes stay small, the market is chopping around a liquidity-provider equilibrium. Recent moves in such conditions are more likely to revert, so the reversal is amplified in choppy products and damped in clean trends.",
+      "mathematical_formula": "F=-\\Big(\\sum_{i=0}^{47} r_{t-i}\\Big)\\cdot\\frac{\\overline{\\ln(H/L)}_{48}}{\\sigma_{48}(r)+\\epsilon}",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "-1*cumret(\"X\",48)*ts_mean(rng(\"X\"),48)/(ts_std(ret(\"X\"),48)+1e-6)",
+      "expr": "-1*cumret(\"X\",48)*ts_mean(rng(\"X\"),48)/(ts_std(ret(\"X\"),48)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F08",
+      "factor_name": "Volume-Climax Exhaustion Reversal",
+      "economic_meaning": "Adds up only the returns earned during abnormal volume spikes, with each return weighted by how far volume exceeded 1.5 standard deviations. Such climax bars often reflect forced liquidation, stop cascades or capitulation, which tends to overshoot. The factor is negated to bet on reversal of price moves made in panic volume.",
+      "mathematical_formula": "F=-\\sum_{i=0}^{47} r_{t-i}\\cdot\\max\\big(z_{96}(V_{t-i})-1.5,0\\big)",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "-1*ts_sum(ret(\"X\")*max2(zscore(vol(\"X\"),96)-1.5,0),48)",
+      "expr": "-1*ts_sum(ret(\"X\")*max2(zscore(vol(\"X\"),96)-1.5,0),48)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F09",
+      "factor_name": "Volume-Accelerated Channel Position",
+      "economic_meaning": "Locates the close within the past-48-bar high-low channel, centered at zero. It then multiplies by a bounded measure of short-term volume acceleration (short versus long average volume). A breakout toward the channel edge only counts as a strong signal when participation is rising. Edge positions on fading volume are discounted as likely false breakouts.",
+      "mathematical_formula": "F=\\Big(\\frac{C_t-\\min L_{48}}{\\max H_{48}-\\min L_{48}+\\epsilon}-0.5\\Big)\\tanh\\Big(\\ln\\frac{\\bar V_{12}}{\\bar V_{48}}\\Big)",
+      "columns_used": [
+        "close",
+        "high",
+        "low",
+        "volume"
+      ],
+      "factor_calculation": "((cl(\"X\")-ts_min(lo(\"X\"),48))/(ts_max(hi(\"X\"),48)-ts_min(lo(\"X\"),48)+1e-8)-0.5)*tanh(log((ts_mean(vol(\"X\"),12)+1)/(ts_mean(vol(\"X\"),48)+1)))",
+      "expr": "((cl(\"X\")-ts_min(lo(\"X\"),48))/(ts_max(hi(\"X\"),48)-ts_min(lo(\"X\"),48)+1e-8)-0.5)*tanh(log((ts_mean(vol(\"X\"),12)+1)/(ts_mean(vol(\"X\"),48)+1)))",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F10",
+      "factor_name": "Downside Turbulence Share",
+      "economic_meaning": "Measures what share of total volume-weighted intrabar turbulence (range times volume) happened in down bars. When most heavy, wide-range activity comes on declines, it signals stressed selling and deteriorating risk appetite for the product. The factor is defined as 0.5 minus that share, so products whose turbulence is concentrated on the upside rank high.",
+      "mathematical_formula": "F=0.5-\\frac{\\sum_{i=0}^{95}\\mathbb{1}[r_{t-i}<0]\\ln(H/L)_{t-i}V_{t-i}}{\\sum_{i=0}^{95}\\ln(H/L)_{t-i}V_{t-i}+\\epsilon}",
+      "columns_used": [
+        "close",
+        "high",
+        "low",
+        "volume"
+      ],
+      "factor_calculation": "0.5-ts_sum(where(lt(ret(\"X\"),0),rng(\"X\")*vol(\"X\"),0),96)/(ts_sum(rng(\"X\")*vol(\"X\"),96)+1e-8)",
+      "expr": "0.5-ts_sum(where(lt(ret(\"X\"),0),rng(\"X\")*vol(\"X\"),0),96)/(ts_sum(rng(\"X\")*vol(\"X\"),96)+1e-8)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "394a6f5211e9463c",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F11",
+      "factor_name": "Flow-Signed Continuation Correlation",
+      "economic_meaning": "Measures whether volume-weighted returns in the previous bar tend to be followed by returns of the same sign. A positive value means heavy-volume moves keep going, which suggests informed order flow is being absorbed gradually. Products with persistent flow-driven continuation are favoured.",
+      "mathematical_formula": "F=\\mathrm{Corr}_{96}\\left(r_{t-1}\\ln(1+V_{t-1}),\\; r_t\\right)",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "ts_corr(lag(ret(\"X\")*log(vol(\"X\")+1),1),ret(\"X\"),96)",
+      "expr": "ts_corr(lag(ret(\"X\")*log(vol(\"X\")+1),1),ret(\"X\"),96)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F12",
+      "factor_name": "Range-Expansion Directional Feedback",
+      "economic_meaning": "Correlates the change in bar range with the bar's return. A positive value means volatility expands on up moves (upside demand shocks). A negative value is the classic leverage or panic pattern in which volatility expands on declines. Products whose volatility rises on rallies are favoured.",
+      "mathematical_formula": "F=\\mathrm{Corr}_{96}\\left(r_t,\\; \\Delta \\ln(H_t/L_t)\\right)",
+      "columns_used": [
+        "high",
+        "low",
+        "close"
+      ],
+      "factor_calculation": "ts_corr(ret(\"X\"),diff(rng(\"X\"),1),96)",
+      "expr": "ts_corr(ret(\"X\"),diff(rng(\"X\"),1),96)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F13",
+      "factor_name": "Gap-Fade Regime Indicator",
+      "economic_meaning": "Correlation between each bar's opening jump versus the prior close and the open-to-close body that follows. A negative correlation means jumps are faded within the bar, signalling liquidity-provision dominance and mean reversion. A positive correlation means jumps are extended. The factor is the negative of this correlation scaled by recent trend, so it favours products where fading recent moves is the prevailing microstructure.",
+      "mathematical_formula": "F=-\\mathrm{Corr}_{96}\\left(\\ln\\frac{O_t}{C_{t-1}},\\ln\\frac{C_t}{O_t}\\right)\\cdot\\left(-\\sum_{i<48}r_{t-i}\\right)",
+      "columns_used": [
+        "open",
+        "close"
+      ],
+      "factor_calculation": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)),log(cl(\"X\")/op(\"X\")),96)*cumret(\"X\",48)",
+      "expr": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)),log(cl(\"X\")/op(\"X\")),96)*cumret(\"X\",48)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F14",
+      "factor_name": "Concentrated-Flow Momentum",
+      "economic_meaning": "Computes a Herfindahl index of volume across the last 48 bars and multiplies it by the direction of the 48-bar return. A trend built on a few concentrated bursts of trading reflects decisive block or informed participation. Such trends are rewarded relative to trends built on diffuse, uniform trading.",
+      "mathematical_formula": "F=\\mathrm{sign}\\Big(\\sum_{i<48} r_{t-i}\\Big)\\cdot\\frac{\\sum_{i<48}V_{t-i}^2}{\\left(\\sum_{i<48}V_{t-i}\\right)^2}",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "sign(cumret(\"X\",48))*ts_sum(vol(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)*ts_sum(vol(\"X\"),48)+1)",
+      "expr": "sign(cumret(\"X\",48))*ts_sum(vol(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)*ts_sum(vol(\"X\"),48)+1)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F15",
+      "factor_name": "Thin-Market Move Reversal",
+      "economic_meaning": "Measures how far range exceeds what volume would justify: range z-score minus log-volume z-score, averaged over 12 bars. Large ranges on unusually light volume indicate moves driven by thin liquidity rather than information. Such moves are expected to revert, so the factor bets against the recent 12-bar direction in proportion to this excess.",
+      "mathematical_formula": "F=-\\mathrm{sign}\\Big(\\sum_{i<12}r_{t-i}\\Big)\\cdot\\frac{1}{12}\\sum_{i<12}\\left[z_{96}(\\ln\\tfrac{H}{L})_{t-i}-z_{96}(\\ln(1+V))_{t-i}\\right]",
+      "columns_used": [
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "-1*sign(cumret(\"X\",12))*ts_mean(zscore(rng(\"X\"),96)-zscore(log(vol(\"X\")+1),96),12)",
+      "expr": "-1*sign(cumret(\"X\",12))*ts_mean(zscore(rng(\"X\"),96)-zscore(log(vol(\"X\")+1),96),12)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F16",
+      "factor_name": "Body Persistence Trend Amplifier",
+      "economic_meaning": "Computes the first-order autocorrelation of candle bodies (open to close). When bodies are serially correlated the market is trending at the micro level. The 48-bar return is therefore amplified when body persistence is positive and inverted when bodies alternate, which marks a choppy regime.",
+      "mathematical_formula": "F=\\mathrm{Corr}_{96}\\left(\\ln\\frac{C_t}{O_t},\\ln\\frac{C_{t-1}}{O_{t-1}}\\right)\\cdot\\sum_{i<48}r_{t-i}",
+      "columns_used": [
+        "open",
+        "close"
+      ],
+      "factor_calculation": "ts_corr(log(cl(\"X\")/op(\"X\")),lag(log(cl(\"X\")/op(\"X\")),1),96)*cumret(\"X\",48)",
+      "expr": "ts_corr(log(cl(\"X\")/op(\"X\")),lag(log(cl(\"X\")/op(\"X\")),1),96)*cumret(\"X\",48)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F17",
+      "factor_name": "Volume-Weighted Skew Aversion",
+      "economic_meaning": "Computes the realized skewness of 5-minute returns with each return weighted by its traded volume, so heavily traded jumps count more. Products with strong positive, lottery-like skew in heavily traded bars tend to be overpriced. The factor is the negative of this skewness, favouring negatively skewed, crash-compensated products.",
+      "mathematical_formula": "F=-\\frac{\\sum_{96} V r^3/\\sum_{96}V}{\\left(\\sum_{96}V r^2/\\sum_{96}V\\right)^{3/2}}",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "-1*(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))/(sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))+1e-12)",
+      "expr": "-1*(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))/(sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))+1e-12)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F18",
+      "factor_name": "Volume-Anchored Extremes Band Position",
+      "economic_meaning": "Builds a band from the volume-weighted average high and the volume-weighted average low over 48 bars. These represent where traders actually accepted extreme prices. A close above the midpoint of this participation band shows buyers pushing beyond accepted value.",
+      "mathematical_formula": "F=\\frac{C_t-\\bar L^{V}}{\\bar H^{V}-\\bar L^{V}}-0.5,\\quad \\bar H^{V}=\\frac{\\sum_{48}HV}{\\sum_{48}V},\\ \\bar L^{V}=\\frac{\\sum_{48}LV}{\\sum_{48}V}",
+      "columns_used": [
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "(cl(\"X\")-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1))/(ts_sum(hi(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)+1e-8)-0.5",
+      "expr": "(cl(\"X\")-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1))/(ts_sum(hi(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)+1e-8)-0.5",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F19",
+      "factor_name": "Compression-Release Breakout",
+      "economic_meaning": "Scales the latest 12-bar return by the ratio of long-run (96-bar) to short-run (12-bar) average bar range. A directional move that occurs while ranges are still compressed is an early breakout from consolidation and receives more weight. Moves made in already expanded ranges are discounted.",
+      "mathematical_formula": "F=\\sum_{i<12}r_{t-i}\\cdot\\frac{\\overline{\\ln(H/L)}_{96}}{\\overline{\\ln(H/L)}_{12}}",
+      "columns_used": [
+        "high",
+        "low",
+        "close"
+      ],
+      "factor_calculation": "cumret(\"X\",12)*ts_mean(rng(\"X\"),96)/(ts_mean(rng(\"X\"),12)+1e-6)",
+      "expr": "cumret(\"X\",12)*ts_mean(rng(\"X\"),96)/(ts_mean(rng(\"X\"),12)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2i-F20",
+      "factor_name": "Participation-Confirmed Trend",
+      "economic_meaning": "Measures the correlation between price level and smoothed log volume over 96 bars, signed by the trend direction. A positive value means price is moving with growing participation, which confirms the trend. A negative value means the trend is advancing on fading volume, a sign of exhaustion.",
+      "mathematical_formula": "F=\\mathrm{sign}\\Big(\\sum_{i<96}r_{t-i}\\Big)\\cdot\\mathrm{Corr}_{96}\\left(C_t,\\ \\overline{\\ln(1+V)}_{12,t}\\right)",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "sign(cumret(\"X\",96))*ts_corr(px(\"X\"),ts_mean(log(vol(\"X\")+1),12),96)",
+      "expr": "sign(cumret(\"X\",96))*ts_corr(px(\"X\"),ts_mean(log(vol(\"X\")+1),12),96)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2i",
+      "llm_call_id": "775c508913484bbd",
+      "llm_model": "claude-opus-5-5"
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "394a6f5211e9463c",
+      "cost_usd": 0.1137
+    },
+    {
+      "call_id": "775c508913484bbd",
+      "cost_usd": 0.1119
+    }
+  ],
+  "cost_usd": 0.2256
+}

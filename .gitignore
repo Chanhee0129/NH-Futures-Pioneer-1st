@@ -67,3 +67,16 @@ Desktop.ini
 
 # 실행 후 자동 생성되는 중복 요약 문서는 제외
 /week02/results/**/*.md
+
+# Futures Alpha Graph local state
+/futures_alpha_graph/.venv/
+/futures_alpha_graph/artifacts/raw/
+/futures_alpha_graph/trading_state/
+/futures_alpha_graph/configs/demo_approval.json
+/futures_alpha_graph/artifacts/collect_run.log
+/futures_alpha_graph/artifacts/data/
+/futures_alpha_graph/site/
+/futures_alpha_graph/site.zip
+/futures_alpha_graph/artifacts/llm/_test_blocked.jsonl
+/futures_alpha_graph/artifacts/*.log
+/futures_alpha_graph/artifacts/overnight/*.log

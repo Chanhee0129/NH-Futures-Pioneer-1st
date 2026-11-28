@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-11-29T03:55:42+09:00",
+  "runtime_s": 108.4,
+  "universe": "OV",
+  "products": [
+    "6A",
+    "6B",
+    "6C",
+    "6E",
+    "6J",
+    "6M",
+    "6N",
+    "6S",
+    "CL",
+    "DX",
+    "ES",
+    "FBTP",
+    "FBTS",
+    "FESX",
+    "FF",
+    "FGBL",
+    "FGBM",
+    "FGBS",
+    "FGBX",
+    "FOAT",
+    "FVS",
+    "GF",
+    "HE",
+    "HG",
+    "HO",
+    "KW",
+    "LE",
+    "M2K",
+    "MGC",
+    "MNQ",
+    "MYM",
+    "NG",
+    "PA",
+    "PL",
+    "RB",
+    "SI",
+    "SR1",
+    "SR3",
+    "SUC",
+    "TN",
+    "UB",
+    "VX",
+    "ZB",
+    "ZC",
+    "ZF",
+    "ZL",
+    "ZM",
+    "ZN",
+    "ZS",
+    "ZT",
+    "ZW"
+  ],
+  "n_products": 51,
+  "dates": {
+    "train": {
+      "first": "2022-08-23",
+      "last": "2026-06-30",
+      "n": 960
+    },
+    "validation": {
+      "first": "2026-07-01",
+      "last": "2026-10-21",
+      "n": 81
+    },
+    "retrospective": {
+      "first": "2026-10-23",
+      "last": "2026-11-27",
+      "n": 26
+    }
+  },
+  "states": {
+    "('B1', 'NOT_REPRODUCIBLE')": 23,
+    "('B2', 'VALID')": 20,
+    "('B1', 'VALID')": 17,
+    "('B0', 'VALID')": 6
+  },
+  "dsr_validation": {
+    "B0": {
+      "best_factor": "B0-STREV",
+      "sr_daily": 0.14087530811567142,
+      "sr0_daily": 0.1492294486484707,
+      "n_trials": 6,
+      "n_effective": 6,
+      "var_trial_sr": 0.013174322865685742,
+      "psr_vs_0": 0.9000467563159629,
+      "dsr": 0.46970400175990856,
+      "t_days": 81
+    },
+    "B1": {
+      "best_factor": "B1-18-VASI",
+      "sr_daily": 0.1045000602062663,
+      "sr0_daily": 0.2014170616915071,
+      "n_trials": 17,
+      "n_effective": 17,
+      "var_trial_sr": 0.01213935414745497,
+      "psr_vs_0": 0.8350910867418697,
+      "dsr": 0.1830593313255986,
+      "t_days": 81
+    },
+    "B2": {
+      "best_factor": "B2-F19",
+      "sr_daily": 0.0737972142338348,
+      "sr0_daily": 0.13069742880349328,
+      "n_trials": 20,
+      "n_effective": 20,
+      "var_trial_sr": 0.004728281283999353,
+      "psr_vs_0": 0.7478424654532159,
+      "dsr": 0.30333520747645815,
+      "t_days": 81
+    }
+  },
+  "ipca": {
+    "models": {
+      "IPCA-1": {
+        "ok": true,
+        "train_total_r2": 0.31358601976340805,
+        "n_train_dates": 146
+      },
+      "IPCA-2": {
+        "ok": true,
+        "train_total_r2": 0.45495621769327,
+        "n_train_dates": 146
+      },
+      "IPCA-3": {
+        "ok": true,
+        "train_total_r2": 0.5292352419477727,
+        "n_train_dates": 146
+      },
+      "IPCA-4": {
+        "ok": true,
+        "train_total_r2": 0.5943886713263045,
+        "n_train_dates": 146
+      },
+      "IPCA-5": {
+        "ok": true,
+        "train_total_r2": 0.625010595731905,
+        "n_train_dates": 146
+      }
+    },
+    "alphas": {
+      "B0:static_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.5398935237256677,
+        "t": -1.5034649079329159,
+        "r2": 0.3799217729841783
+      },
+      "B0:static_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -2.27930769321046,
+        "t": -2.347215470886129,
+        "r2": 0.6449690094063092
+      },
+      "B0:dynamic_ls_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.23340089043993562,
+        "t": -0.6125238435795068,
+        "r2": 0.4507521317008144
+      },
+      "B0:dynamic_ls_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -2.0547949712555136,
+        "t": -2.11130313288897,
+        "r2": 0.725846050222418
+      },
+      "B0:dynamic_lo_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.08491780505930398,
+        "t": -0.1932387278682929,
+        "r2": 0.4525302697650109
+      },
+      "B0:dynamic_lo_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -0.829646541874259,
+        "t": -2.2058599724192334,
+        "r2": 0.793741578554646
+      },
+      "B1:static_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.11690587632510985,
+        "t": 0.27481646320720027,
+        "r2": 0.09289455964586046
+      },
+      "B1:static_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": 1.20952755016245,
+        "t": 2.0463928348238465,
+        "r2": 0.5918632271873103
+      },
+      "B1:dynamic_ls_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.18900975281220858,
+        "t": -0.45622192477889795,
+        "r2": 0.09546406560477527
+      },
+      "B1:dynamic_ls_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": 1.124328869236939,
+        "t": 1.8753529157928455,
+        "r2": 0.6207119074681002
+      },
+      "B1:dynamic_lo_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.1451716963155664,
+        "t": 0.291017412209937,
+        "r2": 0.06687196384027039
+      },
+      "B1:dynamic_lo_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": 1.359856462351427,
+        "t": 1.554847375763813,
+        "r2": 0.5173157542546738
+      },
+      "B2:static_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.3034311778766375,
+        "t": 0.6937179644639714,
+        "r2": 0.03973783607907644
+      },
+      "B2:static_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -1.4974256217326702,
+        "t": -1.4590095199638804,
+        "r2": 0.6279426428917403
+      },
+      "B2:dynamic_ls_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.12344472759871122,
+        "t": -0.2643183244207976,
+        "r2": 0.09759073578487698
+      },
+      "B2:dynamic_ls_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -2.876663713894891,
+        "t": -2.2177524450796846,
+        "r2": 0.6688658295461178
+      },
+      "B2:dynamic_lo_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.4949010899958246,
+        "t": -0.9428603356778833,
+        "r2": 0.07230176784418296
+      },
+      "B2:dynamic_lo_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -1.3994904091659146,
+        "t": -1.6866018219689198,
+        "r2": 0.6133229096706834
+      },
+      "B1+B2:static_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.20801568277252022,
+        "t": 0.4867561928330776,
+        "r2": 0.09465803473696566
+      },
+      "B1+B2:static_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -0.6298653457998826,
+        "t": -0.9023303956130386,
+        "r2": 0.15626107932464928
+      },
+      "B1+B2:dynamic_ls_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.01767609253771478,
+        "t": -0.05323096424342698,
+        "r2": 0.034856448956653185
+      },
+      "B1+B2:dynamic_ls_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -1.5969172435194585,
+        "t": -2.153838058346507,
+        "r2": 0.35056207711643783
+      },
+      "B1+B2:dynamic_lo_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.046274809040325555,
+        "t": 0.09868719076797679,
+        "r2": 0.08445598137309407
+      },
+      "B1+B2:dynamic_lo_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -1.2122094743428549,
+        "t": -5.116646175038949,
+        "r2": 0.16125578490419568
+      },
+      "ALL:static_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.15744831832374223,
+        "t": -0.41978131958615295,
+        "r2": 0.21561534525344872
+      },
+      "ALL:static_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -1.4895910135854762,
+        "t": -1.429341549377668,
+        "r2": 0.6212905193555271
+      },
+      "ALL:dynamic_ls_ls:validation": {
+        "n": 80,
+        "alpha_ann": 0.010728539709250228,
+        "t": 0.028297144671740004,
+        "r2": 0.14631635828297296
+      },
+      "ALL:dynamic_ls_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -2.3046189466480937,
+        "t": -2.594915324214775,
+        "r2": 0.650108755470711
+      },
+      "ALL:dynamic_lo_ls:validation": {
+        "n": 80,
+        "alpha_ann": -0.11781715664484037,
+        "t": -0.35030521073062837,
+        "r2": 0.17090937833862174
+      },
+      "ALL:dynamic_lo_ls:retrospective": {
+        "n": 24,
+        "alpha_ann": -0.7892254543912081,
+        "t": -1.3980053039905043,
+        "r2": 0.0894436809206155
+      }
+    }
+  },
+  "labels": {
+    "validation": "first evaluation on universe-v2; overlaps dates examined by the v1 paper track (37-product subset)",
+    "retrospective": "RETROSPECTIVE (opened holdout)"
+  },
+  "pit_rule": "daily rule (trailing 40 sessions, >= 23 with volume >= 100)",
+  "data": "NH chart-daily stitched listed contracts (data/daily_panel.py)",
+  "pit_members_mean": 6.9426386233269595,
+  "llm_calls": 0,
+  "nh_calls": 0
+}

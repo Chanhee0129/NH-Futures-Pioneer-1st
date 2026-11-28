@@ -1,0 +1,484 @@
+{
+  "protocol_id": "forward_protocol_20261130",
+  "created_at": "2026-11-29T03:15:56+09:00",
+  "forward_start_kst": "2026-11-30T00:00:00+09:00",
+  "source_run": "v2 retrospective audit (configs/research_v2.json)",
+  "selection_rule": "candidates = strategies passing v2 train/validation rules; holdout results not used",
+  "criteria": {
+    "min_trading_days": 40,
+    "min_trades": 30,
+    "net_positive_base": true,
+    "net_positive_adverse_stress": true,
+    "min_psr_sr_gt_0": 0.9,
+    "max_drawdown_usd": 2000.0,
+    "capital_usd": 25000,
+    "outcome_if_met": "ELIGIBLE_FOR_OPERATOR_REVIEW (DEMO orders still need a separate operator approval file)"
+  },
+  "costs": {
+    "base": {
+      "commission_usd_per_contract_side": 2.5,
+      "slippage_ticks_per_side": 0.5,
+      "half_spread_ticks": 0.5,
+      "fill": "next_bar_open"
+    },
+    "stressed": {
+      "commission_usd_per_contract_side": 3.75,
+      "slippage_ticks_per_side": 1.5,
+      "half_spread_ticks": 0.5,
+      "fill": "adverse"
+    }
+  },
+  "risk_limits": "risk/limits.py RiskConfig defaults (1 contract per leg, 300 USD daily loss, entries 15:00-17:40 KST, flat by 17:55 KST)",
+  "candidates": [
+    {
+      "factor_id": "BASE-TSMOM-CL",
+      "group": "BASELINE",
+      "factor_category": "BASELINE_MOMENTUM",
+      "factor_calculation": "cumret(\"CL\", 12)",
+      "target": {
+        "type": "single",
+        "product": "CL"
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.5,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "B3-NET-MGC",
+      "group": "B3",
+      "factor_category": "NETWORK_MOMENTUM",
+      "factor_calculation": "w_SI * cumret(\"SI\", 3) + w_ZN * cumret(\"ZN\", 3)",
+      "target": {
+        "type": "single",
+        "product": "MGC"
+      },
+      "expected_direction": 1,
+      "kind": "NETWORK",
+      "neighbours": [
+        "SI",
+        "ZN"
+      ],
+      "k": 3,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 2.0,
+        "direction": 1
+      },
+      "network_weights_train": {
+        "SI": 0.08000832571621394,
+        "ZN": 0.019225673864496647
+      }
+    },
+    {
+      "factor_id": "B3-NET-RB",
+      "group": "B3",
+      "factor_category": "NETWORK_MOMENTUM",
+      "factor_calculation": "w_CL * cumret(\"CL\", 3)",
+      "target": {
+        "type": "single",
+        "product": "RB"
+      },
+      "expected_direction": 1,
+      "kind": "NETWORK",
+      "neighbours": [
+        "CL"
+      ],
+      "k": 3,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      },
+      "network_weights_train": {
+        "CL": 0.07112798149547334
+      }
+    }
+  ],
+  "monitor_only": [
+    {
+      "factor_id": "PROPOSED-F01",
+      "group": "PROPOSED",
+      "factor_category": "LEAD_LAG",
+      "factor_calculation": "(ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"FGBL\", 2) - cumret(\"ZN\", 2)) * clip(zscore(vol(\"FGBL\"), 288), 0, 3)",
+      "target": {
+        "type": "single",
+        "product": "ZN",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F02",
+      "group": "PROPOSED",
+      "factor_category": "LEAD_LAG",
+      "factor_calculation": "where(gt(cumret(\"FGBL\", 3) * cumret(\"ZN\", 3), 0), ts_beta(ret(\"MGC\"), ret(\"FGBL\"), 576) * cumret(\"FGBL\", 3) - cumret(\"MGC\", 3), 0)",
+      "target": {
+        "type": "single",
+        "product": "MGC",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 2.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F03",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "where(lt(ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 288)), ts_sum(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), 0)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "FOAT",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": -1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F04",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "where(lt(abs(cumret(\"FGBL\", 12)), sqrt(12) * ts_std(ret(\"FGBL\"), 288)), ts_sum(resid(ret(\"ZN\"), ret(\"ZF\"), 288), 12), 0)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZN",
+        "short_leg": "ZF"
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 1,
+        "threshold_z": 2.0,
+        "direction": -1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F05",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "cumret(\"DX\", 6) + 0.576 * cumret(\"6E\", 6) + 0.136 * cumret(\"6J\", 6) + 0.119 * cumret(\"6B\", 6) + 0.091 * cumret(\"6C\", 6) + 0.036 * cumret(\"6S\", 6)",
+      "target": {
+        "type": "single",
+        "product": "DX",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 6,
+        "threshold_z": 2.0,
+        "direction": -1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F06",
+      "group": "PROPOSED",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "factor_calculation": "(cumret(\"6S\", 6) - cumret(\"6E\", 6)) * clip(zscore(cumret(\"FGBL\", 6), 288) - zscore(cumret(\"MES\", 6), 288), 0, 4)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6S",
+        "short_leg": "6E"
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 2.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F07",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "(cumret(\"6A\", 6) - cumret(\"6N\", 6)) - ts_beta(ret(\"6A\") - ret(\"6N\"), ret(\"HG\"), 288) * cumret(\"HG\", 6)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6A",
+        "short_leg": "6N"
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 6,
+        "threshold_z": 2.0,
+        "direction": -1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F09",
+      "group": "PROPOSED",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "factor_calculation": "cumret(\"HG\", 6) / (ts_std(ret(\"HG\"), 288) * sqrt(6)) * where(lt(abs(cumret(\"6A\", 6)), 0.5 * ts_std(ret(\"6A\"), 288) * sqrt(6)), 1, 0)",
+      "target": {
+        "type": "single",
+        "product": "6A",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F10",
+      "group": "PROPOSED",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "factor_calculation": "where(gt(cumret(\"CL\", 3) * cumret(\"HO\", 3), 0), where(gt(cumret(\"CL\", 3) * cumret(\"RB\", 3), 0), ts_beta(ret(\"6C\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"6C\", 3), 0), 0)",
+      "target": {
+        "type": "single",
+        "product": "6C",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.5,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F11",
+      "group": "PROPOSED",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "factor_calculation": "ts_sum(resid(ret(\"HO\"), ret(\"CL\"), 288), 6) * zscore(log(vol(\"HO\") + 1) - log(vol(\"CL\") + 1), 288)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F12",
+      "group": "PROPOSED",
+      "factor_category": "CALENDAR_SPREAD",
+      "factor_calculation": "ts_sum(ret(\"CL\"), 12) - ts_sum(ret(\"CL_M2\"), 12)",
+      "target": {
+        "type": "single",
+        "product": "CL",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 12,
+      "selected_config": {
+        "horizon_bars": 6,
+        "threshold_z": 1.5,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F13",
+      "group": "PROPOSED",
+      "factor_category": "CALENDAR_SPREAD",
+      "factor_calculation": "(cumret(\"HO\", 12) - cumret(\"HO_M2\", 12)) - (cumret(\"CL\", 12) - cumret(\"CL_M2\", 12))",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 12,
+      "selected_config": {
+        "horizon_bars": 6,
+        "threshold_z": 2.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F14",
+      "group": "PROPOSED",
+      "factor_category": "LEAD_LAG",
+      "factor_calculation": "where(lt(ts_mean(vol(\"RB\"), 3), ts_mean(vol(\"RB\"), 288)), ts_beta(ret(\"RB\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"RB\", 3), 0)",
+      "target": {
+        "type": "single",
+        "product": "RB",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.5,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F15",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "ts_sum(0.6 * ret(\"ZM\") + 0.4 * ret(\"ZL\") - ret(\"ZS\"), 36)",
+      "target": {
+        "type": "single",
+        "product": "ZS",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 12,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F16",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "ts_beta(ret(\"ZL\") - ret(\"ZS\"), ret(\"HO\"), 576) * cumret(\"HO\", 36) - (cumret(\"ZL\", 36) - cumret(\"ZS\", 36))",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZL",
+        "short_leg": "ZS"
+      },
+      "expected_direction": 1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 12,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F17",
+      "group": "PROPOSED",
+      "factor_category": "LEAD_LAG",
+      "factor_calculation": "cumret(\"FGBS\", 6) - ts_beta(ret(\"FGBS\"), ret(\"ZT\"), 288) * cumret(\"ZT\", 6)",
+      "target": {
+        "type": "single",
+        "product": "6E",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 3,
+      "selected_config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": -1
+      }
+    },
+    {
+      "factor_id": "PROPOSED-F20",
+      "group": "PROPOSED",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "ts_sum(resid(resid(ret(\"SI\"), ret(\"MGC\"), 288), ret(\"HG\"), 288), 6)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "SI",
+        "short_leg": "MGC"
+      },
+      "expected_direction": -1,
+      "kind": null,
+      "neighbours": null,
+      "k": null,
+      "prediction_horizon": 6,
+      "selected_config": {
+        "horizon_bars": 1,
+        "threshold_z": 1.0,
+        "direction": -1
+      }
+    }
+  ],
+  "excluded_from_forward": "audit-derived versions PROPOSED-F12-v2 and F20-v2 failed v2 validation (cost)",
+  "spec_sha256": "998505b98aaddf6146a96b93d258c13eacb3c4741ece06b0e294f0e555926287"
+}

@@ -1,0 +1,5 @@
+# Frozen research artifacts are verified by SHA-256 (research/freeze.py, artifacts/overnight/preregistration.json):
+# store and check out byte-for-byte, never convert line endings.
+runs/** -text
+artifacts/** -text
+configs/*.json -text

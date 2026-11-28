@@ -1,0 +1,951 @@
+{
+  "factors": [
+    {
+      "factor_id": "PROPOSED-F01",
+      "version": 1,
+      "factor_name": "Bund volume-surprise weighted ZN catch-up gap",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "In the European morning, euro-area data and ECB speakers are priced in the Bund first. Treasuries follow through term-premium linkages. A Bund move only carries new duration information when it comes with abnormal Bund volume, i.e. a real news print rather than drift. The unabsorbed part of the beta-scaled Bund move should therefore be transmitted to ZN mainly when Bund volume is surprising.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "FGBL",
+        "ZN"
+      ],
+      "relation_ids": [
+        "R08"
+      ],
+      "hypothesis": "When FGBL moves on abnormally high volume and ZN has not yet moved by the beta-implied amount over the last 2 bars, ZN subsequently moves in the direction of the gap over the next 15 minutes.",
+      "mathematical_formula": "F_t = \\left(\\beta_{288}(r^{ZN}, r^{FGBL}) R^{FGBL}_{t,2} - R^{ZN}_{t,2}\\right) \\cdot \\mathrm{clip}\\left(z_{288}(V^{FGBL}_t), 0, 3\\right)",
+      "required_fields": [
+        "FGBL.ret",
+        "ZN.ret",
+        "FGBL.volume"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "(ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"FGBL\", 2) - cumret(\"ZN\", 2)) * clip(zscore(vol(\"FGBL\"), 288), 0, 3)",
+      "target": {
+        "type": "single",
+        "product": "ZN",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Enter ZN in the sign of the factor when its 288-bar z-score exceeds the engine threshold, during 15:00-17:45 KST only.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST, whichever comes first.",
+      "invalidation_conditions": [
+        "Factor is non-zero only on low-volume bars because of a data or volume-roll artefact",
+        "ZN-FGBL rolling beta turns negative or unstable",
+        "The edge disappears once FGBL volume weighting is removed, indicating no conditioning value"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "B3-R08-LL is an unconditional 3-bar gap with the target's beta applied to the wrong leg. This factor uses a 2-bar gap in which beta scales the source leg, and it is active only under Bund volume surprises. Conditioning on volume changes when the factor is active.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F02",
+      "version": 1,
+      "factor_name": "Euro-rates to gold diffusion confirmed by Treasuries",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "Gold's opportunity cost is tied to real yields. In European hours, global duration moves start in the Bund and spill into US Treasuries. When ZN confirms the Bund move (same sign), the rate shock is global rather than euro-idiosyncratic. Gold, priced in USD and off US real yields, should then reprice; slower London-to-COMEX micro-gold participation may cause a lag.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "FGBL",
+        "ZN",
+        "MGC"
+      ],
+      "relation_ids": [
+        "R08",
+        "R24"
+      ],
+      "hypothesis": "If FGBL and ZN moved in the same direction over the last 3 bars, the part of the Bund-implied gold move that MGC has not yet realised predicts the subsequent MGC return.",
+      "mathematical_formula": "F_t = \\mathbb{1}[R^{FGBL}_{t,3} R^{ZN}_{t,3} > 0] \\cdot \\left(\\beta_{576}(r^{MGC}, r^{FGBL}) R^{FGBL}_{t,3} - R^{MGC}_{t,3}\\right)",
+      "required_fields": [
+        "FGBL.ret",
+        "ZN.ret",
+        "MGC.ret"
+      ],
+      "feature_lookback": 576,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "where(gt(cumret(\"FGBL\", 3) * cumret(\"ZN\", 3), 0), ts_beta(ret(\"MGC\"), ret(\"FGBL\"), 576) * cumret(\"FGBL\", 3) - cumret(\"MGC\", 3), 0)",
+      "target": {
+        "type": "single",
+        "product": "MGC",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade MGC in the factor's sign when |z| exceeds the threshold and the confirmation condition holds.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "MGC-FGBL beta is near zero or flips sign over the sample",
+        "Performance is identical without the ZN confirmation gate",
+        "Dominated by USD moves (6E) rather than rates"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "No existing factor links FGBL to MGC. It is a two-hop chain (R08 then R24) gated by ZN confirmation, unlike B3-R24-LL, which uses ZN alone without a gate.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F03",
+      "version": 1,
+      "factor_name": "OAT-Bund residual reversion in calm French-risk regime",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "OAT and Bund share ECB and term-premium exposure. The OAT-Bund spread adds French sovereign and political risk. When French-specific risk is quiet (short-horizon residual volatility below its 1-day norm), residual moves are flow noise and revert. When residual volatility is elevated, they reflect news and should not be faded.",
+      "source_references": [
+        "P03"
+      ],
+      "related_products": [
+        "FOAT",
+        "FGBL"
+      ],
+      "relation_ids": [
+        "R09"
+      ],
+      "hypothesis": "The cumulative 12-bar FOAT residual versus FGBL reverts, but only when the 12-bar residual volatility is below its 288-bar level.",
+      "mathematical_formula": "e_t = \\mathrm{resid}_{288}(r^{FOAT}, r^{FGBL}),\\; F_t = \\mathbb{1}[\\sigma_{12}(e) < \\sigma_{288}(e)] \\sum_{i=0}^{11} e_{t-i}",
+      "required_fields": [
+        "FOAT.ret",
+        "FGBL.ret"
+      ],
+      "feature_lookback": 576,
+      "prediction_horizon": 6,
+      "expected_direction": -1,
+      "factor_calculation": "where(lt(ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 288)), ts_sum(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), 0)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "FOAT",
+        "short_leg": "FGBL"
+      },
+      "proposed_entry_rule": "When z is high, short FOAT and long FGBL (and the reverse when z is low), DV01-weighted, with entries only in calm regimes.",
+      "proposed_exit_rule": "Exit after 6 bars, if the residual sum crosses zero, or at 18:00 KST.",
+      "invalidation_conditions": [
+        "French political or fiscal headline days dominate the PnL",
+        "Residual reversion is unchanged by the volatility gate",
+        "DV01 ratio drift makes the 1:1 return residual non-stationary"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "B3-R09-RREV is an unconditional 6-bar residual sum. This factor uses a 12-bar window and a volatility-regime gate that separates noise from French-risk news.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F04",
+      "version": 1,
+      "factor_name": "5s10s residual reversion when Bund is quiet",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "In the European window, US curve moves are mostly spillover from Europe. When the Bund is quiet, ZN-ZF residual moves have no information source and reflect thin-market flow, so they should revert. When the Bund moves, curve shifts may be genuine repricing of the term premium.",
+      "source_references": [
+        "P03"
+      ],
+      "related_products": [
+        "ZN",
+        "ZF",
+        "FGBL"
+      ],
+      "relation_ids": [
+        "R10",
+        "R08"
+      ],
+      "hypothesis": "The 12-bar ZN residual versus ZF reverts over 30 minutes if the 12-bar FGBL move is smaller than one 12-bar standard deviation.",
+      "mathematical_formula": "F_t = \\mathbb{1}[|R^{FGBL}_{t,12}| < \\sqrt{12}\\,\\sigma_{288}(r^{FGBL})] \\sum_{i=0}^{11} \\mathrm{resid}_{288}(r^{ZN}, r^{ZF})_{t-i}",
+      "required_fields": [
+        "ZN.ret",
+        "ZF.ret",
+        "FGBL.ret"
+      ],
+      "feature_lookback": 300,
+      "prediction_horizon": 6,
+      "expected_direction": -1,
+      "factor_calculation": "where(lt(abs(cumret(\"FGBL\", 12)), sqrt(12) * ts_std(ret(\"FGBL\"), 288)), ts_sum(resid(ret(\"ZN\"), ret(\"ZF\"), 288), 12), 0)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZN",
+        "short_leg": "ZF"
+      },
+      "proposed_entry_rule": "When z is high, short ZN and long DV01-weighted ZF (and the reverse when z is low), only when the Bund-quiet gate is on.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Residual has no reversion even in Bund-quiet regimes",
+        "Result is driven by roll-week CTD switches",
+        "Effect is identical with the gate inverted"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "It adds a cross-market information-absence condition (Bund quiet) to curve residual reversion. The window (12 bars) differs from B3-R10-RREV, and B3-R10-RREV has no gate.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F05",
+      "version": 1,
+      "factor_name": "DX versus reconstructed ICE basket fair-value gap",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "DX is a geometric basket: d log DX = -(0.576 dEUR + 0.136 dJPY + 0.119 dGBP + 0.091 dCAD + 0.036 dCHF + 0.042 dSEK), with the currency futures quoted in USD per foreign unit. The currency futures are more liquid than DX. A DX return in excess of the basket-implied return is a temporary mispricing that should close by DX moving.",
+      "source_references": [],
+      "related_products": [
+        "DX",
+        "6E",
+        "6J",
+        "6B",
+        "6C",
+        "6S"
+      ],
+      "relation_ids": [
+        "R13"
+      ],
+      "hypothesis": "If DX rose more than the basket of liquid currency futures implies over the last 6 bars (gap > 0), DX subsequently falls.",
+      "mathematical_formula": "F_t = R^{DX}_{t,6} + 0.576R^{6E}_{t,6} + 0.136R^{6J}_{t,6} + 0.119R^{6B}_{t,6} + 0.091R^{6C}_{t,6} + 0.036R^{6S}_{t,6}",
+      "required_fields": [
+        "DX.ret",
+        "6E.ret",
+        "6J.ret",
+        "6B.ret",
+        "6C.ret",
+        "6S.ret"
+      ],
+      "feature_lookback": 6,
+      "prediction_horizon": 3,
+      "expected_direction": -1,
+      "factor_calculation": "cumret(\"DX\", 6) + 0.576 * cumret(\"6E\", 6) + 0.136 * cumret(\"6J\", 6) + 0.119 * cumret(\"6B\", 6) + 0.091 * cumret(\"6C\", 6) + 0.036 * cumret(\"6S\", 6)",
+      "target": {
+        "type": "single",
+        "product": "DX",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Short DX when z exceeds the threshold, and long DX when z is below the negative threshold.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Omitted SEK leg explains the gap",
+        "Gaps are smaller than one DX tick round trip on average",
+        "DX leads the basket rather than lagging it"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It uses a multi-leg structural basket with fixed published weights rather than an estimated 6E-only beta. The existing B3-R13 factors use 6E only.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F06",
+      "version": 1,
+      "factor_name": "Risk-off conditioned CHF-over-EUR continuation",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "economic_mechanism": "6E and 6S share the USD factor, but CHF carries a safe-haven premium. In risk-off states, where bonds rally and equities fall, CHF outperformance against EUR reflects safe-haven flows. These flows are persistent and tend to continue intraday rather than revert.",
+      "source_references": [],
+      "related_products": [
+        "6S",
+        "6E",
+        "FGBL",
+        "MES"
+      ],
+      "relation_ids": [
+        "R14"
+      ],
+      "hypothesis": "Recent 6S outperformance versus 6E continues over the next 30 minutes when a risk-off score is positive. The score is the z-scored FGBL rally minus the z-scored MES return.",
+      "mathematical_formula": "F_t = (R^{6S}_{t,6} - R^{6E}_{t,6}) \\cdot \\mathrm{clip}\\left(z_{288}(R^{FGBL}_{t,6}) - z_{288}(R^{MES}_{t,6}), 0, 4\\right)",
+      "required_fields": [
+        "6S.ret",
+        "6E.ret",
+        "FGBL.ret",
+        "MES.ret"
+      ],
+      "feature_lookback": 294,
+      "prediction_horizon": 6,
+      "expected_direction": 1,
+      "factor_calculation": "(cumret(\"6S\", 6) - cumret(\"6E\", 6)) * clip(zscore(cumret(\"FGBL\", 6), 288) - zscore(cumret(\"MES\", 6), 288), 0, 4)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6S",
+        "short_leg": "6E"
+      },
+      "proposed_entry_rule": "Long 6S and short beta-weighted 6E when z is high (and the reverse when z is low), only when the risk-off score is positive.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "SNB intervention days dominate",
+        "No difference between risk-off and neutral regimes",
+        "Edge is fully explained by B3-R14-LL"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It is momentum in implied EURCHF conditioned on a cross-asset risk-off state, whereas the existing R14 factors are lead-lag or reversion terms. The sign logic is the opposite of residual reversion.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F07",
+      "version": 1,
+      "factor_name": "AUDNZD move unexplained by copper reverts",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "AUD has a higher metals and China loading than NZD. An AUD outperformance versus NZD that copper justifies is fundamental. The part copper does not explain is flow noise after the Asian session and should revert, since local news is already absorbed by the window.",
+      "source_references": [
+        "P03"
+      ],
+      "related_products": [
+        "6A",
+        "6N",
+        "HG"
+      ],
+      "relation_ids": [
+        "R15",
+        "R17"
+      ],
+      "hypothesis": "The 6-bar AUD-minus-NZD return, net of its copper-beta-implied component, predicts a reversal of the AUDNZD cross over 30 minutes.",
+      "mathematical_formula": "F_t = (R^{6A}_{t,6} - R^{6N}_{t,6}) - \\beta_{288}(r^{6A} - r^{6N}, r^{HG}) R^{HG}_{t,6}",
+      "required_fields": [
+        "6A.ret",
+        "6N.ret",
+        "HG.ret"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 6,
+      "expected_direction": -1,
+      "factor_calculation": "(cumret(\"6A\", 6) - cumret(\"6N\", 6)) - ts_beta(ret(\"6A\") - ret(\"6N\"), ret(\"HG\"), 288) * cumret(\"HG\", 6)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6A",
+        "short_leg": "6N"
+      },
+      "proposed_entry_rule": "When z is high, short 6A and long 6N (beta-weighted), and the reverse when z is low.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "RBA/RBNZ news days drive results",
+        "Copper adjustment adds nothing over a raw cross reversal",
+        "Cross beta to HG is indistinguishable from zero"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It strips a third-market fundamental (copper) from the cross before fading, using the 1:1 cross return rather than a 6N-on-6A residual. No existing factor combines R15 and R17.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F08",
+      "version": 1,
+      "factor_name": "CNH-led copper gap weighted by HCUS activity",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "CNH weakness signals weaker Chinese growth or capital outflow, which lowers expected copper demand. HCUS futures are thin, so CNH moves only carry information when HCUS is actively traded. The copper gap versus the CNH-implied move should therefore close mainly in high-activity HCUS periods.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "HCUS",
+        "HG"
+      ],
+      "relation_ids": [
+        "R18"
+      ],
+      "hypothesis": "The gap between the beta-implied copper move from HCUS and realised HG over 3 bars predicts HG returns, more strongly when HCUS 30-minute volume exceeds its daily average.",
+      "mathematical_formula": "F_t = \\left(\\beta_{288}(r^{HG}, r^{HCUS}) R^{HCUS}_{t,3} - R^{HG}_{t,3}\\right) \\cdot \\mathrm{clip}\\left(\\frac{\\overline{V}^{HCUS}_6}{\\overline{V}^{HCUS}_{288}}, 0, 3\\right)",
+      "required_fields": [
+        "HCUS.ret",
+        "HG.ret",
+        "HCUS.volume"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "(ts_beta(ret(\"HG\"), ret(\"HCUS\"), 288) * cumret(\"HCUS\", 3) - cumret(\"HG\", 3)) * clip(ts_mean(vol(\"HCUS\"), 6) / ts_mean(vol(\"HCUS\"), 288), 0, 3)",
+      "target": {
+        "type": "single",
+        "product": "HG",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade HG in the factor's sign when |z| exceeds the threshold, preferably before 17:30 KST.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "HCUS volume is too sparse (many zero bars), making the beta unreliable",
+        "HG-HCUS beta is not negative on average",
+        "Effect is driven only by USD-wide moves (DX)"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It weights by relative HCUS liquidity, so the signal fades when CNH is not being traded. Beta multiplies the source leg, unlike B3-R18-LL.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F09",
+      "version": 1,
+      "factor_name": "Copper breakout with stale AUD",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "economic_mechanism": "LME opens in the window and injects metals news into HG first. When copper makes a statistically large move (high signal-to-noise) while AUD has barely moved, AUD has not yet absorbed the China-demand information and should follow.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "HG",
+        "6A"
+      ],
+      "relation_ids": [
+        "R17"
+      ],
+      "hypothesis": "A volatility-normalised 6-bar HG move predicts the 6A return over the next 30 minutes, conditional on the 6-bar |6A| move being below half its typical size.",
+      "mathematical_formula": "F_t = \\frac{R^{HG}_{t,6}}{\\sqrt{6}\\,\\sigma_{288}(r^{HG})} \\cdot \\mathbb{1}\\left[|R^{6A}_{t,6}| < 0.5\\sqrt{6}\\,\\sigma_{288}(r^{6A})\\right]",
+      "required_fields": [
+        "HG.ret",
+        "6A.ret"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 6,
+      "expected_direction": 1,
+      "factor_calculation": "cumret(\"HG\", 6) / (ts_std(ret(\"HG\"), 288) * sqrt(6)) * where(lt(abs(cumret(\"6A\", 6)), 0.5 * ts_std(ret(\"6A\"), 288) * sqrt(6)), 1, 0)",
+      "target": {
+        "type": "single",
+        "product": "6A",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade 6A in the sign of the HG breakout when |z| exceeds the threshold and the stale-AUD gate is on.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "No difference between gated and ungated versions",
+        "HG breakouts are themselves reversals of AUD-led moves",
+        "Signal fires mostly on HG roll days"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It is a breakout-size signal conditioned on target staleness, not a beta gap. It uses a 6-bar horizon and absolute vol normalisation, unlike B3-R17-LL and B3-NET-6A.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F10",
+      "version": 1,
+      "factor_name": "Crude-wide shock transmission to CAD",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "economic_mechanism": "CAD responds to Canada's terms of trade, which depend on the crude level rather than refining margins. A CL move confirmed by both HO and RB moving the same way is a crude-wide shock (OPEC, geopolitics) and should pass to 6C. A CL move with diverging products may be crack-driven and irrelevant to CAD.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "CL",
+        "HO",
+        "RB",
+        "6C"
+      ],
+      "relation_ids": [
+        "R19",
+        "R01",
+        "R02"
+      ],
+      "hypothesis": "When CL, HO and RB 3-bar returns share a sign, the unrealised beta-implied 6C move predicts 6C over 30 minutes.",
+      "mathematical_formula": "F_t = \\mathbb{1}[R^{CL}R^{HO}>0]\\,\\mathbb{1}[R^{CL}R^{RB}>0]\\left(\\beta_{288}(r^{6C}, r^{CL}) R^{CL}_{t,3} - R^{6C}_{t,3}\\right)",
+      "required_fields": [
+        "CL.ret",
+        "HO.ret",
+        "RB.ret",
+        "6C.ret"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 6,
+      "expected_direction": 1,
+      "factor_calculation": "where(gt(cumret(\"CL\", 3) * cumret(\"HO\", 3), 0), where(gt(cumret(\"CL\", 3) * cumret(\"RB\", 3), 0), ts_beta(ret(\"6C\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"6C\", 3), 0), 0)",
+      "target": {
+        "type": "single",
+        "product": "6C",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade 6C in the factor's sign when |z| exceeds the threshold.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "6C-CL beta is near zero during the window",
+        "Confirmation gate does not improve on the unconditional gap",
+        "Results concentrated on US inventory days, outside the window"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "It adds a product-complex confirmation filter that separates crude-wide from crack-specific shocks. B3-R19-LL and B3-NET-6C are unconditional.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F11",
+      "version": 1,
+      "factor_name": "Crack residual signed by relative distillate volume",
+      "factor_category": "NOVEL_CONDITIONAL",
+      "economic_mechanism": "In European hours, distillate-specific news (European diesel tightness, refinery outages) is traded in HO with abnormally high volume relative to CL. Such HO outperformance is information and continues. HO residual moves on below-normal relative volume are noise and revert.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "HO",
+        "CL"
+      ],
+      "relation_ids": [
+        "R01"
+      ],
+      "hypothesis": "The 6-bar HO residual versus CL, multiplied by the z-score of log HO/CL volume ratio, predicts the HO-minus-CL spread return. Positive values imply continuation; negative values imply reversal of low-volume moves.",
+      "mathematical_formula": "F_t = \\sum_{i=0}^{5}\\mathrm{resid}_{288}(r^{HO}, r^{CL})_{t-i} \\cdot z_{288}\\left(\\log(V^{HO}_t+1) - \\log(V^{CL}_t+1)\\right)",
+      "required_fields": [
+        "HO.ret",
+        "CL.ret",
+        "HO.volume",
+        "CL.volume"
+      ],
+      "feature_lookback": 294,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "ts_sum(resid(ret(\"HO\"), ret(\"CL\"), 288), 6) * zscore(log(vol(\"HO\") + 1) - log(vol(\"CL\") + 1), 288)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "proposed_entry_rule": "When z is high, long HO and short CL one-for-one (volume-matched 1,000 bbl); when z is low, do the reverse.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Relative volume z-score is dominated by roll-period volume shifts",
+        "Sign of the conditioning effect is opposite in out-of-sample data",
+        "Correlation with B3-R01-RREV-HO is above 0.7"
+      ],
+      "expected_transaction_cost_risk": "HIGH",
+      "novelty_against_existing_factors": "It makes the sign of residual trading depend on relative information flow (volume share). The same residual can imply momentum or reversion, unlike pure reversion in B3-R01-RREV-HO.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F12",
+      "version": 1,
+      "factor_name": "Prompt crude tightening signal for outright CL",
+      "factor_category": "CALENDAR_SPREAD",
+      "economic_mechanism": "Prompt supply news moves the front month more than M2, through storage and carry. When the front outperforms M2 intraday, the curve steepens toward backwardation, indicating physical prompt tightness. That information should continue to support outright front-month crude.",
+      "source_references": [],
+      "related_products": [
+        "CL",
+        "CL_M2"
+      ],
+      "relation_ids": [
+        "R07"
+      ],
+      "hypothesis": "The 12-bar return of CL minus CL_M2 (calendar spread strengthening) predicts a positive subsequent CL outright return over 60 minutes.",
+      "mathematical_formula": "F_t = \\sum_{i=0}^{11} r^{CL}_{t-i} - \\sum_{i=0}^{11} r^{CL\\_M2}_{t-i}",
+      "required_fields": [
+        "CL.ret",
+        "CL_M2.ret"
+      ],
+      "feature_lookback": 12,
+      "prediction_horizon": 12,
+      "expected_direction": 1,
+      "factor_calculation": "ts_sum(ret(\"CL\"), 12) - ts_sum(ret(\"CL_M2\"), 12)",
+      "target": {
+        "type": "single",
+        "product": "CL",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade CL outright in the factor's sign when |z| exceeds the threshold, entering no later than 17:00 KST.",
+      "proposed_exit_rule": "Exit after 12 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Spread moves are dominated by index-roll windows",
+        "Spread change mechanically reflects CL beta greater than 1 to M2 rather than prompt news",
+        "Signal fails near expiry"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It uses term-structure change to predict the outright price rather than trading the spread, and the 12-bar sum is 1:1. Existing R07 factors trade CL_M2 lead-lag or reversion.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F13",
+      "version": 1,
+      "factor_name": "Distillate versus crude curve-steepness differential",
+      "factor_category": "CALENDAR_SPREAD",
+      "economic_mechanism": "If the HO curve steepens toward backwardation more than the CL curve, prompt distillate is tightening beyond crude. This is a refinery or diesel-specific shortage signal, and it should widen the HO-CL crack.",
+      "source_references": [],
+      "related_products": [
+        "HO",
+        "HO_M2",
+        "CL",
+        "CL_M2"
+      ],
+      "relation_ids": [
+        "R01",
+        "R07"
+      ],
+      "hypothesis": "The 12-bar HO front-minus-M2 return less the CL front-minus-M2 return predicts the subsequent HO-minus-CL crack return.",
+      "mathematical_formula": "F_t = (R^{HO}_{t,12} - R^{HO\\_M2}_{t,12}) - (R^{CL}_{t,12} - R^{CL\\_M2}_{t,12})",
+      "required_fields": [
+        "HO.ret",
+        "HO_M2.ret",
+        "CL.ret",
+        "CL_M2.ret"
+      ],
+      "feature_lookback": 12,
+      "prediction_horizon": 12,
+      "expected_direction": 1,
+      "factor_calculation": "(cumret(\"HO\", 12) - cumret(\"HO_M2\", 12)) - (cumret(\"CL\", 12) - cumret(\"CL_M2\", 12))",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "proposed_entry_rule": "When z is high, long HO and short CL one-for-one; when z is low, do the reverse.",
+      "proposed_exit_rule": "Exit after 12 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "HO_M2 too illiquid in the window (stale prices)",
+        "Signal driven by differing roll calendars of HO and CL",
+        "No predictive content beyond B3-R01-PAIRZ"
+      ],
+      "expected_transaction_cost_risk": "HIGH",
+      "novelty_against_existing_factors": "It is the first factor combining two term structures. It predicts the crack from relative prompt tightness rather than from crack price deviations.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F14",
+      "version": 1,
+      "factor_name": "CL to RB lag in thin gasoline liquidity",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "RB is US-centric and thin at 15:00-18:00 KST. Crude-wide news priced in CL reaches RB with a delay that should be longest when RB activity is below normal. Conditioning on low RB volume isolates the slow-diffusion state.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "CL",
+        "RB"
+      ],
+      "relation_ids": [
+        "R02"
+      ],
+      "hypothesis": "The unrealised beta-implied RB move from CL over 3 bars predicts RB returns when RB's 15-minute average volume is below its daily average.",
+      "mathematical_formula": "F_t = \\mathbb{1}[\\overline{V}^{RB}_3 < \\overline{V}^{RB}_{288}] \\left(\\beta_{288}(r^{RB}, r^{CL}) R^{CL}_{t,3} - R^{RB}_{t,3}\\right)",
+      "required_fields": [
+        "CL.ret",
+        "RB.ret",
+        "RB.volume"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "where(lt(ts_mean(vol(\"RB\"), 3), ts_mean(vol(\"RB\"), 288)), ts_beta(ret(\"RB\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"RB\", 3), 0)",
+      "target": {
+        "type": "single",
+        "product": "RB",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade RB in the factor's sign when |z| exceeds the threshold and the low-liquidity gate is on.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Expected move is smaller than the RB spread plus commission",
+        "Low-volume bars have stale or missing prices producing spurious gaps",
+        "No difference from high-liquidity regime"
+      ],
+      "expected_transaction_cost_risk": "HIGH",
+      "novelty_against_existing_factors": "B3-R02-LL applies beta to the wrong leg and has no condition. This factor is gated on target illiquidity, which is the economic driver of the lag.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F15",
+      "version": 1,
+      "factor_name": "Board crush margin return drives beans",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "Processors buy beans and sell meal and oil, and the crush margin ties the three prices together. When product values (meal and oil, weighted by their approximate value shares in a bushel) rise faster than beans, crush margins widen. Processors then bid beans, so ZS should catch up.",
+      "source_references": [
+        "P03"
+      ],
+      "related_products": [
+        "ZS",
+        "ZM",
+        "ZL"
+      ],
+      "relation_ids": [
+        "R03",
+        "R04"
+      ],
+      "hypothesis": "A 3-hour gain in the value-share-weighted product basket relative to ZS (crush margin widening) predicts a positive ZS return over 60 minutes.",
+      "mathematical_formula": "F_t = \\sum_{i=0}^{35}\\left(0.6\\,r^{ZM}_{t-i} + 0.4\\,r^{ZL}_{t-i} - r^{ZS}_{t-i}\\right)",
+      "required_fields": [
+        "ZS.ret",
+        "ZM.ret",
+        "ZL.ret"
+      ],
+      "feature_lookback": 36,
+      "prediction_horizon": 12,
+      "expected_direction": 1,
+      "factor_calculation": "ts_sum(0.6 * ret(\"ZM\") + 0.4 * ret(\"ZL\") - ret(\"ZS\"), 36)",
+      "target": {
+        "type": "single",
+        "product": "ZS",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade ZS in the factor's sign when |z| exceeds the threshold, entering before 17:00 KST.",
+      "proposed_exit_rule": "Exit after 12 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Value shares (0.6/0.4) far from actual meal/oil shares in the sample",
+        "CBOT overnight volumes too thin for meaningful ret (many NaNs)",
+        "Margin changes predict product-leg reversal instead of a ZS move"
+      ],
+      "expected_transaction_cost_risk": "MEDIUM",
+      "novelty_against_existing_factors": "It is a three-leg crush combination predicting the input leg. The existing factors are pairwise ZS-ZM or ZS-ZL only.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F16",
+      "version": 1,
+      "factor_name": "Diesel-driven soybean oil share of crush",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "Soybean oil is a biodiesel and renewable diesel feedstock, so its value relative to whole beans depends on diesel. A diesel rally that the oil-versus-beans relative price has not reflected should raise ZL relative to ZS. Hedging with ZS removes bean-supply shocks that move both.",
+      "source_references": [],
+      "related_products": [
+        "HO",
+        "ZL",
+        "ZS"
+      ],
+      "relation_ids": [
+        "R05",
+        "R04"
+      ],
+      "hypothesis": "The gap between the beta-implied 3-hour ZL-minus-ZS move from HO and the realised ZL-minus-ZS return predicts the subsequent ZL-minus-ZS spread return.",
+      "mathematical_formula": "F_t = \\beta_{576}(r^{ZL} - r^{ZS}, r^{HO}) R^{HO}_{t,36} - (R^{ZL}_{t,36} - R^{ZS}_{t,36})",
+      "required_fields": [
+        "HO.ret",
+        "ZL.ret",
+        "ZS.ret"
+      ],
+      "feature_lookback": 612,
+      "prediction_horizon": 12,
+      "expected_direction": 1,
+      "factor_calculation": "ts_beta(ret(\"ZL\") - ret(\"ZS\"), ret(\"HO\"), 576) * cumret(\"HO\", 36) - (cumret(\"ZL\", 36) - cumret(\"ZS\", 36))",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZL",
+        "short_leg": "ZS"
+      },
+      "proposed_entry_rule": "When z is high, long ZL and short beta-weighted ZS; when z is low, do the reverse.",
+      "proposed_exit_rule": "Exit after 12 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Beta of the oil share to HO is unstable or near zero",
+        "Biofuel policy (RIN/RVO) headlines dominate",
+        "Thin grain trading produces stale-price artefacts"
+      ],
+      "expected_transaction_cost_risk": "HIGH",
+      "novelty_against_existing_factors": "It targets the oil-versus-beans relative value with a diesel driver over 3 hours. Existing R05 factors trade ZL alone on 3-bar windows.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F17",
+      "version": 1,
+      "factor_name": "Euro-specific front-end repricing to EURUSD",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "The Schatz prices 2-year ECB expectations. EURUSD reacts to the EUR-USD short-rate differential, not the euro rate alone. Removing the ZT-explained part of the Schatz move isolates ECB-specific repricing. A rally in that euro-specific component (dovish ECB) should weaken EUR, with FX lagging rate futures by minutes around euro-area releases.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "FGBS",
+        "ZT",
+        "6E"
+      ],
+      "relation_ids": [
+        "R12",
+        "R11"
+      ],
+      "hypothesis": "A positive 6-bar FGBS return in excess of its ZT-beta component predicts a negative 6E return over the next 15 minutes.",
+      "mathematical_formula": "F_t = R^{FGBS}_{t,6} - \\beta_{288}(r^{FGBS}, r^{ZT}) R^{ZT}_{t,6}",
+      "required_fields": [
+        "FGBS.ret",
+        "ZT.ret",
+        "6E.ret"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 3,
+      "expected_direction": -1,
+      "factor_calculation": "cumret(\"FGBS\", 6) - ts_beta(ret(\"FGBS\"), ret(\"ZT\"), 288) * cumret(\"ZT\", 6)",
+      "target": {
+        "type": "single",
+        "product": "6E",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Short 6E when z is high and long 6E when z is low.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "FX reacts simultaneously, leaving no lag at 5-min resolution",
+        "FGBS tick granularity makes 6-bar returns mostly zero",
+        "Sign is positive (risk channel) rather than negative"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "It uses a rate-differential construction (FGBS net of ZT) as the predictor. Existing R12 factors use FGBS alone, with lead-lag gaps or residuals in 6E.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F18",
+      "version": 1,
+      "factor_name": "Duration-driven Nasdaq-over-S&P catch-up",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "The Nasdaq-100 has higher equity duration than the S&P 500, so it outperforms when yields fall. In the European window, Treasury moves come from European rate spillover. The equity relative spread may adjust slowly because few US equity participants are active then.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "ZN",
+        "MNQ",
+        "MES"
+      ],
+      "relation_ids": [
+        "R20",
+        "R08"
+      ],
+      "hypothesis": "The ZN-implied MNQ-minus-MES spread return over 6 bars, less the realised spread return, predicts the subsequent MNQ-minus-MES spread return.",
+      "mathematical_formula": "F_t = \\beta_{576}(r^{MNQ} - r^{MES}, r^{ZN}) R^{ZN}_{t,6} - (R^{MNQ}_{t,6} - R^{MES}_{t,6})",
+      "required_fields": [
+        "ZN.ret",
+        "MNQ.ret",
+        "MES.ret"
+      ],
+      "feature_lookback": 582,
+      "prediction_horizon": 6,
+      "expected_direction": 1,
+      "factor_calculation": "ts_beta(ret(\"MNQ\") - ret(\"MES\"), ret(\"ZN\"), 576) * cumret(\"ZN\", 6) - (cumret(\"MNQ\", 6) - cumret(\"MES\", 6))",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "MNQ",
+        "short_leg": "MES"
+      },
+      "proposed_entry_rule": "When z is high, long MNQ and short notional-beta-weighted MES; when z is low, do the reverse.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Spread beta to ZN is unstable in sign",
+        "Equity spread noise dominates, with factor IC indistinguishable from the raw-spread reversal",
+        "Whole-contract rounding makes the hedge ratio too imprecise"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "It uses rates as the driver of the equity style spread. Existing R20 factors use only the two equity legs.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F19",
+      "version": 1,
+      "factor_name": "Bund-to-ZN-to-yen chained spillover gap",
+      "factor_category": "LEAD_LAG",
+      "economic_mechanism": "USDJPY is driven by the US-Japan rate differential. In European hours, moves in US yields are largely Bund spillover. Chaining the Bund-to-ZN beta with the ZN-to-6J beta gives the yen move implied by European rate news. Yen futures may complete this two-step diffusion with a lag.",
+      "source_references": [
+        "P05"
+      ],
+      "related_products": [
+        "FGBL",
+        "ZN",
+        "6J"
+      ],
+      "relation_ids": [
+        "R08",
+        "R21"
+      ],
+      "hypothesis": "The chained implied 6J move from the 3-bar FGBL return, minus the realised 3-bar 6J return, predicts 6J returns over 15 minutes.",
+      "mathematical_formula": "F_t = \\beta_{288}(r^{6J}, r^{ZN})\\,\\beta_{288}(r^{ZN}, r^{FGBL})\\,R^{FGBL}_{t,3} - R^{6J}_{t,3}",
+      "required_fields": [
+        "FGBL.ret",
+        "ZN.ret",
+        "6J.ret"
+      ],
+      "feature_lookback": 288,
+      "prediction_horizon": 3,
+      "expected_direction": 1,
+      "factor_calculation": "ts_beta(ret(\"6J\"), ret(\"ZN\"), 288) * ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"FGBL\", 3) - cumret(\"6J\", 3)",
+      "target": {
+        "type": "single",
+        "product": "6J",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "proposed_entry_rule": "Trade 6J in the factor's sign when |z| exceeds the threshold.",
+      "proposed_exit_rule": "Exit after 3 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Either beta is near zero, making the signal pure -R6J reversal",
+        "BoJ intervention or headline days dominate",
+        "Performance equals a plain 6J short-term reversal"
+      ],
+      "expected_transaction_cost_risk": "LOW",
+      "novelty_against_existing_factors": "It is a two-hop chained beta from FGBL to 6J. Existing R21 factors use only ZN as the source.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "PROPOSED-F20",
+      "version": 1,
+      "factor_name": "Silver idiosyncratic move beyond gold and copper",
+      "factor_category": "RELATIVE_VALUE",
+      "economic_mechanism": "Silver combines a precious-metal component (shared with gold) and an industrial component (shared with copper). After sequentially removing both, the remaining silver move has no fundamental anchor in the London morning. It should revert relative to gold.",
+      "source_references": [
+        "P03"
+      ],
+      "related_products": [
+        "SI",
+        "MGC",
+        "HG"
+      ],
+      "relation_ids": [
+        "R23"
+      ],
+      "hypothesis": "The 6-bar sum of SI returns orthogonalised to MGC and then to HG predicts a reversal of SI versus MGC over 30 minutes.",
+      "mathematical_formula": "u_t = \\mathrm{resid}_{288}\\left(\\mathrm{resid}_{288}(r^{SI}, r^{MGC}), r^{HG}\\right),\\; F_t = \\sum_{i=0}^{5} u_{t-i}",
+      "required_fields": [
+        "SI.ret",
+        "MGC.ret",
+        "HG.ret"
+      ],
+      "feature_lookback": 582,
+      "prediction_horizon": 6,
+      "expected_direction": -1,
+      "factor_calculation": "ts_sum(resid(resid(ret(\"SI\"), ret(\"MGC\"), 288), ret(\"HG\"), 288), 6)",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "SI",
+        "short_leg": "MGC"
+      },
+      "proposed_entry_rule": "When z is high, short SI and long notional-beta-weighted MGC; when z is low, do the reverse.",
+      "proposed_exit_rule": "Exit after 6 bars or at 18:00 KST.",
+      "invalidation_conditions": [
+        "Correlation with B3-R23-RREV-SI above 0.8 (the copper strip adds nothing)",
+        "SI tick cost (25 USD) exceeds the typical expected move",
+        "Hedge ratio requires too many MGC contracts relative to margin"
+      ],
+      "expected_transaction_cost_risk": "HIGH",
+      "novelty_against_existing_factors": "It orthogonalises silver to both gold and copper, removing the industrial component before fading. B3-R23-RREV-SI removes gold only.",
+      "origin": "LLM",
+      "llm_call_id": "227c33fb75ee4277",
+      "llm_model": "claude-opus-5-5"
+    }
+  ],
+  "call_id": "227c33fb75ee4277",
+  "cost_usd": 0.6003,
+  "model": "claude-opus-5-5"
+}

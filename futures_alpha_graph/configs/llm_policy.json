@@ -1,0 +1,6 @@
+{
+  "new_calls_allowed": false,
+  "set_at": "2026-11-29",
+  "reason": "Overnight multi-track research phase: new project LLM API budget is $0. All work reuses cached relations (24), LLM factors (20 PROPOSED + 20 B2 daily + 20 B2 intraday) and responses in artifacts/llm/calls.jsonl.",
+  "how_to_change": "Only the operator may set new_calls_allowed to true; the $50 project cap in research/llm.py still applies."
+}

@@ -1,0 +1,306 @@
+{
+  "generated_at": "2026-11-29T03:45:06+09:00",
+  "runtime_s": 222.1,
+  "universe": "daily",
+  "products": [
+    "KOSPI",
+    "XA0",
+    "XA1",
+    "XA3",
+    "XAC",
+    "XAD",
+    "XAE",
+    "EUR",
+    "JPY",
+    "USD",
+    "KOSDAQ150",
+    "NKTB",
+    "NLKTB",
+    "ZC",
+    "ZL",
+    "ZM",
+    "ZW",
+    "HO",
+    "NG",
+    "RB",
+    "GC",
+    "SI",
+    "SR3"
+  ],
+  "n_products": 23,
+  "dates": {
+    "train": {
+      "first": "2021-12-27",
+      "last": "2025-06-30",
+      "n": 899
+    },
+    "validation": {
+      "first": "2025-07-01",
+      "last": "2026-06-30",
+      "n": 259
+    },
+    "retrospective": {
+      "first": "2026-07-01",
+      "last": "2026-11-27",
+      "n": 108
+    }
+  },
+  "states": {
+    "('B1', 'NOT_REPRODUCIBLE')": 23,
+    "('B2', 'VALID')": 20,
+    "('B1', 'VALID')": 17,
+    "('B0', 'VALID')": 6
+  },
+  "dsr_validation": {
+    "B0": {
+      "best_factor": "B0-MOM20",
+      "sr_daily": 0.06797956004372326,
+      "sr0_daily": 0.06955495643365166,
+      "n_trials": 6,
+      "n_effective": 6,
+      "var_trial_sr": 0.00286203802563451,
+      "psr_vs_0": 0.8568461485321006,
+      "dsr": 0.4901431291923467,
+      "t_days": 259
+    },
+    "B1": {
+      "best_factor": "B1-02-ALOWS",
+      "sr_daily": 0.09126586682448762,
+      "sr0_daily": 0.1165243452979579,
+      "n_trials": 17,
+      "n_effective": 17,
+      "var_trial_sr": 0.004062902610741068,
+      "psr_vs_0": 0.9534541085215432,
+      "dsr": 0.3210513810494261,
+      "t_days": 259
+    },
+    "B2": {
+      "best_factor": "B2-F14",
+      "sr_daily": 0.14132475514997891,
+      "sr0_daily": 0.12126699635843483,
+      "n_trials": 20,
+      "n_effective": 20,
+      "var_trial_sr": 0.004070562791870408,
+      "psr_vs_0": 0.9904832789395852,
+      "dsr": 0.6303575457409372,
+      "t_days": 259
+    }
+  },
+  "ipca": {
+    "models": {
+      "IPCA-1": {
+        "ok": true,
+        "train_total_r2": 0.5030386525054658,
+        "n_train_dates": 752
+      },
+      "IPCA-2": {
+        "ok": true,
+        "train_total_r2": 0.5818424320722254,
+        "n_train_dates": 752
+      },
+      "IPCA-3": {
+        "ok": true,
+        "train_total_r2": 0.6476184343636582,
+        "n_train_dates": 752
+      },
+      "IPCA-4": {
+        "ok": true,
+        "train_total_r2": 0.705122426330771,
+        "n_train_dates": 752
+      },
+      "IPCA-5": {
+        "ok": true,
+        "train_total_r2": 0.747120100434717,
+        "n_train_dates": 752
+      }
+    },
+    "alphas": {
+      "B0:static_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.2772311840327719,
+        "t": -0.8137713910605398,
+        "r2": 0.5849657347910662
+      },
+      "B0:static_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.2889387192195917,
+        "t": 0.6654211945931577,
+        "r2": 0.46878065226474563
+      },
+      "B0:dynamic_ls_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.2690291710577197,
+        "t": -0.6854515462784091,
+        "r2": 0.32714186646280197
+      },
+      "B0:dynamic_ls_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 1.085590251094183,
+        "t": 1.7935741951034134,
+        "r2": 0.31694260047857536
+      },
+      "B0:dynamic_lo_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.43381407482285167,
+        "t": -1.051391545968232,
+        "r2": 0.1355087721161694
+      },
+      "B0:dynamic_lo_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -0.1517040579177188,
+        "t": -0.2600642071465769,
+        "r2": 0.3451900920093537
+      },
+      "B1:static_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.41337586673746024,
+        "t": -1.225250048726346,
+        "r2": 0.1598080277347136
+      },
+      "B1:static_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -1.3328361464714864,
+        "t": -3.6660561296577816,
+        "r2": 0.10284716155486917
+      },
+      "B1:dynamic_ls_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.5788972616174398,
+        "t": -1.5699329605374257,
+        "r2": 0.07591188644891056
+      },
+      "B1:dynamic_ls_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -1.4041689526343628,
+        "t": -2.6485770596198543,
+        "r2": 0.1876415450183493
+      },
+      "B1:dynamic_lo_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.1711916531540568,
+        "t": -0.5230951287563056,
+        "r2": 0.12098809094457053
+      },
+      "B1:dynamic_lo_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.26980492194995925,
+        "t": 0.4668894326900648,
+        "r2": 0.29961818090573733
+      },
+      "B2:static_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.5353051978667125,
+        "t": -1.6000915482983975,
+        "r2": 0.28653901245346425
+      },
+      "B2:static_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -0.5626055336159781,
+        "t": -1.0794249314358781,
+        "r2": 0.39522572759232644
+      },
+      "B2:dynamic_ls_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.36014175775259594,
+        "t": -1.2158263586653617,
+        "r2": 0.14185669158587322
+      },
+      "B2:dynamic_ls_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.8656594425202212,
+        "t": 1.7639474517729548,
+        "r2": 0.1484910602233377
+      },
+      "B2:dynamic_lo_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.5312789463166614,
+        "t": -1.8897079685422895,
+        "r2": 0.08976492356005572
+      },
+      "B2:dynamic_lo_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.3232241756748383,
+        "t": 0.6164383794558721,
+        "r2": 0.12576927989199238
+      },
+      "B1+B2:static_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.3287345907692963,
+        "t": -0.9728178097674656,
+        "r2": 0.23300977581340265
+      },
+      "B1+B2:static_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -1.0075951132656802,
+        "t": -2.4709196713669113,
+        "r2": 0.35710957354304174
+      },
+      "B1+B2:dynamic_ls_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.507356260711992,
+        "t": -1.7460570125392887,
+        "r2": 0.1637101816211708
+      },
+      "B1+B2:dynamic_ls_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -0.279511668270014,
+        "t": -0.5195268925349545,
+        "r2": 0.1557799866530637
+      },
+      "B1+B2:dynamic_lo_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.5118555455999787,
+        "t": -1.654850385104155,
+        "r2": 0.15551364280973112
+      },
+      "B1+B2:dynamic_lo_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.3383638096802876,
+        "t": 0.7660843761511311,
+        "r2": 0.2767644594377058
+      },
+      "ALL:static_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.5695313964684865,
+        "t": -1.7344400022595152,
+        "r2": 0.3456838924349047
+      },
+      "ALL:static_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -0.3862322421218527,
+        "t": -1.056578849373343,
+        "r2": 0.1895145426155107
+      },
+      "ALL:dynamic_ls_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.7257828765773532,
+        "t": -1.9782116444636824,
+        "r2": 0.1553644290588473
+      },
+      "ALL:dynamic_ls_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": -0.35137900557508156,
+        "t": -0.7568670175603531,
+        "r2": 0.11819144016285887
+      },
+      "ALL:dynamic_lo_ls:validation": {
+        "n": 238,
+        "alpha_ann": -0.7939338644045978,
+        "t": -2.02794159129388,
+        "r2": 0.09334114181357289
+      },
+      "ALL:dynamic_lo_ls:retrospective": {
+        "n": 106,
+        "alpha_ann": 0.33582831745852904,
+        "t": 0.5196032055512432,
+        "r2": 0.13759327787424525
+      }
+    }
+  },
+  "labels": {
+    "validation": "never examined before in this project",
+    "retrospective": "RETROSPECTIVE (overlaps earlier research and the opened holdout)"
+  },
+  "llm_calls": 0,
+  "nh_calls": 0
+}

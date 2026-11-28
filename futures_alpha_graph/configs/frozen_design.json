@@ -1,0 +1,3010 @@
+{
+  "frozen_at": "2026-11-29T03:02:14+09:00",
+  "forward_start": "2026-11-30",
+  "protocol": "Freeze the revised research design before any forward evaluation.\n\n  python -m futures_alpha_graph.research.freeze        # writes configs/frozen_design.json (refuses to overwrite)\n\nEvaluation protocol (user decision relayed 2026-11-29):\n  * Original design: the v1 relation-book run opened the holdout 2026-10-23..2026-11-27 once (5 frozen strategies).\n    That run is reported as the one-time holdout of the original design.\n  * Revised design (validator fixes, paper track, amended arms) has been looked at on the same holdout, so its\n    holdout numbers are NOT independent. It is frozen here and evaluated only on NEW read-only NH data from\n    FORWARD_START onward, labelled \"forward test\".",
+  "dataset": {
+    "source": "NH DEMO REST chart-minute 5-minute bars (read-only)",
+    "history_start": "2026-07-01",
+    "dev_end": "2026-11-27",
+    "representatives": [
+      "6A",
+      "6B",
+      "6C",
+      "6E",
+      "6J",
+      "6M",
+      "6N",
+      "6S",
+      "CL",
+      "DX",
+      "FGBL",
+      "FGBM",
+      "FGBS",
+      "FGBX",
+      "FOAT",
+      "HCUS",
+      "HG",
+      "HO",
+      "MES",
+      "MGC",
+      "MNQ",
+      "NG",
+      "RB",
+      "SI",
+      "SNK",
+      "SR3",
+      "TN",
+      "UB",
+      "ZB",
+      "ZC",
+      "ZF",
+      "ZL",
+      "ZM",
+      "ZN",
+      "ZS",
+      "ZT",
+      "ZW"
+    ],
+    "second_month": [
+      "CL_M2",
+      "HO_M2",
+      "NG_M2",
+      "RB_M2"
+    ],
+    "roll_rule": "previous-day volume, 2-day hysteresis, ratio back-adjusted features, no returns across rolls"
+  },
+  "universe_rules": {
+    "audited_at": "2026-11-29T02:26:40+09:00",
+    "trade_window_kst": [
+      "15:00",
+      "18:00"
+    ],
+    "research_rules": {
+      "min_sessions": 60,
+      "min_window_coverage": 0.8,
+      "min_window_median_volume": 20
+    },
+    "tradable_rules": {
+      "max_margin_usd": 10000,
+      "require_tick_value": true,
+      "require_window_in_hours": true
+    },
+    "n_discoverable": 472,
+    "n_research": 40,
+    "n_tradable": 33,
+    "contracts_audited": 206,
+    "contracts_with_integrity_issues": [
+      "EMDH27",
+      "FDXSX26",
+      "FDXSF27",
+      "FESBH27",
+      "FMCHH27",
+      "FMWOH27",
+      "FSTBH27",
+      "SSGF27",
+      "6ZF27",
+      "ZFM27"
+    ],
+    "orderable_checked": true
+  },
+  "research_config": {
+    "_comment": "Initial research scope from the project brief. These are starting values, not optimised settings. Fixed before any backtest was run.",
+    "bar_minutes": 5,
+    "trade_window_kst": [
+      "15:00",
+      "18:00"
+    ],
+    "robustness_window_kst": [
+      "08:00",
+      "06:00"
+    ],
+    "horizons_bars": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "entry_thresholds_z": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "zscore_lookback_bars": 288,
+    "split": {
+      "train": 0.5,
+      "validation": 0.25,
+      "oos": 0.25,
+      "embargo_days": 1
+    },
+    "capital_usd_per_strategy": 25000,
+    "max_contracts_per_leg": 5,
+    "costs": {
+      "base": {
+        "commission_usd_per_contract_side": 2.5,
+        "slippage_ticks_per_side": 0.5,
+        "half_spread_ticks": 0.5,
+        "fill": "next_bar_open"
+      },
+      "stressed": {
+        "commission_usd_per_contract_side": 3.75,
+        "slippage_ticks_per_side": 1.5,
+        "half_spread_ticks": 0.5,
+        "fill": "next_bar_ohlc4"
+      }
+    },
+    "sharpe_annualisation": "daily PnL / capital, mean/std * sqrt(252); days without trades count as 0 return",
+    "min_trades_for_selection": 20,
+    "selection_metric": "validation net Sharpe (base costs), must be > 0 with >= min trades and positive under stressed costs",
+    "usd_krw_for_display": null
+  },
+  "research_config_sha256": "702a925164d26d941856115699f5e7b1c9c8a46327938c9c85b544f233675e5a",
+  "relation_book": {
+    "factors": [
+      {
+        "factor_id": "BASE-TSMOM-6A",
+        "group": "BASELINE",
+        "expr": "cumret(\"6A\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6A"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6B",
+        "group": "BASELINE",
+        "expr": "cumret(\"6B\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6B"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6C",
+        "group": "BASELINE",
+        "expr": "cumret(\"6C\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6C"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6E",
+        "group": "BASELINE",
+        "expr": "cumret(\"6E\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6E"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6J",
+        "group": "BASELINE",
+        "expr": "cumret(\"6J\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6J"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6M",
+        "group": "BASELINE",
+        "expr": "cumret(\"6M\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6M"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6N",
+        "group": "BASELINE",
+        "expr": "cumret(\"6N\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6N"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-6S",
+        "group": "BASELINE",
+        "expr": "cumret(\"6S\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6S"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-CL",
+        "group": "BASELINE",
+        "expr": "cumret(\"CL\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "CL"
+        },
+        "state": "OOS_PASSED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-DX",
+        "group": "BASELINE",
+        "expr": "cumret(\"DX\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "DX"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-FGBL",
+        "group": "BASELINE",
+        "expr": "cumret(\"FGBL\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-FGBM",
+        "group": "BASELINE",
+        "expr": "cumret(\"FGBM\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "FGBM"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-FGBS",
+        "group": "BASELINE",
+        "expr": "cumret(\"FGBS\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "FGBS"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-FGBX",
+        "group": "BASELINE",
+        "expr": "cumret(\"FGBX\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "FGBX"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-FOAT",
+        "group": "BASELINE",
+        "expr": "cumret(\"FOAT\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "FOAT"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-HCUS",
+        "group": "BASELINE",
+        "expr": "cumret(\"HCUS\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "HCUS"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-HG",
+        "group": "BASELINE",
+        "expr": "cumret(\"HG\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "HG"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-HO",
+        "group": "BASELINE",
+        "expr": "cumret(\"HO\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "HO"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-MES",
+        "group": "BASELINE",
+        "expr": "cumret(\"MES\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "MES"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-MGC",
+        "group": "BASELINE",
+        "expr": "cumret(\"MGC\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "MGC"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-MNQ",
+        "group": "BASELINE",
+        "expr": "cumret(\"MNQ\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "MNQ"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-NG",
+        "group": "BASELINE",
+        "expr": "cumret(\"NG\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "NG"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-RB",
+        "group": "BASELINE",
+        "expr": "cumret(\"RB\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "RB"
+        },
+        "state": "OOS_PASSED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-SI",
+        "group": "BASELINE",
+        "expr": "cumret(\"SI\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "SI"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-SNK",
+        "group": "BASELINE",
+        "expr": "cumret(\"SNK\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "SNK"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-SR3",
+        "group": "BASELINE",
+        "expr": "cumret(\"SR3\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "SR3"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-TN",
+        "group": "BASELINE",
+        "expr": "cumret(\"TN\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "TN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-UB",
+        "group": "BASELINE",
+        "expr": "cumret(\"UB\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "UB"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZB",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZB\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZB"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZC",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZC\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZC"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZF",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZF\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZF"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZL",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZL\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZM",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZM\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZM"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZN",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZN\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZS",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZS\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZS"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZT",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZT\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZT"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "BASE-TSMOM-ZW",
+        "group": "BASELINE",
+        "expr": "cumret(\"ZW\", 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZW"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S01-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FOAT\")), log(px(\"FGBL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FOAT",
+          "short_leg": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S02-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZB\")), log(px(\"UB\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZB",
+          "short_leg": "UB"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S03-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZT\")), log(px(\"ZF\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZT",
+          "short_leg": "ZF"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S04-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZN\")), log(px(\"ZF\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZN",
+          "short_leg": "ZF"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S05-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZN\")), log(px(\"TN\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZN",
+          "short_leg": "TN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S06-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZF\")), log(px(\"TN\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZF",
+          "short_leg": "TN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S07-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZB\")), log(px(\"TN\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZB",
+          "short_leg": "TN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S08-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FOAT\")), log(px(\"FGBM\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FOAT",
+          "short_leg": "FGBM"
+        },
+        "state": "DUPLICATE",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B0-REL-S09-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"MNQ\")), log(px(\"MES\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "MNQ",
+          "short_leg": "MES"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S10-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"UB\")), log(px(\"TN\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "UB",
+          "short_leg": "TN"
+        },
+        "state": "DUPLICATE",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B0-REL-S11-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FGBM\")), log(px(\"FGBL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FGBM",
+          "short_leg": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S12-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"RB\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "RB",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S13-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"6E\")), log(px(\"6B\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "6E",
+          "short_leg": "6B"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S14-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FGBS\")), log(px(\"FGBM\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FGBS",
+          "short_leg": "FGBM"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S15-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"SI\")), log(px(\"MGC\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "SI",
+          "short_leg": "MGC"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S16-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FOAT\")), log(px(\"FGBX\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FOAT",
+          "short_leg": "FGBX"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B0-REL-S17-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZT\")), log(px(\"ZN\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZT",
+          "short_leg": "ZN"
+        },
+        "state": "DUPLICATE",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B0-REL-S18-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"ZN\")), log(px(\"ZB\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZN",
+          "short_leg": "ZB"
+        },
+        "state": "DUPLICATE",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B0-REL-S19-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FGBX\")), log(px(\"FGBL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FGBX",
+          "short_leg": "FGBL"
+        },
+        "state": "DUPLICATE",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B0-REL-S20-PAIRZ",
+        "group": "B0-REL",
+        "expr": "resid(log(px(\"FGBS\")), log(px(\"FGBL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FGBS",
+          "short_leg": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B3-H01-PAIRZ",
+        "group": "B3",
+        "expr": "resid(log(px(\"RB\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "RB",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B3-H02-PAIRZ",
+        "group": "B3",
+        "expr": "resid(log(px(\"CL_M2\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "CL_M2",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B3-H03-PAIRZ",
+        "group": "B3",
+        "expr": "resid(log(px(\"SI\")), log(px(\"MGC\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "SI",
+          "short_leg": "MGC"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B3-H04-PAIRZ",
+        "group": "B3",
+        "expr": "resid(log(px(\"MNQ\")), log(px(\"MES\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "MNQ",
+          "short_leg": "MES"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B3-H05-LL-MGC>ZN",
+        "group": "B3",
+        "expr": "cumret(\"MGC\", 3) - ts_beta(ret(\"ZN\"), ret(\"MGC\"), 288) * cumret(\"ZN\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-MES",
+        "group": "B3",
+        "expr": "w_MNQ * cumret(\"MNQ\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "MNQ"
+        ],
+        "network_weights_train": {
+          "MNQ": 0.03634457122715911
+        },
+        "target": {
+          "type": "single",
+          "product": "MES"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-MGC",
+        "group": "B3",
+        "expr": "w_SI * cumret(\"SI\", 3) + w_ZN * cumret(\"ZN\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "SI",
+          "ZN"
+        ],
+        "network_weights_train": {
+          "SI": 0.08000832571621394,
+          "ZN": 0.019225673864496647
+        },
+        "target": {
+          "type": "single",
+          "product": "MGC"
+        },
+        "state": "OOS_PASSED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-MNQ",
+        "group": "B3",
+        "expr": "w_MES * cumret(\"MES\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "MES"
+        ],
+        "network_weights_train": {
+          "MES": 0.031389514701312175
+        },
+        "target": {
+          "type": "single",
+          "product": "MNQ"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-RB",
+        "group": "B3",
+        "expr": "w_CL * cumret(\"CL\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "CL"
+        ],
+        "network_weights_train": {
+          "CL": 0.07112798149547334
+        },
+        "target": {
+          "type": "single",
+          "product": "RB"
+        },
+        "state": "OOS_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-SI",
+        "group": "B3",
+        "expr": "w_MGC * cumret(\"MGC\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "MGC"
+        ],
+        "network_weights_train": {
+          "MGC": 0.30371473983240155
+        },
+        "target": {
+          "type": "single",
+          "product": "SI"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B3-NET-ZN",
+        "group": "B3",
+        "expr": "w_MGC * cumret(\"MGC\", 3)",
+        "kind": "NETWORK",
+        "neighbours": [
+          "MGC"
+        ],
+        "network_weights_train": {
+          "MGC": 0.019967942391081604
+        },
+        "target": {
+          "type": "single",
+          "product": "ZN"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B4-R01-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"HO\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "HO",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R02-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"RB\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "RB",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R03-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"ZM\")), log(px(\"ZS\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZM",
+          "short_leg": "ZS"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R04-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"ZL\")), log(px(\"ZS\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZL",
+          "short_leg": "ZS"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R05-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"ZL\")), log(px(\"HO\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZL",
+          "short_leg": "HO"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R06-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"ZW\")), log(px(\"ZC\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZW",
+          "short_leg": "ZC"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R07-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"CL_M2\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "CL_M2",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R08-LL-FGBL>ZN",
+        "group": "B4",
+        "expr": "cumret(\"FGBL\", 3) - ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"ZN\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZN"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B4-R09-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"FOAT\")), log(px(\"FGBL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "FOAT",
+          "short_leg": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R10-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"ZN\")), log(px(\"ZF\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "ZN",
+          "short_leg": "ZF"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R11-LL-SR3>ZT",
+        "group": "B4",
+        "expr": "cumret(\"SR3\", 3) - ts_beta(ret(\"ZT\"), ret(\"SR3\"), 288) * cumret(\"ZT\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZT"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "B4-R12-LL-FGBS>6E",
+        "group": "B4",
+        "expr": "cumret(\"FGBS\", 3) - ts_beta(ret(\"6E\"), ret(\"FGBS\"), 288) * cumret(\"6E\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6E"
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B4-R13-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"DX\")), log(px(\"6E\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "DX",
+          "short_leg": "6E"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R14-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"6S\")), log(px(\"6E\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "6S",
+          "short_leg": "6E"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R15-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"6N\")), log(px(\"6A\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "6N",
+          "short_leg": "6A"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R16-LL-HCUS>6A",
+        "group": "B4",
+        "expr": "cumret(\"HCUS\", 3) - ts_beta(ret(\"6A\"), ret(\"HCUS\"), 288) * cumret(\"6A\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6A"
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B4-R17-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"6A\")), log(px(\"HG\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "6A",
+          "short_leg": "HG"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R18-LL-HCUS>HG",
+        "group": "B4",
+        "expr": "cumret(\"HCUS\", 3) - ts_beta(ret(\"HG\"), ret(\"HCUS\"), 288) * cumret(\"HG\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "HG"
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "B4-R19-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"6C\")), log(px(\"CL\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "6C",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "B4-R20-PAIRZ",
+        "group": "B4",
+        "expr": "resid(log(px(\"MNQ\")), log(px(\"MES\")), 576)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "long_leg": "MNQ",
+          "short_leg": "MES"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F01",
+        "group": "PROPOSED",
+        "expr": "(ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"FGBL\", 2) - cumret(\"ZN\", 2)) * clip(zscore(vol(\"FGBL\"), 288), 0, 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZN",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F02",
+        "group": "PROPOSED",
+        "expr": "where(gt(cumret(\"FGBL\", 3) * cumret(\"ZN\", 3), 0), ts_beta(ret(\"MGC\"), ret(\"FGBL\"), 576) * cumret(\"FGBL\", 3) - cumret(\"MGC\", 3), 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "MGC",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F03",
+        "group": "PROPOSED",
+        "expr": "where(lt(ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), ts_std(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 288)), ts_sum(resid(ret(\"FOAT\"), ret(\"FGBL\"), 288), 12), 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "FOAT",
+          "short_leg": "FGBL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F04",
+        "group": "PROPOSED",
+        "expr": "where(lt(abs(cumret(\"FGBL\", 12)), sqrt(12) * ts_std(ret(\"FGBL\"), 288)), ts_sum(resid(ret(\"ZN\"), ret(\"ZF\"), 288), 12), 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "ZN",
+          "short_leg": "ZF"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F05",
+        "group": "PROPOSED",
+        "expr": "cumret(\"DX\", 6) + 0.576 * cumret(\"6E\", 6) + 0.136 * cumret(\"6J\", 6) + 0.119 * cumret(\"6B\", 6) + 0.091 * cumret(\"6C\", 6) + 0.036 * cumret(\"6S\", 6)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "DX",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F06",
+        "group": "PROPOSED",
+        "expr": "(cumret(\"6S\", 6) - cumret(\"6E\", 6)) * clip(zscore(cumret(\"FGBL\", 6), 288) - zscore(cumret(\"MES\", 6), 288), 0, 4)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "6S",
+          "short_leg": "6E"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F07",
+        "group": "PROPOSED",
+        "expr": "(cumret(\"6A\", 6) - cumret(\"6N\", 6)) - ts_beta(ret(\"6A\") - ret(\"6N\"), ret(\"HG\"), 288) * cumret(\"HG\", 6)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "6A",
+          "short_leg": "6N"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F08",
+        "group": "PROPOSED",
+        "expr": "(ts_beta(ret(\"HG\"), ret(\"HCUS\"), 288) * cumret(\"HCUS\", 3) - cumret(\"HG\", 3)) * clip(ts_mean(vol(\"HCUS\"), 6) / ts_mean(vol(\"HCUS\"), 288), 0, 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "HG",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "PROPOSED-F09",
+        "group": "PROPOSED",
+        "expr": "cumret(\"HG\", 6) / (ts_std(ret(\"HG\"), 288) * sqrt(6)) * where(lt(abs(cumret(\"6A\", 6)), 0.5 * ts_std(ret(\"6A\"), 288) * sqrt(6)), 1, 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6A",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F10",
+        "group": "PROPOSED",
+        "expr": "where(gt(cumret(\"CL\", 3) * cumret(\"HO\", 3), 0), where(gt(cumret(\"CL\", 3) * cumret(\"RB\", 3), 0), ts_beta(ret(\"6C\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"6C\", 3), 0), 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6C",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F11",
+        "group": "PROPOSED",
+        "expr": "ts_sum(resid(ret(\"HO\"), ret(\"CL\"), 288), 6) * zscore(log(vol(\"HO\") + 1) - log(vol(\"CL\") + 1), 288)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "HO",
+          "short_leg": "CL"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F12",
+        "group": "PROPOSED",
+        "expr": "ts_sum(ret(\"CL\"), 12) - ts_sum(ret(\"CL_M2\"), 12)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "CL",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "OOS_REJECTED",
+        "selected_config": {
+          "horizon_bars": 6,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F13",
+        "group": "PROPOSED",
+        "expr": "(cumret(\"HO\", 12) - cumret(\"HO_M2\", 12)) - (cumret(\"CL\", 12) - cumret(\"CL_M2\", 12))",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "HO",
+          "short_leg": "CL"
+        },
+        "state": "COST_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F14",
+        "group": "PROPOSED",
+        "expr": "where(lt(ts_mean(vol(\"RB\"), 3), ts_mean(vol(\"RB\"), 288)), ts_beta(ret(\"RB\"), ret(\"CL\"), 288) * cumret(\"CL\", 3) - cumret(\"RB\", 3), 0)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "RB",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F15",
+        "group": "PROPOSED",
+        "expr": "ts_sum(0.6 * ret(\"ZM\") + 0.4 * ret(\"ZL\") - ret(\"ZS\"), 36)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "ZS",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F16",
+        "group": "PROPOSED",
+        "expr": "ts_beta(ret(\"ZL\") - ret(\"ZS\"), ret(\"HO\"), 576) * cumret(\"HO\", 36) - (cumret(\"ZL\", 36) - cumret(\"ZS\", 36))",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "ZL",
+          "short_leg": "ZS"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F17",
+        "group": "PROPOSED",
+        "expr": "cumret(\"FGBS\", 6) - ts_beta(ret(\"FGBS\"), ret(\"ZT\"), 288) * cumret(\"ZT\", 6)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6E",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      },
+      {
+        "factor_id": "PROPOSED-F18",
+        "group": "PROPOSED",
+        "expr": "ts_beta(ret(\"MNQ\") - ret(\"MES\"), ret(\"ZN\"), 576) * cumret(\"ZN\", 6) - (cumret(\"MNQ\", 6) - cumret(\"MES\", 6))",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "MNQ",
+          "short_leg": "MES"
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "PROPOSED-F19",
+        "group": "PROPOSED",
+        "expr": "ts_beta(ret(\"6J\"), ret(\"ZN\"), 288) * ts_beta(ret(\"ZN\"), ret(\"FGBL\"), 288) * cumret(\"FGBL\", 3) - cumret(\"6J\", 3)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "single",
+          "product": "6J",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "FORMULA_INVALID",
+        "selected_config": null
+      },
+      {
+        "factor_id": "PROPOSED-F20",
+        "group": "PROPOSED",
+        "expr": "ts_sum(resid(resid(ret(\"SI\"), ret(\"MGC\"), 288), ret(\"HG\"), 288), 6)",
+        "kind": null,
+        "neighbours": null,
+        "network_weights_train": null,
+        "target": {
+          "type": "pair",
+          "product": "",
+          "long_leg": "SI",
+          "short_leg": "MGC"
+        },
+        "state": "STATISTICAL_REJECTED",
+        "selected_config": {
+          "horizon_bars": 1,
+          "threshold_z": 1.0,
+          "direction": -1
+        }
+      }
+    ],
+    "frozen_strategies": [
+      {
+        "strategy_id": "STR-BASE-TSMOM-CL",
+        "version": 1,
+        "frozen_at": "2026-11-29T03:01:12+09:00",
+        "spec_sha256": "d10217df6f4504660443afd9cd96bb0ab8ae5dd17792a5b7467aa0e810307264",
+        "factor_id": "BASE-TSMOM-CL",
+        "group": "BASELINE",
+        "config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        },
+        "target": {
+          "type": "single",
+          "product": "CL"
+        },
+        "state": "OOS_PASSED",
+        "relation_ids": [],
+        "source_references": []
+      },
+      {
+        "strategy_id": "STR-BASE-TSMOM-RB",
+        "version": 1,
+        "frozen_at": "2026-11-29T03:01:12+09:00",
+        "spec_sha256": "b83866f6cc0b1caa68cd34be4556c5fdd1397e396d563318da8046274149708f",
+        "factor_id": "BASE-TSMOM-RB",
+        "group": "BASELINE",
+        "config": {
+          "horizon_bars": 3,
+          "threshold_z": 2.0,
+          "direction": 1
+        },
+        "target": {
+          "type": "single",
+          "product": "RB"
+        },
+        "state": "OOS_PASSED",
+        "relation_ids": [],
+        "source_references": []
+      },
+      {
+        "strategy_id": "STR-B3-NET-MGC",
+        "version": 1,
+        "frozen_at": "2026-11-29T03:01:12+09:00",
+        "spec_sha256": "5ef401feaa4821558f4ff6e299d84d04f35d0c524a92d297d823b95f0479a45f",
+        "factor_id": "B3-NET-MGC",
+        "group": "B3",
+        "config": {
+          "horizon_bars": 12,
+          "threshold_z": 2.0,
+          "direction": 1
+        },
+        "target": {
+          "type": "single",
+          "product": "MGC"
+        },
+        "state": "OOS_PASSED",
+        "relation_ids": [],
+        "source_references": [
+          "P02"
+        ]
+      },
+      {
+        "strategy_id": "STR-B3-NET-RB",
+        "version": 1,
+        "frozen_at": "2026-11-29T03:01:12+09:00",
+        "spec_sha256": "817a6ded0873e3813fcce0b5ae082c23d798aa7b1b9948ffbd2e574b7b62115f",
+        "factor_id": "B3-NET-RB",
+        "group": "B3",
+        "config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        },
+        "target": {
+          "type": "single",
+          "product": "RB"
+        },
+        "state": "OOS_REJECTED",
+        "relation_ids": [],
+        "source_references": [
+          "P02"
+        ]
+      },
+      {
+        "strategy_id": "STR-PROPOSED-F12",
+        "version": 1,
+        "frozen_at": "2026-11-29T03:01:12+09:00",
+        "spec_sha256": "e3407e2cfbe4a6ccf0da8cac06f104ac633e61f86ab55a86ca365d6dbf18c4ba",
+        "factor_id": "PROPOSED-F12",
+        "group": "PROPOSED",
+        "config": {
+          "horizon_bars": 6,
+          "threshold_z": 1.5,
+          "direction": 1
+        },
+        "target": {
+          "type": "single",
+          "product": "CL",
+          "long_leg": "",
+          "short_leg": ""
+        },
+        "state": "OOS_REJECTED",
+        "relation_ids": [
+          "R07"
+        ],
+        "source_references": []
+      }
+    ],
+    "selection_rule": "validation net Sharpe (base costs), must be > 0 with >= min trades and positive under stressed costs"
+  },
+  "paper_book": {
+    "factors": {
+      "daily": [
+        {
+          "factor_id": "B0-MOM20",
+          "arm": "B0",
+          "expr": "cumret(\"X\", 20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0-MOM5",
+          "arm": "B0",
+          "expr": "cumret(\"X\", 5)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0-STREV",
+          "arm": "B0",
+          "expr": "-ret(\"X\")",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0-LOWVOL",
+          "arm": "B0",
+          "expr": "-ts_std(ret(\"X\"), 20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0-VOLTREND",
+          "arm": "B0",
+          "expr": "log(ts_mean(vol(\"X\"), 5) / ts_mean(vol(\"X\"), 20))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0-RANGE",
+          "arm": "B0",
+          "expr": "ts_mean(rng(\"X\"), 10)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-01-IMVSI",
+          "arm": "B1",
+          "expr": "zscore(ts_mean(cl(\"X\"), 5) - ts_mean(cl(\"X\"), 20), 60) + zscore(ts_std(ret(\"X\"), 10), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-02-ALOWS",
+          "arm": "B1",
+          "expr": "zscore(vol(\"X\") / op(\"X\"), 60) + zscore(ts_mean(max2(max2(hi(\"X\") - lo(\"X\"), abs(hi(\"X\") - lag(cl(\"X\"), 1))), abs(lo(\"X\") - lag(cl(\"X\"), 1))), 14) / cl(\"X\"), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-03-CMDI",
+          "arm": "B1",
+          "expr": "abs(cl(\"X\") - ts_mean(cl(\"X\"), 60)) * ts_std(vol(\"X\"), 30) * ts_std(ret(\"X\"), 30)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-04-FSI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-05-AATI",
+          "arm": "B1",
+          "expr": "(ts_std(ret(\"X\"), 10) / ts_std(ret(\"X\"), 30)) * (cumret(\"X\", 5) / cumret(\"X\", 20))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-06-MRSI",
+          "arm": "B1",
+          "expr": "((cl(\"X\") - ts_max(hi(\"X\"), 10)) + (cl(\"X\") - ts_min(lo(\"X\"), 10))) * (vol(\"X\") - ts_mean(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 10)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-07-ABMI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-08-FPS",
+          "arm": "B1",
+          "expr": "zscore(vol(\"X\") / ts_mean(vol(\"X\"), 7), 60) + zscore((hi(\"X\") - lo(\"X\")) / ((op(\"X\") + cl(\"X\")) / 2), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-09-FTVA",
+          "arm": "B1",
+          "expr": "zscore(ts_mean((cl(\"X\") - lo(\"X\")) / (hi(\"X\") - lo(\"X\")), 7), 60) + zscore(max2(vol(\"X\") / ts_mean(vol(\"X\"), 7), 1), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-10-MMLI",
+          "arm": "B1",
+          "expr": "zscore(ts_mean(ret(\"X\"), 7), 60) + zscore(vol(\"X\") / amt(\"X\"), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-11-FPDI",
+          "arm": "B1",
+          "expr": "zscore((hi(\"X\") - lo(\"X\")) / cl(\"X\") * vol(\"X\"), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-12-FMSI",
+          "arm": "B1",
+          "expr": "zscore(ts_sum(vol(\"X\") * ret(\"X\"), 7) / ts_sum(vol(\"X\"), 7), 60)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-13-LPAI",
+          "arm": "B1",
+          "expr": "((hi(\"X\") - lo(\"X\")) / op(\"X\")) * (cl(\"X\") - (hi(\"X\") + lo(\"X\")) / 2) * ((cl(\"X\") - ts_mean(cl(\"X\"), 10)) * vol(\"X\")) * (diff(amt(\"X\"), 1) / lag(amt(\"X\"), 1))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-14-FPMI",
+          "arm": "B1",
+          "expr": "zscore(diff(cl(\"X\"), 5) / lag(cl(\"X\"), 5), 60) + zscore(diff(vol(\"X\"), 5) / lag(vol(\"X\"), 5), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-15-FBVI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-16-FVMDI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-17-SVI",
+          "arm": "B1",
+          "expr": "(1 / ts_std(ret(\"X\"), 20)) * (diff(vol(\"X\"), 10) / lag(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-18-VASI",
+          "arm": "B1",
+          "expr": "(ts_std(ret(\"X\"), 5) / ts_std(ret(\"X\"), 30)) * (ts_sum(max2(ret(\"X\"), 0), 5) / (abs(ts_sum(min2(ret(\"X\"), 0), 5)) + 0.000001)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 5)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B1-19-FMSO",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-20-FIG",
+          "arm": "B1",
+          "expr": "zscore((hi(\"X\") - lo(\"X\")) / op(\"X\"), 60) + zscore(vol(\"X\") / ts_max(vol(\"X\"), 20), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-21-LSI",
+          "arm": "B1",
+          "expr": "zscore(ts_std(hi(\"X\") - lo(\"X\"), 10), 60) * zscore(ts_std(diff(vol(\"X\"), 1) / lag(vol(\"X\"), 1), 10), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-22-MMM",
+          "arm": "B1",
+          "expr": "zscore(hi(\"X\") - lo(\"X\"), 60) + zscore(diff(vol(\"X\"), 1), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B1-23-PSVCI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-24-BVI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-25-FMAT",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-26-BVS",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-27-MMDI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-28-MVO",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-29-BAVO",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-30-SRMI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-31-BMI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-32-BMVI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-33-SFCD",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-34-FPRTI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-35-AMEI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-36-FMS",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-37-DMP",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-38-FCSR",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-39-CMSI",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B1-40-FLABT",
+          "arm": "B1",
+          "expr": null,
+          "state": "NOT_REPRODUCIBLE"
+        },
+        {
+          "factor_id": "B2-F01",
+          "arm": "B2",
+          "expr": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)), log(cl(\"X\")/op(\"X\")), 40) * cumret(\"X\",20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F02",
+          "arm": "B2",
+          "expr": "ts_corr((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-9), log(vol(\"X\")/ts_mean(vol(\"X\"),20)), 20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F03",
+          "arm": "B2",
+          "expr": "cumret(\"X\",10)/(ts_sum(rng(\"X\"),10)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F04",
+          "arm": "B2",
+          "expr": "-1*ts_beta(rng(\"X\"), log(amt(\"X\")), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F05",
+          "arm": "B2",
+          "expr": "ts_sum((log(min2(op(\"X\"),cl(\"X\"))/lo(\"X\")) - log(hi(\"X\")/max2(op(\"X\"),cl(\"X\"))))*vol(\"X\"),10)/ts_sum(vol(\"X\"),10)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F06",
+          "arm": "B2",
+          "expr": "(ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),ret(\"X\"),0),20) - ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),0,ret(\"X\")),20))/(ts_std(ret(\"X\"),20)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F07",
+          "arm": "B2",
+          "expr": "-1*ts_mean(ts_rank(cl(\"X\"),20)-ts_rank(amt(\"X\"),20),10)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F08",
+          "arm": "B2",
+          "expr": "zscore(log((ts_std(ret(\"X\"),20)+1e-6)/(ts_mean(rng(\"X\"),20)+1e-6)),120)*sign(cumret(\"X\",20))",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F09",
+          "arm": "B2",
+          "expr": "(ts_sum(log(cl(\"X\")/op(\"X\"))*amt(\"X\"),20) - ts_sum(log(op(\"X\")/lag(cl(\"X\"),1))*amt(\"X\"),20))/ts_sum(amt(\"X\"),20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F10",
+          "arm": "B2",
+          "expr": "-1*(ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),5)/(ts_sum(vol(\"X\"),5)+1e-9) - ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),60)/(ts_sum(vol(\"X\"),60)+1e-9))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F11",
+          "arm": "B2",
+          "expr": "ts_sum(max2(log(lo(\"X\")/lag(cl(\"X\"),1)),0) - max2(log(lag(cl(\"X\"),1)/hi(\"X\")),0),20)/(ts_sum(rng(\"X\"),20)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F12",
+          "arm": "B2",
+          "expr": "ts_corr(ret(\"X\"), log((rng(\"X\")+1e-6)/(lag(rng(\"X\"),1)+1e-6)), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F13",
+          "arm": "B2",
+          "expr": "(ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),5) - ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),40))/(ts_mean(rng(\"X\"),40)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F14",
+          "arm": "B2",
+          "expr": "log((ts_sum(where(gt(ret(\"X\"),0),ret(\"X\"),0),40)+1e-9)/(ts_sum(where(lt(ret(\"X\"),0),-1*ret(\"X\"),0),40)+1e-9)) - log((ts_sum(where(gt(ret(\"X\"),0),amt(\"X\"),0),40)+1)/(ts_sum(where(lt(ret(\"X\"),0),amt(\"X\"),0),40)+1))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F15",
+          "arm": "B2",
+          "expr": "ts_corr(lag(log(vol(\"X\")/ts_mean(vol(\"X\"),20)),1), ret(\"X\"), 60)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F16",
+          "arm": "B2",
+          "expr": "-1*log((ts_mean(rng(\"X\"),5)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)) * ((cl(\"X\")-ts_min(lo(\"X\"),20))/(ts_max(hi(\"X\"),20)-ts_min(lo(\"X\"),20)+1e-9) - 0.5)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F17",
+          "arm": "B2",
+          "expr": "ts_mean((log(hi(\"X\")/op(\"X\")) - log(op(\"X\")/lo(\"X\")))/(rng(\"X\")+1e-6),20)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2-F18",
+          "arm": "B2",
+          "expr": "sign(cumret(\"X\",20))*(zscore(log(ts_mean(vol(\"X\"),10)/ts_mean(vol(\"X\"),60)),120) - zscore(log((ts_mean(rng(\"X\"),10)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)),120))",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F19",
+          "arm": "B2",
+          "expr": "(log((ts_sum(cl(\"X\")*vol(\"X\"),10)/ts_sum(vol(\"X\"),10))/(ts_sum(cl(\"X\")*vol(\"X\"),60)/ts_sum(vol(\"X\"),60))) - log(ts_mean(cl(\"X\"),10)/ts_mean(cl(\"X\"),60)))/(ts_std(ret(\"X\"),60)+1e-6)",
+          "state": "FORMULA_INVALID"
+        },
+        {
+          "factor_id": "B2-F20",
+          "arm": "B2",
+          "expr": "(ts_sum(where(lt(lo(\"X\"),lag(ts_min(lo(\"X\"),20),1)),where(gt(cl(\"X\"),lag(ts_min(lo(\"X\"),20),1)),1,0),0),40) - ts_sum(where(gt(hi(\"X\"),lag(ts_max(hi(\"X\"),20),1)),where(lt(cl(\"X\"),lag(ts_max(hi(\"X\"),20),1)),1,0),0),40))/40",
+          "state": "VALID"
+        }
+      ],
+      "intraday": [
+        {
+          "factor_id": "B0i-MOM12",
+          "arm": "B0i",
+          "expr": "cumret(\"X\", 12)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0i-MOM48",
+          "arm": "B0i",
+          "expr": "cumret(\"X\", 48)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0i-REV3",
+          "arm": "B0i",
+          "expr": "-cumret(\"X\", 3)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0i-LOWVOL",
+          "arm": "B0i",
+          "expr": "-ts_std(ret(\"X\"), 288)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0i-VOLTREND",
+          "arm": "B0i",
+          "expr": "log(ts_mean(vol(\"X\"), 12) / ts_mean(vol(\"X\"), 288))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B0i-RANGE",
+          "arm": "B0i",
+          "expr": "ts_mean(rng(\"X\"), 12)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F01",
+          "arm": "B2i",
+          "expr": "ts_sum(((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-8))*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F02",
+          "arm": "B2i",
+          "expr": "ts_sum(log(op(\"X\")/lag(cl(\"X\"),1)),96)/(ts_sum(abs(log(cl(\"X\")/op(\"X\"))),96)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F03",
+          "arm": "B2i",
+          "expr": "ts_sum(vol(\"X\")*((min2(op(\"X\"),cl(\"X\"))-lo(\"X\"))-(hi(\"X\")-max2(op(\"X\"),cl(\"X\"))))/(hi(\"X\")-lo(\"X\")+1e-8),48)/(ts_sum(vol(\"X\"),48)+1)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F04",
+          "arm": "B2i",
+          "expr": "cumret(\"X\",48)/(ts_sum(rng(\"X\"),48)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F05",
+          "arm": "B2i",
+          "expr": "-1*ts_beta(abs(ret(\"X\")),log(vol(\"X\")+1),96)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F06",
+          "arm": "B2i",
+          "expr": "ts_sum(where(lt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)-ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),48)),ret(\"X\"),0),48)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F07",
+          "arm": "B2i",
+          "expr": "-1*cumret(\"X\",48)*ts_mean(rng(\"X\"),48)/(ts_std(ret(\"X\"),48)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F08",
+          "arm": "B2i",
+          "expr": "-1*ts_sum(ret(\"X\")*max2(zscore(vol(\"X\"),96)-1.5,0),48)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F09",
+          "arm": "B2i",
+          "expr": "((cl(\"X\")-ts_min(lo(\"X\"),48))/(ts_max(hi(\"X\"),48)-ts_min(lo(\"X\"),48)+1e-8)-0.5)*tanh(log((ts_mean(vol(\"X\"),12)+1)/(ts_mean(vol(\"X\"),48)+1)))",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F10",
+          "arm": "B2i",
+          "expr": "0.5-ts_sum(where(lt(ret(\"X\"),0),rng(\"X\")*vol(\"X\"),0),96)/(ts_sum(rng(\"X\")*vol(\"X\"),96)+1e-8)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F11",
+          "arm": "B2i",
+          "expr": "ts_corr(lag(ret(\"X\")*log(vol(\"X\")+1),1),ret(\"X\"),96)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F12",
+          "arm": "B2i",
+          "expr": "ts_corr(ret(\"X\"),diff(rng(\"X\"),1),96)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F13",
+          "arm": "B2i",
+          "expr": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)),log(cl(\"X\")/op(\"X\")),96)*cumret(\"X\",48)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F14",
+          "arm": "B2i",
+          "expr": "sign(cumret(\"X\",48))*ts_sum(vol(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)*ts_sum(vol(\"X\"),48)+1)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F15",
+          "arm": "B2i",
+          "expr": "-1*sign(cumret(\"X\",12))*ts_mean(zscore(rng(\"X\"),96)-zscore(log(vol(\"X\")+1),96),12)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F16",
+          "arm": "B2i",
+          "expr": "ts_corr(log(cl(\"X\")/op(\"X\")),lag(log(cl(\"X\")/op(\"X\")),1),96)*cumret(\"X\",48)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F17",
+          "arm": "B2i",
+          "expr": "-1*(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))/(sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))*sqrt(ts_sum(vol(\"X\")*ret(\"X\")*ret(\"X\"),96)/(ts_sum(vol(\"X\"),96)+1))+1e-12)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F18",
+          "arm": "B2i",
+          "expr": "(cl(\"X\")-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1))/(ts_sum(hi(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)-ts_sum(lo(\"X\")*vol(\"X\"),48)/(ts_sum(vol(\"X\"),48)+1)+1e-8)-0.5",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F19",
+          "arm": "B2i",
+          "expr": "cumret(\"X\",12)*ts_mean(rng(\"X\"),96)/(ts_mean(rng(\"X\"),12)+1e-6)",
+          "state": "VALID"
+        },
+        {
+          "factor_id": "B2i-F20",
+          "arm": "B2i",
+          "expr": "sign(cumret(\"X\",96))*ts_corr(px(\"X\"),ts_mean(log(vol(\"X\")+1),12),96)",
+          "state": "VALID"
+        }
+      ]
+    },
+    "multi": {
+      "daily": {
+        "B0": {
+          "factors": [
+            "B0-MOM20",
+            "B0-MOM5",
+            "B0-STREV",
+            "B0-LOWVOL",
+            "B0-VOLTREND",
+            "B0-RANGE"
+          ],
+          "static_polarity": {
+            "B0-MOM20": -1,
+            "B0-MOM5": 1,
+            "B0-STREV": 1,
+            "B0-LOWVOL": -1,
+            "B0-VOLTREND": 1,
+            "B0-RANGE": 1
+          }
+        },
+        "B1": {
+          "factors": [
+            "B1-03-CMDI",
+            "B1-05-AATI",
+            "B1-06-MRSI",
+            "B1-12-FMSI",
+            "B1-13-LPAI",
+            "B1-17-SVI",
+            "B1-18-VASI"
+          ],
+          "static_polarity": {
+            "B1-03-CMDI": 1,
+            "B1-05-AATI": 1,
+            "B1-06-MRSI": 1,
+            "B1-12-FMSI": 1,
+            "B1-13-LPAI": -1,
+            "B1-17-SVI": -1,
+            "B1-18-VASI": 1
+          }
+        },
+        "B2": {
+          "factors": [
+            "B2-F01",
+            "B2-F02",
+            "B2-F03",
+            "B2-F05",
+            "B2-F06",
+            "B2-F07",
+            "B2-F09",
+            "B2-F10",
+            "B2-F11",
+            "B2-F13",
+            "B2-F14",
+            "B2-F17",
+            "B2-F20"
+          ],
+          "static_polarity": {
+            "B2-F01": 1,
+            "B2-F02": -1,
+            "B2-F03": 1,
+            "B2-F05": -1,
+            "B2-F06": -1,
+            "B2-F07": 1,
+            "B2-F09": -1,
+            "B2-F10": 1,
+            "B2-F11": -1,
+            "B2-F13": -1,
+            "B2-F14": -1,
+            "B2-F17": -1,
+            "B2-F20": 1
+          }
+        },
+        "B1+B2": {
+          "factors": [
+            "B1-03-CMDI",
+            "B1-05-AATI",
+            "B1-06-MRSI",
+            "B1-12-FMSI",
+            "B1-13-LPAI",
+            "B1-17-SVI",
+            "B1-18-VASI",
+            "B2-F01",
+            "B2-F02",
+            "B2-F03",
+            "B2-F05",
+            "B2-F06",
+            "B2-F07",
+            "B2-F09",
+            "B2-F10",
+            "B2-F11",
+            "B2-F13",
+            "B2-F14",
+            "B2-F17",
+            "B2-F20"
+          ],
+          "static_polarity": {
+            "B1-03-CMDI": 1,
+            "B1-05-AATI": 1,
+            "B1-06-MRSI": 1,
+            "B1-12-FMSI": 1,
+            "B1-13-LPAI": -1,
+            "B1-17-SVI": -1,
+            "B1-18-VASI": 1,
+            "B2-F01": 1,
+            "B2-F02": -1,
+            "B2-F03": 1,
+            "B2-F05": -1,
+            "B2-F06": -1,
+            "B2-F07": 1,
+            "B2-F09": -1,
+            "B2-F10": 1,
+            "B2-F11": -1,
+            "B2-F13": -1,
+            "B2-F14": -1,
+            "B2-F17": -1,
+            "B2-F20": 1
+          }
+        }
+      },
+      "intraday": {
+        "B0i": {
+          "factors": [
+            "B0i-MOM12",
+            "B0i-MOM48",
+            "B0i-REV3",
+            "B0i-LOWVOL",
+            "B0i-VOLTREND",
+            "B0i-RANGE"
+          ],
+          "static_polarity": {
+            "B0i-MOM12": -1,
+            "B0i-MOM48": -1,
+            "B0i-REV3": -1,
+            "B0i-LOWVOL": -1,
+            "B0i-VOLTREND": -1,
+            "B0i-RANGE": 1
+          }
+        },
+        "B2i": {
+          "factors": [
+            "B2i-F01",
+            "B2i-F02",
+            "B2i-F03",
+            "B2i-F04",
+            "B2i-F05",
+            "B2i-F06",
+            "B2i-F07",
+            "B2i-F08",
+            "B2i-F09",
+            "B2i-F10",
+            "B2i-F11",
+            "B2i-F12",
+            "B2i-F13",
+            "B2i-F14",
+            "B2i-F15",
+            "B2i-F16",
+            "B2i-F17",
+            "B2i-F18",
+            "B2i-F19",
+            "B2i-F20"
+          ],
+          "static_polarity": {
+            "B2i-F01": -1,
+            "B2i-F02": -1,
+            "B2i-F03": -1,
+            "B2i-F04": -1,
+            "B2i-F05": -1,
+            "B2i-F06": -1,
+            "B2i-F07": -1,
+            "B2i-F08": -1,
+            "B2i-F09": -1,
+            "B2i-F10": -1,
+            "B2i-F11": -1,
+            "B2i-F12": -1,
+            "B2i-F13": 1,
+            "B2i-F14": -1,
+            "B2i-F15": -1,
+            "B2i-F16": -1,
+            "B2i-F17": -1,
+            "B2i-F18": -1,
+            "B2i-F19": -1,
+            "B2i-F20": -1
+          }
+        }
+      }
+    },
+    "rules": "all valid factors per arm; static polarity from the 2026-07-02..09-14 training split; dynamic polarity from realised returns only"
+  },
+  "llm": "no LLM call at forward-test or trading time; all factor text is cached in artifacts",
+  "design_sha256": "da9f94c85fbbe7f5aeacb1103cb7aff152336393a25d4a1368955d2489e2d1af"
+}

@@ -1,0 +1,1833 @@
+{
+  "generated_at": "2026-11-29T03:11:09+09:00",
+  "runtime_s": 221.5,
+  "context": {
+    "representatives": {
+      "ZC": "ZC",
+      "ZL": "ZL",
+      "ZM": "ZM",
+      "ZS": "ZS",
+      "ZW": "ZW",
+      "WTI": "CL",
+      "HO": "HO",
+      "NATGAS": "NG",
+      "RB": "RB",
+      "DX": "DX",
+      "SP500": "MES",
+      "NASDAQ100": "MNQ",
+      "NIKKEI": "SNK",
+      "AUD": "6A",
+      "GBP": "6B",
+      "CAD": "6C",
+      "EUR": "6E",
+      "JPY": "6J",
+      "6M": "6M",
+      "6N": "6N",
+      "CHF": "6S",
+      "USDCNH": "HCUS",
+      "COPPER": "HG",
+      "GOLD": "MGC",
+      "SILVER": "SI",
+      "FGBL": "FGBL",
+      "FGBM": "FGBM",
+      "FGBS": "FGBS",
+      "FGBX": "FGBX",
+      "FOAT": "FOAT",
+      "SR3": "SR3",
+      "TN": "TN",
+      "UB": "UB",
+      "ZB": "ZB",
+      "ZF": "ZF",
+      "ZN": "ZN",
+      "ZT": "ZT"
+    },
+    "rep_codes": [
+      "6A",
+      "6B",
+      "6C",
+      "6E",
+      "6J",
+      "6M",
+      "6N",
+      "6S",
+      "CL",
+      "DX",
+      "FGBL",
+      "FGBM",
+      "FGBS",
+      "FGBX",
+      "FOAT",
+      "HCUS",
+      "HG",
+      "HO",
+      "MES",
+      "MGC",
+      "MNQ",
+      "NG",
+      "RB",
+      "SI",
+      "SNK",
+      "SR3",
+      "TN",
+      "UB",
+      "ZB",
+      "ZC",
+      "ZF",
+      "ZL",
+      "ZM",
+      "ZN",
+      "ZS",
+      "ZT",
+      "ZW"
+    ],
+    "m2_codes": [
+      "CL_M2",
+      "HO_M2",
+      "NG_M2",
+      "RB_M2"
+    ],
+    "index_start": "2026-07-01 14:00:00+00:00",
+    "index_end": "2026-11-27 15:00:00+00:00",
+    "n_bars": 29576,
+    "trade_window_kst": [
+      "15:00",
+      "18:00"
+    ],
+    "split": {
+      "train": {
+        "first": "2026-07-02",
+        "last": "2026-09-14",
+        "n_days": 53
+      },
+      "validation": {
+        "first": "2026-09-16",
+        "last": "2026-10-21",
+        "n_days": 26
+      },
+      "oos": {
+        "first": "2026-10-23",
+        "last": "2026-11-27",
+        "n_days": 26
+      }
+    },
+    "embargo_days": 1,
+    "purging_note": "labels span at most 12 bars (60 min) inside one KST trading day; positions are flat by the window end, and splits are by whole KST days with a 1-day embargo, so no label overlaps a split boundary."
+  },
+  "config": {
+    "_comment": "v2 (Phase 2 retrospective audit, 2026-11-29). Identical to research.json (v1) except: stressed fill = 'adverse' (buy at the worse of next open and next OHLC/4, sell at the lower; exits too) instead of the direction-neutral next-bar OHLC/4; selection among configs with >= min trades; baseline arm capped at 20 candidates by window liquidity (not performance). Factor formulas, grids, costs (commission/slippage values), splits and capital are unchanged. Pair sizing: smallest total contracts with hedge error <= 10% (v1 minimised the error at any size, which multiplied pair costs; the brief requires minimum contract size).",
+    "bar_minutes": 5,
+    "trade_window_kst": [
+      "15:00",
+      "18:00"
+    ],
+    "robustness_window_kst": [
+      "08:00",
+      "06:00"
+    ],
+    "horizons_bars": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "entry_thresholds_z": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "zscore_lookback_bars": 288,
+    "split": {
+      "train": 0.5,
+      "validation": 0.25,
+      "oos": 0.25,
+      "embargo_days": 1
+    },
+    "capital_usd_per_strategy": 25000,
+    "max_contracts_per_leg": 5,
+    "costs": {
+      "base": {
+        "commission_usd_per_contract_side": 2.5,
+        "slippage_ticks_per_side": 0.5,
+        "half_spread_ticks": 0.5,
+        "fill": "next_bar_open"
+      },
+      "stressed": {
+        "commission_usd_per_contract_side": 3.75,
+        "slippage_ticks_per_side": 1.5,
+        "half_spread_ticks": 0.5,
+        "fill": "adverse"
+      }
+    },
+    "sharpe_annualisation": "daily PnL / capital, mean/std * sqrt(252); days without trades count as 0 return",
+    "min_trades_for_selection": 20,
+    "selection_metric": "validation net Sharpe (base costs), must be > 0 with >= min trades and positive under stressed costs",
+    "usd_krw_for_display": null,
+    "baseline_cap": {
+      "max_candidates": 20,
+      "rule": "20 research representatives with the highest median 15:00-18:00 KST volume per bar (liquidity, measured before any backtest)"
+    },
+    "version": "v2",
+    "pair_sizing": {
+      "mode": "min_contracts",
+      "good_error": 0.1,
+      "max_error": 0.35
+    }
+  },
+  "groups": {
+    "B0-REL": {
+      "description": "statistical relations (top |corr|) + conventional factors",
+      "n_factors": 20,
+      "by_state": {
+        "STATISTICAL_REJECTED": 12,
+        "COST_REJECTED": 8
+      },
+      "n_trials": 240,
+      "static_pass_rate": 1.0,
+      "duplicate_rate": 0.0,
+      "validation_pass": 0,
+      "oos_pass": 0,
+      "portfolio": {
+        "validation": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-09-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-21",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-22",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-01",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-07",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-08",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-14",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-15",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-21",
+              "net": 0.0
+            }
+          ]
+        },
+        "oos": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-10-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-27",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-03",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-04",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-10",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-11",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-27",
+              "net": 0.0
+            }
+          ]
+        }
+      },
+      "best_validated": null,
+      "books": {
+        "PAIR": {
+          "n_strategies": 0,
+          "n_factors": 20,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        },
+        "SINGLE": {
+          "n_strategies": 0,
+          "n_factors": 0,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        }
+      },
+      "walk_forward_dev": {
+        "folds": [
+          {
+            "month": "2026-09",
+            "picked": "B0-REL-S02-PAIRZ",
+            "prior_sharpe": -2.449489742783178,
+            "net_pnl": -14990.0,
+            "gross_pnl": 62.5,
+            "n_trades": 51,
+            "sharpe": -9.855497375855407
+          },
+          {
+            "month": "2026-10",
+            "picked": "B0-REL-S07-PAIRZ",
+            "prior_sharpe": -3.076046871603822,
+            "net_pnl": -12013.125,
+            "gross_pnl": -296.875,
+            "n_trades": 37,
+            "sharpe": -6.89257100105433
+          }
+        ],
+        "net_pnl": -27003.125,
+        "n_trades": 88
+      },
+      "llm_generation_cost_usd": null,
+      "llm_cost_per_factor_usd": null
+    },
+    "B3": {
+      "description": "human-defined economic relations (project brief) + conventional factors",
+      "n_factors": 11,
+      "by_state": {
+        "COST_REJECTED": 4,
+        "STATISTICAL_REJECTED": 5,
+        "OOS_PASSED": 1,
+        "OOS_REJECTED": 1
+      },
+      "n_trials": 132,
+      "static_pass_rate": 1.0,
+      "duplicate_rate": 0.0,
+      "validation_pass": 2,
+      "oos_pass": 1,
+      "portfolio": {
+        "validation": {
+          "n_strategies": 2,
+          "net_pnl": 11227.6,
+          "gross_pnl": 12299.8,
+          "sharpe": 8.195520088562354,
+          "daily": [
+            {
+              "date": "2026-09-16",
+              "net": -190.599999999972
+            },
+            {
+              "date": "2026-09-17",
+              "net": 371.4000000000106
+            },
+            {
+              "date": "2026-09-18",
+              "net": -871.8000000000203
+            },
+            {
+              "date": "2026-09-21",
+              "net": 398.5999999999822
+            },
+            {
+              "date": "2026-09-22",
+              "net": 1959.999999999986
+            },
+            {
+              "date": "2026-09-23",
+              "net": 1116.4000000000087
+            },
+            {
+              "date": "2026-09-24",
+              "net": 628.5999999999916
+            },
+            {
+              "date": "2026-09-25",
+              "net": 388.6000000000223
+            },
+            {
+              "date": "2026-09-28",
+              "net": 650.7999999999919
+            },
+            {
+              "date": "2026-09-29",
+              "net": 213.39999999998722
+            },
+            {
+              "date": "2026-09-30",
+              "net": 732.5999999999896
+            },
+            {
+              "date": "2026-10-01",
+              "net": 1109.1999999999894
+            },
+            {
+              "date": "2026-10-02",
+              "net": 1761.8000000000056
+            },
+            {
+              "date": "2026-10-05",
+              "net": 829.9999999999812
+            },
+            {
+              "date": "2026-10-06",
+              "net": -1066.9999999999968
+            },
+            {
+              "date": "2026-10-07",
+              "net": 173.99999999998576
+            },
+            {
+              "date": "2026-10-08",
+              "net": 1548.2000000000173
+            },
+            {
+              "date": "2026-10-09",
+              "net": -917.1999999999953
+            },
+            {
+              "date": "2026-10-12",
+              "net": 84.80000000000382
+            },
+            {
+              "date": "2026-10-13",
+              "net": 421.9999999999952
+            },
+            {
+              "date": "2026-10-14",
+              "net": -309.9999999999811
+            },
+            {
+              "date": "2026-10-15",
+              "net": 850.2000000000139
+            },
+            {
+              "date": "2026-10-16",
+              "net": -249.3999999999848
+            },
+            {
+              "date": "2026-10-19",
+              "net": 571.7999999999957
+            },
+            {
+              "date": "2026-10-20",
+              "net": -766.4000000000136
+            },
+            {
+              "date": "2026-10-21",
+              "net": 1787.6000000000051
+            }
+          ]
+        },
+        "oos": {
+          "n_strategies": 2,
+          "net_pnl": -501.3999999999766,
+          "gross_pnl": 407.0000000000229,
+          "sharpe": -0.43600488096477186,
+          "daily": [
+            {
+              "date": "2026-10-23",
+              "net": -598.7999999999851
+            },
+            {
+              "date": "2026-10-26",
+              "net": 376.39999999999293
+            },
+            {
+              "date": "2026-10-27",
+              "net": 646.7999999999978
+            },
+            {
+              "date": "2026-10-28",
+              "net": 175.40000000000018
+            },
+            {
+              "date": "2026-10-29",
+              "net": 309.8000000000168
+            },
+            {
+              "date": "2026-10-30",
+              "net": -353.6000000000134
+            },
+            {
+              "date": "2026-11-02",
+              "net": -1731.199999999988
+            },
+            {
+              "date": "2026-11-03",
+              "net": 460.40000000000236
+            },
+            {
+              "date": "2026-11-04",
+              "net": 775.6000000000183
+            },
+            {
+              "date": "2026-11-05",
+              "net": 438.7999999999935
+            },
+            {
+              "date": "2026-11-06",
+              "net": 868.1999999999931
+            },
+            {
+              "date": "2026-11-09",
+              "net": -183.00000000000293
+            },
+            {
+              "date": "2026-11-10",
+              "net": -224.99999999997965
+            },
+            {
+              "date": "2026-11-11",
+              "net": -219.2000000000053
+            },
+            {
+              "date": "2026-11-12",
+              "net": -33.40000000000657
+            },
+            {
+              "date": "2026-11-13",
+              "net": -745.9999999999977
+            },
+            {
+              "date": "2026-11-16",
+              "net": 81.60000000001456
+            },
+            {
+              "date": "2026-11-17",
+              "net": 413.400000000006
+            },
+            {
+              "date": "2026-11-18",
+              "net": -605.2000000000014
+            },
+            {
+              "date": "2026-11-19",
+              "net": -5.799999999992991
+            },
+            {
+              "date": "2026-11-20",
+              "net": 1102.8000000000172
+            },
+            {
+              "date": "2026-11-23",
+              "net": 354.5999999999938
+            },
+            {
+              "date": "2026-11-24",
+              "net": 310.7999999999706
+            },
+            {
+              "date": "2026-11-25",
+              "net": -1921.7999999999981
+            },
+            {
+              "date": "2026-11-26",
+              "net": -204.00000000000992
+            },
+            {
+              "date": "2026-11-27",
+              "net": 10.999999999986528
+            }
+          ]
+        }
+      },
+      "best_validated": {
+        "factor_id": "B3-NET-RB",
+        "config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.0,
+          "direction": 1
+        },
+        "validation": {
+          "n_trades": 68,
+          "n_days": 26,
+          "gross_pnl": 11587.800000000001,
+          "net_pnl": 10676.600000000002,
+          "cost_total": 911.1999999999989,
+          "return_pct": 42.70640000000001,
+          "sharpe": 7.859094376313236,
+          "max_drawdown_usd": -1169.9999999999964,
+          "max_drawdown_pct": -4.6799999999999855,
+          "daily_sr": 0.49507641071216896,
+          "daily_skew": -0.03739860528398018,
+          "daily_kurt": 2.6544599671621967,
+          "win_rate": 0.5588235294117647,
+          "profit_factor": 1.986546173606106,
+          "avg_trade_net": 157.00882352941179,
+          "avg_trade_gross": 170.4088235294118,
+          "avg_hold_min": 48.529411764705884
+        },
+        "oos": {
+          "n_trades": 61,
+          "n_days": 26,
+          "gross_pnl": -83.99999999997164,
+          "net_pnl": -901.3999999999712,
+          "cost_total": 817.3999999999996,
+          "return_pct": -3.6055999999998845,
+          "sharpe": -0.8071951618957184,
+          "max_drawdown_usd": -2157.800000000001,
+          "max_drawdown_pct": -8.631200000000003,
+          "daily_sr": -0.05084851566358551,
+          "daily_skew": -1.3372826136472742,
+          "daily_kurt": 5.0692741660840674,
+          "win_rate": 0.4262295081967213,
+          "profit_factor": 0.9253412403922627,
+          "avg_trade_net": -14.777049180327406,
+          "avg_trade_gross": -1.3770491803274114,
+          "avg_hold_min": 49.75409836065574
+        },
+        "oos_stressed": {
+          "n_trades": 61,
+          "n_days": 26,
+          "gross_pnl": -3663.449999999893,
+          "net_pnl": -5145.749999999892,
+          "cost_total": 1482.2999999999988,
+          "return_pct": -20.58299999999957,
+          "sharpe": -4.437765720778329,
+          "max_drawdown_usd": -5336.849999999889,
+          "max_drawdown_pct": -21.34739999999956,
+          "daily_sr": -0.2795529636653991,
+          "daily_skew": -1.3745928778595025,
+          "daily_kurt": 5.585192989196118,
+          "win_rate": 0.3770491803278688,
+          "profit_factor": 0.6380680079761184,
+          "avg_trade_net": -84.35655737704742,
+          "avg_trade_gross": -60.056557377047426,
+          "avg_hold_min": 49.75409836065574
+        },
+        "dsr": {
+          "sr_daily": 0.49507641071216896,
+          "sr0_daily": 1.2039939780713655,
+          "n_trials": 132,
+          "n_effective": 132,
+          "var_trial_sr": 0.2100871539936262,
+          "psr_vs_0": 0.9903356072576037,
+          "dsr": 0.0004048148461910483,
+          "t_days": 26,
+          "oos_psr_vs_0": 0.39628174803366845
+        }
+      },
+      "books": {
+        "PAIR": {
+          "n_strategies": 0,
+          "n_factors": 4,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        },
+        "SINGLE": {
+          "n_strategies": 2,
+          "n_factors": 7,
+          "validation_net": 11227.6,
+          "oos_net": -501.3999999999766
+        }
+      },
+      "walk_forward_dev": {
+        "folds": [
+          {
+            "month": "2026-09",
+            "picked": "B3-NET-MGC",
+            "prior_sharpe": 3.3934890286192623,
+            "net_pnl": 816.0000000000018,
+            "gross_pnl": 928.0000000000018,
+            "n_trades": 17,
+            "sharpe": 5.53940723471111
+          },
+          {
+            "month": "2026-10",
+            "picked": "B3-NET-MGC",
+            "prior_sharpe": 4.1570939647985305,
+            "net_pnl": 37.99999999999636,
+            "gross_pnl": 128.99999999999636,
+            "n_trades": 13,
+            "sharpe": 0.5445760679413025
+          }
+        ],
+        "net_pnl": 853.9999999999982,
+        "n_trades": 30
+      },
+      "llm_generation_cost_usd": null,
+      "llm_cost_per_factor_usd": null
+    },
+    "B4": {
+      "description": "LLM economic graph + conventional factors",
+      "n_factors": 20,
+      "by_state": {
+        "STATISTICAL_REJECTED": 12,
+        "COST_REJECTED": 5,
+        "FORMULA_INVALID": 3
+      },
+      "n_trials": 204,
+      "static_pass_rate": 0.85,
+      "duplicate_rate": 0.0,
+      "validation_pass": 0,
+      "oos_pass": 0,
+      "portfolio": {
+        "validation": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-09-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-21",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-22",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-01",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-07",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-08",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-14",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-15",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-21",
+              "net": 0.0
+            }
+          ]
+        },
+        "oos": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-10-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-27",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-03",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-04",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-10",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-11",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-27",
+              "net": 0.0
+            }
+          ]
+        }
+      },
+      "best_validated": null,
+      "books": {
+        "PAIR": {
+          "n_strategies": 0,
+          "n_factors": 15,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        },
+        "SINGLE": {
+          "n_strategies": 0,
+          "n_factors": 5,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        }
+      },
+      "walk_forward_dev": {
+        "folds": [
+          {
+            "month": "2026-09",
+            "picked": "B4-R10-PAIRZ",
+            "prior_sharpe": -2.4494897427831788,
+            "net_pnl": -4252.5,
+            "gross_pnl": 234.375,
+            "n_trades": 21,
+            "sharpe": -7.397547606777265
+          },
+          {
+            "month": "2026-10",
+            "picked": "B4-R14-PAIRZ",
+            "prior_sharpe": 0.4108603660435296,
+            "net_pnl": -536.2499999998201,
+            "gross_pnl": 6.250000000179796,
+            "n_trades": 10,
+            "sharpe": -3.138113498405339
+          }
+        ],
+        "net_pnl": -4788.74999999982,
+        "n_trades": 31
+      },
+      "llm_generation_cost_usd": null,
+      "llm_cost_per_factor_usd": null
+    },
+    "PROPOSED": {
+      "description": "LLM economic graph + LLM-generated factors",
+      "n_factors": 20,
+      "by_state": {
+        "COST_REJECTED": 4,
+        "STATISTICAL_REJECTED": 13,
+        "FORMULA_INVALID": 3
+      },
+      "n_trials": 204,
+      "static_pass_rate": 0.85,
+      "duplicate_rate": 0.0,
+      "validation_pass": 0,
+      "oos_pass": 0,
+      "portfolio": {
+        "validation": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-09-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-21",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-22",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-01",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-07",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-08",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-14",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-15",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-21",
+              "net": 0.0
+            }
+          ]
+        },
+        "oos": {
+          "n_strategies": 0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "sharpe": 0.0,
+          "daily": [
+            {
+              "date": "2026-10-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-27",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-30",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-02",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-03",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-04",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-06",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-10",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-11",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-12",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-16",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-17",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-18",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-20",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-24",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-26",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-27",
+              "net": 0.0
+            }
+          ]
+        }
+      },
+      "best_validated": null,
+      "books": {
+        "PAIR": {
+          "n_strategies": 0,
+          "n_factors": 9,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        },
+        "SINGLE": {
+          "n_strategies": 0,
+          "n_factors": 11,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        }
+      },
+      "walk_forward_dev": {
+        "folds": [
+          {
+            "month": "2026-09",
+            "picked": "PROPOSED-F11",
+            "prior_sharpe": 0.8972071049887939,
+            "net_pnl": 7468.200000000448,
+            "gross_pnl": 12542.000000000447,
+            "n_trades": 49,
+            "sharpe": 2.5251911900843074
+          },
+          {
+            "month": "2026-10",
+            "picked": "PROPOSED-F11",
+            "prior_sharpe": 1.6363507151181063,
+            "net_pnl": -14782.999999999858,
+            "gross_pnl": -11864.79999999986,
+            "n_trades": 34,
+            "sharpe": -10.935151118123702
+          }
+        ],
+        "net_pnl": -7314.79999999941,
+        "n_trades": 83
+      },
+      "llm_generation_cost_usd": 0.6003,
+      "llm_cost_per_factor_usd": 0.030014999999999997
+    },
+    "BASELINE": {
+      "description": "own time-series momentum per product (no relations); no-trade is the zero line",
+      "n_factors": 20,
+      "by_state": {
+        "STATISTICAL_REJECTED": 14,
+        "COST_REJECTED": 5,
+        "OOS_REJECTED": 1
+      },
+      "n_trials": 240,
+      "static_pass_rate": 1.0,
+      "duplicate_rate": 0.0,
+      "validation_pass": 1,
+      "oos_pass": 0,
+      "portfolio": {
+        "validation": {
+          "n_strategies": 1,
+          "net_pnl": 5784.999999999962,
+          "gross_pnl": 6509.999999999962,
+          "sharpe": 7.288687586382697,
+          "daily": [
+            {
+              "date": "2026-09-16",
+              "net": -595.0000000000074
+            },
+            {
+              "date": "2026-09-17",
+              "net": -19.999999999998863
+            },
+            {
+              "date": "2026-09-18",
+              "net": -40.000000000009095
+            },
+            {
+              "date": "2026-09-21",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-22",
+              "net": 1029.9999999999982
+            },
+            {
+              "date": "2026-09-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-24",
+              "net": 290.0000000000034
+            },
+            {
+              "date": "2026-09-25",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-28",
+              "net": 924.9999999999886
+            },
+            {
+              "date": "2026-09-29",
+              "net": 0.0
+            },
+            {
+              "date": "2026-09-30",
+              "net": 525.0000000000114
+            },
+            {
+              "date": "2026-10-01",
+              "net": 1270.0000000000073
+            },
+            {
+              "date": "2026-10-02",
+              "net": 1109.9999999999823
+            },
+            {
+              "date": "2026-10-05",
+              "net": -75.00000000001137
+            },
+            {
+              "date": "2026-10-06",
+              "net": -199.99999999999147
+            },
+            {
+              "date": "2026-10-07",
+              "net": -45.00000000001023
+            },
+            {
+              "date": "2026-10-08",
+              "net": 790.0000000000034
+            },
+            {
+              "date": "2026-10-09",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-12",
+              "net": 569.9999999999903
+            },
+            {
+              "date": "2026-10-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-14",
+              "net": -255.00000000000398
+            },
+            {
+              "date": "2026-10-15",
+              "net": 765.0000000000063
+            },
+            {
+              "date": "2026-10-16",
+              "net": -134.99999999999943
+            },
+            {
+              "date": "2026-10-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-20",
+              "net": -124.99999999999716
+            },
+            {
+              "date": "2026-10-21",
+              "net": 0.0
+            }
+          ]
+        },
+        "oos": {
+          "n_strategies": 1,
+          "net_pnl": 605.0000000000042,
+          "gross_pnl": 1230.000000000004,
+          "sharpe": 1.0220394857908381,
+          "daily": [
+            {
+              "date": "2026-10-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-26",
+              "net": -234.99999999999375
+            },
+            {
+              "date": "2026-10-27",
+              "net": 265.00000000000625
+            },
+            {
+              "date": "2026-10-28",
+              "net": 0.0
+            },
+            {
+              "date": "2026-10-29",
+              "net": -69.99999999999602
+            },
+            {
+              "date": "2026-10-30",
+              "net": -475.00000000000284
+            },
+            {
+              "date": "2026-11-02",
+              "net": -205.00000000000682
+            },
+            {
+              "date": "2026-11-03",
+              "net": -315.00000000000625
+            },
+            {
+              "date": "2026-11-04",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-05",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-06",
+              "net": 999.9999999999973
+            },
+            {
+              "date": "2026-11-09",
+              "net": -265.0000000000091
+            },
+            {
+              "date": "2026-11-10",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-11",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-12",
+              "net": 679.9999999999898
+            },
+            {
+              "date": "2026-11-13",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-16",
+              "net": -39.999999999994884
+            },
+            {
+              "date": "2026-11-17",
+              "net": 40.00000000000341
+            },
+            {
+              "date": "2026-11-18",
+              "net": -14.999999999994884
+            },
+            {
+              "date": "2026-11-19",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-20",
+              "net": 370.0000000000017
+            },
+            {
+              "date": "2026-11-23",
+              "net": 0.0
+            },
+            {
+              "date": "2026-11-24",
+              "net": -484.99999999999375
+            },
+            {
+              "date": "2026-11-25",
+              "net": 770.0000000000074
+            },
+            {
+              "date": "2026-11-26",
+              "net": 105.00000000000966
+            },
+            {
+              "date": "2026-11-27",
+              "net": -520.0000000000131
+            }
+          ]
+        }
+      },
+      "best_validated": {
+        "factor_id": "BASE-TSMOM-CL",
+        "config": {
+          "horizon_bars": 12,
+          "threshold_z": 1.5,
+          "direction": 1
+        },
+        "validation": {
+          "n_trades": 29,
+          "n_days": 26,
+          "gross_pnl": 6509.999999999962,
+          "net_pnl": 5784.999999999962,
+          "cost_total": 725.0,
+          "return_pct": 23.139999999999848,
+          "sharpe": 7.288687586382697,
+          "max_drawdown_usd": -320.00000000001273,
+          "max_drawdown_pct": -1.2800000000000509,
+          "daily_sr": 0.45914416041933875,
+          "daily_skew": 0.818609062220865,
+          "daily_kurt": 2.655199960413599,
+          "win_rate": 0.6206896551724138,
+          "profit_factor": 2.8813008130080933,
+          "avg_trade_net": 199.48275862068837,
+          "avg_trade_gross": 224.48275862068837,
+          "avg_hold_min": 47.06896551724138
+        },
+        "oos": {
+          "n_trades": 25,
+          "n_days": 26,
+          "gross_pnl": 1230.000000000004,
+          "net_pnl": 605.0000000000042,
+          "cost_total": 624.9999999999999,
+          "return_pct": 2.420000000000017,
+          "sharpe": 1.0220394857908381,
+          "max_drawdown_usd": -1065.000000000012,
+          "max_drawdown_pct": -4.260000000000049,
+          "daily_sr": 0.06438243594025929,
+          "daily_skew": 1.0825482761015435,
+          "daily_kurt": 4.575166920244746,
+          "win_rate": 0.44,
+          "profit_factor": 1.178466076696166,
+          "avg_trade_net": 24.20000000000016,
+          "avg_trade_gross": 49.200000000000166,
+          "avg_hold_min": 47.0
+        },
+        "oos_stressed": {
+          "n_trades": 25,
+          "n_days": 26,
+          "gross_pnl": -142.5000000000265,
+          "net_pnl": -1330.0000000000264,
+          "cost_total": 1187.5,
+          "return_pct": -5.320000000000105,
+          "sharpe": -2.389262434266484,
+          "max_drawdown_usd": -1617.500000000011,
+          "max_drawdown_pct": -6.470000000000044,
+          "daily_sr": -0.15050938614137918,
+          "daily_skew": 0.7133141954444631,
+          "daily_kurt": 4.326357433570147,
+          "win_rate": 0.36,
+          "profit_factor": 0.7017937219730893,
+          "avg_trade_net": -53.200000000001076,
+          "avg_trade_gross": -5.700000000001064,
+          "avg_hold_min": 47.0
+        },
+        "dsr": {
+          "sr_daily": 0.45914416041933875,
+          "sr0_daily": 1.29765401749475,
+          "n_trials": 240,
+          "n_effective": 240,
+          "var_trial_sr": 0.21106001669412666,
+          "psr_vs_0": 0.9967544636311668,
+          "dsr": 3.333350596227327e-07,
+          "t_days": 26,
+          "oos_psr_vs_0": 0.630466991783127
+        }
+      },
+      "books": {
+        "PAIR": {
+          "n_strategies": 0,
+          "n_factors": 0,
+          "validation_net": 0.0,
+          "oos_net": 0.0
+        },
+        "SINGLE": {
+          "n_strategies": 1,
+          "n_factors": 20,
+          "validation_net": 5784.999999999962,
+          "oos_net": 605.0000000000042
+        }
+      },
+      "walk_forward_dev": {
+        "folds": [
+          {
+            "month": "2026-09",
+            "picked": "BASE-TSMOM-MGC",
+            "prior_sharpe": 2.8888799394936364,
+            "net_pnl": 600.99999999998,
+            "gross_pnl": 796.99999999998,
+            "n_trades": 29,
+            "sharpe": 3.8195329497525607
+          },
+          {
+            "month": "2026-10",
+            "picked": "BASE-TSMOM-MGC",
+            "prior_sharpe": 3.0875059584892166,
+            "net_pnl": -327.9999999999818,
+            "gross_pnl": -194.9999999999818,
+            "n_trades": 19,
+            "sharpe": -3.9458535841325157
+          }
+        ],
+        "net_pnl": 272.9999999999982,
+        "n_trades": 48
+      },
+      "llm_generation_cost_usd": null,
+      "llm_cost_per_factor_usd": null
+    }
+  },
+  "holdout": {
+    "opened_at": "2026-11-29T03:11:08+09:00",
+    "n_strategies_evaluated": 3,
+    "rule": "evaluated exactly once with frozen configs; no strategy changed afterwards"
+  },
+  "relations": {
+    "llm_total": 24,
+    "llm_usable": 24,
+    "brief_usable": 5,
+    "statistical": 24,
+    "llm_status_counts": {
+      "ECONOMIC_HYPOTHESIS_REVIEWED": 20,
+      "HYPOTHESIS": 4
+    }
+  },
+  "llm_meta": {
+    "relations": {
+      "generated_at": "2026-11-29T02:34:04+09:00",
+      "model": "claude-opus-5-5",
+      "extract_call_id": "76b8aa90f053439d",
+      "verify_call_id": "bed20d2764e84975",
+      "cost_usd": 0.6856,
+      "n_products_in_prompt": 37
+    },
+    "factors": {
+      "PROPOSED": {
+        "call_id": "227c33fb75ee4277",
+        "cost_usd": 0.6003,
+        "model": "claude-opus-5-5"
+      },
+      "alignment": {
+        "call_id": "0a7e8c123ef849c2",
+        "cost_usd": 0.1337
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "question": "LLM economic graph vs statistical relations (conventional factors)",
+      "a": "B0-REL",
+      "b": "B4",
+      "a_portfolio_oos_net": 0.0,
+      "b_portfolio_oos_net": 0.0,
+      "a_best_oos_net": null,
+      "b_best_oos_net": null,
+      "a_wf_dev_net": -27003.125,
+      "b_wf_dev_net": -4788.74999999982,
+      "a_validation_pass": 0,
+      "b_validation_pass": 0
+    },
+    {
+      "question": "LLM economic graph vs human-defined relations (conventional factors)",
+      "a": "B3",
+      "b": "B4",
+      "a_portfolio_oos_net": -501.3999999999766,
+      "b_portfolio_oos_net": 0.0,
+      "a_best_oos_net": -901.3999999999712,
+      "b_best_oos_net": null,
+      "a_wf_dev_net": 853.9999999999982,
+      "b_wf_dev_net": -4788.74999999982,
+      "a_validation_pass": 2,
+      "b_validation_pass": 0
+    },
+    {
+      "question": "LLM-generated factors vs conventional factors (same LLM graph)",
+      "a": "B4",
+      "b": "PROPOSED",
+      "a_portfolio_oos_net": 0.0,
+      "b_portfolio_oos_net": 0.0,
+      "a_best_oos_net": null,
+      "b_best_oos_net": null,
+      "a_wf_dev_net": -4788.74999999982,
+      "b_wf_dev_net": -7314.79999999941,
+      "a_validation_pass": 0,
+      "b_validation_pass": 0
+    },
+    {
+      "question": "Proposed vs own-momentum baseline",
+      "a": "BASELINE",
+      "b": "PROPOSED",
+      "a_portfolio_oos_net": 605.0000000000042,
+      "b_portfolio_oos_net": 0.0,
+      "a_best_oos_net": 605.0000000000042,
+      "b_best_oos_net": null,
+      "a_wf_dev_net": 272.9999999999982,
+      "b_wf_dev_net": -7314.79999999941,
+      "a_validation_pass": 1,
+      "b_validation_pass": 0
+    }
+  ],
+  "temporal_integrity": {
+    "llm_model": "claude-opus-5-5",
+    "stated_knowledge_cutoff": "2026-06 (model information stated in this environment; not verified against a published training-data cutoff during this run)",
+    "oos_type_1_holdout": "last 25% of KST trading days (after a 1-day embargo); never used for factor, parameter or strategy selection; evaluated once after strategies were frozen",
+    "oos_type_2_post_cutoff": "all market data used (2026-07-01 .. 2026-11-27) post-dates the stated cutoff, so the LLM cannot have seen these prices IF the stated cutoff is correct; because the cutoff is not independently verified we do not claim complete separation",
+    "holdout_history": "v1 run (2026-11-29 ~03:10 KST) opened the holdout once; two VALIDATOR bugs were then found (NaN share counted bars where thin products did not trade; duplicate rule used the smaller tree and cross-arm scope). v2 fixes only those rules (no factor, parameter, cost or selection rule changed). Because v2 re-opens the same holdout after v1 results were seen, the holdout is NOT treated as a fully independent test set any more. v1 outputs are kept in artifacts/run_v1_before_validator_fix/.",
+    "frozen_before_evaluation": "factor formulas (LLM output cached), relation weights (training split), z-score lookback and grid, costs and selection rule (configs/research.json) were fixed before the holdout was opened; all candidates and failures are kept"
+  },
+  "run_version": "v2",
+  "run_type": "RETROSPECTIVE_AUDIT: re-evaluation on the already-opened 2026-10-23..11-27 holdout after validator/sizing/stress fixes; not an independent test"
+}

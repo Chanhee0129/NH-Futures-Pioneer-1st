@@ -1,0 +1,784 @@
+{
+ "selection_chain": {
+  "overseas_products": 159,
+  "minute_collection_targets": 92,
+  "minute_target_rule": "avg daily volume of the front contract over its last 20 traded days >= 2,000 contracts, OR product named in the seed economic relations; LME and single stocks excluded",
+  "research_rule": {
+   "min_sessions": 60,
+   "min_window_coverage": 0.8,
+   "min_window_median_volume": 20
+  },
+  "research_products": 40,
+  "family_dedup_representatives": 37,
+  "dedup_rule": "one representative per underlying family (micro/mini/full), preferring margin <= $10k then 15:00-18:00 KST liquidity"
+ },
+ "not_selected_overseas": [
+  {
+   "code": "KW",
+   "asset_class": "AGRICULTURE",
+   "reason": "median window volume 13/bar < 20"
+  },
+  {
+   "code": "ZO",
+   "asset_class": "AGRICULTURE",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "ZR",
+   "asset_class": "AGRICULTURE",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "GAS",
+   "asset_class": "ENERGY",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MCL",
+   "asset_class": "ENERGY",
+   "reason": "only 18 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 4/bar < 20"
+  },
+  {
+   "code": "QG",
+   "asset_class": "ENERGY",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "QM",
+   "asset_class": "ENERGY",
+   "reason": "only 0 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 1/bar < 20"
+  },
+  {
+   "code": "EMD",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 16 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 4/bar < 20"
+  },
+  {
+   "code": "ES",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "same underlying family 'SP500' represented by MES"
+  },
+  {
+   "code": "FCH",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FDX",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 55 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FDXM",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 55 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FDXS",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 55 sessions with >= 80% of 15:00-18:00 KST bars (need 60); settlement currency not reported by NH product-detail (PnL cannot be converted reliably)"
+  },
+  {
+   "code": "FESB",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FESX",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 58 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FMAU",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMCH",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 8 sessions with >= 80% of 15:00-18:00 KST bars (need 60); settlement currency not reported by NH product-detail (PnL cannot be converted reliably); median window volume 8/bar < 20"
+  },
+  {
+   "code": "FMED",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMGC",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMHK",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMIN",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMSA",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMSI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMTW",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FMWO",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 10 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FNG",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FSMI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 30 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FSTB",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 7 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FSXE",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FVS",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 3 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 14/bar < 20"
+  },
+  {
+   "code": "FXXP",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "HCEI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "HSI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 9 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 3/bar < 20"
+  },
+  {
+   "code": "HTI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "M2K",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "MCH",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MEM",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "MFS",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 52 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "MHI",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MML",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MYM",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 58 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "N2K",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "NDOW",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "NES",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "NIY",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 59 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "NKD",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 58 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 12/bar < 20"
+  },
+  {
+   "code": "NNQ",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "NQ",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 58 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "RTY",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "SFC",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 7 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 10/bar < 20"
+  },
+  {
+   "code": "SSG",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 5 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "TWN",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 6 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 9/bar < 20"
+  },
+  {
+   "code": "VX",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 26 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 13/bar < 20"
+  },
+  {
+   "code": "VXM",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 8 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 4/bar < 20"
+  },
+  {
+   "code": "YM",
+   "asset_class": "EQUITY_INDEX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "6L",
+   "asset_class": "FX",
+   "reason": "only 8 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 7/bar < 20"
+  },
+  {
+   "code": "6Z",
+   "asset_class": "FX",
+   "reason": "only 22 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 8/bar < 20"
+  },
+  {
+   "code": "E7",
+   "asset_class": "FX",
+   "reason": "only 56 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 8/bar < 20"
+  },
+  {
+   "code": "IU",
+   "asset_class": "FX",
+   "reason": "only 4 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 6/bar < 20"
+  },
+  {
+   "code": "J7",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "KU",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "M6A",
+   "asset_class": "FX",
+   "reason": "only 54 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 7/bar < 20"
+  },
+  {
+   "code": "M6B",
+   "asset_class": "FX",
+   "reason": "only 22 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 5/bar < 20"
+  },
+  {
+   "code": "M6E",
+   "asset_class": "FX",
+   "reason": "same underlying family 'EUR' represented by 6E"
+  },
+  {
+   "code": "MCD",
+   "asset_class": "FX",
+   "reason": "only 17 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 4/bar < 20"
+  },
+  {
+   "code": "MKU",
+   "asset_class": "FX",
+   "reason": "only 13 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "MSF",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MSUC",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "NOK",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "RP",
+   "asset_class": "FX",
+   "reason": "only 41 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 10/bar < 20"
+  },
+  {
+   "code": "RY",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SEK",
+   "asset_class": "FX",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SUC",
+   "asset_class": "FX",
+   "reason": "settlement currency not reported by NH product-detail (PnL cannot be converted reliably)"
+  },
+  {
+   "code": "L3AH",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "L3CA",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "L3NI",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "L3PB",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "L3SN",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "L3ZS",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMAH",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMCA",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMNI",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMPB",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMSN",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "LMZS",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "MHG",
+   "asset_class": "INDUSTRIAL_METALS",
+   "reason": "only 10 sessions with >= 80% of 15:00-18:00 KST bars (need 60); settlement currency not reported by NH product-detail (PnL cannot be converted reliably); median window volume 3/bar < 20"
+  },
+  {
+   "code": "DA",
+   "asset_class": "LIVESTOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "GF",
+   "asset_class": "LIVESTOCK",
+   "reason": "only 0 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 0/bar < 20"
+  },
+  {
+   "code": "HE",
+   "asset_class": "LIVESTOCK",
+   "reason": "only 0 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 0/bar < 20"
+  },
+  {
+   "code": "LE",
+   "asset_class": "LIVESTOCK",
+   "reason": "only 0 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 0/bar < 20"
+  },
+  {
+   "code": "GC",
+   "asset_class": "PRECIOUS_METALS",
+   "reason": "same underlying family 'GOLD' represented by MGC"
+  },
+  {
+   "code": "MSI",
+   "asset_class": "PRECIOUS_METALS",
+   "reason": "only 0 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 1/bar < 20"
+  },
+  {
+   "code": "PA",
+   "asset_class": "PRECIOUS_METALS",
+   "reason": "median window volume 16/bar < 20"
+  },
+  {
+   "code": "PL",
+   "asset_class": "PRECIOUS_METALS",
+   "reason": "only 53 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "CONF",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "DHB",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "DHY",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FBON",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "FBTP",
+   "asset_class": "RATES",
+   "reason": "only 42 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FBTS",
+   "asset_class": "RATES",
+   "reason": "only 39 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "FF",
+   "asset_class": "RATES",
+   "reason": "only 1 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "HYB",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "IQB",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SJB",
+   "asset_class": "RATES",
+   "reason": "only 11 sessions with >= 80% of 15:00-18:00 KST bars (need 60); median window volume 10/bar < 20"
+  },
+  {
+   "code": "SR1",
+   "asset_class": "RATES",
+   "reason": "only 6 sessions with >= 80% of 15:00-18:00 KST bars (need 60)"
+  },
+  {
+   "code": "Z3N",
+   "asset_class": "RATES",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SAAPL",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SGOOG",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SMETA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SNVDA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SPFE0",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SPLTR",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "SSPCX",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "STSLA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XAAPL",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XGOOG",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XMETA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XNVDA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XPFE0",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XPLTR",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XSPCX",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  },
+  {
+   "code": "XTSLA",
+   "asset_class": "SINGLE_STOCK",
+   "reason": "not in minute collection (failed liquidity screen and not in seed relations, or LME/single stock)"
+  }
+ ],
+ "training_window": [
+  "2026-07-02",
+  "2026-09-15"
+ ],
+ "n_days_train": 53,
+ "exposure_clusters_abs_corr_ge_0.5": {
+  "7": [
+   "6A",
+   "6B",
+   "6C",
+   "6E",
+   "6J",
+   "6S",
+   "DX"
+  ],
+  "5": [
+   "CL",
+   "FGBL",
+   "FGBM",
+   "HO",
+   "RB",
+   "SR3",
+   "TN",
+   "UB",
+   "ZB",
+   "ZF",
+   "ZN",
+   "ZT"
+  ],
+  "6": [
+   "HG",
+   "MGC",
+   "SI"
+  ],
+  "3": [
+   "MES",
+   "MNQ"
+  ],
+  "1": [
+   "ZC",
+   "ZM",
+   "ZS",
+   "ZW"
+  ]
+ },
+ "pairs_abs_corr_ge_0.7": [
+  [
+   "TN",
+   "ZB",
+   0.93
+  ],
+  [
+   "TN",
+   "ZF",
+   0.92
+  ],
+  [
+   "TN",
+   "ZN",
+   0.92
+  ],
+  [
+   "CL",
+   "RB",
+   0.9
+  ],
+  [
+   "FGBL",
+   "FGBM",
+   0.9
+  ],
+  [
+   "MES",
+   "MNQ",
+   0.89
+  ],
+  [
+   "MGC",
+   "SI",
+   0.88
+  ],
+  [
+   "UB",
+   "ZB",
+   0.86
+  ],
+  [
+   "HO",
+   "RB",
+   0.84
+  ],
+  [
+   "CL",
+   "HO",
+   0.81
+  ],
+  [
+   "ZB",
+   "ZN",
+   0.8
+  ],
+  [
+   "ZF",
+   "ZN",
+   0.8
+  ],
+  [
+   "ZF",
+   "ZT",
+   0.8
+  ],
+  [
+   "ZM",
+   "ZS",
+   0.78
+  ],
+  [
+   "UB",
+   "ZN",
+   0.77
+  ],
+  [
+   "6E",
+   "DX",
+   -0.76
+  ],
+  [
+   "TN",
+   "ZT",
+   0.76
+  ],
+  [
+   "ZC",
+   "ZS",
+   0.76
+  ],
+  [
+   "ZN",
+   "ZT",
+   0.76
+  ],
+  [
+   "6C",
+   "DX",
+   -0.72
+  ],
+  [
+   "ZC",
+   "ZW",
+   0.72
+  ],
+  [
+   "UB",
+   "ZF",
+   0.71
+  ]
+ ]
+}

@@ -1,0 +1,1830 @@
+{
+  "KW": {
+    "code": "KW",
+    "rows": 20278,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 103,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 13.0,
+    "contracts_used": [
+      "KWH27",
+      "KWZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-13 01:00:00+00:00",
+        "to": "KWH27"
+      }
+    ],
+    "ret_nan_share": 0.016421737843968835,
+    "ret_std_5m": 0.0012738439402221998,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZC": {
+    "code": "ZC",
+    "rows": 21752,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 120.0,
+    "contracts_used": [
+      "ZCH27",
+      "ZCZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-20 01:00:00+00:00",
+        "to": "ZCH27"
+      }
+    ],
+    "ret_nan_share": 0.009746230231702832,
+    "ret_std_5m": 0.0010137400588349408,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZL": {
+    "code": "ZL",
+    "rows": 21893,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 58.0,
+    "contracts_used": [
+      "ZLF27",
+      "ZLZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-20 01:00:00+00:00",
+        "to": "ZLF27"
+      }
+    ],
+    "ret_nan_share": 0.00954643036587037,
+    "ret_std_5m": 0.00093244500303618,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZM": {
+    "code": "ZM",
+    "rows": 21569,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 47.0,
+    "contracts_used": [
+      "ZMF27",
+      "ZMZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-17 01:00:00+00:00",
+        "to": "ZMF27"
+      }
+    ],
+    "ret_nan_share": 0.010385275163428995,
+    "ret_std_5m": 0.0009366295240414311,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZS": {
+    "code": "ZS",
+    "rows": 20698,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 103,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 27.0,
+    "contracts_used": [
+      "ZSF27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.015122234032273649,
+    "ret_std_5m": 0.0007039820980200746,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZW": {
+    "code": "ZW",
+    "rows": 21520,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 51.0,
+    "contracts_used": [
+      "ZWH27",
+      "ZWZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-18 01:00:00+00:00",
+        "to": "ZWH27"
+      }
+    ],
+    "ret_nan_share": 0.010641263940520446,
+    "ret_std_5m": 0.0012670389145723532,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "CL": {
+    "code": "CL",
+    "rows": 26877,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 131.0,
+    "contracts_used": [
+      "CLF27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.013692004315957882,
+    "ret_std_5m": 0.0014288673562156138,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "HO": {
+    "code": "HO",
+    "rows": 25253,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 94,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 27.0,
+    "contracts_used": [
+      "HOF27",
+      "HOZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-17 23:10:00+00:00",
+        "to": "HOF27"
+      }
+    ],
+    "ret_nan_share": 0.020235219577871937,
+    "ret_std_5m": 0.0016325013477869387,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MCL": {
+    "code": "MCL",
+    "rows": 10465,
+    "first": "2026-07-01 08:25:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 101,
+    "window_good_days": 18,
+    "window_coverage_median": 0.25,
+    "window_median_volume_per_bar": 4.0,
+    "contracts_used": [
+      "MCLF27",
+      "MCLG27"
+    ],
+    "rolls": [
+      {
+        "at": "2026-07-03 01:35:00+00:00",
+        "to": "MCLG27"
+      }
+    ],
+    "ret_nan_share": 0.14037267080745341,
+    "ret_std_5m": 0.0018477008647453318,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "NG": {
+    "code": "NG",
+    "rows": 24080,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 62,
+    "window_coverage_median": 0.875,
+    "window_median_volume_per_bar": 21.0,
+    "contracts_used": [
+      "NGF27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.028696013289036544,
+    "ret_std_5m": 0.0012107074403307058,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "QM": {
+    "code": "QM",
+    "rows": 1092,
+    "first": "2026-07-01 11:55:00+00:00",
+    "last": "2026-11-27 14:55:00+00:00",
+    "sessions": 77,
+    "window_days": 31,
+    "window_good_days": 0,
+    "window_coverage_median": 0.05555555555555555,
+    "window_median_volume_per_bar": 1.0,
+    "contracts_used": [
+      "QMF27",
+      "QMG27"
+    ],
+    "rolls": [
+      {
+        "at": "2026-07-12 23:45:00+00:00",
+        "to": "QMG27"
+      }
+    ],
+    "ret_nan_share": 0.46886446886446886,
+    "ret_std_5m": 0.002972752846657444,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "RB": {
+    "code": "RB",
+    "rows": 24955,
+    "first": "2026-07-01 01:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 90,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 32.0,
+    "contracts_used": [
+      "RBF27",
+      "RBZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-12 23:00:00+00:00",
+        "to": "RBF27"
+      }
+    ],
+    "ret_nan_share": 0.022680825485874575,
+    "ret_std_5m": 0.0014095529012103354,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "DX": {
+    "code": "DX",
+    "rows": 16026,
+    "first": "2026-07-01 06:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 129,
+    "window_days": 92,
+    "window_good_days": 60,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 33.0,
+    "contracts_used": [
+      "DXZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.036939972544615,
+    "ret_std_5m": 0.00021453592504581503,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "EMD": {
+    "code": "EMD",
+    "rows": 11285,
+    "first": "2026-08-25 13:35:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 74,
+    "window_days": 55,
+    "window_good_days": 16,
+    "window_coverage_median": 0.7222222222222222,
+    "window_median_volume_per_bar": 4.0,
+    "contracts_used": [
+      "EMDZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.044483828090385466,
+    "ret_std_5m": 0.0007473202653906334,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ES": {
+    "code": "ES",
+    "rows": 23461,
+    "first": "2026-07-01 00:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 61,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1016.5,
+    "contracts_used": [
+      "ESZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.035761476492903115,
+    "ret_std_5m": 0.0005847928502039884,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FDX": {
+    "code": "FDX",
+    "rows": 12863,
+    "first": "2026-07-03 08:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 110,
+    "window_days": 76,
+    "window_good_days": 55,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 149.0,
+    "contracts_used": [
+      "FDXZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.022545284925756044,
+    "ret_std_5m": 0.0006228192617343136,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FDXM": {
+    "code": "FDXM",
+    "rows": 13075,
+    "first": "2026-07-01 06:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 120,
+    "window_days": 88,
+    "window_good_days": 55,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 151.0,
+    "contracts_used": [
+      "FDXMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.02684512428298279,
+    "ret_std_5m": 0.0006280337417314652,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FDXS": {
+    "code": "FDXS",
+    "rows": 13370,
+    "first": "2026-07-01 08:10:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 127,
+    "window_days": 102,
+    "window_good_days": 55,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 110.5,
+    "contracts_used": [
+      "FDXSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04712041884816754,
+    "ret_std_5m": 0.0006540878106929507,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FESB": {
+    "code": "FESB",
+    "rows": 12388,
+    "first": "2026-08-04 15:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 76,
+    "window_days": 62,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 574.0,
+    "contracts_used": [
+      "FESBZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.018727801097836616,
+    "ret_std_5m": 0.0010984147885276163,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FESX": {
+    "code": "FESX",
+    "rows": 15257,
+    "first": "2026-07-01 12:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 104,
+    "window_good_days": 58,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1870.0,
+    "contracts_used": [
+      "FESXZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.03998164776823753,
+    "ret_std_5m": 0.0006411397020139871,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FMCH": {
+    "code": "FMCH",
+    "rows": 6206,
+    "first": "2026-09-09 03:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 70,
+    "window_days": 58,
+    "window_good_days": 8,
+    "window_coverage_median": 0.6111111111111112,
+    "window_median_volume_per_bar": 8.0,
+    "contracts_used": [
+      "FMCHZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.11053818884950048,
+    "ret_std_5m": 0.001147249893342461,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FMWO": {
+    "code": "FMWO",
+    "rows": 7985,
+    "first": "2026-09-04 16:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 72,
+    "window_days": 58,
+    "window_good_days": 10,
+    "window_coverage_median": 0.7083333333333333,
+    "window_median_volume_per_bar": 24.0,
+    "contracts_used": [
+      "FMWOZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04846587351283657,
+    "ret_std_5m": 0.0007398064452526353,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FSMI": {
+    "code": "FSMI",
+    "rows": 9482,
+    "first": "2026-07-14 14:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 95,
+    "window_days": 72,
+    "window_good_days": 30,
+    "window_coverage_median": 0.6666666666666666,
+    "window_median_volume_per_bar": 146.5,
+    "contracts_used": [
+      "FSMIZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.019194262813752375,
+    "ret_std_5m": 0.0006296501422595064,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FSTB": {
+    "code": "FSTB",
+    "rows": 5901,
+    "first": "2026-09-01 09:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 67,
+    "window_days": 54,
+    "window_good_days": 7,
+    "window_coverage_median": 0.625,
+    "window_median_volume_per_bar": 29.0,
+    "contracts_used": [
+      "FSTBZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.03507880020335536,
+    "ret_std_5m": 0.001211507837235861,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FVS": {
+    "code": "FVS",
+    "rows": 7802,
+    "first": "2026-07-02 14:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 124,
+    "window_days": 92,
+    "window_good_days": 3,
+    "window_coverage_median": 0.3333333333333333,
+    "window_median_volume_per_bar": 14.0,
+    "contracts_used": [
+      "FVSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.10625480645988208,
+    "ret_std_5m": 0.003441848693506701,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FXXP": {
+    "code": "FXXP",
+    "rows": 11857,
+    "first": "2026-09-07 06:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 72,
+    "window_days": 60,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 286.0,
+    "contracts_used": [
+      "FXXPZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.023277388884203425,
+    "ret_std_5m": 0.0005810312162596813,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "HSI": {
+    "code": "HSI",
+    "rows": 6350,
+    "first": "2026-07-02 01:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 126,
+    "window_days": 103,
+    "window_good_days": 9,
+    "window_coverage_median": 0.25,
+    "window_median_volume_per_bar": 3.0,
+    "contracts_used": [
+      "HSIZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.2022047244094488,
+    "ret_std_5m": 0.0012720872618903192,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "M2K": {
+    "code": "M2K",
+    "rows": 19987,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 107,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 56.0,
+    "contracts_used": [
+      "M2KZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.05443538299894932,
+    "ret_std_5m": 0.000776922064355717,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MEM": {
+    "code": "MEM",
+    "rows": 14595,
+    "first": "2026-07-14 12:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 78,
+    "window_days": 60,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 227.0,
+    "contracts_used": [
+      "MEMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.01171634121274409,
+    "ret_std_5m": 0.0010319721928479318,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MES": {
+    "code": "MES",
+    "rows": 26790,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 72,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 604.0,
+    "contracts_used": [
+      "MESZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.01347517730496454,
+    "ret_std_5m": 0.0005575610738628191,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MFS": {
+    "code": "MFS",
+    "rows": 12487,
+    "first": "2026-08-19 14:50:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 75,
+    "window_days": 59,
+    "window_good_days": 52,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 30.0,
+    "contracts_used": [
+      "MFSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.023304236405862096,
+    "ret_std_5m": 0.0006382727076018606,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MNQ": {
+    "code": "MNQ",
+    "rows": 28920,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 106,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 2012.0,
+    "contracts_used": [
+      "MNQZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.004322268326417704,
+    "ret_std_5m": 0.0008801597028603134,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MYM": {
+    "code": "MYM",
+    "rows": 21407,
+    "first": "2026-07-01 00:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 58,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 105.0,
+    "contracts_used": [
+      "MYMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04886252160508245,
+    "ret_std_5m": 0.0005805057461761217,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "NIY": {
+    "code": "NIY",
+    "rows": 16409,
+    "first": "2026-08-11 16:25:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 90,
+    "window_days": 66,
+    "window_good_days": 59,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 73.0,
+    "contracts_used": [
+      "NIYZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.01078676336156987,
+    "ret_std_5m": 0.001189074145108451,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "NKD": {
+    "code": "NKD",
+    "rows": 15397,
+    "first": "2026-07-31 14:40:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 91,
+    "window_days": 64,
+    "window_good_days": 58,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 12.5,
+    "contracts_used": [
+      "NKDZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.013314282002987595,
+    "ret_std_5m": 0.0012381958134606052,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "NQ": {
+    "code": "NQ",
+    "rows": 24606,
+    "first": "2026-07-01 00:25:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 58,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 510.0,
+    "contracts_used": [
+      "NQZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.02596927578639356,
+    "ret_std_5m": 0.0009454991175785392,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "RTY": {
+    "code": "RTY",
+    "rows": 18158,
+    "first": "2026-07-01 01:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 129,
+    "window_days": 103,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 108.0,
+    "contracts_used": [
+      "RTYZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04857363145720894,
+    "ret_std_5m": 0.0007637080589970921,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SFC": {
+    "code": "SFC",
+    "rows": 4989,
+    "first": "2026-07-03 02:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 111,
+    "window_days": 86,
+    "window_good_days": 7,
+    "window_coverage_median": 0.2222222222222222,
+    "window_median_volume_per_bar": 10.0,
+    "contracts_used": [
+      "SFCZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.16596512327119664,
+    "ret_std_5m": 0.0016659124595028584,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SNK": {
+    "code": "SNK",
+    "rows": 15568,
+    "first": "2026-07-01 00:45:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 114,
+    "window_days": 73,
+    "window_good_days": 60,
+    "window_coverage_median": 0.9444444444444444,
+    "window_median_volume_per_bar": 51.0,
+    "contracts_used": [
+      "SNKZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.015095066803699897,
+    "ret_std_5m": 0.0011958801917784717,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SSG": {
+    "code": "SSG",
+    "rows": 1419,
+    "first": "2026-07-17 08:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 34,
+    "window_days": 21,
+    "window_good_days": 5,
+    "window_coverage_median": 0.05555555555555555,
+    "window_median_volume_per_bar": 180.0,
+    "contracts_used": [
+      "SSGZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.1226215644820296,
+    "ret_std_5m": 0.0009917748873714955,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "TWN": {
+    "code": "TWN",
+    "rows": 2127,
+    "first": "2026-09-11 05:40:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 35,
+    "window_days": 21,
+    "window_good_days": 6,
+    "window_coverage_median": 0.3333333333333333,
+    "window_median_volume_per_bar": 9.0,
+    "contracts_used": [
+      "TWNZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.09543958627174425,
+    "ret_std_5m": 0.0038218940997596863,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "VX": {
+    "code": "VX",
+    "rows": 18097,
+    "first": "2026-07-01 01:10:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 107,
+    "window_good_days": 26,
+    "window_coverage_median": 0.4166666666666667,
+    "window_median_volume_per_bar": 13.0,
+    "contracts_used": [
+      "VXZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.06592252859589988,
+    "ret_std_5m": 0.002773614588011046,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "VXM": {
+    "code": "VXM",
+    "rows": 4611,
+    "first": "2026-09-03 10:50:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 75,
+    "window_days": 49,
+    "window_good_days": 8,
+    "window_coverage_median": 0.08333333333333333,
+    "window_median_volume_per_bar": 4.0,
+    "contracts_used": [
+      "VXMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.15788332248969855,
+    "ret_std_5m": 0.005196295526952334,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "YM": {
+    "code": "YM",
+    "rows": 18327,
+    "first": "2026-07-01 02:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 129,
+    "window_days": 106,
+    "window_good_days": 56,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 95.0,
+    "contracts_used": [
+      "YMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.05063567414197632,
+    "ret_std_5m": 0.0005860890609900997,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6A": {
+    "code": "6A",
+    "rows": 18561,
+    "first": "2026-07-01 00:40:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 102,
+    "window_good_days": 64,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 156.0,
+    "contracts_used": [
+      "6AZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.038898766230267764,
+    "ret_std_5m": 0.0002852979356366661,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6B": {
+    "code": "6B",
+    "rows": 18116,
+    "first": "2026-07-01 01:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 129,
+    "window_days": 104,
+    "window_good_days": 63,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 188.0,
+    "contracts_used": [
+      "6BZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.03587988518436741,
+    "ret_std_5m": 0.00021750064896630734,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6C": {
+    "code": "6C",
+    "rows": 19389,
+    "first": "2026-07-01 01:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 60,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 123.0,
+    "contracts_used": [
+      "6CZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.045077105575326216,
+    "ret_std_5m": 0.00018171099508547324,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6E": {
+    "code": "6E",
+    "rows": 20688,
+    "first": "2026-07-01 00:35:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 65,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 391.0,
+    "contracts_used": [
+      "6EZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04741879350348028,
+    "ret_std_5m": 0.00022360432981290618,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6J": {
+    "code": "6J",
+    "rows": 20685,
+    "first": "2026-07-01 00:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 65,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 307.0,
+    "contracts_used": [
+      "6JZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.045346869712351946,
+    "ret_std_5m": 0.000347699300389037,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6L": {
+    "code": "6L",
+    "rows": 6135,
+    "first": "2026-09-30 14:35:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 51,
+    "window_days": 30,
+    "window_good_days": 8,
+    "window_coverage_median": 0.6666666666666666,
+    "window_median_volume_per_bar": 7.0,
+    "contracts_used": [
+      "6LZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.05118174409127954,
+    "ret_std_5m": 0.0011789771711054591,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6M": {
+    "code": "6M",
+    "rows": 16325,
+    "first": "2026-07-01 14:10:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 105,
+    "window_days": 70,
+    "window_good_days": 61,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 98.0,
+    "contracts_used": [
+      "6MZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.016355283307810106,
+    "ret_std_5m": 0.0004288356972024023,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6N": {
+    "code": "6N",
+    "rows": 17791,
+    "first": "2026-07-01 15:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 126,
+    "window_days": 97,
+    "window_good_days": 63,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 69.0,
+    "contracts_used": [
+      "6NZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.028497554943510764,
+    "ret_std_5m": 0.0003221477154522785,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6S": {
+    "code": "6S",
+    "rows": 17761,
+    "first": "2026-07-01 12:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 124,
+    "window_days": 89,
+    "window_good_days": 64,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 68.0,
+    "contracts_used": [
+      "6SZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.02657508023196892,
+    "ret_std_5m": 0.00027865179022026345,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "6Z": {
+    "code": "6Z",
+    "rows": 9612,
+    "first": "2026-08-11 06:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 84,
+    "window_days": 66,
+    "window_good_days": 22,
+    "window_coverage_median": 0.7361111111111112,
+    "window_median_volume_per_bar": 8.5,
+    "contracts_used": [
+      "6ZZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.08926342072409488,
+    "ret_std_5m": 0.0005640675097611077,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "E7": {
+    "code": "E7",
+    "rows": 14244,
+    "first": "2026-07-06 23:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 122,
+    "window_days": 80,
+    "window_good_days": 56,
+    "window_coverage_median": 0.9583333333333333,
+    "window_median_volume_per_bar": 8.0,
+    "contracts_used": [
+      "E7Z26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.038121314237573714,
+    "ret_std_5m": 0.0002375241490069003,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "HCUS": {
+    "code": "HCUS",
+    "rows": 17551,
+    "first": "2026-07-01 01:45:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 76,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 117.0,
+    "contracts_used": [
+      "HCUSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.04506865705657797,
+    "ret_std_5m": 8.122528209064236e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "IU": {
+    "code": "IU",
+    "rows": 1894,
+    "first": "2026-09-20 23:30:00+00:00",
+    "last": "2026-11-27 14:50:00+00:00",
+    "sessions": 30,
+    "window_days": 24,
+    "window_good_days": 4,
+    "window_coverage_median": 0.2777777777777778,
+    "window_median_volume_per_bar": 6.0,
+    "contracts_used": [
+      "IUF27",
+      "IUZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-10-28 10:35:00+00:00",
+        "to": "IUF27"
+      }
+    ],
+    "ret_nan_share": 0.13199577613516367,
+    "ret_std_5m": 0.00032452396538271334,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "M6A": {
+    "code": "M6A",
+    "rows": 15288,
+    "first": "2026-07-06 22:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 124,
+    "window_days": 97,
+    "window_good_days": 54,
+    "window_coverage_median": 0.8611111111111112,
+    "window_median_volume_per_bar": 7.0,
+    "contracts_used": [
+      "M6AZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.05023547880690738,
+    "ret_std_5m": 0.000329288881024749,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "M6B": {
+    "code": "M6B",
+    "rows": 11984,
+    "first": "2026-07-06 23:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 123,
+    "window_days": 93,
+    "window_good_days": 22,
+    "window_coverage_median": 0.6388888888888888,
+    "window_median_volume_per_bar": 5.0,
+    "contracts_used": [
+      "M6BZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.0892022696929239,
+    "ret_std_5m": 0.0002691967283244,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "M6E": {
+    "code": "M6E",
+    "rows": 20907,
+    "first": "2026-07-06 22:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 125,
+    "window_days": 103,
+    "window_good_days": 63,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 30.0,
+    "contracts_used": [
+      "M6EZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.046682929162481464,
+    "ret_std_5m": 0.00022735100756634088,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MCD": {
+    "code": "MCD",
+    "rows": 12628,
+    "first": "2026-07-06 22:50:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 125,
+    "window_days": 91,
+    "window_good_days": 17,
+    "window_coverage_median": 0.6388888888888888,
+    "window_median_volume_per_bar": 4.0,
+    "contracts_used": [
+      "MCDZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.07047830218561926,
+    "ret_std_5m": 0.0002274533452092739,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MKU": {
+    "code": "MKU",
+    "rows": 5531,
+    "first": "2026-07-01 01:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 109,
+    "window_days": 77,
+    "window_good_days": 13,
+    "window_coverage_median": 0.1111111111111111,
+    "window_median_volume_per_bar": 20.0,
+    "contracts_used": [
+      "MKUZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.11968902549267764,
+    "ret_std_5m": 0.0005618305770857169,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "RP": {
+    "code": "RP",
+    "rows": 11001,
+    "first": "2026-07-01 09:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 90,
+    "window_days": 65,
+    "window_good_days": 41,
+    "window_coverage_median": 0.8333333333333334,
+    "window_median_volume_per_bar": 10.0,
+    "contracts_used": [
+      "RPZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.07181165348604672,
+    "ret_std_5m": 0.00015090197625888617,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SUC": {
+    "code": "SUC",
+    "rows": 24892,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 107,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 241.0,
+    "contracts_used": [
+      "SUCZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.017596014783866302,
+    "ret_std_5m": 7.169114647303107e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "HG": {
+    "code": "HG",
+    "rows": 26327,
+    "first": "2026-07-01 00:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 86,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 68.0,
+    "contracts_used": [
+      "HGH27",
+      "HGZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-25 23:00:00+00:00",
+        "to": "HGH27"
+      }
+    ],
+    "ret_nan_share": 0.017738443423101758,
+    "ret_std_5m": 0.0009533622786531406,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MHG": {
+    "code": "MHG",
+    "rows": 9904,
+    "first": "2026-07-01 03:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 127,
+    "window_days": 83,
+    "window_good_days": 10,
+    "window_coverage_median": 0.4444444444444444,
+    "window_median_volume_per_bar": 3.0,
+    "contracts_used": [
+      "MHGH27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.13974151857835218,
+    "ret_std_5m": 0.0013551498562453692,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "GF": {
+    "code": "GF",
+    "rows": 5483,
+    "first": "2026-07-01 13:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 0,
+    "window_good_days": 0,
+    "window_coverage_median": 0.0,
+    "window_median_volume_per_bar": 0.0,
+    "contracts_used": [
+      "GFF27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.020791537479482036,
+    "ret_std_5m": 0.001423039743944369,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "HE": {
+    "code": "HE",
+    "rows": 5731,
+    "first": "2026-07-01 13:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 0,
+    "window_good_days": 0,
+    "window_coverage_median": 0.0,
+    "window_median_volume_per_bar": 0.0,
+    "contracts_used": [
+      "HEG27",
+      "HEZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-17 14:30:00+00:00",
+        "to": "HEG27"
+      }
+    ],
+    "ret_nan_share": 0.01832140987611237,
+    "ret_std_5m": 0.0017500671693345875,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "LE": {
+    "code": "LE",
+    "rows": 5732,
+    "first": "2026-07-01 13:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 0,
+    "window_good_days": 0,
+    "window_coverage_median": 0.0,
+    "window_median_volume_per_bar": 0.0,
+    "contracts_used": [
+      "LEG27",
+      "LEZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-16 14:30:00+00:00",
+        "to": "LEG27"
+      }
+    ],
+    "ret_nan_share": 0.0183182135380321,
+    "ret_std_5m": 0.0011434110861823744,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "GC": {
+    "code": "GC",
+    "rows": 29028,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 104,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 342.0,
+    "contracts_used": [
+      "GCG27",
+      "GCZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "GCG27"
+      }
+    ],
+    "ret_nan_share": 0.004960727573377429,
+    "ret_std_5m": 0.000856053982237493,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MGC": {
+    "code": "MGC",
+    "rows": 28972,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 105,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 643.0,
+    "contracts_used": [
+      "MGCG27",
+      "MGCZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "MGCG27"
+      }
+    ],
+    "ret_nan_share": 0.0050393483363247275,
+    "ret_std_5m": 0.0008574273580453864,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "MSI": {
+    "code": "MSI",
+    "rows": 1937,
+    "first": "2026-07-01 03:35:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 127,
+    "window_days": 67,
+    "window_good_days": 0,
+    "window_coverage_median": 0.05555555555555555,
+    "window_median_volume_per_bar": 1.0,
+    "contracts_used": [
+      "MSIF27",
+      "MSIH27",
+      "MSIK27"
+    ],
+    "rolls": [
+      {
+        "at": "2026-07-12 22:15:00+00:00",
+        "to": "MSIH27"
+      },
+      {
+        "at": "2026-07-20 08:25:00+00:00",
+        "to": "MSIK27"
+      }
+    ],
+    "ret_nan_share": 0.541042849767682,
+    "ret_std_5m": 0.0038704255730257642,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "PA": {
+    "code": "PA",
+    "rows": 19259,
+    "first": "2026-07-01 01:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 107,
+    "window_good_days": 68,
+    "window_coverage_median": 0.9722222222222222,
+    "window_median_volume_per_bar": 16.0,
+    "contracts_used": [
+      "PAH27",
+      "PAZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "PAH27"
+      }
+    ],
+    "ret_nan_share": 0.04527753258216938,
+    "ret_std_5m": 0.0017314377199906107,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "PL": {
+    "code": "PL",
+    "rows": 19698,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 53,
+    "window_coverage_median": 0.7638888888888888,
+    "window_median_volume_per_bar": 28.0,
+    "contracts_used": [
+      "PLF27"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.06274748705452331,
+    "ret_std_5m": 0.0016451636743128814,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SI": {
+    "code": "SI",
+    "rows": 26461,
+    "first": "2026-07-01 00:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 82,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 74.0,
+    "contracts_used": [
+      "SIH27",
+      "SIZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "SIH27"
+      }
+    ],
+    "ret_nan_share": 0.0167416197422622,
+    "ret_std_5m": 0.0016891268495655243,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FBTP": {
+    "code": "FBTP",
+    "rows": 9345,
+    "first": "2026-07-01 13:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 125,
+    "window_days": 99,
+    "window_good_days": 42,
+    "window_coverage_median": 0.6666666666666666,
+    "window_median_volume_per_bar": 1524.0,
+    "contracts_used": [
+      "FBTPZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.03392188336008561,
+    "ret_std_5m": 0.0004004864111268088,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FBTS": {
+    "code": "FBTS",
+    "rows": 8631,
+    "first": "2026-08-21 11:15:00+00:00",
+    "last": "2026-11-27 22:00:00+00:00",
+    "sessions": 84,
+    "window_days": 67,
+    "window_good_days": 39,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1163.0,
+    "contracts_used": [
+      "FBTSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.010659251535163944,
+    "ret_std_5m": 0.0001269601245072961,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FF": {
+    "code": "FF",
+    "rows": 15045,
+    "first": "2026-07-01 00:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 1,
+    "window_coverage_median": 0.4722222222222222,
+    "window_median_volume_per_bar": 86.5,
+    "contracts_used": [
+      "FFF27",
+      "FFZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-07-02 22:05:00+00:00",
+        "to": "FFF27"
+      }
+    ],
+    "ret_nan_share": 0.1167165171153207,
+    "ret_std_5m": 3.622772138692413e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FGBL": {
+    "code": "FGBL",
+    "rows": 17315,
+    "first": "2026-07-01 00:15:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 104,
+    "window_good_days": 69,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 4463.0,
+    "contracts_used": [
+      "FGBLZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.02922321686399076,
+    "ret_std_5m": 0.00023365757505840773,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FGBM": {
+    "code": "FGBM",
+    "rows": 16248,
+    "first": "2026-07-09 09:45:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 106,
+    "window_days": 82,
+    "window_good_days": 68,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 3872.0,
+    "contracts_used": [
+      "FGBMZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.015571147218119153,
+    "ret_std_5m": 0.0001565335053068402,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FGBS": {
+    "code": "FGBS",
+    "rows": 15279,
+    "first": "2026-08-17 01:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 90,
+    "window_days": 75,
+    "window_good_days": 69,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 3471.0,
+    "contracts_used": [
+      "FGBSZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.017016820472544016,
+    "ret_std_5m": 6.942812651269257e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FGBX": {
+    "code": "FGBX",
+    "rows": 15944,
+    "first": "2026-07-06 14:05:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 118,
+    "window_days": 86,
+    "window_good_days": 65,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 663.0,
+    "contracts_used": [
+      "FGBXZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.0192548921224285,
+    "ret_std_5m": 0.00046113255341831714,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "FOAT": {
+    "code": "FOAT",
+    "rows": 15918,
+    "first": "2026-07-22 15:30:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 97,
+    "window_days": 77,
+    "window_good_days": 67,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1292.0,
+    "contracts_used": [
+      "FOATZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.012878502324412615,
+    "ret_std_5m": 0.00036311322997055945,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SJB": {
+    "code": "SJB",
+    "rows": 7969,
+    "first": "2026-07-22 23:45:00+00:00",
+    "last": "2026-11-27 14:55:00+00:00",
+    "sessions": 87,
+    "window_days": 68,
+    "window_good_days": 11,
+    "window_coverage_median": 0.6111111111111112,
+    "window_median_volume_per_bar": 10.0,
+    "contracts_used": [
+      "SJBZ26"
+    ],
+    "rolls": [],
+    "ret_nan_share": 0.12435688292132012,
+    "ret_std_5m": 0.00024156911605411412,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SR1": {
+    "code": "SR1",
+    "rows": 16920,
+    "first": "2026-07-01 01:05:00+00:00",
+    "last": "2026-11-27 14:55:00+00:00",
+    "sessions": 129,
+    "window_days": 108,
+    "window_good_days": 6,
+    "window_coverage_median": 0.5277777777777778,
+    "window_median_volume_per_bar": 34.0,
+    "contracts_used": [
+      "SR1X26",
+      "SR1Z26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-09 23:00:00+00:00",
+        "to": "SR1Z26"
+      }
+    ],
+    "ret_nan_share": 0.0828014184397163,
+    "ret_std_5m": 3.271756327632042e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "SR3": {
+    "code": "SR3",
+    "rows": 24107,
+    "first": "2026-07-01 00:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 108,
+    "window_good_days": 83,
+    "window_coverage_median": 0.8611111111111112,
+    "window_median_volume_per_bar": 693.5,
+    "contracts_used": [
+      "SR3H27",
+      "SR3U26",
+      "SR3Z26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-07-02 22:00:00+00:00",
+        "to": "SR3Z26"
+      },
+      {
+        "at": "2026-11-10 23:00:00+00:00",
+        "to": "SR3H27"
+      }
+    ],
+    "ret_nan_share": 0.028124611108806572,
+    "ret_std_5m": 3.9222644062290633e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "TN": {
+    "code": "TN",
+    "rows": 21011,
+    "first": "2026-07-08 05:50:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 110,
+    "window_days": 80,
+    "window_good_days": 77,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1045.0,
+    "contracts_used": [
+      "TNH27",
+      "TNZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "TNH27"
+      }
+    ],
+    "ret_nan_share": 0.007948217600304602,
+    "ret_std_5m": 0.00027309303196212546,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "UB": {
+    "code": "UB",
+    "rows": 20357,
+    "first": "2026-07-13 14:25:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 112,
+    "window_days": 84,
+    "window_good_days": 73,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 541.0,
+    "contracts_used": [
+      "UBH27",
+      "UBZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "UBH27"
+      }
+    ],
+    "ret_nan_share": 0.013017635211475169,
+    "ret_std_5m": 0.00048807958898132426,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZB": {
+    "code": "ZB",
+    "rows": 22102,
+    "first": "2026-07-01 01:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 130,
+    "window_days": 106,
+    "window_good_days": 76,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 576.0,
+    "contracts_used": [
+      "ZBH27",
+      "ZBZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "ZBH27"
+      }
+    ],
+    "ret_nan_share": 0.02660392724640304,
+    "ret_std_5m": 0.0004365807535833632,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZF": {
+    "code": "ZF",
+    "rows": 21720,
+    "first": "2026-07-01 14:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 128,
+    "window_days": 91,
+    "window_good_days": 77,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 2027.0,
+    "contracts_used": [
+      "ZFH27",
+      "ZFZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "ZFH27"
+      }
+    ],
+    "ret_nan_share": 0.016620626151012893,
+    "ret_std_5m": 0.00015479735916926912,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZN": {
+    "code": "ZN",
+    "rows": 22338,
+    "first": "2026-07-01 00:20:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 129,
+    "window_days": 104,
+    "window_good_days": 78,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 3042.0,
+    "contracts_used": [
+      "ZNH27",
+      "ZNZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "ZNH27"
+      }
+    ],
+    "ret_nan_share": 0.025472289372369953,
+    "ret_std_5m": 0.00023735812891682588,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  },
+  "ZT": {
+    "code": "ZT",
+    "rows": 20681,
+    "first": "2026-07-01 12:00:00+00:00",
+    "last": "2026-11-27 15:00:00+00:00",
+    "sessions": 126,
+    "window_days": 90,
+    "window_good_days": 72,
+    "window_coverage_median": 1.0,
+    "window_median_volume_per_bar": 1292.0,
+    "contracts_used": [
+      "ZTH27",
+      "ZTZ26"
+    ],
+    "rolls": [
+      {
+        "at": "2026-11-26 23:00:00+00:00",
+        "to": "ZTH27"
+      }
+    ],
+    "ret_nan_share": 0.018084231903679707,
+    "ret_std_5m": 7.043519451654248e-05,
+    "roll_rule": "highest previous-business-day volume among collected listed contracts; ratio back-adjusted adj_close for features; returns across rolls set to NaN"
+  }
+}

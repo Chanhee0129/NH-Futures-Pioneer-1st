@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-11-29T03:11:08+09:00",
+  "strategies": [
+    {
+      "factor_id": "BASE-TSMOM-CL",
+      "expr": "cumret(\"CL\", 12)",
+      "target": {
+        "type": "single",
+        "product": "CL"
+      },
+      "config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.5,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "B3-NET-MGC",
+      "expr": "w_SI * cumret(\"SI\", 3) + w_ZN * cumret(\"ZN\", 3)",
+      "target": {
+        "type": "single",
+        "product": "MGC"
+      },
+      "config": {
+        "horizon_bars": 12,
+        "threshold_z": 2.0,
+        "direction": 1
+      }
+    },
+    {
+      "factor_id": "B3-NET-RB",
+      "expr": "w_CL * cumret(\"CL\", 3)",
+      "target": {
+        "type": "single",
+        "product": "RB"
+      },
+      "config": {
+        "horizon_bars": 12,
+        "threshold_z": 1.0,
+        "direction": 1
+      }
+    }
+  ]
+}

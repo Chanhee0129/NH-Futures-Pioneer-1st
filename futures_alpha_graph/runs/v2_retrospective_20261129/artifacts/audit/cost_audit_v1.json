@@ -1,0 +1,2709 @@
+{
+  "generated_at": "2026-11-29T03:05:32+09:00",
+  "run": "runs/v1_20261129_0250",
+  "commission_evidence": {
+    "assumption": "base 2.5 USD per contract per side, stressed 3.75 (configs/research*.json)",
+    "observed": "NH DEMO fills in this repository (week03 README, MCLZ26 micro WTI, Nov 2026): 4 USD round trip per contract = 2 USD per side",
+    "verdict": "assumption is above the one observed micro-contract fee; NO NH fee evidence exists for full-size contracts (CL, FOAT, FGBL, ZN, SI ...), where exchange + clearing fees are usually higher, so costs for full-size legs may be UNDER-stated"
+  },
+  "spec_check": [
+    {
+      "code": "CL",
+      "reference": "NYMEX WTI 1,000 bbl",
+      "ref_tick": 0.01,
+      "ref_tick_value": 10.0,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.01,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.01,
+      "nh_tick_value": 10.0,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "HO",
+      "reference": "NYMEX ULSD 42,000 gal",
+      "ref_tick": 0.0001,
+      "ref_tick_value": 4.2,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.0001,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.0001,
+      "nh_tick_value": 4.2,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "RB",
+      "reference": "NYMEX RBOB 42,000 gal",
+      "ref_tick": 0.0001,
+      "ref_tick_value": 4.2,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.0001,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.0001,
+      "nh_tick_value": 4.2,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "NG",
+      "reference": "NYMEX NG 10,000 MMBtu",
+      "ref_tick": 0.001,
+      "ref_tick_value": 10.0,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.001,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.001,
+      "nh_tick_value": 10.0,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "MGC",
+      "reference": "COMEX Micro Gold 10 oz",
+      "ref_tick": 0.1,
+      "ref_tick_value": 1.0,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.1,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.1,
+      "nh_tick_value": 1.0,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "GC",
+      "reference": "COMEX Gold 100 oz",
+      "ref_tick": 0.1,
+      "ref_tick_value": 10.0,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.1,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.1,
+      "nh_tick_value": 10.0,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "SI",
+      "reference": "COMEX Silver 5,000 oz",
+      "ref_tick": 0.005,
+      "ref_tick_value": 25.0,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.005,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.005,
+      "nh_tick_value": 25.0,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "HG",
+      "reference": "COMEX Copper 25,000 lb",
+      "ref_tick": 0.0005,
+      "ref_tick_value": 12.5,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.0005,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.0005,
+      "nh_tick_value": 12.5,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "MES",
+      "reference": "CME Micro E-mini S&P $5 x index",
+      "ref_tick": 0.25,
+      "ref_tick_value": 1.25,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.25,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.25,
+      "nh_tick_value": 1.25,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "MNQ",
+      "reference": "CME Micro Nasdaq $2 x index",
+      "ref_tick": 0.25,
+      "ref_tick_value": 0.5,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.25,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.25,
+      "nh_tick_value": 0.5,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZN",
+      "reference": "CBOT 10Y Note $100k",
+      "ref_tick": 0.015625,
+      "ref_tick_value": 15.625,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.015625,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.015625,
+      "nh_tick_value": 15.625,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZF",
+      "reference": "CBOT 5Y Note $100k",
+      "ref_tick": 0.0078125,
+      "ref_tick_value": 7.8125,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.0078125,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.0078125,
+      "nh_tick_value": 7.8125,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZT",
+      "reference": "CBOT 2Y Note $200k",
+      "ref_tick": 0.00390625,
+      "ref_tick_value": 7.8125,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.00390625,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.00390625,
+      "nh_tick_value": 7.8125,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZB",
+      "reference": "CBOT Bond $100k",
+      "ref_tick": 0.03125,
+      "ref_tick_value": 31.25,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.03125,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.03125,
+      "nh_tick_value": 31.25,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "FGBL",
+      "reference": "Eurex Bund EUR 100k",
+      "ref_tick": 0.01,
+      "ref_tick_value": 10.0,
+      "ref_currency": "EUR",
+      "nh_tick_quote": 0.01,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.01,
+      "nh_tick_value": 10.0,
+      "nh_currency": "EUR",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "FOAT",
+      "reference": "Eurex OAT EUR 100k",
+      "ref_tick": 0.01,
+      "ref_tick_value": 10.0,
+      "ref_currency": "EUR",
+      "nh_tick_quote": 0.01,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.01,
+      "nh_tick_value": 10.0,
+      "nh_currency": "EUR",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "FGBM",
+      "reference": "Eurex Bobl EUR 100k",
+      "ref_tick": 0.01,
+      "ref_tick_value": 10.0,
+      "ref_currency": "EUR",
+      "nh_tick_quote": 0.01,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.01,
+      "nh_tick_value": 10.0,
+      "nh_currency": "EUR",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "FGBS",
+      "reference": "Eurex Schatz EUR 100k",
+      "ref_tick": 0.005,
+      "ref_tick_value": 5.0,
+      "ref_currency": "EUR",
+      "nh_tick_quote": 0.005,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 0.005,
+      "nh_tick_value": 5.0,
+      "nh_currency": "EUR",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "6E",
+      "reference": "CME EUR 125,000",
+      "ref_tick": 5e-05,
+      "ref_tick_value": 6.25,
+      "ref_currency": "USD",
+      "nh_tick_quote": 5e-05,
+      "nh_price_adj": 1.0,
+      "nh_tick_true": 5e-05,
+      "nh_tick_value": 6.25,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "6J",
+      "reference": "CME JPY 12.5m (quote per 100 JPY on NH)",
+      "ref_tick": 5e-07,
+      "ref_tick_value": 6.25,
+      "ref_currency": "USD",
+      "nh_tick_quote": 4.9999999999999996e-05,
+      "nh_price_adj": 0.01,
+      "nh_tick_true": 5e-07,
+      "nh_tick_value": 6.25,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZC",
+      "reference": "CBOT Corn 5,000 bu (NH quote in cents)",
+      "ref_tick": 0.0025,
+      "ref_tick_value": 12.5,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.25,
+      "nh_price_adj": 0.01,
+      "nh_tick_true": 0.0025,
+      "nh_tick_value": 12.5,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    },
+    {
+      "code": "ZS",
+      "reference": "CBOT Soybeans 5,000 bu (cents)",
+      "ref_tick": 0.0025,
+      "ref_tick_value": 12.5,
+      "ref_currency": "USD",
+      "nh_tick_quote": 0.25,
+      "nh_price_adj": 0.01,
+      "nh_tick_true": 0.0025,
+      "nh_tick_value": 12.5,
+      "nh_currency": "USD",
+      "tick_ok": true,
+      "tick_value_ok": true,
+      "currency_ok": true
+    }
+  ],
+  "factors": {
+    "B0-REL-S09-PAIRZ": {
+      "n_trades": 28,
+      "trading_days": 18,
+      "trades_per_day": 1.5555555555555556,
+      "avg_contract_sides_per_trade": 9.428571428571429,
+      "qty_patterns": {
+        "(1, 2)": 17,
+        "(2, 5)": 7,
+        "(3, 5)": 4
+      },
+      "commission_per_trade": 23.571428571428573,
+      "spread_slippage_per_trade": 9.482142857142858,
+      "cost_per_trade": 33.05357142857143,
+      "gross_per_trade": 9.75,
+      "net_per_trade": -23.303571428571427,
+      "gross_total": 273.0,
+      "cost_total": 925.5,
+      "net_total": -652.5,
+      "cost_to_abs_gross": 3.39010989010989,
+      "churn_share": 0.14285714285714285,
+      "churn_cost": 112.5,
+      "avg_hold_min": 53.57142857142857,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 18,
+          "gross": -123.75,
+          "net": -753.75
+        },
+        "validation": {
+          "n": 10,
+          "gross": 396.75,
+          "net": 101.25
+        }
+      },
+      "group": "B0-REL",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B0-REL-S12-PAIRZ": {
+      "n_trades": 47,
+      "trading_days": 33,
+      "trades_per_day": 1.4242424242424243,
+      "avg_contract_sides_per_trade": 12.808510638297872,
+      "qty_patterns": {
+        "(4, 5)": 26,
+        "(1, 1)": 16,
+        "(3, 4)": 5
+      },
+      "commission_per_trade": 32.02127659574468,
+      "spread_slippage_per_trade": 94.76595744680851,
+      "cost_per_trade": 126.78723404255321,
+      "gross_per_trade": -74.98723404254893,
+      "net_per_trade": -201.77446808510425,
+      "gross_total": -3524.3999999998,
+      "cost_total": 5959.000000000001,
+      "net_total": -9483.3999999999,
+      "cost_to_abs_gross": 1.6907842469641186,
+      "churn_share": 0.19148936170212766,
+      "churn_cost": 1390.3999999999999,
+      "avg_hold_min": 54.04255319148936,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 29,
+          "gross": -8766.399999999901,
+          "net": -11906.199999999899
+        },
+        "validation": {
+          "n": 18,
+          "gross": 5242.000000000101,
+          "net": 2422.7999999999993
+        }
+      },
+      "group": "B0-REL",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B3-H02-PAIRZ": {
+      "n_trades": 60,
+      "trading_days": 27,
+      "trades_per_day": 2.2222222222222223,
+      "avg_contract_sides_per_trade": 11.333333333333334,
+      "qty_patterns": {
+        "(5, 4)": 24,
+        "(1, 1)": 24,
+        "(4, 3)": 8,
+        "(3, 2)": 4
+      },
+      "commission_per_trade": 28.333333333333332,
+      "spread_slippage_per_trade": 113.33333333333333,
+      "cost_per_trade": 141.66666666666666,
+      "gross_per_trade": 22.166666666666668,
+      "net_per_trade": -119.5,
+      "gross_total": 1330.0,
+      "cost_total": 8500.0,
+      "net_total": -7170.0,
+      "cost_to_abs_gross": 6.390977443609023,
+      "churn_share": 0.35,
+      "churn_cost": 3175.0,
+      "avg_hold_min": 28.5,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 43,
+          "gross": 2490.0,
+          "net": -4685.0
+        },
+        "validation": {
+          "n": 17,
+          "gross": -1160.0,
+          "net": -2485.0
+        }
+      },
+      "group": "B3",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B3-NET-MES": {
+      "n_trades": 53,
+      "trading_days": 36,
+      "trades_per_day": 1.4722222222222223,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 53
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 2.5,
+      "cost_per_trade": 7.5,
+      "gross_per_trade": 8.04245283018868,
+      "net_per_trade": 0.5424528301886793,
+      "gross_total": 426.25,
+      "cost_total": 397.5,
+      "net_total": 28.75,
+      "cost_to_abs_gross": 0.9325513196480938,
+      "churn_share": 0.07547169811320754,
+      "churn_cost": 30.0,
+      "avg_hold_min": 28.11320754716981,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 33,
+          "gross": 228.75,
+          "net": -18.75
+        },
+        "validation": {
+          "n": 20,
+          "gross": 197.5,
+          "net": 47.5
+        }
+      },
+      "group": "B3",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "B3-NET-MGC": {
+      "n_trades": 75,
+      "trading_days": 63,
+      "trades_per_day": 1.1904761904761905,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 75
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 2.0,
+      "cost_per_trade": 7.0,
+      "gross_per_trade": 37.08,
+      "net_per_trade": 30.08,
+      "gross_total": 2781.0,
+      "cost_total": 525.0,
+      "net_total": 2256.0,
+      "cost_to_abs_gross": 0.18878101402373246,
+      "churn_share": 0.013333333333333334,
+      "churn_cost": 7.0,
+      "avg_hold_min": 53.06666666666667,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "oos": {
+          "n": 13,
+          "gross": 491.0,
+          "net": 400.0
+        },
+        "train": {
+          "n": 38,
+          "gross": 1551.0,
+          "net": 1285.0
+        },
+        "validation": {
+          "n": 24,
+          "gross": 739.0,
+          "net": 571.0
+        }
+      },
+      "group": "B3",
+      "state": "OOS_PASSED",
+      "target_type": "single"
+    },
+    "B3-NET-MNQ": {
+      "n_trades": 50,
+      "trading_days": 33,
+      "trades_per_day": 1.5151515151515151,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 50
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 1.0,
+      "cost_per_trade": 6.0,
+      "gross_per_trade": 34.87,
+      "net_per_trade": 28.87,
+      "gross_total": 1743.5,
+      "cost_total": 300.0,
+      "net_total": 1443.5,
+      "cost_to_abs_gross": 0.1720676799541153,
+      "churn_share": 0.06,
+      "churn_cost": 18.0,
+      "avg_hold_min": 28.2,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 35,
+          "gross": 1142.0,
+          "net": 932.0
+        },
+        "validation": {
+          "n": 15,
+          "gross": 601.5,
+          "net": 511.5
+        }
+      },
+      "group": "B3",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "B3-NET-RB": {
+      "n_trades": 256,
+      "trading_days": 107,
+      "trades_per_day": 2.392523364485981,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 256
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 8.400000000000002,
+      "cost_per_trade": 13.400000000000004,
+      "gross_per_trade": 74.484375,
+      "net_per_trade": 61.084374999999994,
+      "gross_total": 19068.0,
+      "cost_total": 3430.400000000001,
+      "net_total": 15637.599999999999,
+      "cost_to_abs_gross": 0.17990350325152094,
+      "churn_share": 0.1171875,
+      "churn_cost": 401.9999999999999,
+      "avg_hold_min": 49.921875,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "oos": {
+          "n": 61,
+          "gross": -84.00000000000045,
+          "net": -901.4000000000007
+        },
+        "train": {
+          "n": 126,
+          "gross": 7450.799999999998,
+          "net": 5762.400000000001
+        },
+        "validation": {
+          "n": 69,
+          "gross": 11701.200000000004,
+          "net": 10776.6
+        }
+      },
+      "group": "B3",
+      "state": "OOS_REJECTED",
+      "target_type": "single"
+    },
+    "B3-NET-SI": {
+      "n_trades": 39,
+      "trading_days": 37,
+      "trades_per_day": 1.054054054054054,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 39
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 50.0,
+      "cost_per_trade": 55.0,
+      "gross_per_trade": 614.743589743595,
+      "net_per_trade": 559.743589743595,
+      "gross_total": 23975.000000000204,
+      "cost_total": 2145.0,
+      "net_total": 21830.000000000204,
+      "cost_to_abs_gross": 0.08946819603753835,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 54.48717948717949,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 24,
+          "gross": 19925.000000000204,
+          "net": 18605.000000000204
+        },
+        "validation": {
+          "n": 15,
+          "gross": 4050.0,
+          "net": 3225.0
+        }
+      },
+      "group": "B3",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "B3-NET-ZN": {
+      "n_trades": 37,
+      "trading_days": 32,
+      "trades_per_day": 1.15625,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 37
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 31.25,
+      "cost_per_trade": 36.25,
+      "gross_per_trade": 7.601351351351352,
+      "net_per_trade": -28.64864864864865,
+      "gross_total": 281.25,
+      "cost_total": 1341.25,
+      "net_total": -1060.0,
+      "cost_to_abs_gross": 4.768888888888889,
+      "churn_share": 0.02702702702702703,
+      "churn_cost": 36.25,
+      "avg_hold_min": 28.91891891891892,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 21,
+          "gross": -46.875,
+          "net": -808.125
+        },
+        "validation": {
+          "n": 16,
+          "gross": 328.125,
+          "net": -251.875
+        }
+      },
+      "group": "B3",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "B4-R01-PAIRZ": {
+      "n_trades": 40,
+      "trading_days": 25,
+      "trades_per_day": 1.6,
+      "avg_contract_sides_per_trade": 11.45,
+      "qty_patterns": {
+        "(1, 2)": 12,
+        "(3, 5)": 9,
+        "(2, 3)": 7,
+        "(2, 5)": 6,
+        "(3, 4)": 5
+      },
+      "commission_per_trade": 28.625,
+      "spread_slippage_per_trade": 90.13999999999999,
+      "cost_per_trade": 118.76499999999999,
+      "gross_per_trade": -116.64500000000498,
+      "net_per_trade": -235.41000000000503,
+      "gross_total": -4665.800000000199,
+      "cost_total": 4750.599999999999,
+      "net_total": -9416.400000000202,
+      "cost_to_abs_gross": 1.0181748038921077,
+      "churn_share": 0.3,
+      "churn_cost": 1333.2,
+      "avg_hold_min": 46.375,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 26,
+          "gross": 1196.1999999998002,
+          "net": -2136.4000000002006
+        },
+        "validation": {
+          "n": 14,
+          "gross": -5861.999999999998,
+          "net": -7280.000000000002
+        }
+      },
+      "group": "B4",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B4-R03-PAIRZ": {
+      "n_trades": 80,
+      "trading_days": 41,
+      "trades_per_day": 1.951219512195122,
+      "avg_contract_sides_per_trade": 10.675,
+      "qty_patterns": {
+        "(2, 1)": 24,
+        "(5, 2)": 20,
+        "(3, 1)": 12,
+        "(5, 3)": 9,
+        "(4, 1)": 7
+      },
+      "commission_per_trade": 26.6875,
+      "spread_slippage_per_trade": 115.25,
+      "cost_per_trade": 141.9375,
+      "gross_per_trade": 19.5,
+      "net_per_trade": -122.4375,
+      "gross_total": 1560.0,
+      "cost_total": 11355.0,
+      "net_total": -9795.0,
+      "cost_to_abs_gross": 7.278846153846154,
+      "churn_share": 0.4125,
+      "churn_cost": 4765.0,
+      "avg_hold_min": 53.9375,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 50,
+          "gross": 310.0,
+          "net": -6110.0
+        },
+        "validation": {
+          "n": 30,
+          "gross": 1250.0,
+          "net": -3685.0
+        }
+      },
+      "group": "B4",
+      "state": "COST_REJECTED",
+      "target_type": "pair"
+    },
+    "B4-R04-PAIRZ": {
+      "n_trades": 52,
+      "trading_days": 28,
+      "trades_per_day": 1.8571428571428572,
+      "avg_contract_sides_per_trade": 10.307692307692308,
+      "qty_patterns": {
+        "(2, 1)": 23,
+        "(5, 2)": 13,
+        "(5, 3)": 9,
+        "(3, 2)": 5,
+        "(4, 3)": 1
+      },
+      "commission_per_trade": 25.76923076923077,
+      "spread_slippage_per_trade": 84.34615384615384,
+      "cost_per_trade": 110.11538461538461,
+      "gross_per_trade": -20.115384615384617,
+      "net_per_trade": -130.23076923076923,
+      "gross_total": -1046.0,
+      "cost_total": 5726.0,
+      "net_total": -6772.0,
+      "cost_to_abs_gross": 5.474187380497132,
+      "churn_share": 0.3269230769230769,
+      "churn_cost": 1860.0,
+      "avg_hold_min": 50.96153846153846,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 38,
+          "gross": -925.0,
+          "net": -4966.0
+        },
+        "validation": {
+          "n": 14,
+          "gross": -121.0,
+          "net": -1806.0
+        }
+      },
+      "group": "B4",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B4-R05-PAIRZ": {
+      "n_trades": 23,
+      "trading_days": 4,
+      "trades_per_day": 5.75,
+      "avg_contract_sides_per_trade": 12.0,
+      "qty_patterns": {
+        "(5, 1)": 23
+      },
+      "commission_per_trade": 30.0,
+      "spread_slippage_per_trade": 68.40000000000003,
+      "cost_per_trade": 98.40000000000003,
+      "gross_per_trade": -0.6782608695652184,
+      "net_per_trade": -99.07826086956523,
+      "gross_total": -15.600000000000023,
+      "cost_total": 2263.2000000000007,
+      "net_total": -2278.8,
+      "cost_to_abs_gross": 145.07692307692292,
+      "churn_share": 0.6521739130434783,
+      "churn_cost": 1476.0000000000005,
+      "avg_hold_min": 5.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 23,
+          "gross": -15.600000000000023,
+          "net": -2278.8
+        }
+      },
+      "group": "B4",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "B4-R06-PAIRZ": {
+      "n_trades": 61,
+      "trading_days": 17,
+      "trades_per_day": 3.588235294117647,
+      "avg_contract_sides_per_trade": 12.327868852459016,
+      "qty_patterns": {
+        "(4, 5)": 11,
+        "(2, 3)": 11,
+        "(1, 1)": 11,
+        "(3, 5)": 10,
+        "(3, 4)": 8
+      },
+      "commission_per_trade": 30.81967213114754,
+      "spread_slippage_per_trade": 154.0983606557377,
+      "cost_per_trade": 184.91803278688525,
+      "gross_per_trade": -9.221311475409836,
+      "net_per_trade": -194.13934426229508,
+      "gross_total": -562.5,
+      "cost_total": 11280.0,
+      "net_total": -11842.5,
+      "cost_to_abs_gross": 20.053333333333335,
+      "churn_share": 0.5573770491803278,
+      "churn_cost": 6510.0,
+      "avg_hold_min": 14.672131147540984,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 45,
+          "gross": -1037.5,
+          "net": -10217.5
+        },
+        "validation": {
+          "n": 16,
+          "gross": 475.0,
+          "net": -1625.0
+        }
+      },
+      "group": "B4",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "BASE-TSMOM-6A": {
+      "n_trades": 48,
+      "trading_days": 30,
+      "trades_per_day": 1.6,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 48
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 10.0,
+      "cost_per_trade": 15.0,
+      "gross_per_trade": 2.1875,
+      "net_per_trade": -12.8125,
+      "gross_total": 105.0,
+      "cost_total": 720.0,
+      "net_total": -615.0,
+      "cost_to_abs_gross": 6.857142857142857,
+      "churn_share": 0.020833333333333332,
+      "churn_cost": 15.0,
+      "avg_hold_min": 51.5625,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 20,
+          "gross": 220.0,
+          "net": -80.0
+        },
+        "validation": {
+          "n": 28,
+          "gross": -115.0,
+          "net": -535.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6B": {
+      "n_trades": 34,
+      "trading_days": 25,
+      "trades_per_day": 1.36,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 34
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.5,
+      "cost_per_trade": 17.5,
+      "gross_per_trade": -5.147058823529412,
+      "net_per_trade": -22.647058823529413,
+      "gross_total": -175.0,
+      "cost_total": 595.0,
+      "net_total": -770.0,
+      "cost_to_abs_gross": 3.4,
+      "churn_share": 0.029411764705882353,
+      "churn_cost": 17.5,
+      "avg_hold_min": 52.94117647058823,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 13,
+          "gross": -131.25,
+          "net": -358.75
+        },
+        "validation": {
+          "n": 21,
+          "gross": -43.75,
+          "net": -411.25
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6C": {
+      "n_trades": 18,
+      "trading_days": 15,
+      "trades_per_day": 1.2,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 18
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 10.0,
+      "cost_per_trade": 15.0,
+      "gross_per_trade": 3.888888888888889,
+      "net_per_trade": -11.11111111111111,
+      "gross_total": 70.0,
+      "cost_total": 270.0,
+      "net_total": -200.0,
+      "cost_to_abs_gross": 3.857142857142857,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 52.77777777777778,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 5,
+          "gross": 85.0,
+          "net": 10.0
+        },
+        "validation": {
+          "n": 13,
+          "gross": -15.0,
+          "net": -210.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6E": {
+      "n_trades": 89,
+      "trading_days": 47,
+      "trades_per_day": 1.8936170212765957,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 89
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.5,
+      "cost_per_trade": 17.5,
+      "gross_per_trade": 10.603932584269662,
+      "net_per_trade": -6.896067415730337,
+      "gross_total": 943.75,
+      "cost_total": 1557.5,
+      "net_total": -613.75,
+      "cost_to_abs_gross": 1.6503311258278146,
+      "churn_share": 0.0449438202247191,
+      "churn_cost": 70.0,
+      "avg_hold_min": 49.04494382022472,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 34,
+          "gross": -25.0,
+          "net": -620.0
+        },
+        "validation": {
+          "n": 55,
+          "gross": 968.75,
+          "net": 6.25
+        }
+      },
+      "group": "BASELINE",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6J": {
+      "n_trades": 30,
+      "trading_days": 21,
+      "trades_per_day": 1.4285714285714286,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 30
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.5,
+      "cost_per_trade": 17.5,
+      "gross_per_trade": -7.708333333333333,
+      "net_per_trade": -25.208333333333332,
+      "gross_total": -231.25,
+      "cost_total": 525.0,
+      "net_total": -756.25,
+      "cost_to_abs_gross": 2.27027027027027,
+      "churn_share": 0.03333333333333333,
+      "churn_cost": 17.5,
+      "avg_hold_min": 53.333333333333336,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 13,
+          "gross": -200.0,
+          "net": -427.5
+        },
+        "validation": {
+          "n": 17,
+          "gross": -31.25,
+          "net": -328.75
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6M": {
+      "n_trades": 24,
+      "trading_days": 15,
+      "trades_per_day": 1.6,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 24
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 10.0,
+      "cost_per_trade": 15.0,
+      "gross_per_trade": 7.5,
+      "net_per_trade": -7.5,
+      "gross_total": 180.0,
+      "cost_total": 360.0,
+      "net_total": -180.0,
+      "cost_to_abs_gross": 2.0,
+      "churn_share": 0.16666666666666666,
+      "churn_cost": 60.0,
+      "avg_hold_min": 26.875,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 8,
+          "gross": 60.0,
+          "net": -60.0
+        },
+        "validation": {
+          "n": 16,
+          "gross": 120.0,
+          "net": -120.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6N": {
+      "n_trades": 24,
+      "trading_days": 22,
+      "trades_per_day": 1.0909090909090908,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 24
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 10.0,
+      "cost_per_trade": 15.0,
+      "gross_per_trade": 0.8333333333333334,
+      "net_per_trade": -14.166666666666666,
+      "gross_total": 20.0,
+      "cost_total": 360.0,
+      "net_total": -340.0,
+      "cost_to_abs_gross": 18.0,
+      "churn_share": 0.041666666666666664,
+      "churn_cost": 15.0,
+      "avg_hold_min": 55.833333333333336,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 8,
+          "gross": 90.0,
+          "net": -30.0
+        },
+        "validation": {
+          "n": 16,
+          "gross": -70.0,
+          "net": -310.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-6S": {
+      "n_trades": 38,
+      "trading_days": 21,
+      "trades_per_day": 1.8095238095238095,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 38
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.5,
+      "cost_per_trade": 17.5,
+      "gross_per_trade": 17.92763157894737,
+      "net_per_trade": 0.4276315789473684,
+      "gross_total": 681.25,
+      "cost_total": 665.0,
+      "net_total": 16.25,
+      "cost_to_abs_gross": 0.9761467889908257,
+      "churn_share": 0.23684210526315788,
+      "churn_cost": 157.5,
+      "avg_hold_min": 27.36842105263158,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 13,
+          "gross": 581.25,
+          "net": 353.75
+        },
+        "validation": {
+          "n": 25,
+          "gross": 100.0,
+          "net": -337.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-CL": {
+      "n_trades": 130,
+      "trading_days": 77,
+      "trades_per_day": 1.6883116883116882,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 130
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 20.0,
+      "cost_per_trade": 25.0,
+      "gross_per_trade": 69.46153846153847,
+      "net_per_trade": 44.46153846153846,
+      "gross_total": 9030.0,
+      "cost_total": 3250.0,
+      "net_total": 5780.0,
+      "cost_to_abs_gross": 0.3599114064230343,
+      "churn_share": 0.07692307692307693,
+      "churn_cost": 250.0,
+      "avg_hold_min": 48.57692307692308,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "oos": {
+          "n": 25,
+          "gross": 1230.0,
+          "net": 605.0
+        },
+        "train": {
+          "n": 76,
+          "gross": 1290.0,
+          "net": -610.0
+        },
+        "validation": {
+          "n": 29,
+          "gross": 6510.0,
+          "net": 5785.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "OOS_PASSED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-DX": {
+      "n_trades": 25,
+      "trading_days": 21,
+      "trades_per_day": 1.1904761904761905,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 25
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 10.0,
+      "cost_per_trade": 15.0,
+      "gross_per_trade": -7.4,
+      "net_per_trade": -22.4,
+      "gross_total": -185.0,
+      "cost_total": 375.0,
+      "net_total": -560.0,
+      "cost_to_abs_gross": 2.027027027027027,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 51.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 12,
+          "gross": -105.0,
+          "net": -285.0
+        },
+        "validation": {
+          "n": 13,
+          "gross": -80.0,
+          "net": -275.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-FGBL": {
+      "n_trades": 75,
+      "trading_days": 47,
+      "trades_per_day": 1.5957446808510638,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 75
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 22.958359999999995,
+      "cost_per_trade": 27.96174666666667,
+      "gross_per_trade": 3.793986666666667,
+      "net_per_trade": -24.167759999999998,
+      "gross_total": 284.54900000000004,
+      "cost_total": 2097.1310000000003,
+      "net_total": -1812.5819999999999,
+      "cost_to_abs_gross": 7.370017114802723,
+      "churn_share": 0.06666666666666667,
+      "churn_cost": 139.423,
+      "avg_hold_min": 53.2,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 34,
+          "gross": 56.020499999999984,
+          "net": -906.9595
+        },
+        "validation": {
+          "n": 41,
+          "gross": 228.52850000000007,
+          "net": -905.6225
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-FGBM": {
+      "n_trades": 45,
+      "trading_days": 28,
+      "trades_per_day": 1.6071428571428572,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 45
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 22.924466666666667,
+      "cost_per_trade": 27.923133333333332,
+      "gross_per_trade": -9.683055555555555,
+      "net_per_trade": -37.606188888888894,
+      "gross_total": -435.73749999999995,
+      "cost_total": 1256.541,
+      "net_total": -1692.2785000000001,
+      "cost_to_abs_gross": 2.883710949826444,
+      "churn_share": 0.1111111111111111,
+      "churn_cost": 140.379,
+      "avg_hold_min": 28.0,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 15,
+          "gross": 46.175000000000004,
+          "net": -378.512
+        },
+        "validation": {
+          "n": 30,
+          "gross": -481.91249999999997,
+          "net": -1313.7665000000004
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-FGBS": {
+      "n_trades": 38,
+      "trading_days": 28,
+      "trades_per_day": 1.3571428571428572,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 38
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 11.44226315789474,
+      "cost_per_trade": 16.444197368421055,
+      "gross_per_trade": -10.16796710526316,
+      "net_per_trade": -26.61216447368421,
+      "gross_total": -386.3827500000001,
+      "cost_total": 624.8795,
+      "net_total": -1011.26225,
+      "cost_to_abs_gross": 1.617255169906006,
+      "churn_share": 0.05263157894736842,
+      "churn_cost": 33.0145,
+      "avg_hold_min": 54.21052631578947,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 12,
+          "gross": -12.111000000000004,
+          "net": -212.01950000000002
+        },
+        "validation": {
+          "n": 26,
+          "gross": -374.27175000000005,
+          "net": -799.2427499999999
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-FGBX": {
+      "n_trades": 37,
+      "trading_days": 32,
+      "trades_per_day": 1.15625,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 37
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 45.80810810810811,
+      "cost_per_trade": 50.81513513513515,
+      "gross_per_trade": 5.757162162162159,
+      "net_per_trade": -45.05797297297297,
+      "gross_total": 213.0149999999999,
+      "cost_total": 1880.1600000000005,
+      "net_total": -1667.145,
+      "cost_to_abs_gross": 8.826420674600387,
+      "churn_share": 0.08108108108108109,
+      "churn_cost": 151.36599999999999,
+      "avg_hold_min": 56.08108108108108,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 13,
+          "gross": -257.37,
+          "net": -928.9439999999998
+        },
+        "validation": {
+          "n": 24,
+          "gross": 470.3850000000001,
+          "net": -738.2009999999998
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-FOAT": {
+      "n_trades": 37,
+      "trading_days": 31,
+      "trades_per_day": 1.1935483870967742,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 37
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 22.957891891891894,
+      "cost_per_trade": 27.958351351351347,
+      "gross_per_trade": 41.83051351351351,
+      "net_per_trade": 13.872162162162162,
+      "gross_total": 1547.7289999999998,
+      "cost_total": 1034.4589999999998,
+      "net_total": 513.27,
+      "cost_to_abs_gross": 0.668372176266,
+      "churn_share": 0.05405405405405406,
+      "churn_cost": 55.72,
+      "avg_hold_min": 57.2972972972973,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 14,
+          "gross": 264.2015000000001,
+          "net": -132.59050000000008
+        },
+        "validation": {
+          "n": 23,
+          "gross": 1283.5275,
+          "net": 645.8605
+        }
+      },
+      "group": "BASELINE",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-HCUS": {
+      "n_trades": 49,
+      "trading_days": 42,
+      "trades_per_day": 1.1666666666666667,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 49
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 2.993949723632653,
+      "cost_per_trade": 7.993799150693878,
+      "gross_per_trade": 3.2612920077265306,
+      "net_per_trade": -4.732507142959185,
+      "gross_total": 159.8033083786,
+      "cost_total": 391.696158384,
+      "net_total": -231.89285000500004,
+      "cost_to_abs_gross": 2.4511142000640445,
+      "churn_share": 0.02040816326530612,
+      "churn_cost": 7.9823593445,
+      "avg_hold_min": 54.795918367346935,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 32,
+          "gross": 81.9131230849,
+          "net": -173.77223393030002
+        },
+        "validation": {
+          "n": 17,
+          "gross": 77.8901852937,
+          "net": -58.1206160747
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-HG": {
+      "n_trades": 206,
+      "trading_days": 65,
+      "trades_per_day": 3.169230769230769,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 206
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 25.0,
+      "cost_per_trade": 30.0,
+      "gross_per_trade": -8.677184466019417,
+      "net_per_trade": -38.67718446601942,
+      "gross_total": -1787.5,
+      "cost_total": 6180.0,
+      "net_total": -7967.5,
+      "cost_to_abs_gross": 3.4573426573426573,
+      "churn_share": 0.33495145631067963,
+      "churn_cost": 2070.0,
+      "avg_hold_min": 14.393203883495145,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 125,
+          "gross": -1900.0,
+          "net": -5650.0
+        },
+        "validation": {
+          "n": 81,
+          "gross": 112.5,
+          "net": -2317.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-HO": {
+      "n_trades": 528,
+      "trading_days": 80,
+      "trades_per_day": 6.6,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 528
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 8.400000000000002,
+      "cost_per_trade": 13.400000000000004,
+      "gross_per_trade": 5.385227272727273,
+      "net_per_trade": -8.014772727272728,
+      "gross_total": 2843.4,
+      "cost_total": 7075.200000000002,
+      "net_total": -4231.8,
+      "cost_to_abs_gross": 2.4882886684954637,
+      "churn_share": 0.5132575757575758,
+      "churn_cost": 3631.400000000001,
+      "avg_hold_min": 5.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 343,
+          "gross": -2839.2000000000003,
+          "net": -7435.4
+        },
+        "validation": {
+          "n": 185,
+          "gross": 5682.6,
+          "net": 3203.6000000000013
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-MES": {
+      "n_trades": 32,
+      "trading_days": 18,
+      "trades_per_day": 1.7777777777777777,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 32
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 2.5,
+      "cost_per_trade": 7.5,
+      "gross_per_trade": 10.2734375,
+      "net_per_trade": 2.7734375,
+      "gross_total": 328.75,
+      "cost_total": 240.0,
+      "net_total": 88.75,
+      "cost_to_abs_gross": 0.7300380228136882,
+      "churn_share": 0.28125,
+      "churn_cost": 67.5,
+      "avg_hold_min": 14.6875,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 18,
+          "gross": 156.25,
+          "net": 21.25
+        },
+        "validation": {
+          "n": 14,
+          "gross": 172.5,
+          "net": 67.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-MGC": {
+      "n_trades": 100,
+      "trading_days": 56,
+      "trades_per_day": 1.7857142857142858,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 100
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 2.0,
+      "cost_per_trade": 7.0,
+      "gross_per_trade": 14.62,
+      "net_per_trade": 7.62,
+      "gross_total": 1462.0,
+      "cost_total": 700.0,
+      "net_total": 762.0,
+      "cost_to_abs_gross": 0.478796169630643,
+      "churn_share": 0.18,
+      "churn_cost": 126.0,
+      "avg_hold_min": 28.45,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 63,
+          "gross": 1549.0,
+          "net": 1108.0
+        },
+        "validation": {
+          "n": 37,
+          "gross": -87.0,
+          "net": -346.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-MNQ": {
+      "n_trades": 30,
+      "trading_days": 23,
+      "trades_per_day": 1.3043478260869565,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 30
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 1.0,
+      "cost_per_trade": 6.0,
+      "gross_per_trade": 16.833333333333332,
+      "net_per_trade": 10.833333333333334,
+      "gross_total": 505.0,
+      "cost_total": 180.0,
+      "net_total": 325.0,
+      "cost_to_abs_gross": 0.3564356435643564,
+      "churn_share": 0.03333333333333333,
+      "churn_cost": 6.0,
+      "avg_hold_min": 49.666666666666664,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 19,
+          "gross": 180.5,
+          "net": 66.5
+        },
+        "validation": {
+          "n": 11,
+          "gross": 324.5,
+          "net": 258.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-NG": {
+      "n_trades": 9,
+      "trading_days": 9,
+      "trades_per_day": 1.0,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 9
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 20.0,
+      "cost_per_trade": 25.0,
+      "gross_per_trade": -44.44444444444444,
+      "net_per_trade": -69.44444444444444,
+      "gross_total": -400.0,
+      "cost_total": 225.0,
+      "net_total": -625.0,
+      "cost_to_abs_gross": 0.5625,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 48.333333333333336,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 6,
+          "gross": -280.0,
+          "net": -430.0
+        },
+        "validation": {
+          "n": 3,
+          "gross": -120.0,
+          "net": -195.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-RB": {
+      "n_trades": 94,
+      "trading_days": 49,
+      "trades_per_day": 1.9183673469387754,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 94
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 8.4,
+      "cost_per_trade": 13.40000000000001,
+      "gross_per_trade": 52.90212765957448,
+      "net_per_trade": 39.50212765957447,
+      "gross_total": 4972.800000000001,
+      "cost_total": 1259.6000000000008,
+      "net_total": 3713.2,
+      "cost_to_abs_gross": 0.2532979407979409,
+      "churn_share": 0.3191489361702128,
+      "churn_cost": 401.9999999999999,
+      "avg_hold_min": 13.936170212765957,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "oos": {
+          "n": 17,
+          "gross": 487.20000000000016,
+          "net": 259.40000000000003
+        },
+        "train": {
+          "n": 52,
+          "gross": -54.60000000000008,
+          "net": -751.3999999999997
+        },
+        "validation": {
+          "n": 25,
+          "gross": 4540.2,
+          "net": 4205.2
+        }
+      },
+      "group": "BASELINE",
+      "state": "OOS_PASSED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-SI": {
+      "n_trades": 109,
+      "trading_days": 40,
+      "trades_per_day": 2.725,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 109
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 50.0,
+      "cost_per_trade": 55.0,
+      "gross_per_trade": 145.41284403669908,
+      "net_per_trade": 90.41284403669908,
+      "gross_total": 15850.0000000002,
+      "cost_total": 5995.0,
+      "net_total": 9855.0000000002,
+      "cost_to_abs_gross": 0.37823343848579966,
+      "churn_share": 0.4954128440366973,
+      "churn_cost": 2970.0,
+      "avg_hold_min": 5.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 77,
+          "gross": 13625.0000000003,
+          "net": 9390.0000000003
+        },
+        "validation": {
+          "n": 32,
+          "gross": 2224.9999999999,
+          "net": 464.99999999989996
+        }
+      },
+      "group": "BASELINE",
+      "state": "COST_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-SNK": {
+      "n_trades": 48,
+      "trading_days": 25,
+      "trades_per_day": 1.92,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 48
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 32.0334375,
+      "cost_per_trade": 37.037395833333335,
+      "gross_per_trade": 98.79281250000001,
+      "net_per_trade": 61.75541666666667,
+      "gross_total": 4742.055,
+      "cost_total": 1777.795,
+      "net_total": 2964.26,
+      "cost_to_abs_gross": 0.3748997006572045,
+      "churn_share": 0.16666666666666666,
+      "churn_cost": 296.34250000000003,
+      "avg_hold_min": 28.229166666666668,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 9,
+          "gross": 1329.065,
+          "net": 990.3500000000003
+        },
+        "validation": {
+          "n": 39,
+          "gross": 3412.99,
+          "net": 1973.9100000000008
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-SR3": {
+      "n_trades": 26,
+      "trading_days": 21,
+      "trades_per_day": 1.2380952380952381,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 26
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.5,
+      "cost_per_trade": 17.5,
+      "gross_per_trade": -10.576923076923077,
+      "net_per_trade": -28.076923076923077,
+      "gross_total": -275.0,
+      "cost_total": 455.0,
+      "net_total": -730.0,
+      "cost_to_abs_gross": 1.6545454545454545,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 47.11538461538461,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 20,
+          "gross": -162.5,
+          "net": -512.5
+        },
+        "validation": {
+          "n": 6,
+          "gross": -112.5,
+          "net": -217.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-TN": {
+      "n_trades": 10,
+      "trading_days": 8,
+      "trades_per_day": 1.25,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 10
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 31.25,
+      "cost_per_trade": 36.25,
+      "gross_per_trade": 26.5625,
+      "net_per_trade": -9.6875,
+      "gross_total": 265.625,
+      "cost_total": 362.5,
+      "net_total": -96.875,
+      "cost_to_abs_gross": 1.3647058823529412,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 55.5,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 3,
+          "gross": 78.125,
+          "net": -30.625
+        },
+        "validation": {
+          "n": 7,
+          "gross": 187.5,
+          "net": -66.25
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-UB": {
+      "n_trades": 11,
+      "trading_days": 9,
+      "trades_per_day": 1.2222222222222223,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 11
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 62.5,
+      "cost_per_trade": 67.5,
+      "gross_per_trade": 45.45454545454545,
+      "net_per_trade": -22.045454545454547,
+      "gross_total": 500.0,
+      "cost_total": 742.5,
+      "net_total": -242.5,
+      "cost_to_abs_gross": 1.485,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 51.81818181818182,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 3,
+          "gross": 93.75,
+          "net": -108.75
+        },
+        "validation": {
+          "n": 8,
+          "gross": 406.25,
+          "net": -133.75
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZB": {
+      "n_trades": 12,
+      "trading_days": 9,
+      "trades_per_day": 1.3333333333333333,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 12
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 62.5,
+      "cost_per_trade": 67.5,
+      "gross_per_trade": 36.458333333333336,
+      "net_per_trade": -31.041666666666668,
+      "gross_total": 437.5,
+      "cost_total": 810.0,
+      "net_total": -372.5,
+      "cost_to_abs_gross": 1.8514285714285714,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 52.916666666666664,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 5,
+          "gross": 156.25,
+          "net": -181.25
+        },
+        "validation": {
+          "n": 7,
+          "gross": 281.25,
+          "net": -191.25
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZC": {
+      "n_trades": 76,
+      "trading_days": 53,
+      "trades_per_day": 1.4339622641509433,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 76
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 25.0,
+      "cost_per_trade": 30.0,
+      "gross_per_trade": -5.427631578947368,
+      "net_per_trade": -35.42763157894737,
+      "gross_total": -412.5,
+      "cost_total": 2280.0,
+      "net_total": -2692.5,
+      "cost_to_abs_gross": 5.527272727272727,
+      "churn_share": 0.039473684210526314,
+      "churn_cost": 90.0,
+      "avg_hold_min": 50.328947368421055,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 55,
+          "gross": -612.5,
+          "net": -2262.5
+        },
+        "validation": {
+          "n": 21,
+          "gross": 200.0,
+          "net": -430.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZF": {
+      "n_trades": 9,
+      "trading_days": 8,
+      "trades_per_day": 1.125,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 9
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 15.625,
+      "cost_per_trade": 20.625,
+      "gross_per_trade": 6.076388888888889,
+      "net_per_trade": -14.54861111111111,
+      "gross_total": 54.6875,
+      "cost_total": 185.625,
+      "net_total": -130.9375,
+      "cost_to_abs_gross": 3.394285714285714,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 50.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 4,
+          "gross": 23.4375,
+          "net": -59.0625
+        },
+        "validation": {
+          "n": 5,
+          "gross": 31.25,
+          "net": -71.875
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZL": {
+      "n_trades": 55,
+      "trading_days": 36,
+      "trades_per_day": 1.5277777777777777,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 55
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 12.0,
+      "cost_per_trade": 17.0,
+      "gross_per_trade": -7.418181818181818,
+      "net_per_trade": -24.418181818181818,
+      "gross_total": -408.0,
+      "cost_total": 935.0,
+      "net_total": -1343.0,
+      "cost_to_abs_gross": 2.2916666666666665,
+      "churn_share": 0.14545454545454545,
+      "churn_cost": 136.0,
+      "avg_hold_min": 27.636363636363637,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 37,
+          "gross": -810.0,
+          "net": -1439.0
+        },
+        "validation": {
+          "n": 18,
+          "gross": 402.0,
+          "net": 96.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZM": {
+      "n_trades": 84,
+      "trading_days": 28,
+      "trades_per_day": 3.0,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 84
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 20.0,
+      "cost_per_trade": 25.0,
+      "gross_per_trade": -0.9523809523809523,
+      "net_per_trade": -25.952380952380953,
+      "gross_total": -80.0,
+      "cost_total": 2100.0,
+      "net_total": -2180.0,
+      "cost_to_abs_gross": 26.25,
+      "churn_share": 0.5238095238095238,
+      "churn_cost": 1100.0,
+      "avg_hold_min": 5.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 73,
+          "gross": 40.0,
+          "net": -1785.0
+        },
+        "validation": {
+          "n": 11,
+          "gross": -120.0,
+          "net": -395.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZN": {
+      "n_trades": 15,
+      "trading_days": 12,
+      "trades_per_day": 1.25,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 15
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 31.25,
+      "cost_per_trade": 36.25,
+      "gross_per_trade": 12.5,
+      "net_per_trade": -23.75,
+      "gross_total": 187.5,
+      "cost_total": 543.75,
+      "net_total": -356.25,
+      "cost_to_abs_gross": 2.9,
+      "churn_share": 0.06666666666666667,
+      "churn_cost": 36.25,
+      "avg_hold_min": 49.333333333333336,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 7,
+          "gross": 46.875,
+          "net": -206.875
+        },
+        "validation": {
+          "n": 8,
+          "gross": 140.625,
+          "net": -149.375
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZS": {
+      "n_trades": 42,
+      "trading_days": 33,
+      "trades_per_day": 1.2727272727272727,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 42
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 25.0,
+      "cost_per_trade": 30.0,
+      "gross_per_trade": -50.0,
+      "net_per_trade": -80.0,
+      "gross_total": -2100.0,
+      "cost_total": 1260.0,
+      "net_total": -3360.0,
+      "cost_to_abs_gross": 0.6,
+      "churn_share": 0.0,
+      "churn_cost": 0.0,
+      "avg_hold_min": 55.476190476190474,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 35,
+          "gross": -2150.0,
+          "net": -3200.0
+        },
+        "validation": {
+          "n": 7,
+          "gross": 50.0,
+          "net": -160.0
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZT": {
+      "n_trades": 15,
+      "trading_days": 10,
+      "trades_per_day": 1.5,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 15
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 15.625,
+      "cost_per_trade": 20.625,
+      "gross_per_trade": 1.0416666666666667,
+      "net_per_trade": -19.583333333333332,
+      "gross_total": 15.625,
+      "cost_total": 309.375,
+      "net_total": -293.75,
+      "cost_to_abs_gross": 19.8,
+      "churn_share": 0.13333333333333333,
+      "churn_cost": 41.25,
+      "avg_hold_min": 15.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 8,
+          "gross": -23.4375,
+          "net": -188.4375
+        },
+        "validation": {
+          "n": 7,
+          "gross": 39.0625,
+          "net": -105.3125
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "BASE-TSMOM-ZW": {
+      "n_trades": 85,
+      "trading_days": 57,
+      "trades_per_day": 1.4912280701754386,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 85
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 25.0,
+      "cost_per_trade": 30.0,
+      "gross_per_trade": 1.0294117647058822,
+      "net_per_trade": -28.970588235294116,
+      "gross_total": 87.5,
+      "cost_total": 2550.0,
+      "net_total": -2462.5,
+      "cost_to_abs_gross": 29.142857142857142,
+      "churn_share": 0.07058823529411765,
+      "churn_cost": 180.0,
+      "avg_hold_min": 49.8235294117647,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 62,
+          "gross": 225.0,
+          "net": -1635.0
+        },
+        "validation": {
+          "n": 23,
+          "gross": -137.5,
+          "net": -827.5
+        }
+      },
+      "group": "BASELINE",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "PROPOSED-F03": {
+      "n_trades": 68,
+      "trading_days": 35,
+      "trades_per_day": 1.9428571428571428,
+      "avg_contract_sides_per_trade": 11.0,
+      "qty_patterns": {
+        "(1, 1)": 30,
+        "(4, 5)": 27,
+        "(3, 4)": 3,
+        "(5, 4)": 3,
+        "(3, 1)": 2
+      },
+      "commission_per_trade": 27.5,
+      "spread_slippage_per_trade": 125.5596029411765,
+      "cost_per_trade": 153.05235294117648,
+      "gross_per_trade": -9.042838235297054,
+      "net_per_trade": -162.09519117647355,
+      "gross_total": -614.9130000001998,
+      "cost_total": 10407.560000000001,
+      "net_total": -11022.473000000202,
+      "cost_to_abs_gross": 16.925256093132884,
+      "churn_share": 0.10294117647058823,
+      "churn_cost": 1228.5890000000002,
+      "avg_hold_min": 49.779411764705884,
+      "cost_recomputed_matches": false,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 19,
+          "gross": -371.04499999989997,
+          "net": -2040.0349999999003
+        },
+        "validation": {
+          "n": 49,
+          "gross": -243.86800000030007,
+          "net": -8982.4380000003
+        }
+      },
+      "group": "PROPOSED",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "PROPOSED-F04": {
+      "n_trades": 44,
+      "trading_days": 21,
+      "trades_per_day": 2.0952380952380953,
+      "avg_contract_sides_per_trade": 15.136363636363637,
+      "qty_patterns": {
+        "(3, 4)": 20,
+        "(4, 5)": 19,
+        "(2, 3)": 4,
+        "(1, 1)": 1
+      },
+      "commission_per_trade": 37.84090909090909,
+      "spread_slippage_per_trade": 169.7443181818182,
+      "cost_per_trade": 207.58522727272728,
+      "gross_per_trade": -4.261363636363637,
+      "net_per_trade": -211.8465909090909,
+      "gross_total": -187.5,
+      "cost_total": 9133.75,
+      "net_total": -9321.25,
+      "cost_to_abs_gross": 48.71333333333333,
+      "churn_share": 0.20454545454545456,
+      "churn_cost": 1891.875,
+      "avg_hold_min": 5.0,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 18,
+          "gross": 39.0625,
+          "net": -3837.8125
+        },
+        "validation": {
+          "n": 26,
+          "gross": -226.5625,
+          "net": -5483.4375
+        }
+      },
+      "group": "PROPOSED",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "PROPOSED-F06": {
+      "n_trades": 33,
+      "trading_days": 23,
+      "trades_per_day": 1.434782608695652,
+      "avg_contract_sides_per_trade": 10.363636363636363,
+      "qty_patterns": {
+        "(1, 1)": 12,
+        "(4, 5)": 4,
+        "(3, 4)": 3,
+        "(3, 2)": 3,
+        "(5, 3)": 3
+      },
+      "commission_per_trade": 25.90909090909091,
+      "spread_slippage_per_trade": 64.77272727272727,
+      "cost_per_trade": 90.68181818181819,
+      "gross_per_trade": 10.984848484854549,
+      "net_per_trade": -79.69696969696363,
+      "gross_total": 362.5000000002001,
+      "cost_total": 2992.5,
+      "net_total": -2629.9999999998,
+      "cost_to_abs_gross": 8.255172413788546,
+      "churn_share": 0.09090909090909091,
+      "churn_cost": 245.0,
+      "avg_hold_min": 52.121212121212125,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 9,
+          "gross": -124.99999999979997,
+          "net": -1069.9999999998
+        },
+        "validation": {
+          "n": 24,
+          "gross": 487.4999999999999,
+          "net": -1560.0
+        }
+      },
+      "group": "PROPOSED",
+      "state": "COST_REJECTED",
+      "target_type": "pair"
+    },
+    "PROPOSED-F11": {
+      "n_trades": 117,
+      "trading_days": 72,
+      "trades_per_day": 1.625,
+      "avg_contract_sides_per_trade": 11.692307692307692,
+      "qty_patterns": {
+        "(3, 5)": 33,
+        "(1, 2)": 29,
+        "(2, 3)": 27,
+        "(3, 4)": 10,
+        "(2, 5)": 10
+      },
+      "commission_per_trade": 29.23076923076923,
+      "spread_slippage_per_trade": 91.34358974358977,
+      "cost_per_trade": 120.57435897435903,
+      "gross_per_trade": -45.17094017093846,
+      "net_per_trade": -165.74529914529745,
+      "gross_total": -5284.9999999998,
+      "cost_total": 14107.200000000006,
+      "net_total": -19392.1999999998,
+      "cost_to_abs_gross": 2.669290444654785,
+      "churn_share": 0.03418803418803419,
+      "churn_cost": 355.4,
+      "avg_hold_min": 50.12820512820513,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 71,
+          "gross": -5591.3999999999005,
+          "net": -14484.599999999902
+        },
+        "validation": {
+          "n": 46,
+          "gross": 306.4000000000997,
+          "net": -4907.599999999899
+        }
+      },
+      "group": "PROPOSED",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    },
+    "PROPOSED-F12": {
+      "n_trades": 226,
+      "trading_days": 97,
+      "trades_per_day": 2.329896907216495,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 226
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 20.0,
+      "cost_per_trade": 25.0,
+      "gross_per_trade": 22.699115044247787,
+      "net_per_trade": -2.3008849557522124,
+      "gross_total": 5130.0,
+      "cost_total": 5650.0,
+      "net_total": -520.0,
+      "cost_to_abs_gross": 1.101364522417154,
+      "churn_share": 0.10176991150442478,
+      "churn_cost": 575.0,
+      "avg_hold_min": 28.451327433628318,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "oos": {
+          "n": 47,
+          "gross": -3030.0,
+          "net": -4205.0
+        },
+        "train": {
+          "n": 116,
+          "gross": 2430.0,
+          "net": -470.0
+        },
+        "validation": {
+          "n": 63,
+          "gross": 5730.0,
+          "net": 4155.0
+        }
+      },
+      "group": "PROPOSED",
+      "state": "OOS_REJECTED",
+      "target_type": "single"
+    },
+    "PROPOSED-F13": {
+      "n_trades": 234,
+      "trading_days": 74,
+      "trades_per_day": 3.1621621621621623,
+      "avg_contract_sides_per_trade": 11.461538461538462,
+      "qty_patterns": {
+        "(3, 5)": 66,
+        "(2, 3)": 61,
+        "(1, 2)": 60,
+        "(3, 4)": 26,
+        "(2, 5)": 11
+      },
+      "commission_per_trade": 28.653846153846153,
+      "spread_slippage_per_trade": 89.28376068376069,
+      "cost_per_trade": 117.93760683760686,
+      "gross_per_trade": -9.610256410257268,
+      "net_per_trade": -127.5478632478641,
+      "gross_total": -2248.8000000002007,
+      "cost_total": 27597.400000000005,
+      "net_total": -29846.2000000002,
+      "cost_to_abs_gross": 12.272056207754154,
+      "churn_share": 0.1752136752136752,
+      "churn_cost": 4665.799999999999,
+      "avg_hold_min": 14.7008547008547,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 163,
+          "gross": -4843.800000000098,
+          "net": -25311.800000000097
+        },
+        "validation": {
+          "n": 71,
+          "gross": 2594.9999999998995,
+          "net": -4534.400000000099
+        }
+      },
+      "group": "PROPOSED",
+      "state": "COST_REJECTED",
+      "target_type": "pair"
+    },
+    "PROPOSED-F15": {
+      "n_trades": 36,
+      "trading_days": 17,
+      "trades_per_day": 2.1176470588235294,
+      "avg_contract_sides_per_trade": 2.0,
+      "qty_patterns": {
+        "(1,)": 36
+      },
+      "commission_per_trade": 5.0,
+      "spread_slippage_per_trade": 25.0,
+      "cost_per_trade": 30.0,
+      "gross_per_trade": 5.555555555555555,
+      "net_per_trade": -24.444444444444443,
+      "gross_total": 200.0,
+      "cost_total": 1080.0,
+      "net_total": -880.0,
+      "cost_to_abs_gross": 5.4,
+      "churn_share": 0.2777777777777778,
+      "churn_cost": 300.0,
+      "avg_hold_min": 14.027777777777779,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 29,
+          "gross": 225.0,
+          "net": -645.0
+        },
+        "validation": {
+          "n": 7,
+          "gross": -25.0,
+          "net": -235.0
+        }
+      },
+      "group": "PROPOSED",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "single"
+    },
+    "PROPOSED-F16": {
+      "n_trades": 90,
+      "trading_days": 48,
+      "trades_per_day": 1.875,
+      "avg_contract_sides_per_trade": 10.2,
+      "qty_patterns": {
+        "(2, 1)": 33,
+        "(5, 2)": 26,
+        "(5, 3)": 10,
+        "(3, 1)": 10,
+        "(3, 2)": 6
+      },
+      "commission_per_trade": 25.5,
+      "spread_slippage_per_trade": 82.0,
+      "cost_per_trade": 107.5,
+      "gross_per_trade": -15.166666666666666,
+      "net_per_trade": -122.66666666666667,
+      "gross_total": -1365.0,
+      "cost_total": 9675.0,
+      "net_total": -11040.0,
+      "cost_to_abs_gross": 7.087912087912088,
+      "churn_share": 0.28888888888888886,
+      "churn_cost": 2504.0,
+      "avg_hold_min": 49.611111111111114,
+      "cost_recomputed_matches": true,
+      "spec_pnl_mismatches": 0,
+      "by_period": {
+        "train": {
+          "n": 47,
+          "gross": -996.5,
+          "net": -5954.5
+        },
+        "validation": {
+          "n": 43,
+          "gross": -368.5,
+          "net": -5085.5
+        }
+      },
+      "group": "PROPOSED",
+      "state": "STATISTICAL_REJECTED",
+      "target_type": "pair"
+    }
+  },
+  "by_group_and_book": {
+    "B0-REL|pair": {
+      "factors": 2,
+      "trades": 75,
+      "gross": -3251.3999999998,
+      "cost": 6884.500000000001,
+      "net": -10135.8999999999,
+      "churn_cost": 1502.8999999999999
+    },
+    "B3|pair": {
+      "factors": 1,
+      "trades": 60,
+      "gross": 1330.0,
+      "cost": 8500.0,
+      "net": -7170.0,
+      "churn_cost": 3175.0
+    },
+    "B3|single": {
+      "factors": 6,
+      "trades": 510,
+      "gross": 48275.000000000204,
+      "cost": 8139.1500000000015,
+      "net": 40135.8500000002,
+      "churn_cost": 493.2499999999999
+    },
+    "B4|pair": {
+      "factors": 5,
+      "trades": 256,
+      "gross": -4729.9000000002,
+      "cost": 35374.8,
+      "net": -40104.7000000002,
+      "churn_cost": 15944.2
+    },
+    "BASELINE|single": {
+      "factors": 37,
+      "trades": 2337,
+      "gross": 38611.1685583788,
+      "cost": 52128.711658384,
+      "net": -13517.5431000048,
+      "churn_cost": 12283.127359344502
+    },
+    "PROPOSED|pair": {
+      "factors": 6,
+      "trades": 586,
+      "gross": -9338.713,
+      "cost": 73913.41000000002,
+      "net": -83252.123,
+      "churn_cost": 10890.663999999999
+    },
+    "PROPOSED|single": {
+      "factors": 2,
+      "trades": 262,
+      "gross": 5330.0,
+      "cost": 6730.0,
+      "net": -1400.0,
+      "churn_cost": 875.0
+    }
+  }
+}

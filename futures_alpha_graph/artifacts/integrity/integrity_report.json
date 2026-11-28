@@ -1,0 +1,1670 @@
+{
+  "generated_at": "2026-11-29T03:48:34+09:00",
+  "doc": "Universe Integrity checks (amendment items 4-6).\n\n  python -m futures_alpha_graph.data.integrity\n\n(a) Session-boundary duplicates: raw NH chart-minute pages (artifacts/raw cache) are scanned for rows with the same\n    bar start but different business date. They are counted by exchange / product / KST time; nothing is dropped by\n    timestamp alone. The research panel is built from the first row per start time (nh_bars v1 behaviour); affected\n    bars are listed so experiments can exclude them (OV_INTRADAY / TRACK_C contain no affected product).\n(b) Window gap classes per product and KST weekday for the 15:00-18:00 window:\n      COMPLETE (36 bars) | PARTIAL_THIN (bars missing, median volume per present bar < 5: no-trade likely) |\n      PARTIAL_UNVERIFIED (bars missing in an active market) | FULLDAY_HOLIDAY (no bar and no same-exchange peer bar) |\n      FULLDAY_UNVERIFIED (no bar while same-exchange peers printed) — unverifiable classes are NOT treated as normal;\n      Track C skips product-days flagged *_UNVERIFIED.\n(c) Deferred-month liquidity: per product and month, median 15-18 volume per bar of the contract actually used and\n    the share of bars with volume < 10, plus the liquidity-tier cost model used instead of a flat 1 tick:\n      C3L ticks per side = 1 if bar volume >= 50, 2 if 10-49, 3 if 1-9 (plus commission)",
+  "session_boundary_duplicates": {
+    "pages_scanned": 4482,
+    "bar_keys": 2184668,
+    "session_boundary_duplicates": 15,
+    "by_exchange": {
+      "FHKE": 11,
+      "FSGX": 4
+    },
+    "by_contract": {
+      "HSIZ26": 6,
+      "HCUSZ26": 5,
+      "SFCZ26": 4
+    },
+    "by_kst_hour": {
+      "17": 4,
+      "18": 6,
+      "20": 5
+    },
+    "in_15_18_kst_window": 4,
+    "handling": "not dropped by timestamp alone; panel keeps the first row per start (v1); affected products are outside OV_INTRADAY/TRACK_C; v1/v2 relation-book results for HCUS keep this caveat"
+  },
+  "window_gap_summary": {
+    "CL": {
+      "COMPLETE": 69,
+      "PARTIAL_UNVERIFIED": 39
+    },
+    "HG": {
+      "COMPLETE": 74,
+      "PARTIAL_THIN": 21,
+      "PARTIAL_UNVERIFIED": 13
+    },
+    "HO": {
+      "PARTIAL_UNVERIFIED": 68,
+      "COMPLETE": 40
+    },
+    "MGC": {
+      "COMPLETE": 94,
+      "PARTIAL_THIN": 13,
+      "PARTIAL_UNVERIFIED": 1
+    },
+    "RB": {
+      "PARTIAL_UNVERIFIED": 68,
+      "COMPLETE": 40
+    },
+    "SI": {
+      "COMPLETE": 70,
+      "PARTIAL_UNVERIFIED": 32,
+      "PARTIAL_THIN": 6
+    },
+    "SR3": {
+      "PARTIAL_UNVERIFIED": 102,
+      "COMPLETE": 6
+    },
+    "TN": {
+      "COMPLETE": 67,
+      "FULLDAY_UNVERIFIED": 28,
+      "PARTIAL_UNVERIFIED": 9,
+      "PARTIAL_THIN": 4
+    },
+    "UB": {
+      "COMPLETE": 70,
+      "FULLDAY_UNVERIFIED": 24,
+      "PARTIAL_UNVERIFIED": 8,
+      "PARTIAL_THIN": 6
+    },
+    "ZB": {
+      "COMPLETE": 69,
+      "PARTIAL_THIN": 20,
+      "PARTIAL_UNVERIFIED": 17,
+      "FULLDAY_UNVERIFIED": 2
+    },
+    "ZC": {
+      "COMPLETE": 100,
+      "FULLDAY_UNVERIFIED": 4,
+      "PARTIAL_UNVERIFIED": 4
+    },
+    "ZF": {
+      "COMPLETE": 68,
+      "FULLDAY_UNVERIFIED": 17,
+      "PARTIAL_UNVERIFIED": 15,
+      "PARTIAL_THIN": 8
+    },
+    "ZL": {
+      "COMPLETE": 104,
+      "FULLDAY_UNVERIFIED": 4
+    },
+    "ZM": {
+      "COMPLETE": 95,
+      "PARTIAL_UNVERIFIED": 9,
+      "FULLDAY_UNVERIFIED": 4
+    },
+    "ZN": {
+      "COMPLETE": 74,
+      "PARTIAL_THIN": 20,
+      "PARTIAL_UNVERIFIED": 10,
+      "FULLDAY_UNVERIFIED": 4
+    },
+    "ZW": {
+      "COMPLETE": 89,
+      "PARTIAL_UNVERIFIED": 15,
+      "FULLDAY_UNVERIFIED": 4
+    }
+  },
+  "deferred_liquidity": {
+    "6A": {
+      "2026-07": {
+        "contracts": [
+          "6AZ26"
+        ],
+        "median_volume_per_bar": 1.0,
+        "share_bars_volume_lt_10": 0.9565217391304348,
+        "mean_ticks_C3L": 2.9565217391304346
+      },
+      "2026-08": {
+        "contracts": [
+          "6AZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.822429906542056,
+        "mean_ticks_C3L": 2.803738317757009
+      },
+      "2026-09": {
+        "contracts": [
+          "6AZ26"
+        ],
+        "median_volume_per_bar": 138.0,
+        "share_bars_volume_lt_10": 0.12516129032258064,
+        "mean_ticks_C3L": 1.3703225806451613
+      },
+      "2026-10": {
+        "contracts": [
+          "6AZ26"
+        ],
+        "median_volume_per_bar": 166.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0505050505050506
+      },
+      "2026-11": {
+        "contracts": [
+          "6AZ26"
+        ],
+        "median_volume_per_bar": 202.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0277777777777777
+      }
+    },
+    "6B": {
+      "2026-07": {
+        "contracts": [
+          "6BZ26"
+        ],
+        "median_volume_per_bar": 1.0,
+        "share_bars_volume_lt_10": 0.8163265306122449,
+        "mean_ticks_C3L": 2.7142857142857144
+      },
+      "2026-08": {
+        "contracts": [
+          "6BZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8314606741573034,
+        "mean_ticks_C3L": 2.7865168539325844
+      },
+      "2026-09": {
+        "contracts": [
+          "6BZ26"
+        ],
+        "median_volume_per_bar": 172.0,
+        "share_bars_volume_lt_10": 0.10026041666666667,
+        "mean_ticks_C3L": 1.3111979166666667
+      },
+      "2026-10": {
+        "contracts": [
+          "6BZ26"
+        ],
+        "median_volume_per_bar": 229.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0101010101010102
+      },
+      "2026-11": {
+        "contracts": [
+          "6BZ26"
+        ],
+        "median_volume_per_bar": 188.0,
+        "share_bars_volume_lt_10": 0.0125,
+        "mean_ticks_C3L": 1.1430555555555555
+      }
+    },
+    "6C": {
+      "2026-07": {
+        "contracts": [
+          "6CZ26"
+        ],
+        "median_volume_per_bar": 4.0,
+        "share_bars_volume_lt_10": 0.7567567567567568,
+        "mean_ticks_C3L": 2.7162162162162162
+      },
+      "2026-08": {
+        "contracts": [
+          "6CZ26"
+        ],
+        "median_volume_per_bar": 4.0,
+        "share_bars_volume_lt_10": 0.6746987951807228,
+        "mean_ticks_C3L": 2.6265060240963853
+      },
+      "2026-09": {
+        "contracts": [
+          "6CZ26"
+        ],
+        "median_volume_per_bar": 106.0,
+        "share_bars_volume_lt_10": 0.13132694938440492,
+        "mean_ticks_C3L": 1.4158686730506156
+      },
+      "2026-10": {
+        "contracts": [
+          "6CZ26"
+        ],
+        "median_volume_per_bar": 172.0,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0366161616161615
+      },
+      "2026-11": {
+        "contracts": [
+          "6CZ26"
+        ],
+        "median_volume_per_bar": 126.0,
+        "share_bars_volume_lt_10": 0.015277777777777777,
+        "mean_ticks_C3L": 1.2069444444444444
+      }
+    },
+    "6E": {
+      "2026-07": {
+        "contracts": [
+          "6EZ26"
+        ],
+        "median_volume_per_bar": 3.5,
+        "share_bars_volume_lt_10": 0.7380952380952381,
+        "mean_ticks_C3L": 2.6476190476190475
+      },
+      "2026-08": {
+        "contracts": [
+          "6EZ26"
+        ],
+        "median_volume_per_bar": 5.0,
+        "share_bars_volume_lt_10": 0.6954887218045113,
+        "mean_ticks_C3L": 2.6090225563909772
+      },
+      "2026-09": {
+        "contracts": [
+          "6EZ26"
+        ],
+        "median_volume_per_bar": 452.0,
+        "share_bars_volume_lt_10": 0.08857509627727857,
+        "mean_ticks_C3L": 1.2618741976893453
+      },
+      "2026-10": {
+        "contracts": [
+          "6EZ26"
+        ],
+        "median_volume_per_bar": 578.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-11": {
+        "contracts": [
+          "6EZ26"
+        ],
+        "median_volume_per_bar": 414.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0083333333333333
+      }
+    },
+    "6J": {
+      "2026-07": {
+        "contracts": [
+          "6JZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8407643312101911,
+        "mean_ticks_C3L": 2.821656050955414
+      },
+      "2026-08": {
+        "contracts": [
+          "6JZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.7011070110701108,
+        "mean_ticks_C3L": 2.5756457564575648
+      },
+      "2026-09": {
+        "contracts": [
+          "6JZ26"
+        ],
+        "median_volume_per_bar": 383.0,
+        "share_bars_volume_lt_10": 0.03821656050955414,
+        "mean_ticks_C3L": 1.1414012738853503
+      },
+      "2026-10": {
+        "contracts": [
+          "6JZ26"
+        ],
+        "median_volume_per_bar": 345.0,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0075757575757576
+      },
+      "2026-11": {
+        "contracts": [
+          "6JZ26"
+        ],
+        "median_volume_per_bar": 380.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0083333333333333
+      }
+    },
+    "6M": {
+      "2026-07": {
+        "contracts": [
+          "6MZ26"
+        ],
+        "median_volume_per_bar": 9.0,
+        "share_bars_volume_lt_10": 1.0,
+        "mean_ticks_C3L": 3.0
+      },
+      "2026-08": {
+        "contracts": [
+          "6MZ26"
+        ],
+        "median_volume_per_bar": 36.0,
+        "share_bars_volume_lt_10": 0.3076923076923077,
+        "mean_ticks_C3L": 1.9230769230769231
+      },
+      "2026-09": {
+        "contracts": [
+          "6MZ26"
+        ],
+        "median_volume_per_bar": 91.5,
+        "share_bars_volume_lt_10": 0.18587896253602307,
+        "mean_ticks_C3L": 1.5677233429394812
+      },
+      "2026-10": {
+        "contracts": [
+          "6MZ26"
+        ],
+        "median_volume_per_bar": 114.5,
+        "share_bars_volume_lt_10": 0.03291139240506329,
+        "mean_ticks_C3L": 1.270886075949367
+      },
+      "2026-11": {
+        "contracts": [
+          "6MZ26"
+        ],
+        "median_volume_per_bar": 91.0,
+        "share_bars_volume_lt_10": 0.09154929577464789,
+        "mean_ticks_C3L": 1.4281690140845071
+      }
+    },
+    "6N": {
+      "2026-07": {
+        "contracts": [
+          "6NZ26"
+        ],
+        "median_volume_per_bar": 1.0,
+        "share_bars_volume_lt_10": 0.9615384615384616,
+        "mean_ticks_C3L": 2.9615384615384617
+      },
+      "2026-08": {
+        "contracts": [
+          "6NZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8852459016393442,
+        "mean_ticks_C3L": 2.8852459016393444
+      },
+      "2026-09": {
+        "contracts": [
+          "6NZ26"
+        ],
+        "median_volume_per_bar": 62.0,
+        "share_bars_volume_lt_10": 0.17981888745148772,
+        "mean_ticks_C3L": 1.595084087968952
+      },
+      "2026-10": {
+        "contracts": [
+          "6NZ26"
+        ],
+        "median_volume_per_bar": 83.0,
+        "share_bars_volume_lt_10": 0.017676767676767676,
+        "mean_ticks_C3L": 1.2815656565656566
+      },
+      "2026-11": {
+        "contracts": [
+          "6NZ26"
+        ],
+        "median_volume_per_bar": 65.0,
+        "share_bars_volume_lt_10": 0.03337969401947149,
+        "mean_ticks_C3L": 1.4228094575799721
+      }
+    },
+    "6S": {
+      "2026-07": {
+        "contracts": [
+          "6SZ26"
+        ],
+        "median_volume_per_bar": 1.0,
+        "share_bars_volume_lt_10": 0.8214285714285714,
+        "mean_ticks_C3L": 2.8214285714285716
+      },
+      "2026-08": {
+        "contracts": [
+          "6SZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8958333333333334,
+        "mean_ticks_C3L": 2.8854166666666665
+      },
+      "2026-09": {
+        "contracts": [
+          "6SZ26"
+        ],
+        "median_volume_per_bar": 59.0,
+        "share_bars_volume_lt_10": 0.18298969072164947,
+        "mean_ticks_C3L": 1.6108247422680413
+      },
+      "2026-10": {
+        "contracts": [
+          "6SZ26"
+        ],
+        "median_volume_per_bar": 85.5,
+        "share_bars_volume_lt_10": 0.006313131313131313,
+        "mean_ticks_C3L": 1.2436868686868687
+      },
+      "2026-11": {
+        "contracts": [
+          "6SZ26"
+        ],
+        "median_volume_per_bar": 73.0,
+        "share_bars_volume_lt_10": 0.034722222222222224,
+        "mean_ticks_C3L": 1.3722222222222222
+      }
+    },
+    "CL": {
+      "2026-07": {
+        "contracts": [
+          "CLF27"
+        ],
+        "median_volume_per_bar": 59.0,
+        "share_bars_volume_lt_10": 0.10443864229765012,
+        "mean_ticks_C3L": 1.5509138381201044
+      },
+      "2026-08": {
+        "contracts": [
+          "CLF27"
+        ],
+        "median_volume_per_bar": 62.0,
+        "share_bars_volume_lt_10": 0.09246088193456614,
+        "mean_ticks_C3L": 1.5220483641536273
+      },
+      "2026-09": {
+        "contracts": [
+          "CLF27"
+        ],
+        "median_volume_per_bar": 146.0,
+        "share_bars_volume_lt_10": 0.011523687580025609,
+        "mean_ticks_C3L": 1.175416133162612
+      },
+      "2026-10": {
+        "contracts": [
+          "CLF27"
+        ],
+        "median_volume_per_bar": 180.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0643939393939394
+      },
+      "2026-11": {
+        "contracts": [
+          "CLF27"
+        ],
+        "median_volume_per_bar": 264.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.05
+      }
+    },
+    "DX": {
+      "2026-07": {
+        "contracts": [
+          "DXZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8695652173913043,
+        "mean_ticks_C3L": 2.869565217391304
+      },
+      "2026-08": {
+        "contracts": [
+          "DXZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.7590361445783133,
+        "mean_ticks_C3L": 2.710843373493976
+      },
+      "2026-09": {
+        "contracts": [
+          "DXZ26"
+        ],
+        "median_volume_per_bar": 30.0,
+        "share_bars_volume_lt_10": 0.17780938833570412,
+        "mean_ticks_C3L": 1.8463726884779517
+      },
+      "2026-10": {
+        "contracts": [
+          "DXZ26"
+        ],
+        "median_volume_per_bar": 38.0,
+        "share_bars_volume_lt_10": 0.0606826801517067,
+        "mean_ticks_C3L": 1.6788874841972188
+      },
+      "2026-11": {
+        "contracts": [
+          "DXZ26"
+        ],
+        "median_volume_per_bar": 37.0,
+        "share_bars_volume_lt_10": 0.12027972027972028,
+        "mean_ticks_C3L": 1.7706293706293705
+      }
+    },
+    "FGBL": {
+      "2026-07": {
+        "contracts": [
+          "FGBLZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.7291666666666666,
+        "mean_ticks_C3L": 2.625
+      },
+      "2026-08": {
+        "contracts": [
+          "FGBLZ26"
+        ],
+        "median_volume_per_bar": 16.0,
+        "share_bars_volume_lt_10": 0.4199395770392749,
+        "mean_ticks_C3L": 2.1148036253776437
+      },
+      "2026-09": {
+        "contracts": [
+          "FGBLZ26"
+        ],
+        "median_volume_per_bar": 7291.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-10": {
+        "contracts": [
+          "FGBLZ26"
+        ],
+        "median_volume_per_bar": 6496.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0012626262626263
+      },
+      "2026-11": {
+        "contracts": [
+          "FGBLZ26"
+        ],
+        "median_volume_per_bar": 2724.5,
+        "share_bars_volume_lt_10": 0.001388888888888889,
+        "mean_ticks_C3L": 1.0055555555555555
+      }
+    },
+    "FGBM": {
+      "2026-07": {
+        "contracts": [
+          "FGBMZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 1.0,
+        "mean_ticks_C3L": 3.0
+      },
+      "2026-08": {
+        "contracts": [
+          "FGBMZ26"
+        ],
+        "median_volume_per_bar": 50.0,
+        "share_bars_volume_lt_10": 0.2971698113207547,
+        "mean_ticks_C3L": 1.7924528301886793
+      },
+      "2026-09": {
+        "contracts": [
+          "FGBMZ26"
+        ],
+        "median_volume_per_bar": 6113.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0025252525252526
+      },
+      "2026-10": {
+        "contracts": [
+          "FGBMZ26"
+        ],
+        "median_volume_per_bar": 4812.5,
+        "share_bars_volume_lt_10": 0.0037974683544303796,
+        "mean_ticks_C3L": 1.0265822784810126
+      },
+      "2026-11": {
+        "contracts": [
+          "FGBMZ26"
+        ],
+        "median_volume_per_bar": 1861.0,
+        "share_bars_volume_lt_10": 0.012552301255230125,
+        "mean_ticks_C3L": 1.090655509065551
+      }
+    },
+    "FGBS": {
+      "2026-08": {
+        "contracts": [
+          "FGBSZ26"
+        ],
+        "median_volume_per_bar": 69.0,
+        "share_bars_volume_lt_10": 0.1751412429378531,
+        "mean_ticks_C3L": 1.6214689265536724
+      },
+      "2026-09": {
+        "contracts": [
+          "FGBSZ26"
+        ],
+        "median_volume_per_bar": 4897.5,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.003787878787879
+      },
+      "2026-10": {
+        "contracts": [
+          "FGBSZ26"
+        ],
+        "median_volume_per_bar": 4789.0,
+        "share_bars_volume_lt_10": 0.0063532401524777635,
+        "mean_ticks_C3L": 1.031766200762389
+      },
+      "2026-11": {
+        "contracts": [
+          "FGBSZ26"
+        ],
+        "median_volume_per_bar": 1798.0,
+        "share_bars_volume_lt_10": 0.034236804564907276,
+        "mean_ticks_C3L": 1.1540656205420827
+      }
+    },
+    "FGBX": {
+      "2026-07": {
+        "contracts": [
+          "FGBXZ26"
+        ],
+        "median_volume_per_bar": 1.0,
+        "share_bars_volume_lt_10": 1.0,
+        "mean_ticks_C3L": 3.0
+      },
+      "2026-08": {
+        "contracts": [
+          "FGBXZ26"
+        ],
+        "median_volume_per_bar": 7.0,
+        "share_bars_volume_lt_10": 0.5783783783783784,
+        "mean_ticks_C3L": 2.345945945945946
+      },
+      "2026-09": {
+        "contracts": [
+          "FGBXZ26"
+        ],
+        "median_volume_per_bar": 1021.5,
+        "share_bars_volume_lt_10": 0.0025252525252525255,
+        "mean_ticks_C3L": 1.0151515151515151
+      },
+      "2026-10": {
+        "contracts": [
+          "FGBXZ26"
+        ],
+        "median_volume_per_bar": 797.0,
+        "share_bars_volume_lt_10": 0.022727272727272728,
+        "mean_ticks_C3L": 1.0833333333333333
+      },
+      "2026-11": {
+        "contracts": [
+          "FGBXZ26"
+        ],
+        "median_volume_per_bar": 354.0,
+        "share_bars_volume_lt_10": 0.07531380753138076,
+        "mean_ticks_C3L": 1.3444909344490934
+      }
+    },
+    "FOAT": {
+      "2026-08": {
+        "contracts": [
+          "FOATZ26"
+        ],
+        "median_volume_per_bar": 9.0,
+        "share_bars_volume_lt_10": 0.5029940119760479,
+        "mean_ticks_C3L": 2.2634730538922154
+      },
+      "2026-09": {
+        "contracts": [
+          "FOATZ26"
+        ],
+        "median_volume_per_bar": 1744.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0063131313131313
+      },
+      "2026-10": {
+        "contracts": [
+          "FOATZ26"
+        ],
+        "median_volume_per_bar": 1958.0,
+        "share_bars_volume_lt_10": 0.003787878787878788,
+        "mean_ticks_C3L": 1.0277777777777777
+      },
+      "2026-11": {
+        "contracts": [
+          "FOATZ26"
+        ],
+        "median_volume_per_bar": 651.0,
+        "share_bars_volume_lt_10": 0.019471488178025034,
+        "mean_ticks_C3L": 1.1682892906815021
+      }
+    },
+    "HCUS": {
+      "2026-07": {
+        "contracts": [
+          "HCUSZ26"
+        ],
+        "median_volume_per_bar": 5.0,
+        "share_bars_volume_lt_10": 0.6702819956616052,
+        "mean_ticks_C3L": 2.5140997830802605
+      },
+      "2026-08": {
+        "contracts": [
+          "HCUSZ26"
+        ],
+        "median_volume_per_bar": 10.0,
+        "share_bars_volume_lt_10": 0.4753521126760563,
+        "mean_ticks_C3L": 2.234154929577465
+      },
+      "2026-09": {
+        "contracts": [
+          "HCUSZ26"
+        ],
+        "median_volume_per_bar": 132.5,
+        "share_bars_volume_lt_10": 0.041666666666666664,
+        "mean_ticks_C3L": 1.273989898989899
+      },
+      "2026-10": {
+        "contracts": [
+          "HCUSZ26"
+        ],
+        "median_volume_per_bar": 134.0,
+        "share_bars_volume_lt_10": 0.04298356510745891,
+        "mean_ticks_C3L": 1.2566371681415929
+      },
+      "2026-11": {
+        "contracts": [
+          "HCUSZ26"
+        ],
+        "median_volume_per_bar": 292.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.011111111111111
+      }
+    },
+    "HG": {
+      "2026-07": {
+        "contracts": [
+          "HGZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.74373795761079,
+        "mean_ticks_C3L": 2.7052023121387285
+      },
+      "2026-08": {
+        "contracts": [
+          "HGZ26"
+        ],
+        "median_volume_per_bar": 29.5,
+        "share_bars_volume_lt_10": 0.3135593220338983,
+        "mean_ticks_C3L": 1.9307909604519775
+      },
+      "2026-09": {
+        "contracts": [
+          "HGZ26"
+        ],
+        "median_volume_per_bar": 93.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.1792929292929293
+      },
+      "2026-10": {
+        "contracts": [
+          "HGZ26"
+        ],
+        "median_volume_per_bar": 84.5,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.246212121212121
+      },
+      "2026-11": {
+        "contracts": [
+          "HGH27",
+          "HGZ26"
+        ],
+        "median_volume_per_bar": 126.0,
+        "share_bars_volume_lt_10": 0.011111111111111112,
+        "mean_ticks_C3L": 1.1652777777777779
+      }
+    },
+    "HO": {
+      "2026-07": {
+        "contracts": [
+          "HOZ26"
+        ],
+        "median_volume_per_bar": 18.0,
+        "share_bars_volume_lt_10": 0.272984441301273,
+        "mean_ticks_C3L": 2.1060820367751063
+      },
+      "2026-08": {
+        "contracts": [
+          "HOZ26"
+        ],
+        "median_volume_per_bar": 20.0,
+        "share_bars_volume_lt_10": 0.24065040650406505,
+        "mean_ticks_C3L": 2.061788617886179
+      },
+      "2026-09": {
+        "contracts": [
+          "HOZ26"
+        ],
+        "median_volume_per_bar": 36.0,
+        "share_bars_volume_lt_10": 0.112,
+        "mean_ticks_C3L": 1.7226666666666666
+      },
+      "2026-10": {
+        "contracts": [
+          "HOZ26"
+        ],
+        "median_volume_per_bar": 35.0,
+        "share_bars_volume_lt_10": 0.08524173027989822,
+        "mean_ticks_C3L": 1.7124681933842238
+      },
+      "2026-11": {
+        "contracts": [
+          "HOF27",
+          "HOZ26"
+        ],
+        "median_volume_per_bar": 28.0,
+        "share_bars_volume_lt_10": 0.17207334273624825,
+        "mean_ticks_C3L": 1.8885754583921015
+      }
+    },
+    "MES": {
+      "2026-07": {
+        "contracts": [
+          "MESZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.8006872852233677,
+        "mean_ticks_C3L": 2.7989690721649483
+      },
+      "2026-08": {
+        "contracts": [
+          "MESZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.831041257367387,
+        "mean_ticks_C3L": 2.8153241650294696
+      },
+      "2026-09": {
+        "contracts": [
+          "MESZ26"
+        ],
+        "median_volume_per_bar": 576.0,
+        "share_bars_volume_lt_10": 0.2219215155615697,
+        "mean_ticks_C3L": 1.5629228687415426
+      },
+      "2026-10": {
+        "contracts": [
+          "MESZ26"
+        ],
+        "median_volume_per_bar": 982.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-11": {
+        "contracts": [
+          "MESZ26"
+        ],
+        "median_volume_per_bar": 1461.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      }
+    },
+    "MGC": {
+      "2026-07": {
+        "contracts": [
+          "MGCZ26"
+        ],
+        "median_volume_per_bar": 8.0,
+        "share_bars_volume_lt_10": 0.5525965379494008,
+        "mean_ticks_C3L": 2.37017310252996
+      },
+      "2026-08": {
+        "contracts": [
+          "MGCZ26"
+        ],
+        "median_volume_per_bar": 679.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-09": {
+        "contracts": [
+          "MGCZ26"
+        ],
+        "median_volume_per_bar": 812.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-10": {
+        "contracts": [
+          "MGCZ26"
+        ],
+        "median_volume_per_bar": 675.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-11": {
+        "contracts": [
+          "MGCG27",
+          "MGCZ26"
+        ],
+        "median_volume_per_bar": 790.5,
+        "share_bars_volume_lt_10": 0.005555555555555556,
+        "mean_ticks_C3L": 1.0416666666666667
+      }
+    },
+    "MNQ": {
+      "2026-07": {
+        "contracts": [
+          "MNQZ26"
+        ],
+        "median_volume_per_bar": 7.0,
+        "share_bars_volume_lt_10": 0.6294349540078844,
+        "mean_ticks_C3L": 2.6136662286465175
+      },
+      "2026-08": {
+        "contracts": [
+          "MNQZ26"
+        ],
+        "median_volume_per_bar": 7.0,
+        "share_bars_volume_lt_10": 0.6151685393258427,
+        "mean_ticks_C3L": 2.6025280898876404
+      },
+      "2026-09": {
+        "contracts": [
+          "MNQZ26"
+        ],
+        "median_volume_per_bar": 2046.0,
+        "share_bars_volume_lt_10": 0.11704834605597965,
+        "mean_ticks_C3L": 1.4618320610687023
+      },
+      "2026-10": {
+        "contracts": [
+          "MNQZ26"
+        ],
+        "median_volume_per_bar": 4497.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      },
+      "2026-11": {
+        "contracts": [
+          "MNQZ26"
+        ],
+        "median_volume_per_bar": 5043.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0
+      }
+    },
+    "NG": {
+      "2026-07": {
+        "contracts": [
+          "NGF27"
+        ],
+        "median_volume_per_bar": 12.0,
+        "share_bars_volume_lt_10": 0.42736842105263156,
+        "mean_ticks_C3L": 2.3326315789473684
+      },
+      "2026-08": {
+        "contracts": [
+          "NGF27"
+        ],
+        "median_volume_per_bar": 11.0,
+        "share_bars_volume_lt_10": 0.4542124542124542,
+        "mean_ticks_C3L": 2.34981684981685
+      },
+      "2026-09": {
+        "contracts": [
+          "NGF27"
+        ],
+        "median_volume_per_bar": 12.0,
+        "share_bars_volume_lt_10": 0.4340836012861736,
+        "mean_ticks_C3L": 2.334405144694534
+      },
+      "2026-10": {
+        "contracts": [
+          "NGF27"
+        ],
+        "median_volume_per_bar": 26.0,
+        "share_bars_volume_lt_10": 0.20592193808882908,
+        "mean_ticks_C3L": 1.9838492597577388
+      },
+      "2026-11": {
+        "contracts": [
+          "NGF27"
+        ],
+        "median_volume_per_bar": 93.0,
+        "share_bars_volume_lt_10": 0.02920723226703755,
+        "mean_ticks_C3L": 1.3087621696801113
+      }
+    },
+    "RB": {
+      "2026-07": {
+        "contracts": [
+          "RBZ26"
+        ],
+        "median_volume_per_bar": 19.0,
+        "share_bars_volume_lt_10": 0.2944,
+        "mean_ticks_C3L": 2.104
+      },
+      "2026-08": {
+        "contracts": [
+          "RBZ26"
+        ],
+        "median_volume_per_bar": 22.0,
+        "share_bars_volume_lt_10": 0.2648809523809524,
+        "mean_ticks_C3L": 2.011904761904762
+      },
+      "2026-09": {
+        "contracts": [
+          "RBZ26"
+        ],
+        "median_volume_per_bar": 46.0,
+        "share_bars_volume_lt_10": 0.12402088772845953,
+        "mean_ticks_C3L": 1.6449086161879896
+      },
+      "2026-10": {
+        "contracts": [
+          "RBZ26"
+        ],
+        "median_volume_per_bar": 56.0,
+        "share_bars_volume_lt_10": 0.11392405063291139,
+        "mean_ticks_C3L": 1.5658227848101265
+      },
+      "2026-11": {
+        "contracts": [
+          "RBF27",
+          "RBZ26"
+        ],
+        "median_volume_per_bar": 30.0,
+        "share_bars_volume_lt_10": 0.2002840909090909,
+        "mean_ticks_C3L": 1.84375
+      }
+    },
+    "SI": {
+      "2026-07": {
+        "contracts": [
+          "SIZ26"
+        ],
+        "median_volume_per_bar": 6.0,
+        "share_bars_volume_lt_10": 0.6508226691042047,
+        "mean_ticks_C3L": 2.623400365630713
+      },
+      "2026-08": {
+        "contracts": [
+          "SIZ26"
+        ],
+        "median_volume_per_bar": 43.0,
+        "share_bars_volume_lt_10": 0.17410714285714285,
+        "mean_ticks_C3L": 1.7172619047619047
+      },
+      "2026-09": {
+        "contracts": [
+          "SIZ26"
+        ],
+        "median_volume_per_bar": 94.5,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.1666666666666667
+      },
+      "2026-10": {
+        "contracts": [
+          "SIZ26"
+        ],
+        "median_volume_per_bar": 85.0,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.1982323232323233
+      },
+      "2026-11": {
+        "contracts": [
+          "SIH27",
+          "SIZ26"
+        ],
+        "median_volume_per_bar": 128.0,
+        "share_bars_volume_lt_10": 0.015427769985974754,
+        "mean_ticks_C3L": 1.1136044880785414
+      }
+    },
+    "SNK": {
+      "2026-07": {
+        "contracts": [
+          "SNKZ26"
+        ],
+        "median_volume_per_bar": 2.5,
+        "share_bars_volume_lt_10": 0.8333333333333334,
+        "mean_ticks_C3L": 2.8333333333333335
+      },
+      "2026-08": {
+        "contracts": [
+          "SNKZ26"
+        ],
+        "median_volume_per_bar": 11.0,
+        "share_bars_volume_lt_10": 0.375,
+        "mean_ticks_C3L": 2.125
+      },
+      "2026-09": {
+        "contracts": [
+          "SNKZ26"
+        ],
+        "median_volume_per_bar": 41.5,
+        "share_bars_volume_lt_10": 0.13406940063091483,
+        "mean_ticks_C3L": 1.6703470031545742
+      },
+      "2026-10": {
+        "contracts": [
+          "SNKZ26"
+        ],
+        "median_volume_per_bar": 51.0,
+        "share_bars_volume_lt_10": 0.08053691275167785,
+        "mean_ticks_C3L": 1.5731543624161073
+      },
+      "2026-11": {
+        "contracts": [
+          "SNKZ26"
+        ],
+        "median_volume_per_bar": 60.0,
+        "share_bars_volume_lt_10": 0.039705882352941174,
+        "mean_ticks_C3L": 1.4808823529411765
+      }
+    },
+    "SR3": {
+      "2026-07": {
+        "contracts": [
+          "SR3U26",
+          "SR3Z26"
+        ],
+        "median_volume_per_bar": 723.0,
+        "share_bars_volume_lt_10": 0.005442176870748299,
+        "mean_ticks_C3L": 1.034013605442177
+      },
+      "2026-08": {
+        "contracts": [
+          "SR3Z26"
+        ],
+        "median_volume_per_bar": 525.5,
+        "share_bars_volume_lt_10": 0.012738853503184714,
+        "mean_ticks_C3L": 1.085987261146497
+      },
+      "2026-09": {
+        "contracts": [
+          "SR3Z26"
+        ],
+        "median_volume_per_bar": 763.5,
+        "share_bars_volume_lt_10": 0.0029239766081871343,
+        "mean_ticks_C3L": 1.0175438596491229
+      },
+      "2026-10": {
+        "contracts": [
+          "SR3Z26"
+        ],
+        "median_volume_per_bar": 796.0,
+        "share_bars_volume_lt_10": 0.007598784194528876,
+        "mean_ticks_C3L": 1.0486322188449848
+      },
+      "2026-11": {
+        "contracts": [
+          "SR3H27",
+          "SR3Z26"
+        ],
+        "median_volume_per_bar": 668.0,
+        "share_bars_volume_lt_10": 0.001692047377326565,
+        "mean_ticks_C3L": 1.023688663282572
+      }
+    },
+    "TN": {
+      "2026-08": {
+        "contracts": [
+          "TNZ26"
+        ],
+        "median_volume_per_bar": 49.0,
+        "share_bars_volume_lt_10": 0.3326612903225806,
+        "mean_ticks_C3L": 1.8366935483870968
+      },
+      "2026-09": {
+        "contracts": [
+          "TNZ26"
+        ],
+        "median_volume_per_bar": 1380.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.0088383838383839
+      },
+      "2026-10": {
+        "contracts": [
+          "TNZ26"
+        ],
+        "median_volume_per_bar": 1332.5,
+        "share_bars_volume_lt_10": 0.0,
+        "mean_ticks_C3L": 1.003787878787879
+      },
+      "2026-11": {
+        "contracts": [
+          "TNH27",
+          "TNZ26"
+        ],
+        "median_volume_per_bar": 886.5,
+        "share_bars_volume_lt_10": 0.0013966480446927375,
+        "mean_ticks_C3L": 1.01536312849162
+      }
+    },
+    "UB": {
+      "2026-07": {
+        "contracts": [
+          "UBZ26"
+        ],
+        "median_volume_per_bar": 3.5,
+        "share_bars_volume_lt_10": 1.0,
+        "mean_ticks_C3L": 3.0
+      },
+      "2026-08": {
+        "contracts": [
+          "UBZ26"
+        ],
+        "median_volume_per_bar": 126.5,
+        "share_bars_volume_lt_10": 0.13829787234042554,
+        "mean_ticks_C3L": 1.5319148936170213
+      },
+      "2026-09": {
+        "contracts": [
+          "UBZ26"
+        ],
+        "median_volume_per_bar": 618.0,
+        "share_bars_volume_lt_10": 0.005050505050505051,
+        "mean_ticks_C3L": 1.02020202020202
+      },
+      "2026-10": {
+        "contracts": [
+          "UBZ26"
+        ],
+        "median_volume_per_bar": 628.0,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0126262626262625
+      },
+      "2026-11": {
+        "contracts": [
+          "UBH27",
+          "UBZ26"
+        ],
+        "median_volume_per_bar": 493.5,
+        "share_bars_volume_lt_10": 0.008333333333333333,
+        "mean_ticks_C3L": 1.0625
+      }
+    },
+    "ZB": {
+      "2026-07": {
+        "contracts": [
+          "ZBZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8805970149253731,
+        "mean_ticks_C3L": 2.8507462686567164
+      },
+      "2026-08": {
+        "contracts": [
+          "ZBZ26"
+        ],
+        "median_volume_per_bar": 58.0,
+        "share_bars_volume_lt_10": 0.25918762088974856,
+        "mean_ticks_C3L": 1.7427466150870405
+      },
+      "2026-09": {
+        "contracts": [
+          "ZBZ26"
+        ],
+        "median_volume_per_bar": 807.0,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0214646464646464
+      },
+      "2026-10": {
+        "contracts": [
+          "ZBZ26"
+        ],
+        "median_volume_per_bar": 764.5,
+        "share_bars_volume_lt_10": 0.0025252525252525255,
+        "mean_ticks_C3L": 1.018939393939394
+      },
+      "2026-11": {
+        "contracts": [
+          "ZBH27",
+          "ZBZ26"
+        ],
+        "median_volume_per_bar": 511.5,
+        "share_bars_volume_lt_10": 0.023676880222841225,
+        "mean_ticks_C3L": 1.0863509749303621
+      }
+    },
+    "ZC": {
+      "2026-07": {
+        "contracts": [
+          "ZCZ26"
+        ],
+        "median_volume_per_bar": 163.0,
+        "share_bars_volume_lt_10": 0.03792667509481669,
+        "mean_ticks_C3L": 1.2275600505689002
+      },
+      "2026-08": {
+        "contracts": [
+          "ZCZ26"
+        ],
+        "median_volume_per_bar": 146.5,
+        "share_bars_volume_lt_10": 0.023809523809523808,
+        "mean_ticks_C3L": 1.1851851851851851
+      },
+      "2026-09": {
+        "contracts": [
+          "ZCZ26"
+        ],
+        "median_volume_per_bar": 138.0,
+        "share_bars_volume_lt_10": 0.015873015873015872,
+        "mean_ticks_C3L": 1.1785714285714286
+      },
+      "2026-10": {
+        "contracts": [
+          "ZCZ26"
+        ],
+        "median_volume_per_bar": 106.0,
+        "share_bars_volume_lt_10": 0.04677623261694058,
+        "mean_ticks_C3L": 1.2945638432364097
+      },
+      "2026-11": {
+        "contracts": [
+          "ZCH27",
+          "ZCZ26"
+        ],
+        "median_volume_per_bar": 61.0,
+        "share_bars_volume_lt_10": 0.12286158631415241,
+        "mean_ticks_C3L": 1.5754276827371696
+      }
+    },
+    "ZF": {
+      "2026-07": {
+        "contracts": [
+          "ZFZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.7142857142857143,
+        "mean_ticks_C3L": 2.7142857142857144
+      },
+      "2026-08": {
+        "contracts": [
+          "ZFZ26"
+        ],
+        "median_volume_per_bar": 126.0,
+        "share_bars_volume_lt_10": 0.23754789272030652,
+        "mean_ticks_C3L": 1.6494252873563218
+      },
+      "2026-09": {
+        "contracts": [
+          "ZFZ26"
+        ],
+        "median_volume_per_bar": 2594.5,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.003787878787879
+      },
+      "2026-10": {
+        "contracts": [
+          "ZFZ26"
+        ],
+        "median_volume_per_bar": 2403.0,
+        "share_bars_volume_lt_10": 0.0025284450063211127,
+        "mean_ticks_C3L": 1.0050568900126422
+      },
+      "2026-11": {
+        "contracts": [
+          "ZFH27",
+          "ZFZ26"
+        ],
+        "median_volume_per_bar": 1921.0,
+        "share_bars_volume_lt_10": 0.006954102920723227,
+        "mean_ticks_C3L": 1.0264255910987483
+      }
+    },
+    "ZL": {
+      "2026-07": {
+        "contracts": [
+          "ZLZ26"
+        ],
+        "median_volume_per_bar": 67.0,
+        "share_bars_volume_lt_10": 0.020202020202020204,
+        "mean_ticks_C3L": 1.3775252525252526
+      },
+      "2026-08": {
+        "contracts": [
+          "ZLZ26"
+        ],
+        "median_volume_per_bar": 75.5,
+        "share_bars_volume_lt_10": 0.03042328042328042,
+        "mean_ticks_C3L": 1.3941798941798942
+      },
+      "2026-09": {
+        "contracts": [
+          "ZLZ26"
+        ],
+        "median_volume_per_bar": 51.0,
+        "share_bars_volume_lt_10": 0.03571428571428571,
+        "mean_ticks_C3L": 1.5264550264550265
+      },
+      "2026-10": {
+        "contracts": [
+          "ZLZ26"
+        ],
+        "median_volume_per_bar": 56.0,
+        "share_bars_volume_lt_10": 0.012626262626262626,
+        "mean_ticks_C3L": 1.446969696969697
+      },
+      "2026-11": {
+        "contracts": [
+          "ZLF27",
+          "ZLZ26"
+        ],
+        "median_volume_per_bar": 41.5,
+        "share_bars_volume_lt_10": 0.11882716049382716,
+        "mean_ticks_C3L": 1.6774691358024691
+      }
+    },
+    "ZM": {
+      "2026-07": {
+        "contracts": [
+          "ZMZ26"
+        ],
+        "median_volume_per_bar": 46.0,
+        "share_bars_volume_lt_10": 0.07888040712468193,
+        "mean_ticks_C3L": 1.618320610687023
+      },
+      "2026-08": {
+        "contracts": [
+          "ZMZ26"
+        ],
+        "median_volume_per_bar": 40.5,
+        "share_bars_volume_lt_10": 0.08266666666666667,
+        "mean_ticks_C3L": 1.676
+      },
+      "2026-09": {
+        "contracts": [
+          "ZMZ26"
+        ],
+        "median_volume_per_bar": 62.5,
+        "share_bars_volume_lt_10": 0.03571428571428571,
+        "mean_ticks_C3L": 1.4550264550264551
+      },
+      "2026-10": {
+        "contracts": [
+          "ZMZ26"
+        ],
+        "median_volume_per_bar": 58.0,
+        "share_bars_volume_lt_10": 0.03535353535353535,
+        "mean_ticks_C3L": 1.4861111111111112
+      },
+      "2026-11": {
+        "contracts": [
+          "ZMF27",
+          "ZMZ26"
+        ],
+        "median_volume_per_bar": 36.0,
+        "share_bars_volume_lt_10": 0.13178294573643412,
+        "mean_ticks_C3L": 1.7364341085271318
+      }
+    },
+    "ZN": {
+      "2026-07": {
+        "contracts": [
+          "ZNZ26"
+        ],
+        "median_volume_per_bar": 3.0,
+        "share_bars_volume_lt_10": 0.8571428571428571,
+        "mean_ticks_C3L": 2.8412698412698414
+      },
+      "2026-08": {
+        "contracts": [
+          "ZNZ26"
+        ],
+        "median_volume_per_bar": 162.5,
+        "share_bars_volume_lt_10": 0.19384057971014493,
+        "mean_ticks_C3L": 1.5670289855072463
+      },
+      "2026-09": {
+        "contracts": [
+          "ZNZ26"
+        ],
+        "median_volume_per_bar": 4299.5,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0025252525252526
+      },
+      "2026-10": {
+        "contracts": [
+          "ZNZ26"
+        ],
+        "median_volume_per_bar": 4162.0,
+        "share_bars_volume_lt_10": 0.0012626262626262627,
+        "mean_ticks_C3L": 1.0063131313131313
+      },
+      "2026-11": {
+        "contracts": [
+          "ZNH27",
+          "ZNZ26"
+        ],
+        "median_volume_per_bar": 2809.0,
+        "share_bars_volume_lt_10": 0.001388888888888889,
+        "mean_ticks_C3L": 1.0055555555555555
+      }
+    },
+    "ZS": {
+      "2026-07": {
+        "contracts": [
+          "ZSF27"
+        ],
+        "median_volume_per_bar": 12.0,
+        "share_bars_volume_lt_10": 0.42338709677419356,
+        "mean_ticks_C3L": 2.217741935483871
+      },
+      "2026-08": {
+        "contracts": [
+          "ZSF27"
+        ],
+        "median_volume_per_bar": 16.0,
+        "share_bars_volume_lt_10": 0.36146272855133615,
+        "mean_ticks_C3L": 2.168776371308017
+      },
+      "2026-09": {
+        "contracts": [
+          "ZSF27"
+        ],
+        "median_volume_per_bar": 22.0,
+        "share_bars_volume_lt_10": 0.2651413189771198,
+        "mean_ticks_C3L": 2.0148048452220726
+      },
+      "2026-10": {
+        "contracts": [
+          "ZSF27"
+        ],
+        "median_volume_per_bar": 47.0,
+        "share_bars_volume_lt_10": 0.14376590330788805,
+        "mean_ticks_C3L": 1.6603053435114503
+      },
+      "2026-11": {
+        "contracts": [
+          "ZSF27"
+        ],
+        "median_volume_per_bar": 61.0,
+        "share_bars_volume_lt_10": 0.024691358024691357,
+        "mean_ticks_C3L": 1.441358024691358
+      }
+    },
+    "ZT": {
+      "2026-07": {
+        "contracts": [
+          "ZTZ26"
+        ],
+        "median_volume_per_bar": 2.0,
+        "share_bars_volume_lt_10": 0.8571428571428571,
+        "mean_ticks_C3L": 2.857142857142857
+      },
+      "2026-08": {
+        "contracts": [
+          "ZTZ26"
+        ],
+        "median_volume_per_bar": 320.0,
+        "share_bars_volume_lt_10": 0.12531328320802004,
+        "mean_ticks_C3L": 1.4411027568922306
+      },
+      "2026-09": {
+        "contracts": [
+          "ZTZ26"
+        ],
+        "median_volume_per_bar": 1687.0,
+        "share_bars_volume_lt_10": 0.0025348542458808617,
+        "mean_ticks_C3L": 1.0114068441064639
+      },
+      "2026-10": {
+        "contracts": [
+          "ZTZ26"
+        ],
+        "median_volume_per_bar": 1366.0,
+        "share_bars_volume_lt_10": 0.0025284450063211127,
+        "mean_ticks_C3L": 1.0126422250316056
+      },
+      "2026-11": {
+        "contracts": [
+          "ZTH27",
+          "ZTZ26"
+        ],
+        "median_volume_per_bar": 1156.0,
+        "share_bars_volume_lt_10": 0.004195804195804196,
+        "mean_ticks_C3L": 1.0223776223776224
+      }
+    },
+    "ZW": {
+      "2026-07": {
+        "contracts": [
+          "ZWZ26"
+        ],
+        "median_volume_per_bar": 22.5,
+        "share_bars_volume_lt_10": 0.28886010362694303,
+        "mean_ticks_C3L": 1.9637305699481866
+      },
+      "2026-08": {
+        "contracts": [
+          "ZWZ26"
+        ],
+        "median_volume_per_bar": 60.0,
+        "share_bars_volume_lt_10": 0.11155378486055777,
+        "mean_ticks_C3L": 1.5697211155378485
+      },
+      "2026-09": {
+        "contracts": [
+          "ZWZ26"
+        ],
+        "median_volume_per_bar": 66.0,
+        "share_bars_volume_lt_10": 0.022486772486772486,
+        "mean_ticks_C3L": 1.3994708994708995
+      },
+      "2026-10": {
+        "contracts": [
+          "ZWZ26"
+        ],
+        "median_volume_per_bar": 61.0,
+        "share_bars_volume_lt_10": 0.04292929292929293,
+        "mean_ticks_C3L": 1.4734848484848484
+      },
+      "2026-11": {
+        "contracts": [
+          "ZWH27",
+          "ZWZ26"
+        ],
+        "median_volume_per_bar": 45.5,
+        "share_bars_volume_lt_10": 0.11455108359133127,
+        "mean_ticks_C3L": 1.6424148606811146
+      }
+    }
+  },
+  "liquidity_tiers": [
+    [
+      50,
+      1.0
+    ],
+    [
+      10,
+      2.0
+    ],
+    [
+      1,
+      3.0
+    ]
+  ]
+}

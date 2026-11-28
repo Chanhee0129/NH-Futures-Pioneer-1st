@@ -1,0 +1,51 @@
+{
+  "_comment": "Pre-registered 2026-11-29 ~03:45 KST BEFORE any Track A/B/C result was computed. Exploratory research; the 2026-10-23..11-27 holdout is already opened, so any use of it is RETROSPECTIVE. No new LLM calls (configs/llm_policy.json), no NH orders.",
+  "version": "overnight-1",
+  "common": {
+    "capital_usd": 1000000,
+    "costs": {
+      "C0": {"label": "no cost"},
+      "C1a": {"label": "paper 0.025% of notional per side", "pct_per_side": 0.00025},
+      "C1b": {"label": "paper 0.025% read as round trip = 0.0125% per side", "pct_per_side": 0.000125},
+      "C2": {"label": "commission only", "overseas_usd_per_contract_side": 2.5, "domestic_pct_per_side": 0.000025},
+      "C3": {"label": "C2 + half spread 0.5 tick + slippage 0.5 tick per side", "overseas_usd_per_contract_side": 2.5, "domestic_pct_per_side": 0.000025, "ticks_per_side": 1.0},
+      "C4": {"label": "adverse stress: commission x1.5, 2 ticks per side, adverse fill (buy max(open, OHLC/4), sell min)", "overseas_usd_per_contract_side": 3.75, "domestic_pct_per_side": 0.0000375, "ticks_per_side": 2.0, "adverse_fill": true}
+    },
+    "domestic_commission_note": "NH domestic futures commission is not documented in this repository; 0.0025% of notional per side is an assumption. Overseas $2.5 per contract per side is an assumption (only NH DEMO MCL round trip $4 observed in week03).",
+    "annualisation": "daily: 252 sessions; Track C: 252 trading days (one trade per day); report arithmetic ann. mean, CAGR (bounded > -100%) and compounded total separately"
+  },
+  "track_a": {
+    "universe": "Daily Research Universe (artifacts/universe/research_universes.json): 23 products, time-varying membership",
+    "secondary_universes": ["Common Universe (9)", "intraday representatives (37) on the 2026-07..11 5-minute-derived daily panel = v1 paper track recomputed"],
+    "splits": {"train": ["start", "2025-06-30"], "validation": ["2025-07-01", "2026-06-30"], "retrospective": ["2026-07-01", "2026-11-27"]},
+    "split_note": "validation (2025-07..2026-06) was never examined in this project; 2026-07..11 overlaps periods used by earlier intraday research and the opened holdout -> RETROSPECTIVE",
+    "factors": "B0 (6), B1 implementable Table B1 (17, original windows incl. 60-day normalisation), B2 schema-only cached LLM daily factors (20); no window changes",
+    "portfolios": ["single-factor LS/LO top/bottom 10%", "static multi (polarity = sign of training LS mean)", "dynamic multi LS-based and LO-based (realised returns only)"],
+    "execution": ["research weights, next-session open to open (primary)", "close-to-close (paper-style, optimistic)", "integer contracts at $1M capital, next-session open"],
+    "min_k": 1,
+    "ipca": "IPCA-1..5 on training dates with B0 characteristics (cross-sectional rank) + constant"
+  },
+  "track_b": {
+    "base": "Phase 2 v2 (configs/research_v2.json, runs/v2_retrospective_20261129) results reused, not re-tuned",
+    "low_turnover_variant": {
+      "name": "B-LT v1",
+      "rules": ["keep the position while the signal stays beyond the entry threshold in the same direction (extend by the original horizon, no exit/re-entry)", "minimum hold = original horizon", "entry threshold = v2 selected threshold + 0.5"],
+      "candidates": "every factor that passed static validation in v2, with its v2 selected horizon/threshold (no new grid)"
+    }
+  },
+  "track_c": {
+    "universe": "Intraday Research Universe = pre-holdout intraday_15_18_eligible (companion audit) minus SUC (settlement currency not reported), one product per family -> ZC, ZL, ZM, ZW, CL, HO, RB, HG, MGC, SI, SR3, TN, UB, ZB, ZF, ZN",
+    "daily_scores": "computed from 5-minute-derived daily sessions (session date = KST - 7h); a trade on KST date D uses only sessions with session date < D (session D is still open at 15:00 KST)",
+    "arms": {
+      "C0": "daily momentum B0-MOM20",
+      "C1": "schema-only LLM daily factors (B2) composite with static polarity taken from Track A training (2022..2025-06, Daily Universe)",
+      "C2": "Economic Graph neighbour momentum: mean 5-session log return of the product's LLM-graph neighbours (deterministic feature on cached LLM relations, not an LLM-generated factor)",
+      "C3": "C1 restricted to products whose one-way C3 cost is <= the cross-sectional median (cost/liquidity constraint)"
+    },
+    "selection": "each day: long the top k, short the bottom k by score, k = max(1, floor(0.1 n)); equal USD notional; 1 decision per day",
+    "execution": {"entry": "open of the 15:00 KST bar", "exit": "close of the last bar before 18:00 KST", "same_contract_required": true},
+    "c_filtered_candidates": {"none": "C-Simple", "F1": "liquidity: product's median 15-18 volume per bar over the previous 20 sessions >= 20", "F1F2": "F1 + intraday confirmation: sign of (14:55 close / session open - 1) agrees with the trade direction"},
+    "filter_selection": "pick among none/F1/F1F2 by development-period (2026-07-01..10-21) C3 net Sharpe, per arm; the 10-23..11-27 holdout is reported as RETROSPECTIVE",
+    "questions": ["rank IC of daily score vs next full-session return", "rank IC vs the same-day 15-18 KST window return", "neighbour-momentum incremental value", "filter effect on net PnL", "turnover vs net"]
+  }
+}

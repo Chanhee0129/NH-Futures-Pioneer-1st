@@ -1,0 +1,61 @@
+{
+  "built_at": "2026-11-29T02:26:19+09:00",
+  "master_day": "20261129",
+  "master_files": {
+    "cme_fut.mst": {
+      "sha256": "9495bc8c78a925c9077d04b923333f9b798562e0a66a7ce5b20ad7785062da1b",
+      "bytes": 121080,
+      "status": "CACHED"
+    },
+    "etc_fut.mst": {
+      "sha256": "81cabb1618173a133cbb35506520d5c0e5e520285298a68f8866d512026f620f",
+      "bytes": 45597,
+      "status": "CACHED"
+    },
+    "lme_fut.mst": {
+      "sha256": "7e839e727536f95cdffb3f45625de6a4999a65fad3958cd5f700f5a3e7606785",
+      "bytes": 5497,
+      "status": "CACHED"
+    },
+    "fut_opt.mst": {
+      "sha256": "435a10b9ab0acb417ed2868f5a308d4b84de33e736a3091d899e71f82af8509b",
+      "bytes": 3182340,
+      "status": "CACHED"
+    },
+    "idx_fut_opt.mst": {
+      "sha256": "ca8a32709b1b9957243fe120f21cc1c3d5a161e06c7277e74186c81cab4f172e",
+      "bytes": 22747,
+      "status": "CACHED"
+    },
+    "stk_fut_opt.mst": {
+      "sha256": "255aa6270400b843a1efaf5b683bd1aa8d91017b3cb24fcf14ff2bb44a9be9f9",
+      "bytes": 3489650,
+      "status": "CACHED"
+    }
+  },
+  "api_status": {
+    "overseas": {
+      "market": "overseas",
+      "live_calls": 0,
+      "cached_calls": 4,
+      "errors": []
+    },
+    "domestic": {
+      "market": "domestic",
+      "live_calls": 0,
+      "cached_calls": 22,
+      "errors": []
+    }
+  },
+  "n_products": 472,
+  "n_products_overseas": 159,
+  "n_products_domestic": 313,
+  "n_contracts": 4579,
+  "n_futures_contracts": 3047,
+  "notes": [
+    "Korean product names returned by both the master files and REST responses contain U+FFFD replacement characters (server-side encoding); English names are used.",
+    "Domestic product-detail in DEMO returned zero multipliers/tick values; domestic multipliers come from the master file ctrt_size.",
+    "Options (and LME 3M forwards without front flags) are excluded from contracts; option master files are downloaded but not parsed.",
+    "Market-wide open interest is only available for domestic futures (price-all-futures occurs1_opint). Overseas REST responses in this audit expose no market open interest field; account open-interest endpoints are positions, not market OI."
+  ]
+}

@@ -1,0 +1,2504 @@
+{
+  "generated_at": "2026-11-29T03:12:12+09:00",
+  "reviewer": "manual verdicts by the developer for PROPOSED (no LLM API call); automated rules for all factors",
+  "rows": [
+    {
+      "factor_id": "BASE-TSMOM-6A",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "6A"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-6B",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "6B"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-6E",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "6E"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-6J",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "6J"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-CL",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "CL"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "OOS_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-FGBL",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "FGBL"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-FGBM",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "FGBM"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-FGBS",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "FGBS"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-FGBX",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "FGBX"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-FOAT",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "FOAT"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-MES",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MES"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-MGC",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MGC"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-MNQ",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MNQ"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-SR3",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "SR3"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-TN",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "TN"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-UB",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "UB"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-ZB",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "ZB"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-ZF",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "ZF"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-ZN",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "ZN"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "BASE-TSMOM-ZT",
+      "group": "BASELINE",
+      "origin": "BASELINE",
+      "category": "BASELINE_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "ZT"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B0-REL-S01-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FOAT",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S01"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S02-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZB",
+        "short_leg": "UB"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S02"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S03-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZT",
+        "short_leg": "ZF"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S03"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S04-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZN",
+        "short_leg": "ZF"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S04"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S05-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZN",
+        "short_leg": "TN"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S05"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S06-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZF",
+        "short_leg": "TN"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S06"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S07-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZB",
+        "short_leg": "TN"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S07"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S08-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FOAT",
+        "short_leg": "FGBM"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S08"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S09-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "MNQ",
+        "short_leg": "MES"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S09"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S10-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "UB",
+        "short_leg": "TN"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S10"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S11-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FGBM",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S11"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S12-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "RB",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S12"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S13-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "6E",
+        "short_leg": "6B"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S13"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S14-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FGBS",
+        "short_leg": "FGBM"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S14"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S15-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "SI",
+        "short_leg": "MGC"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S15"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "POSITION_INFEASIBLE",
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION",
+        "POSITION_INFEASIBLE"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S16-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FOAT",
+        "short_leg": "FGBX"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S16"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S17-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZT",
+        "short_leg": "ZN"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S17"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S18-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZN",
+        "short_leg": "ZB"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S18"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S19-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FGBX",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S19"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B0-REL-S20-PAIRZ",
+      "group": "B0-REL",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FGBS",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "S20"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B3-H01-PAIRZ",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "RB",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "H01"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B3-H02-PAIRZ",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "CL_M2",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "H02"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B3-H03-PAIRZ",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "SI",
+        "short_leg": "MGC"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "H03"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "POSITION_INFEASIBLE",
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION",
+        "POSITION_INFEASIBLE"
+      ]
+    },
+    {
+      "factor_id": "B3-H04-PAIRZ",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "MNQ",
+        "short_leg": "MES"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "H04"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B3-H05-LL-MGC>ZN",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "ZN"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "H05"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-MES",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MES"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-MGC",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MGC"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "OOS_PASSED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-MNQ",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "MNQ"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-RB",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "RB"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "OOS_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-SI",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "SI"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B3-NET-ZN",
+      "group": "B3",
+      "origin": "TRADITIONAL",
+      "category": "NETWORK_MOMENTUM",
+      "target": {
+        "type": "single",
+        "product": "ZN"
+      },
+      "expected_direction": 1,
+      "relation_ids": [],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R01-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R01"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R02-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "RB",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R02"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R03-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZM",
+        "short_leg": "ZS"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R03"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R04-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZL",
+        "short_leg": "ZS"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R04"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R05-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZL",
+        "short_leg": "HO"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R05"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "POSITION_INFEASIBLE",
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION",
+        "POSITION_INFEASIBLE"
+      ]
+    },
+    {
+      "factor_id": "B4-R06-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZW",
+        "short_leg": "ZC"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R06"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R07-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "CL_M2",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R07"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R08-LL-FGBL>ZN",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "ZN"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R08"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R09-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "FOAT",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R09"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R10-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "ZN",
+        "short_leg": "ZF"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R10"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R11-LL-SR3>ZT",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "ZT"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R11"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R12-LL-FGBS>6E",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "6E"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R12"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R13-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "DX",
+        "short_leg": "6E"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R13"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "POSITION_INFEASIBLE",
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION",
+        "POSITION_INFEASIBLE"
+      ]
+    },
+    {
+      "factor_id": "B4-R14-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "6S",
+        "short_leg": "6E"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R14"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R15-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "6N",
+        "short_leg": "6A"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R15"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R16-LL-HCUS>6A",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "6A"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R16"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R17-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "6A",
+        "short_leg": "HG"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R17"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R18-LL-HCUS>HG",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "HG"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R18"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "B4-R19-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "6C",
+        "short_leg": "CL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R19"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "B4-R20-PAIRZ",
+      "group": "B4",
+      "origin": "TRADITIONAL",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "long_leg": "MNQ",
+        "short_leg": "MES"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R20"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ],
+      "manual_verdict": null,
+      "manual_note": null,
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_HEDGE_DEFINITION"
+      ]
+    },
+    {
+      "factor_id": "PROPOSED-F01",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "ZN",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R08"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "lead-lag FGBL->ZN gap traded outright on ZN, as hypothesised",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F02",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "MGC",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R08",
+        "R24"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "conditional Bund-implied gold gap traded outright on MGC",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F03",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "FOAT",
+        "short_leg": "FGBL"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R09"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "FOAT/FGBL residual reversion traded as beta-hedged pair; residual and hedge both return-beta",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F04",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZN",
+        "short_leg": "ZF"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R10",
+        "R08"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "ZN/ZF residual reversion traded as beta-hedged pair",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F05",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "single",
+        "product": "DX",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R13"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE",
+      "manual_note": "mechanism is DX vs FX-basket mispricing, but only DX is traded outright, so the PnL is dominated by the USD factor rather than the basket gap; a faithful version needs a multi-leg (DX vs 5 FX futures) engine, not implemented",
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE"
+      ]
+    },
+    {
+      "factor_id": "PROPOSED-F06",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "NOVEL_CONDITIONAL",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6S",
+        "short_leg": "6E"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R14"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "6S vs 6E continuation traded as pair; hypothesis is 1:1 return difference, engine hedges by rolling beta (minor)",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F07",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "6A",
+        "short_leg": "6N"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R15",
+        "R17"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "AUD/NZD copper-adjusted reversal traded as pair",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F08",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "HG",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R18"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "HCUS->HG gap traded outright on HG",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F09",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "NOVEL_CONDITIONAL",
+      "target": {
+        "type": "single",
+        "product": "6A",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R17"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "HG move -> 6A traded outright on 6A",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F10",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "NOVEL_CONDITIONAL",
+      "target": {
+        "type": "single",
+        "product": "6C",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R19",
+        "R01",
+        "R02"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "energy-complex conditional CL->6C gap traded outright on 6C",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F11",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "NOVEL_CONDITIONAL",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R01"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "AMBIGUOUS_DIRECTION",
+      "manual_note": "hypothesis states continuation for positive values and reversal for negative values; the single expected_direction (+1) cannot encode both",
+      "chain_consistent": false,
+      "verdicts": [
+        "AMBIGUOUS_DIRECTION"
+      ]
+    },
+    {
+      "factor_id": "PROPOSED-F12",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "CALENDAR_SPREAD",
+      "target": {
+        "type": "single",
+        "product": "CL",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R07"
+      ],
+      "v1_state": "COST_REJECTED",
+      "automated_flags": [
+        "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE"
+      ],
+      "manual_verdict": "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE",
+      "manual_note": "relation R07 is TERM_STRUCTURE (near vs next month: storage/carry). The factor is the CL minus CL_M2 12-bar return (a calendar-spread signal) but the position is an outright CL long/short, so PnL is driven by the flat-price move, not the spread the mechanism is about",
+      "chain_consistent": false,
+      "verdicts": [
+        "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE"
+      ]
+    },
+    {
+      "factor_id": "PROPOSED-F13",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "CALENDAR_SPREAD",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "HO",
+        "short_leg": "CL"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R01",
+        "R07"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "calendar-spread differential predicts the HO-CL crack; traded as HO/CL pair",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F14",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "RB",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R02"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "CL->RB gap traded outright on RB",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F15",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "single",
+        "product": "ZS",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R03",
+        "R04"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "crush-margin widening -> bean demand -> ZS outright: directional mechanism stated explicitly",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F16",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "ZL",
+        "short_leg": "ZS"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R05",
+        "R04"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "HO-implied ZL-ZS gap traded as ZL/ZS pair",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F17",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "6E",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R12",
+        "R11"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "German short-rate move ex-US -> EUR (rate differential), outright 6E, direction -1",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F18",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "MNQ",
+        "short_leg": "MES"
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R20",
+        "R08"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "ZN-implied MNQ-MES gap traded as pair",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F19",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "LEAD_LAG",
+      "target": {
+        "type": "single",
+        "product": "6J",
+        "long_leg": "",
+        "short_leg": ""
+      },
+      "expected_direction": 1,
+      "relation_ids": [
+        "R08",
+        "R21"
+      ],
+      "v1_state": "FORMULA_INVALID",
+      "automated_flags": [],
+      "manual_verdict": "CONSISTENT",
+      "manual_note": "chained FGBL->ZN->6J implied move traded outright on 6J",
+      "chain_consistent": true,
+      "verdicts": []
+    },
+    {
+      "factor_id": "PROPOSED-F20",
+      "group": "PROPOSED",
+      "origin": "LLM",
+      "category": "RELATIVE_VALUE",
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "SI",
+        "short_leg": "MGC"
+      },
+      "expected_direction": -1,
+      "relation_ids": [
+        "R23"
+      ],
+      "v1_state": "STATISTICAL_REJECTED",
+      "automated_flags": [
+        "POSITION_INFEASIBLE"
+      ],
+      "manual_verdict": "POSITION_INFEASIBLE",
+      "manual_note": "SI/MGC pair: one SI (5,000 oz) is ~7x the notional of one MGC (10 oz); no integer hedge exists within 5 contracts per leg, so the engine could not open a single trade",
+      "chain_consistent": false,
+      "verdicts": [
+        "POSITION_INFEASIBLE"
+      ]
+    }
+  ],
+  "paper_b1": [
+    {
+      "factor_id": "B1-01-IMVSI",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-02-ALOWS",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-03-CMDI",
+      "status": "REPRODUCED",
+      "unit_flags": [
+        "UNIT_DEPENDENT_CROSS_SECTION"
+      ],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": false
+    },
+    {
+      "factor_id": "B1-04-FSI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-05-AATI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-06-MRSI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [
+        "UNIT_DEPENDENT_CROSS_SECTION"
+      ],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": false
+    },
+    {
+      "factor_id": "B1-07-ABMI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-08-FPS",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-09-FTVA",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-10-MMLI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-11-FPDI",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-12-FMSI",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-13-LPAI",
+      "status": "REPRODUCED",
+      "unit_flags": [
+        "UNIT_DEPENDENT_CROSS_SECTION"
+      ],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": false
+    },
+    {
+      "factor_id": "B1-14-FPMI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-15-FBVI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-16-FVMDI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-17-SVI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-18-VASI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-19-FMSO",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-20-FIG",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-21-LSI",
+      "status": "REPRODUCED_ASSUMED",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-22-MMM",
+      "status": "VARIANT",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-23-PSVCI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-24-BVI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-25-FMAT",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-26-BVS",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-27-MMDI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-28-MVO",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-29-BAVO",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-30-SRMI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-31-BMI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-32-BMVI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-33-SFCD",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-34-FPRTI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-35-AMEI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-36-FMS",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-37-DMP",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-38-FCSR",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-39-CMSI",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    },
+    {
+      "factor_id": "B1-40-FLABT",
+      "status": "NOT_REPRODUCIBLE",
+      "unit_flags": [],
+      "chain": "cross-sectional rank -> decile long/short -> equal-weight daily return",
+      "chain_consistent": true
+    }
+  ],
+  "by_group": {
+    "BASELINE": {
+      "n": 20,
+      "consistent": 20,
+      "verdicts": {}
+    },
+    "B0-REL": {
+      "n": 20,
+      "consistent": 0,
+      "verdicts": {
+        "MISMATCH_HEDGE_DEFINITION": 20,
+        "POSITION_INFEASIBLE": 1
+      }
+    },
+    "B3": {
+      "n": 11,
+      "consistent": 7,
+      "verdicts": {
+        "MISMATCH_HEDGE_DEFINITION": 4,
+        "POSITION_INFEASIBLE": 1
+      }
+    },
+    "B4": {
+      "n": 20,
+      "consistent": 5,
+      "verdicts": {
+        "MISMATCH_HEDGE_DEFINITION": 15,
+        "POSITION_INFEASIBLE": 2
+      }
+    },
+    "PROPOSED": {
+      "n": 20,
+      "consistent": 16,
+      "verdicts": {
+        "MISMATCH_RV_MECHANISM_OUTRIGHT_TRADE": 2,
+        "AMBIGUOUS_DIRECTION": 1,
+        "POSITION_INFEASIBLE": 1
+      }
+    }
+  },
+  "v2_candidates": [
+    {
+      "factor_id": "PROPOSED-F12-v2",
+      "parent": "PROPOSED-F12",
+      "factor_category": "CALENDAR_SPREAD",
+      "factor_calculation": "ts_sum(ret(\"CL\"), 12) - ts_sum(ret(\"CL_M2\"), 12)",
+      "expected_direction": 1,
+      "prediction_horizon": 12,
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "CL",
+        "short_leg": "CL_M2"
+      },
+      "hypothesis": "calendar-spread strengthening (CL front outperforming the next month) continues: the factor now predicts the spread return it measures, traded as long front / short next month",
+      "mathematical_formula": "\\sum_{k=0}^{11} r^{CL}_{t-k} - \\sum_{k=0}^{11} r^{CL\\_M2}_{t-k}",
+      "relation_ids": [
+        "R07"
+      ],
+      "origin": "AUDIT_V2",
+      "source_references": [],
+      "version_note": "v2 changes only the traded instrument (outright -> calendar spread) to match the TERM_STRUCTURE mechanism; formula, horizon and direction text unchanged"
+    },
+    {
+      "factor_id": "PROPOSED-F20-v2",
+      "parent": "PROPOSED-F20",
+      "factor_category": "RELATIVE_VALUE",
+      "factor_calculation": "ts_sum(resid(resid(ret(\"SI\"), ret(\"GC\"), 288), ret(\"HG\"), 288), 6)",
+      "expected_direction": -1,
+      "prediction_horizon": 6,
+      "target": {
+        "type": "pair",
+        "product": "",
+        "long_leg": "SI",
+        "short_leg": "GC"
+      },
+      "hypothesis": "same as F20 (SI residual vs gold and copper reverts) with full-size gold (100 oz) as the hedge leg so an integer hedge exists",
+      "mathematical_formula": "\\sum_{k=0}^{5} \\epsilon_{t-k},\\ \\epsilon = \\mathrm{resid}(\\mathrm{resid}(r^{SI}, r^{GC}), r^{HG})",
+      "relation_ids": [
+        "R23"
+      ],
+      "origin": "AUDIT_V2",
+      "source_references": [],
+      "version_note": "v2 swaps MGC (micro) for GC (same underlying, research universe) only for hedge feasibility; GC margin exceeds the Tradable rule, so this is research-only"
+    }
+  ],
+  "v2_not_implemented": [
+    {
+      "factor_id": "PROPOSED-F05-v2",
+      "parent": "PROPOSED-F05",
+      "reason": "needs a 6-leg DX vs FX basket position engine; not implemented in Beta"
+    }
+  ],
+  "last_notional_usd_quote": {
+    "FOAT": 110790.0,
+    "ZL": 35778.0,
+    "DX": 103895.0,
+    "CL_M2": 82420.0,
+    "FGBL": 123080.0,
+    "MNQ": 52542.0,
+    "RB": 103047.0,
+    "6S": 149831.25,
+    "6J": 78475.00000000001,
+    "ZS": 63437.5,
+    "6B": 81943.75,
+    "ZT": 204171.875,
+    "SI": 219425.0,
+    "CL": 83760.0,
+    "6E": 136918.75,
+    "6C": 70230.0,
+    "FGBS": 105055.0,
+    "UB": 109156.25,
+    "6A": 66445.0,
+    "ZF": 104906.25,
+    "HO": 156479.4,
+    "ZM": 36470.0,
+    "ZN": 106781.25,
+    "FGBX": 106340.0,
+    "GC": 366270.0,
+    "6N": 54725.0,
+    "TN": 108328.125,
+    "HG": 139737.5,
+    "ZB": 107343.75,
+    "ZW": 29887.5,
+    "MGC": 36626.0,
+    "SR3": 238725.0,
+    "FGBM": 113580.0,
+    "MES": 36167.5,
+    "ZC": 23137.5
+  },
+  "train_beta": {
+    "FOAT/FGBL": 1.095411354918095,
+    "ZB/UB": 0.6812193097703871,
+    "ZT/ZF": 0.36642654620567,
+    "ZN/ZF": 1.2234580487731912,
+    "ZN/TN": 0.6769164853984133,
+    "ZF/TN": 0.43763465353216296,
+    "ZB/TN": 1.3510746162495166,
+    "FOAT/FGBM": 1.5017271054326653,
+    "MNQ/MES": 1.3101991505578259,
+    "UB/TN": 1.5772491001911613,
+    "FGBM/FGBL": 0.5213143571506421,
+    "RB/CL": 0.7452431738503846,
+    "6E/6B": 0.6676311380443107,
+    "FGBS/FGBM": 0.3491188479836007,
+    "SI/MGC": 1.436382570801039,
+    "FOAT/FGBX": 0.42909932348810415,
+    "ZT/ZN": 0.20729726462427153,
+    "ZN/ZB": 0.3444961023446022,
+    "FGBX/FGBL": 1.512450059851098,
+    "FGBS/FGBL": 0.2166380947620037,
+    "CL_M2/CL": 0.803334823973052,
+    "HO/CL": 0.7208822544528277,
+    "ZM/ZS": 0.8407327453930628,
+    "ZL/ZS": 0.7315369378960792,
+    "ZL/HO": 0.2398642962088908,
+    "ZW/ZC": 0.9161485133881977,
+    "DX/6E": -0.8789798278998855,
+    "6S/6E": 1.1443434383513065,
+    "6N/6A": 0.837601984538409,
+    "6A/HG": 0.1339128639171804,
+    "6C/CL": 0.0026704586752965193,
+    "6A/6N": 0.43014089338833295,
+    "CL/CL_M2": 0.8589721561610587,
+    "SI/GC": 1.4524960394765505
+  },
+  "v2_feasibility": {
+    "PROPOSED-F12-v2": [
+      5,
+      4
+    ],
+    "PROPOSED-F20-v2": [
+      5,
+      4
+    ]
+  }
+}

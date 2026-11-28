@@ -1,0 +1,5033 @@
+{
+  "nodes": [
+    {
+      "id": "P01",
+      "type": "Evidence",
+      "label": "Large Language Models and Futures Price Factors ",
+      "access": "FULL_TEXT (arXiv v1 HTML); Wiley DOI page FAILED (403)"
+    },
+    {
+      "id": "P02",
+      "type": "Evidence",
+      "label": "Commodity Network and Predictable Returns",
+      "access": "ABSTRACT_ONLY (Wiley 403)"
+    },
+    {
+      "id": "P03",
+      "type": "Evidence",
+      "label": "An Innovative High-Frequency Statistical Arbitra",
+      "access": "FULL_TEXT (elsevier.es mirror); ScienceDirect 403"
+    },
+    {
+      "id": "P04",
+      "type": "Evidence",
+      "label": "AlphaAgent (KDD 2025)",
+      "access": "FULL_TEXT (arXiv v2 HTML); ACM 403"
+    },
+    {
+      "id": "P05",
+      "type": "Evidence",
+      "label": "Intraday Predictability in Commodity Futures",
+      "access": "ABSTRACT_ONLY (ScienceDirect 403)"
+    },
+    {
+      "id": "P06",
+      "type": "Evidence",
+      "label": "The Deflated Sharpe Ratio",
+      "access": "FULL_TEXT (author PDF); DOI page login / SSRN 403"
+    },
+    {
+      "id": "D01",
+      "type": "Evidence",
+      "label": "NHFutures Rest-Api-SDK docs/API.md",
+      "access": "FULL_TEXT (raw GitHub, 1,025 lines)"
+    },
+    {
+      "id": "D02",
+      "type": "Evidence",
+      "label": "NH symbol master files (apidev.futures.co.kr/gui",
+      "access": "DOWNLOADED 2026-11-29"
+    },
+    {
+      "id": "D03",
+      "type": "Evidence",
+      "label": "NH REST product-detail / market-operations (DEMO",
+      "access": "LIVE READ-ONLY CALLS 2026-11-29"
+    },
+    {
+      "id": "M:R01",
+      "type": "Mechanism",
+      "label": "R01 SUPPLY_CHAIN",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Crude is the main refinery input and heating oil (ULSD) is a major distillate output. The HO-CL crack spread reflects refining margins. Crude-wide shocks (OPEC, geopolitics, macro) move both legs. Distillate-specific shocks (European diesel tightness, refinery outages) move the crack."
+    },
+    {
+      "id": "M:R02",
+      "type": "Mechanism",
+      "label": "R02 SUPPLY_CHAIN",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Gasoline is the largest refined product from crude. The RB-CL gasoline crack reflects refining margin and US driving-season demand. Crude-level shocks transmit to RB through input costs."
+    },
+    {
+      "id": "M:R03",
+      "type": "Mechanism",
+      "label": "R03 SUPPLY_CHAIN",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Soybeans are crushed into meal (about 44 lb/bu) and oil (about 11 lb/bu). The board crush margin ties the three prices together."
+    },
+    {
+      "id": "M:R04",
+      "type": "Mechanism",
+      "label": "R04 SUPPLY_CHAIN",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Soybean oil is a co-product of crushing. Bean supply shocks move oil through crush economics. Oil also has an independent vegetable-oil and biofuel demand component."
+    },
+    {
+      "id": "M:R05",
+      "type": "Mechanism",
+      "label": "R05 SUBSTITUTE",
+      "origin": "LLM",
+      "status": "HYPOTHESIS",
+      "text": "Soybean oil is a major feedstock for US biodiesel and renewable diesel, which substitute for petroleum diesel. Higher diesel prices raise the value of soybean oil as a feedstock."
+    },
+    {
+      "id": "M:R06",
+      "type": "Mechanism",
+      "label": "R06 SUBSTITUTE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Corn and feed-quality wheat substitute in livestock rations. Both share weather, freight, USD and macro exposure."
+    },
+    {
+      "id": "M:R07",
+      "type": "Mechanism",
+      "label": "R07 TERM_STRUCTURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Front and next-month crude are linked by storage and carry. Prompt supply news moves the front more than the back. Index roll flows trade the spread around scheduled roll windows."
+    },
+    {
+      "id": "M:R08",
+      "type": "Mechanism",
+      "label": "R08 INFORMATION_DIFFUSION",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "During the European morning the Bund is the primary venue for global duration price discovery. Euro-area data (flash PMIs, German state CPI, ECB speakers) are priced in the Bund first. Through global term-premium and rate-expectation linkages, the move transmits to US Treasuries."
+    },
+    {
+      "id": "M:R09",
+      "type": "Mechanism",
+      "label": "R09 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Both are 10-year euro-area government bond futures sharing the ECB rate and Bund term-premium factor. The OAT-Bund spread adds French sovereign/political risk."
+    },
+    {
+      "id": "M:R10",
+      "type": "Mechanism",
+      "label": "R10 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Adjacent points on the US Treasury curve load heavily on the same level factor (expected policy path plus term premium)."
+    },
+    {
+      "id": "M:R11",
+      "type": "Mechanism",
+      "label": "R11 MACRO_SENSITIVITY",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Both are priced off the expected Fed policy path. SR3 reflects compounded SOFR over its quarter, and ZT reflects 2-year yields dominated by policy expectations."
+    },
+    {
+      "id": "M:R12",
+      "type": "Mechanism",
+      "label": "R12 MACRO_SENSITIVITY",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "The Schatz prices 2-year ECB rate expectations. A hawkish ECB repricing (lower Schatz price) widens the EUR-USD short-rate differential and supports EUR."
+    },
+    {
+      "id": "M:R13",
+      "type": "Mechanism",
+      "label": "R13 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "The DX index is a geometric basket with about a 57.6% EUR weight. The euro leg mechanically drives most of DX's variation."
+    },
+    {
+      "id": "M:R14",
+      "type": "Mechanism",
+      "label": "R14 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Both are European currencies against USD sharing the USD factor and European macro exposure. CHF adds a safe-haven component and SNB policy."
+    },
+    {
+      "id": "M:R15",
+      "type": "Mechanism",
+      "label": "R15 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "AUD and NZD share commodity-exporter, China-demand and Asia-Pacific risk exposure and are both high-beta to global risk."
+    },
+    {
+      "id": "M:R16",
+      "type": "Mechanism",
+      "label": "R16 INFORMATION_DIFFUSION",
+      "origin": "LLM",
+      "status": "HYPOTHESIS",
+      "text": "CNH reflects China growth, policy and capital-flow news. AUD is a liquid proxy for China exposure. China-related news may be priced first in USD/CNH, especially around PBoC actions and Chinese equity moves, before spreading to AUD."
+    },
+    {
+      "id": "M:R17",
+      "type": "Mechanism",
+      "label": "R17 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Australia is a major metals exporter. Copper and AUD both price global, and particularly Chinese, industrial demand."
+    },
+    {
+      "id": "M:R18",
+      "type": "Mechanism",
+      "label": "R18 MACRO_SENSITIVITY",
+      "origin": "LLM",
+      "status": "HYPOTHESIS",
+      "text": "China is the largest copper consumer. CNH weakness signals weaker Chinese growth expectations or capital outflow, which lowers expected copper demand. A strong USD also mechanically pressures dollar-priced metals."
+    },
+    {
+      "id": "M:R19",
+      "type": "Mechanism",
+      "label": "R19 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Canada is a large crude exporter. Oil prices affect its terms of trade and the CAD."
+    },
+    {
+      "id": "M:R20",
+      "type": "Mechanism",
+      "label": "R20 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Both indices share the US large-cap equity factor. The Nasdaq-100 has higher tech and duration beta."
+    },
+    {
+      "id": "M:R21",
+      "type": "Mechanism",
+      "label": "R21 MACRO_SENSITIVITY",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "USDJPY is highly sensitive to US yields through the rate differential with Japan. Higher US yields (lower ZN) weaken JPY. Risk-off episodes can also lift both ZN and JPY."
+    },
+    {
+      "id": "M:R22",
+      "type": "Mechanism",
+      "label": "R22 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "HYPOTHESIS",
+      "text": "Japanese equities are export-heavy. A weaker yen raises exporters' earnings, and both respond to global risk appetite with opposite signs."
+    },
+    {
+      "id": "M:R23",
+      "type": "Mechanism",
+      "label": "R23 COMMON_EXPOSURE",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Both are precious metals priced off real rates, USD and safe-haven demand. Silver adds an industrial-demand component and has higher beta."
+    },
+    {
+      "id": "M:R24",
+      "type": "Mechanism",
+      "label": "R24 MACRO_SENSITIVITY",
+      "origin": "LLM",
+      "status": "ECONOMIC_HYPOTHESIS_REVIEWED",
+      "text": "Gold has no yield, so its opportunity cost rises with real yields. Falling US yields (rising ZN) tend to support gold. Nominal yields are only a proxy for real yields."
+    },
+    {
+      "id": "M:H01",
+      "type": "Mechanism",
+      "label": "H01 SUPPLY_CHAIN",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "text": "crude oil is refined into gasoline (crack spread)"
+    },
+    {
+      "id": "M:H02",
+      "type": "Mechanism",
+      "label": "H02 TERM_STRUCTURE",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "text": "near vs next month crude (storage, carry)"
+    },
+    {
+      "id": "M:H03",
+      "type": "Mechanism",
+      "label": "H03 COMMON_EXPOSURE",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "text": "precious-metal common demand"
+    },
+    {
+      "id": "M:H04",
+      "type": "Mechanism",
+      "label": "H04 COMMON_EXPOSURE",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "text": "common US equity market exposure"
+    },
+    {
+      "id": "M:H05",
+      "type": "Mechanism",
+      "label": "H05 MACRO_SENSITIVITY",
+      "origin": "BRIEF",
+      "status": "BRIEF_DEFINED",
+      "text": "gold and Treasury futures both respond to real-rate changes"
+    },
+    {
+      "id": "M:S01",
+      "type": "Mechanism",
+      "label": "S01 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.85"
+    },
+    {
+      "id": "M:S02",
+      "type": "Mechanism",
+      "label": "S02 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.81"
+    },
+    {
+      "id": "M:S03",
+      "type": "Mechanism",
+      "label": "S03 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.80"
+    },
+    {
+      "id": "M:S04",
+      "type": "Mechanism",
+      "label": "S04 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "id": "M:S05",
+      "type": "Mechanism",
+      "label": "S05 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "id": "M:S06",
+      "type": "Mechanism",
+      "label": "S06 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.79"
+    },
+    {
+      "id": "M:S07",
+      "type": "Mechanism",
+      "label": "S07 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.78"
+    },
+    {
+      "id": "M:S08",
+      "type": "Mechanism",
+      "label": "S08 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.78"
+    },
+    {
+      "id": "M:S09",
+      "type": "Mechanism",
+      "label": "S09 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.77"
+    },
+    {
+      "id": "M:S10",
+      "type": "Mechanism",
+      "label": "S10 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.77"
+    },
+    {
+      "id": "M:S11",
+      "type": "Mechanism",
+      "label": "S11 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.76"
+    },
+    {
+      "id": "M:S12",
+      "type": "Mechanism",
+      "label": "S12 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.76"
+    },
+    {
+      "id": "M:S13",
+      "type": "Mechanism",
+      "label": "S13 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.75"
+    },
+    {
+      "id": "M:S14",
+      "type": "Mechanism",
+      "label": "S14 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.74"
+    },
+    {
+      "id": "M:S15",
+      "type": "Mechanism",
+      "label": "S15 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.74"
+    },
+    {
+      "id": "M:S16",
+      "type": "Mechanism",
+      "label": "S16 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.71"
+    },
+    {
+      "id": "M:S17",
+      "type": "Mechanism",
+      "label": "S17 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.70"
+    },
+    {
+      "id": "M:S18",
+      "type": "Mechanism",
+      "label": "S18 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "id": "M:S19",
+      "type": "Mechanism",
+      "label": "S19 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "id": "M:S20",
+      "type": "Mechanism",
+      "label": "S20 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.69"
+    },
+    {
+      "id": "M:S21",
+      "type": "Mechanism",
+      "label": "S21 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.68"
+    },
+    {
+      "id": "M:S22",
+      "type": "Mechanism",
+      "label": "S22 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.68"
+    },
+    {
+      "id": "M:S23",
+      "type": "Mechanism",
+      "label": "S23 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.67"
+    },
+    {
+      "id": "M:S24",
+      "type": "Mechanism",
+      "label": "S24 STATISTICAL",
+      "origin": "STAT",
+      "status": "STATISTICAL_SCREEN",
+      "text": "|corr| of training 5-minute returns = 0.67"
+    },
+    {
+      "id": "P:6A",
+      "type": "Product",
+      "label": "6A"
+    },
+    {
+      "id": "P:6B",
+      "type": "Product",
+      "label": "6B"
+    },
+    {
+      "id": "P:6C",
+      "type": "Product",
+      "label": "6C"
+    },
+    {
+      "id": "P:6E",
+      "type": "Product",
+      "label": "6E"
+    },
+    {
+      "id": "P:6J",
+      "type": "Product",
+      "label": "6J"
+    },
+    {
+      "id": "P:6N",
+      "type": "Product",
+      "label": "6N"
+    },
+    {
+      "id": "P:6S",
+      "type": "Product",
+      "label": "6S"
+    },
+    {
+      "id": "P:CL",
+      "type": "Product",
+      "label": "CL"
+    },
+    {
+      "id": "P:CL_M2",
+      "type": "Product",
+      "label": "CL_M2"
+    },
+    {
+      "id": "P:DX",
+      "type": "Product",
+      "label": "DX"
+    },
+    {
+      "id": "P:FGBL",
+      "type": "Product",
+      "label": "FGBL"
+    },
+    {
+      "id": "P:FGBM",
+      "type": "Product",
+      "label": "FGBM"
+    },
+    {
+      "id": "P:FGBS",
+      "type": "Product",
+      "label": "FGBS"
+    },
+    {
+      "id": "P:FGBX",
+      "type": "Product",
+      "label": "FGBX"
+    },
+    {
+      "id": "P:FOAT",
+      "type": "Product",
+      "label": "FOAT"
+    },
+    {
+      "id": "P:HCUS",
+      "type": "Product",
+      "label": "HCUS"
+    },
+    {
+      "id": "P:HG",
+      "type": "Product",
+      "label": "HG"
+    },
+    {
+      "id": "P:HO",
+      "type": "Product",
+      "label": "HO"
+    },
+    {
+      "id": "P:MES",
+      "type": "Product",
+      "label": "MES"
+    },
+    {
+      "id": "P:MGC",
+      "type": "Product",
+      "label": "MGC"
+    },
+    {
+      "id": "P:MNQ",
+      "type": "Product",
+      "label": "MNQ"
+    },
+    {
+      "id": "P:RB",
+      "type": "Product",
+      "label": "RB"
+    },
+    {
+      "id": "P:SI",
+      "type": "Product",
+      "label": "SI"
+    },
+    {
+      "id": "P:SNK",
+      "type": "Product",
+      "label": "SNK"
+    },
+    {
+      "id": "P:SR3",
+      "type": "Product",
+      "label": "SR3"
+    },
+    {
+      "id": "P:TN",
+      "type": "Product",
+      "label": "TN"
+    },
+    {
+      "id": "P:UB",
+      "type": "Product",
+      "label": "UB"
+    },
+    {
+      "id": "P:ZB",
+      "type": "Product",
+      "label": "ZB"
+    },
+    {
+      "id": "P:ZC",
+      "type": "Product",
+      "label": "ZC"
+    },
+    {
+      "id": "P:ZF",
+      "type": "Product",
+      "label": "ZF"
+    },
+    {
+      "id": "P:ZL",
+      "type": "Product",
+      "label": "ZL"
+    },
+    {
+      "id": "P:ZM",
+      "type": "Product",
+      "label": "ZM"
+    },
+    {
+      "id": "P:ZN",
+      "type": "Product",
+      "label": "ZN"
+    },
+    {
+      "id": "P:ZS",
+      "type": "Product",
+      "label": "ZS"
+    },
+    {
+      "id": "P:ZT",
+      "type": "Product",
+      "label": "ZT"
+    },
+    {
+      "id": "P:ZW",
+      "type": "Product",
+      "label": "ZW"
+    },
+    {
+      "id": "H:BASE-TSMOM-6A",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6A",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6A",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6A",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6B",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6B",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6B",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6B",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6C",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6C",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6C",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6C",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6E",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6E",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6E",
+      "state": "COST_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6E",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6J",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6J",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6J",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6J",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6M",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6M",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6M",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6M",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6N",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6N",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6N",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6N",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-6S",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-6S",
+      "type": "Factor",
+      "label": "BASE-TSMOM-6S",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-6S",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-CL",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-CL",
+      "type": "Factor",
+      "label": "BASE-TSMOM-CL",
+      "state": "OOS_PASSED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-CL",
+      "type": "Validation",
+      "label": "OOS_PASSED",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "S:STR-BASE-TSMOM-CL",
+      "type": "Strategy",
+      "label": "STR-BASE-TSMOM-CL",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "H:BASE-TSMOM-DX",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-DX",
+      "type": "Factor",
+      "label": "BASE-TSMOM-DX",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-DX",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-FGBL",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-FGBL",
+      "type": "Factor",
+      "label": "BASE-TSMOM-FGBL",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-FGBL",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-FGBM",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-FGBM",
+      "type": "Factor",
+      "label": "BASE-TSMOM-FGBM",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-FGBM",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-FGBS",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-FGBS",
+      "type": "Factor",
+      "label": "BASE-TSMOM-FGBS",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-FGBS",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-FGBX",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-FGBX",
+      "type": "Factor",
+      "label": "BASE-TSMOM-FGBX",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-FGBX",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-FOAT",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-FOAT",
+      "type": "Factor",
+      "label": "BASE-TSMOM-FOAT",
+      "state": "COST_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-FOAT",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-HCUS",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-HCUS",
+      "type": "Factor",
+      "label": "BASE-TSMOM-HCUS",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-HCUS",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-HG",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-HG",
+      "type": "Factor",
+      "label": "BASE-TSMOM-HG",
+      "state": "COST_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-HG",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-HO",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-HO",
+      "type": "Factor",
+      "label": "BASE-TSMOM-HO",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-HO",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-MES",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-MES",
+      "type": "Factor",
+      "label": "BASE-TSMOM-MES",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-MES",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-MGC",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-MGC",
+      "type": "Factor",
+      "label": "BASE-TSMOM-MGC",
+      "state": "COST_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-MGC",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-MNQ",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-MNQ",
+      "type": "Factor",
+      "label": "BASE-TSMOM-MNQ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-MNQ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-NG",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-NG",
+      "type": "Factor",
+      "label": "BASE-TSMOM-NG",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-NG",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-RB",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-RB",
+      "type": "Factor",
+      "label": "BASE-TSMOM-RB",
+      "state": "OOS_PASSED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-RB",
+      "type": "Validation",
+      "label": "OOS_PASSED",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "S:STR-BASE-TSMOM-RB",
+      "type": "Strategy",
+      "label": "STR-BASE-TSMOM-RB",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "H:BASE-TSMOM-SI",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-SI",
+      "type": "Factor",
+      "label": "BASE-TSMOM-SI",
+      "state": "COST_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-SI",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-SNK",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-SNK",
+      "type": "Factor",
+      "label": "BASE-TSMOM-SNK",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-SNK",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-SR3",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-SR3",
+      "type": "Factor",
+      "label": "BASE-TSMOM-SR3",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-SR3",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-TN",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-TN",
+      "type": "Factor",
+      "label": "BASE-TSMOM-TN",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-TN",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-UB",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-UB",
+      "type": "Factor",
+      "label": "BASE-TSMOM-UB",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-UB",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZB",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZB",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZB",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZB",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZC",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZC",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZC",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZC",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZF",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZF",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZF",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZF",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZL",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZL",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZL",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZL",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZM",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZM",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZM",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZM",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZN",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZN",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZN",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZN",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZS",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZS",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZS",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZS",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZT",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZT",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZT",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZT",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:BASE-TSMOM-ZW",
+      "type": "Hypothesis",
+      "label": "simple time-series momentum baseline"
+    },
+    {
+      "id": "F:BASE-TSMOM-ZW",
+      "type": "Factor",
+      "label": "BASE-TSMOM-ZW",
+      "state": "STATISTICAL_REJECTED",
+      "group": "BASELINE"
+    },
+    {
+      "id": "V:BASE-TSMOM-ZW",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B0-REL-S01-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S01-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S01-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S01-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S02-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S02-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S02-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S02-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S03-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S03-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S03-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S03-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S04-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S04-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S04-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S04-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S05-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S05-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S05-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S05-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S06-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S06-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S06-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S06-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S07-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S07-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S07-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S07-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S08-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S08-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S08-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S08-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S09-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S09-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S09-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S09-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B0-REL-S10-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S10-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S10-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S10-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S11-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S11-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S11-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S11-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S12-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S12-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S12-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S12-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B0-REL-S13-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S13-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S13-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S13-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S14-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S14-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S14-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S14-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S15-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S15-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S15-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S15-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B0-REL-S16-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S16-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S16-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S16-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S17-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S17-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S17-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S17-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S18-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S18-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S18-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S18-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S19-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S19-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S19-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S19-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B0-REL-S20-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B0-REL-S20-PAIRZ",
+      "type": "Factor",
+      "label": "B0-REL-S20-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B0-REL"
+    },
+    {
+      "id": "V:B0-REL-S20-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B3-H01-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B3-H01-PAIRZ",
+      "type": "Factor",
+      "label": "B3-H01-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-H01-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:B3-H02-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B3-H02-PAIRZ",
+      "type": "Factor",
+      "label": "B3-H02-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-H02-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B3-H03-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B3-H03-PAIRZ",
+      "type": "Factor",
+      "label": "B3-H03-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-H03-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:B3-H04-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B3-H04-PAIRZ",
+      "type": "Factor",
+      "label": "B3-H04-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-H04-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:B3-H05-LL-MGC>ZN",
+      "type": "Hypothesis",
+      "label": "MGC moves not yet reflected in ZN are followed by ZN catch-u"
+    },
+    {
+      "id": "F:B3-H05-LL-MGC>ZN",
+      "type": "Factor",
+      "label": "B3-H05-LL-MGC>ZN",
+      "state": "FORMULA_INVALID",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-H05-LL-MGC>ZN",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B3-NET-MES",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-MES",
+      "type": "Factor",
+      "label": "B3-NET-MES",
+      "state": "COST_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-MES",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:B3-NET-MGC",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-MGC",
+      "type": "Factor",
+      "label": "B3-NET-MGC",
+      "state": "OOS_PASSED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-MGC",
+      "type": "Validation",
+      "label": "OOS_PASSED",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "S:STR-B3-NET-MGC",
+      "type": "Strategy",
+      "label": "STR-B3-NET-MGC",
+      "state": "OOS_PASSED"
+    },
+    {
+      "id": "H:B3-NET-MNQ",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-MNQ",
+      "type": "Factor",
+      "label": "B3-NET-MNQ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-MNQ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B3-NET-RB",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-RB",
+      "type": "Factor",
+      "label": "B3-NET-RB",
+      "state": "OOS_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-RB",
+      "type": "Validation",
+      "label": "OOS_REJECTED",
+      "state": "OOS_REJECTED"
+    },
+    {
+      "id": "S:STR-B3-NET-RB",
+      "type": "Strategy",
+      "label": "STR-B3-NET-RB",
+      "state": "OOS_REJECTED"
+    },
+    {
+      "id": "H:B3-NET-SI",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-SI",
+      "type": "Factor",
+      "label": "B3-NET-SI",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-SI",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B3-NET-ZN",
+      "type": "Hypothesis",
+      "label": "returns of economically connected markets predict the target"
+    },
+    {
+      "id": "F:B3-NET-ZN",
+      "type": "Factor",
+      "label": "B3-NET-ZN",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B3"
+    },
+    {
+      "id": "V:B3-NET-ZN",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B4-R01-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R01-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R01-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R01-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B4-R02-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R02-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R02-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R02-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:B4-R03-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R03-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R03-PAIRZ",
+      "state": "COST_REJECTED",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R03-PAIRZ",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:B4-R04-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R04-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R04-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R04-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B4-R05-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R05-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R05-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R05-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B4-R06-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R06-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R06-PAIRZ",
+      "state": "STATISTICAL_REJECTED",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R06-PAIRZ",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:B4-R07-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R07-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R07-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R07-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:B4-R08-LL-FGBL>ZN",
+      "type": "Hypothesis",
+      "label": "FGBL moves not yet reflected in ZN are followed by ZN catch-"
+    },
+    {
+      "id": "F:B4-R08-LL-FGBL>ZN",
+      "type": "Factor",
+      "label": "B4-R08-LL-FGBL>ZN",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R08-LL-FGBL>ZN",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R09-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R09-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R09-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R09-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R10-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R10-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R10-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R10-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R11-LL-SR3>ZT",
+      "type": "Hypothesis",
+      "label": "SR3 moves not yet reflected in ZT are followed by ZT catch-u"
+    },
+    {
+      "id": "F:B4-R11-LL-SR3>ZT",
+      "type": "Factor",
+      "label": "B4-R11-LL-SR3>ZT",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R11-LL-SR3>ZT",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R12-LL-FGBS>6E",
+      "type": "Hypothesis",
+      "label": "FGBS moves not yet reflected in 6E are followed by 6E catch-"
+    },
+    {
+      "id": "F:B4-R12-LL-FGBS>6E",
+      "type": "Factor",
+      "label": "B4-R12-LL-FGBS>6E",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R12-LL-FGBS>6E",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R13-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R13-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R13-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R13-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R14-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R14-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R14-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R14-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R15-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R15-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R15-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R15-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R16-LL-HCUS>6A",
+      "type": "Hypothesis",
+      "label": "HCUS moves not yet reflected in 6A are followed by 6A catch-"
+    },
+    {
+      "id": "F:B4-R16-LL-HCUS>6A",
+      "type": "Factor",
+      "label": "B4-R16-LL-HCUS>6A",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R16-LL-HCUS>6A",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R17-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R17-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R17-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R17-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R18-LL-HCUS>HG",
+      "type": "Hypothesis",
+      "label": "HCUS moves not yet reflected in HG are followed by HG catch-"
+    },
+    {
+      "id": "F:B4-R18-LL-HCUS>HG",
+      "type": "Factor",
+      "label": "B4-R18-LL-HCUS>HG",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R18-LL-HCUS>HG",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R19-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R19-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R19-PAIRZ",
+      "state": "FORMULA_INVALID",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R19-PAIRZ",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:B4-R20-PAIRZ",
+      "type": "Hypothesis",
+      "label": "temporary dislocations of the hedged log spread revert (P03-"
+    },
+    {
+      "id": "F:B4-R20-PAIRZ",
+      "type": "Factor",
+      "label": "B4-R20-PAIRZ",
+      "state": "DUPLICATE",
+      "group": "B4"
+    },
+    {
+      "id": "V:B4-R20-PAIRZ",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F01",
+      "type": "Hypothesis",
+      "label": "When FGBL moves on abnormally high volume and ZN has not yet"
+    },
+    {
+      "id": "F:PROPOSED-F01",
+      "type": "Factor",
+      "label": "PROPOSED-F01",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F01",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F02",
+      "type": "Hypothesis",
+      "label": "If FGBL and ZN moved in the same direction over the last 3 b"
+    },
+    {
+      "id": "F:PROPOSED-F02",
+      "type": "Factor",
+      "label": "PROPOSED-F02",
+      "state": "DUPLICATE",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F02",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F03",
+      "type": "Hypothesis",
+      "label": "The cumulative 12-bar FOAT residual versus FGBL reverts, but"
+    },
+    {
+      "id": "F:PROPOSED-F03",
+      "type": "Factor",
+      "label": "PROPOSED-F03",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F03",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F04",
+      "type": "Hypothesis",
+      "label": "The 12-bar ZN residual versus ZF reverts over 30 minutes if "
+    },
+    {
+      "id": "F:PROPOSED-F04",
+      "type": "Factor",
+      "label": "PROPOSED-F04",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F04",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F05",
+      "type": "Hypothesis",
+      "label": "If DX rose more than the basket of liquid currency futures i"
+    },
+    {
+      "id": "F:PROPOSED-F05",
+      "type": "Factor",
+      "label": "PROPOSED-F05",
+      "state": "DUPLICATE",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F05",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F06",
+      "type": "Hypothesis",
+      "label": "Recent 6S outperformance versus 6E continues over the next 3"
+    },
+    {
+      "id": "F:PROPOSED-F06",
+      "type": "Factor",
+      "label": "PROPOSED-F06",
+      "state": "COST_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F06",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F07",
+      "type": "Hypothesis",
+      "label": "The 6-bar AUD-minus-NZD return, net of its copper-beta-impli"
+    },
+    {
+      "id": "F:PROPOSED-F07",
+      "type": "Factor",
+      "label": "PROPOSED-F07",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F07",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F08",
+      "type": "Hypothesis",
+      "label": "The gap between the beta-implied copper move from HCUS and r"
+    },
+    {
+      "id": "F:PROPOSED-F08",
+      "type": "Factor",
+      "label": "PROPOSED-F08",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F08",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F09",
+      "type": "Hypothesis",
+      "label": "A volatility-normalised 6-bar HG move predicts the 6A return"
+    },
+    {
+      "id": "F:PROPOSED-F09",
+      "type": "Factor",
+      "label": "PROPOSED-F09",
+      "state": "DUPLICATE",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F09",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F10",
+      "type": "Hypothesis",
+      "label": "When CL, HO and RB 3-bar returns share a sign, the unrealise"
+    },
+    {
+      "id": "F:PROPOSED-F10",
+      "type": "Factor",
+      "label": "PROPOSED-F10",
+      "state": "DUPLICATE",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F10",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F11",
+      "type": "Hypothesis",
+      "label": "The 6-bar HO residual versus CL, multiplied by the z-score o"
+    },
+    {
+      "id": "F:PROPOSED-F11",
+      "type": "Factor",
+      "label": "PROPOSED-F11",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F11",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F12",
+      "type": "Hypothesis",
+      "label": "The 12-bar return of CL minus CL_M2 (calendar spread strengt"
+    },
+    {
+      "id": "F:PROPOSED-F12",
+      "type": "Factor",
+      "label": "PROPOSED-F12",
+      "state": "OOS_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F12",
+      "type": "Validation",
+      "label": "OOS_REJECTED",
+      "state": "OOS_REJECTED"
+    },
+    {
+      "id": "S:STR-PROPOSED-F12",
+      "type": "Strategy",
+      "label": "STR-PROPOSED-F12",
+      "state": "OOS_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F13",
+      "type": "Hypothesis",
+      "label": "The 12-bar HO front-minus-M2 return less the CL front-minus-"
+    },
+    {
+      "id": "F:PROPOSED-F13",
+      "type": "Factor",
+      "label": "PROPOSED-F13",
+      "state": "COST_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F13",
+      "type": "Validation",
+      "label": "COST_REJECTED",
+      "state": "COST_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F14",
+      "type": "Hypothesis",
+      "label": "The unrealised beta-implied RB move from CL over 3 bars pred"
+    },
+    {
+      "id": "F:PROPOSED-F14",
+      "type": "Factor",
+      "label": "PROPOSED-F14",
+      "state": "DUPLICATE",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F14",
+      "type": "Validation",
+      "label": "DUPLICATE",
+      "state": "DUPLICATE"
+    },
+    {
+      "id": "H:PROPOSED-F15",
+      "type": "Hypothesis",
+      "label": "A 3-hour gain in the value-share-weighted product basket rel"
+    },
+    {
+      "id": "F:PROPOSED-F15",
+      "type": "Factor",
+      "label": "PROPOSED-F15",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F15",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F16",
+      "type": "Hypothesis",
+      "label": "The gap between the beta-implied 3-hour ZL-minus-ZS move fro"
+    },
+    {
+      "id": "F:PROPOSED-F16",
+      "type": "Factor",
+      "label": "PROPOSED-F16",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F16",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    },
+    {
+      "id": "H:PROPOSED-F17",
+      "type": "Hypothesis",
+      "label": "A positive 6-bar FGBS return in excess of its ZT-beta compon"
+    },
+    {
+      "id": "F:PROPOSED-F17",
+      "type": "Factor",
+      "label": "PROPOSED-F17",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F17",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F18",
+      "type": "Hypothesis",
+      "label": "The ZN-implied MNQ-minus-MES spread return over 6 bars, less"
+    },
+    {
+      "id": "F:PROPOSED-F18",
+      "type": "Factor",
+      "label": "PROPOSED-F18",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F18",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F19",
+      "type": "Hypothesis",
+      "label": "The chained implied 6J move from the 3-bar FGBL return, minu"
+    },
+    {
+      "id": "F:PROPOSED-F19",
+      "type": "Factor",
+      "label": "PROPOSED-F19",
+      "state": "FORMULA_INVALID",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F19",
+      "type": "Validation",
+      "label": "FORMULA_INVALID",
+      "state": "FORMULA_INVALID"
+    },
+    {
+      "id": "H:PROPOSED-F20",
+      "type": "Hypothesis",
+      "label": "The 6-bar sum of SI returns orthogonalised to MGC and then t"
+    },
+    {
+      "id": "F:PROPOSED-F20",
+      "type": "Factor",
+      "label": "PROPOSED-F20",
+      "state": "STATISTICAL_REJECTED",
+      "group": "PROPOSED"
+    },
+    {
+      "id": "V:PROPOSED-F20",
+      "type": "Validation",
+      "label": "STATISTICAL_REJECTED",
+      "state": "STATISTICAL_REJECTED"
+    }
+  ],
+  "edges": [
+    {
+      "source": "P:CL",
+      "target": "M:R01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HO",
+      "target": "M:R01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P05",
+      "target": "M:R01",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "D03",
+      "target": "M:R01",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:R02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:RB",
+      "target": "M:R02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P05",
+      "target": "M:R02",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "D03",
+      "target": "M:R02",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:ZS",
+      "target": "M:R03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZM",
+      "target": "M:R03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P03",
+      "target": "M:R03",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:ZS",
+      "target": "M:R04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZL",
+      "target": "M:R04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HO",
+      "target": "M:R05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZL",
+      "target": "M:R05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZC",
+      "target": "M:R06",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZW",
+      "target": "M:R06",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P02",
+      "target": "M:R06",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:R07",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL_M2",
+      "target": "M:R07",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "D02",
+      "target": "M:R07",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:R08",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:R08",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:R09",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FOAT",
+      "target": "M:R09",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P03",
+      "target": "M:R09",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:ZF",
+      "target": "M:R10",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:R10",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:SR3",
+      "target": "M:R11",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZT",
+      "target": "M:R11",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBS",
+      "target": "M:R12",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6E",
+      "target": "M:R12",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6E",
+      "target": "M:R13",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:DX",
+      "target": "M:R13",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "D03",
+      "target": "M:R13",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:6E",
+      "target": "M:R14",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6S",
+      "target": "M:R14",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6A",
+      "target": "M:R15",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6N",
+      "target": "M:R15",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HCUS",
+      "target": "M:R16",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6A",
+      "target": "M:R16",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HG",
+      "target": "M:R17",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6A",
+      "target": "M:R17",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HCUS",
+      "target": "M:R18",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HG",
+      "target": "M:R18",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:R19",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6C",
+      "target": "M:R19",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MES",
+      "target": "M:R20",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MNQ",
+      "target": "M:R20",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:R21",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6J",
+      "target": "M:R21",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:SNK",
+      "target": "M:R22",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6J",
+      "target": "M:R22",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MGC",
+      "target": "M:R23",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:SI",
+      "target": "M:R23",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P05",
+      "target": "M:R23",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:R24",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MGC",
+      "target": "M:R24",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:H01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:RB",
+      "target": "M:H01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:H02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL_M2",
+      "target": "M:H02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MGC",
+      "target": "M:H03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:SI",
+      "target": "M:H03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MES",
+      "target": "M:H04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MNQ",
+      "target": "M:H04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MGC",
+      "target": "M:H05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:H05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:S01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FOAT",
+      "target": "M:S01",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:UB",
+      "target": "M:S02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZB",
+      "target": "M:S02",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZF",
+      "target": "M:S03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZT",
+      "target": "M:S03",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZF",
+      "target": "M:S04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:S04",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:TN",
+      "target": "M:S05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:S05",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:TN",
+      "target": "M:S06",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZF",
+      "target": "M:S06",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:TN",
+      "target": "M:S07",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZB",
+      "target": "M:S07",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBM",
+      "target": "M:S08",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FOAT",
+      "target": "M:S08",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MES",
+      "target": "M:S09",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MNQ",
+      "target": "M:S09",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:TN",
+      "target": "M:S10",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:UB",
+      "target": "M:S10",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:S11",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBM",
+      "target": "M:S11",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:CL",
+      "target": "M:S12",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:RB",
+      "target": "M:S12",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6B",
+      "target": "M:S13",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6E",
+      "target": "M:S13",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBM",
+      "target": "M:S14",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBS",
+      "target": "M:S14",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:MGC",
+      "target": "M:S15",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:SI",
+      "target": "M:S15",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBX",
+      "target": "M:S16",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FOAT",
+      "target": "M:S16",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:S17",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZT",
+      "target": "M:S17",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZB",
+      "target": "M:S18",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:ZN",
+      "target": "M:S18",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:S19",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBX",
+      "target": "M:S19",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBL",
+      "target": "M:S20",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBS",
+      "target": "M:S20",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6E",
+      "target": "M:S21",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6S",
+      "target": "M:S21",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:HO",
+      "target": "M:S22",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:RB",
+      "target": "M:S22",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:6B",
+      "target": "M:S23",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:DX",
+      "target": "M:S23",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FGBS",
+      "target": "M:S24",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "P:FOAT",
+      "target": "M:S24",
+      "type": "PRODUCT_MECHANISM"
+    },
+    {
+      "source": "H:BASE-TSMOM-6A",
+      "target": "F:BASE-TSMOM-6A",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6A",
+      "target": "V:BASE-TSMOM-6A",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6B",
+      "target": "F:BASE-TSMOM-6B",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6B",
+      "target": "V:BASE-TSMOM-6B",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6C",
+      "target": "F:BASE-TSMOM-6C",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6C",
+      "target": "V:BASE-TSMOM-6C",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6E",
+      "target": "F:BASE-TSMOM-6E",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6E",
+      "target": "V:BASE-TSMOM-6E",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6J",
+      "target": "F:BASE-TSMOM-6J",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6J",
+      "target": "V:BASE-TSMOM-6J",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6M",
+      "target": "F:BASE-TSMOM-6M",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6M",
+      "target": "V:BASE-TSMOM-6M",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6N",
+      "target": "F:BASE-TSMOM-6N",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6N",
+      "target": "V:BASE-TSMOM-6N",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-6S",
+      "target": "F:BASE-TSMOM-6S",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-6S",
+      "target": "V:BASE-TSMOM-6S",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-CL",
+      "target": "F:BASE-TSMOM-CL",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-CL",
+      "target": "V:BASE-TSMOM-CL",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "V:BASE-TSMOM-CL",
+      "target": "S:STR-BASE-TSMOM-CL",
+      "type": "VALIDATION_STRATEGY"
+    },
+    {
+      "source": "H:BASE-TSMOM-DX",
+      "target": "F:BASE-TSMOM-DX",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-DX",
+      "target": "V:BASE-TSMOM-DX",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-FGBL",
+      "target": "F:BASE-TSMOM-FGBL",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-FGBL",
+      "target": "V:BASE-TSMOM-FGBL",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-FGBM",
+      "target": "F:BASE-TSMOM-FGBM",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-FGBM",
+      "target": "V:BASE-TSMOM-FGBM",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-FGBS",
+      "target": "F:BASE-TSMOM-FGBS",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-FGBS",
+      "target": "V:BASE-TSMOM-FGBS",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-FGBX",
+      "target": "F:BASE-TSMOM-FGBX",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-FGBX",
+      "target": "V:BASE-TSMOM-FGBX",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-FOAT",
+      "target": "F:BASE-TSMOM-FOAT",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-FOAT",
+      "target": "V:BASE-TSMOM-FOAT",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-HCUS",
+      "target": "F:BASE-TSMOM-HCUS",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-HCUS",
+      "target": "V:BASE-TSMOM-HCUS",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-HG",
+      "target": "F:BASE-TSMOM-HG",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-HG",
+      "target": "V:BASE-TSMOM-HG",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-HO",
+      "target": "F:BASE-TSMOM-HO",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-HO",
+      "target": "V:BASE-TSMOM-HO",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-MES",
+      "target": "F:BASE-TSMOM-MES",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-MES",
+      "target": "V:BASE-TSMOM-MES",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-MGC",
+      "target": "F:BASE-TSMOM-MGC",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-MGC",
+      "target": "V:BASE-TSMOM-MGC",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-MNQ",
+      "target": "F:BASE-TSMOM-MNQ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-MNQ",
+      "target": "V:BASE-TSMOM-MNQ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-NG",
+      "target": "F:BASE-TSMOM-NG",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-NG",
+      "target": "V:BASE-TSMOM-NG",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-RB",
+      "target": "F:BASE-TSMOM-RB",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-RB",
+      "target": "V:BASE-TSMOM-RB",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "V:BASE-TSMOM-RB",
+      "target": "S:STR-BASE-TSMOM-RB",
+      "type": "VALIDATION_STRATEGY"
+    },
+    {
+      "source": "H:BASE-TSMOM-SI",
+      "target": "F:BASE-TSMOM-SI",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-SI",
+      "target": "V:BASE-TSMOM-SI",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-SNK",
+      "target": "F:BASE-TSMOM-SNK",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-SNK",
+      "target": "V:BASE-TSMOM-SNK",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-SR3",
+      "target": "F:BASE-TSMOM-SR3",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-SR3",
+      "target": "V:BASE-TSMOM-SR3",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-TN",
+      "target": "F:BASE-TSMOM-TN",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-TN",
+      "target": "V:BASE-TSMOM-TN",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-UB",
+      "target": "F:BASE-TSMOM-UB",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-UB",
+      "target": "V:BASE-TSMOM-UB",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZB",
+      "target": "F:BASE-TSMOM-ZB",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZB",
+      "target": "V:BASE-TSMOM-ZB",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZC",
+      "target": "F:BASE-TSMOM-ZC",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZC",
+      "target": "V:BASE-TSMOM-ZC",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZF",
+      "target": "F:BASE-TSMOM-ZF",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZF",
+      "target": "V:BASE-TSMOM-ZF",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZL",
+      "target": "F:BASE-TSMOM-ZL",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZL",
+      "target": "V:BASE-TSMOM-ZL",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZM",
+      "target": "F:BASE-TSMOM-ZM",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZM",
+      "target": "V:BASE-TSMOM-ZM",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZN",
+      "target": "F:BASE-TSMOM-ZN",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZN",
+      "target": "V:BASE-TSMOM-ZN",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZS",
+      "target": "F:BASE-TSMOM-ZS",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZS",
+      "target": "V:BASE-TSMOM-ZS",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZT",
+      "target": "F:BASE-TSMOM-ZT",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZT",
+      "target": "V:BASE-TSMOM-ZT",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "H:BASE-TSMOM-ZW",
+      "target": "F:BASE-TSMOM-ZW",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:BASE-TSMOM-ZW",
+      "target": "V:BASE-TSMOM-ZW",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S01",
+      "target": "H:B0-REL-S01-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S01-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S01-PAIRZ",
+      "target": "F:B0-REL-S01-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S01-PAIRZ",
+      "target": "V:B0-REL-S01-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S02",
+      "target": "H:B0-REL-S02-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S02-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S02-PAIRZ",
+      "target": "F:B0-REL-S02-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S02-PAIRZ",
+      "target": "V:B0-REL-S02-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S03",
+      "target": "H:B0-REL-S03-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S03-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S03-PAIRZ",
+      "target": "F:B0-REL-S03-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S03-PAIRZ",
+      "target": "V:B0-REL-S03-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S04",
+      "target": "H:B0-REL-S04-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S04-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S04-PAIRZ",
+      "target": "F:B0-REL-S04-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S04-PAIRZ",
+      "target": "V:B0-REL-S04-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S05",
+      "target": "H:B0-REL-S05-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S05-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S05-PAIRZ",
+      "target": "F:B0-REL-S05-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S05-PAIRZ",
+      "target": "V:B0-REL-S05-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S06",
+      "target": "H:B0-REL-S06-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S06-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S06-PAIRZ",
+      "target": "F:B0-REL-S06-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S06-PAIRZ",
+      "target": "V:B0-REL-S06-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S07",
+      "target": "H:B0-REL-S07-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S07-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S07-PAIRZ",
+      "target": "F:B0-REL-S07-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S07-PAIRZ",
+      "target": "V:B0-REL-S07-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S08",
+      "target": "H:B0-REL-S08-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S08-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S08-PAIRZ",
+      "target": "F:B0-REL-S08-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S08-PAIRZ",
+      "target": "V:B0-REL-S08-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S09",
+      "target": "H:B0-REL-S09-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S09-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S09-PAIRZ",
+      "target": "F:B0-REL-S09-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S09-PAIRZ",
+      "target": "V:B0-REL-S09-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S10",
+      "target": "H:B0-REL-S10-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S10-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S10-PAIRZ",
+      "target": "F:B0-REL-S10-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S10-PAIRZ",
+      "target": "V:B0-REL-S10-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S11",
+      "target": "H:B0-REL-S11-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S11-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S11-PAIRZ",
+      "target": "F:B0-REL-S11-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S11-PAIRZ",
+      "target": "V:B0-REL-S11-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S12",
+      "target": "H:B0-REL-S12-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S12-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S12-PAIRZ",
+      "target": "F:B0-REL-S12-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S12-PAIRZ",
+      "target": "V:B0-REL-S12-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S13",
+      "target": "H:B0-REL-S13-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S13-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S13-PAIRZ",
+      "target": "F:B0-REL-S13-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S13-PAIRZ",
+      "target": "V:B0-REL-S13-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S14",
+      "target": "H:B0-REL-S14-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S14-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S14-PAIRZ",
+      "target": "F:B0-REL-S14-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S14-PAIRZ",
+      "target": "V:B0-REL-S14-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S15",
+      "target": "H:B0-REL-S15-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S15-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S15-PAIRZ",
+      "target": "F:B0-REL-S15-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S15-PAIRZ",
+      "target": "V:B0-REL-S15-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S16",
+      "target": "H:B0-REL-S16-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S16-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S16-PAIRZ",
+      "target": "F:B0-REL-S16-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S16-PAIRZ",
+      "target": "V:B0-REL-S16-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S17",
+      "target": "H:B0-REL-S17-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S17-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S17-PAIRZ",
+      "target": "F:B0-REL-S17-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S17-PAIRZ",
+      "target": "V:B0-REL-S17-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S18",
+      "target": "H:B0-REL-S18-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S18-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S18-PAIRZ",
+      "target": "F:B0-REL-S18-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S18-PAIRZ",
+      "target": "V:B0-REL-S18-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S19",
+      "target": "H:B0-REL-S19-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S19-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S19-PAIRZ",
+      "target": "F:B0-REL-S19-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S19-PAIRZ",
+      "target": "V:B0-REL-S19-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:S20",
+      "target": "H:B0-REL-S20-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B0-REL-S20-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B0-REL-S20-PAIRZ",
+      "target": "F:B0-REL-S20-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B0-REL-S20-PAIRZ",
+      "target": "V:B0-REL-S20-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:H01",
+      "target": "H:B3-H01-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B3-H01-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-H01-PAIRZ",
+      "target": "F:B3-H01-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-H01-PAIRZ",
+      "target": "V:B3-H01-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:H02",
+      "target": "H:B3-H02-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B3-H02-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-H02-PAIRZ",
+      "target": "F:B3-H02-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-H02-PAIRZ",
+      "target": "V:B3-H02-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:H03",
+      "target": "H:B3-H03-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B3-H03-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-H03-PAIRZ",
+      "target": "F:B3-H03-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-H03-PAIRZ",
+      "target": "V:B3-H03-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:H04",
+      "target": "H:B3-H04-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B3-H04-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-H04-PAIRZ",
+      "target": "F:B3-H04-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-H04-PAIRZ",
+      "target": "V:B3-H04-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:H05",
+      "target": "H:B3-H05-LL-MGC>ZN",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B3-H05-LL-MGC>ZN",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-H05-LL-MGC>ZN",
+      "target": "F:B3-H05-LL-MGC>ZN",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-H05-LL-MGC>ZN",
+      "target": "V:B3-H05-LL-MGC>ZN",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-MES",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-MES",
+      "target": "F:B3-NET-MES",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-MES",
+      "target": "V:B3-NET-MES",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-MGC",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-MGC",
+      "target": "F:B3-NET-MGC",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-MGC",
+      "target": "V:B3-NET-MGC",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "V:B3-NET-MGC",
+      "target": "S:STR-B3-NET-MGC",
+      "type": "VALIDATION_STRATEGY"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-MNQ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-MNQ",
+      "target": "F:B3-NET-MNQ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-MNQ",
+      "target": "V:B3-NET-MNQ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-RB",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-RB",
+      "target": "F:B3-NET-RB",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-RB",
+      "target": "V:B3-NET-RB",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "V:B3-NET-RB",
+      "target": "S:STR-B3-NET-RB",
+      "type": "VALIDATION_STRATEGY"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-SI",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-SI",
+      "target": "F:B3-NET-SI",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-SI",
+      "target": "V:B3-NET-SI",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "P02",
+      "target": "H:B3-NET-ZN",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B3-NET-ZN",
+      "target": "F:B3-NET-ZN",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B3-NET-ZN",
+      "target": "V:B3-NET-ZN",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R01",
+      "target": "H:B4-R01-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R01-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R01-PAIRZ",
+      "target": "F:B4-R01-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R01-PAIRZ",
+      "target": "V:B4-R01-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R02",
+      "target": "H:B4-R02-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R02-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R02-PAIRZ",
+      "target": "F:B4-R02-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R02-PAIRZ",
+      "target": "V:B4-R02-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R03",
+      "target": "H:B4-R03-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R03-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R03-PAIRZ",
+      "target": "F:B4-R03-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R03-PAIRZ",
+      "target": "V:B4-R03-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R04",
+      "target": "H:B4-R04-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R04-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R04-PAIRZ",
+      "target": "F:B4-R04-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R04-PAIRZ",
+      "target": "V:B4-R04-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R05",
+      "target": "H:B4-R05-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R05-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R05-PAIRZ",
+      "target": "F:B4-R05-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R05-PAIRZ",
+      "target": "V:B4-R05-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R06",
+      "target": "H:B4-R06-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R06-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R06-PAIRZ",
+      "target": "F:B4-R06-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R06-PAIRZ",
+      "target": "V:B4-R06-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R07",
+      "target": "H:B4-R07-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R07-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R07-PAIRZ",
+      "target": "F:B4-R07-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R07-PAIRZ",
+      "target": "V:B4-R07-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:B4-R08-LL-FGBL>ZN",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B4-R08-LL-FGBL>ZN",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R08-LL-FGBL>ZN",
+      "target": "F:B4-R08-LL-FGBL>ZN",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R08-LL-FGBL>ZN",
+      "target": "V:B4-R08-LL-FGBL>ZN",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R09",
+      "target": "H:B4-R09-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R09-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R09-PAIRZ",
+      "target": "F:B4-R09-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R09-PAIRZ",
+      "target": "V:B4-R09-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R10",
+      "target": "H:B4-R10-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R10-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R10-PAIRZ",
+      "target": "F:B4-R10-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R10-PAIRZ",
+      "target": "V:B4-R10-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R11",
+      "target": "H:B4-R11-LL-SR3>ZT",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B4-R11-LL-SR3>ZT",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R11-LL-SR3>ZT",
+      "target": "F:B4-R11-LL-SR3>ZT",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R11-LL-SR3>ZT",
+      "target": "V:B4-R11-LL-SR3>ZT",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R12",
+      "target": "H:B4-R12-LL-FGBS>6E",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B4-R12-LL-FGBS>6E",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R12-LL-FGBS>6E",
+      "target": "F:B4-R12-LL-FGBS>6E",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R12-LL-FGBS>6E",
+      "target": "V:B4-R12-LL-FGBS>6E",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R13",
+      "target": "H:B4-R13-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R13-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R13-PAIRZ",
+      "target": "F:B4-R13-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R13-PAIRZ",
+      "target": "V:B4-R13-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R14",
+      "target": "H:B4-R14-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R14-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R14-PAIRZ",
+      "target": "F:B4-R14-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R14-PAIRZ",
+      "target": "V:B4-R14-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R15",
+      "target": "H:B4-R15-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R15-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R15-PAIRZ",
+      "target": "F:B4-R15-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R15-PAIRZ",
+      "target": "V:B4-R15-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R16",
+      "target": "H:B4-R16-LL-HCUS>6A",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B4-R16-LL-HCUS>6A",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R16-LL-HCUS>6A",
+      "target": "F:B4-R16-LL-HCUS>6A",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R16-LL-HCUS>6A",
+      "target": "V:B4-R16-LL-HCUS>6A",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R17",
+      "target": "H:B4-R17-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R17-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R17-PAIRZ",
+      "target": "F:B4-R17-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R17-PAIRZ",
+      "target": "V:B4-R17-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R18",
+      "target": "H:B4-R18-LL-HCUS>HG",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:B4-R18-LL-HCUS>HG",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R18-LL-HCUS>HG",
+      "target": "F:B4-R18-LL-HCUS>HG",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R18-LL-HCUS>HG",
+      "target": "V:B4-R18-LL-HCUS>HG",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R19",
+      "target": "H:B4-R19-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R19-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R19-PAIRZ",
+      "target": "F:B4-R19-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R19-PAIRZ",
+      "target": "V:B4-R19-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R20",
+      "target": "H:B4-R20-PAIRZ",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:B4-R20-PAIRZ",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:B4-R20-PAIRZ",
+      "target": "F:B4-R20-PAIRZ",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:B4-R20-PAIRZ",
+      "target": "V:B4-R20-PAIRZ",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:PROPOSED-F01",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F01",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F01",
+      "target": "F:PROPOSED-F01",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F01",
+      "target": "V:PROPOSED-F01",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:PROPOSED-F02",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R24",
+      "target": "H:PROPOSED-F02",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F02",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F02",
+      "target": "F:PROPOSED-F02",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F02",
+      "target": "V:PROPOSED-F02",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R09",
+      "target": "H:PROPOSED-F03",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:PROPOSED-F03",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F03",
+      "target": "F:PROPOSED-F03",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F03",
+      "target": "V:PROPOSED-F03",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R10",
+      "target": "H:PROPOSED-F04",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:PROPOSED-F04",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:PROPOSED-F04",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F04",
+      "target": "F:PROPOSED-F04",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F04",
+      "target": "V:PROPOSED-F04",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R13",
+      "target": "H:PROPOSED-F05",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "H:PROPOSED-F05",
+      "target": "F:PROPOSED-F05",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F05",
+      "target": "V:PROPOSED-F05",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R14",
+      "target": "H:PROPOSED-F06",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "H:PROPOSED-F06",
+      "target": "F:PROPOSED-F06",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F06",
+      "target": "V:PROPOSED-F06",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R15",
+      "target": "H:PROPOSED-F07",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R17",
+      "target": "H:PROPOSED-F07",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:PROPOSED-F07",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F07",
+      "target": "F:PROPOSED-F07",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F07",
+      "target": "V:PROPOSED-F07",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R18",
+      "target": "H:PROPOSED-F08",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F08",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F08",
+      "target": "F:PROPOSED-F08",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F08",
+      "target": "V:PROPOSED-F08",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R17",
+      "target": "H:PROPOSED-F09",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F09",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F09",
+      "target": "F:PROPOSED-F09",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F09",
+      "target": "V:PROPOSED-F09",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R19",
+      "target": "H:PROPOSED-F10",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R01",
+      "target": "H:PROPOSED-F10",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R02",
+      "target": "H:PROPOSED-F10",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F10",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F10",
+      "target": "F:PROPOSED-F10",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F10",
+      "target": "V:PROPOSED-F10",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R01",
+      "target": "H:PROPOSED-F11",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F11",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F11",
+      "target": "F:PROPOSED-F11",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F11",
+      "target": "V:PROPOSED-F11",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R07",
+      "target": "H:PROPOSED-F12",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "H:PROPOSED-F12",
+      "target": "F:PROPOSED-F12",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F12",
+      "target": "V:PROPOSED-F12",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "V:PROPOSED-F12",
+      "target": "S:STR-PROPOSED-F12",
+      "type": "VALIDATION_STRATEGY"
+    },
+    {
+      "source": "M:R01",
+      "target": "H:PROPOSED-F13",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R07",
+      "target": "H:PROPOSED-F13",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "H:PROPOSED-F13",
+      "target": "F:PROPOSED-F13",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F13",
+      "target": "V:PROPOSED-F13",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R02",
+      "target": "H:PROPOSED-F14",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F14",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F14",
+      "target": "F:PROPOSED-F14",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F14",
+      "target": "V:PROPOSED-F14",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R03",
+      "target": "H:PROPOSED-F15",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R04",
+      "target": "H:PROPOSED-F15",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:PROPOSED-F15",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F15",
+      "target": "F:PROPOSED-F15",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F15",
+      "target": "V:PROPOSED-F15",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R05",
+      "target": "H:PROPOSED-F16",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R04",
+      "target": "H:PROPOSED-F16",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "H:PROPOSED-F16",
+      "target": "F:PROPOSED-F16",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F16",
+      "target": "V:PROPOSED-F16",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R12",
+      "target": "H:PROPOSED-F17",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R11",
+      "target": "H:PROPOSED-F17",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F17",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F17",
+      "target": "F:PROPOSED-F17",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F17",
+      "target": "V:PROPOSED-F17",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R20",
+      "target": "H:PROPOSED-F18",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:PROPOSED-F18",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F18",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F18",
+      "target": "F:PROPOSED-F18",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F18",
+      "target": "V:PROPOSED-F18",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R08",
+      "target": "H:PROPOSED-F19",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "M:R21",
+      "target": "H:PROPOSED-F19",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P05",
+      "target": "H:PROPOSED-F19",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F19",
+      "target": "F:PROPOSED-F19",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F19",
+      "target": "V:PROPOSED-F19",
+      "type": "FACTOR_VALIDATION"
+    },
+    {
+      "source": "M:R23",
+      "target": "H:PROPOSED-F20",
+      "type": "MECHANISM_HYPOTHESIS"
+    },
+    {
+      "source": "P03",
+      "target": "H:PROPOSED-F20",
+      "type": "EVIDENCE"
+    },
+    {
+      "source": "H:PROPOSED-F20",
+      "target": "F:PROPOSED-F20",
+      "type": "HYPOTHESIS_FACTOR"
+    },
+    {
+      "source": "F:PROPOSED-F20",
+      "target": "V:PROPOSED-F20",
+      "type": "FACTOR_VALIDATION"
+    }
+  ]
+}

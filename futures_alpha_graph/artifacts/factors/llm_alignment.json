@@ -1,0 +1,146 @@
+{
+  "scores": [
+    {
+      "factor_id": "PROPOSED-F01",
+      "hypothesis_vs_description": 0.9,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The beta-scaled 2-bar Bund gap minus the ZN move is gated by positive Bund volume z-scores, which matches 'abnormally high volume'. Clip(0,3) zeroes the signal at below-average volume. Sign is correct for continuation."
+    },
+    {
+      "factor_id": "PROPOSED-F02",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The same-sign FGBL/ZN gate and the Bund-beta-implied MGC gap are implemented correctly. The mechanism cites US real yields but the beta is estimated on FGBL rather than ZN. This is a minor inconsistency, though the confirmation gate partly addresses it."
+    },
+    {
+      "factor_id": "PROPOSED-F03",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The residual volatility regime gate (12 vs 288) and the 12-bar residual sum match the description. Expected direction -1 encodes reversion. Note the target pair return is FOAT-FGBL rather than the beta-hedged residual."
+    },
+    {
+      "factor_id": "PROPOSED-F04",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The quiet-Bund gate uses sqrt(12)*sigma_288 of 5-minute returns as a proxy for the 12-bar standard deviation, which is acceptable. The ZN-on-ZF residual sum is faded, consistent with the stated reversion."
+    },
+    {
+      "factor_id": "PROPOSED-F05",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.8,
+      "direction_consistent": true,
+      "comment": "Signs are correct: gap = R_DX minus the implied move, i.e. R_DX + sum(w*R_ccy). The SEK leg (0.042) stated in the mechanism is omitted from the formula, so the gap is slightly biased. Direction -1 matches 'DX subsequently falls'."
+    },
+    {
+      "factor_id": "PROPOSED-F06",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The risk-off score (z of the FGBL rally minus z of the MES return), clipped to positive values, scales 6S-6E momentum. This matches the stated continuation in risk-off states."
+    },
+    {
+      "factor_id": "PROPOSED-F07",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The AUD-NZD 6-bar return net of its copper-beta component is correctly built. Direction -1 encodes reversion of the unexplained part."
+    },
+    {
+      "factor_id": "PROPOSED-F08",
+      "hypothesis_vs_description": 0.75,
+      "description_vs_formula": 0.8,
+      "direction_consistent": true,
+      "comment": "The beta handles HCUS quoting (CNH per USD, negative copper beta). The hypothesis says 'more strongly when volume exceeds average', but the formula uses a continuous volume ratio rather than a threshold. This is acceptable, but the signal is still active at low HCUS volume."
+    },
+    {
+      "factor_id": "PROPOSED-F09",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The volatility-normalised HG move gated by |6A| below 0.5*sqrt(6)*sigma matches the hypothesis exactly. Sign is correct for lead-lag."
+    },
+    {
+      "factor_id": "PROPOSED-F10",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The two pairwise sign gates imply all three of CL, HO and RB share a sign. The beta-implied 6C gap is correct."
+    },
+    {
+      "factor_id": "PROPOSED-F11",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.85,
+      "direction_consistent": true,
+      "comment": "The product of the residual sum and the relative-volume z-score yields continuation at high relative volume and a sign-flipped (reversal) signal at low relative volume, as described. The volume z-score uses only the current bar rather than the 6-bar window, which is a minor mismatch."
+    },
+    {
+      "factor_id": "PROPOSED-F12",
+      "hypothesis_vs_description": 0.75,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The 12-bar front-minus-M2 return is implemented as a sum of log returns, equivalent to cumret. The mechanism linking prompt tightness to outright continuation is plausible but somewhat loose."
+    },
+    {
+      "factor_id": "PROPOSED-F13",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "HO calendar steepening minus CL calendar steepening is implemented exactly. Sign matches the expected crack widening."
+    },
+    {
+      "factor_id": "PROPOSED-F14",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The low-volume gate (3-bar mean vs 288-bar mean) and the CL-beta-implied RB gap match the description."
+    },
+    {
+      "factor_id": "PROPOSED-F15",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The weighted meal/oil basket minus beans over 36 bars (3h) matches. The 0.6/0.4 shares are approximate; the oil share has recently been higher. Sign is correct."
+    },
+    {
+      "factor_id": "PROPOSED-F16",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The HO-beta-implied ZL-ZS move minus the realised spread over 36 bars is implemented correctly."
+    },
+    {
+      "factor_id": "PROPOSED-F17",
+      "hypothesis_vs_description": 0.85,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The FGBS return net of its ZT-beta component isolates euro-specific repricing. A positive value means a dovish ECB, which should weaken EUR, consistent with direction -1."
+    },
+    {
+      "factor_id": "PROPOSED-F18",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.95,
+      "direction_consistent": true,
+      "comment": "The ZN-beta-implied MNQ-MES spread minus the realised spread is correct. A ZN rally implies Nasdaq outperformance, captured via the beta."
+    },
+    {
+      "factor_id": "PROPOSED-F19",
+      "hypothesis_vs_description": 0.8,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The chained beta product matches the two-step diffusion described. Multiplying two noisy betas adds estimation error but is implemented as stated."
+    },
+    {
+      "factor_id": "PROPOSED-F20",
+      "hypothesis_vs_description": 0.75,
+      "description_vs_formula": 0.9,
+      "direction_consistent": true,
+      "comment": "The sequential residualisation on MGC then HG matches the description. HG is not orthogonalised to MGC, but 'sequential' is what is stated. Fading versus MGC is consistent with direction -1, though the pair target is SI-MGC rather than the residual."
+    }
+  ],
+  "call_id": "0a7e8c123ef849c2",
+  "cost_usd": 0.1337
+}

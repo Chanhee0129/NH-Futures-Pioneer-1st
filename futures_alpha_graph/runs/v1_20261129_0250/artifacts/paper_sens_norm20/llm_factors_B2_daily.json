@@ -1,0 +1,352 @@
+{
+  "factors": [
+    {
+      "factor_id": "B2-F01",
+      "factor_name": "Gap-Session Confirmation Trend",
+      "economic_meaning": "Measures whether overnight gaps (open vs. prior close) are confirmed or faded during the next day session (open to close). A positive correlation means information arriving between sessions keeps being extended by day traders, which suggests informed flow. A negative correlation means gaps are routinely faded, which suggests overreaction. The correlation is multiplied by the 20-day return, so the factor favours products whose trend is carried by confirmed gaps and penalises trends built on gaps that keep getting faded.",
+      "mathematical_formula": "F=\\rho_{40}\\left(\\ln\\frac{O_t}{C_{t-1}},\\ln\\frac{C_t}{O_t}\\right)\\cdot \\sum_{i=0}^{19} r_{t-i}",
+      "columns_used": [
+        "open",
+        "close"
+      ],
+      "factor_calculation": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)), log(cl(\"X\")/op(\"X\")), 40) * cumret(\"X\",20)",
+      "expr": "ts_corr(log(op(\"X\")/lag(cl(\"X\"),1)), log(cl(\"X\")/op(\"X\")), 40) * cumret(\"X\",20)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F02",
+      "factor_name": "Volume-Surprise Close Location Coupling",
+      "economic_meaning": "Correlates where the close sits inside the daily range with how unusual that day's volume was. If abnormally heavy days tend to close near the high, large participants are absorbing supply (accumulation). If heavy days close near the low, they are distributing. This uses the co-movement over time, not the level of either series.",
+      "mathematical_formula": "F=\\rho_{20}\\left(\\frac{2C_t-H_t-L_t}{H_t-L_t},\\ \\ln\\frac{V_t}{\\overline{V}_{20,t}}\\right)",
+      "columns_used": [
+        "close",
+        "high",
+        "low",
+        "volume"
+      ],
+      "factor_calculation": "ts_corr((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-9), log(vol(\"X\")/ts_mean(vol(\"X\"),20)), 20)",
+      "expr": "ts_corr((2*cl(\"X\")-hi(\"X\")-lo(\"X\"))/(hi(\"X\")-lo(\"X\")+1e-9), log(vol(\"X\")/ts_mean(vol(\"X\"),20)), 20)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F03",
+      "factor_name": "Intraday-Path Trend Efficiency",
+      "economic_meaning": "Divides net 10-day displacement by the total intraday distance travelled (the sum of log high/low ranges). Markets that move far relative to how much they thrash within each day are trending cleanly with low disagreement. Large moves achieved through wide, noisy daily ranges are less reliable.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{9} r_{t-i}}{\\sum_{i=0}^{9}\\ln(H_{t-i}/L_{t-i})}",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "cumret(\"X\",10)/(ts_sum(rng(\"X\"),10)+1e-6)",
+      "expr": "cumret(\"X\",10)/(ts_sum(rng(\"X\"),10)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F04",
+      "factor_name": "Range-to-Dollar-Flow Fragility",
+      "economic_meaning": "This is the rolling sensitivity (beta) of the daily high-low range to the log of USD traded amount. High sensitivity means extra dollar flow quickly widens the price range, which indicates a fragile, thin market prone to dislocations. The factor is negated so that resilient, deep markets rank high.",
+      "mathematical_formula": "F=-\\beta_{60}\\left(\\ln\\frac{H_t}{L_t}\\ \\text{on}\\ \\ln A_t\\right)",
+      "columns_used": [
+        "high",
+        "low",
+        "amount"
+      ],
+      "factor_calculation": "-1*ts_beta(rng(\"X\"), log(amt(\"X\")), 60)",
+      "expr": "-1*ts_beta(rng(\"X\"), log(amt(\"X\")), 60)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F05",
+      "factor_name": "Volume-Weighted Wick Rejection Balance",
+      "economic_meaning": "Compares the lower shadow (lows rejected by buyers) with the upper shadow (highs rejected by sellers) of each candle, weighted by the day's volume. A persistently positive balance means dips are bought heavily, which reveals hidden demand support. A negative balance means rallies are sold into.",
+      "mathematical_formula": "F=\\frac{\\sum_{i=0}^{9} V_{t-i}\\left[\\ln\\frac{\\min(O,C)_{t-i}}{L_{t-i}}-\\ln\\frac{H_{t-i}}{\\max(O,C)_{t-i}}\\right]}{\\sum_{i=0}^{9}V_{t-i}}",
+      "columns_used": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "ts_sum((log(min2(op(\"X\"),cl(\"X\"))/lo(\"X\")) - log(hi(\"X\")/max2(op(\"X\"),cl(\"X\"))))*vol(\"X\"),10)/ts_sum(vol(\"X\"),10)",
+      "expr": "ts_sum((log(min2(op(\"X\"),cl(\"X\"))/lo(\"X\")) - log(hi(\"X\")/max2(op(\"X\"),cl(\"X\"))))*vol(\"X\"),10)/ts_sum(vol(\"X\"),10)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F06",
+      "factor_name": "Heavy-Day vs Quiet-Day Return Spread",
+      "economic_meaning": "Splits the last 20 days into above-average-volume days and the remaining days. It takes cumulative returns on heavy days minus returns on quiet days, scaled by volatility. Positive values mean price advances when conviction (volume) is present and drifts back only when participation is thin, which marks a high-quality move.",
+      "mathematical_formula": "F=\\frac{\\sum_{i<20} r_{t-i}\\mathbb{1}[V_{t-i}>\\overline{V}_{20}]-\\sum_{i<20} r_{t-i}\\mathbb{1}[V_{t-i}\\le\\overline{V}_{20}]}{\\sigma_{20}(r)}",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "(ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),ret(\"X\"),0),20) - ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),0,ret(\"X\")),20))/(ts_std(ret(\"X\"),20)+1e-6)",
+      "expr": "(ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),ret(\"X\"),0),20) - ts_sum(where(gt(vol(\"X\"),ts_mean(vol(\"X\"),20)),0,ret(\"X\")),20))/(ts_std(ret(\"X\"),20)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F07",
+      "factor_name": "Price-Notional Rank Exhaustion",
+      "economic_meaning": "This is the smoothed gap between the time-series rank of price and the time-series rank of USD traded amount. When price sits near its recent highs while dollar participation sits near its lows, the move lacks fresh capital and is prone to exhaustion. The factor is negated so that products with price lagging rising notional flow (building interest) rank high.",
+      "mathematical_formula": "F=-\\frac{1}{10}\\sum_{i=0}^{9}\\left[\\mathrm{rank}_{20}(C_{t-i})-\\mathrm{rank}_{20}(A_{t-i})\\right]",
+      "columns_used": [
+        "close",
+        "amount"
+      ],
+      "factor_calculation": "-1*ts_mean(ts_rank(cl(\"X\"),20)-ts_rank(amt(\"X\"),20),10)",
+      "expr": "-1*ts_mean(ts_rank(cl(\"X\"),20)-ts_rank(amt(\"X\"),20),10)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F08",
+      "factor_name": "Directional Persistence Regime",
+      "economic_meaning": "Compares close-to-close volatility with average intraday range volatility. When close-to-close volatility is high relative to intraday ranges, moves persist across days. When it is low, the market churns intraday but goes nowhere. The ratio is z-scored against its own 120-day history and signed by the 20-day trend, so the factor rewards trends entering an unusually persistent regime.",
+      "mathematical_formula": "F=z_{120}\\left(\\ln\\frac{\\sigma_{20}(r)}{\\overline{\\ln(H/L)}_{20}}\\right)\\cdot\\mathrm{sign}\\left(\\sum_{i<20}r_{t-i}\\right)",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "zscore(log((ts_std(ret(\"X\"),20)+1e-6)/(ts_mean(rng(\"X\"),20)+1e-6)),120)*sign(cumret(\"X\",20))",
+      "expr": "zscore(log((ts_std(ret(\"X\"),20)+1e-6)/(ts_mean(rng(\"X\"),20)+1e-6)),120)*sign(cumret(\"X\",20))",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F09",
+      "factor_name": "Notional-Weighted Session Drift Spread",
+      "economic_meaning": "Takes the dollar-weighted day-session return (open to close) minus the dollar-weighted gap return (prior close to open) over 20 days. A positive spread means returns are earned during liquid, high-notional trading hours, where active (often commercial or institutional) participants drive price. A negative spread means returns accrue mostly through gaps, for example from foreign or macro news.",
+      "mathematical_formula": "F=\\frac{\\sum_{i<20}A_{t-i}\\ln\\frac{C_{t-i}}{O_{t-i}}-\\sum_{i<20}A_{t-i}\\ln\\frac{O_{t-i}}{C_{t-i-1}}}{\\sum_{i<20}A_{t-i}}",
+      "columns_used": [
+        "open",
+        "close",
+        "amount"
+      ],
+      "factor_calculation": "(ts_sum(log(cl(\"X\")/op(\"X\"))*amt(\"X\"),20) - ts_sum(log(op(\"X\")/lag(cl(\"X\"),1))*amt(\"X\"),20))/ts_sum(amt(\"X\"),20)",
+      "expr": "(ts_sum(log(cl(\"X\")/op(\"X\"))*amt(\"X\"),20) - ts_sum(log(op(\"X\")/lag(cl(\"X\"),1))*amt(\"X\"),20))/ts_sum(amt(\"X\"),20)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F10",
+      "factor_name": "Down-Volume Share Acceleration",
+      "economic_meaning": "Compares the share of total volume traded on down days over the last 5 days with the same share over 60 days. A rising short-term down-volume share signals that sellers are becoming the dominant source of liquidity demand, which is mounting distribution pressure. The factor is negated so that products where selling participation is receding rank high.",
+      "mathematical_formula": "F=-\\left[\\frac{\\sum_{i<5}V_{t-i}\\mathbb{1}[r_{t-i}<0]}{\\sum_{i<5}V_{t-i}}-\\frac{\\sum_{i<60}V_{t-i}\\mathbb{1}[r_{t-i}<0]}{\\sum_{i<60}V_{t-i}}\\right]",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "-1*(ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),5)/(ts_sum(vol(\"X\"),5)+1e-9) - ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),60)/(ts_sum(vol(\"X\"),60)+1e-9))",
+      "expr": "-1*(ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),5)/(ts_sum(vol(\"X\"),5)+1e-9) - ts_sum(where(lt(ret(\"X\"),0),vol(\"X\"),0),60)/(ts_sum(vol(\"X\"),60)+1e-9))",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "7ee4373012d14b0f",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F11",
+      "factor_name": "Unfilled-Gap Breakaway Imbalance",
+      "economic_meaning": "Measures how much of each overnight gap is never retraced during the session: for a gap-up, the part of the gap still held at the day's low; for a gap-down, the part still held at the day's high. When gaps are not filled, the overnight move reflects a lasting repricing rather than an opening overreaction. The 20-day net amount is scaled by total realized range, so products are compared by how much of their price movement comes from breakaway gaps. Positive values point to upward repricing that intraday sellers could not reverse.",
+      "mathematical_formula": "F=\\frac{\\sum_{t-19}^{t}\\left[\\max(\\ln\\frac{L_s}{C_{s-1}},0)-\\max(\\ln\\frac{C_{s-1}}{H_s},0)\\right]}{\\sum_{t-19}^{t}\\ln(H_s/L_s)+\\epsilon}",
+      "columns_used": [
+        "low",
+        "high",
+        "close"
+      ],
+      "factor_calculation": "ts_sum(max2(log(lo(\"X\")/lag(cl(\"X\"),1)),0) - max2(log(lag(cl(\"X\"),1)/hi(\"X\")),0),20)/(ts_sum(rng(\"X\"),20)+1e-6)",
+      "expr": "ts_sum(max2(log(lo(\"X\")/lag(cl(\"X\"),1)),0) - max2(log(lag(cl(\"X\"),1)/hi(\"X\")),0),20)/(ts_sum(rng(\"X\"),20)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F12",
+      "factor_name": "Range-Expansion Direction Leverage",
+      "economic_meaning": "Correlates the daily return with the day-over-day change in the high-low range. In commodities, a positive link means volatility rises on up-moves, the signature of scarcity, short squeezes and inventory stress. A negative link means stress shows up on sell-offs, typical of liquidation-driven markets. Products whose volatility is tied to rallies tend to have supportive supply-demand conditions, so they rank high.",
+      "mathematical_formula": "F=\\rho_{60}\\left(r_t,\\ \\ln\\frac{R_t+\\epsilon}{R_{t-1}+\\epsilon}\\right),\\ R_t=\\ln(H_t/L_t)",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "ts_corr(ret(\"X\"), log((rng(\"X\")+1e-6)/(lag(rng(\"X\"),1)+1e-6)), 60)",
+      "expr": "ts_corr(ret(\"X\"), log((rng(\"X\")+1e-6)/(lag(rng(\"X\"),1)+1e-6)), 60)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F13",
+      "factor_name": "Close-Over-Midpoint Drift",
+      "economic_meaning": "Tracks the log premium of the close over the day's high-low midpoint. It compares the recent 5-day average with the 40-day average and scales by typical range. A rising premium means participants increasingly settle positions near the top of the day's distribution, i.e. late-session conviction is improving. This differs from return momentum: it measures where settlement sits relative to the traded distribution, not how far price has moved.",
+      "mathematical_formula": "m_t=\\ln\\frac{2C_t}{H_t+L_t},\\quad F=\\frac{\\bar m_{5}-\\bar m_{40}}{\\overline{\\ln(H/L)}_{40}+\\epsilon}",
+      "columns_used": [
+        "close",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "(ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),5) - ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),40))/(ts_mean(rng(\"X\"),40)+1e-6)",
+      "expr": "(ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),5) - ts_mean(log(2*cl(\"X\")/(hi(\"X\")+lo(\"X\"))),40))/(ts_mean(rng(\"X\"),40)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F14",
+      "factor_name": "Directional Price-Impact Asymmetry",
+      "economic_meaning": "Splits a Kyle-lambda-style price impact (return per unit of notional) into up-days and down-days over 40 days and takes the log ratio. If upward moves need little notional while downward moves need heavy notional, the offer side is thin and sellers are being absorbed, which suggests latent upward pressure. The ratio form cancels each product's scale, so it can be ranked across products.",
+      "mathematical_formula": "F=\\ln\\frac{\\sum r_s^{+}+\\epsilon}{\\sum r_s^{-}+\\epsilon}-\\ln\\frac{\\sum A_s 1_{r_s>0}+1}{\\sum A_s 1_{r_s<0}+1},\\ \\text{sums over 40 days}",
+      "columns_used": [
+        "close",
+        "amount"
+      ],
+      "factor_calculation": "log((ts_sum(where(gt(ret(\"X\"),0),ret(\"X\"),0),40)+1e-9)/(ts_sum(where(lt(ret(\"X\"),0),-1*ret(\"X\"),0),40)+1e-9)) - log((ts_sum(where(gt(ret(\"X\"),0),amt(\"X\"),0),40)+1)/(ts_sum(where(lt(ret(\"X\"),0),amt(\"X\"),0),40)+1))",
+      "expr": "log((ts_sum(where(gt(ret(\"X\"),0),ret(\"X\"),0),40)+1e-9)/(ts_sum(where(lt(ret(\"X\"),0),-1*ret(\"X\"),0),40)+1e-9)) - log((ts_sum(where(gt(ret(\"X\"),0),amt(\"X\"),0),40)+1)/(ts_sum(where(lt(ret(\"X\"),0),amt(\"X\"),0),40)+1))",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F15",
+      "factor_name": "Abnormal-Volume Lead Signature",
+      "economic_meaning": "Estimates whether yesterday's abnormal volume predicts the sign of today's return within each product. A positive rolling correlation means heavy activity anticipates gains: informed accumulation is followed by price catching up. A negative correlation means volume spikes precede declines, i.e. distribution. The factor ranks products by the directional content of their recent flow.",
+      "mathematical_formula": "F=\\rho_{60}\\left(\\ln\\frac{V_{t-1}}{\\bar V_{20,t-1}},\\ r_t\\right)",
+      "columns_used": [
+        "volume",
+        "close"
+      ],
+      "factor_calculation": "ts_corr(lag(log(vol(\"X\")/ts_mean(vol(\"X\"),20)),1), ret(\"X\"), 60)",
+      "expr": "ts_corr(lag(log(vol(\"X\")/ts_mean(vol(\"X\"),20)),1), ret(\"X\"), 60)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F16",
+      "factor_name": "Coiled-Spring Channel Bias",
+      "economic_meaning": "Multiplies the degree of range compression (short-term average range versus long-term average range) by where the close sits inside its 20-day high-low channel. Compressed markets store energy for a breakout, and the close's position in the channel hints at the likely direction. Products that are tightly coiled near channel highs rank highest; those coiled near channel lows rank lowest.",
+      "mathematical_formula": "F=-\\ln\\frac{\\bar R_5+\\epsilon}{\\bar R_{60}+\\epsilon}\\cdot\\left(\\frac{C_t-\\min_{20}L}{\\max_{20}H-\\min_{20}L}-0.5\\right)",
+      "columns_used": [
+        "high",
+        "low",
+        "close"
+      ],
+      "factor_calculation": "-1*log((ts_mean(rng(\"X\"),5)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)) * ((cl(\"X\")-ts_min(lo(\"X\"),20))/(ts_max(hi(\"X\"),20)-ts_min(lo(\"X\"),20)+1e-9) - 0.5)",
+      "expr": "-1*log((ts_mean(rng(\"X\"),5)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)) * ((cl(\"X\")-ts_min(lo(\"X\"),20))/(ts_max(hi(\"X\"),20)-ts_min(lo(\"X\"),20)+1e-9) - 0.5)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F17",
+      "factor_name": "Opening-Extreme Control",
+      "economic_meaning": "Measures how often the open sits at the low end of the day's range: the distance traveled above the open minus the distance below it, as a share of the range, averaged over 20 days. Opening near the day's low and never revisiting it means buyers controlled the session from the start. This is a session-control trait that is distinct from close location and from candle wick measures.",
+      "mathematical_formula": "F=\\frac{1}{20}\\sum_{t-19}^{t}\\frac{\\ln(H_s/O_s)-\\ln(O_s/L_s)}{\\ln(H_s/L_s)+\\epsilon}",
+      "columns_used": [
+        "open",
+        "high",
+        "low"
+      ],
+      "factor_calculation": "ts_mean((log(hi(\"X\")/op(\"X\")) - log(op(\"X\")/lo(\"X\")))/(rng(\"X\")+1e-6),20)",
+      "expr": "ts_mean((log(hi(\"X\")/op(\"X\")) - log(op(\"X\")/lo(\"X\")))/(rng(\"X\")+1e-6),20)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F18",
+      "factor_name": "Trend Sponsorship Efficiency",
+      "economic_meaning": "Compares the growth in participation with the growth in volatility, each as a time-series z-score of its 10-day versus 60-day ratio, and signs the result by the 20-day trend. When volume expands faster than the range, the trend is attracting liquidity without becoming disorderly, which points to sponsored and durable moves. When volatility rises without new participation, the trend is fragile.",
+      "mathematical_formula": "F=\\text{sign}(r_{20})\\left[z_{120}\\left(\\ln\\frac{\\bar V_{10}}{\\bar V_{60}}\\right)-z_{120}\\left(\\ln\\frac{\\bar R_{10}+\\epsilon}{\\bar R_{60}+\\epsilon}\\right)\\right]",
+      "columns_used": [
+        "volume",
+        "high",
+        "low",
+        "close"
+      ],
+      "factor_calculation": "sign(cumret(\"X\",20))*(zscore(log(ts_mean(vol(\"X\"),10)/ts_mean(vol(\"X\"),60)),120) - zscore(log((ts_mean(rng(\"X\"),10)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)),120))",
+      "expr": "sign(cumret(\"X\",20))*(zscore(log(ts_mean(vol(\"X\"),10)/ts_mean(vol(\"X\"),60)),120) - zscore(log((ts_mean(rng(\"X\"),10)+1e-6)/(ts_mean(rng(\"X\"),60)+1e-6)),120))",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F19",
+      "factor_name": "Volume-Weighting Premium in Trend",
+      "economic_meaning": "Computes the trend of the volume-weighted average close (10-day versus 60-day) minus the trend of the equal-weighted average close, scaled by volatility. A positive gap means recent volume has concentrated at higher prices than a uniform schedule would imply, so participants are willing to transact more as price rises. That is a sign of demand chasing the market rather than supply being dumped.",
+      "mathematical_formula": "F=\\frac{\\ln\\frac{\\sum_{10}C V/\\sum_{10}V}{\\sum_{60}C V/\\sum_{60}V}-\\ln\\frac{\\bar C_{10}}{\\bar C_{60}}}{\\sigma_{60}(r)+\\epsilon}",
+      "columns_used": [
+        "close",
+        "volume"
+      ],
+      "factor_calculation": "(log((ts_sum(cl(\"X\")*vol(\"X\"),10)/ts_sum(vol(\"X\"),10))/(ts_sum(cl(\"X\")*vol(\"X\"),60)/ts_sum(vol(\"X\"),60))) - log(ts_mean(cl(\"X\"),10)/ts_mean(cl(\"X\"),60)))/(ts_std(ret(\"X\"),60)+1e-6)",
+      "expr": "(log((ts_sum(cl(\"X\")*vol(\"X\"),10)/ts_sum(vol(\"X\"),10))/(ts_sum(cl(\"X\")*vol(\"X\"),60)/ts_sum(vol(\"X\"),60))) - log(ts_mean(cl(\"X\"),10)/ts_mean(cl(\"X\"),60)))/(ts_std(ret(\"X\"),60)+1e-6)",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    },
+    {
+      "factor_id": "B2-F20",
+      "factor_name": "Failed-Breakout Trap Balance",
+      "economic_meaning": "Over 40 days, counts failed breakdowns minus failed breakouts. A failed breakdown is a day whose low pierces the prior 20-day low but whose close recovers above that level, trapping shorts. A failed breakout is a day whose high exceeds the prior 20-day high but whose close falls back below it, trapping longs. A net excess of failed breakdowns indicates defended support and trapped sellers who must later cover, which is bullish.",
+      "mathematical_formula": "F=\\frac{1}{40}\\sum_{t-39}^{t}\\left[1_{L_s<\\min_{20}L_{s-1}}1_{C_s>\\min_{20}L_{s-1}}-1_{H_s>\\max_{20}H_{s-1}}1_{C_s<\\max_{20}H_{s-1}}\\right]",
+      "columns_used": [
+        "low",
+        "high",
+        "close"
+      ],
+      "factor_calculation": "(ts_sum(where(lt(lo(\"X\"),lag(ts_min(lo(\"X\"),20),1)),where(gt(cl(\"X\"),lag(ts_min(lo(\"X\"),20),1)),1,0),0),40) - ts_sum(where(gt(hi(\"X\"),lag(ts_max(hi(\"X\"),20),1)),where(lt(cl(\"X\"),lag(ts_max(hi(\"X\"),20),1)),1,0),0),40))/40",
+      "expr": "(ts_sum(where(lt(lo(\"X\"),lag(ts_min(lo(\"X\"),20),1)),where(gt(cl(\"X\"),lag(ts_min(lo(\"X\"),20),1)),1,0),0),40) - ts_sum(where(gt(hi(\"X\"),lag(ts_max(hi(\"X\"),20),1)),where(lt(cl(\"X\"),lag(ts_max(hi(\"X\"),20),1)),1,0),0),40))/40",
+      "origin": "LLM_SCHEMA_ONLY",
+      "group": "B2",
+      "llm_call_id": "8ee677890a6b4faa",
+      "llm_model": "claude-opus-5-5"
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "7ee4373012d14b0f",
+      "cost_usd": 0.133
+    },
+    {
+      "call_id": "8ee677890a6b4faa",
+      "cost_usd": 0.1825
+    }
+  ],
+  "cost_usd": 0.3155
+}
