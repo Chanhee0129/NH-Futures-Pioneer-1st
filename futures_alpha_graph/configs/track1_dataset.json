@@ -1,0 +1,43 @@
+{
+  "_comment": "Track 1 dataset feasibility rules. Written 2026-11-29 BEFORE any cross-section count, factor value or return was computed on the Track 1 panel. Gate thresholds are copied from the user's brief (section 6.1 minimum targets and section 10 gates) and must not be relaxed after seeing results.",
+  "version": "track1-v1",
+  "gate_minimum_targets": {
+    "futures_series_min": 60,
+    "history_years_min": 5,
+    "median_daily_valid_series_min": 40,
+    "evaluation_months_min": 12,
+    "variables_min": "OHLCV and term structure (second contract)",
+    "continuous": "leading contract at least"
+  },
+  "gate_paper_level": {
+    "futures_series_ideal": 104,
+    "history_years_ideal": 15,
+    "median_daily_valid_series_ideal": 100,
+    "variables": "basis, spot, premium/discount, OHLC, volume, amount, return",
+    "continuous": "leading and secondary"
+  },
+  "pit_rules": {
+    "valid_row": "close > 0, volume > 0, low <= min(open, close), high >= max(open, close) (full-schema variants); close > 0 and volume > 0 (close-only variant)",
+    "full_schema_regime": "a product enters full-schema variants only from its ohlc_valid_from date (first date after which the trailing 40-row share of rows with open == high or open == low stays below 0.3)",
+    "close_only_regime_start": "2011-01-03 (spot-verified products show raw settlement prices from 2011; earlier closes are smoothly distorted, see quality/nh_regimes.json)",
+    "liquidity": "trailing 60 valid sessions, median volume >= 100 contracts, computed with information before t only (shift 1)",
+    "history": "at least 60 prior valid sessions (factor warm-up); 20/120/252 reported separately",
+    "family": "one economic exposure counts once: per date the family member with the largest trailing 60-session median USD notional proxy (volume x close x multiplier x FX), shift 1",
+    "bad_print": "abs(log return) > 1.0 marks a bad print; that row's close is set to NaN and flagged",
+    "available_at": "overseas settlement of business date D: usable from D+1 08:00 KST; domestic close of D: usable from D 16:00 KST; FRED H.10 FX of D: usable from D+1; EIA spot of D: usable from D+1"
+  },
+  "variants": {
+    "D1_OV_FULL": "NH overseas non-single-stock connected series, full schema regime",
+    "D1_OVKR_FULL": "D1_OV_FULL + NH domestic non-single-stock connected series (from 2021-12-27)",
+    "D1_KR_STOCK": "NH domestic single-stock futures connected series (reported separately; not in the paper's asset mix)",
+    "D1_OV_CLOSE": "NH overseas non-single-stock connected series, close/volume only, from 2011-01-03",
+    "D2": "D1 + free official spot series (FRED/EIA/H.10) where an economically matching spot exists",
+    "D3": "D1 + professional historical contract data (not purchased; cost and scope only)"
+  },
+  "evaluation_split_template": {
+    "warm_up_sessions": 252,
+    "sign_period_months": 24,
+    "evaluation_months": "remaining, minimum 12",
+    "note": "template for a later study; nothing is evaluated in Track 1"
+  }
+}

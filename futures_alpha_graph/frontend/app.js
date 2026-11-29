@@ -158,7 +158,7 @@ function groupTable(g) {
 /* ============================================================================ 02 universe */
 async function pageUniverse(code) {
   setTitle("Universe", "NH REST API · master 파일 기반 전체 선물상품");
-  const [first, T] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null)]);
+  const [first, T, T1] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null)]);
   const f = first.facets, s = first.summary || {}, b = first.build || {};
   PAGE().innerHTML = `
   <div class="grid g4" style="margin-bottom:12px">${kpi("Discoverable products", s.n_discoverable, `해외 ${b.n_products_overseas} · 국내 ${b.n_products_domestic}`)}
@@ -166,7 +166,7 @@ async function pageUniverse(code) {
   <div class="card" style="margin-bottom:12px"><h3>REST 접근성 단계 (읽기 전용 Probe ${esc((first.ladder?.probe_started || "").slice(0, 16))} · 주문 요청 0건)</h3>
     <div class="funnel">${(first.ladder?.levels || []).map((lv) => { const n = (first.ladder.cumulative_counts || {})[lv] || 0; return `<div class="row"><span>${esc(lv)}</span><div class="bar" style="width:${100 * n / Math.max(1, (first.ladder.cumulative_counts || {}).MASTER_ONLY || 1)}%"></div><span class="num">${fint(n)}</span></div>`; }).join("")}</div>
     <div class="note">${esc(first.ladder?.probe_note || "")} 주말 호가 공백은 OFF_HOURS_UNVERIFIED로 기록하며 거래 불가로 분류하지 않습니다. EXECUTION_VERIFIED는 실제 DEMO 체결이 있어야 하며 현재 0건입니다.</div></div>
-  ${T ? universesCard(T) : ""}
+  ${T ? universesCard(T) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
   <div class="toolbar">
     <input id="uq" placeholder="상품 코드/이름 검색" style="width:200px">
     <select id="ucls"><option value="">전체 상품군</option>${f.asset_class.map((x) => `<option>${x}</option>`).join("")}</select>
@@ -813,9 +813,9 @@ async function pageLive() {
 /* ============================================================================ 08 library */
 async function pageLibrary(fid) {
   setTitle("Research Library", "Paper → Relation → Hypothesis → Factor → Validation → Strategy → Signal → Order → Fill → PnL");
-  const [lib, fl] = await Promise.all([api("/api/library"), api("/api/factors")]);
+  const [lib, fl, T1] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
-  PAGE().innerHTML = `<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  PAGE().innerHTML = `${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>
@@ -1022,4 +1022,37 @@ function lowTurnTable(T) {
     <div style="overflow-x:auto"><table><tr><th>그룹 · Book</th><th class="num">팩터</th><th class="num">Train n</th><th class="num">Train net C3</th><th class="num">Val n</th><th class="num">Val net C3</th><th class="num">(v2 Val net)</th><th class="num">Retro n</th><th class="num">Retro net C3</th><th class="num">Retro net C3L</th></tr>
     ${Object.entries(lt).map(([k, a]) => `<tr><td class="mono small">${esc(k)}</td><td class="num">${a.factors}</td><td class="num">${fint(a.train_n)}</td><td class="num">${usd(a.train_net_C3)}</td><td class="num">${fint(a.validation_n)}</td><td class="num">${usd(a.validation_net_C3)}</td><td class="num faint">${usd(a.validation_v2_net)}</td><td class="num">${fint(a.oos_n)}</td><td class="num">${usd(a.oos_net_C3)}</td><td class="num">${usd(a.oos_net_C3L)}</td></tr>`).join("")}</table></div>
     <div class="small muted">규칙: 진입 임계값 +0.5σ, 예정 청산 시점에 같은 방향 신호가 유지되면 청산·재진입 없이 연장, 창 종료 시 청산. 회전율 감소가 손실을 줄였지만 수익으로 바꾸지 못했습니다.</div>`;
+}
+
+
+/* ============================================================================ Track 1 dataset audit (separate study) */
+function track1UniverseCard(T1) {
+  const v = T1.summary.variants || {}, rx = T1.summary.research_execution || {};
+  const row = (k, lab) => { const x = v[k] || {}; return `<tr><td>${esc(lab)}</td><td class="mono small">${esc(x.first_date_with_any || "—")}</td><td class="num">${fint(x.days)}</td><td class="num">${fmt(x.median_series, 0)}</td><td class="num"><b>${fmt(x.median_underlyings, 0)}</b></td><td class="num">${fmt(x.p10_underlyings, 0)}</td><td class="num">${fint(x.total_valid_obs)}</td></tr>`; };
+  const years = {};
+  (T1.yearly || []).forEach((r) => { (years[r.year] = years[r.year] || {})[r.variant] = r.und_median; });
+  const ys = Object.keys(years).filter((y) => y >= 2010).sort();
+  const cols = ["PAPER_LISTING_UPPER_BOUND", "D1_OV_CLOSE", "D1_OV_FULL", "D1_OVKR_FULL"];
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 데이터셋 감사 — NH 연결선물 (별도 연구, 기존 universe-v2·Track A/B/C 결과와 분리) ${pill("DATA NO-GO", "bad")}</h3>
+   <div class="note" style="margin-top:0">NH 해외 일봉 <span class="mono">cidx_yn=1</span>(연결선물)은 CME 계열에서 1997–2003년부터 이어집니다. 단 2021-10 이전 OHLC는 퇴화, 2011 이전 종가는 롤 조정 왜곡 → 완전 OHLCV 2021-10~, 종가·거래량 2011~만 사용. 만기 계약·차주력·실측 거래대금은 여전히 없습니다.</div>
+   <div style="overflow-x:auto"><table><tr><th>구성 (시점별 편입, 노출군당 1개)</th><th>첫 편입일</th><th class="num">편입 일수</th><th class="num">일별 시계열 중앙</th><th class="num">일별 기초자산 중앙</th><th class="num">10% 분위</th><th class="num">시계열×일</th></tr>
+   ${row("D1_OV_FULL", "해외 완전 OHLCV")}${row("D1_OVKR_FULL", "해외 + 국내 비주식")}${row("D1_OV_CLOSE", "해외 종가·거래량 (2011~)")}${row("D1_KR_STOCK", "국내 개별주식선물 (별도)")}${row("PAPER_LISTING_UPPER_BOUND", "원 논문 상한 (상장일 기준, 실측 아님)")}</table></div>
+   <div style="overflow-x:auto;margin-top:8px"><table><tr><th>연도별 기초자산 중앙</th>${ys.map((y) => `<th class="num">${y}</th>`).join("")}</tr>
+   ${cols.map((c) => `<tr><td class="mono small">${c}</td>${ys.map((y) => `<td class="num">${years[y][c] !== undefined ? fmt(Number(years[y][c]), 0) : "—"}</td>`).join("")}</tr>`).join("")}</table></div>
+   <div class="kv" style="margin-top:8px"><span class="k">Research ∩ NH Executable</span><span class="small">${fint(rx.both_series)} 시계열 / ${fint(rx.both_underlyings)} 노출군 (주문가능수량 조회 기준, 체결 검증 0)</span>
+   <span class="k">무료 현물 매핑</span><span class="small">${esc((T1.summary.spot_families || []).join(", "))}</span></div>
+   <div class="small muted">상세: reports/track1_dataset_audit/ (EXECUTIVE_SUMMARY.md, DATA_QUALITY_REPORT.md) · 원시 NH 데이터는 저장소에 포함하지 않음</div></div>`;
+}
+function track1LibraryCard(T1) {
+  const fr = T1.factor_recovery || [];
+  const cnt = (col) => { const c = {}; fr.forEach((r) => { const k = String(r[col] || "").split(" ")[0].split(":")[0]; c[k] = (c[k] || 0) + 1; }); return Object.entries(c).map(([k, n]) => `${k} ${n}`).join(" · "); };
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 — 원 논문 데이터셋 재현 가능성 감사 ${pill("DATA NO-GO", "bad")}</h3>
+   <div class="small">${esc(T1.verdict_text)}</div>
+   <div style="overflow-x:auto;margin-top:6px"><table><tr><th>논문 변수</th><th>NH-only</th><th>NH + 무료</th><th>NH + 전문</th><th class="num">편입 행 확보율 (D2)</th></tr>
+   ${(T1.schema || []).slice(0, 12).map((r) => `<tr><td class="mono small">${esc(r.paper_variable)}</td><td class="small">${esc(r.D1_NH_only)}</td><td class="small">${esc(r.D2_NH_plus_free)}</td><td class="small">${esc(r.D3_NH_plus_professional)}</td><td class="num">${fmt(Number(r.coverage_share_eligible_rows_D2) * 100, 0)}%</td></tr>`).join("")}</table></div>
+   <div class="kv" style="margin-top:8px"><span class="k">논문 팩터 40개 (NH-only)</span><span class="small">${esc(cnt("D1_NH_only"))}</span>
+   <span class="k">NH + 무료</span><span class="small">${esc(cnt("D2_NH_plus_free"))}</span><span class="k">NH + 전문</span><span class="small">${esc(cnt("D3_NH_plus_professional"))}</span></div>
+   <h3 style="margin-top:10px">NH vs 외부(Massive) 교차 검증</h3><table><tr><th>상품</th><th>계약</th><th class="num">겹친 날</th><th class="num">NH = 정산가</th><th>NH가 그 계약에 있던 기간</th><th>계약 마지막 세션</th></tr>
+   ${(T1.reconciliation || []).map((r) => `<tr><td class="mono">${esc(r.product)}</td><td class="mono">${esc(r.contract)}</td><td class="num">${esc(r.overlap_days)}</td><td class="num">${esc(r.days_nh_equals_contract_settlement)}</td><td class="mono small">${esc(r.first_day_on_contract)} ~ ${esc(r.last_day_on_contract)}</td><td class="mono small">${esc(r.contract_last_session)}</td></tr>`).join("")}</table>
+   <div class="small muted" style="margin-top:6px">보고서: ${(T1.reports || []).map(esc).join(" · ")} (reports/track1_dataset_audit/). 신규 LLM 호출 0회 · NH 주문 0건 · 결제 0건.</div></div>`;
 }

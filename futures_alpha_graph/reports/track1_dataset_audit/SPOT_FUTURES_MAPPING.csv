@@ -1,0 +1,33 @@
+market,code,underlying_id,spot_series,spot_meaning,status,orientation,price_scale,close_raw_from_year,economic_match,available_at
+domestic,USD,USDKRW,DEXKOUS,H.10 KRW per USD,OK,same,1.0,2021,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,CL,WTI,DCOILWTICO,EIA WTI Cushing spot,OK,same,1.0,2011,same underlying; timing differs (spot assessment vs futures settlement),business date + 1 day
+overseas,MCL,WTI,DCOILWTICO,EIA WTI Cushing spot,OK,same,1.0,2021,same underlying; timing differs (spot assessment vs futures settlement),business date + 1 day
+overseas,NG,NATGAS,DHHNGSP,EIA Henry Hub spot,OK,same,1.0,2025,same underlying; timing differs (spot assessment vs futures settlement),business date + 1 day
+overseas,QG,NATGAS,DHHNGSP,EIA Henry Hub spot,OK,same,1.0,2025,same underlying; timing differs (spot assessment vs futures settlement),business date + 1 day
+overseas,QM,WTI,DCOILWTICO,EIA WTI Cushing spot,OK,same,1.0,2010,same underlying; timing differs (spot assessment vs futures settlement),business date + 1 day
+overseas,ES,SP500,SP500,"S&P 500 index level (FRED, ~10y window)",OK,same,1.0,2016,index close vs futures settlement,business date + 1 day
+overseas,MES,SP500,SP500,"S&P 500 index level (FRED, ~10y window)",OK,same,1.0,2019,index close vs futures settlement,business date + 1 day
+overseas,MNQ,NASDAQ100,NASDAQ100,NASDAQ-100 index level (FRED),OK,same,1.0,2019,index close vs futures settlement,business date + 1 day
+overseas,NQ,NASDAQ100,NASDAQ100,NASDAQ-100 index level (FRED),OK,same,1.0,2007,index close vs futures settlement,business date + 1 day
+overseas,6A,AUD,DEXUSAL,H.10 USD per AUD,OK,same,1.0,2010,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,6B,GBP,DEXUSUK,H.10 USD per GBP,OK,same,1.0,2005,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,6C,CAD,DEXCAUS,H.10 1 / (CAD per USD),OK,same,1.0,2001,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,6E,EUR,DEXUSEU,H.10 USD per EUR,OK,same,1.0,2001,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,6J,JPY,DEXJPUS,H.10 1 / (JPY per USD),OK,same,100.0,2008,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,6S,CHF,DEXSZUS,H.10 1 / (CHF per USD),OK,same,1.0,2007,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,E7,EUR,DEXUSEU,H.10 USD per EUR,OK,same,1.0,2001,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,J7,JPY,DEXJPUS,H.10 1 / (JPY per USD),OK,same,100.0,2006,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,KU,USDKRW,DEXKOUS,H.10 KRW per USD,OK,inverse,1000.0,2023,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,M6A,AUD,DEXUSAL,H.10 USD per AUD,OK,same,1.0,2010,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,M6B,GBP,DEXUSUK,H.10 USD per GBP,OK,same,1.0,2010,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,M6E,EUR,DEXUSEU,H.10 USD per EUR,OK,same,1.0,2010,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,MCD,CAD,DEXCAUS,H.10 1 / (CAD per USD),OK,same,1.0,2015,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,MKU,USDKRW,DEXKOUS,H.10 KRW per USD,OK,inverse,1000.0,2023,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+overseas,MSF,CHF,DEXSZUS,H.10 1 / (CHF per USD),OK,same,1.0,2015,H.10 noon NY rate vs CME 2pm CT settlement; published next day,business date + 1 day
+,,GOLD,,LBMA gold price removed from FRED (HTTP 404); LBMA data is licensed,UNAVAILABLE_FREE,,,,,
+,,SILVER,,LBMA silver licensed,UNAVAILABLE_FREE,,,,,
+,,COPPER,,only monthly IMF series free (PCOPPUSDM); LME cash licensed,UNAVAILABLE_FREE,,,,,
+,,ZC/ZS/ZW,,USDA cash bids weekly/regional; no single daily spot,UNAVAILABLE_FREE,,,,,
+,,"RATES (ZN, ZB, FGBL...)",,no single deliverable spot price; cheapest-to-deliver bond needed,UNAVAILABLE_FREE,,,,,
+,,KOSPI200 / KOSDAQ150,,index levels on KRX Data (registration); NH gives only a snapshot spt_pric,UNAVAILABLE_FREE,,,,,
+,,Equity indices ex-US,,index levels licensed by index providers,UNAVAILABLE_FREE,,,,,

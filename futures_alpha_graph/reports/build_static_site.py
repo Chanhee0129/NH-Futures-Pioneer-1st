@@ -114,6 +114,7 @@ def build():
                 for side in ("ls", "lo"):
                     get("/api/paper/multi?" + urlencode({"book": book, "arm": arm, "variant": variant, "side": side}))
     get("/api/paper/b1")
+    get("/api/track1/summary")
     ts = get("/api/tracks/summary")
     for book in ((ts or {}).get("track_a") or {}):
         for arm, variants in ts["track_a"][book].get("multi", {}).items():

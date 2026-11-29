@@ -1,0 +1,62 @@
+# Track 1 — Paper-Fidelity Futures Dataset Feasibility Audit · Executive Summary
+
+2026-11-29 · 신규 LLM 호출 0회($0, 누적 $1.9617/$50) · NH 주문 0건(REAL·DEMO) · 결제 0건 · 기존 연구 결과 변경 없음
+
+## 결론: **DATA NO-GO** — 데이터 양은 충분해졌지만 구조(변수)가 원 논문과 다르다
+
+![기간](charts/01_data_period_vs_paper.png)
+![횡단면](charts/02_yearly_underlyings.png)
+
+## 핵심 발견
+
+1. **NH 해외 연결선물(`cidx_yn=1`)이 존재한다.** 기존 프로젝트는 이 옵션을 쓰지 않아 "장기 이력 없음"으로 판단했다.
+   146개 해외 상품 중 119개가 연결 일봉을 반환하고, CME 계열은 1997–2003년부터 이어진다.
+2. 연결 종가는 **그날 주력 계약의 공식 정산가(비조정)**다 — Massive 계약별 데이터와 정확히 일치. 롤은 만기 수일 전(ZN은 약 3주 전).
+3. 단, **2021-10 이전 OHLC는 퇴화**(open = high/low, 종가가 범위 밖)했고, **2011 이전 종가는 롤 조정으로 왜곡**(현물 대비 비율이 매끄럽게 1에서 벗어남)되어 있다.
+   → 완전 OHLCV는 2021-10~2026-11(5.1년), 종가·거래량은 2011~2026(15.9년)만 사용.
+4. **만기 계약은 여전히 조회 불가**(해외 HTTP 400 ETR029, 국내 0행) → 차주력·롤 수익률·기간구조 과거 이력 없음.
+5. NH 일봉에 **실제 거래대금 없음**, 해외 미결제약정 없음, 현물·basis는 국내 스냅샷뿐.
+6. 일별 독립 기초자산(노출군당 1개, 시점별 편입): 해외 완전 72, 국내 포함 79, 종가 구간 52. 원 논문 상장일 상한(중앙 36)보다 많다.
+   **기존 Track A 해외 학습 구간 3.6개 문제는 해소**. 단 원자재만 보면 21개(원 논문은 52개 중 48개가 원자재).
+7. 무료 외부(FRED/EIA/H.10)로 현물·basis·premium을 **11개 노출군**(편입 행 20%)에만 붙일 수 있다. Massive 무료 등급은 만기 계약·정산가·실측 거래대금을 주지만 2024-12 이후만(개인용).
+8. 기존 팩터 식 43개는 새 패널에서 모두 계산되고(유효값 87–99%) 미래 정보 검사를 통과했다. 원 논문 40개 중 13개는 수식 미공개로 데이터와 무관하게 복원 불가.
+
+## 비교 (요약)
+
+| | 원 논문 | NH-only | NH+무료 | NH+전문 |
+|---|---|---|---|---|
+| 기초자산 / 시계열 | 52 / 104 | 98 노출군 / 주력만 | 동일 | 주력+차주력 |
+| 기간 | 약 15년 | 종가 15.9년, OHLCV 5.1년 | 동일 | 공급원 의존 |
+| 일별 독립 기초자산 중앙 | UNKNOWN (상한 36) | 72–79 / 52 | 동일 | — |
+| 거래대금 / 현물·basis | 있음 | 없음 / 없음 | 없음 / 20% | 있음 / 부분 |
+| 복원 가능 팩터 | 40 | 계산 8 + 변형 7 + 대리 2 | 계산 8 + 부분 17 + 대리 2 | 계산 10 + 부분 17 |
+| 비용 | Wind | $0 | $0 | UNKNOWN |
+
+## 다음 단계
+
+CME 계열 전 월물 일봉·통계의 정확한 견적(사용자 승인 후 계정) + NH 2번째 월물 일봉 매일 수집 → 기간구조 확보 후 같은 기준으로 Gate 재판정.
+
+## 보고서
+
+[PAPER_DATASET_SPEC](PAPER_DATASET_SPEC.md) · [NH_DATA_FEASIBILITY](NH_DATA_FEASIBILITY.md) · [NH_CONTINUOUS_FUTURES_FEASIBILITY](NH_CONTINUOUS_FUTURES_FEASIBILITY.md) ·
+[EXTERNAL_DATA_FEASIBILITY](EXTERNAL_DATA_FEASIBILITY.md) · [EXTERNAL_DATA_SAMPLE_VALIDATION](EXTERNAL_DATA_SAMPLE_VALIDATION.md) · [DATA_LICENSE_AUDIT](DATA_LICENSE_AUDIT.md) ·
+[DATA_QUALITY_REPORT](DATA_QUALITY_REPORT.md) · [DATA_ACQUISITION_COST_ESTIMATE](DATA_ACQUISITION_COST_ESTIMATE.md) · [PAPER_FIDELITY_COMPARISON](PAPER_FIDELITY_COMPARISON.md) ·
+[LLM_GENERATION_READINESS](LLM_GENERATION_READINESS.md) · [FINAL_RECOMMENDATION](FINAL_RECOMMENDATION.md) · [DATASET_MANIFEST.json](DATASET_MANIFEST.json)
+
+CSV: PAPER_FACTOR_DEPENDENCIES, PAPER_UNIVERSE_REFERENCE, NH_API_FIELD_AUDIT, NH_HISTORY_COVERAGE, NH_EXPIRED_CONTRACT_AUDIT, DATA_PROVIDER_COMPARISON,
+EXTERNAL_DATA_PROVIDER_MATRIX, PAPER_SCHEMA_MAPPING, VARIABLE_COVERAGE_MATRIX, SPOT_FUTURES_MAPPING, FACTOR_RECOVERY_MATRIX, DAILY_CROSS_SECTION_COUNTS,
+LOOKBACK_COVERAGE, SOURCE_RECONCILIATION, RESEARCH_EXECUTION_MAPPING. 차트 8종: `charts/`.
+
+## 재현
+
+```powershell
+$py = "futures_alpha_graph\.venv\Scripts\python"
+& $py -m futures_alpha_graph.track1.paper_spec
+& $py -m futures_alpha_graph.track1.nh_probe          # NH 읽기 전용
+& $py -m futures_alpha_graph.track1.nh_collect        # NH 읽기 전용, 약 8분
+& $py -m futures_alpha_graph.track1.external_samples  # FRED + (보유 시) Massive 키
+& $py -m futures_alpha_graph.track1.dataset
+& $py -m futures_alpha_graph.track1.quality
+& $py -m futures_alpha_graph.track1.report
+& $py -m pytest futures_alpha_graph\tests\test_track1.py -q
+```

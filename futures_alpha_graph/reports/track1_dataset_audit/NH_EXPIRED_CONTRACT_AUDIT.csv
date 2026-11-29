@@ -1,0 +1,48 @@
+market,label,kind,sym,note,status,rows,first_date,last_date,zero_volume_share,has_open_interest,error
+overseas,CL,connected(cidx_yn=1),CLF27,,OK,6562,20010102,20261127,0.002,False,
+overseas,CL,listed contract,CLF27,,OK,1366,20210126,20261127,0.766,False,
+overseas,NG,connected(cidx_yn=1),NGF27,,OK,6527,20010502,20261127,0.002,False,
+overseas,NG,listed contract,NGF27,,OK,1374,20200513,20261127,0.529,False,
+overseas,GC,connected(cidx_yn=1),GCZ26,,OK,6194,20020923,20261127,0.002,False,
+overseas,GC,listed contract,GCZ26,,OK,1520,20210104,20261127,0.707,False,
+overseas,SI,connected(cidx_yn=1),SIH27,,OK,6529,20010502,20261127,0.002,False,
+overseas,SI,listed contract,SIH27,,OK,429,20250402,20261127,0.443,False,
+overseas,HG,connected(cidx_yn=1),HGH27,,OK,6440,20010514,20261127,0.002,False,
+overseas,HG,listed contract,HGH27,,OK,1264,20211231,20261127,0.791,False,
+overseas,ZC,connected(cidx_yn=1),ZCH27,,OK,6384,20000828,20261127,0.016,False,
+overseas,ZC,listed contract,ZCH27,,OK,479,20250102,20261127,0.05,False,
+overseas,ES,connected(cidx_yn=1),ESZ26,,OK,7513,19970909,20261127,0.002,False,
+overseas,ES,listed contract,ESZ26,,OK,1336,20210920,20261127,0.854,False,
+overseas,NQ,connected(cidx_yn=1),NQZ26,,OK,7040,19990621,20261127,0.002,False,
+overseas,NQ,listed contract,NQZ26,,OK,304,20250926,20261127,0.438,False,
+overseas,ZN,connected(cidx_yn=1),ZNH27,,OK,7033,19980928,20261127,0.004,False,
+overseas,ZN,listed contract,ZNH27,,OK,104,20260707,20261127,0.163,False,
+overseas,6E,connected(cidx_yn=1),6EZ26,,OK,6598,20010326,20261127,0.001,False,
+overseas,6E,listed contract,6EZ26,,OK,1275,20211214,20261127,0.733,False,
+overseas,CL,expired 2026,CLZ26,expired 2026-11,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=EMG_001 
+overseas,CL,expired 2025,CLZ25,expired 2025-11,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,CL,expired 2024,CLZ24,expired 2024-11,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,CL,expired 2019,CLZ19,expired 2019-11,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,GC,expired 2025,GCZ25,expired 2025-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,GC,expired 2024,GCZ24,expired 2024-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,ES,expired 2026,ESU26,expired 2026-09,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,ES,expired 2025,ESH25,expired 2025-03,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,ES,expired 2020,ESH20,expired 2020-03,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,6E,expired 2024,6EZ24,expired 2024-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,6E,expired 2019,6EZ19,expired 2019-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,ZN,expired 2024,ZNZ24,expired 2024-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+overseas,ZC,expired 2024,ZCZ24,expired 2024-12,ERROR,0,,,,,overseas/chart-daily HTTP 400 code=ETR029 
+domestic,KOSPI200,contract 2026,A0169000,2026-09 (expired),EMPTY,0,,,,,
+domestic,KOSPI200,contract 2026,A016C000,"2026-12 (listed, control)",OK,717,20231215,20261127,0.622,True,
+domestic,KOSPI200,contract 2025,A015C000,2025-12 (expired),EMPTY,0,,,,,
+domestic,KOSPI200,contract 2025,A0153000,2025-03 (expired),EMPTY,0,,,,,
+domestic,KOSPI200,contract 2024,A014C000,2024-12 (expired),EMPTY,0,,,,,
+domestic,KOSPI200,contract 2019,A019C000,2019-12 or 2029-12 (ambiguous),EMPTY,0,,,,,
+domestic,KTB3,contract 2025,A655C000,2025-12 (expired),EMPTY,0,,,,,
+domestic,USD,contract 2026,A7569000,2026-09 (expired),EMPTY,0,,,,,
+domestic,KOSPI200,"connected(cidx_yn=1, exp_mod=0)",A016C000,,OK,1201,20211227,20261127,0.0,True,
+domestic,KOSPI200,"connected(cidx_yn=1, exp_mod=1)",A016C000,,OK,1201,20211227,20261127,0.0,True,
+domestic,KTB3,"connected(cidx_yn=1, exp_mod=0)",A656C000,,OK,1201,20211227,20261127,0.0,True,
+domestic,KTB3,"connected(cidx_yn=1, exp_mod=1)",A656C000,,OK,1201,20211227,20261127,0.0,True,
+domestic,USD,"connected(cidx_yn=1, exp_mod=0)",A756C000,,OK,1201,20211227,20261127,0.0,True,
+domestic,USD,"connected(cidx_yn=1, exp_mod=1)",A756C000,,OK,1201,20211227,20261127,0.0,True,

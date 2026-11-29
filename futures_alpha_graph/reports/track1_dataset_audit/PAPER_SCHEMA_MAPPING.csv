@@ -1,0 +1,17 @@
+paper_variable,D1_NH_only,D2_NH_plus_free,D3_NH_plus_professional,note,coverage_share_eligible_rows_D2,paper_has_it
+futuresname,EXACT,EXACT,EXACT,NH product code,1.0,YES
+date,EXACT,EXACT,EXACT,exchange business date,1.0,YES
+open,EXACT (from ~2021-10 overseas; 2021-12-27 domestic),same,EXACT (contract level),degenerate before ~2021-10 overseas,1.0,YES
+high,EXACT (same regime),same,EXACT,,1.0,YES
+low,EXACT (same regime),same,EXACT,,1.0,YES
+close,EXACT (settlement; raw from ~2011),same,EXACT,overseas close == settlement,1.0,YES
+volume,EXACT (product level; CL/NG ~1.5x single contract),same,EXACT (contract level),,1.0,YES
+amount,UNAVAILABLE (proxy only),UNAVAILABLE (proxy only),DERIVED (Massive dollar_volume 2y / trades),proxy = volume x close x multiplier x FX,0.0,YES
+return,DERIVED (roll-day contamination UNKNOWN),same,"DERIVED (contract-level, roll known)",,0.996,YES
+spot_price,UNAVAILABLE (domestic snapshot only),"PARTIAL (11 families: AUD, CAD, CHF, EUR, GBP, JPY, NASDAQ100, NATGAS, SP500, USDKRW, WTI)",PARTIAL (needs licensed metal/ag spot),,0.202,YES
+basis,UNAVAILABLE,PARTIAL (DERIVED where spot; Wind definition unverified),PARTIAL,candidate Spot - Futures,0.202,YES
+futures_premium_discount,UNAVAILABLE,PARTIAL (DERIVED where spot),PARTIAL,candidate (F - S)/S,0.202,YES
+open_interest (integrity),PARTIAL (domestic only),same,EXACT (statistics schema),,0.151,NO (integrity column)
+settlement_price (integrity),EXACT overseas / UNKNOWN domestic,same,EXACT,,0.849,NO (integrity column)
+contract_id / expiry (integrity),UNAVAILABLE for connected rows,same,EXACT,,0.0,NO (integrity column)
+secondary contract (term structure),UNAVAILABLE historically (only currently listed months),same,EXACT (all months),,0.0,NO (integrity column)

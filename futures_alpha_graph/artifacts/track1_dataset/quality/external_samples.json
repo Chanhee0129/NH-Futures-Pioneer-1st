@@ -1,0 +1,485 @@
+{
+ "generated_at": "2026-11-29T11:20:55+09:00",
+ "fred": {
+  "DCOILWTICO": {
+   "nh_product": "CL",
+   "meaning": "WTI Cushing spot (EIA), USD/bbl",
+   "series": "DCOILWTICO",
+   "status": "OK",
+   "rows": 10669,
+   "valid_rows": 9552,
+   "first": "1986-01-02",
+   "last": "2026-11-24",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DCOILBRENTEU": {
+   "nh_product": "BZ/BRN",
+   "meaning": "Brent spot (EIA), USD/bbl",
+   "series": "DCOILBRENTEU",
+   "status": "OK",
+   "rows": 10310,
+   "valid_rows": 9137,
+   "first": "1987-05-20",
+   "last": "2026-11-24",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DHHNGSP": {
+   "nh_product": "NG",
+   "meaning": "Henry Hub natural gas spot (EIA), USD/MMBtu",
+   "series": "DHHNGSP",
+   "status": "OK",
+   "rows": 7796,
+   "valid_rows": 5737,
+   "first": "1997-01-07",
+   "last": "2026-11-24",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DEXUSEU": {
+   "nh_product": "6E / KR EUR",
+   "meaning": "USD per EUR, noon NY (H.10)",
+   "series": "DEXUSEU",
+   "status": "OK",
+   "rows": 7275,
+   "valid_rows": 6993,
+   "first": "1999-01-04",
+   "last": "2026-11-20",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DEXJPUS": {
+   "nh_product": "6J / KR JPY",
+   "meaning": "JPY per USD (H.10)",
+   "series": "DEXJPUS",
+   "status": "OK",
+   "rows": 14580,
+   "valid_rows": 14008,
+   "first": "1971-01-04",
+   "last": "2026-11-20",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DEXKOUS": {
+   "nh_product": "KR USD",
+   "meaning": "KRW per USD (H.10)",
+   "series": "DEXKOUS",
+   "status": "OK",
+   "rows": 11900,
+   "valid_rows": 11400,
+   "first": "1981-04-13",
+   "last": "2026-11-20",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DEXUSAL": {
+   "nh_product": "6A",
+   "meaning": "USD per AUD (H.10)",
+   "series": "DEXUSAL",
+   "status": "OK",
+   "rows": 14580,
+   "valid_rows": 14007,
+   "first": "1971-01-04",
+   "last": "2026-11-20",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DEXCAUS": {
+   "nh_product": "6C",
+   "meaning": "CAD per USD (H.10)",
+   "series": "DEXCAUS",
+   "status": "OK",
+   "rows": 14580,
+   "valid_rows": 14020,
+   "first": "1971-01-04",
+   "last": "2026-11-20",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "DGS10": {
+   "nh_product": "ZN (no single deliverable spot)",
+   "meaning": "10y Treasury constant-maturity yield, %",
+   "series": "DGS10",
+   "status": "OK",
+   "rows": 16932,
+   "valid_rows": 16210,
+   "first": "1962-01-02",
+   "last": "2026-11-25",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "SP500": {
+   "nh_product": "ES/MES",
+   "meaning": "S&P 500 index level (S&P licence, ~10y window on FRED)",
+   "series": "SP500",
+   "status": "OK",
+   "rows": 2608,
+   "valid_rows": 2513,
+   "first": "2016-11-28",
+   "last": "2026-11-25",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "NASDAQ100": {
+   "nh_product": "NQ/MNQ",
+   "meaning": "NASDAQ-100 index level",
+   "series": "NASDAQ100",
+   "status": "OK",
+   "rows": 10670,
+   "valid_rows": 10308,
+   "first": "1986-01-02",
+   "last": "2026-11-27",
+   "frequency_guess": "daily",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "GOLDAMGBD228NLBM": {
+   "nh_product": "GC/MGC",
+   "meaning": "LBMA gold AM fix (expected removed from FRED)",
+   "series": "GOLDAMGBD228NLBM",
+   "status": "HTTP_404",
+   "error": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"utf-8\">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"I"
+  },
+  "PCOPPUSDM": {
+   "nh_product": "HG",
+   "meaning": "copper, monthly IMF (not daily)",
+   "series": "PCOPPUSDM",
+   "status": "OK",
+   "rows": 417,
+   "valid_rows": 417,
+   "first": "1992-01-01",
+   "last": "2026-09-01",
+   "frequency_guess": "lower",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  },
+  "PMAIZMTUSDM": {
+   "nh_product": "ZC",
+   "meaning": "maize, monthly IMF (not daily)",
+   "series": "PMAIZMTUSDM",
+   "status": "OK",
+   "rows": 417,
+   "valid_rows": 417,
+   "first": "1992-01-01",
+   "last": "2026-09-01",
+   "frequency_guess": "lower",
+   "licence": "FRED terms; third-party series keep the original owner's copyright (e.g. S&P, LBMA)"
+  }
+ },
+ "nasdaq_chris": {
+  "status": "HTTP_403",
+  "body": "<html style=\"height:100%\"><head><META NAME=\"ROBOTS\" CONTENT=\"NOINDEX, NOFOLLOW\"><meta name=\"format-detection\" content=\"telephone=no\"><meta name=\"viewport\" content=\"initial-scale=1.0\"><meta http-equiv="
+ },
+ "massive": {
+  "status": "OK",
+  "products": {
+   "CL": {
+    "contracts_status": 200,
+    "n_contracts_on_date": 134,
+    "contract_fields": [
+     "active",
+     "date",
+     "days_to_maturity",
+     "first_trade_date",
+     "group_code",
+     "last_trade_date",
+     "name",
+     "product_code",
+     "provider_id",
+     "provider_product_id",
+     "settlement_date",
+     "ticker",
+     "trading_venue",
+     "type"
+    ],
+    "sample_contracts": [
+     {
+      "ticker": "CLF5XXX",
+      "first_trade_date": "2018-01-22",
+      "last_trade_date": "2024-12-19",
+      "settlement_date": "2024-12-19"
+     },
+     {
+      "ticker": "CLG5XXX",
+      "first_trade_date": "2018-01-22",
+      "last_trade_date": "2025-01-21",
+      "settlement_date": "2025-01-21"
+     },
+     {
+      "ticker": "CLH5XXX",
+      "first_trade_date": "2018-01-22",
+      "last_trade_date": "2025-02-20",
+      "settlement_date": "2025-02-20"
+     },
+     {
+      "ticker": "CLJ5",
+      "first_trade_date": "2018-01-22",
+      "last_trade_date": "2025-03-20",
+      "settlement_date": "2025-03-20"
+     }
+    ],
+    "agg_ticker": "CLF5XXX",
+    "agg_status": 200,
+    "agg_rows": 0,
+    "agg_fields": [],
+    "agg_first": null,
+    "agg_last": null,
+    "agg_error": null
+   },
+   "GC": {
+    "contracts_status": 200,
+    "n_contracts_on_date": 35,
+    "contract_fields": [
+     "active",
+     "date",
+     "days_to_maturity",
+     "first_trade_date",
+     "group_code",
+     "last_trade_date",
+     "name",
+     "product_code",
+     "provider_id",
+     "provider_product_id",
+     "settlement_date",
+     "ticker",
+     "trading_venue",
+     "type"
+    ],
+    "sample_contracts": [
+     {
+      "ticker": "GCF5XXX",
+      "first_trade_date": "2024-10-31",
+      "last_trade_date": "2025-01-29",
+      "settlement_date": "2025-01-29"
+     },
+     {
+      "ticker": "GCG5XXX",
+      "first_trade_date": "2023-03-31",
+      "last_trade_date": "2025-02-26",
+      "settlement_date": "2025-02-26"
+     },
+     {
+      "ticker": "GCH5",
+      "first_trade_date": "2024-12-31",
+      "last_trade_date": "2025-03-27",
+      "settlement_date": "2025-03-27"
+     },
+     {
+      "ticker": "GCJ5",
+      "first_trade_date": "2023-05-31",
+      "last_trade_date": "2025-04-28",
+      "settlement_date": "2025-04-28"
+     }
+    ],
+    "agg_ticker": "GCF5XXX",
+    "agg_status": 200,
+    "agg_rows": 0,
+    "agg_fields": [],
+    "agg_first": null,
+    "agg_last": null,
+    "agg_error": null
+   },
+   "ES": {
+    "contracts_status": 200,
+    "n_contracts_on_date": 22,
+    "contract_fields": [
+     "active",
+     "date",
+     "days_to_maturity",
+     "first_trade_date",
+     "group_code",
+     "last_trade_date",
+     "max_order_quantity",
+     "min_order_quantity",
+     "name",
+     "product_code",
+     "provider_id",
+     "provider_product_id",
+     "settlement_date",
+     "settlement_tick_size",
+     "spread_tick_size",
+     "ticker",
+     "trade_tick_size",
+     "trading_venue",
+     "type"
+    ],
+    "sample_contracts": [
+     {
+      "ticker": "ESH5",
+      "first_trade_date": "2022-12-16",
+      "last_trade_date": "2025-03-21",
+      "settlement_date": "2025-03-21"
+     },
+     {
+      "ticker": "ESM5",
+      "first_trade_date": "2023-03-17",
+      "last_trade_date": "2025-06-20",
+      "settlement_date": "2025-06-20"
+     },
+     {
+      "ticker": "ESU5",
+      "first_trade_date": "2023-06-16",
+      "last_trade_date": "2025-09-19",
+      "settlement_date": "2025-09-19"
+     },
+     {
+      "ticker": "ESZ5",
+      "first_trade_date": "2021-06-07",
+      "last_trade_date": "2025-12-19",
+      "settlement_date": "2025-12-19"
+     }
+    ],
+    "agg_ticker": "ESH5",
+    "agg_status": 200,
+    "agg_rows": 73,
+    "agg_fields": [
+     "close",
+     "dollar_volume",
+     "high",
+     "low",
+     "open",
+     "session_end_date",
+     "settlement_price",
+     "ticker",
+     "transactions",
+     "volume",
+     "window_start"
+    ],
+    "agg_first": "2025-03-21",
+    "agg_last": "2024-12-02",
+    "agg_error": null
+   },
+   "ZN": {
+    "contracts_status": 200,
+    "n_contracts_on_date": 4,
+    "contract_fields": [
+     "active",
+     "date",
+     "days_to_maturity",
+     "first_trade_date",
+     "group_code",
+     "last_trade_date",
+     "max_order_quantity",
+     "min_order_quantity",
+     "name",
+     "product_code",
+     "provider_id",
+     "provider_product_id",
+     "settlement_date",
+     "settlement_tick_size",
+     "spread_tick_size",
+     "ticker",
+     "trade_tick_size",
+     "trading_venue",
+     "type"
+    ],
+    "sample_contracts": [
+     {
+      "ticker": "ZNH5",
+      "first_trade_date": "2024-06-20",
+      "last_trade_date": "2025-03-20",
+      "settlement_date": "2025-03-20"
+     },
+     {
+      "ticker": "ZNM5",
+      "first_trade_date": "2024-09-20",
+      "last_trade_date": "2025-06-18",
+      "settlement_date": "2025-06-18"
+     },
+     {
+      "ticker": "ZNU5",
+      "first_trade_date": "2024-12-20",
+      "last_trade_date": "2025-09-19",
+      "settlement_date": "2025-09-19"
+     },
+     {
+      "ticker": "ZNZ5",
+      "first_trade_date": "2025-03-21",
+      "last_trade_date": "2025-12-19",
+      "settlement_date": "2025-12-19"
+     }
+    ],
+    "agg_ticker": "ZNH5",
+    "agg_status": 200,
+    "agg_rows": 75,
+    "agg_fields": [
+     "close",
+     "dollar_volume",
+     "high",
+     "low",
+     "open",
+     "session_end_date",
+     "settlement_price",
+     "ticker",
+     "transactions",
+     "volume",
+     "window_start"
+    ],
+    "agg_first": "2025-03-20",
+    "agg_last": "2024-12-02",
+    "agg_error": null
+   },
+   "6E": {
+    "contracts_status": 200,
+    "n_contracts_on_date": 26,
+    "contract_fields": [
+     "active",
+     "date",
+     "days_to_maturity",
+     "first_trade_date",
+     "group_code",
+     "last_trade_date",
+     "name",
+     "product_code",
+     "provider_id",
+     "provider_product_id",
+     "settlement_date",
+     "ticker",
+     "trading_venue",
+     "type"
+    ],
+    "sample_contracts": [
+     {
+      "ticker": "6EG5XXX",
+      "first_trade_date": "2024-10-14",
+      "last_trade_date": "2025-02-14",
+      "settlement_date": "2025-02-14"
+     },
+     {
+      "ticker": "6EH5",
+      "first_trade_date": "2020-03-17",
+      "last_trade_date": "2025-03-17",
+      "settlement_date": "2025-03-17"
+     },
+     {
+      "ticker": "6EJ5",
+      "first_trade_date": "2024-11-19",
+      "last_trade_date": "2025-04-14",
+      "settlement_date": "2025-04-14"
+     },
+     {
+      "ticker": "6EK5",
+      "first_trade_date": "2025-01-14",
+      "last_trade_date": "2025-05-19",
+      "settlement_date": "2025-05-19"
+     }
+    ],
+    "agg_ticker": "6EG5XXX",
+    "agg_status": 200,
+    "agg_rows": 0,
+    "agg_fields": [],
+    "agg_first": null,
+    "agg_last": null,
+    "agg_error": null
+   }
+  },
+  "old_contracts_2019": {
+   "status": 200,
+   "n": 0,
+   "error": null
+  },
+  "calls": 11,
+  "licence": "Massive Futures Basic ($0): personal use; historical depth per plan; no redistribution"
+ },
+ "payments": 0,
+ "nh_credentials_sent": false
+}

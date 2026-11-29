@@ -32,6 +32,8 @@ PAGES = [
     ("07b_backtest_track_c", "#/backtest/BASE-TSMOM-CL", "#xtrack button[data-v=C]", False),
     ("08_live_trading", "#/live", None, False),
     ("09_research_library", "#/library/PROPOSED-F12", None, False),
+    ("11_track1_universe_card", "#/universe/MGC", None, True),
+    ("12_track1_library_card", "#/library", None, True),
 ]
 
 

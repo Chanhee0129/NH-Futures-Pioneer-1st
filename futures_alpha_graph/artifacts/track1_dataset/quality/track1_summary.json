@@ -1,0 +1,93 @@
+{
+ "generated_at": "2026-11-29T11:43:04+09:00",
+ "variants": {
+  "D1_KR_STOCK": {
+   "first_date_with_any": "2022-03-29",
+   "days": 992,
+   "median_underlyings": 162.0,
+   "median_series": 162.0,
+   "p10_underlyings": 122.0,
+   "max_underlyings": 224,
+   "total_valid_obs": 154715
+  },
+  "D1_OVKR_FULL": {
+   "first_date_with_any": "2021-12-14",
+   "days": 1287,
+   "median_underlyings": 79.0,
+   "median_series": 103.0,
+   "p10_underlyings": 51.0,
+   "max_underlyings": 93,
+   "total_valid_obs": 123812
+  },
+  "D1_OV_CLOSE": {
+   "first_date_with_any": "2011-03-28",
+   "days": 4075,
+   "median_underlyings": 52.0,
+   "median_series": 64.0,
+   "p10_underlyings": 41.0,
+   "max_underlyings": 85,
+   "total_valid_obs": 287300
+  },
+  "D1_OV_FULL": {
+   "first_date_with_any": "2021-12-14",
+   "days": 1287,
+   "median_underlyings": 72.0,
+   "median_series": 94.0,
+   "p10_underlyings": 41.0,
+   "max_underlyings": 78,
+   "total_valid_obs": 107763
+  },
+  "PAPER_LISTING_UPPER_BOUND": {
+   "first_date_with_any": "2010-01-04",
+   "days": 3869,
+   "median_underlyings": 36.0,
+   "median_series": 72.0,
+   "p10_underlyings": 20.0,
+   "max_underlyings": 52,
+   "total_valid_obs": 286174
+  }
+ },
+ "research_execution": {
+  "research_series": 124,
+  "research_underlyings": 98,
+  "executable_series": 126,
+  "both_series": 117,
+  "both_underlyings": 92
+ },
+ "spot_families": [
+  "AUD",
+  "CAD",
+  "CHF",
+  "EUR",
+  "GBP",
+  "JPY",
+  "NASDAQ100",
+  "NATGAS",
+  "SP500",
+  "USDKRW",
+  "WTI"
+ ],
+ "factor_recovery_counts": {
+  "D1_NH_only": {
+   "NOT": 23,
+   "COMPUTABLE": 8,
+   "VARIANT": 7,
+   "PROXY": 2
+  },
+  "D2_NH_plus_free": {
+   "PARTIAL": 17,
+   "NOT": 13,
+   "COMPUTABLE": 8,
+   "PROXY": 2
+  },
+  "D3_NH_plus_professional": {
+   "PARTIAL": 17,
+   "NOT": 13,
+   "COMPUTABLE": 10
+  }
+ },
+ "llm_spent_usd": 1.9617,
+ "llm_new_calls_track1": 0,
+ "nh_orders": 0,
+ "payments": 0
+}

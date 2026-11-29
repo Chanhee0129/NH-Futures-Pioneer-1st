@@ -607,6 +607,29 @@ def tracks_series(track: str = "A", book: str = "OV", arm: str = "ALL", variant:
     raise HTTPException(400, "track must be A or C")
 
 
+@app.get("/api/track1/summary")
+def track1_summary():
+    """Track 1 paper-fidelity dataset audit (separate study; does not change Track A/B/C or the forward protocol)."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_dataset_audit"
+
+    def rows(name, limit=400):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    yearly = ARTIFACTS / "track1_dataset" / "quality" / "cross_section_by_year.csv"
+    probe = art("track1_dataset/raw/nh_probe/probe_results.json", {}) or {}
+    return J({"summary": art("track1_dataset/quality/track1_summary.json"),
+              "yearly": list(_csv.DictReader(yearly.open(encoding="utf-8"))) if yearly.exists() else [],
+              "subset_counts": art("track1_dataset/quality/subset_counts.json"),
+              "probe": [{k: r.get(k) for k in ("market", "label", "kind", "sym", "status", "rows", "first", "last", "error")}
+                        for r in probe.get("results", [])],
+              "reconciliation": rows("SOURCE_RECONCILIATION.csv"), "providers": rows("DATA_PROVIDER_COMPARISON.csv"),
+              "schema": rows("PAPER_SCHEMA_MAPPING.csv"), "factor_recovery": rows("FACTOR_RECOVERY_MATRIX.csv"),
+              "verdict": "DATA_NO_GO", "verdict_text": "데이터 양(기간·횡단면)은 축소 연구 기준을 넘었지만 최소 변수 목표(기간구조)와 "
+              "원 논문의 선물 고유 변수(현물·basis·premium·거래대금)가 부족해 신규 LLM 팩터 생성은 보류",
+              "reports": sorted(p.name for p in rep.glob("*.md")) if rep.exists() else []})
+
+
 @app.get("/api/llm/budget")
 def llm_budget():
     from futures_alpha_graph.research import llm

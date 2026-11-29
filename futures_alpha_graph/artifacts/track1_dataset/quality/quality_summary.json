@@ -1,0 +1,165 @@
+{
+ "generated_at": "2026-11-29T11:28:31+09:00",
+ "reconciliation": [
+  {
+   "product": "ES",
+   "contract": "ESH5",
+   "status": "OK",
+   "overlap_days": 73,
+   "days_nh_equals_contract_settlement": 59,
+   "first_day_on_contract": "2024-12-17",
+   "last_day_on_contract": "2025-03-17",
+   "contract_last_session": "2025-03-21",
+   "volume_ratio_nh_over_contract_median": 1.0017057768283957,
+   "nh_close_minus_massive_close_median_abs": 4.5,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "ZN",
+   "contract": "ZNH5",
+   "status": "OK",
+   "overlap_days": 75,
+   "days_nh_equals_contract_settlement": 59,
+   "first_day_on_contract": "2024-12-02",
+   "last_day_on_contract": "2025-02-26",
+   "contract_last_session": "2025-03-20",
+   "volume_ratio_nh_over_contract_median": 1.0348082673553831,
+   "nh_close_minus_massive_close_median_abs": 0.03125,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "CL",
+   "contract": "CLF5",
+   "status": "OK",
+   "overlap_days": 14,
+   "days_nh_equals_contract_settlement": 11,
+   "first_day_on_contract": "2024-12-02",
+   "last_day_on_contract": "2024-12-16",
+   "contract_last_session": "2024-12-19",
+   "volume_ratio_nh_over_contract_median": 1.622096367063936,
+   "nh_close_minus_massive_close_median_abs": 0.0899999999999892,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "CL",
+   "contract": "CLG5",
+   "status": "OK",
+   "overlap_days": 33,
+   "days_nh_equals_contract_settlement": 16,
+   "first_day_on_contract": "2024-12-17",
+   "last_day_on_contract": "2025-01-13",
+   "contract_last_session": "2025-01-21",
+   "volume_ratio_nh_over_contract_median": 1.6090903229537445,
+   "nh_close_minus_massive_close_median_abs": 0.134999999999998,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "GC",
+   "contract": "GCG5",
+   "status": "OK",
+   "overlap_days": 59,
+   "days_nh_equals_contract_settlement": 40,
+   "first_day_on_contract": "2024-12-02",
+   "last_day_on_contract": "2025-01-29",
+   "contract_last_session": "2025-02-26",
+   "volume_ratio_nh_over_contract_median": 1.086969182300641,
+   "nh_close_minus_massive_close_median_abs": 2.849999999999909,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "6E",
+   "contract": "6EH5",
+   "status": "OK",
+   "overlap_days": 72,
+   "days_nh_equals_contract_settlement": 61,
+   "first_day_on_contract": "2024-12-16",
+   "last_day_on_contract": "2025-03-14",
+   "contract_last_session": "2025-03-17",
+   "volume_ratio_nh_over_contract_median": 1.0528453619108378,
+   "nh_close_minus_massive_close_median_abs": 0.00045000000000006146,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  },
+  {
+   "product": "NG",
+   "contract": "NGF5",
+   "status": "OK",
+   "overlap_days": 19,
+   "days_nh_equals_contract_settlement": 16,
+   "first_day_on_contract": "2024-12-02",
+   "last_day_on_contract": "2024-12-23",
+   "contract_last_session": "2024-12-27",
+   "volume_ratio_nh_over_contract_median": 1.4850515963575837,
+   "nh_close_minus_massive_close_median_abs": 0.019000000000000128,
+   "massive_dollar_volume_over_volume_x_close_x_mult_note": "dollar_volume is the measured traded value (Massive)",
+   "conclusion": "NH connected close == official settlement of the then-front contract; unadjusted"
+  }
+ ],
+ "quality": {
+  "duplicates_market_product_date": 0,
+  "ohlc_violations_full_regime": 585,
+  "ohlc_rows_full_regime": 379410,
+  "quality_status_counts": {
+   "domestic": {
+    "BAD_PRINT": 0,
+    "OK": 201945,
+    "STALE_CARRY": 60640
+   },
+   "overseas": {
+    "BAD_PRINT": 87,
+    "OK": 401590,
+    "STALE_CARRY": 1127
+   }
+  },
+  "volume_outliers_abs_z_gt_5": 2791,
+  "non_positive_close_rows": 0,
+  "spot_unit_check_median_futures_over_spot": {
+   "domestic:USD": 0.9996,
+   "overseas:6A": 0.9994,
+   "overseas:6B": 1.0001,
+   "overseas:6C": 1.0002,
+   "overseas:6E": 1.0013,
+   "overseas:6J": 1.0013,
+   "overseas:6S": 1.0021,
+   "overseas:CL": 1.0,
+   "overseas:E7": 1.0013,
+   "overseas:ES": 1.0008,
+   "overseas:J7": 1.0013,
+   "overseas:KU": 1.0006,
+   "overseas:M6A": 0.9993,
+   "overseas:M6B": 1.0001,
+   "overseas:M6E": 1.0013,
+   "overseas:MCD": 1.0008,
+   "overseas:MCL": 0.9944,
+   "overseas:MES": 1.0016,
+   "overseas:MKU": 1.0004,
+   "overseas:MNQ": 1.0023,
+   "overseas:MSF": 1.003,
+   "overseas:NG": 1.0065,
+   "overseas:NQ": 1.0002,
+   "overseas:QG": 1.0062,
+   "overseas:QM": 0.9999
+  },
+  "spot_unit_check_pass": true,
+  "rows_by_weekday": {
+   "0": 130292,
+   "1": 134098,
+   "2": 133769,
+   "3": 134644,
+   "4": 132586
+  },
+  "timezone_note": "NH business date = exchange trading date (CME session ending 16:00 CT); no intraday timestamps in daily rows. Cross-exchange closes on the same date are NOT simultaneous (e.g. KRX 15:45 KST vs CME settlement next KST morning); available_at encodes the earliest usable time.",
+  "dst_note": "daily rows carry no clock time; DST affects only the KST time of CME settlement (06:00 vs 07:00 KST); available_at uses D+1 08:00 KST which is after both"
+ },
+ "factor_pilot_summary": {
+  "B0:COMPUTED": 6,
+  "B1:COMPUTED": 17,
+  "B1:NOT_COMPUTED_NO_EXPRESSION": 23,
+  "B2:COMPUTED": 20
+ }
+}
