@@ -1,0 +1,545 @@
+{
+  "generated_at": "2026-11-30T08:29:27+09:00",
+  "nh_sources": {
+    "cl": "chart-daily close",
+    "op": "chart-daily open",
+    "hi": "chart-daily high",
+    "lo": "chart-daily low",
+    "vol": "chart-daily volume",
+    "ret": "derived from chart-daily closes of the same contract",
+    "cumret": "derived from chart-daily closes",
+    "oi": "chart-daily open_interest",
+    "spot": "price-all-futures spt_pric (snapshot after the close, current only)",
+    "basis": "spot - close (snapshot spot)",
+    "prem": "close / spot - 1 (snapshot spot)",
+    "amt": null
+  },
+  "factors": [
+    {
+      "factor_id": "P40-01-IMVSI",
+      "class": "B",
+      "inputs": [
+        "cl",
+        "prem",
+        "ret"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-02-ALOWS",
+      "class": "B",
+      "inputs": [
+        "cl",
+        "hi",
+        "lo",
+        "op",
+        "prem",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-03-CMDI",
+      "class": "A",
+      "inputs": [
+        "cl",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-04-FSI",
+      "class": "C",
+      "inputs": [
+        "amt",
+        "basis",
+        "cumret",
+        "prem",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": false
+    },
+    {
+      "factor_id": "P40-05-AATI",
+      "class": "B",
+      "inputs": [
+        "cumret",
+        "ret"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-06-MRSI",
+      "class": "B",
+      "inputs": [
+        "cl",
+        "hi",
+        "lo",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-07-ABMI",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "cumret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-08-FPS",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "cl",
+        "hi",
+        "lo",
+        "op",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-09-FTVA",
+      "class": "B",
+      "inputs": [
+        "cl",
+        "hi",
+        "lo",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-10-MMLI",
+      "class": "B",
+      "inputs": [
+        "amt",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": false
+    },
+    {
+      "factor_id": "P40-11-FPDI",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "cl",
+        "hi",
+        "lo",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-12-FMSI",
+      "class": "B",
+      "inputs": [
+        "prem",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-13-LPAI",
+      "class": "A",
+      "inputs": [
+        "amt",
+        "cl",
+        "hi",
+        "lo",
+        "op",
+        "vol"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": false
+    },
+    {
+      "factor_id": "P40-14-FPMI",
+      "class": "B",
+      "inputs": [
+        "cl",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-15-FBVI",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-16-FVMDI",
+      "class": "B",
+      "inputs": [
+        "amt",
+        "basis",
+        "hi",
+        "lo",
+        "prem",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": false
+    },
+    {
+      "factor_id": "P40-17-SVI",
+      "class": "B",
+      "inputs": [
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-18-VASI",
+      "class": "B",
+      "inputs": [
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-19-FMSO",
+      "class": "B",
+      "inputs": [
+        "prem",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-20-FIG",
+      "class": "B",
+      "inputs": [
+        "hi",
+        "lo",
+        "op",
+        "prem",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-21-LSI",
+      "class": "B",
+      "inputs": [
+        "hi",
+        "lo",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-22-MMM",
+      "class": "B",
+      "inputs": [
+        "hi",
+        "lo",
+        "prem",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-23-PSVCI",
+      "class": "C",
+      "inputs": [
+        "hi",
+        "lo",
+        "op",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-24-BVI",
+      "class": "C",
+      "inputs": [
+        "basis",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-25-FMAT",
+      "class": "C",
+      "inputs": [
+        "amt",
+        "basis",
+        "ret",
+        "spot"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": false
+    },
+    {
+      "factor_id": "P40-26-BVS",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "prem",
+        "spot"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-27-MMDI",
+      "class": "C",
+      "inputs": [
+        "cumret",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-28-MVO",
+      "class": "C",
+      "inputs": [
+        "cumret",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-29-BAVO",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-30-SRMI",
+      "class": "C",
+      "inputs": [
+        "cl",
+        "spot",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-31-BMI",
+      "class": "C",
+      "inputs": [
+        "cumret",
+        "ret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-32-BMVI",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "cumret",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-33-SFCD",
+      "class": "B",
+      "inputs": [
+        "basis",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-34-FPRTI",
+      "class": "C",
+      "inputs": [
+        "hi",
+        "lo",
+        "op",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-35-AMEI",
+      "class": "C",
+      "inputs": [
+        "cl",
+        "ret"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-36-FMS",
+      "class": "C",
+      "inputs": [
+        "cl",
+        "cumret",
+        "hi",
+        "lo",
+        "vol"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": false,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-38-FCSR",
+      "class": "A",
+      "inputs": [
+        "prem"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-39-CMSI",
+      "class": "C",
+      "inputs": [
+        "cumret",
+        "prem",
+        "ret"
+      ],
+      "nh_missing": [],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": true
+    },
+    {
+      "factor_id": "P40-40-FLABT",
+      "class": "C",
+      "inputs": [
+        "amt",
+        "basis",
+        "vol"
+      ],
+      "nh_missing": [
+        "amt"
+      ],
+      "needs_daily_post_close_snapshot": true,
+      "e2_feasible_with_nh": false
+    }
+  ],
+  "summary": {
+    "factors": 39,
+    "e2_feasible": 33,
+    "infeasible": [
+      "P40-04-FSI",
+      "P40-10-MMLI",
+      "P40-13-LPAI",
+      "P40-16-FVMDI",
+      "P40-25-FMAT",
+      "P40-40-FLABT"
+    ],
+    "need_snapshot_capture": 18
+  },
+  "historical_backfill": "NH snapshots have no history: a live E2 run needs the daily post-close snapshot from day 1; history for warm-up comes from data.go.kr (NH close = data.go.kr close on 99.998% of days)",
+  "timing": "NH data of D is complete after the 15:45 close; signals can be computed before the D+1 08:30-09:00 opening call auction",
+  "demo_capital": {
+    "orderable_krw_observed": 100000000,
+    "source": "NH DEMO read-only prechecks 2026-11-18/19 (project memory): account flat, about 100M KRW orderable",
+    "assumed_capital_krw": 1000000000,
+    "note": "the backtests assume 1bn KRW; the DEMO account is about 10x smaller"
+  },
+  "orders": 0,
+  "nh_live_reads_this_study": 1
+}

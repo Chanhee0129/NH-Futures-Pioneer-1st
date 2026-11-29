@@ -721,6 +721,25 @@ def track1_paper40():
               "curves": art("track1_dataset/paper40/multi_curves.json", {})})
 
 
+@app.get("/api/track1/lowcost")
+def track1_lowcost():
+    """Track 1 low-cost KRX universe study: product cost matrix, PIT universe counts, backtests, cost sensitivity."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_lowcost"
+
+    def rows(name, limit=5000):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    bt = rows("LOW_COST_UNIVERSE_BACKTEST.csv")
+    keep = ("universe", "group", "method", "portfolio", "timing", "paper_reproduction", "executable", "positions_mean", "gross_sharpe_eval",
+            "turnover_daily", "breakeven_cost_per_side_bp", "avg_C3_per_side_bp_traded", "net_sharpe_PAPER_OW", "net_sharpe_PAPER_RT",
+            "net_sharpe_C1", "net_sharpe_C2", "net_sharpe_C3", "net_sharpe_C4", "net_pnl_krw_per_year_C3", "gross_sharpe_recent_1y")
+    return J({"config": read_json(CONFIGS / "track1_lowcost.json", {}), "matrix_summary": art("track1_dataset/lowcost/matrix.json", {}),
+              "products": rows("KR_PRODUCT_COST_MATRIX.csv"), "counts": rows("LOW_COST_UNIVERSE_COUNTS.csv"),
+              "backtest": [{k: r.get(k) for k in keep} for r in bt if r.get("group") in ("MULTI_AB", "MULTI_AB_NH")],
+              "sensitivity": rows("TRANSACTION_COST_SENSITIVITY.csv"), "feasibility": art("track1_dataset/lowcost/nh_feasibility.json", {})})
+
+
 @app.get("/api/llm/budget")
 def llm_budget():
     from futures_alpha_graph.research import llm

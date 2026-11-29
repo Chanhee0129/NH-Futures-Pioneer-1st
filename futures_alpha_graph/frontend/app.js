@@ -158,7 +158,7 @@ function groupTable(g) {
 /* ============================================================================ 02 universe */
 async function pageUniverse(code) {
   setTitle("Universe", "NH REST API · master 파일 기반 전체 선물상품");
-  const [first, T, T1, KR1] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null), api("/api/track1/kr").catch(() => null)]);
+  const [first, T, T1, KR1, LC] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null), api("/api/track1/kr").catch(() => null), api("/api/track1/lowcost").catch(() => null)]);
   const f = first.facets, s = first.summary || {}, b = first.build || {};
   PAGE().innerHTML = `
   <div class="grid g4" style="margin-bottom:12px">${kpi("Discoverable products", s.n_discoverable, `해외 ${b.n_products_overseas} · 국내 ${b.n_products_domestic}`)}
@@ -166,7 +166,7 @@ async function pageUniverse(code) {
   <div class="card" style="margin-bottom:12px"><h3>REST 접근성 단계 (읽기 전용 Probe ${esc((first.ladder?.probe_started || "").slice(0, 16))} · 주문 요청 0건)</h3>
     <div class="funnel">${(first.ladder?.levels || []).map((lv) => { const n = (first.ladder.cumulative_counts || {})[lv] || 0; return `<div class="row"><span>${esc(lv)}</span><div class="bar" style="width:${100 * n / Math.max(1, (first.ladder.cumulative_counts || {}).MASTER_ONLY || 1)}%"></div><span class="num">${fint(n)}</span></div>`; }).join("")}</div>
     <div class="note">${esc(first.ladder?.probe_note || "")} 주말 호가 공백은 OFF_HOURS_UNVERIFIED로 기록하며 거래 불가로 분류하지 않습니다. EXECUTION_VERIFIED는 실제 DEMO 체결이 있어야 하며 현재 0건입니다.</div></div>
-  ${T ? universesCard(T) : ""}${KR1 && KR1.summary ? krUniverseCard(KR1) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
+  ${LC && LC.products ? lowcostUniverseCard(LC) : ""}${T ? universesCard(T) : ""}${KR1 && KR1.summary ? krUniverseCard(KR1) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
   <div class="toolbar">
     <input id="uq" placeholder="상품 코드/이름 검색" style="width:200px">
     <select id="ucls"><option value="">전체 상품군</option>${f.asset_class.map((x) => `<option>${x}</option>`).join("")}</select>
@@ -742,7 +742,8 @@ async function pageBacktest(fid) {
   const failed = fl.rows.filter((r) => ["STATISTICAL_REJECTED", "OOS_REJECTED", "COST_REJECTED", "FORMULA_INVALID", "DUPLICATE", "DATA_UNAVAILABLE", "ECONOMIC_EVIDENCE_INSUFFICIENT"].includes(r.state));
   const comp = s.comparisons || [];
   const T = await tracks().catch(() => null);
-  PAGE().innerHTML = `${T ? crossTrackCard(T) : ""}<div class="card"><h3>Track B · 장중 graph-guided (Phase 2 v2 · OOS = RETROSPECTIVE) — 비교 실험군</h3>${groupTable(s.groups)}${T ? lowTurnTable(T) : ""}
+  const LC = await api("/api/track1/lowcost").catch(() => null);
+  PAGE().innerHTML = `${LC && LC.backtest ? lowcostBacktestCard(LC) : ""}${T ? crossTrackCard(T) : ""}<div class="card"><h3>Track B · 장중 graph-guided (Phase 2 v2 · OOS = RETROSPECTIVE) — 비교 실험군</h3>${groupTable(s.groups)}${T ? lowTurnTable(T) : ""}
     <div class="note">Portfolio = 검증 통과 후 동결된 전략의 동일가중 합 (전략당 자본 $${fint(s.config?.capital_usd_per_strategy)}). Sharpe = 일별 손익/자본, √252 연환산. WF dev = 개발구간(학습+검증) 내부 월별 walk-forward. DSR은 실험군 내 모든 시도(팩터×설정)의 검증 Sharpe 분산으로 계산.</div>
     <h3 style="margin-top:10px">질문별 비교</h3><table><tr><th>Question</th><th>A</th><th>B</th><th class="num">A OOS (portfolio)</th><th class="num">B OOS (portfolio)</th><th class="num">A WF dev</th><th class="num">B WF dev</th></tr>
     ${comp.map((c) => `<tr><td>${esc(c.question)}</td><td class="mono">${c.a}</td><td class="mono">${c.b}</td><td class="num">${usd(c.a_portfolio_oos_net)}</td><td class="num">${usd(c.b_portfolio_oos_net)}</td><td class="num">${usd(c.a_wf_dev_net)}</td><td class="num">${usd(c.b_wf_dev_net)}</td></tr>`).join("")}</table></div>
@@ -816,7 +817,8 @@ async function pageLibrary(fid) {
   const [lib, fl, T1, KR1, P2, KL, PF] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
     api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null), api("/api/track1/kr_llm").catch(() => null), api("/api/track1/paper40").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
-  PAGE().innerHTML = `${PF && PF.factors ? paper40Card(PF) : ""}${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  const LCL = await api("/api/track1/lowcost").catch(() => null);
+  PAGE().innerHTML = `${LCL && LCL.counts ? lowcostLibraryCard(LCL) : ""}${PF && PF.factors ? paper40Card(PF) : ""}${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>
@@ -1163,4 +1165,72 @@ function paper40Card(P) {
    <h3 style="margin-top:10px">40개 팩터</h3>
    <div style="overflow-x:auto;max-height:520px"><table><tr><th class="num">행</th><th>약어</th><th>분류</th><th>가정</th><th>기존 구현과 차이</th><th>검증</th><th class="num">E1</th><th class="num">E3</th><th class="num">E4</th></tr>${fac}</table></div>
    <div class="small muted" style="margin-top:6px">보고서: reports/track1_dataset_audit/PAPER40_FIDELITY_AUDIT.md · 신규 LLM 호출 0 · NH 주문 0</div></div>`;
+}
+
+
+/* ============================================================================ Track 1 low-cost KRX universe */
+const LC_CLASS = { EQUITY_INDEX: "주가지수", RATES: "국채·금리", FX: "통화", PRECIOUS_METALS: "금", VOLATILITY: "변동성", ETF: "ETF", SINGLE_STOCK: "개별주식" };
+function lcNum(v, d = 2) { return v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? "—" : fmt(Number(v), d); }
+const LC_STATUS = {TRADABLE: "거래 가능", FAMILY_DEDUPED: "동일 기초자산 중복", LISTED_U0_NH_UNMAPPED: "NH 매핑 없음", LISTED_U0_NH_NO_QTY: "NH 수량 없음",
+  LISTED_ILLIQUID: "유동성 부족", NOT_TRADED_LAST_SESSION: "최근 세션 거래 없음", NOT_LISTED: "비상장"};
+const lcStatus = (r) => String(r.status_reason || "").split(":")[0];
+function lowcostUniverseCard(L) {
+  const counts = (L.counts || []).map((r) => `<tr><td class="mono">${esc(r.universe)}</td><td class="small">${esc(r.rule)}</td><td class="num">${fint(r.products_ever)}</td><td class="num">${lcNum(r.daily_valid_median, 0)}</td><td class="num">${lcNum(r.median_last_60d, 0)}</td><td class="num">${lcNum(r.median_last_1y, 0)}</td><td class="num">${lcNum(r.cost_C3_bp_median)}</td><td class="num">${fint(r.nh_tradable_products)}</td></tr>`).join("");
+  const html = `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>국내 선물 거래비용 · 저비용 Universe (lowcost-1.0, NH 공식 수수료 + 실측 호가단위)</h3>
+   <div class="small">편도 비용 = NH 온라인 수수료(지수 0.0098%, 개별주식 0.0095%, 변동성 0.014%, 섹터 0.010%; 국채·통화·금·ETF는 표에 없어 지수 요율로 가정) + 호가단위(체결가 기준 최소 가격 간격). C3 = 수수료 + 1틱. 증거금은 확인하지 못함.</div>
+   <div class="toolbar" style="margin-top:6px">자산군 <select id="lcCls"><option value="">전체</option>${Object.entries(LC_CLASS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+     비용 구간 <select id="lcCost"><option value="">전체</option><option value="2.5">≤ 2.5bp</option><option value="5">≤ 5bp</option><option value="8.7">≤ 8.7bp</option><option value="10">≤ 10bp</option><option value="99">10bp 초과</option></select>
+     NH <select id="lcNh"><option value="">전체</option><option value="True">주문가능수량 조회됨</option></select>
+     상태 <select id="lcSt"><option value="">전체</option>${Object.entries(LC_STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+     <label class="small"><input type="checkbox" id="lcListed" checked> 현재 상장</label> <span class="small muted" id="lcN"></span></div>
+   <div style="overflow-x:auto;max-height:420px"><table id="lcTab"></table></div>
+   <h3 style="margin-top:10px">Universe별 상품 수 (시점별 편입, 같은 기초자산 1개)</h3>
+   <div style="overflow-x:auto"><table><tr><th>U</th><th>규칙</th><th class="num">상품(누적)</th><th class="num">일별 중앙</th><th class="num">최근 60일</th><th class="num">최근 1년</th><th class="num">C3 중앙 (bp)</th><th class="num">NH 주문가능</th></tr>${counts}</table></div>
+   <div class="small muted" style="margin-top:4px">주력 기준 표. 차주력 시계열 수는 LOW_COST_UNIVERSE_COUNTS.csv. 출처: reports/track1_lowcost/KR_FUTURES_COST_AUDIT.md</div></div>`;
+  setTimeout(() => lowcostWire(L), 0);
+  return html;
+}
+function lowcostWire(L) {
+  const tab = document.getElementById("lcTab");
+  if (!tab) return;
+  const draw = () => {
+    const c = document.getElementById("lcCls").value, b = document.getElementById("lcCost").value, nh = document.getElementById("lcNh").value, li = document.getElementById("lcListed").checked, st = document.getElementById("lcSt").value;
+    const rows = (L.products || []).filter((r) => (!c || r.asset_class === c) && (!nh || r.nh_orderable_qty_read === nh) && (!li || r.listed_now === "True")
+      && (!st || lcStatus(r) === st) && (!b || (b === "99" ? Number(r.C3_bp_60d) > 10 : Number(r.C3_bp_60d) <= Number(b))));
+    document.getElementById("lcN").textContent = `${rows.length}개`;
+    tab.innerHTML = `<tr><th>상품</th><th>자산군</th><th class="num">호가단위</th><th class="num">승수</th><th class="num">틱가치 (원)</th><th class="num">1계약 명목 (원)</th><th class="num">1틱 (bp)</th><th class="num">수수료 (bp)</th><th class="num">C2</th><th class="num">C3</th><th class="num">C4</th><th class="num">스냅샷 호가차 (틱)</th><th class="num">거래대금 중앙 60일 (억원)</th><th>NH</th><th>상태</th></tr>`
+      + rows.slice(0, 400).map((r) => `<tr><td>${esc(r.product)}</td><td class="small">${esc(LC_CLASS[r.asset_class] || r.asset_class)}</td><td class="num">${lcNum(r.tick_latest, 3)}</td><td class="num">${fint(Number(r.multiplier))}</td><td class="num">${fint(Number(r.tick_value_krw_latest))}</td><td class="num">${fint(Number(r.notional_krw_latest))}</td><td class="num">${lcNum(r.tick_bp_median_60d)}</td><td class="num">${lcNum(r.C1_bp)}</td><td class="num">${lcNum(r.C2_bp_60d)}</td><td class="num"><b>${lcNum(r.C3_bp_60d)}</b></td><td class="num">${lcNum(r.C4_bp_60d)}</td><td class="num">${lcNum(r.snapshot_spread_ticks, 0)}</td><td class="num">${lcNum(Number(r.amount_median_60d_krw) / 1e8, 0)}</td><td class="small">${r.nh_orderable_qty_read === "True" ? "주문가능" : "—"}</td><td class="small" title="${esc(r.status_reason || "")}">${esc(LC_STATUS[lcStatus(r)] || "—")}</td></tr>`).join("");
+  };
+  ["lcCls", "lcCost", "lcNh", "lcListed", "lcSt"].forEach((id) => document.getElementById(id).addEventListener("change", draw));
+  draw();
+}
+function lcSensSvg(L, port) {
+  const s = (L.sensitivity || []).filter((r) => r.portfolio === port && r.timing === "E2" && (r.method === "P0" || r.method === "P3"));
+  const series = {};
+  s.forEach((r) => { const k = `${r.universe} ${r.method}`; (series[k] = series[k] || []).push([Number(r.cost_per_side_bp), Number(r.net_sharpe_eval)]); });
+  const keys = Object.keys(series).filter((k) => /^(U0|U3|U5|U6|U8) /.test(k)).sort();
+  const W = 640, H = 240, x = (v) => 40 + v / 15 * (W - 60), y = (v) => 20 + (4 - Math.max(-4, Math.min(4, v))) / 8 * (H - 40);
+  const pal = ["#4c9be8", "#e8a33c", "#5cc28a", "#d65c5c", "#a77fe0", "#58c4c4", "#c8c85a", "#e07fb0", "#9aa0a6", "#ffffff"];
+  const lines = keys.map((k, i) => `<polyline fill="none" stroke="${pal[i % pal.length]}" stroke-width="1.6" stroke-dasharray="${k.endsWith("P3") ? "4 3" : ""}" points="${series[k].sort((a, b) => a[0] - b[0]).map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" ")}"/><text x="${W - 14}" y="${30 + i * 13}" fill="${pal[i % pal.length]}" font-size="10" text-anchor="end">${esc(k)}</text>`).join("");
+  const grid = [0, 2.5, 5, 8.7, 10, 12.5, 15].map((v) => `<line x1="${x(v)}" x2="${x(v)}" y1="20" y2="${H - 20}" stroke="#333" /><text x="${x(v)}" y="${H - 6}" fill="#888" font-size="10" text-anchor="middle">${v}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${grid}<line x1="40" x2="${W - 20}" y1="${y(0)}" y2="${y(0)}" stroke="#777" /><text x="34" y="${y(0) + 3}" fill="#888" font-size="10" text-anchor="end">0</text><text x="34" y="${y(2) + 3}" fill="#888" font-size="10" text-anchor="end">2</text><text x="34" y="${y(-2) + 3}" fill="#888" font-size="10" text-anchor="end">-2</text>${lines}</svg>`;
+}
+function lcBtRows(L, grp) {
+  return (L.backtest || []).filter((x) => x.group === grp && x.timing === "E2" && x.portfolio === "static_LS").map((x) => `<tr><td class="mono">${esc(x.universe)}</td><td class="mono">${esc(x.method)}${x.paper_reproduction === "True" ? " (논문)" : " (확장)"}</td><td class="num">${lcNum(x.positions_mean, 1)}</td><td class="num">${lcNum(x.gross_sharpe_eval)}</td><td class="num">${lcNum(x.net_sharpe_PAPER_OW)}</td><td class="num">${lcNum(x.net_sharpe_C1)}</td><td class="num"><b>${lcNum(x.net_sharpe_C3)}</b></td><td class="num">${lcNum(x.turnover_daily)}</td><td class="num">${lcNum(x.breakeven_cost_per_side_bp, 1)}</td><td class="num">${lcNum(x.avg_C3_per_side_bp_traded, 1)}</td><td class="num">${lcNum(Number(x.net_pnl_krw_per_year_C3) / 1e8, 2)}</td></tr>`).join("");
+}
+function lowcostBacktestCard(L) {
+  setTimeout(() => { const g = document.getElementById("lcGrp"); if (g) g.addEventListener("change", () => { document.getElementById("lcBtBody").innerHTML = lcBtRows(L, g.value); }); }, 0);
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>저비용 Universe별 Paper-40 Multi-Factor (Static Long-Short, E2 = NH 다음날 시가) ${pill("탐색적 · 검증된 전략 아님", "warn")}</h3>
+   <div class="toolbar">팩터 그룹 <select id="lcGrp"><option value="MULTI_AB">A+B 26개 (주)</option><option value="MULTI_AB_NH">A+B 중 NH 계산 가능 23개</option></select></div>
+   <div style="overflow-x:auto"><table><thead><tr><th>U</th><th>방식</th><th class="num">평균 포지션</th><th class="num">비용 전 Sharpe</th><th class="num">논문 2.5bp</th><th class="num">NH 수수료만</th><th class="num">KRX C3</th><th class="num">일 회전율</th><th class="num">손익분기 편도 (bp)</th><th class="num">실제 C3 편도 (bp)</th><th class="num">C3 순손익 (억원/년, 10억 기준)</th></tr></thead><tbody id="lcBtBody">${lcBtRows(L, "MULTI_AB")}</tbody></table></div>
+   <h3 style="margin-top:10px">거래비용 민감도 (편도 비용 bp → 순 Sharpe, Static LS, E2; 실선 P0 논문 · 점선 P3 저회전)</h3>${lcSensSvg(L, "static_LS")}
+   <div class="small muted">평가 구간 2023-01~2026-11, 이미 본 데이터의 탐색적 분석. 144개 조합 중 비용 후 양수 다수는 다중검정 기대 범위 안. 상세: reports/track1_lowcost/LOW_COST_FACTOR_REPORT.md</div></div>`;
+}
+function lowcostLibraryCard(L) {
+  const ms = L.matrix_summary || {}, q = ms.counts_latest_60d_listed || ms.counts_latest_60d || {};
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 — 국내 저비용 선물 Universe 재평가 ${pill("검증된 순수익 전략 없음", "bad")}</h3>
+   <div class="kv"><span class="k">편도 C3 ≤ 2.5bp</span><span class="small">${fint(q["C3_le_2.5"])}개 (지수·통화·국채·금·일부 ETF) · ≤ 8.7bp ${fint(q["C3_le_8.7"])}개</span>
+   <span class="k">핵심 결과</span><span class="small">비용 전 예측력은 거래비용이 큰 개별주식선물에 있고, 저비용 상품(지수·통화·국채)에서는 비용 전에도 Sharpe ≈ 0. 저회전(P3)은 회전율을 1/3 줄이지만 전체 Universe 비용 후는 여전히 음수.</span>
+   <span class="k">NH 실행</span><span class="small">33/39 팩터는 NH 자료로 다음날 시가 전에 계산 가능(현물은 장 마감 후 스냅샷 저장 필요), 거래대금을 쓰는 6개는 불가. DEMO 주문가능 약 1억 원(백테스트 10억 원 가정).</span></div>
+   <div class="small muted">보고서: reports/track1_lowcost/FINAL_RECOMMENDATION.md · 신규 LLM 0 · NH 주문 0</div></div>`;
 }

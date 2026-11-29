@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-11-30T08:55:00+09:00",
+  "products": 381,
+  "listed_now": 319,
+  "counts_latest_60d_listed": {
+    "C1_le_2.5": 319,
+    "C1_le_5.0": 319,
+    "C1_le_8.7": 319,
+    "C1_le_10.0": 319,
+    "C2_le_2.5": 36,
+    "C2_le_5.0": 112,
+    "C2_le_8.7": 265,
+    "C2_le_10.0": 295,
+    "C3_le_2.5": 25,
+    "C3_le_5.0": 36,
+    "C3_le_8.7": 104,
+    "C3_le_10.0": 121,
+    "C4_le_2.5": 14,
+    "C4_le_5.0": 29,
+    "C4_le_8.7": 36,
+    "C4_le_10.0": 36
+  },
+  "status_reasons": {
+    "TRADABLE": 278,
+    "NOT_LISTED": 48,
+    "LISTED_ILLIQUID": 27,
+    "NOT_TRADED_LAST_SESSION": 14,
+    "LISTED_U0_NH_UNMAPPED": 8,
+    "LISTED_U0_NH_NO_QTY": 5,
+    "FAMILY_DEDUPED": 1
+  },
+  "median_cost_by_class_listed": {
+    "EQUITY_INDEX": {
+      "C1_bp": 1.0,
+      "C2_bp_60d": 1.55,
+      "C3_bp_60d": 2.09,
+      "tick_bp_median_60d": 1.09
+    },
+    "ETF": {
+      "C1_bp": 0.98,
+      "C2_bp_60d": 2.02,
+      "C3_bp_60d": 3.06,
+      "tick_bp_median_60d": 2.08
+    },
+    "FX": {
+      "C1_bp": 0.98,
+      "C2_bp_60d": 1.33,
+      "C3_bp_60d": 1.68,
+      "tick_bp_median_60d": 0.7
+    },
+    "PRECIOUS_METALS": {
+      "C1_bp": 0.98,
+      "C2_bp_60d": 1.26,
+      "C3_bp_60d": 1.54,
+      "tick_bp_median_60d": 0.56
+    },
+    "RATES": {
+      "C1_bp": 0.98,
+      "C2_bp_60d": 1.46,
+      "C3_bp_60d": 1.94,
+      "tick_bp_median_60d": 0.96
+    },
+    "SINGLE_STOCK": {
+      "C1_bp": 0.95,
+      "C2_bp_60d": 6.72,
+      "C3_bp_60d": 12.49,
+      "tick_bp_median_60d": 11.54
+    }
+  },
+  "snapshot": {
+    "rows": 24,
+    "collected_at": "2026-11-29T01:56:54+09:00"
+  },
+  "nh_commission_source": "https://www.nhsec.com/WMDoc.action?viewPage=/guestGuide/business/feeBuySell.jsp (read 2026-11-30)",
+  "llm_calls": 0,
+  "nh_calls": 0
+}
