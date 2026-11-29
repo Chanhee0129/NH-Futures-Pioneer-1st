@@ -1,0 +1,45 @@
+{
+  "_note": "Pre-registered 2026-11-29 before any H1/H2 return or backtest statistic was computed. Changes require a new version id; results of every version are kept.",
+  "version": "efl-design-v1",
+  "data": {
+    "futures_prices": "NH continuous front-month 1-minute (unadjusted, verified against basket-implied contract closes); NH Dec-26/Jan-27 contracts for the Nov roll and forward",
+    "exclude_days": ["last trading day of the front month (session ends 15:20)", "first trading day after it (continuous series switches contract)"],
+    "start": "20260528", "end": "20261127"
+  },
+  "splits": {
+    "train": ["20260528", "20260831"],
+    "validation": ["20260901", "20261015"],
+    "test": ["20261016", "20261127"],
+    "note": "parameters are chosen on train only; validation reported; test evaluated once"
+  },
+  "h1": {
+    "signal_times": ["1500"],
+    "robustness_signal_times": ["1430", "1515"],
+    "r_day": "F(close of bar starting T-1) / previous day 15:45 auction print - 1",
+    "entry": "open of bar starting T+1 (min) ; skipped if that bar does not exist",
+    "exit": "close of bar starting 15:33 (last bars before the 15:35 closing auction)",
+    "arms": {
+      "B0": "momentum: position = sign(r_day) if |r_day| > theta",
+      "B1": "reset pressure proxy: L(L-1) aggregated with UNIT assets (AUM history unavailable) / cumulative volume to T, relative to its trailing 20-day median at the same time; trade sign(r_day) if pressure ratio > kappa",
+      "B2": "B1 x disclosed futures share (mean of available fund baskets in force that day)",
+      "B3": "NOT EVALUATED — creations/redemptions and shares outstanding not available",
+      "PROPOSED": "NOT EVALUATED — needs AUM history and verified rules for all 16 funds"
+    },
+    "theta_grid": [0.0, 0.01, 0.02],
+    "kappa_grid": [0.0, 1.0, 1.5],
+    "selection": "maximise train net Sharpe under C3; ties -> simpler (smaller theta/kappa)",
+    "size": "1 contract per underlying per signal",
+    "multiple_testing": "Holm over the arm x underlying family on the test split"
+  },
+  "h2": {
+    "roll_rule": "index rule D-3..D, 25%/day (verified in PLUS -2x prospectus; KRX methodology)",
+    "spread": "F_far - F_near at the daily close, actual contract prices from fund baskets (valuation price = previous trading day close, verified vs NH)",
+    "event_stat": "delta spread from D-4 close (pre-window) when available, else D-3 close, to D-1 close; and D-1 -> D+? reversal is not observable (near contract expires at D)",
+    "arms": {"R0": "calendar only: long far / short near from D-4 close to D-1 close", "R1": "same, only if disclosed long-fund near holdings exceed short-fund near holdings (sign of net roll demand)", "R2": "NOT EVALUATED — needs AUM / shares outstanding", "PROPOSED": "NOT EVALUATED"},
+    "fills": "daily closing-auction prices — fill model UNVERIFIED; research-only, not tradable evidence",
+    "min_events_for_inference": 20
+  },
+  "gates": {
+    "gate4_trading_candidate": "test-split net Sharpe > 0 under C3 with 95% block-bootstrap CI of mean net PnL per trade > 0, Holm-adjusted p < 0.05, >= 30 test trades, positive in both underlyings, and positive in validation"
+  }
+}

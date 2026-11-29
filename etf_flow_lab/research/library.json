@@ -1,0 +1,25 @@
+{
+  "core": [
+    {"id": "KKS2026", "title": "Disclosed Futures Exposure and Asynchronous Closing Valuation: Evidence from Korean Daily-Reset ETFs", "authors": "Kang, Kim, Sun", "venue": "SSRN 7263138 (2026)", "url": "https://doi.org/10.2139/ssrn.7263138", "access": "ABSTRACT ONLY (SSRN 403)", "verified_findings": ["Creation baskets route a large, fund-varying share of directional notional through futures", "Within stock-date cells, higher leverage-weighted disclosed futures exposure -> more negative ETF close vs NAV gap when futures move after the close", "Market-level reset pressure aligns with futures more than cash over part of the afternoon (window-dependent)", "Post-close basis adjustment not specific to treated stocks"], "not_established": ["Actual hedge execution in futures", "Price impact / profitability"]},
+    {"id": "KKS2027", "title": "When NAV is marked after the ETF closes: Futures composition and closing gaps", "authors": "Kang, Kim, Sun", "venue": "Pacific-Basin Finance Journal 101 (2027) 103417", "url": "https://doi.org/10.1016/j.pacfin.2026.103417", "access": "METADATA ONLY (ScienceDirect 403)", "verified_findings": [], "not_established": ["Relation to the SSRN version beyond shared authors"]}
+  ],
+  "related": [
+    {"ref": "Cheng & Madhavan (2009) J. Investment Management", "finding": "LETF rebalancing demand L(L-1)Ar, always momentum-signed"},
+    {"ref": "Shum, Hejazi, Haryanto & Rodier (2016) Review of Finance", "finding": "LETF rebalancing amplifies late-day moves"},
+    {"ref": "Ivanov & Lenkey (2018) J. Financial Markets", "finding": "Flows offset much of mechanical rebalancing"},
+    {"ref": "Bessembinder, Carrion, Tuttle & Venkataraman (2016) JFE", "finding": "Predictable ETF futures rolls: temporary, small pressure; fast resiliency"},
+    {"ref": "Mou (2011) SSRN WP", "finding": "Front-running the GSCI roll"},
+    {"ref": "Petajisto (2017) FAJ", "finding": "ETF premiums partly stale-price artefacts"},
+    {"ref": "Ben-David, Franzoni & Moussawi (2018) JF", "finding": "ETF arbitrage transmits non-fundamental demand"},
+    {"ref": "Brunnermeier & Pedersen (2005) JF", "finding": "Predatory trading of predictable flows"},
+    {"ref": "Cushing & Madhavan (2000) JFM", "finding": "Closing price pressure and reversal"},
+    {"ref": "Hendershott & Menkveld (2014) JFE", "finding": "Price pressures from intermediary inventory"}
+  ],
+  "our_hypotheses": [
+    {"id": "R0", "statement": "gap = -FE x post-close futures return (replication of the abstract's central test)", "status": "REPLICATED (abstract level, 2 PLUS funds, 120 days)"},
+    {"id": "H1", "statement": "Reset-flow pressure predicts 15:01->15:33 futures returns beyond momentum", "status": "NOT SUPPORTED; NO-GO"},
+    {"id": "H2", "statement": "Roll demand predicts the calendar spread during the roll window", "status": "DATA LIMITED (9 events), no effect detected"},
+    {"id": "H3", "statement": "LLM rule extraction adds strategy-relevant information", "status": "Extraction accuracy improved (D2), strategy inputs unchanged"}
+  ],
+  "versions": {"research_design": "efl-design-v1", "extraction_prompt": "efl-extract-v1", "reference_labels": "ref-v1-20261129", "rule_parser": "D0 v1.1"}
+}

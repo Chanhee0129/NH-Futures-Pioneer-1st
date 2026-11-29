@@ -1,0 +1,22 @@
+{
+  "_note": "GPT-first policy (user amendment 2026-11-29). Paid conversion beyond the pilot cap needs a new user approval. Only public official disclosure text may be sent; never NH credentials, account data, private data or personal data.",
+  "external_calls_enabled": true,
+  "free_tokens_confirmed": false,
+  "free_tokens_note": "A project API key cannot read free-token eligibility; the user chose 'tiny pilot <= $0.50' on 2026-11-29. All calls are costed at list price.",
+  "caps": {"pilot_usd": 0.50, "track2_usd": 5.0, "project_usd": 50.0},
+  "primary_model": "gpt-6-luna",
+  "escalation_models": ["gpt-5.6-terra", "gpt-6.1-sol"],
+  "allowed_models": ["gpt-6-luna", "gpt-5.6-terra", "gpt-6.1-sol", "gpt-5.4-mini"],
+  "not_used": {"gemini-flash": "no key, no evidence that GPT fails in a way Flash fixes", "claude-opus": "not needed unless GPT models fail on hard cases"},
+  "allowed_purposes": ["disclosure_extraction_pilot", "disclosure_extraction_escalation"],
+  "routing": [
+    "1. D0 rule-based parser on every document (no LLM)",
+    "2. D1 gpt-6-luna on selected pages, JSON schema output, cached by content hash",
+    "3. D2 rule candidates + gpt-6-luna verification",
+    "4. escalate a field to gpt-5.6-terra / gpt-6.1-sol only for critical-field errors of gpt-6-luna on the SAME eval cases, few calls",
+    "5. verified results are cached; the live monitor never calls an LLM"
+  ],
+  "escalation_trigger": "gpt-6-luna has a critical financial-rule error (target_leverage, underlying_id, benchmark_type, roll fields) on at least one eval case",
+  "max_output_tokens": 6000,
+  "data_sharing_settings": "not changed by this project"
+}

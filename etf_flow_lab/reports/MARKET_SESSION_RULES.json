@@ -1,0 +1,174 @@
+{
+  "_meta": {
+    "version": "2026-11-29",
+    "timezone": "Asia/Seoul",
+    "sources": "research/sources/SOURCE_NOTES_KRX.md (KRX global spec page GLB0201040401 = OFFICIAL; KRX 2025 rule briefing via Hanwha = KRX-authored secondary; broker/news = 2ND)"
+  },
+  "kospi_cash": {
+    "opening_auction": [
+      "08:30",
+      "09:00"
+    ],
+    "continuous": [
+      "09:00",
+      "15:20"
+    ],
+    "closing_auction": [
+      "15:20",
+      "15:30"
+    ],
+    "post_close_closing_price_trading": [
+      "15:40",
+      "16:00"
+    ],
+    "after_market": {
+      "window": [
+        "16:00",
+        "20:00"
+      ],
+      "since": "2026-09-14",
+      "etf_included": "CONFLICTING sources, assumed NOT included",
+      "status": "2ND"
+    },
+    "status": "2ND"
+  },
+  "etf": {
+    "continuous": [
+      "09:00",
+      "15:20"
+    ],
+    "closing_auction": [
+      "15:20",
+      "15:30"
+    ],
+    "inav": "every 10 s in the regular session (2ND)",
+    "official_nav": "computed after the close; marks futures at their settlement/close (after 15:30) — the core paper's mechanism",
+    "pdf_publication": "announced before the open of the day it applies to (prospectus: '익영업일 영업개시전'); exact clock time UNVERIFIED; we use available_at = 08:00 KST",
+    "trading_unit": "1 share at launch; 1->20 shares announced for Sep-Nov 2026, in-force date UNVERIFIED"
+  },
+  "single_stock_futures": {
+    "opening_auction": [
+      "08:30",
+      "08:45"
+    ],
+    "continuous": [
+      "08:45",
+      "15:35"
+    ],
+    "closing_auction": [
+      "15:35",
+      "15:45"
+    ],
+    "closing_price_time": "15:45",
+    "last_trading_day": {
+      "continuous": [
+        "08:45",
+        "15:20"
+      ],
+      "closing_auction": null,
+      "note": "no closing auction on LTD (KRX briefing for ETF/sector futures, 'same as current'; applied to stock futures = UNVERIFIED inference)"
+    },
+    "night_session": "NOT traded (OFFICIAL, KRX Night Session Guide 2025-04)",
+    "multiplier": 10,
+    "tick_table_krw": [
+      [
+        2000,
+        1
+      ],
+      [
+        5000,
+        5
+      ],
+      [
+        20000,
+        10
+      ],
+      [
+        50000,
+        50
+      ],
+      [
+        200000,
+        100
+      ],
+      [
+        500000,
+        500
+      ],
+      [
+        null,
+        1000
+      ]
+    ],
+    "contract_months": "2 non-quarterly + 4 quarterly (since 2024-04-22)",
+    "last_trading_day_rule": "2nd Thursday, moved earlier on a holiday",
+    "settlement": "cash, T+1 (2ND); final price = underlying close on LTD (2ND, UNVERIFIED)",
+    "price_limits": "staged +-10/20/30%; real-time 3% band for KOSPI200 constituents (2ND)",
+    "status": "OFFICIAL except where noted"
+  },
+  "segments_distinguished": {
+    "cash_continuous": "09:00-15:20",
+    "cash_close_determination": "15:20-15:30 auction",
+    "futures_continuous": "08:45-15:35",
+    "futures_closing_auction": "15:35-15:45 (single price; NOT modelled as continuous fills)",
+    "expiry_day_short_session": "08:45-15:20, no auction",
+    "special_days": "2026-01-02 derivatives open 09:45 (2ND); exam day / year-end delays to be checked per date",
+    "nh_order_support": "NOT verified — NH DEMO order windows were not tested (no orders allowed in this project)"
+  },
+  "backtest_conventions": {
+    "signal_bar": "1-minute bar START timestamps (NH chart-minute); a signal at T uses bars that START before T and are complete",
+    "entry": "open of the first bar starting at or after T + 1 minute (continuous session only)",
+    "exit_latest": "close of the 15:33 bar (last full continuous bar before 15:35); auction fills are not simulated",
+    "expiry_day": "positions in the expiring contract must be flat by the 15:19 bar close",
+    "missing_bar": "no trade in that minute = no fill; trade is skipped and counted, never filled at a synthetic price"
+  },
+  "calendar_2026_non_trading_weekdays": [
+    "2026-01-01",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-03-02",
+    "2026-05-01",
+    "2026-05-05",
+    "2026-05-25",
+    "2026-06-03",
+    "2026-07-17",
+    "2026-08-17",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-10-05",
+    "2026-10-09",
+    "2026-12-25",
+    "2026-12-31"
+  ],
+  "stock_futures_ltd_2026": [
+    "2026-01-08",
+    "2026-02-12",
+    "2026-03-12",
+    "2026-04-09",
+    "2026-05-14",
+    "2026-06-11",
+    "2026-07-09",
+    "2026-08-13",
+    "2026-09-10",
+    "2026-10-08",
+    "2026-11-12",
+    "2026-12-10"
+  ],
+  "note_2026_11_29": "Sunday — no quotes expected; absence of quotes today is not evidence of non-tradability.",
+  "special_sessions": {
+    "20261119": {
+      "reason": "CSAT (수능) day: KRX sessions shifted +1h",
+      "cash_close": "16:30",
+      "futures_close_auction": [
+        "16:35",
+        "16:45"
+      ],
+      "evidence": "NH 1-min bars: continuous bars 15:35-16:34, auction print at 16:45 (both stocks)"
+    },
+    "20260102": {
+      "reason": "year-opening delayed open (derivatives 09:45)",
+      "evidence": "2ND"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.venv/
+data/raw/
+data/private/
+artifacts/raw/
+artifacts/llm/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/site_snapshot/
+# derived market / manager data (redistribution terms unknown) — see reports/DATA_MANIFEST.json
+artifacts/data/
+artifacts/graph/snapshots/
+artifacts/llm/raw_local/
+artifacts/research/*.parquet
+artifacts/research/*.csv
+artifacts/audit/
+artifacts/trading/
+artifacts/*.log
+.env

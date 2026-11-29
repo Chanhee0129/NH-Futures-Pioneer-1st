@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "version": "ref-v1-20261129",
+    "label_status": "SOURCE_VERIFIED_REFERENCE",
+    "label_status_note": "Each label was set by the analyst (Claude Code) after reading the cited page text of the official prospectus (PyMuPDF text). No human has reviewed these labels, so they are NOT Human-verified Gold. null = the prospectus does not state the field (a correct extraction must return null).",
+    "fields": {
+      "target_leverage": "int: daily multiple of the benchmark (+2 / -2)",
+      "underlying_id": "KRX stock code of the single underlying",
+      "benchmark_index": "benchmark index name (scored after removing spaces and a trailing parenthetical qualifier like (PR) / (시장가격))",
+      "benchmark_type": "SPOT (stock index) | FUTURES (stock-futures index)",
+      "futures_usage_type": "STOCK_AND_FUTURES (stock and stock-related derivatives are main assets) | FUTURES_MAIN (derivatives are the main assets)",
+      "reset_timing": "MARKET_CLOSE when the document states the portfolio is rebalanced at market close; else null",
+      "roll_target_contract": "NEXT_MONTH | NEXT_OR_DEFERRED_MONTH | null",
+      "roll_start_offset": "int trading days relative to the near-month last trading day at which rolling starts, or null",
+      "roll_end_offset": "int trading days relative to LTD at which rolling ends, or null",
+      "roll_weights": "list of daily roll fractions, or null",
+      "creation_unit": "int shares per creation unit",
+      "effective_date": "증권신고서 효력발생일 (document effective date), YYYY-MM-DD"
+    },
+    "splits": {"dev": ["0195R0", "0194M0", "0193K0"], "eval": ["0198B0", "0198D0", "0195S0", "0194T0", "0193L0"]}
+  },
+  "labels": {
+    "0198B0": {"doc": "0198B0_PROSPECTUS", "target_leverage": [2, 4], "underlying_id": ["005930", 4], "benchmark_index": ["KRX삼성전자선물지수", 4], "benchmark_type": ["FUTURES", 4], "futures_usage_type": ["FUTURES_MAIN", 4], "reset_timing": ["MARKET_CLOSE", 8], "roll_target_contract": ["NEXT_OR_DEFERRED_MONTH", 8], "roll_start_offset": [null, null], "roll_end_offset": [null, null], "roll_weights": [null, null], "creation_unit": [5000, 42], "effective_date": ["2026-07-31", 1]},
+    "0198D0": {"doc": "0198D0_PROSPECTUS", "target_leverage": [2, 4], "underlying_id": ["000660", 4], "benchmark_index": ["KRXSK하이닉스선물지수", 4], "benchmark_type": ["FUTURES", 4], "futures_usage_type": ["FUTURES_MAIN", 4], "reset_timing": ["MARKET_CLOSE", 8], "roll_target_contract": ["NEXT_OR_DEFERRED_MONTH", 8], "roll_start_offset": [null, null], "roll_end_offset": [null, null], "roll_weights": [null, null], "creation_unit": [5000, 42], "effective_date": ["2026-07-31", 1]},
+    "0195R0": {"doc": "0195R0_PROSPECTUS", "target_leverage": [2, 6], "underlying_id": ["005930", 6], "benchmark_index": ["KRX삼성전자지수", 6], "benchmark_type": ["SPOT", 6], "futures_usage_type": ["STOCK_AND_FUTURES", 3], "reset_timing": ["MARKET_CLOSE", 22], "roll_target_contract": ["NEXT_MONTH", 22], "roll_start_offset": [null, null], "roll_end_offset": [null, null], "roll_weights": [null, null], "creation_unit": [25000, 12], "effective_date": ["2026-07-16", 1]},
+    "0195S0": {"doc": "0195S0_PROSPECTUS", "target_leverage": [2, 6], "underlying_id": ["000660", 6], "benchmark_index": ["KRXSK하이닉스지수", 6], "benchmark_type": ["SPOT", 6], "futures_usage_type": ["STOCK_AND_FUTURES", 3], "reset_timing": ["MARKET_CLOSE", 22], "roll_target_contract": ["NEXT_MONTH", 22], "roll_start_offset": [null, null], "roll_end_offset": [null, null], "roll_weights": [null, null], "creation_unit": [25000, 12], "effective_date": ["2026-07-16", 1]},
+    "0194M0": {"doc": "0194M0_PROSPECTUS", "target_leverage": [2, 10], "underlying_id": ["005930", 10], "benchmark_index": ["KRX삼성전자지수", 10], "benchmark_type": ["SPOT", 10], "futures_usage_type": ["STOCK_AND_FUTURES", 11], "reset_timing": ["MARKET_CLOSE", 11], "roll_target_contract": ["NEXT_MONTH", 11], "roll_start_offset": [-3, 11], "roll_end_offset": [null, 11], "roll_weights": [null, null], "creation_unit": [25000, 49], "effective_date": ["2026-08-13", 1]},
+    "0194T0": {"doc": "0194T0_PROSPECTUS", "target_leverage": [2, 10], "underlying_id": ["000660", 10], "benchmark_index": ["KRXSK하이닉스지수", 10], "benchmark_type": ["SPOT", 10], "futures_usage_type": ["STOCK_AND_FUTURES", 11], "reset_timing": ["MARKET_CLOSE", 11], "roll_target_contract": ["NEXT_MONTH", 11], "roll_start_offset": [-3, 11], "roll_end_offset": [null, 11], "roll_weights": [null, null], "creation_unit": [25000, 49], "effective_date": ["2026-08-13", 1]},
+    "0193K0": {"doc": "0193K0_PROSPECTUS", "target_leverage": [2, 6], "underlying_id": ["005930", 6], "benchmark_index": ["KRX삼성전자지수", 6], "benchmark_type": ["SPOT", 6], "futures_usage_type": ["STOCK_AND_FUTURES", 6], "reset_timing": [null, null], "roll_target_contract": ["NEXT_MONTH", 12], "roll_start_offset": [null, null], "roll_end_offset": [null, null], "roll_weights": [null, null], "creation_unit": [25000, 17], "effective_date": ["2026-05-21", 1]},
+    "0193L0": {"doc": "0193L0_PROSPECTUS", "target_leverage": [-2, 6], "underlying_id": ["005930", 6], "benchmark_index": ["KRX삼성전자선물지수", 6], "benchmark_type": ["FUTURES", 6], "futures_usage_type": ["FUTURES_MAIN", 6], "reset_timing": [null, null], "roll_target_contract": ["NEXT_MONTH", 6], "roll_start_offset": [-3, 6], "roll_end_offset": [0, 6], "roll_weights": [[0.25, 0.25, 0.25, 0.25], 6], "creation_unit": [20000, 16], "effective_date": ["2026-05-14", 1]}
+  },
+  "notes": {
+    "0193L0": "Index roll table (보유비중/교체비중 D-3..D) is printed in the fund prospectus; benchmark is the futures index KRX 삼성전자 선물지수 and the fund targets -2x of it (resolves the web-page conflict about FGX09P).",
+    "0193L0_cu": "Prospectus states CU 20,000 shares; manager web listing showed 25,000 — the prospectus value is the label.",
+    "0194M0": "Fund-level roll: near->next month, split execution starting 3 business days before expiry; end day not stated (null).",
+    "0198B0": "Roll target stated as '차근월물 또는 원월물' (next or deferred month); index roll weights are not in this prospectus (they are in the KRX methodology).",
+    "0193K0": "Roll statement is the generic risk text '차기(次期)선물'; no market-close rebalancing sentence found in the text layer.",
+    "effective_date": "Every prospectus here was prepared/effective after listing (2026-05-27) except PLUS (05-14/05-21). Rules from later versions must not be applied to earlier dates without flagging."
+  }
+}

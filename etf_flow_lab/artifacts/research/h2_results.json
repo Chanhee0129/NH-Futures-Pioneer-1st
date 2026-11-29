@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-11-29T11:39:44+09:00",
+  "design_version": "efl-design-v1",
+  "n_roll_events_total": 14,
+  "n_events_with_spread": 9,
+  "min_events_for_inference": 20,
+  "status": "DATA_LIMITED",
+  "disclosed_roll_timing_first_offset": {
+    "0193K0": [
+      [
+        -2,
+        6
+      ]
+    ],
+    "0193L0": [
+      [
+        -3,
+        6
+      ]
+    ],
+    "0194M0": [
+      [
+        -3,
+        5
+      ],
+      [
+        -2,
+        1
+      ]
+    ],
+    "0194T0": [
+      [
+        -3,
+        5
+      ],
+      [
+        -2,
+        1
+      ]
+    ],
+    "0197W0": [
+      [
+        -2,
+        1
+      ]
+    ],
+    "0197X0": [
+      [
+        -2,
+        1
+      ]
+    ]
+  },
+  "d_spread_bps": {
+    "mean": 3.027423848970757,
+    "median": -3.089988635087851e-12,
+    "positive": 3,
+    "n": 9,
+    "block_ci95_mean": [
+      -22.41867533082802,
+      29.80688674447445
+    ]
+  },
+  "R0_calendar_spread_research_only": {
+    "C0": {
+      "n": 9,
+      "gross_krw": -15000.98610829038,
+      "net_krw": -15000.98610829038,
+      "mean_net_krw": -1666.7762342544868
+    },
+    "C1": {
+      "n": 9,
+      "gross_krw": -15000.98610829038,
+      "net_krw": -38713.657124977515,
+      "mean_net_krw": -4301.517458330835
+    },
+    "C2": {
+      "n": 9,
+      "gross_krw": -15000.98610829038,
+      "net_krw": -164713.65712497753,
+      "mean_net_krw": -18301.517458330836
+    },
+    "C3": {
+      "n": 9,
+      "gross_krw": -15000.98610829038,
+      "net_krw": -416713.6571249775,
+      "mean_net_krw": -46301.51745833083
+    },
+    "C4": {
+      "n": 9,
+      "gross_krw": -15000.98610829038,
+      "net_krw": -818426.3281416646,
+      "mean_net_krw": -90936.25868240718
+    }
+  },
+  "fills": "closing-auction prices; fill model UNVERIFIED -> not tradable evidence",
+  "R1": "not separately evaluable: net long/short roll demand sign cannot be computed without shares outstanding",
+  "R2": "NOT EVALUATED (AUM)",
+  "PROPOSED": "NOT EVALUATED"
+}

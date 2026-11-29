@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-11-29T11:58:51+09:00",
+  "kpi": {
+    "etfs_total": 16,
+    "etfs_with_data": 6,
+    "etfs_with_nav": 2,
+    "futures_contracts_mapped": 12,
+    "rules_verified_fields": 96,
+    "doc_coverage": "8 / 16",
+    "valid_strategies": 0,
+    "external_llm_usd": 0.026868,
+    "external_llm_calls": 16,
+    "local_llm": "Qwen3-8B 로컬 벤치마크 (0 USD) · 운영 추출은 GPT-first"
+  },
+  "gates": {
+    "G1_data_ready": "DATA LIMITED",
+    "G2_mechanism": "PARTIAL: R0 replicated; H1/H2 not supported",
+    "G3_llm_value": "LIMITED: D2 most accurate extraction, no change to strategy inputs",
+    "G4_trading_candidate": "FAILED (NO-GO)"
+  },
+  "r0_verdict": "REPLICATED_ABSTRACT_LEVEL",
+  "h2_status": "DATA_LIMITED",
+  "extraction": {
+    "D0": {
+      "all": {
+        "cases": 96,
+        "field_accuracy": 0.9479,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 0.9583,
+        "evidence_page_accuracy": 0.7857,
+        "quote_grounding_rate": 1.0,
+        "omission_rate": 0.0267,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "eval": {
+        "cases": 60,
+        "field_accuracy": 0.95,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 0.9333,
+        "evidence_page_accuracy": 0.8222,
+        "quote_grounding_rate": 1.0,
+        "omission_rate": 0.0208,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "dev": {
+        "cases": 36,
+        "field_accuracy": 0.9444,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.72,
+        "quote_grounding_rate": 1.0,
+        "omission_rate": 0.037,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "usd_list_price": 0,
+      "mean_latency_s": 0.012,
+      "schema_error_docs": 0,
+      "evaluated_at": "2026-11-29T11:31:21+09:00"
+    },
+    "D1:gpt-6-luna": {
+      "all": {
+        "cases": 96,
+        "field_accuracy": 0.9062,
+        "numeric_accuracy": 0.8,
+        "date_condition_accuracy": 0.9792,
+        "evidence_page_accuracy": 0.6212,
+        "quote_grounding_rate": 0.9091,
+        "omission_rate": 0.12,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "eval": {
+        "cases": 60,
+        "field_accuracy": 0.9167,
+        "numeric_accuracy": 0.8,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.5814,
+        "quote_grounding_rate": 0.907,
+        "omission_rate": 0.1042,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "dev": {
+        "cases": 36,
+        "field_accuracy": 0.8889,
+        "numeric_accuracy": 0.8,
+        "date_condition_accuracy": 0.9444,
+        "evidence_page_accuracy": 0.6957,
+        "quote_grounding_rate": 0.913,
+        "omission_rate": 0.1481,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "tokens_in": 106772,
+      "tokens_out": 5320,
+      "usd_list_price": 0.012537,
+      "mean_latency_s": 5.436,
+      "schema_error_docs": 0,
+      "evaluated_at": "2026-11-29T11:32:31+09:00"
+    },
+    "D2:gpt-6-luna": {
+      "all": {
+        "cases": 96,
+        "field_accuracy": 0.9792,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.7808,
+        "quote_grounding_rate": 0.9315,
+        "omission_rate": 0.0267,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "eval": {
+        "cases": 60,
+        "field_accuracy": 0.9667,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.8261,
+        "quote_grounding_rate": 0.9565,
+        "omission_rate": 0.0417,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "dev": {
+        "cases": 36,
+        "field_accuracy": 1.0,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.7037,
+        "quote_grounding_rate": 0.8889,
+        "omission_rate": 0.0,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "tokens_in": 118643,
+      "tokens_out": 6765,
+      "usd_list_price": 0.014331,
+      "mean_latency_s": 5.89,
+      "schema_error_docs": 0,
+      "evaluated_at": "2026-11-29T11:33:20+09:00"
+    },
+    "D1:local:qwen3:8b-q4_K_M": {
+      "all": {
+        "cases": 96,
+        "field_accuracy": 0.8646,
+        "numeric_accuracy": 0.775,
+        "date_condition_accuracy": 0.8958,
+        "evidence_page_accuracy": 0.629,
+        "quote_grounding_rate": 0.507,
+        "omission_rate": 0.1333,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "eval": {
+        "cases": 60,
+        "field_accuracy": 0.85,
+        "numeric_accuracy": 0.76,
+        "date_condition_accuracy": 0.8667,
+        "evidence_page_accuracy": 0.641,
+        "quote_grounding_rate": 0.4773,
+        "omission_rate": 0.1458,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "dev": {
+        "cases": 36,
+        "field_accuracy": 0.8889,
+        "numeric_accuracy": 0.8,
+        "date_condition_accuracy": 0.9444,
+        "evidence_page_accuracy": 0.6087,
+        "quote_grounding_rate": 0.5556,
+        "omission_rate": 0.1111,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "tokens_in": 114188,
+      "tokens_out": 10350,
+      "usd_list_price": 0,
+      "mean_latency_s": 15.248,
+      "schema_error_docs": 0,
+      "evaluated_at": "2026-11-29T11:45:25+09:00"
+    },
+    "D2:local:qwen3:8b-q4_K_M": {
+      "all": {
+        "cases": 96,
+        "field_accuracy": 0.9688,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 0.9583,
+        "evidence_page_accuracy": 0.7639,
+        "quote_grounding_rate": 0.5867,
+        "omission_rate": 0.0,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "eval": {
+        "cases": 60,
+        "field_accuracy": 0.9667,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 0.9333,
+        "evidence_page_accuracy": 0.8043,
+        "quote_grounding_rate": 0.5625,
+        "omission_rate": 0.0,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 2
+      },
+      "dev": {
+        "cases": 36,
+        "field_accuracy": 0.9722,
+        "numeric_accuracy": 1.0,
+        "date_condition_accuracy": 1.0,
+        "evidence_page_accuracy": 0.6923,
+        "quote_grounding_rate": 0.6296,
+        "omission_rate": 0.0,
+        "unsupported_generation_rate": 0.0,
+        "critical_rule_errors": 0
+      },
+      "tokens_in": 127448,
+      "tokens_out": 10270,
+      "usd_list_price": 0,
+      "mean_latency_s": 15.316,
+      "schema_error_docs": 0,
+      "evaluated_at": "2026-11-29T11:47:28+09:00"
+    }
+  }
+}

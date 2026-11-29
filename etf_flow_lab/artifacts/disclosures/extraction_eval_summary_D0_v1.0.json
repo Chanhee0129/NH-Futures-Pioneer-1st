@@ -1,0 +1,43 @@
+{
+  "D0": {
+    "all": {
+      "cases": 96,
+      "field_accuracy": 0.7917,
+      "numeric_accuracy": 0.9,
+      "date_condition_accuracy": 0.7083,
+      "evidence_page_accuracy": 0.7455,
+      "quote_grounding_rate": 1.0,
+      "omission_rate": 0.08,
+      "unsupported_generation_rate": 0.0,
+      "critical_rule_errors": 2
+    },
+    "eval": {
+      "cases": 60,
+      "field_accuracy": 0.7667,
+      "numeric_accuracy": 0.88,
+      "date_condition_accuracy": 0.6667,
+      "evidence_page_accuracy": 0.7941,
+      "quote_grounding_rate": 1.0,
+      "omission_rate": 0.0833,
+      "unsupported_generation_rate": 0.0,
+      "critical_rule_errors": 2
+    },
+    "dev": {
+      "cases": 36,
+      "field_accuracy": 0.8333,
+      "numeric_accuracy": 0.9333,
+      "date_condition_accuracy": 0.7778,
+      "evidence_page_accuracy": 0.6667,
+      "quote_grounding_rate": 1.0,
+      "omission_rate": 0.0741,
+      "unsupported_generation_rate": 0.0,
+      "critical_rule_errors": 0
+    },
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "usd_list_price": 0,
+    "mean_latency_s": 0.01,
+    "schema_error_docs": 0,
+    "evaluated_at": "2026-11-29T11:30:53+09:00"
+  }
+}
