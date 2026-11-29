@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-29T23:42:20+09:00",
+  "config": {
+    "products": [
+      "코스피200",
+      "미국달러",
+      "삼성전자",
+      "SK하이닉스",
+      "10년국채"
+    ],
+    "window": [
+      "2025-03-03",
+      "2025-03-24"
+    ],
+    "factor": "B0-MOM5 (cumret 5) on MAIN series",
+    "rules": "independent code: no import of kr_eval/backtest. Signal on D close; available D+1 13:00 KST; entry at the D+1 close in the contract that is MAIN on D+1; exit at the D+2 close of the same contract; integer contracts from 1bn KRW split equally over the selected longs/shorts (top/bottom 2 of 5); commission 0.0025% of notional per side, half spread 0.5 tick per side, slippage 0.5 tick per side",
+    "reconciliation": "the same weights and costs run through kr_eval.evaluate_factor (continuous weights); per-day difference reported"
+  },
+  "trades": 30,
+  "signal_days": 15,
+  "max_abs_diff_continuous_vs_engine": 0.004215841144309396,
+  "days_with_roll_between_entry_and_exit": 2,
+  "mean_abs_integer_vs_continuous": 5.877465542557724e-05,
+  "reference_cost_round_trip_mean_krw": 1240543.3275000001,
+  "engine_turnover_mean": 1.7333333333333334,
+  "known_answer_tests": {
+    "predictive_D2": {
+      "primary_C0_sharpe": 136.57216436763196,
+      "expected": "strongly positive"
+    },
+    "random_iid": {
+      "n": 200,
+      "mean_sharpe": 0.046447716964140635,
+      "std_sharpe": 0.562816988041963,
+      "share_t_gt_2": 0.05,
+      "expected": "mean ~0, std ~ 1/sqrt(years) = 0.58"
+    },
+    "reversal_ar1_phi_-0.3": {
+      "lag0_C0_sharpe": 22.287198829587826,
+      "primary_D2_C0_sharpe": -6.4536245114189645,
+      "expected": "lag0 strongly positive (corr -phi); D+2 negative (corr of -R_t with R_t+2 = -phi^2 = -0.09)"
+    },
+    "roll_gap": {
+      "primary_C0_ann_return": null,
+      "expected": "0 (gaps are not booked as returns)"
+    }
+  },
+  "random_factors_real_krx": {
+    "n": 200,
+    "primary_C0": {
+      "mean": -0.019564858717120073,
+      "std": 0.3650684398748047,
+      "p05": -0.6252244373656595,
+      "p95": 0.5496905975811873
+    },
+    "lag0_C0": {
+      "mean": 0.039951696373523686,
+      "std": 0.369912299179962
+    },
+    "theoretical_std_if_no_edge": 0.38580849973045517,
+    "mean_t_stat": -0.7579096279358839
+  },
+  "llm_calls": 0,
+  "nh_calls": 0
+}

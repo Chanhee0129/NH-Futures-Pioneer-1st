@@ -1,0 +1,45 @@
+{
+  "_comment": "Track 1 retrospective forensic audit — written 2026-11-30 BEFORE running any of the analyses below. Separate from kr-protocol-1.0 (frozen results are not changed). Everything here is retrospective/exploratory on data already seen; nothing is a final strategy.",
+  "version": "forensic-1.0",
+  "base_commit": "e852fec",
+  "reference_engine": {
+    "products": ["코스피200", "미국달러", "삼성전자", "SK하이닉스", "10년국채"],
+    "window": ["2025-03-03", "2025-03-24"],
+    "factor": "B0-MOM5 (cumret 5) on MAIN series",
+    "rules": "independent code: no import of kr_eval/backtest. Signal on D close; available D+1 13:00 KST; entry at the D+1 close in the contract that is MAIN on D+1; exit at the D+2 close of the same contract; integer contracts from 1bn KRW split equally over the selected longs/shorts (top/bottom 2 of 5); commission 0.0025% of notional per side, half spread 0.5 tick per side, slippage 0.5 tick per side",
+    "reconciliation": "the same weights and costs run through kr_eval.evaluate_factor (continuous weights); per-day difference reported"
+  },
+  "synthetic_tests": {
+    "predictive": "factor = true return of D+2 -> strongly positive gross",
+    "random": "200 random factors on the real KRX panel and on i.i.d. synthetic returns -> gross Sharpe distribution centred on 0",
+    "reversal": "AR(1) returns with phi = -0.3, factor = -ret -> positive at lag0, near zero at D+2",
+    "roll": "price gap at each roll in raw levels; factor = 5-day price change on raw levels vs same-contract returns -> the engine must not book the gap"
+  },
+  "b1r_root_cause": {
+    "metric": "median lag0 (close D -> close D+1, diagnostic only) long-short gross Sharpe of the 7 B1R factors, KR_PAPER",
+    "controls": ["settlement price instead of last trade for futures close", "only series in the top 30% of trailing 20-day volume", "drop the 5 sessions before each contract's last trade",
+                  "drop the last 3 sessions of December (ex-dividend)", "keep corporate-action masks off / on", "MAIN series only", "winsorise factor values at 1/99%",
+                  "non-stock series only (index/FX/rates: spot closes 15:30-15:45 differently)", "replace the next-day futures return by the next-day spot return"],
+    "polarity": "sign decided only on 2020-01-03..2022-12-30 (training) vs sign from the full sample (exploratory, flagged); never the evaluation period's own sign"
+  },
+  "signal_decay": {
+    "horizons": {"h0_same_day": "R_D (diagnostic: uses the return already in the signal)", "overnight": "ln(open_D+1 / close_D) same contract (diagnostic: needs entry at the D close)",
+                 "intraday_D1": "ln(close_D+1 / open_D+1) (executable with NH data, not with data.go.kr)", "primary": "R_D+2 (executable)",
+                 "next5": "sum R_D+2..D+6", "next20": "sum R_D+2..D+21"},
+    "metrics": ["IC (Pearson)", "rank IC", "quintile mean returns and Q5-Q1", "share of positive IC days", "lag-1 rank autocorrelation of the factor"]
+  },
+  "costs": {"models": {"paper_2p5bp": "0.025% per side", "commission_only": "0.0025% per side", "tick_C_KR": "0.0025% + 1 tick per side (frozen protocol)",
+                        "hl_spread": "0.0025% + half of the Abdi-Ranaldo (2017) high-low effective spread estimate per series (20-day median)"},
+            "checks": ["multiplier double counting", "round-trip double counting", "holding cost", "roll cost (missing in kr_eval)", "notional vs capital", "order size vs traded value", "NH DEMO capital"]},
+  "suitability": {
+    "exposures": ["beta to KOSPI200 MAIN futures (60-day, information < t)", "liquidity (20-day traded value)", "days to expiry", "December ex-dividend window", "futures/spot gap", "carry-adjusted basis vs theoretical (rate from FRED Korea 3M interbank, no dividends -> biased, labelled)"],
+    "exploratory_factors": {"MOM_12_1": "cumret 250 minus cumret 20", "MOM_6_1": "cumret 120 minus cumret 20", "REV_5": "-cumret 5", "REV_20": "-cumret 20",
+                            "OI_CHG_5": "open interest / lag 5 - 1", "PREM_LEVEL": "prem", "LIQ": "-log 20-day mean amount"},
+    "neutralisation": ["market-neutral: each position hedged with KOSPI200 MAIN futures by its 60-day beta", "sector-neutral: NOT POSSIBLE (no sector map in the data.go.kr derivative API) -> reported as DATA LIMITED"]
+  },
+  "rebalancing": {"variants": ["daily (paper)", "weekly (Monday signals held 5 sessions)", "monthly (first session signals held to next month)", "band: enter top/bottom 10%, keep until outside top/bottom 30%"],
+                  "rule": "all variants on all candidates; reported side by side; the best variant is not a strategy"},
+  "ablation": ["paper-like ideal: lag0, no cost", "executable NH timing (D+1 open)", "data.go.kr publication delay (D+1 close)", "training-only polarity",
+               "paper cost 2.5bp", "C_KR cost", "weekly turnover", "market-neutral", "corporate-action masks", "roll cost added"],
+  "llm_calls": 0, "nh_orders": 0
+}
