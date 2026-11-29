@@ -1,0 +1,86 @@
+{
+ "frozen_at": "2026-11-29T22:58:25+09:00",
+ "protocol_version": "kr-protocol-1.0",
+ "git_head_at_freeze": "0099960fef0b5b6dbdeaae90814d21826ff2af96",
+ "files": {
+  "artifacts/track1_dataset/kr/kr_panel.parquet": {
+   "sha256": "c3bb7f8c83ae9c78f5186325e2e7b52dea8431242dba036d7d449e31f7d93939",
+   "bytes": 23352117
+  },
+  "artifacts/track1_dataset/kr/kr_pit_eligibility.parquet": {
+   "sha256": "8bbffa0c6f2a032cc45a485c78330754f45070a2f0da216eef916acefc628173",
+   "bytes": 489157
+  },
+  "artifacts/track1_dataset/kr/kr_contracts.parquet": {
+   "sha256": "895ca97c51c539326e032ed9a9a9f884077baf5cb4c821244da451039cbf7f9d",
+   "bytes": 204100
+  },
+  "artifacts/track1_dataset/kr/kr_futures_all_rows.parquet": {
+   "sha256": "4e3b1db44fb82118bc792626d505650ca1e5e4b14aba1805cb6d683a620ae3ab",
+   "bytes": 74847888
+  },
+  "configs/track1_kr.json": {
+   "sha256": "9167e884684f6bbb239b1abf9a2c01e4bc144f3a9503871fc52d55eddaaede2f",
+   "bytes": 3634
+  },
+  "configs/track1_kr_protocol.json": {
+   "sha256": "52fda567336eccb9881a8a2a8160ccfd2ef9877002bdf0474e93bdea8a52ed61",
+   "bytes": 4790
+  },
+  "track1/kr_dataset.py": {
+   "sha256": "e4a6f1aec09bde4f5eb784d1baca545a7dcc913add3b054e82b20585513ee7a1",
+   "bytes": 14021
+  },
+  "track1/kr_collect.py": {
+   "sha256": "b75dbb34edc9c162df1cb14d9f4f54a2a4b058f782470988957fa18403a791de",
+   "bytes": 4214
+  },
+  "track1/datagokr.py": {
+   "sha256": "808c85fae05dd79972778b44b9578d5f84c9fbdfe46c30b4641c8cf40dc1fa76",
+   "bytes": 5672
+  }
+ },
+ "summary": {
+  "generated_at": "2026-11-29T22:33:45+09:00",
+  "source": "data.go.kr FSC derivative price API (KRX), KOGL type 4",
+  "first_date": "2020-01-03",
+  "last_date": "2026-11-26",
+  "years": 6.9,
+  "products_nominal": 381,
+  "contracts_used": 18186,
+  "contracts_in_api": 20043,
+  "stale_rows_dropped": 6667,
+  "products_by_class": {
+   "EQUITY_INDEX": 23,
+   "ETF": 9,
+   "FX": 4,
+   "PRECIOUS_METALS": 1,
+   "RATES": 5,
+   "SINGLE_STOCK": 338,
+   "VOLATILITY": 1
+  },
+  "series_ever_eligible": 478,
+  "series_nominal": 755,
+  "main_ever_eligible": 355,
+  "second_ever_eligible": 123,
+  "median_daily_series_eligible": 214.0,
+  "median_daily_main_eligible": 190.0,
+  "median_daily_second_eligible": 26.0,
+  "median_daily_products_with_main_and_second": 26.0,
+  "median_daily_main_non_stock": 16.0,
+  "coverage_ok_rows": {
+   "spot_price": 1.0,
+   "amount_gt0": 1.0,
+   "open_interest": 1.0,
+   "settlement": 1.0,
+   "ohlc": 1.0
+  },
+  "roll_days": 35154,
+  "rows_ok": 542382,
+  "rows_total": 615509,
+  "runtime_s": 330.42381,
+  "llm_calls": 0,
+  "nh_calls": 0
+ },
+ "note": "data files are git-ignored (KOGL type 4); these hashes let anyone with the same data.go.kr pull verify the frozen panel"
+}

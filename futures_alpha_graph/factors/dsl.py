@@ -10,7 +10,12 @@ Data accessors (product codes are string literals, e.g. "MCL", "6E"):
   vol("X")   5-minute volume
   rng("X")   log(high/low) of the bar
   op/hi/lo/cl("X")  open/high/low/close on the same back-adjusted scale as px (cl == px)
-  amt("X")   traded amount = volume x close x contract multiplier in USD (derived; daily track only)
+  amt("X")   traded amount = volume x close x contract multiplier in USD (derived; daily track only); in the KRX
+             track it is the exchange-reported traded value (data.go.kr trPrc, KRW)
+  KRX track only (frames that carry these columns; other tracks raise DSLError):
+  spot("X")  underlying (spot) price of the same day      basis("X")  spot - futures
+  prem("X")  futures premium/discount (futures - spot) / spot
+  oi("X")    open interest                                cl2("X")    second-contract close (extended schema)
 Operators (all strictly causal: windows end at the current bar, lags must be >= 1):
   lag(x,n) diff(x,n) ts_mean(x,n) ts_std(x,n) ts_sum(x,n) zscore(x,n) ts_max(x,n) ts_min(x,n) ewm(x,n)
   ts_corr(x,y,n) ts_beta(y,x,n) resid(y,x,n) cumret("X",n) ts_rank(x,n)
@@ -27,7 +32,9 @@ import numpy as np
 import pandas as pd
 
 ACCESSORS = {"px": "adj_close", "ret": "ret", "vol": "volume", "rng": "rng", "cl": "adj_close", "op": "adj_open",
-             "hi": "adj_high", "lo": "adj_low", "amt": "amount"}
+             "hi": "adj_high", "lo": "adj_low", "amt": "amount",
+             "spot": "spot", "basis": "basis", "prem": "prem", "oi": "open_interest", "cl2": "close2"}
+OPTIONAL_COLUMNS = {"spot", "basis", "prem", "oi", "cl2"}        # present only in KRX frames
 WINDOW_FUNCS = {"lag", "diff", "ts_mean", "ts_std", "ts_sum", "zscore", "ts_max", "ts_min", "ewm", "ts_rank"}
 PAIR_WINDOW_FUNCS = {"ts_corr", "ts_beta", "resid"}
 UNARY = {"log", "abs", "sign", "sqrt", "tanh"}
@@ -169,6 +176,10 @@ class Evaluator:
                 if "amount" not in s:
                     raise DSLError("amt() is only available in the daily track")
                 col = s["amount"]
+            elif acc in OPTIONAL_COLUMNS:
+                if ACCESSORS[acc] not in s:
+                    raise DSLError(f"{acc}() is only available in the KRX track")
+                col = s[ACCESSORS[acc]]
             else:
                 col = s[ACCESSORS.get(acc, acc)]
             col = col[~col.index.duplicated()].reindex(self.index)

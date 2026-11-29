@@ -813,10 +813,10 @@ async function pageLive() {
 /* ============================================================================ 08 library */
 async function pageLibrary(fid) {
   setTitle("Research Library", "Paper → Relation → Hypothesis → Factor → Validation → Strategy → Signal → Order → Fill → PnL");
-  const [lib, fl, T1, KR1, P2] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
-    api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null)]);
+  const [lib, fl, T1, KR1, P2, KL] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
+    api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null), api("/api/track1/kr_llm").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
-  PAGE().innerHTML = `${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  PAGE().innerHTML = `${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>
@@ -1108,4 +1108,31 @@ function phase2LibraryCard(P) {
    <span class="k">교차 엔드포인트 (I4)</span><span class="small">${fmt((ra.I4 || {}).pooled_matched_share * 100, 2)}%</span></div>
    <div style="overflow-x:auto;margin-top:6px"><table><tr><th>구간:Universe</th><th class="num">팩터</th><th class="num">L/S 중앙 Sharpe (C3)</th><th class="num">t&gt;2</th><th class="num">t&lt;-2</th><th class="num">최고 Sharpe</th><th class="num">최고 DSR</th></tr>${fagg}</table></div>
    <div class="small muted" style="margin-top:6px">원자재 Universe는 롤이 검증된 6개 노출군(금·은·구리·백금·팔라듐·대두유)뿐. 결과는 기술 통계이며 판정을 바꾸지 않음. 보고서: PHASE2_OVERSEAS_REPORT.md, DATABENTO_COST_QUOTE.md</div></div>`;
+}
+
+
+/* ============================================================================ Track 1 domestic LLM factor discovery */
+function krLlmLibraryCard(K) {
+  const pr = K.protocol || {}, ex = K.exec_audit || {}, ev = K.eval || {}, pl = K.pilot || {}, plan = K.plan || {};
+  const n = (v, d = 2) => (v === null || v === undefined || v === "" ? "—" : fmt(Number(v), d));
+  const armRows = Object.entries(ev.aggregate || {}).filter(([k]) => k.endsWith("KR_PAPER")).map(([k, v]) =>
+    `<tr><td class="mono">${esc(k.split(":")[0])}</td><td class="num">${fint(v.factors)}</td><td class="num">${n(v.full.median_sharpe_ls_C0)}</td><td class="num">${fint(v.full.n_t_gt_2_C0)}</td><td class="num">${n(v.full.median_sharpe_ls_CKR)}</td><td class="num">${n(v.post_gpt4o_cutoff.median_sharpe_ls_CKR)}</td><td class="num">${fint(v.full.n_t_gt_2_CKR)}</td><td class="num">${n(v.median_turnover_ls)}</td></tr>`).join("");
+  const perf = {};
+  (K.factor_rows || []).forEach((r) => { perf[r.factor_id] = r; });
+  const pf = (pl.factors || []).map((f) => { const r = perf[f.factor_id] || {};
+    return `<tr><td class="mono small">${esc(f.factor_id)}</td><td class="small">${esc(f.factor_name)}</td><td class="mono small" style="word-break:break-all">${esc(f.expr)}</td><td>${pill(f.technically_valid ? "VALID" : "INVALID", f.technically_valid ? "ok" : "bad")}</td><td class="num">${n(f.missing_rate_eligible * 100, 1)}%</td><td class="num">${n(f.coverage_median_series, 0)}</td><td class="small">${esc(f.lookahead_prefix_test)}</td><td class="num">${n(f.max_abs_rank_corr_existing)}</td><td class="num">${n(r.ls_primary_C0_full_sharpe)}</td><td class="num">${n(r.ls_primary_CKR_full_sharpe)}</td></tr>`; }).join("");
+  const cost = (ex.E3_costs || {}).per_side_median_by_class || {};
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 국내 LLM 팩터 발굴 — 프로토콜 동결 · 43개 재검증 · GPT 파일럿 ${pill("파일럿 완료 · 본 실험 승인 대기", "warn")}</h3>
+   <div class="kv"><span class="k">동결</span><span class="small">${esc(pr.version)} · 데이터 해시 ${esc(((K.freeze || {}).files || {})["artifacts/track1_dataset/kr/kr_panel.parquet"] ? ((K.freeze.files["artifacts/track1_dataset/kr/kr_panel.parquet"].sha256) || "").slice(0, 12) : "—")} · 결과 계산 전 고정</span>
+   <span class="k">신호 시점</span><span class="small">공공데이터포털 D 데이터는 D+1 13:00 공개 → D+1 종가 진입, D+2 종가까지 보유(기본). NH는 D 장 마감 후 사용 가능 → D+1 시가 진입은 민감도</span>
+   <span class="k">포트폴리오·비용</span><span class="small">일별 상위 10% 매수 / 하위 10% 매도, 동일 가중 · 비용 C_KR = 수수료 0.0025% + 1틱(편도), 편도 중앙 ${esc(Object.entries(cost).map(([k, v]) => `${k} ${fmt(v * 100, 3)}%`).join(" · "))}</span>
+   <span class="k">구간</span><span class="small">역사(gpt-4o cutoff 전) 2020-01~2023-09 · cutoff 후 2023-10~2026-11 · claude cutoff 후 2026-06~ · Forward 2026-11-27~ (수집 시 추가)</span>
+   <span class="k">기업행위·배당</span><span class="small">수익률 결측 처리 ${fint((ex.E5_corporate_actions || {}).masked_series_days)}건(선물·현물 수익률 차 > 15% 또는 승수 변경) · 12월 마지막 3세션에 상위 1% 프리미엄 급변의 ${n(((ex.E6_dividends || {}).share_of_top1pct_jumps_in_december_last3 || 0) * 100, 0)}% (배당락)</span></div>
+   <h3 style="margin-top:10px">같은 데이터·같은 기준 재검증 (KR_PAPER, Long-Short)</h3>
+   <div style="overflow-x:auto"><table><tr><th>Arm</th><th class="num">팩터</th><th class="num">비용 전 Sharpe 중앙</th><th class="num">비용 전 t&gt;2</th><th class="num">비용 후 Sharpe 중앙</th><th class="num">cutoff 후 (비용 후)</th><th class="num">비용 후 t&gt;2</th><th class="num">일 회전율</th></tr>${armRows}</table></div>
+   <div class="small muted">B1R = 현물·Basis·프리미엄을 복원한 논문 변형 공식 7개 (B1과 별도 관리). 비용 후 유의한 양(+) 팩터는 어느 Arm에도 없음.</div>
+   <h3 style="margin-top:10px">GPT 파일럿 5개 (${esc(pl.model)}, 비용 $${n(pl.pilot_cost_usd, 4)}, 수익률로 선택·수정하지 않음)</h3>
+   <div style="overflow-x:auto"><table><tr><th>ID</th><th>이름</th><th>DSL</th><th>기술 검증</th><th class="num">결측</th><th class="num">일별 커버리지</th><th>미래정보</th><th class="num">기존과 최대 |ρ|</th><th class="num">비용 전 Sharpe</th><th class="num">비용 후 Sharpe</th></tr>${pf}</table></div>
+   <div class="kv" style="margin-top:8px"><span class="k">40개 본 실험 (미실행)</span><span class="small">기본 스키마 약 $${n((plan.G1_default_40 || {}).cost_usd_est, 2)} · 확장 스키마(미결제약정·차주력 가격) 약 $${n((plan.G1X_extended_40 || {}).cost_usd_est, 2)} · 둘 다 재시도 포함 상한 $${n(plan.both_with_retries_x1_5_usd, 2)} — 사용자 승인 필요</span>
+   <span class="k">누적 LLM 비용</span><span class="small">$${n(((pl.budget_after || {}).project_total_usd), 4)} / $50 (Claude ${n((pl.budget_after || {}).claude_usd, 4)} · Track 2 GPT ${n((pl.budget_after || {}).track2_gpt_usd, 4)} · 이번 GPT ${n((pl.budget_after || {}).track1_gpt_usd, 4)})</span></div></div>`;
 }

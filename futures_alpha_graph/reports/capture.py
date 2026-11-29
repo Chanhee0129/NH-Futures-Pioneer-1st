@@ -36,6 +36,7 @@ PAGES = [
     ("12_track1_library_card", "#/library", None, True),
     ("13_track1_kr_universe_card", "#/universe/MGC", None, False, "Track 1 국내 선물 데이터셋"),
     ("14_track1_phase2_library_card", "#/library", None, False, "Track 1 Phase 2"),
+    ("15_track1_kr_llm_card", "#/library", None, False, "Track 1 국내 LLM 팩터 발굴"),
 ]
 
 

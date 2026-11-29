@@ -1,0 +1,52 @@
+{
+  "model": "gpt-4o-2024-11-20",
+  "measured_pilot": {
+    "turns": 5,
+    "input_tokens": [
+      564,
+      794,
+      1006,
+      1213,
+      1424
+    ],
+    "output_tokens": [
+      218,
+      200,
+      195,
+      199,
+      177
+    ],
+    "cost_usd": 0.022393,
+    "input_growth_per_turn": 215.0,
+    "mean_output_tokens": 197.8
+  },
+  "G1_default_40": {
+    "input_tokens_est": 190260,
+    "output_tokens_est": 7912,
+    "cost_usd_est": 0.555
+  },
+  "G1X_extended_40": {
+    "input_tokens_est": 192660,
+    "output_tokens_est": 7912,
+    "cost_usd_est": 0.561
+  },
+  "both_with_retries_x1_5_usd": 1.673,
+  "budget": {
+    "claude_usd": 1.9617,
+    "track2_gpt_usd": 0.026868,
+    "track1_gpt_usd": 0.022393,
+    "project_total_usd": 2.010961
+  },
+  "project_cap_usd": 50.0,
+  "protocol": "identical to the pilot (one conversation per schema, 'Please generate another factor.'); no returns or results sent; no selection on returns",
+  "technical_observations_from_pilot": [
+    "G1-F01 lists 'amount' but its expression uses only the return, and its ranks equal the 1-day reversal factor (|rho| = 1.0)",
+    "G1-F05 uses one column only (paper rule: at least two)",
+    "outputs are short (~190 tokens) and similar in style; 3 of 5 are technically valid"
+  ],
+  "options_needing_approval": [
+    "A (default): run 40 + 40 exactly as the pilot, report invalid factors as invalid",
+    "B: add a pre-registered technical re-ask (only when the DSL uses < 2 columns or is a rank duplicate |rho| > 0.95 of an existing factor), never based on returns"
+  ],
+  "status": "NOT RUN — waiting for user approval"
+}

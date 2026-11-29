@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from futures_alpha_graph.data import panel
 from futures_alpha_graph.data.nh_bars import load_bars
 from futures_alpha_graph.graph import evidence
-from futures_alpha_graph.settings import ARTIFACTS, KST, PKG, clean, read_json
+from futures_alpha_graph.settings import ARTIFACTS, CONFIGS, KST, PKG, clean, read_json
 from futures_alpha_graph.validation import stats
 
 app = FastAPI(title="Futures Alpha Graph API", version="0.1.0-beta")
@@ -671,6 +671,31 @@ def track1_kr():
               "by_year": rows("KR_CROSS_SECTION_BY_YEAR.csv"), "environments": rows("KR_DATA_ENVIRONMENT_COMPARISON.csv"),
               "failure_causes": rows("KR_FAILURE_CAUSES_STATUS.csv"), "paper40": rows("KR_PAPER40_RECOVERY.csv"),
               "computability": rows("KR_FACTOR_COMPUTABILITY.csv")})
+
+
+@app.get("/api/track1/kr_llm")
+def track1_kr_llm():
+    """Track 1 domestic LLM factor discovery: frozen protocol, execution audit, factor re-verification, GPT pilot."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_dataset_audit"
+
+    def rows(name, limit=400):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    pf = art("track1_dataset/kr_llm/pilot_factors.json", {}) or {}
+    keep = ("factor_id", "factor_name", "economic_meaning", "mathematical_formula", "expr", "columns_used", "dsl_accessors_used",
+            "dsl_valid", "technically_valid", "uses_two_columns", "missing_rate_eligible", "coverage_median_series",
+            "lookahead_prefix_test", "max_abs_rank_corr_existing", "most_similar_existing", "duplicate_of_existing")
+    ev = [r for r in rows("KR_FACTOR_EVALUATION.csv", 2000) + rows("KR_PILOT_FACTOR_EVALUATION.csv", 200) if r.get("universe") == "KR_PAPER"]
+    cols = ("arm", "factor_id", "ls_primary_C0_full_sharpe", "ls_primary_C0_full_t", "ls_primary_CKR_full_sharpe",
+            "ls_primary_CKR_historical_pre_gpt4o_cutoff_sharpe", "ls_primary_CKR_post_gpt4o_cutoff_sharpe", "ls_nh_open_C0_full_sharpe",
+            "ls_int1bn_CKR_full_sharpe", "ls_turnover", "rank_ic_mean", "bh_q_within_arm")
+    return J({"protocol": read_json(CONFIGS / "track1_kr_protocol.json", {}), "freeze": art("track1_dataset/kr_freeze/FREEZE.json", {}),
+              "exec_audit": art("track1_dataset/kr/kr_exec_audit.json", {}), "eval": art("track1_dataset/kr_eval/summary.json", {}),
+              "pilot_eval": art("track1_dataset/kr_eval/pilot_summary.json", {}),
+              "pilot": {k: pf.get(k) for k in ("model", "pilot_cost_usd", "budget_after", "n_turns", "selection_note")}
+              | {"factors": [{k: f.get(k) for k in keep} for f in pf.get("factors", [])]},
+              "factor_rows": [{k: r.get(k) for k in cols} for r in ev], "plan": art("track1_dataset/kr_llm/plan_40.json", {})})
 
 
 @app.get("/api/llm/budget")

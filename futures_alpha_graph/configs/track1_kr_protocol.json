@@ -1,0 +1,38 @@
+{
+  "_comment": "Track 1 domestic LLM factor discovery — evaluation protocol frozen 2026-11-29 BEFORE any factor performance on the KRX panel was computed and BEFORE any new LLM call. The dataset freeze (hashes) is in artifacts/track1_dataset/kr_freeze/FREEZE.json. Changing anything below requires a new version id.",
+  "version": "kr-protocol-1.0",
+  "dataset": {"panel": "artifacts/track1_dataset/kr/kr_panel.parquet (kr_dataset.py rules, configs/track1_kr.json)", "first_date": "2020-01-03", "last_date": "2026-11-26"},
+  "universe": {
+    "primary": "KR_PAPER: every MAIN and SECOND series that passes the point-in-time rule on date t (60-session median volume >= 100 with information before t, >= 60 prior valid sessions), as the paper treats leading and secondary contracts as separate series",
+    "sensitivity": ["KR_MAIN: MAIN series only", "KR_NON_STOCK: MAIN series that are not single-stock futures (reported, too small for deciles on many days)"],
+    "min_series_per_day": 10
+  },
+  "signal_timing": {
+    "primary": "DATA_GO_KR_EXECUTABLE: factor computed with data of business day D (published by data.go.kr on D+1 13:00 KST); position opened at the D+1 close (15:45 KST) and held to the D+2 close -> forward return = same-contract close-to-close return of D+2",
+    "sensitivity": ["NH_OPEN: the same signal computed from NH domestic data available after the D close (NH close = data.go.kr close on 99.998% of days); position opened at the D+1 open and held to the D+2 open -> same-contract open-to-open return",
+                    "LAG0_REFERENCE (not executable, reference only): close D to close D+1"],
+    "returns": "always inside one contract; corporate-action suspect days (futures-spot return gap > 15% or a contract multiplier change) are set to missing"
+  },
+  "portfolio": {"method": "paper daily decile portfolio: long the top 10% by factor value, short the bottom 10%, equal weight; k = max(1, floor(0.1 n)); long-only top decile reported too",
+                "direction": "as generated (higher factor value = long). No sign flipping, no selection on returns",
+                "risk_budget": "gross 2.0 (1 long + 1 short), daily rebalance; identical for every factor"},
+  "costs": {"C0": "none", "C1a": "0.025% of notional per side (paper)", "C_KR": "commission 0.0025% of notional per side (NH domestic assumption, configs/overnight_tracks.json) + 1 tick per side (empirical tick per product-month)",
+            "primary": "C_KR"},
+  "integer_contracts": {"capitals_krw": [1000000000, 10000000000], "rule": "n = round(w x capital / (close x multiplier)) at D, traded at the D+1 close"},
+  "periods": {
+    "warmup": "first 60 valid sessions of each series (PIT rule)",
+    "historical_pre_gpt4o_cutoff": ["2020-01-03", "2023-09-30"],
+    "post_gpt4o_cutoff": ["2023-10-01", "2026-11-26"],
+    "post_claude_cutoff": ["2026-06-01", "2026-11-26"],
+    "full": ["2020-01-03", "2026-11-26"],
+    "forward_test": "from 2026-11-27 (first business day not in the frozen dataset), appended as data.go.kr publishes it; evaluated with exactly this protocol",
+    "note": "post-cutoff is defined by each factor's generating model: gpt-4o-2024-11-20 (knowledge cutoff 2023-10) for the new GPT factors, claude-opus-5-5 (2026-06) for the existing B2 factors; B0/B1 have no model cutoff"
+  },
+  "arms": {"B0": "6 conventional", "B1": "17 paper factors with an expression (7 of them VARIANT)", "B1R": "the 7 VARIANT formulas restored with spot/basis/premium (kept separate from B1)",
+           "B2": "20 existing schema-only LLM factors (claude-opus-5-5)", "G1": "new GPT factors, default paper schema", "G1X": "new GPT factors, extended schema (open interest, second-contract price) — separate experiment, not in the pilot"},
+  "multiple_testing": "Benjamini-Hochberg over factors within each arm and universe; deflated Sharpe of the best factor per arm",
+  "llm": {"model": "gpt-4o-2024-11-20", "reason": "the paper used GPT-4 (not offered to this key); gpt-4o is the closest available GPT-4-family model and has the earliest knowledge cutoff (2023-10), giving ~3 years of post-cutoff data; free-token eligibility could not be verified with a project key, so all calls are costed at list price ($2.50 / $10 per 1M input / output tokens)",
+          "protocol": "one conversation; turn 1 = role + schema + DSL + output format + 'Please generate a factor.'; turns 2..5 = 'Please generate another factor.'; no prices, returns, backtest results or existing factor performance are sent",
+          "pilot": {"factors": 5, "cost_cap_usd": 1.0}, "main": {"factors": 40, "requires": "user approval after the pilot review"},
+          "selection": "none in the pilot: every syntactically valid factor is kept and reported; the prompt is not changed after seeing results"}
+}

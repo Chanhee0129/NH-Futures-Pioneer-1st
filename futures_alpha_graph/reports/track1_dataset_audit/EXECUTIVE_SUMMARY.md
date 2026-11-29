@@ -1,5 +1,7 @@
 # Track 1 — Paper-Fidelity Futures Dataset Feasibility Audit · Executive Summary
 
+> **2026-11-29 업데이트 (국내 LLM 팩터 발굴 파일럿)** — 프로토콜 `kr-protocol-1.0`과 데이터 해시를 결과 계산 전에 동결. 같은 국내 데이터·같은 기준으로 기존 43개 + 복원 7개를 재검증한 결과 **비용 후 유의한 양(+) 팩터 0개**(비용 전 Sharpe 중앙 ≈ 0, KRX 비용 편도 중앙 0.13%). GPT(gpt-4o-2024-11-20) 파일럿 5개: 기술적으로 정상(미래정보 5/5 통과), 검증 통과 3개, **비용 $0.0224**. 40개 본 실험 예상 $0.56(기본)+$0.56(확장), 승인 대기. → [KR_LLM_PILOT_REPORT.md](KR_LLM_PILOT_REPORT.md)
+
 > **2026-11-29 업데이트 (Phase 2 · 국내 재설계)** — 아래 Phase 1 내용은 그대로 둔다.
 > - **해외(NH)**: DATA NO-GO 유지. NH 연결선물 정산가 일치 99.1%, 41개 상품의 롤 날짜 검증, 43개 팩터 재평가에서 비용 후 유의한 양(+) 팩터 0개. Databento 견적: 주력·차주력 연속 2011–2026 약 $14, 전 월물 약 $282, Standard $199/월에 전부 포함 — 구매 보류. → [PHASE2_OVERSEAS_REPORT.md](PHASE2_OVERSEAS_REPORT.md), [DATABENTO_COST_QUOTE.md](DATABENTO_COST_QUOTE.md)
 > - **국내(KRX, 공공데이터포털)**: **ADAPTED GO (KRX)**. 2020-01~2026-11(6.9년) 전 월물, 실제 유효 시계열 478, 일별 214, 현물·실측 거래대금·미결제약정 100%, 차주력 일 26. Gate A는 15년·차주력 폭·독립 평가 기간에서 미충족. 일별 유효 시계열의 약 90%가 개별주식선물(원 논문은 원자재 중심). 신규 LLM 40개 생성은 준비만 완료(예상 $3.56, 상한 $5.34) — 사용자 승인 필요. → [KR_DATASET_REPORT.md](KR_DATASET_REPORT.md), [KR_DATAGOKR_API_VERIFICATION.md](KR_DATAGOKR_API_VERIFICATION.md)
