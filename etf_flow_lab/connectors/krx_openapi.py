@@ -61,7 +61,16 @@ class KRXOpenAPI:
         if r.status_code == 429:
             raise KRXError("HTTP 429 — daily limit reached for this key")
         if r.status_code in (401, 403):
-            raise KRXError(f"HTTP {r.status_code} — key not approved for {service} (apply per service)")
+            # Observed 2026-11-29: an invalid key gets respMsg "Unauthorized Key"; a valid key whose service
+            # approval is still pending gets "Unauthorized API Call". Neither body contains the key.
+            try:
+                msg = str((r.json() or {}).get("respMsg", ""))[:80]
+            except ValueError:
+                msg = ""
+            if msg == "Unauthorized Key":
+                raise KRXError(f"HTTP {r.status_code} — KRX rejected the key itself (check KRX_AUTH_KEY)")
+            raise KRXError(f"HTTP {r.status_code} — key valid but not (yet) approved for {service}: "
+                           f"apply/wait for '{service}' approval ({msg or 'no message'})")
         r.raise_for_status()
         body = r.json()
         if "OutBlock_1" not in body:

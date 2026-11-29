@@ -84,6 +84,12 @@ Rules common to all three:
    & $py -m etf_flow_lab.research.phase2_flow
    ```
 
+**Status log**
+- 2026-11-29 (Sun): key issued and stored. Six probe calls (3 services × 2 dates) all returned HTTP 401
+  `Unauthorized API Call`. A deliberately invalid key returns `Unauthorized Key` instead, so the key itself is
+  valid; the three service approvals are still pending (KRX batches them on business days from 09:00). No data
+  collected. The client now reports these two cases separately.
+
 **B. data.go.kr (optional, faster; ETF AUM, NAV and shares only)**
 1. Log in at https://www.data.go.kr.
 2. Click 활용신청 on **금융위원회_증권상품시세정보**. Approval is automatic, but the key can take up to about an hour

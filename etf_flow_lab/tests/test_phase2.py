@@ -48,6 +48,12 @@ def test_krx_client_sends_key_in_header_only_and_hides_it(monkeypatch):
     with pytest.raises(KRXError) as e:
         c.get("etf_bydd_trd", "20261127")
     assert "SECRET" not in str(e.value)
+    monkeypatch.setattr(c.s, "get", lambda *a, **k: _Resp(401, {"respMsg": "Unauthorized Key"}))
+    with pytest.raises(KRXError, match="rejected the key"):
+        c.get("etf_bydd_trd", "20261127")
+    monkeypatch.setattr(c.s, "get", lambda *a, **k: _Resp(401, {"respMsg": "Unauthorized API Call"}))
+    with pytest.raises(KRXError, match="not \\(yet\\) approved"):
+        c.get("etf_bydd_trd", "20261127")
     monkeypatch.setattr(c.s, "get", lambda *a, **k: _Resp(429, {}))
     with pytest.raises(KRXError, match="429"):
         c.get("etf_bydd_trd", "20261127")
