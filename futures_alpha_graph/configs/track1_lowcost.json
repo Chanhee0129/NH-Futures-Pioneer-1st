@@ -1,0 +1,35 @@
+{
+  "_comment": "Track 1 low-cost Korean futures universe study — written 2026-11-30 BEFORE the cost matrix, universes and backtests were computed. Retrospective/exploratory on data already seen. Factor definitions are the frozen paper40-1.0 set (configs/track1_paper40.json), unchanged. kr-protocol-1.0 and paper40 results are not modified.",
+  "version": "lowcost-1.0",
+  "cost_models_per_side": {
+    "C0": "0", "C1": "NH official online commission (index 0.0097974%, single stock 0.0095216%, V-KOSPI 0.014%, sector/value-up 0.010%; KTB/FX/gold/ETF not listed -> index rate, flagged ASSUMED)",
+    "C2": "C1 + 0.5 tick", "C3": "C1 + 1 tick", "C4": "C1 + 2 ticks",
+    "C5": "C1 + half the quoted spread from the NH price-all-futures snapshot (end of the 2026-11-27 session); single snapshot -> UNVERIFIED, not used for historical net returns",
+    "PAPER_OW": "2.5bp per side", "PAPER_RT": "2.5bp per round trip = 1.25bp per side",
+    "tick": "empirical smallest price step per product-month; selection uses the previous close (information before t)"
+  },
+  "liquidity_min_amount_med20_krw": 5000000000,
+  "universes": {
+    "U0": "all KRX futures series eligible under the base PIT rule (60-session median volume >= 100, >= 60 prior sessions)",
+    "U1": "U0 and C3 per side <= 2.5bp", "U2": "U0 and C3 per side <= 5bp", "U3": "U0 and C3 per side <= 8.7bp", "U4": "U0 and C3 per side <= 10bp",
+    "U5": "U0 without single-stock futures", "U6": "U0 restricted to equity index, KTB/rates and FX futures",
+    "U7": "U0 series in the top 30% of trailing 20-session median traded value", "U8": "U0 and C3 per side <= 8.7bp and trailing 20-session median traded value >= 5bn KRW",
+    "family_rule": "one series per economic underlying per day (largest trailing traded value): KOSPI200 and mini KOSPI200 count once; MAIN and SECOND of one product count once"
+  },
+  "factor_groups": {"MULTI_AB": "paper40 classes A + B (26), primary", "MULTI_ALL": "paper40 A + B + C (39), secondary",
+                    "MULTI_AB_NH": "MULTI_AB without factors that use amount (NH daily data has no traded value): drops MMLI and LPAI"},
+  "portfolios": {
+    "P0": "paper: daily top 10% long / bottom 10% short (k = max(1, floor(0.1 n))); long-only = top 10%",
+    "P1": "extension: top / bottom 20% (k = max(1, floor(0.2 n)))",
+    "P2": "extension, time-series: composite of each factor's own 252-session time-series z-score (signed by the same polarity); long if > +0.5, short if < -0.5, flat otherwise; equal weight, gross 2 for LS (1 per side when both sides exist), 1 for LO",
+    "P3": "extension, low turnover: enter long in the top 10% and keep while in the top 30%; enter short in the bottom 10% and keep while in the bottom 30%; equal weight among held series. Cost-based entry filter: NOT IMPLEMENTED (would need an expected-return model fitted on the evaluation data)"
+  },
+  "multi_factor": "as paper40-1.0: daily cross-sectional z (P0, P1, P3) or time-series z (P2), static polarity from the polarity segment, dynamic polarity from cumulative realised returns of the single-factor P0 strategy inside the same universe and timing",
+  "min_series_per_day": {"P0": 10, "P1": 5, "P2": 1, "P3": 5},
+  "conditions": {"E1": "same-close diagnostic", "E2": "NH next open (gross)", "E2_PAPER_OW": "E2 - 2.5bp per side", "E2_PAPER_RT": "E2 - 1.25bp per side",
+                 "E2_C1": "E2 - C1", "E2_C2": "E2 - C2", "E2_C3": "E2 - C3 (E2-KRX)", "E2_C4": "E2 - C4", "E3": "data.go.kr next close (gross)", "E4": "E3 - C3"},
+  "periods": {"polarity_segment": ["2020-01-03", "2022-12-29"], "evaluation": ["2023-01-02", "2026-11-26"], "recent_1y": ["2025-11-27", "2026-11-26"]},
+  "capital_krw": 1000000000,
+  "selection_note": "the universe with the best result is not a validated strategy; all universes and methods are reported side by side",
+  "llm_calls": 0, "nh_orders": 0
+}
