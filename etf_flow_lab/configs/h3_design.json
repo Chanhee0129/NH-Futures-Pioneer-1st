@@ -1,0 +1,38 @@
+{
+  "version": "efl-h3-explore-v1",
+  "registered_at": "2026-11-29",
+  "status": "EXPLORATORY",
+  "status_note": "The treated post-listing window (2026-05-27..11-27) was already used for R0/H1/H2 (efl-design-v1). Everything here is exploratory and separate from the frozen study; nothing in efl-design-v1 or its forward protocol changes. Parameters are fixed in this file before the control-stock and pre-listing data are examined; all listed variants are reported, none is selected.",
+  "hypothesis": "H3: the mechanical futures demand of leveraged/inverse single-stock ETFs (daily reset, sign = sign of the day's return for every listed fund since L(L-1)>0) pushes the futures price in the direction of the day's move into the close, and this pressure reverses after the close (overnight / next morning).",
+  "identification": "Difference-in-differences: treated stocks (Samsung Electronics, SK hynix) vs eight large-cap stock futures without single-stock leveraged ETFs, before (2025-12-01..2026-05-26) vs after (2026-05-27..2026-11-27) the 2026-05-27 listing. AUM is unknown, so the treatment is the listing itself, not the flow size (H3-v2 would scale by AUM).",
+  "data": {"source": "NH DEMO read-only continuous front-month 1-minute bars (cidx_yn=1, unadjusted actual contract prices)",
+           "pre": ["20251201", "20260526"], "post": ["20260527", "20261127"],
+           "treated": ["005930", "000660"],
+           "controls": ["005490", "005380", "055550", "000270", "006400", "105560", "035420", "373220"]},
+  "variables": {
+    "A_t": "closing auction print = close of the day's last bar when it starts at 15:45 (16:45 on 2026-11-19 CSAT); days without it dropped",
+    "r_sig": "F(close of 15:19 bar) / A_{t-1} - 1  (known before the late window; reset demand sign)",
+    "press": "A_t / F(close of 15:19 bar) - 1  (late window 15:20 -> auction, when the reset is executed)",
+    "rev_on": "O_{t+1} / A_t - 1, O = open of the first bar of t+1 (overnight incl. opening auction)",
+    "rev_am": "F_{t+1}(close of the bar 60 minutes after the first bar) / A_t - 1",
+    "rev_1d": "F_{t+1}(close of 15:19 bar) / A_t - 1"
+  },
+  "exclusions": "front-month last trading day and the next trading day (contract switch in the continuous series); days missing a required bar; |return| > 30% (data error guard, counted and reported)",
+  "tests": {
+    "T1_pressure": "press ~ r_sig + r_sig*Post + r_sig*Treat + r_sig*Treat*Post; H3 pressure part predicts beta(r_sig*Treat*Post) > 0",
+    "T2_reversal": "rev ~ press + press*Post + press*Treat + press*Treat*Post + r_sig; H3 predicts beta(press*Treat*Post) < 0 (more reversal of the late move once the ETFs exist)",
+    "T3_reversal_on_signal": "rev ~ r_sig + r_sig*Post + r_sig*Treat + r_sig*Treat*Post; H3 predicts beta(r_sig*Treat*Post) < 0",
+    "se": "cluster-robust by date (all stocks share market shocks); also a date-block bootstrap of the DiD coefficient (block 5 days, 2000 draws)",
+    "rev_horizons": ["rev_on", "rev_am", "rev_1d"],
+    "multiple_testing": "Holm over the 3 horizons x T2/T3 = 6 one-sided p-values"
+  },
+  "strategies": {
+    "note": "Research only; fills at auction prints assume market-on-close / opening-auction participation at the print, then the C0-C4 spread/slippage charges are added on top. 1 contract, multiplier 10.",
+    "S_MOM": "control 1 (price momentum): side = sign(r_sig), enter close of 15:19 bar, exit A_t",
+    "S_REV": "control 2 (generic short-term reversal): side = -sign(press), enter A_t, exit O_{t+1}; all stocks",
+    "S_H3": "side = -sign(r_sig) on days with |r_sig| > theta, enter A_t, exit O_{t+1} (and a 60-minute variant)",
+    "theta_reported": [0.0, 0.01, 0.02],
+    "cells": "each strategy reported by group (treated/control) x period (pre/post); the H3 claim needs S_H3 treated-post to beat S_H3 control-post, S_H3 treated-pre and S_REV treated-post, net of C3"
+  },
+  "gate": "No trading candidate can come out of this version (exploratory). A positive result would need a new pre-registered version tested on forward data (2026-11-30 onwards) before any NH DEMO discussion, and NH DEMO still needs the user's separate approval."
+}

@@ -1,0 +1,22 @@
+{
+  "version": "efl-h2v2-design-v1",
+  "registered_at": "2026-11-29",
+  "status": "REGISTERED — waiting for KRX 주식선물(유가) 일별매매정보 history; separate from efl-design-v1",
+  "why": "H2 had 9 events (< 20 pre-registered) because NH serves no expired contracts. KRX Open API returns every listed contract month for any date since 2010-01-04, so (a) all post-listing rolls get both legs and (b) pre-listing rolls and control stocks give a comparison group.",
+  "data": {"source": "KRX Open API eqsfu_stk_bydd_trd (closing price TDD_CLSPRC, settlement SETL_PRC, open interest ACC_OPNINT_QTY; regular session rows only, spread instruments dropped)",
+           "treated": ["005930", "000660"],
+           "controls": ["005490", "005380", "055550", "000270", "006400", "105560", "035420", "373220"],
+           "pre": ["20100104", "20260526"], "post": ["20260527", "20261210"]},
+  "event": "each monthly expiry D (2nd Thursday, holiday-adjusted): near = contract expiring at D, next = following month",
+  "outcomes": {
+    "d_spread_bp": "[(F_next - F_near)/F_near at D-1 close] - [same at D-4 close], in bp (D-4 is before every documented roll start D-3)",
+    "oi_share_near": "near-month open interest share at D-4, D-3, D-2, D-1 (roll migration speed)"
+  },
+  "tests": {
+    "T1": "d_spread_bp ~ treat*post (event-level OLS, standard errors clustered by expiry month); H2 predicts beta(treat:post) > 0 (14 of 16 funds are long: they sell near / buy next)",
+    "T2": "oi_share_near(D-2) ~ treat*post; H2 predicts faster migration (beta < 0)",
+    "minimum": "post-treated events >= 10 for T1 to be read; otherwise DATA LIMITED"
+  },
+  "trading": "calendar spread long next / short near D-4 close -> D-1 close, post-treated only, C0-C4; exploratory (the post window was examined in efl-design-v1)",
+  "orders": "none"
+}

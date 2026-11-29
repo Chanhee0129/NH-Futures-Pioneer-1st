@@ -100,3 +100,26 @@ Branch `research/track2-etf-flow-lab` (see README for the commit hash; push resu
   re-run B1–B3 as a new pre-registered version; (3) obtain the paper's full text legally (browser download / library)
   to align R0 with the authors' exact specification; (4) study the closing-auction mechanism (where reset trades
   actually execute) only once auction-level data and a fill model exist.
+
+## Phase 2 addendum (2026-11-29) — see PHASE2_REPORT.md
+Sections 0–18 above are unchanged.
+
+**Price cross-check.**
+- Basket-implied contract prices equal NH's actual closing-auction prices on 207/207 day-pairs.
+- This covers 12 expired contracts.
+
+**H3 (exploratory).**
+- Leveraged-ETF reset pressure into the close, and its reversal, were tested by difference-in-differences: 2 treated
+  vs 8 control stock futures, before and after the 2026-05-27 listing, 1,850 stock-days.
+- Result: NOT SUPPORTED. Holm p = 1.0 for all six reversal tests.
+- Controls: momentum and generic reversal. Neither is profitable for the treated stocks after C3.
+
+**AUM-sized H1-v2 and KRX-based H2-v2.**
+- Both are pre-registered.
+- Both wait for the user's KRX Open API key; the steps are in KRX_DATA_ACCESS.md.
+
+**Unavailable or identified.**
+- The 16-fund historical PDF has no official automated path.
+- The paper's SSRN version is free green open access (submitted version).
+
+**Activity this phase.** 0 LLM API calls, 0 NH orders.

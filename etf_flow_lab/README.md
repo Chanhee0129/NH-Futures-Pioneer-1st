@@ -7,10 +7,28 @@ ETF 공시 및 운용 규칙에 기반한 구조적 선물 수급 예측과 투�
 전략은 비용 차감 전후 모두 근거가 없어 **NO-GO**. NH REAL/DEMO 주문 0건. 외부 LLM 비용 $0.027 (정가 기준).
 전체 내용: [reports/FINAL_REPORT.md](reports/FINAL_REPORT.md)
 
+## Phase 2 (2026-11-29) — 데이터 복구 · 구조적 알파 탐색
+기존 R0/H1/H2와 동결 프로토콜은 그대로 두고, 별도 버전으로 진행했습니다.
+- 버전: `configs/h3_design.json`, `configs/h1v2_design.json`, `configs/h2v2_design.json` (각각 SHA-256 고정).
+- 추가 LLM API 호출 없음. NH REAL/DEMO 주문 없음.
+- 요약: [reports/PHASE2_REPORT.md](reports/PHASE2_REPORT.md)
+- KRX 인증키 신청 방법: [reports/KRX_DATA_ACCESS.md](reports/KRX_DATA_ACCESS.md)
+
+```powershell
+& $py -m etf_flow_lab.data.collectors.nh_controls --since 20251201   # 처치 2 + 대조 8 종목 연속 1분봉 (NH 읽기 전용)
+& $py -m etf_flow_lab.research.price_crosscheck                     # 바스켓 역산 가격 vs NH 실제 종가
+& $py -m etf_flow_lab.research.h3_reversal                          # H3 DiD (탐색적)
+# KRX 인증키(secrets/krx.env) 등록 후
+& $py -m etf_flow_lab.data.collectors.krx --what etf --start 20260527 --end 20261127
+& $py -m etf_flow_lab.data.collectors.krx --what futures --start 20100104 --end 20261127
+& $py -m etf_flow_lab.data.normalizers.krx_panels
+& $py -m etf_flow_lab.research.phase2_flow                          # H1-v2 / H2-v2
+```
+
 ## 구조
 | 경로 | 내용 |
 |---|---|
-| `connectors/` | NH DEMO 읽기 전용 REST 클라이언트(주문 경로 없음), NH master 파서 — futures_alpha_graph에서 재사용 |
+| `connectors/` | NH DEMO 읽기 전용 REST 클라이언트(주문 경로 없음), NH master 파서, KRX Open API · data.go.kr 읽기 전용 클라이언트 |
 | `data/collectors/` | 운용사 PDF·NAV 수집(ACE/PLUS/SOL), NH 선물 일봉·1분봉, 정중한 HTTP fetcher |
 | `data/normalizers/exposure_panel.py` | 일별 공시 선물 노출(FE), 근월·차월 비중, CU 가치 |
 | `disclosures/` | 공식 문서 수집, D0 규칙 파서, GPT/로컬 추출, 평가(96 source-verified 사례) |
@@ -19,7 +37,7 @@ ETF 공시 및 운용 규칙에 기반한 구조적 선물 수급 예측과 투�
 | `graph/` | ETF Flow Graph (문서·공시 근거만, 일별 스냅샷) |
 | `research/` | R0 재현, H1, H2, 통계, 산출물 생성 |
 | `trading/` | 서버측 주문 차단(order_guard), 읽기 전용 모니터 |
-| `web/` | FastAPI + 9개 페이지 (기존 디자인 시스템 계승) |
+| `web/` | FastAPI + 10개 페이지 (기존 디자인 시스템 계승, 10 = Phase 2) |
 | `configs/` | 유니버스 seed, 사전등록 설계(`research_design.json` + SHA-256), LLM 라우팅 정책 |
 | `reports/` | 모든 보고서·CSV·스크린샷 |
 

@@ -1,4 +1,4 @@
-"""Browser test of all 9 pages (Playwright, Chromium). Starts the site on a test port, saves screenshots to
+"""Browser test of all 10 pages (Playwright, Chromium). Starts the site on a test port, saves screenshots to
 reports/screenshots/ and a machine-readable result to reports/screenshots/browser_check.json.
 Skips if Playwright/Chromium or collected data are missing."""
 import json
@@ -14,7 +14,7 @@ import pytest
 from etf_flow_lab.settings import ARTIFACTS, PKG, REPORTS
 
 PORT = 8799
-PAGES = ["overview", "universe", "disclosure", "graph", "rebalance", "roll", "backtest", "live", "library"]
+PAGES = ["overview", "universe", "disclosure", "graph", "rebalance", "roll", "backtest", "live", "library", "phase2"]
 SHOTS = REPORTS / "screenshots"
 
 pytestmark = pytest.mark.skipif(not (ARTIFACTS / "site_summary.json").exists() or
@@ -86,6 +86,9 @@ def test_all_pages(server):
         page.goto(f"{server}/#/backtest"); page.wait_for_timeout(1200)
         page.click(".tabs button[data-t=h1]"); page.wait_for_timeout(1500)
         page.screenshot(path=str(SHOTS / "backtest_h1.png"))
+        page.goto(f"{server}/#/phase2"); page.wait_for_timeout(1800)
+        results["phase2_h3_points"] = page.locator("#h3sc circle").count()
+        page.screenshot(path=str(SHOTS / "phase2_full.png"), full_page=True)
         browser.close()
     (SHOTS / "browser_check.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     for name in PAGES:

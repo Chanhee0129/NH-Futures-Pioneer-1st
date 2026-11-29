@@ -203,7 +203,33 @@ async def orders(request: Request):
 LIBRARY = ["FINAL_REPORT.md", "PAPER_REVIEW.md", "LITERATURE_REVIEW.md", "PAPER_REPLICATION_PROTOCOL.md",
            "PAPER_REPLICATION_REPORT.md", "DATA_SOURCE_AUDIT.md", "DATA_COVERAGE_REPORT.md", "LOCAL_MODEL_BENCHMARK.md",
            "REBALANCING_RESEARCH_REPORT.md", "ROLL_RESEARCH_REPORT.md", "LLM_CONTRIBUTION_REPORT.md",
-           "FORWARD_TEST_PROTOCOL.md"]
+           "FORWARD_TEST_PROTOCOL.md", "PHASE2_REPORT.md", "KRX_DATA_ACCESS.md", "H3_LITERATURE_REVIEW.md",
+           "H3_RESEARCH_REPORT.md", "PAPER_ACCESS.md"]
+
+
+@app.get("/api/phase2")
+def phase2():
+    from etf_flow_lab.connectors import datagokr, krx_openapi
+    res = ARTIFACTS / "research"
+    h3p = res / "h3_panel.parquet"
+    panel = []
+    if h3p.exists():
+        d = pd.read_parquet(h3p)
+        panel = _df(d[["date", "stock", "treat", "post", "r_sig", "press", "rev_on"]])
+    xc = res / "price_crosscheck.csv"
+    cross = pd.read_csv(xc, dtype={"contract": str}) if xc.exists() else pd.DataFrame()
+    if not cross.empty:
+        cross["trade_date"] = cross["trade_date"].astype(str).str[:10]
+    meta = ARTIFACTS / "data" / "nh_controls" / "collection_meta.json"
+    return J({"keys": {"krx_auth_key_present": krx_openapi.load_key() is not None,          # booleans only
+                       "datagokr_key_present": datagokr.load_key() is not None},
+              "crosscheck": read_json(res / "price_crosscheck.json", {}),
+              "crosscheck_rows": _df(cross[[c for c in ("trade_date", "contract", "px_basket", "px_nh", "price_source", "exact") if c in cross]])
+              if not cross.empty else [],
+              "h3": read_json(res / "h3_results.json", {}), "h3_panel": panel,
+              "flow": read_json(res / "phase2_flow_results.json", {}),
+              "controls_meta": read_json(meta, {}),
+              "designs": {n: read_json(CONFIGS / f"{n}.json", {}) for n in ("h3_design", "h1v2_design", "h2v2_design")}})
 
 
 @app.get("/api/library")

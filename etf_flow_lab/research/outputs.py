@@ -129,10 +129,11 @@ def manifest() -> dict:
     for p in sorted((DATA).rglob("*.parquet")) + sorted((ARTIFACTS / "research").glob("*")):
         if p.is_file():
             files.append({"path": str(p.relative_to(PKG)).replace("\\", "/"), "bytes": p.stat().st_size,
-                          "sha256": sha256_file(p), "tracked_in_git": False})
+                          "sha256": sha256_file(p),
+                          "tracked_in_git": p.suffix == ".json" and p.parent.name == "research"})
     reg = read_json(ARTIFACTS / "disclosures" / "document_registry.json")
     m = {"generated_at": now_kst_iso(),
-         "policy": "Raw NH responses, manager PDF/NAV data, disclosure PDFs/text and graph snapshots are NOT committed "
+         "policy": "KRX Open API / data.go.kr responses (no-redistribution terms), raw NH responses, manager PDF/NAV data, disclosure PDFs/text and graph snapshots are NOT committed "
                    "(licence/redistribution terms unknown or copyrighted). Re-create with the commands below.",
          "recreate": ["python -m etf_flow_lab.data.collectors.managers --start 2026-05-27 --end 2026-11-27",
                       "python -m etf_flow_lab.data.collectors.nh_futures",
@@ -140,7 +141,16 @@ def manifest() -> dict:
                       "python -m etf_flow_lab.data.normalizers.exposure_panel",
                       "python -m etf_flow_lab.graph.build", "python -m etf_flow_lab.research.r0_replication",
                       "python -m etf_flow_lab.research.h1_reset", "python -m etf_flow_lab.research.h2_roll",
-                      "python -m etf_flow_lab.research.outputs"],
+                      "python -m etf_flow_lab.research.outputs",
+                      "# Phase 2 (2026-11-29)",
+                      "python -m etf_flow_lab.data.collectors.nh_controls --since 20251201",
+                      "python -m etf_flow_lab.research.price_crosscheck",
+                      "python -m etf_flow_lab.research.h3_reversal",
+                      "# needs the user's KRX AUTH_KEY (reports/KRX_DATA_ACCESS.md):",
+                      "python -m etf_flow_lab.data.collectors.krx --what etf --start 20260527 --end 20261127",
+                      "python -m etf_flow_lab.data.collectors.krx --what futures --start 20100104 --end 20261127",
+                      "python -m etf_flow_lab.data.normalizers.krx_panels",
+                      "python -m etf_flow_lab.research.phase2_flow"],
          "documents": [{"doc_id": d["doc_id"], "url": d["url"], "sha256": d["sha256"], "pages": d["pages"]}
                        for d in reg["documents"]],
          "files": files}

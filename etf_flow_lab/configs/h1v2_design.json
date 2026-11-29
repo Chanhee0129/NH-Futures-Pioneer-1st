@@ -1,0 +1,32 @@
+{
+  "version": "efl-h1v2-design-v1",
+  "registered_at": "2026-11-29",
+  "status": "REGISTERED — waiting for KRX ETF daily data (AUM, NAV, listed shares); separate from efl-design-v1",
+  "why": "H1 (efl-design-v1) could only use a unit-AUM proxy: the reset demand L(L-1)*AUM*r had no AUM. H1-v2 sizes the demand with each fund's actual 순자산총액 and the futures share of its disclosed basket.",
+  "inputs": {
+    "aum_prev": "INVSTASST_NETASST_TOTAMT of t-1 (KRX ETF 일별매매정보; known before the open of t)",
+    "shares": "LIST_SHRS (상장좌수); net creations on t = (shares_{t+1 listing} - shares_t) x NAV_t, known only after t -> ex-post analysis only",
+    "fut_share": "disclosed futures share of the fund's basket in force on t (ACE/PLUS/SOL); funds without baskets: scenarios S0 = 0, S1 = mean disclosed share of same-direction funds, S2 = 1",
+    "futures_volume": "front-month continuous 1-minute volume (NH) — trailing 20-day mean daily volume (ADV) and same-day volume to T",
+    "price": "front-month continuous 1-minute bars (NH DEMO read-only)"
+  },
+  "signal": {
+    "T": "1500 (same as efl-design-v1)",
+    "r_T": "F(close of 14:59 bar) / A_{t-1} - 1",
+    "demand_contracts": "sum_f L_f(L_f - 1) * aum_prev_f * r_T * fut_share_f / (F_T * 10)   (positive = buy)",
+    "pressure_adv": "demand_contracts / ADV_20 (past days only)"
+  },
+  "tests": {
+    "incremental": "fwd(15:01 open -> 15:33 close) ~ r_T + pressure_adv, HAC(5); also press(15:20 -> auction) ~ r_T + pressure_adv. H1-v2 predicts beta(pressure_adv) > 0 beyond r_T",
+    "ex_post_flow": "same regressions adding net creations of t in contracts (Ivanov-Lenkey netting); reported, never used as a signal",
+    "arms": "B0 = sign(r_T) when |r_T| > theta (momentum control); B3 = sign(demand) when pressure_adv > kappa; B4 = B3 with scenario S2; parameters fixed: theta = 0.02, kappa = median past pressure_adv (rolling 60 days, past only)"
+  },
+  "periods": {
+    "historical_exploratory": ["20260527", "20261127"],
+    "historical_note": "already used by efl-design-v1 -> exploratory only, reported but not used to select anything",
+    "confirmatory_forward": ["20261130", "20270129"],
+    "forward_note": "the only evaluation that can make B3/B4 a candidate; same Gate 4 as efl-design-v1"
+  },
+  "costs": "C0-C4 (quant/costs.py), 1 contract, fills next-bar open",
+  "orders": "none; NH DEMO only after Gate 4 on forward data AND separate written user approval"
+}
