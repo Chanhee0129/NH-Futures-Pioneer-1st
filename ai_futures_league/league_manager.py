@@ -183,7 +183,9 @@ def cmd_freeze(args):
     rec = {"frozen_at": iso(), "config_sha16": config_hash(cfg), "experiment_id": cfg["experiment_id"],
            "prompt_versions": cfg["prompt_versions"], "model": cfg["model"]["name"],
            "git_head": subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-           "files": {str(f.relative_to(ROOT)).replace("\\", "/"): sha256_bytes(f.read_bytes())[:16] for f in files}}
+           "hash_rule": "sha256 of file bytes with CRLF normalized to LF (first 16 hex)",
+           "files": {str(f.relative_to(ROOT)).replace("\\", "/"): sha256_bytes(f.read_bytes().replace(b"\r\n", b"\n"))[:16]
+                     for f in files}}
     write_json(REPORTS / "protocol_freeze.json", rec)
     _out({k: rec[k] for k in ("frozen_at", "config_sha16", "prompt_versions", "git_head")} | {"files": len(rec["files"])})
 

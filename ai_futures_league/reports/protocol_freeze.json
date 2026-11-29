@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-11-30T01:23:50+09:00",
+  "frozen_at": "2026-11-30T01:26:52+09:00",
   "config_sha16": "e4f363d45c04f387",
   "experiment_id": "afl-v1",
   "prompt_versions": {
@@ -7,7 +7,8 @@
     "memory_update": "memory-v1.1"
   },
   "model": "qwen3:8b-q4_K_M",
-  "git_head": "39f2665",
+  "git_head": "d073adb",
+  "hash_rule": "sha256 of file bytes with CRLF normalized to LF (first 16 hex)",
   "files": {
     "__init__.py": "e3b0c44298fc1c14",
     "configs/contracts.json": "b4440f30c36e6459",
@@ -30,8 +31,8 @@
     "league/memory.py": "4d72bcbf9188c70f",
     "league/messages.py": "b57cdea280cafd3c",
     "league/reservations.py": "10e311c1635336e4",
-    "league/runner.py": "17bfb0cb82f68101",
-    "league_manager.py": "1025a3efabf9defb",
+    "league/runner.py": "b7d688f934a641ef",
+    "league_manager.py": "02f2d9d63aabfe74",
     "llm/__init__.py": "e3b0c44298fc1c14",
     "llm/provider.py": "22a57f5b90fc2f7e",
     "market_data/__init__.py": "e3b0c44298fc1c14",
@@ -42,7 +43,7 @@
     "market_data/specs.py": "5935703ddd1cd4f6",
     "ops/__init__.py": "e3b0c44298fc1c14",
     "ops/checks.py": "0e620f6d409f553d",
-    "ops/live.py": "0c6405eec99cb8e6",
+    "ops/live.py": "ac2448d6d22dd3db",
     "ops/secret_scan.py": "61fa4d4ff33386bb",
     "ops/test_report.py": "f2e5bbec2ba25591",
     "prompts/memory_update_prompt.md": "b43ba35c8b3b8fc0",

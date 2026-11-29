@@ -1,9 +1,9 @@
 {
-  "at": "2026-11-30T01:23:50+09:00",
+  "at": "2026-11-30T01:27:02+09:00",
   "passed": 69,
   "failed": 0,
   "skipped": 0,
-  "duration_s": 9.21,
+  "duration_s": 9.17,
   "exit_code": 0,
   "note": "Mock/Stub only: no NH order is sent by any test; NH read-only results are in reports/nh_checks/.",
   "cases": [
@@ -70,7 +70,7 @@
     {
       "name": "ai_futures_league.tests.test_finance_risk::test_stop_required_and_risk_limit",
       "status": "passed",
-      "time_s": 0.001
+      "time_s": 0.0
     },
     {
       "name": "ai_futures_league.tests.test_finance_risk::test_quantity_must_be_one[0]",
@@ -90,7 +90,7 @@
     {
       "name": "ai_futures_league.tests.test_finance_risk::test_unknown_product_and_contract",
       "status": "passed",
-      "time_s": 0.001
+      "time_s": 0.0
     },
     {
       "name": "ai_futures_league.tests.test_finance_risk::test_time_position_entries_loss_tradable",
@@ -115,7 +115,7 @@
     {
       "name": "ai_futures_league.tests.test_league_offline::test_six_independent_accounts_and_counts",
       "status": "passed",
-      "time_s": 3.131
+      "time_s": 3.125
     },
     {
       "name": "ai_futures_league.tests.test_league_offline::test_same_snapshot_for_both_leagues",
@@ -130,7 +130,7 @@
     {
       "name": "ai_futures_league.tests.test_league_offline::test_messages_visible_only_from_next_round",
       "status": "passed",
-      "time_s": 0.0
+      "time_s": 0.001
     },
     {
       "name": "ai_futures_league.tests.test_league_offline::test_memory_inheritance_end_to_end",
@@ -145,7 +145,7 @@
     {
       "name": "ai_futures_league.tests.test_league_offline::test_fallback_on_bad_output_and_budget",
       "status": "passed",
-      "time_s": 1.318
+      "time_s": 1.323
     },
     {
       "name": "ai_futures_league.tests.test_league_offline::test_paid_provider_blocked_by_policy",
@@ -185,12 +185,12 @@
     {
       "name": "ai_futures_league.tests.test_league_parts::test_hash_chain_detects_edit",
       "status": "passed",
-      "time_s": 0.016
+      "time_s": 0.017
     },
     {
       "name": "ai_futures_league.tests.test_league_parts::test_memory_inheritance_rules",
       "status": "passed",
-      "time_s": 0.013
+      "time_s": 0.016
     },
     {
       "name": "ai_futures_league.tests.test_league_parts::test_memory_validation",
@@ -205,7 +205,7 @@
     {
       "name": "ai_futures_league.tests.test_league_parts::test_market_fill_next_bar_open_with_slippage",
       "status": "passed",
-      "time_s": 0.0
+      "time_s": 0.001
     },
     {
       "name": "ai_futures_league.tests.test_league_parts::test_stop_first_when_both_hit_and_gap",
@@ -225,12 +225,12 @@
     {
       "name": "ai_futures_league.tests.test_league_parts::test_live_quote_fills",
       "status": "passed",
-      "time_s": 0.0
+      "time_s": 0.001
     },
     {
       "name": "ai_futures_league.tests.test_league_parts::test_replay_snapshot_has_no_future_bars",
       "status": "passed",
-      "time_s": 0.046
+      "time_s": 0.047
     },
     {
       "name": "ai_futures_league.tests.test_league_parts::test_quote_age_never_negative_or_fresh_when_stale",
@@ -275,7 +275,7 @@
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_order_requires_valid_permit",
       "status": "passed",
-      "time_s": 0.002
+      "time_s": 0.003
     },
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_order_timeout_is_unknown_and_never_resent",
@@ -310,12 +310,12 @@
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_mirror_sends_nothing_without_approval",
       "status": "passed",
-      "time_s": 0.008
+      "time_s": 0.007
     },
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_mirror_fill_stop_and_flat",
       "status": "passed",
-      "time_s": 0.081
+      "time_s": 0.05
     },
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_mirror_blocks_when_account_not_flat",
@@ -325,7 +325,7 @@
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_mirror_unknown_order_never_resent",
       "status": "passed",
-      "time_s": 0.218
+      "time_s": 0.214
     },
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_account_lock_exclusive",
@@ -335,22 +335,22 @@
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_mirror_adopts_own_position_after_restart",
       "status": "passed",
-      "time_s": 0.041
+      "time_s": 0.04
     },
     {
       "name": "ai_futures_league.tests.test_nh_safety::test_runner_resume_restores_virtual_state",
       "status": "passed",
-      "time_s": 0.019
+      "time_s": 0.018
     },
     {
       "name": "ai_futures_league.tests.test_web_api::test_pages_and_apis",
       "status": "passed",
-      "time_s": 3.4
+      "time_s": 3.377
     },
     {
       "name": "ai_futures_league.tests.test_web_api::test_controls_are_safe_direction_only",
       "status": "passed",
-      "time_s": 0.013
+      "time_s": 0.012
     }
   ]
 }
