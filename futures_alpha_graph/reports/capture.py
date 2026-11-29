@@ -34,6 +34,8 @@ PAGES = [
     ("09_research_library", "#/library/PROPOSED-F12", None, False),
     ("11_track1_universe_card", "#/universe/MGC", None, True),
     ("12_track1_library_card", "#/library", None, True),
+    ("13_track1_kr_universe_card", "#/universe/MGC", None, False, "Track 1 국내 선물 데이터셋"),
+    ("14_track1_phase2_library_card", "#/library", None, False, "Track 1 Phase 2"),
 ]
 
 
@@ -52,7 +54,7 @@ def main(argv=None):
         pg.on("pageerror", lambda e: cur["page_errors"].append(str(e)[:200]))
         pg.on("response", lambda r: cur["bad_api"].append(f"{r.status} {r.url.split('?')[0][-60:]}")
               if "/api/" in r.url and r.status >= 400 else None)
-        for name, hash_, click, full in PAGES:
+        for name, hash_, click, full, *scroll in PAGES:
             for k in cur:
                 cur[k].clear()
             pg.goto(a.base + "/?cap=1" + hash_)
@@ -60,6 +62,9 @@ def main(argv=None):
             if click:
                 pg.click(click)
                 pg.wait_for_timeout(2500)
+            if scroll:
+                pg.get_by_text(scroll[0]).first.scroll_into_view_if_needed()
+                pg.wait_for_timeout(500)
             text = pg.inner_text("#page")
             pg.screenshot(path=str(out / f"{name}.png"), full_page=full)
             overflow = pg.evaluate("document.documentElement.scrollWidth > window.innerWidth + 2")

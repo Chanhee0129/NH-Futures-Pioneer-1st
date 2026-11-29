@@ -1,0 +1,929 @@
+{
+  "generated_at": "2026-11-29T22:37:22+09:00",
+  "products_audited": 96,
+  "g1_products": [
+    "6E",
+    "6J",
+    "CL",
+    "ES",
+    "GC",
+    "HE",
+    "HG",
+    "LE",
+    "NG",
+    "NQ",
+    "SI",
+    "ZB",
+    "ZC",
+    "ZN",
+    "ZS"
+  ],
+  "g1_events": 148,
+  "g2_events": 60,
+  "I1_settlement": {
+    "mean_matched_share_non_roll": 0.9905066666666666,
+    "min_matched_share_non_roll": 0.9741,
+    "by_product": {
+      "ES": {
+        "overlap_days": 515,
+        "non_roll_days": 489,
+        "nh_rows_without_massive_session": 18,
+        "no_reference_dates": [
+          "2025-01-09",
+          "2025-01-10",
+          "2025-01-20",
+          "2025-02-17",
+          "2025-03-18",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16"
+        ],
+        "matched_share_non_roll": 0.998,
+        "tolerance": 0.1275,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-11-27"
+        ]
+      },
+      "NQ": {
+        "overlap_days": 515,
+        "non_roll_days": 491,
+        "nh_rows_without_massive_session": 16,
+        "no_reference_dates": [
+          "2025-01-09",
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-04-03",
+          "2026-05-25"
+        ],
+        "matched_share_non_roll": 0.9959,
+        "tolerance": 0.1275,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-05-08",
+          "2026-11-27"
+        ]
+      },
+      "6E": {
+        "overlap_days": 515,
+        "non_roll_days": 492,
+        "nh_rows_without_massive_session": 15,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-03-18",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19"
+        ],
+        "matched_share_non_roll": 0.9959,
+        "tolerance": 2.5500000000000003e-05,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-09-25",
+          "2026-11-27"
+        ]
+      },
+      "6J": {
+        "overlap_days": 515,
+        "non_roll_days": 493,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.9899,
+        "tolerance": 2.55e-05,
+        "scale_applied": 100.0,
+        "unmatched_dates": [
+          "2025-11-21",
+          "2026-02-06",
+          "2026-08-28",
+          "2026-11-06",
+          "2026-11-27"
+        ]
+      },
+      "ZN": {
+        "overlap_days": 515,
+        "non_roll_days": 494,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.996,
+        "tolerance": 0.00796875,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-09-18",
+          "2026-11-27"
+        ]
+      },
+      "ZB": {
+        "overlap_days": 515,
+        "non_roll_days": 494,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.9919,
+        "tolerance": 0.0159375,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-01-23",
+          "2026-01-30",
+          "2026-03-13",
+          "2026-11-27"
+        ]
+      },
+      "CL": {
+        "overlap_days": 514,
+        "non_roll_days": 474,
+        "nh_rows_without_massive_session": 16,
+        "no_reference_dates": [
+          "2025-01-10",
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19"
+        ],
+        "matched_share_non_roll": 0.9916,
+        "tolerance": 0.0051,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2024-12-27",
+          "2025-04-16",
+          "2025-04-17",
+          "2026-11-27"
+        ]
+      },
+      "NG": {
+        "overlap_days": 514,
+        "non_roll_days": 116,
+        "nh_rows_without_massive_session": 393,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-03-18",
+          "2025-05-26",
+          "2025-05-29",
+          "2025-05-30",
+          "2025-06-02",
+          "2025-06-03",
+          "2025-06-04",
+          "2025-06-05",
+          "2025-06-06",
+          "2025-06-09"
+        ],
+        "matched_share_non_roll": 0.9741,
+        "tolerance": 0.00051,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2025-05-23",
+          "2025-05-27",
+          "2025-05-28"
+        ]
+      },
+      "GC": {
+        "overlap_days": 514,
+        "non_roll_days": 491,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.9919,
+        "tolerance": 0.051000000000000004,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2025-04-21",
+          "2025-05-28",
+          "2026-02-13",
+          "2026-11-27"
+        ]
+      },
+      "SI": {
+        "overlap_days": 514,
+        "non_roll_days": 491,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.9939,
+        "tolerance": 0.00255,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-10-23",
+          "2026-11-20",
+          "2026-11-27"
+        ]
+      },
+      "HG": {
+        "overlap_days": 514,
+        "non_roll_days": 490,
+        "nh_rows_without_massive_session": 14,
+        "no_reference_dates": [
+          "2025-01-20",
+          "2025-02-17",
+          "2025-05-26",
+          "2025-06-19",
+          "2025-07-04",
+          "2025-09-01",
+          "2025-11-27",
+          "2026-01-19",
+          "2026-02-16",
+          "2026-05-25",
+          "2026-06-19",
+          "2026-07-03"
+        ],
+        "matched_share_non_roll": 0.9959,
+        "tolerance": 0.000255,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2026-06-12",
+          "2026-11-27"
+        ]
+      },
+      "ZC": {
+        "overlap_days": 500,
+        "non_roll_days": 489,
+        "nh_rows_without_massive_session": 2,
+        "no_reference_dates": [
+          "2024-12-26",
+          "2025-01-02"
+        ],
+        "matched_share_non_roll": 0.9816,
+        "tolerance": 0.1275,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2025-04-16",
+          "2025-04-17",
+          "2026-04-17",
+          "2026-06-25",
+          "2026-06-26",
+          "2026-06-29",
+          "2026-06-30",
+          "2026-08-28",
+          "2026-11-27"
+        ]
+      },
+      "ZS": {
+        "overlap_days": 500,
+        "non_roll_days": 488,
+        "nh_rows_without_massive_session": 2,
+        "no_reference_dates": [
+          "2024-12-26",
+          "2025-01-02"
+        ],
+        "matched_share_non_roll": 0.9918,
+        "tolerance": 0.1275,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2025-04-21",
+          "2026-06-05",
+          "2026-06-15",
+          "2026-11-27"
+        ]
+      },
+      "LE": {
+        "overlap_days": 500,
+        "non_roll_days": 488,
+        "nh_rows_without_massive_session": 0,
+        "no_reference_dates": [],
+        "matched_share_non_roll": 0.9836,
+        "tolerance": 0.0001275,
+        "scale_applied": 0.01,
+        "unmatched_dates": [
+          "2025-04-21",
+          "2025-05-14",
+          "2025-07-16",
+          "2025-11-25",
+          "2026-01-14",
+          "2026-03-16",
+          "2026-11-11",
+          "2026-11-27"
+        ]
+      },
+      "HE": {
+        "overlap_days": 500,
+        "non_roll_days": 486,
+        "nh_rows_without_massive_session": 0,
+        "no_reference_dates": [],
+        "matched_share_non_roll": 0.9856,
+        "tolerance": 0.012750000000000001,
+        "scale_applied": 1.0,
+        "unmatched_dates": [
+          "2024-12-27",
+          "2025-01-16",
+          "2025-03-19",
+          "2025-04-21",
+          "2025-07-16",
+          "2026-03-13",
+          "2026-06-12"
+        ]
+      }
+    },
+    "pass": true
+  },
+  "I2_roll": {
+    "verified_products": [
+      "6A",
+      "6B",
+      "6C",
+      "6E",
+      "6J",
+      "6M",
+      "6N",
+      "6S",
+      "DX",
+      "ES",
+      "FBTP",
+      "FBTS",
+      "FGBL",
+      "FGBM",
+      "FGBS",
+      "FGBX",
+      "FOAT",
+      "GC",
+      "HG",
+      "M2K",
+      "M6A",
+      "M6B",
+      "M6E",
+      "MCD",
+      "MES",
+      "MGC",
+      "MNQ",
+      "MYM",
+      "NQ",
+      "PA",
+      "PL",
+      "RTY",
+      "SI",
+      "TN",
+      "UB",
+      "YM",
+      "ZB",
+      "ZF",
+      "ZL",
+      "ZN",
+      "ZT"
+    ],
+    "status_counts": {
+      "VERIFIED": 41,
+      "FAILED": 14,
+      "IN_SAMPLE_ONLY": 5
+    },
+    "pooled_oos_within1": 0.8522167487684729,
+    "pass_rule": "Roll dates must be identifiable without the contract id. A roll-day identification method passes if, on Massive ground truth for the audited products, it covers >= 95% of actual roll events within +-1 session and flags <= 3 false sessions per product-year. Products whose roll cannot be identified by a passing method are excluded from factor re-evaluation (reported, not hidden)."
+  },
+  "I3_volume": {
+    "OTHER": 9,
+    "ALL_MONTHS": 4,
+    "FRONT_CONTRACT": 2
+  },
+  "I4_cross_endpoint": {
+    "min_matched_share": 0.8571,
+    "pooled_matched_share": 0.9958838908903757,
+    "days": 1943,
+    "products_below_0_99": [
+      "FF",
+      "FVS",
+      "HCUS",
+      "LE"
+    ],
+    "by_product": {
+      "ES": {
+        "contract": "ESZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "NQ": {
+        "contract": "NQZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "YM": {
+        "contract": "YMZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "RTY": {
+        "contract": "RTYZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "M2K": {
+        "contract": "M2KZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "MES": {
+        "contract": "MESZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "MNQ": {
+        "contract": "MNQZ26",
+        "run_start": "2026-09-16",
+        "run_days": 53,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "MYM": {
+        "contract": "MYMZ26",
+        "run_start": "2026-09-15",
+        "run_days": 54,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6A": {
+        "contract": "6AZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6B": {
+        "contract": "6BZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6E": {
+        "contract": "6EZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6J": {
+        "contract": "6JZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6S": {
+        "contract": "6SZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6N": {
+        "contract": "6NZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6M": {
+        "contract": "6MZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "M6A": {
+        "contract": "M6AZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "M6B": {
+        "contract": "M6BZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "M6E": {
+        "contract": "M6EZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "6C": {
+        "contract": "6CZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "MCD": {
+        "contract": "MCDZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZT": {
+        "contract": "ZTH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZF": {
+        "contract": "ZFH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZN": {
+        "contract": "ZNH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "TN": {
+        "contract": "TNH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZB": {
+        "contract": "ZBH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "UB": {
+        "contract": "UBH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "SR3": {
+        "contract": "SR3Z26",
+        "run_start": "2026-11-13",
+        "run_days": 11,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "SR1": {
+        "contract": "SR1X26",
+        "run_start": "2026-11-27",
+        "run_days": 1,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FF": {
+        "contract": "FFF27",
+        "run_start": "2026-10-30",
+        "run_days": 21,
+        "matched_share": 0.8571,
+        "roll_into_contract_observed": true
+      },
+      "CL": {
+        "contract": "CLF27",
+        "run_start": "2026-11-19",
+        "run_days": 7,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "HO": {
+        "contract": "HOF27",
+        "run_start": "2026-11-17",
+        "run_days": 9,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "RB": {
+        "contract": "RBF27",
+        "run_start": "2026-11-12",
+        "run_days": 12,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "NG": {
+        "contract": "NGF27",
+        "run_start": "2026-11-23",
+        "run_days": 5,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "GC": {
+        "contract": "GCG27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "MGC": {
+        "contract": "MGCG27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "SI": {
+        "contract": "SIH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "HG": {
+        "contract": "HGH27",
+        "run_start": "2026-11-25",
+        "run_days": 3,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "PL": {
+        "contract": "PLF27",
+        "run_start": "2026-09-28",
+        "run_days": 45,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "PA": {
+        "contract": "PAH27",
+        "run_start": "2026-11-26",
+        "run_days": 2,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZC": {
+        "contract": "ZCH27",
+        "run_start": "2026-11-19",
+        "run_days": 6,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZW": {
+        "contract": "ZWH27",
+        "run_start": "2026-11-17",
+        "run_days": 8,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "KW": {
+        "contract": "KWH27",
+        "run_start": "2026-11-12",
+        "run_days": 11,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZS": {
+        "contract": "ZSF27",
+        "run_start": "2026-10-27",
+        "run_days": 23,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZL": {
+        "contract": "ZLF27",
+        "run_start": "2026-11-19",
+        "run_days": 6,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "ZM": {
+        "contract": "ZMF27",
+        "run_start": "2026-11-16",
+        "run_days": 9,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "LE": {
+        "contract": "LEG27",
+        "run_start": "2026-11-11",
+        "run_days": 12,
+        "matched_share": 0.9167,
+        "roll_into_contract_observed": true
+      },
+      "GF": {
+        "contract": "GFF27",
+        "run_start": "2026-10-19",
+        "run_days": 29,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "HE": {
+        "contract": "HEG27",
+        "run_start": "2026-11-16",
+        "run_days": 9,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "DX": {
+        "contract": "DXZ26",
+        "run_start": "2026-09-11",
+        "run_days": 56,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FESX": {
+        "contract": "FESXZ26",
+        "run_start": "2026-09-18",
+        "run_days": 51,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FGBL": {
+        "contract": "FGBLZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FGBM": {
+        "contract": "FGBMZ26",
+        "run_start": "2026-09-08",
+        "run_days": 59,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FGBS": {
+        "contract": "FGBSZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FGBX": {
+        "contract": "FGBXZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FBTP": {
+        "contract": "FBTPZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FBTS": {
+        "contract": "FBTSZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FOAT": {
+        "contract": "FOATZ26",
+        "run_start": "2026-09-07",
+        "run_days": 60,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "FVS": {
+        "contract": "FVSZ26",
+        "run_start": "2026-11-12",
+        "run_days": 12,
+        "matched_share": 0.9167,
+        "roll_into_contract_observed": true
+      },
+      "VX": {
+        "contract": "VXZ26",
+        "run_start": "2026-11-12",
+        "run_days": 12,
+        "matched_share": 1.0,
+        "roll_into_contract_observed": true
+      },
+      "HCUS": {
+        "contract": "HCUSZ26",
+        "run_start": "2026-09-14",
+        "run_days": 55,
+        "matched_share": 0.9455,
+        "roll_into_contract_observed": true
+      }
+    },
+    "pass": true,
+    "rule": "pooled over products; products below 0.99 are additionally excluded from factor re-evaluation",
+    "note": "NH per-contract and connected endpoints were both fetched on 2026-11-29; this tests endpoint consistency, not revisions over time"
+  },
+  "roll_jump_g1": {
+    "median_abs_logret": 0.009912470739515903,
+    "by_product_median_abs": {
+      "6E": 0.00443318779752434,
+      "6J": 0.008813377396151918,
+      "CL": 0.009034773772130876,
+      "ES": 0.008683775411210504,
+      "GC": 0.008520174490585914,
+      "HE": 0.08909560950650747,
+      "HG": 0.010992120679889835,
+      "LE": 0.014538555248349263,
+      "NG": 0.04591818605485967,
+      "NQ": 0.010037984656559154,
+      "SI": 0.009345141799052974,
+      "ZB": 0.003445994132391095,
+      "ZC": 0.028252095240852693,
+      "ZN": 0.0004228031914158348,
+      "ZS": 0.011322332438426473
+    }
+  },
+  "roll_vs_volume_cross_g1": {
+    "count": 148.0,
+    "mean": 0.8445945945945946,
+    "std": 2.3290909085689946,
+    "min": -2.0,
+    "25%": 0.0,
+    "50%": 1.0,
+    "75%": 1.0,
+    "max": 26.0
+  },
+  "llm_calls": 0,
+  "nh_calls": 0
+}

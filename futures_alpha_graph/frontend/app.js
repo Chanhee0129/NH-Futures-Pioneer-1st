@@ -158,7 +158,7 @@ function groupTable(g) {
 /* ============================================================================ 02 universe */
 async function pageUniverse(code) {
   setTitle("Universe", "NH REST API · master 파일 기반 전체 선물상품");
-  const [first, T, T1] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null)]);
+  const [first, T, T1, KR1] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null), api("/api/track1/kr").catch(() => null)]);
   const f = first.facets, s = first.summary || {}, b = first.build || {};
   PAGE().innerHTML = `
   <div class="grid g4" style="margin-bottom:12px">${kpi("Discoverable products", s.n_discoverable, `해외 ${b.n_products_overseas} · 국내 ${b.n_products_domestic}`)}
@@ -166,7 +166,7 @@ async function pageUniverse(code) {
   <div class="card" style="margin-bottom:12px"><h3>REST 접근성 단계 (읽기 전용 Probe ${esc((first.ladder?.probe_started || "").slice(0, 16))} · 주문 요청 0건)</h3>
     <div class="funnel">${(first.ladder?.levels || []).map((lv) => { const n = (first.ladder.cumulative_counts || {})[lv] || 0; return `<div class="row"><span>${esc(lv)}</span><div class="bar" style="width:${100 * n / Math.max(1, (first.ladder.cumulative_counts || {}).MASTER_ONLY || 1)}%"></div><span class="num">${fint(n)}</span></div>`; }).join("")}</div>
     <div class="note">${esc(first.ladder?.probe_note || "")} 주말 호가 공백은 OFF_HOURS_UNVERIFIED로 기록하며 거래 불가로 분류하지 않습니다. EXECUTION_VERIFIED는 실제 DEMO 체결이 있어야 하며 현재 0건입니다.</div></div>
-  ${T ? universesCard(T) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
+  ${T ? universesCard(T) : ""}${KR1 && KR1.summary ? krUniverseCard(KR1) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
   <div class="toolbar">
     <input id="uq" placeholder="상품 코드/이름 검색" style="width:200px">
     <select id="ucls"><option value="">전체 상품군</option>${f.asset_class.map((x) => `<option>${x}</option>`).join("")}</select>
@@ -813,9 +813,10 @@ async function pageLive() {
 /* ============================================================================ 08 library */
 async function pageLibrary(fid) {
   setTitle("Research Library", "Paper → Relation → Hypothesis → Factor → Validation → Strategy → Signal → Order → Fill → PnL");
-  const [lib, fl, T1] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null)]);
+  const [lib, fl, T1, KR1, P2] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
+    api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
-  PAGE().innerHTML = `${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  PAGE().innerHTML = `${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>
@@ -1055,4 +1056,56 @@ function track1LibraryCard(T1) {
    <h3 style="margin-top:10px">NH vs 외부(Massive) 교차 검증</h3><table><tr><th>상품</th><th>계약</th><th class="num">겹친 날</th><th class="num">NH = 정산가</th><th>NH가 그 계약에 있던 기간</th><th>계약 마지막 세션</th></tr>
    ${(T1.reconciliation || []).map((r) => `<tr><td class="mono">${esc(r.product)}</td><td class="mono">${esc(r.contract)}</td><td class="num">${esc(r.overlap_days)}</td><td class="num">${esc(r.days_nh_equals_contract_settlement)}</td><td class="mono small">${esc(r.first_day_on_contract)} ~ ${esc(r.last_day_on_contract)}</td><td class="mono small">${esc(r.contract_last_session)}</td></tr>`).join("")}</table>
    <div class="small muted" style="margin-top:6px">보고서: ${(T1.reports || []).map(esc).join(" · ")} (reports/track1_dataset_audit/). 신규 LLM 호출 0회 · NH 주문 0건 · 결제 0건.</div></div>`;
+}
+
+
+/* ============================================================================ Track 1 domestic re-scope (KRX via data.go.kr) */
+function krVerdictPill(v) { return pill(v || "—", /GO/.test(v || "") && !/NO-GO/.test(v || "") ? "ok" : "bad"); }
+function krUniverseCard(K) {
+  const s = K.summary, g = K.gates || {}, cov = s.coverage_ok_rows || {};
+  const yr = (K.by_year || []).map((r) => `<tr><td class="mono">${esc(r.date)}</td><td class="num">${fmt(Number(r.n_series), 0)}</td><td class="num">${fmt(Number(r.n_main), 0)}</td><td class="num">${fmt(Number(r.n_second), 0)}</td><td class="num">${fmt(Number(r.n_main_non_stock), 0)}</td></tr>`).join("");
+  const cls = Object.entries(s.products_by_class || {}).map(([k, v]) => `${k} ${v}`).join(" · ");
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 국내 선물 데이터셋 — KRX (공공데이터포털 금융위원회_파생상품시세정보) ${krVerdictPill(g.verdict)}</h3>
+   <div class="note" style="margin-top:0">${esc(s.first_date)} ~ ${esc(s.last_date)} (${fmt(s.years, 1)}년), 만기 지난 계약 포함 전 월물 일봉. 주력 = 전일 미결제약정 최대, 차주력 = 그 다음 만기 중 전일 미결제약정 최대. 수익률은 같은 계약 안에서만 계산(롤 가격차 제외). 현물 = API sptPrc, 거래대금 = 거래소 보고 trPrc(실측). 원시 행은 저장소·웹사이트에 포함하지 않음(공공누리 4유형).</div>
+   <div class="kv"><span class="k">명목 상품 / 시계열</span><span class="small">${fint(s.products_nominal)} 상품 / ${fint(s.series_nominal)} 시계열 (주력+차주력)</span>
+   <span class="k">실제 유효 시계열 (한 번이라도 편입)</span><span class="small"><b>${fint(s.series_ever_eligible)}</b> (주력 ${fint(s.main_ever_eligible)} · 차주력 ${fint(s.second_ever_eligible)})</span>
+   <span class="k">일별 유효 시계열 중앙</span><span class="small"><b>${fmt(s.median_daily_series_eligible, 0)}</b> (주력 ${fmt(s.median_daily_main_eligible, 0)} · 차주력 ${fmt(s.median_daily_second_eligible, 0)} · 주식 외 주력 ${fmt(s.median_daily_main_non_stock, 0)})</span>
+   <span class="k">상품 구성</span><span class="small">${esc(cls)}</span>
+   <span class="k">변수 확보율 (유효 행)</span><span class="small">OHLC ${fmt(cov.ohlc * 100, 0)}% · 현물 ${fmt(cov.spot_price * 100, 0)}% · 거래대금 ${fmt(cov.amount_gt0 * 100, 0)}% · 미결제약정 ${fmt(cov.open_interest * 100, 0)}% · 정산가 ${fmt(cov.settlement * 100, 0)}%</span>
+   <span class="k">제거한 stale 행</span><span class="small">${fint(s.stale_rows_dropped)} (만기 후 값이 고정된 채 반복 제공되는 행)</span></div>
+   <div style="overflow-x:auto;margin-top:8px"><table><tr><th>연도</th><th class="num">일별 유효 시계열</th><th class="num">주력</th><th class="num">차주력</th><th class="num">주식 외 주력</th></tr>${yr}</table></div>
+   <div class="small muted" style="margin-top:6px">주의: 일별 유효 시계열의 약 90%가 개별주식선물이다. 원 논문(중국)은 52개 중 48개가 원자재 — 구조와 규모는 비슷하지만 경제적 구성은 다르다. 상세: reports/track1_dataset_audit/KR_DATASET_REPORT.md</div></div>`;
+}
+function krLibraryCard(K) {
+  const g = K.gates || {}, f = K.factors || {}, plan = g.llm_plan || {};
+  const val = (x) => x && typeof x === "object" ? Object.entries(x).map(([k, v]) => `${k.replace("_gt0", "").replace("_price", "")} ${typeof v === "number" ? fmt(v * 100, 0) + "%" : v}`).join(", ") : x;
+  const gate = (o) => Object.entries(o || {}).map(([k, v]) => `<tr><td class="mono small">${esc(k)}</td><td class="small" style="word-break:break-word">${esc(val(v.value))}</td><td>${pill(v.pass ? "PASS" : "FAIL", v.pass ? "ok" : "bad")}</td></tr>`).join("");
+  const chk = (K.audit && K.audit.checks || []).map((c) => `<tr><td class="small">${esc(c.check)}</td><td class="num">${typeof c.value === "number" ? fmt(c.value, c.value > 10 ? 0 : 5) : esc(c.value)}</td></tr>`).join("");
+  const causes = (K.failure_causes || []).map((r) => `<tr><td class="small">${esc(r.failure_cause)}</td><td class="small">${esc(r.nh_only)}</td><td class="small">${esc(r.data_go_kr)}</td></tr>`).join("");
+  const p40 = {};
+  (K.paper40 || []).forEach((r) => { const k = String(r.kr_class).split(" ")[0]; p40[k] = (p40[k] || 0) + 1; });
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 국내 재설계 — Gate 재판정 (사전 등록 기준 그대로) ${krVerdictPill(g.verdict)}</h3>
+   <div class="small">해외(NH) 판정은 DATA NO-GO 그대로 유지. 국내 KRX 데이터는 Gate B(축소 연구) 조건을 모두 충족하고 Gate C에 해당하지 않음. Gate A(원 논문 수준)는 기간 15년·차주력 폭·모델 cutoff 이후 독립 평가에서 미충족.</div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:6px">
+   <div style="overflow-x:auto"><b class="small">Gate B — Adapted</b><table>${gate(g.gate_b)}</table></div><div style="overflow-x:auto"><b class="small">Gate A — Paper-level</b><table>${gate(g.gate_a)}</table></div></div>
+   <h3 style="margin-top:10px">데이터 무결성 (KRX)</h3><table>${chk}</table>
+   <h3 style="margin-top:10px">기존 실패 원인 해결 여부</h3><div style="overflow-x:auto"><table><tr><th>원인</th><th>NH-only</th><th>공공데이터포털 (KRX)</th></tr>${causes}</table></div>
+   <div class="kv" style="margin-top:8px"><span class="k">기존 43개 팩터</span><span class="small">KRX 패널에서 ${fint(f.factors_43_computed)}개 계산 · 미래정보 검사 통과 ${fint(f.factors_43_lookahead_pass)}개 (성과는 계산하지 않음)</span>
+   <span class="k">원 논문 40개 팩터</span><span class="small">${esc(Object.entries(p40).map(([k, v]) => `${k} ${v}`).join(" · "))} — 데이터는 40개 모두 확보, 23개는 수식 미공개</span>
+   <span class="k">신규 LLM 40개 생성 (미실행)</span><span class="small">예상 ${fmt(plan.cost_usd_est, 2)} USD (재시도 포함 상한 ${fmt(plan.cost_usd_upper_with_retries_x1_5, 2)}), 파일럿 5개 ${fmt(plan.pilot_5_factors_usd_est, 2)} USD · 사용자 승인 전 호출 0회</span></div></div>`;
+}
+function phase2LibraryCard(P) {
+  const agg = (P.databento && P.databento.aggregate) || [];
+  const rows = agg.map((r) => `<tr><td class="mono small">${esc(r.universe)}</td><td class="mono small">${esc(r.period)}</td><td class="num">${fint(r.n_roots)}</td><td class="num">${fmt(r.all_contracts_total_usd, 2)}</td><td class="num">${fmt(r.cont_v01_total_usd, 2)}</td></tr>`).join("");
+  const ra = P.roll_audit || {}, fe = P.factor_eval || {};
+  const fagg = Object.entries(fe.aggregate || {}).map(([k, v]) => `<tr><td class="mono small">${esc(k)}</td><td class="num">${fint(v.factors_evaluated)}</td><td class="num">${fmt(v.median_sharpe_ls_C3, 2)}</td><td class="num">${fint(v.n_positive_t_gt_2_ls_C3)}</td><td class="num">${fint(v.n_negative_t_lt_minus2_ls_C3)}</td><td class="num">${fmt(v.best_sharpe_ls_C3, 2)}</td><td class="num">${fmt(v.best_dsr && v.best_dsr.dsr, 3)}</td></tr>`).join("");
+  return `<div class="card" style="margin-bottom:12px"><h3>Track 1 Phase 2 (해외) — Databento 견적 · NH 연결선물 무결성 · 43개 팩터 재평가 ${pill("DATA NO-GO 유지", "bad")}</h3>
+   <div class="small">Databento: 계정·키·다운로드·결제 0 (공개 견적). Standard 요금제 $199/월에는 아래 요청이 모두 포함(견적의 Standard 비용 $0), 신규 크레딧 $125. 구매는 보류.</div>
+   <div style="overflow-x:auto;margin-top:6px"><table><tr><th>Universe</th><th>기간</th><th class="num">루트</th><th class="num">전 월물 USD</th><th class="num">연속 v.0+v.1 USD</th></tr>${rows}</table></div>
+   <div class="kv" style="margin-top:8px"><span class="k">정산가 일치 (I1)</span><span class="small">평균 ${fmt((ra.I1 || {}).mean_matched_share_non_roll * 100, 1)}%, 최소 ${fmt((ra.I1 || {}).min_matched_share_non_roll * 100, 1)}% (Massive 15개 상품, 롤일 제외)</span>
+   <span class="k">롤 날짜 식별 (I2)</span><span class="small">검증 ${fint(((ra.I2 || {}).verified_products || []).length)}개 상품 · ${esc(JSON.stringify((ra.I2 || {}).status_counts || {}))} — 에너지·곡물 대부분·축산은 롤 시점이 거래량에 따라 달라 제외</span>
+   <span class="k">거래량 정의 (I3)</span><span class="small">${esc(JSON.stringify(ra.I3_volume || {}))} — 지수만 단일 주력 계약, 나머지는 여러 월물 합산에 가까움</span>
+   <span class="k">교차 엔드포인트 (I4)</span><span class="small">${fmt((ra.I4 || {}).pooled_matched_share * 100, 2)}%</span></div>
+   <div style="overflow-x:auto;margin-top:6px"><table><tr><th>구간:Universe</th><th class="num">팩터</th><th class="num">L/S 중앙 Sharpe (C3)</th><th class="num">t&gt;2</th><th class="num">t&lt;-2</th><th class="num">최고 Sharpe</th><th class="num">최고 DSR</th></tr>${fagg}</table></div>
+   <div class="small muted" style="margin-top:6px">원자재 Universe는 롤이 검증된 6개 노출군(금·은·구리·백금·팔라듐·대두유)뿐. 결과는 기술 통계이며 판정을 바꾸지 않음. 보고서: PHASE2_OVERSEAS_REPORT.md, DATABENTO_COST_QUOTE.md</div></div>`;
 }

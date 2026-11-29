@@ -1,0 +1,36 @@
+{
+  "_comment": "Track 1 domestic re-scope (KRX futures via data.go.kr) — pre-registered 2026-11-29 before any panel statistics were computed. Gates A/B/C are the Phase 1 gates of configs/track1_dataset.json and reports/track1_dataset_audit/LLM_GENERATION_READINESS.md, applied unchanged.",
+  "version": "kr-1.0",
+  "paper": "Large Language Models and Futures Price Factors in China, arXiv:2509.23609 (China -> Korea; structure, scale, factor generation and evaluation kept as close as possible)",
+  "source": {
+    "primary": "data.go.kr 금융위원회_파생상품시세정보 (GetDerivativeProductInfoService_V2/getStockFuturesPriceInfo_V2), KRX data, KOGL type 4 (attribution, non-commercial, no derivatives, no redistribution)",
+    "cross_check": "data.go.kr 금융위원회_증권상품시세정보 ETF base-index close (sample days only); NH domestic connected chart-daily (existing collection); KRX Open API when approved",
+    "quota": "development account 10,000 calls/day shared with other sessions; every response cached; call ledger raw/datagokr/_calls.jsonl"
+  },
+  "panel_rules": {
+    "rows": "day session, outright contracts only (no night session, no calendar spreads)",
+    "stale": "rows after a contract's last traded date (last date with volume > 0 in or before its expiry month) are dropped",
+    "main": "largest open interest on t-1 among contracts still trading on t; never rolls back to an earlier expiry",
+    "second": "largest open interest on t-1 among contracts expiring after MAIN",
+    "return": "ln(close_t / close_t-1) of the same contract; a roll never creates a return from two different contracts",
+    "close": "clpr (last regular-session trade); settlement kept separately",
+    "spot": "sptPrc from the same API row (underlying close of the same business day); no ETF price used as spot",
+    "basis": "spot - futures (paper Table B1 convention used in Phase 1)",
+    "premium_discount": "(futures - spot) / spot",
+    "amount": "trPrc (exchange-reported cumulative trade price x quantity); volume x close is never used as amount",
+    "available_at": "business date 18:00 KST (end of day); API publication D+1 13:00 KST recorded separately"
+  },
+  "pit": {"min_median_volume_60": 100, "min_prior_sessions": 60, "volume_rule": "trailing 60 valid sessions, information before t (shift 1)"},
+  "nominal_vs_effective": "nominal = product x role series present in the panel; effective = series that pass the PIT rules on at least one day; daily effective = series passing on that day",
+  "gates": {
+    "A_paper_level": {"series_ideal": 104, "history_years_ideal": 15, "median_daily_valid_series_ideal": 100,
+                      "variables": "basis, spot, premium/discount, OHLC, volume, amount, return", "continuous": "leading and secondary",
+                      "independent_evaluation": "period after the generating model's knowledge cutoff"},
+    "B_adapted": {"series_min": 60, "history_years_min": 5, "median_daily_valid_series_min": 40, "evaluation_months_min": 12,
+                  "variables_min": "OHLCV and term structure (second contract)", "continuous": "leading contract at least"},
+    "C_no_go_if_any": ["historical leading contracts missing", "too few valid products in the training period",
+                       "most core financial variables missing", "long history built only from currently listed deferred contracts",
+                       "look-ahead not removed", "no independent evaluation period possible"]
+  },
+  "llm": {"new_calls_now": 0, "plan": "prepare the 40-factor generation protocol and cost estimate only; run only after explicit user approval"}
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Track 1 Data Recovery Phase 2 — pre-registered 2026-11-29 before the roll audit results and before any factor performance on the NH connected panel was computed. The Phase 1 gates in track1_dataset.json are unchanged and are re-applied as they are.",
+  "version": "phase2-1.0",
+  "rules": {
+    "llm_calls": 0, "nh_orders": 0, "paid_purchases": 0,
+    "databento": "public website quote endpoint only (no account, no key, no data download). Authoritative metadata.get_cost needs the user's own key.",
+    "massive": "user's existing $0 Basic key, personal use, raw responses git-ignored"
+  },
+  "integrity": {
+    "I1_settlement": "On audited products, NH connected close equals the then-front contract settlement (Massive settlement_price) within 1 tick on >= 95% of overlap days that are not roll days.",
+    "I2_roll_identification": "Roll dates must be identifiable without the contract id. A roll-day identification method passes if, on Massive ground truth for the audited products, it covers >= 95% of actual roll events within +-1 session and flags <= 3 false sessions per product-year. Products whose roll cannot be identified by a passing method are excluded from factor re-evaluation (reported, not hidden).",
+    "I3_volume_definition": "Classify NH connected volume as front-contract-only, front+next, all-months or other, by comparison with Massive per-contract volume. Factors that use volume are flagged when NH volume is not the single front contract.",
+    "I4_cross_fetch_consistency": "NH connected closes equal the closes of the same contract in the older NH per-contract collection (data/daily_panel, fetched in earlier phases) on >= 99% of common days on which the connected series is on that contract.",
+    "I5_lookahead": "Every factor passes the prefix-invariance test; roll masks and PIT membership use only information available at the decision time; pre-2011 back-adjusted closes and pre-2021-10 degenerate OHLC are not used.",
+    "pass_rule": "Factor re-evaluation runs only if I1, I2 (for the included products), I4 and I5 pass. I3 only adds flags."
+  },
+  "evaluation": {
+    "factors": "the 43 factors computed in the Phase 1 pilot (B0 conventional, B1 paper Appendix B, B2 cached LLM factors). No new factors, no selection, no tuning.",
+    "universes": {
+      "ALL": "NH overseas connected series, PIT membership and one member per exposure family as in the Phase 1 panel (D1_OV_*)",
+      "COMMODITY": "the ALL universe restricted to ENERGY, PRECIOUS_METALS, INDUSTRIAL_METALS, AGRICULTURE, LIVESTOCK (paper-like composition)"
+    },
+    "regimes": {
+      "FULL": {"start": "2021-10-01", "end": "2026-11-27", "factors": "all 43"},
+      "CLOSE": {"start": "2011-01-03", "end": "2026-11-27", "factors": "only factors whose expression uses close/volume/returns (no open, high, low, amount)"}
+    },
+    "returns": "close-to-close log returns of the connected series with identified roll sessions set to missing. Primary lag: signal at settlement t, position from settlement t+1 to t+2 (NH overseas daily is available D+1 08:00 KST). Sensitivity: lag 0 (trade-at-settlement style, t to t+1).",
+    "portfolio": "the existing backtest.portfolio.run_portfolio (cross-sectional, long-short and long-only), minimum 5 products with a score on a date",
+    "costs": {"C0": "none", "C1a": "0.025% of notional per side (paper)", "C3": "USD 2.5 per contract per side + 1 tick per side, converted with the Phase 1 notional proxy"},
+    "periods": {
+      "CLOSE": {"early": ["2011-01-03", "2018-12-31"], "middle": ["2019-01-01", "2022-12-31"], "late": ["2023-01-01", "2026-11-27"]},
+      "FULL": {"early": ["2021-10-01", "2023-12-31"], "late": ["2024-01-01", "2026-11-27"]}
+    },
+    "multiple_testing": "report the share of factors with abs(t) > 2, Benjamini-Hochberg q-values over all factor x universe x regime tests, and the deflated Sharpe of the best factor per arm",
+    "old_vs_new": "separately, on products present in both the old Track A OV data (stitched NH per-contract daily) and the NH connected panel, on their common dates: daily return correlation, factor score rank correlation, and long-short performance of each factor computed on each dataset",
+    "verdict_note": "Factor results are descriptive. They do not change the DATA NO-GO verdict; only the pre-registered Phase 1 gates decide it."
+  }
+}

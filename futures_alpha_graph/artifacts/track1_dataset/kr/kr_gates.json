@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-11-29T22:36:12+09:00",
+  "gate_a": {
+    "series_104": {
+      "ideal": 104,
+      "value": 478,
+      "pass": true
+    },
+    "history_15y": {
+      "ideal": 15,
+      "value": 6.9,
+      "pass": false
+    },
+    "median_daily_100": {
+      "ideal": 100,
+      "value": 214.0,
+      "pass": true
+    },
+    "variables": {
+      "ideal": "basis, spot, premium/discount, OHLC, volume, amount, return",
+      "value": {
+        "spot_price": 1.0,
+        "amount_gt0": 1.0,
+        "open_interest": 1.0,
+        "settlement": 1.0,
+        "ohlc": 1.0
+      },
+      "pass": true
+    },
+    "leading_and_secondary": {
+      "value": "26 products/day with both",
+      "pass": false
+    },
+    "independent_evaluation_after_model_cutoff": {
+      "value": "5 months",
+      "pass": false
+    }
+  },
+  "gate_b": {
+    "history_years": {
+      "need": ">= 5",
+      "value": 6.9,
+      "pass": true
+    },
+    "series": {
+      "need": ">= 60",
+      "value": 478,
+      "pass": true
+    },
+    "median_daily_valid_series": {
+      "need": ">= 40",
+      "value": 214.0,
+      "pass": true
+    },
+    "variables_ohlcv_and_term_structure": {
+      "need": "OHLCV and term structure (second contract)",
+      "value": "OHLC 100%, second contract on 26 series/day",
+      "pass": true
+    },
+    "evaluation_months": {
+      "need": ">= 12",
+      "value": 46,
+      "pass": true
+    },
+    "continuous_leading": {
+      "need": "leading contract at least",
+      "value": "MAIN by open interest t-1",
+      "pass": true
+    },
+    "lookahead_tests": {
+      "need": "pass",
+      "value": true,
+      "pass": true
+    }
+  },
+  "gate_c": {
+    "historical leading contracts missing": false,
+    "too few valid products in the training period": false,
+    "most core financial variables missing": false,
+    "long history built only from currently listed deferred contracts": false,
+    "look-ahead not removed": false,
+    "no independent evaluation period possible": false
+  },
+  "gate_a_pass": false,
+  "gate_b_pass": true,
+  "gate_c_hit": false,
+  "verdict": "ADAPTED GO (KRX)",
+  "previous_verdict_overseas": "DATA NO-GO (unchanged: overseas term structure still missing)",
+  "llm_plan": {
+    "protocol": "sequential single conversation, 40 turns, schema only (no prices, returns or results)",
+    "input_tokens_est": 730800,
+    "output_tokens_est": 32000,
+    "cost_usd_est": 3.56,
+    "cost_usd_upper_with_retries_x1_5": 5.34,
+    "pilot_5_factors_usd_est": 0.53,
+    "measured_reference": "B2 paper-schema runs: 20 factors in 2 calls, about USD 0.31",
+    "model": "claude-opus-5-5 (configured in research/llm.py; the paper used a GPT model — a GPT run needs a separate key and is not configured)",
+    "budget": "USD 50 project cap, USD 1.9617 spent"
+  },
+  "llm_calls": 0,
+  "nh_orders": 0,
+  "payments": 0
+}

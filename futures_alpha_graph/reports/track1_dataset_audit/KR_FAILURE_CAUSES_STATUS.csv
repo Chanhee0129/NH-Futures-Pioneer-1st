@@ -1,0 +1,8 @@
+failure_cause,nh_only,data_go_kr
+training-period product shortage (Track A: 3.6 products),solved by connected series (Phase 1),solved: 182 eligible series/day in the first two years
+long OHLCV missing,OHLCV only from 2021-10,"OHLCV from 2020-01-03 (6.9 y), not 2010"
+no second contract,not served,"solved (every listed month, roles by OI t-1)"
+no spot / basis,~20% via FRED,solved for KRX: sptPrc 100%
+no traded amount,proxy only,solved for KRX: trPrc 100%
+deferred-month (원월물) history problem,solved overseas by connected series,"solved: expired contracts served, history not built from listed deferred months"
+look-ahead,prefix tests pass,prefix tests pass

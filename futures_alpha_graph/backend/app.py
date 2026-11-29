@@ -630,6 +630,49 @@ def track1_summary():
               "reports": sorted(p.name for p in rep.glob("*.md")) if rep.exists() else []})
 
 
+@app.get("/api/track1/phase2")
+def track1_phase2():
+    """Track 1 Phase 2 (overseas): Databento cost quote, NH connected roll/settlement audit, factor re-evaluation."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_dataset_audit"
+
+    def rows(name, limit=400):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    q = art("track1_dataset/quality/databento_quote.json", {}) or {}
+    ra = art("track1_dataset/quality/roll_audit.json", {}) or {}
+    fe = art("track1_dataset/factor_eval/summary.json", {}) or {}
+    return J({"databento": {k: q.get(k) for k in ("generated_at", "source", "unit_price_usd_per_gb", "plans", "free_credit",
+                                                  "glbx_history_from", "nh_mapping_differences", "aggregate")},
+              "roll_audit": {k: ra.get(k) for k in ("generated_at", "g1_products", "g1_events", "g2_events", "I3_volume", "roll_jump_g1")}
+              | {"I1": {k: (ra.get("I1_settlement") or {}).get(k) for k in ("mean_matched_share_non_roll", "min_matched_share_non_roll", "pass")},
+                 "I2": {k: (ra.get("I2_roll") or {}).get(k) for k in ("verified_products", "status_counts", "pooled_oos_within1")},
+                 "I4": {k: (ra.get("I4_cross_endpoint") or {}).get(k) for k in ("pooled_matched_share", "min_matched_share", "products_below_0_99", "pass")}},
+              "roll_rules": rows("NH_ROLL_RULES.csv"), "volume_definition": rows("NH_VOLUME_DEFINITION.csv"),
+              "factor_eval": {k: fe.get(k) for k in ("status", "integrity_gate", "aggregate", "old_vs_new", "regimes", "tests_total")},
+              "verdict": "DATA_NO_GO (overseas, unchanged)"})
+
+
+@app.get("/api/track1/kr")
+def track1_kr():
+    """Track 1 domestic re-scope: KRX futures panel from data.go.kr (aggregate statistics only; raw rows are not served)."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_dataset_audit"
+
+    def rows(name, limit=400):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    au = art("track1_dataset/kr/kr_audit.json", {}) or {}
+    return J({"summary": art("track1_dataset/kr/kr_summary.json"), "gates": art("track1_dataset/kr/kr_gates.json"),
+              "factors": art("track1_dataset/kr/kr_factors.json"),
+              "audit": {"checks": au.get("checks"), "amount_ratio_quantiles": au.get("amount_ratio_quantiles"), "K6": au.get("K6"),
+                        "K7": {k: (au.get("K7") or {}).get(k) for k in ("match_share", "days_compared")},
+                        "nh_products_compared": len(au.get("nh_comparison") or [])},
+              "by_year": rows("KR_CROSS_SECTION_BY_YEAR.csv"), "environments": rows("KR_DATA_ENVIRONMENT_COMPARISON.csv"),
+              "failure_causes": rows("KR_FAILURE_CAUSES_STATUS.csv"), "paper40": rows("KR_PAPER40_RECOVERY.csv"),
+              "computability": rows("KR_FACTOR_COMPUTABILITY.csv")})
+
+
 @app.get("/api/llm/budget")
 def llm_budget():
     from futures_alpha_graph.research import llm

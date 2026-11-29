@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-11-29T22:33:45+09:00",
+  "source": "data.go.kr FSC derivative price API (KRX), KOGL type 4",
+  "first_date": "2020-01-03",
+  "last_date": "2026-11-26",
+  "years": 6.9,
+  "products_nominal": 381,
+  "contracts_used": 18186,
+  "contracts_in_api": 20043,
+  "stale_rows_dropped": 6667,
+  "products_by_class": {
+    "EQUITY_INDEX": 23,
+    "ETF": 9,
+    "FX": 4,
+    "PRECIOUS_METALS": 1,
+    "RATES": 5,
+    "SINGLE_STOCK": 338,
+    "VOLATILITY": 1
+  },
+  "series_ever_eligible": 478,
+  "series_nominal": 755,
+  "main_ever_eligible": 355,
+  "second_ever_eligible": 123,
+  "median_daily_series_eligible": 214.0,
+  "median_daily_main_eligible": 190.0,
+  "median_daily_second_eligible": 26.0,
+  "median_daily_products_with_main_and_second": 26.0,
+  "median_daily_main_non_stock": 16.0,
+  "coverage_ok_rows": {
+    "spot_price": 1.0,
+    "amount_gt0": 1.0,
+    "open_interest": 1.0,
+    "settlement": 1.0,
+    "ohlc": 1.0
+  },
+  "roll_days": 35154,
+  "rows_ok": 542382,
+  "rows_total": 615509,
+  "runtime_s": 330.42381,
+  "llm_calls": 0,
+  "nh_calls": 0
+}

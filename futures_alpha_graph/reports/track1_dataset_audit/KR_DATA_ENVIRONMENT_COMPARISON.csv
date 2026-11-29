@@ -1,0 +1,4 @@
+environment,history,median_daily_series,second_contract,spot_basis,amount,open_interest,expired_contracts
+"NH-only (Phase 1, overseas + domestic connected)",OHLCV 2021-10~ (OV) / 2021-12~ (KR); close 2011~ (OV),94 (OV full) / 103 (OV+KR),none,free FRED on 11 families (~20%),none (proxy only),"domestic only, no history",not served
+data.go.kr-only (KRX),"2020-01-03 ~ 2026-11-26 (6.9 y), every listed contract",214 (MAIN 190 + SECOND 26),yes (26 eligible/day),sptPrc on 100% of rows,measured trPrc on 100% of rows,100%,"yes (all, since 2020-01-02)"
+NH + data.go.kr,"KRX 2020~ full schema + NH overseas connected (close 2011~, OHLCV 2021-10~)",214 KRX + ~94 overseas (overseas without second/spot/amount),KRX yes / overseas no,KRX yes / overseas partial,KRX measured / overseas none,KRX yes / overseas no,KRX yes / overseas no
