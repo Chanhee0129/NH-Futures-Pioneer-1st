@@ -1,0 +1,13 @@
+{
+  "policy_version": "afl-llm-policy-v1",
+  "selected_provider": "ollama",
+  "selected_model": "qwen3:8b-q4_K_M",
+  "paid_calls_allowed": false,
+  "project_budget_usd": 0.0,
+  "proposed_budget_if_approved_usd": 5.0,
+  "repo_wide_external_cap_usd": 50.0,
+  "reason": "OpenAI free-token eligibility could not be verified and no paid budget was approved for this project, so all agent and memory calls use the local Qwen3-8B model (cost 0 USD). Claude Code development usage is separate and not counted here.",
+  "price_table_usd_per_1m": {},
+  "price_table_note": "Left empty on purpose: no unverified list prices are used. A paid run requires the user to fill verified prices and set paid_calls_allowed=true with a budget <= 5 USD.",
+  "openai_access_check": "see reports/llm_environment.json"
+}

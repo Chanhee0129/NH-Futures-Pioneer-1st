@@ -1,0 +1,356 @@
+{
+  "at": "2026-11-30T01:23:50+09:00",
+  "passed": 69,
+  "failed": 0,
+  "skipped": 0,
+  "duration_s": 9.21,
+  "exit_code": 0,
+  "note": "Mock/Stub only: no NH order is sent by any test; NH read-only results are in reports/nh_checks/.",
+  "cases": [
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_contract_specs_match_cme",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_long_short_pnl",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_account_fees_and_close",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_no_averaging_and_integer_contracts",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_daily_loss_limit_rule",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_valid_and_fenced",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_rejects[not json]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_rejects[{\"action\":\"BUY\"}]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_rejects[{\"product\":\"MGC\"}]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_rejects[{\"action\":\"LONG\",\"quantity\":1.5}]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_parse_rejects[[1,2]]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_valid_entry",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_stop_required_and_risk_limit",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_quantity_must_be_one[0]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_quantity_must_be_one[2]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_quantity_must_be_one[5]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_unknown_product_and_contract",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_time_position_entries_loss_tradable",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_live_spread_counts_in_risk",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_close_hold_notrade",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_finance_risk::test_marketable_limit_converted",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_six_independent_accounts_and_counts",
+      "status": "passed",
+      "time_s": 3.131
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_same_snapshot_for_both_leagues",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_leagues_isolated_in_prompts",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_messages_visible_only_from_next_round",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_memory_inheritance_end_to_end",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_objective_logs_hash_chained",
+      "status": "passed",
+      "time_s": 0.003
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_fallback_on_bad_output_and_budget",
+      "status": "passed",
+      "time_s": 1.318
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_offline::test_paid_provider_blocked_by_policy",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_priority_is_seeded_not_speed",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_conflict_one_holder_per_product",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_reservation_expiry_and_ban",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_reservation_converted_by_entry",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_message_sanitizer",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_board_publishes_after_round",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_hash_chain_detects_edit",
+      "status": "passed",
+      "time_s": 0.016
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_memory_inheritance_rules",
+      "status": "passed",
+      "time_s": 0.013
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_memory_validation",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_memory_diff",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_market_fill_next_bar_open_with_slippage",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_stop_first_when_both_hit_and_gap",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_take_profit_needs_trade_through",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_limit_fills_only_through_and_expires",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_live_quote_fills",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_replay_snapshot_has_no_future_bars",
+      "status": "passed",
+      "time_s": 0.046
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_quote_age_never_negative_or_fresh_when_stale",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_parse_minute_rows_completed_only",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_rehearsal_config_shifts_session_only",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_live_date_guard_refuses_demo_on_other_date",
+      "status": "passed",
+      "time_s": 0.011
+    },
+    {
+      "name": "ai_futures_league.tests.test_league_parts::test_reference_ids_followed_by_korean_particles",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_demo_only_credentials",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_read_allowlist_and_auth_error",
+      "status": "passed",
+      "time_s": 0.004
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_secrets_redacted_in_errors",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_order_requires_valid_permit",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_order_timeout_is_unknown_and_never_resent",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_order_ack_and_reject",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_gate_blocks_without_approval",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_write_approval_requires_exact_phrase_and_designated_agent",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_gate_conditions",
+      "status": "passed",
+      "time_s": 0.01
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_gate_config_hash_binding",
+      "status": "passed",
+      "time_s": 0.003
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_mirror_sends_nothing_without_approval",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_mirror_fill_stop_and_flat",
+      "status": "passed",
+      "time_s": 0.081
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_mirror_blocks_when_account_not_flat",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_mirror_unknown_order_never_resent",
+      "status": "passed",
+      "time_s": 0.218
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_account_lock_exclusive",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_mirror_adopts_own_position_after_restart",
+      "status": "passed",
+      "time_s": 0.041
+    },
+    {
+      "name": "ai_futures_league.tests.test_nh_safety::test_runner_resume_restores_virtual_state",
+      "status": "passed",
+      "time_s": 0.019
+    },
+    {
+      "name": "ai_futures_league.tests.test_web_api::test_pages_and_apis",
+      "status": "passed",
+      "time_s": 3.4
+    },
+    {
+      "name": "ai_futures_league.tests.test_web_api::test_controls_are_safe_direction_only",
+      "status": "passed",
+      "time_s": 0.013
+    }
+  ]
+}

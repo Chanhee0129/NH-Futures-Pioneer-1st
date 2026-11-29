@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-30T00:58:53+09:00",
+  "method": "GET https://api.openai.com/v1/models/<id> (metadata only; no generation, no token cost)",
+  "credential_file_configured": true,
+  "models": {
+    "gpt-6-luna": {
+      "http": 200,
+      "accessible": true,
+      "owned_by": "system"
+    },
+    "gpt-4o-2024-11-20": {
+      "http": 200,
+      "accessible": true,
+      "owned_by": "system"
+    }
+  },
+  "free_usage_status": "UNVERIFIED (no API endpoint exposes free-token eligibility to a project key)",
+  "paid_budget_approved": false,
+  "decision": "local model: qwen3:8b-q4_K_M via portable Ollama (127.0.0.1:11436), RTX 5080 GPU",
+  "local_models_available": [
+    "qwen3:8b-q4_K_M"
+  ],
+  "system_ollama_11434": "CPU-only build (measured 5.3 tok/s on 2026-11-22); not used"
+}

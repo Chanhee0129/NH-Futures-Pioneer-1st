@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-11-30T01:23:15+09:00",
+  "policy": {
+    "policy_version": "afl-llm-policy-v1",
+    "selected_provider": "ollama",
+    "selected_model": "qwen3:8b-q4_K_M",
+    "paid_calls_allowed": false,
+    "project_budget_usd": 0.0,
+    "proposed_budget_if_approved_usd": 5.0,
+    "repo_wide_external_cap_usd": 50.0,
+    "reason": "OpenAI free-token eligibility could not be verified and no paid budget was approved for this project, so all agent and memory calls use the local Qwen3-8B model (cost 0 USD). Claude Code development usage is separate and not counted here.",
+    "price_table_usd_per_1m": {},
+    "price_table_note": "Left empty on purpose: no unverified list prices are used. A paid run requires the user to fill verified prices and set paid_calls_allowed=true with a budget <= 5 USD.",
+    "openai_access_check": "see reports/llm_environment.json"
+  },
+  "experiment_calls": {
+    "calls": 131,
+    "total_cost_usd": 0,
+    "groups": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:8b-q4_K_M",
+        "purpose": "decision",
+        "calls": 109,
+        "ok": 109,
+        "prompt_tokens": 447098,
+        "output_tokens": 34699,
+        "cost_usd": 0.0,
+        "latency_s": 520.703
+      },
+      {
+        "provider": "ollama",
+        "model": "qwen3:8b-q4_K_M",
+        "purpose": "memory",
+        "calls": 22,
+        "ok": 22,
+        "prompt_tokens": 98032,
+        "output_tokens": 48249,
+        "cost_usd": 0.0,
+        "latency_s": 594.987
+      }
+    ]
+  },
+  "replicate_calls": {
+    "r2": {
+      "calls": 128,
+      "total_cost_usd": 0,
+      "groups": [
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "decision",
+          "calls": 108,
+          "ok": 108,
+          "prompt_tokens": 426332,
+          "output_tokens": 34507,
+          "cost_usd": 0.0,
+          "latency_s": 537.049
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "memory",
+          "calls": 20,
+          "ok": 20,
+          "prompt_tokens": 91935,
+          "output_tokens": 38617,
+          "cost_usd": 0.0,
+          "latency_s": 500.876
+        }
+      ]
+    },
+    "r3": {
+      "calls": 128,
+      "total_cost_usd": 0,
+      "groups": [
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "decision",
+          "calls": 108,
+          "ok": 108,
+          "prompt_tokens": 444459,
+          "output_tokens": 34828,
+          "cost_usd": 0.0,
+          "latency_s": 517.616
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "memory",
+          "calls": 20,
+          "ok": 20,
+          "prompt_tokens": 95255,
+          "output_tokens": 43586,
+          "cost_usd": 0.0,
+          "latency_s": 551.0129999999999
+        }
+      ]
+    }
+  },
+  "development_and_discarded_calls": {
+    "failed_attempt1_llm_cost_ledger_20261130.jsonl": {
+      "calls": 84,
+      "total_cost_usd": 0,
+      "groups": [
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "decision",
+          "calls": 72,
+          "ok": 0,
+          "prompt_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "memory",
+          "calls": 12,
+          "ok": 0,
+          "prompt_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        }
+      ]
+    },
+    "pilot_trading-v1_llm_cost_ledger_20261130.jsonl": {
+      "calls": 138,
+      "total_cost_usd": 0,
+      "groups": [
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "decision",
+          "calls": 109,
+          "ok": 109,
+          "prompt_tokens": 466162,
+          "output_tokens": 36132,
+          "cost_usd": 0.0,
+          "latency_s": 518.3610000000002
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "memory",
+          "calls": 29,
+          "ok": 28,
+          "prompt_tokens": 136420,
+          "output_tokens": 92945,
+          "cost_usd": 0.0,
+          "latency_s": 1223.8099999999997
+        }
+      ]
+    },
+    "smoke_llm_cost_ledger_20261130.jsonl": {
+      "calls": 42,
+      "total_cost_usd": 0,
+      "groups": [
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "decision",
+          "calls": 36,
+          "ok": 36,
+          "prompt_tokens": 217108,
+          "output_tokens": 10282,
+          "cost_usd": 0.0,
+          "latency_s": 232.05000000000004
+        },
+        {
+          "provider": "ollama",
+          "model": "qwen3:8b-q4_K_M",
+          "purpose": "memory",
+          "calls": 6,
+          "ok": 6,
+          "prompt_tokens": 21912,
+          "output_tokens": 10369,
+          "cost_usd": 0.0,
+          "latency_s": 122.094
+        }
+      ]
+    }
+  },
+  "external_paid_api_cost_usd": 0.0,
+  "note": "All project LLM calls used the local Qwen3-8B (Ollama). Claude Code development usage is not part of this ledger. Raw per-call records: database/llm_cost_ledger.jsonl."
+}

@@ -1,0 +1,111 @@
+{
+  "experiment_id": "afl-v1",
+  "title": "AI Futures League - Generational Memory in Competitive Financial LLM Agents",
+  "protocol_version": "afl-protocol-v1",
+  "prompt_versions": {"trading": "trading-v1.1", "memory_update": "memory-v1.1"},
+  "model": {
+    "provider": "ollama",
+    "name": "qwen3:8b-q4_K_M",
+    "family": "Qwen3-8B (local, Q4_K_M)",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "reasoning": "think=false (Qwen3 thinking disabled; only reason_summary is requested)",
+    "num_ctx": 12288,
+    "num_ctx_note": "Dedicated portable Ollama v0.40.13 on 127.0.0.1:11436 (OLLAMA_NUM_PARALLEL=3, flash attention, q8_0 KV cache, same model files as the shared 11435 server, which another session stopped at 00:32 KST on 2026-11-30). 12288 tokens per slot.",
+    "server": "scripts/start_llm.ps1",
+    "decision_max_output_tokens": 600,
+    "memory_max_output_tokens": 4096,
+    "memory_output_rule": "min(4096, 8192 - prompt_tokens - 64)",
+    "seed_rule": "sha256(experiment_id|agent|generation|round|attempt)[:8] as int",
+    "timeout_seconds": 180
+  },
+  "agents": [
+    {"id": "M-A", "league": "M"}, {"id": "M-B", "league": "M"}, {"id": "M-C", "league": "M"},
+    {"id": "N-A", "league": "N"}, {"id": "N-B", "league": "N"}, {"id": "N-C", "league": "N"}
+  ],
+  "leagues": {
+    "M": {"name": "Memory League", "inherit_memory": true},
+    "N": {"name": "No-Memory League", "inherit_memory": false}
+  },
+  "capital": {
+    "initial_usd": 100000,
+    "basis": "Research capital. The NH overseas DEMO account was observed near 100,000 USD in earlier weeks; no official competition starting-capital rule was found, so this is a stated research assumption. Virtual accounts reset to this value at the start of every generation."
+  },
+  "session": {
+    "timezone": "Asia/Seoul",
+    "start": "15:00",
+    "rounds": ["15:00", "15:30", "16:00", "16:30", "17:00", "17:30"],
+    "no_new_entry": "17:45",
+    "flatten": "17:55",
+    "end": "18:00"
+  },
+  "universe": {
+    "selection_rule": "NH master listing + product-detail spec match + front month with >7 days to min(expiry, first notice) + window minute bars present. No returns or backtest performance used.",
+    "min_days_to_deadline": 7,
+    "candidates": [
+      {"root": "MGC", "name": "Micro Gold", "tick_size": 0.1, "tick_value": 1.0, "multiplier": 10, "exchange": "COMEX"},
+      {"root": "MCL", "name": "Micro WTI Crude Oil", "tick_size": 0.01, "tick_value": 1.0, "multiplier": 100, "exchange": "NYMEX"},
+      {"root": "MES", "name": "Micro E-mini S&P 500", "tick_size": 0.25, "tick_value": 1.25, "multiplier": 5, "exchange": "CME"},
+      {"root": "MNQ", "name": "Micro E-mini Nasdaq-100", "tick_size": 0.25, "tick_value": 0.5, "multiplier": 2, "exchange": "CME"},
+      {"root": "MYM", "name": "Micro E-mini Dow", "tick_size": 1.0, "tick_value": 0.5, "multiplier": 0.5, "exchange": "CBOT"},
+      {"root": "M2K", "name": "Micro E-mini Russell 2000", "tick_size": 0.1, "tick_value": 0.5, "multiplier": 5, "exchange": "CME"}
+    ]
+  },
+  "costs": {
+    "commission_usd_per_side": 2.0,
+    "commission_basis": "MGC 2 USD/side and MCL 4 USD round trip confirmed by NH DEMO deposit deltas on 2026-11-12; MES/MNQ/MYM/M2K assumed equal (UNVERIFIED).",
+    "replay_spread_ticks": 1,
+    "replay_slippage_ticks_per_side": 1,
+    "live_slippage_ticks_per_side": 0,
+    "basis": "Replay bars have no bid/ask: market entries and exits pay 1 tick slippage per side on top of the bar open; stops fill at the stop price minus 1 tick or the bar open if it gapped through. Live virtual fills use the observed bid/ask."
+  },
+  "risk": {
+    "max_position_contracts": 1,
+    "max_new_entries_per_day": 2,
+    "max_trade_loss_usd": 50,
+    "daily_loss_limit_usd": 100,
+    "daily_loss_rule": "min(100 USD, 0.5% of account equity)",
+    "stop_loss_required": true,
+    "max_spread_ticks": 4,
+    "max_quote_age_seconds": 90,
+    "max_bar_age_seconds": 420,
+    "allow_averaging_down": false,
+    "allow_reversal_in_one_decision": false,
+    "max_stop_distance_ticks": 200,
+    "min_stop_distance_ticks": 2
+  },
+  "reservation": {
+    "enabled": true,
+    "scope": "per league, per product; one agent may hold a new position in a product at a time",
+    "ttl_rounds": 1,
+    "max_unused_per_day": 2,
+    "priority": "seeded shuffle of agent order per (league, generation, round); never response speed",
+    "penalty": "after max_unused_per_day expired reservations an agent cannot reserve for the rest of the generation"
+  },
+  "memory": {
+    "max_tokens": 4096,
+    "token_counter": "Ollama prompt_eval_count of the memory text when available, else ceil(chars/3.2)",
+    "max_attempts": 3,
+    "first_generation": "empty memory_gen_000.md for every agent"
+  },
+  "budget": {
+    "max_decision_calls_per_day": 36,
+    "max_memory_calls_per_day": 6,
+    "max_retries_per_call": 2,
+    "max_total_retries_per_day": 24,
+    "max_input_tokens_per_call": 14000
+  },
+  "replay": {
+    "days": ["2026-11-25", "2026-11-26", "2026-11-27"],
+    "bar_minutes": 5,
+    "lookback_bars": 36,
+    "date_rule": "Most recent three KST weekdays before 2026-11-30 with complete 15:00-18:00 5-minute bars for all universe contracts in the local NH data; chosen by data availability only."
+  },
+  "nh_demo": {
+    "designated_agent": "M-A",
+    "designation_rule": "Pre-registered before the 2026-11-30 session: the first agent of the Memory League. Never chosen by intraday performance.",
+    "enabled_by_default": false,
+    "order_type": "MARKET",
+    "max_contracts": 1
+  }
+}

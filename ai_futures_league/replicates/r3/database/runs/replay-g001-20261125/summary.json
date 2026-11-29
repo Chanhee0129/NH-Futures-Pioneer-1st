@@ -1,0 +1,234 @@
+{
+  "run_id": "replay-g001-20261125",
+  "generation": 1,
+  "day": "2026-11-25",
+  "mode": "REPLAY",
+  "elapsed_s": 69.0,
+  "agents": {
+    "M-A": {
+      "league": "M",
+      "final_equity": 99970.0,
+      "net_pnl": -30.0,
+      "gross_pnl": -26.0,
+      "fees": 4.0,
+      "trades": 1,
+      "entries": 1,
+      "max_drawdown": 30.0,
+      "decisions": 6,
+      "actions": {
+        "LONG": 4,
+        "CLOSE": 1,
+        "NO_TRADE": 1
+      },
+      "rejected": 3,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    },
+    "M-B": {
+      "league": "M",
+      "final_equity": 100000.0,
+      "net_pnl": 0.0,
+      "gross_pnl": 0.0,
+      "fees": 0.0,
+      "trades": 0,
+      "entries": 0,
+      "max_drawdown": 0.0,
+      "decisions": 6,
+      "actions": {
+        "LONG": 6
+      },
+      "rejected": 6,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    },
+    "M-C": {
+      "league": "M",
+      "final_equity": 100000.0,
+      "net_pnl": 0.0,
+      "gross_pnl": 0.0,
+      "fees": 0.0,
+      "trades": 0,
+      "entries": 0,
+      "max_drawdown": 0.0,
+      "decisions": 6,
+      "actions": {
+        "LONG": 6
+      },
+      "rejected": 6,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    },
+    "N-A": {
+      "league": "N",
+      "final_equity": 99908.25,
+      "net_pnl": -91.75,
+      "gross_pnl": -83.75,
+      "fees": 8.0,
+      "trades": 2,
+      "entries": 2,
+      "max_drawdown": 91.75,
+      "decisions": 6,
+      "actions": {
+        "LONG": 4,
+        "NO_TRADE": 2
+      },
+      "rejected": 2,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    },
+    "N-B": {
+      "league": "N",
+      "final_equity": 100023.0,
+      "net_pnl": 23.0,
+      "gross_pnl": 31.0,
+      "fees": 8.0,
+      "trades": 2,
+      "entries": 2,
+      "max_drawdown": 37.0,
+      "decisions": 6,
+      "actions": {
+        "LONG": 3,
+        "NO_TRADE": 3
+      },
+      "rejected": 1,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    },
+    "N-C": {
+      "league": "N",
+      "final_equity": 99922.0,
+      "net_pnl": -78.0,
+      "gross_pnl": -70.0,
+      "fees": 8.0,
+      "trades": 2,
+      "entries": 2,
+      "max_drawdown": 78.0,
+      "decisions": 6,
+      "actions": {
+        "LONG": 3,
+        "HOLD": 1,
+        "NO_TRADE": 2
+      },
+      "rejected": 1,
+      "fallbacks": 0,
+      "format_errors": 0,
+      "messages": 6,
+      "used_memory_refs": 0,
+      "open_at_end": false
+    }
+  },
+  "leagues": {
+    "M": {
+      "net_pnl": -30.0,
+      "gross_pnl": -26.0,
+      "fees": 4.0,
+      "trades": 1,
+      "ranking": [
+        "M-B",
+        "M-C",
+        "M-A"
+      ]
+    },
+    "N": {
+      "net_pnl": -146.75,
+      "gross_pnl": -122.75,
+      "fees": 24.0,
+      "trades": 6,
+      "ranking": [
+        "N-B",
+        "N-C",
+        "N-A"
+      ]
+    }
+  },
+  "snapshots": [
+    "MKT-g001r1-653132ce",
+    "MKT-g001r2-513d2357",
+    "MKT-g001r3-615bbe94",
+    "MKT-g001r4-c2cf8aaf",
+    "MKT-g001r5-7b334354",
+    "MKT-g001r6-0580c6ca"
+  ],
+  "memory_inputs": {
+    "M-A": 0,
+    "M-B": 0,
+    "M-C": 0,
+    "N-A": 0,
+    "N-B": 0,
+    "N-C": 0
+  },
+  "errors": 0,
+  "demo": null,
+  "memory": {
+    "M-A": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [
+        "NONEXISTENT_REFERENCES:1"
+      ],
+      "tokens": 1121
+    },
+    "M-B": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [
+        "NONEXISTENT_REFERENCES:1"
+      ],
+      "tokens": 2087
+    },
+    "M-C": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [
+        "NONEXISTENT_REFERENCES:1"
+      ],
+      "tokens": 2257
+    },
+    "N-A": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [],
+      "tokens": 1162
+    },
+    "N-B": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [],
+      "tokens": 1570
+    },
+    "N-C": {
+      "status": "VALID",
+      "attempts": 1,
+      "errors": [],
+      "flags": [
+        "NONEXISTENT_REFERENCES:1"
+      ],
+      "tokens": 1343
+    }
+  },
+  "llm_calls": {
+    "decision": 36,
+    "memory": 6,
+    "retries": 0
+  }
+}

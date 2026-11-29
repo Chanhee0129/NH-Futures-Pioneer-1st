@@ -1,0 +1,7 @@
+{
+  "selected_at": "2026-11-30T00:12:41+09:00",
+  "source": "reports/nh_checks/nh_readonly_check_20261130T001241.json (NH DEMO product-expiry, product-detail, master)",
+  "rule": "first listed month with more than 7 days to min(expiry, first notice); MGCZ26 excluded (first notice 2026-11-30)",
+  "contracts": {"MGC": "MGCG27", "MCL": "MCLF27", "MES": "MESZ26", "MNQ": "MNQZ26", "MYM": "MYMZ26", "M2K": "M2KZ26"},
+  "replay_note": "The same contracts are used for the 2026-11-25..27 replay days; on each of those days the rule selects the same months (MGCZ26 first notice 11-30 was within 7 days from 11-25; MCLF27 expiry 12-18)."
+}

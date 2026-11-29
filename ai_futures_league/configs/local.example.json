@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to configs/local.json (git-ignored). Paths only - never paste key values here.",
+  "nh_overseas_demo": "D:/path/to/week06/.env  (must contain NH_ENV=DEMO, NH_DEMO_OVERSEAS_APP_KEY, NH_DEMO_OVERSEAS_APP_SECRET)",
+  "openai": "D:/path/to/secrets/openai.env  (OPENAI_API_KEY; only used if llm_policy.json allows paid calls)",
+  "ollama_base_url": "http://127.0.0.1:11436",
+  "ollama_runtime_dir": "<folder that contains ollama-v0.40.13\\ollama.exe and models\\ (portable Ollama)>"
+}

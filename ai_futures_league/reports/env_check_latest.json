@@ -1,0 +1,189 @@
+{
+  "checked_at": "2026-11-30T01:04:23+09:00",
+  "config_hash": "e4f363d45c04f387",
+  "items": {
+    "config": {
+      "ok": true,
+      "experiment": "afl-v1",
+      "agents": 6
+    },
+    "nh_credential_path": {
+      "ok": true,
+      "configured": true
+    },
+    "disk": {
+      "C:\\": 26.0,
+      "D:\\": 149.6,
+      "ok": true
+    },
+    "web_port_8793_free": {
+      "ok": false
+    },
+    "clock": {
+      "ok": null,
+      "error": "AttributeError"
+    },
+    "power": {
+      "ac_power": true,
+      "active_scheme": null,
+      "note": "the live runner calls SetThreadExecutionState(ES_SYSTEM_REQUIRED) to keep the PC awake while it runs"
+    },
+    "stop_flags": {
+      "STOP": false,
+      "KILL": false
+    },
+    "other_executors": {
+      "hits": [],
+      "ok": true
+    },
+    "generations": {
+      "ok": true,
+      "completed": [
+        {
+          "run_id": "replay-g001-20261125",
+          "generation": 1,
+          "day": "2026-11-25",
+          "mode": "REPLAY"
+        },
+        {
+          "run_id": "replay-g002-20261126",
+          "generation": 2,
+          "day": "2026-11-26",
+          "mode": "REPLAY"
+        },
+        {
+          "run_id": "replay-g003-20261127",
+          "generation": 3,
+          "day": "2026-11-27",
+          "mode": "REPLAY"
+        }
+      ]
+    },
+    "memory_inheritance": {
+      "ok": true,
+      "next_generation": 4,
+      "missing_parent_memory": []
+    },
+    "llm": {
+      "ok": true,
+      "base": "http://127.0.0.1:11436",
+      "model_listed": true,
+      "loaded": [
+        [
+          "qwen3:8b-q4_K_M",
+          12288
+        ]
+      ]
+    },
+    "nh": {
+      "ok": true,
+      "auth": "OK",
+      "account_flat": true,
+      "deposit": {
+        "cur_cd": "USD",
+        "biz_dt": "20261130",
+        "dps_aset_amt": 99895.0,
+        "ord_psb_amt": 99895.0,
+        "cls_pl_amt": -49.0,
+        "fee": 56.0,
+        "etc_fee": 0.0,
+        "ref_exrt": 1342.7,
+        "tot_acc_aset_wth_amt": 99895.0
+      },
+      "spec_check": {
+        "MGC": "OK",
+        "MCL": "OK",
+        "MES": "OK",
+        "MNQ": "OK",
+        "MYM": "OK",
+        "M2K": "OK"
+      },
+      "contracts_now": {
+        "MGC": "MGCG27",
+        "MCL": "MCLF27",
+        "MES": "MESZ26",
+        "MNQ": "MNQZ26",
+        "MYM": "MYMZ26",
+        "M2K": "M2KZ26"
+      },
+      "contracts_frozen": {
+        "MGC": "MGCG27",
+        "MCL": "MCLF27",
+        "MES": "MESZ26",
+        "MNQ": "MNQZ26",
+        "MYM": "MYMZ26",
+        "M2K": "M2KZ26"
+      },
+      "report": "reports\\nh_checks\\nh_readonly_check_20261130T010439.json",
+      "books": {
+        "MGC": {
+          "symbol": "MGCG27",
+          "bid": 3680.4,
+          "ask": 3681.4,
+          "bid_qty": 1.0,
+          "ask_qty": 1.0,
+          "quote_time_kst": "095241",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:29+09:00"
+        },
+        "MCL": {
+          "symbol": "MCLF27",
+          "bid": 83.27,
+          "ask": 83.36,
+          "bid_qty": 1.0,
+          "ask_qty": 20.0,
+          "quote_time_kst": "074028",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:31+09:00"
+        },
+        "MES": {
+          "symbol": "MESZ26",
+          "bid": 7308.75,
+          "ask": 7310.25,
+          "bid_qty": 2.0,
+          "ask_qty": 1.0,
+          "quote_time_kst": "074001",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:33+09:00"
+        },
+        "MNQ": {
+          "symbol": "MNQZ26",
+          "bid": 26751.5,
+          "ask": 26769.5,
+          "bid_qty": 2.0,
+          "ask_qty": 1.0,
+          "quote_time_kst": "074002",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:35+09:00"
+        },
+        "MYM": {
+          "symbol": "MYMZ26",
+          "bid": 50824.0,
+          "ask": 50833.0,
+          "bid_qty": 1.0,
+          "ask_qty": 1.0,
+          "quote_time_kst": "074007",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:37+09:00"
+        },
+        "M2K": {
+          "symbol": "M2KZ26",
+          "bid": 2745.5,
+          "ask": 2747.5,
+          "bid_qty": 2.0,
+          "ask_qty": 1.0,
+          "quote_time_kst": "074001",
+          "biz_dt": "20261127",
+          "received_at": "2026-11-30T01:04:38+09:00"
+        }
+      }
+    },
+    "demo_approval_today": {
+      "exists": false,
+      "date": "2026-11-30",
+      "note": "required only for NH DEMO orders; virtual live trading needs no approval"
+    }
+  },
+  "overall": "READY_VIRTUAL_ONLY",
+  "demo_orders_possible": false
+}

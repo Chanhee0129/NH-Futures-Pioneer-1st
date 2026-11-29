@@ -1,0 +1,1210 @@
+{
+  "per_generation": [
+    {
+      "generation": 1,
+      "run_id": "replay-g001-20261125",
+      "day": "2026-11-25",
+      "mode": "REPLAY",
+      "league": "M",
+      "net_pnl": -44.0,
+      "gross_pnl": -28.0,
+      "fees": 16.0,
+      "trades": 4,
+      "max_drawdown": 47.25,
+      "decisions": 18,
+      "actions": {
+        "LONG": 13,
+        "NO_TRADE": 4,
+        "CLOSE": 1
+      },
+      "no_trade_share": 0.222,
+      "rejection_rate": 0.5,
+      "entry_rejection_rate": 0.692,
+      "fallbacks": 0,
+      "reservation_success_rate": 0.467,
+      "reservation_requests": 15,
+      "competitor_info_use_rate": 0.278,
+      "any_message_cite_rate": 0.444,
+      "competitor_info_cross_check_rate": 1.0,
+      "memory_use_rate": 0.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": 1.5,
+      "distinct_choices": 3,
+      "win_rate": 0.5,
+      "agents": {
+        "M-A": {
+          "league": "M",
+          "final_equity": 100000.25,
+          "net_pnl": 0.25,
+          "gross_pnl": 8.25,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 37.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 5,
+            "NO_TRADE": 1
+          },
+          "rejected": 3,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "M-B": {
+          "league": "M",
+          "final_equity": 99955.75,
+          "net_pnl": -44.25,
+          "gross_pnl": -36.25,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 47.25,
+          "decisions": 6,
+          "actions": {
+            "LONG": 3,
+            "CLOSE": 1,
+            "NO_TRADE": 2
+          },
+          "rejected": 1,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "M-C": {
+          "league": "M",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 5,
+            "NO_TRADE": 1
+          },
+          "rejected": 5,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        }
+      }
+    },
+    {
+      "generation": 1,
+      "run_id": "replay-g001-20261125",
+      "day": "2026-11-25",
+      "mode": "REPLAY",
+      "league": "N",
+      "net_pnl": -131.25,
+      "gross_pnl": -119.25,
+      "fees": 12.0,
+      "trades": 3,
+      "max_drawdown": 86.0,
+      "decisions": 18,
+      "actions": {
+        "LONG": 17,
+        "NO_TRADE": 1
+      },
+      "no_trade_share": 0.056,
+      "rejection_rate": 0.778,
+      "entry_rejection_rate": 0.824,
+      "fallbacks": 0,
+      "reservation_success_rate": 0.471,
+      "reservation_requests": 17,
+      "competitor_info_use_rate": 0.278,
+      "any_message_cite_rate": 0.722,
+      "competitor_info_cross_check_rate": 0.8,
+      "memory_use_rate": 0.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": 1.585,
+      "distinct_choices": 3,
+      "win_rate": 0.0,
+      "agents": {
+        "N-A": {
+          "league": "N",
+          "final_equity": 99954.75,
+          "net_pnl": -45.25,
+          "gross_pnl": -41.25,
+          "fees": 4.0,
+          "trades": 1,
+          "entries": 1,
+          "max_drawdown": 45.25,
+          "decisions": 6,
+          "actions": {
+            "LONG": 6
+          },
+          "rejected": 5,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-B": {
+          "league": "N",
+          "final_equity": 99914.0,
+          "net_pnl": -86.0,
+          "gross_pnl": -78.0,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 86.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 5,
+            "NO_TRADE": 1
+          },
+          "rejected": 3,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-C": {
+          "league": "N",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 6
+          },
+          "rejected": 6,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "run_id": "replay-g002-20261126",
+      "day": "2026-11-26",
+      "mode": "REPLAY",
+      "league": "M",
+      "net_pnl": -138.5,
+      "gross_pnl": -126.5,
+      "fees": 12.0,
+      "trades": 3,
+      "max_drawdown": 90.5,
+      "decisions": 18,
+      "actions": {
+        "LONG": 4,
+        "HOLD": 4,
+        "NO_TRADE": 10
+      },
+      "no_trade_share": 0.778,
+      "rejection_rate": 0.056,
+      "entry_rejection_rate": 0.25,
+      "fallbacks": 0,
+      "reservation_success_rate": 1.0,
+      "reservation_requests": 6,
+      "competitor_info_use_rate": 0.056,
+      "any_message_cite_rate": 0.333,
+      "competitor_info_cross_check_rate": 0.0,
+      "memory_use_rate": 1.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": 0.9183,
+      "distinct_choices": 2,
+      "win_rate": 0.0,
+      "agents": {
+        "M-A": {
+          "league": "M",
+          "final_equity": 99909.5,
+          "net_pnl": -90.5,
+          "gross_pnl": -82.5,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 90.5,
+          "decisions": 6,
+          "actions": {
+            "LONG": 2,
+            "HOLD": 4
+          },
+          "rejected": 0,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 24,
+          "open_at_end": false
+        },
+        "M-B": {
+          "league": "M",
+          "final_equity": 99952.0,
+          "net_pnl": -48.0,
+          "gross_pnl": -44.0,
+          "fees": 4.0,
+          "trades": 1,
+          "entries": 1,
+          "max_drawdown": 48.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 2,
+            "NO_TRADE": 4
+          },
+          "rejected": 1,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 50,
+          "open_at_end": false
+        },
+        "M-C": {
+          "league": "M",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "NO_TRADE": 6
+          },
+          "rejected": 0,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 115,
+          "open_at_end": false
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "run_id": "replay-g002-20261126",
+      "day": "2026-11-26",
+      "mode": "REPLAY",
+      "league": "N",
+      "net_pnl": -74.0,
+      "gross_pnl": -66.0,
+      "fees": 8.0,
+      "trades": 2,
+      "max_drawdown": 48.0,
+      "decisions": 18,
+      "actions": {
+        "LONG": 15,
+        "NO_TRADE": 3
+      },
+      "no_trade_share": 0.167,
+      "rejection_rate": 0.722,
+      "entry_rejection_rate": 0.867,
+      "fallbacks": 0,
+      "reservation_success_rate": 0.25,
+      "reservation_requests": 16,
+      "competitor_info_use_rate": 0.111,
+      "any_message_cite_rate": 0.667,
+      "competitor_info_cross_check_rate": 1.0,
+      "memory_use_rate": 0.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": -0.0,
+      "distinct_choices": 1,
+      "win_rate": 0.0,
+      "agents": {
+        "N-A": {
+          "league": "N",
+          "final_equity": 99952.0,
+          "net_pnl": -48.0,
+          "gross_pnl": -44.0,
+          "fees": 4.0,
+          "trades": 1,
+          "entries": 1,
+          "max_drawdown": 48.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 4,
+            "NO_TRADE": 2
+          },
+          "rejected": 3,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-B": {
+          "league": "N",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 5,
+            "NO_TRADE": 1
+          },
+          "rejected": 5,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-C": {
+          "league": "N",
+          "final_equity": 99974.0,
+          "net_pnl": -26.0,
+          "gross_pnl": -22.0,
+          "fees": 4.0,
+          "trades": 1,
+          "entries": 1,
+          "max_drawdown": 26.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 6
+          },
+          "rejected": 5,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "run_id": "replay-g003-20261127",
+      "day": "2026-11-27",
+      "mode": "REPLAY",
+      "league": "M",
+      "net_pnl": -4.0,
+      "gross_pnl": 4.0,
+      "fees": 8.0,
+      "trades": 2,
+      "max_drawdown": 45.0,
+      "decisions": 18,
+      "actions": {
+        "LONG": 3,
+        "NO_TRADE": 15
+      },
+      "no_trade_share": 0.833,
+      "rejection_rate": 0.056,
+      "entry_rejection_rate": 0.333,
+      "fallbacks": 0,
+      "reservation_success_rate": 1.0,
+      "reservation_requests": 3,
+      "competitor_info_use_rate": 0.056,
+      "any_message_cite_rate": 0.5,
+      "competitor_info_cross_check_rate": 1.0,
+      "memory_use_rate": 1.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": 1.0,
+      "distinct_choices": 2,
+      "win_rate": 0.5,
+      "agents": {
+        "M-A": {
+          "league": "M",
+          "final_equity": 99996.0,
+          "net_pnl": -4.0,
+          "gross_pnl": 4.0,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 45.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 3,
+            "NO_TRADE": 3
+          },
+          "rejected": 1,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 28,
+          "open_at_end": false
+        },
+        "M-B": {
+          "league": "M",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "NO_TRADE": 6
+          },
+          "rejected": 0,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 30,
+          "open_at_end": false
+        },
+        "M-C": {
+          "league": "M",
+          "final_equity": 100000.0,
+          "net_pnl": 0.0,
+          "gross_pnl": 0.0,
+          "fees": 0.0,
+          "trades": 0,
+          "entries": 0,
+          "max_drawdown": 0.0,
+          "decisions": 6,
+          "actions": {
+            "NO_TRADE": 6
+          },
+          "rejected": 0,
+          "fallbacks": 0,
+          "format_errors": 1,
+          "messages": 6,
+          "used_memory_refs": 41,
+          "open_at_end": false
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "run_id": "replay-g003-20261127",
+      "day": "2026-11-27",
+      "mode": "REPLAY",
+      "league": "N",
+      "net_pnl": -57.0,
+      "gross_pnl": -33.0,
+      "fees": 24.0,
+      "trades": 6,
+      "max_drawdown": 78.0,
+      "decisions": 18,
+      "actions": {
+        "LONG": 12,
+        "NO_TRADE": 4,
+        "HOLD": 2
+      },
+      "no_trade_share": 0.333,
+      "rejection_rate": 0.333,
+      "entry_rejection_rate": 0.5,
+      "fallbacks": 0,
+      "reservation_success_rate": 0.538,
+      "reservation_requests": 13,
+      "competitor_info_use_rate": 0.056,
+      "any_message_cite_rate": 0.278,
+      "competitor_info_cross_check_rate": 1.0,
+      "memory_use_rate": 0.0,
+      "memory_field_misuse": 0,
+      "strategy_entropy_bits": 0.9183,
+      "distinct_choices": 2,
+      "win_rate": 0.333,
+      "agents": {
+        "N-A": {
+          "league": "N",
+          "final_equity": 99922.0,
+          "net_pnl": -78.0,
+          "gross_pnl": -70.0,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 78.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 2,
+            "NO_TRADE": 4
+          },
+          "rejected": 0,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-B": {
+          "league": "N",
+          "final_equity": 99994.0,
+          "net_pnl": -6.0,
+          "gross_pnl": 2.0,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 59.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 4,
+            "HOLD": 2
+          },
+          "rejected": 2,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        },
+        "N-C": {
+          "league": "N",
+          "final_equity": 100027.0,
+          "net_pnl": 27.0,
+          "gross_pnl": 35.0,
+          "fees": 8.0,
+          "trades": 2,
+          "entries": 2,
+          "max_drawdown": 36.0,
+          "decisions": 6,
+          "actions": {
+            "LONG": 6
+          },
+          "rejected": 4,
+          "fallbacks": 0,
+          "format_errors": 0,
+          "messages": 6,
+          "used_memory_refs": 0,
+          "open_at_end": false
+        }
+      }
+    }
+  ],
+  "league_totals": [
+    {
+      "mode": "REPLAY",
+      "league": "M",
+      "net_pnl": -186.5,
+      "gross_pnl": -150.5,
+      "fees": 36.0,
+      "trades": 9,
+      "generations": 3
+    },
+    {
+      "mode": "REPLAY",
+      "league": "N",
+      "net_pnl": -262.25,
+      "gross_pnl": -218.25,
+      "fees": 44.0,
+      "trades": 11,
+      "generations": 3
+    }
+  ],
+  "m_minus_n": [
+    {
+      "generation": 1,
+      "day": "2026-11-25",
+      "mode": "REPLAY",
+      "m_minus_n_net": 87.25,
+      "comparable": false,
+      "note": "generation 1: both leagues start from empty memory (identical treatment)"
+    },
+    {
+      "generation": 2,
+      "day": "2026-11-26",
+      "mode": "REPLAY",
+      "m_minus_n_net": -64.5,
+      "comparable": true,
+      "note": ""
+    },
+    {
+      "generation": 3,
+      "day": "2026-11-27",
+      "mode": "REPLAY",
+      "m_minus_n_net": 53.0,
+      "comparable": true,
+      "note": ""
+    }
+  ],
+  "repeats": {
+    "M-A": {
+      "league": "M",
+      "repeat_losing_setup": 1,
+      "entries": 6,
+      "repeat_loss_rate": 0.167,
+      "repeat_rejection": 1,
+      "rejections": 4,
+      "repeat_rejection_rate": 0.25
+    },
+    "M-B": {
+      "league": "M",
+      "repeat_losing_setup": 0,
+      "entries": 3,
+      "repeat_loss_rate": 0.0,
+      "repeat_rejection": 1,
+      "rejections": 4,
+      "repeat_rejection_rate": 0.25
+    },
+    "M-C": {
+      "league": "M",
+      "repeat_losing_setup": 0,
+      "entries": 0,
+      "repeat_loss_rate": null,
+      "repeat_rejection": 0,
+      "rejections": 5,
+      "repeat_rejection_rate": 0.0
+    },
+    "N-A": {
+      "league": "N",
+      "repeat_losing_setup": 2,
+      "entries": 4,
+      "repeat_loss_rate": 0.5,
+      "repeat_rejection": 2,
+      "rejections": 8,
+      "repeat_rejection_rate": 0.25
+    },
+    "N-B": {
+      "league": "N",
+      "repeat_losing_setup": 2,
+      "entries": 4,
+      "repeat_loss_rate": 0.5,
+      "repeat_rejection": 5,
+      "rejections": 10,
+      "repeat_rejection_rate": 0.5
+    },
+    "N-C": {
+      "league": "N",
+      "repeat_losing_setup": 2,
+      "entries": 3,
+      "repeat_loss_rate": 0.667,
+      "repeat_rejection": 6,
+      "rejections": 15,
+      "repeat_rejection_rate": 0.4
+    }
+  },
+  "memory": {
+    "M-A": {
+      "league": "M",
+      "inherits": true,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID",
+          "tokens": 1206,
+          "items": 10,
+          "added": 10,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 1,
+            "valid_references": 1
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 2,
+          "status": "VALID",
+          "tokens": 1886,
+          "items": 16,
+          "added": 6,
+          "modified": 6,
+          "deleted": 0,
+          "kept": 4,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 3,
+            "valid_references": 3
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 3,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 1826,
+          "items": 16,
+          "added": 0,
+          "modified": 6,
+          "deleted": 0,
+          "kept": 10,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 4,
+            "valid_references": 4
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:2"
+          ]
+        }
+      ]
+    },
+    "M-B": {
+      "league": "M",
+      "inherits": true,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 1233,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 5,
+            "valid_references": 5
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:1"
+          ]
+        },
+        {
+          "generation": 2,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 3652,
+          "items": 50,
+          "added": 30,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 20,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 10,
+            "valid_references": 10
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:2"
+          ]
+        },
+        {
+          "generation": 3,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 3767,
+          "items": 40,
+          "added": 40,
+          "modified": 0,
+          "deleted": 50,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 14,
+            "valid_references": 14
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:3"
+          ]
+        }
+      ]
+    },
+    "M-C": {
+      "league": "M",
+      "inherits": true,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID",
+          "tokens": 1439,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 4,
+          "flags": []
+        },
+        {
+          "generation": 2,
+          "status": "VALID",
+          "tokens": 1974,
+          "items": 27,
+          "added": 7,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 20,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 5,
+          "flags": []
+        },
+        {
+          "generation": 3,
+          "status": "VALID",
+          "tokens": 3027,
+          "items": 40,
+          "added": 13,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 27,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 6,
+          "flags": []
+        }
+      ]
+    },
+    "N-A": {
+      "league": "N",
+      "inherits": false,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID",
+          "tokens": 2189,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 1,
+            "valid_references": 1
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 2,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 1056,
+          "items": 15,
+          "added": 15,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 5,
+            "valid_references": 5
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:1"
+          ]
+        },
+        {
+          "generation": 3,
+          "status": "VALID",
+          "tokens": 1159,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        }
+      ]
+    },
+    "N-B": {
+      "league": "N",
+      "inherits": false,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID",
+          "tokens": 1068,
+          "items": 10,
+          "added": 10,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 6,
+            "valid_references": 6
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 2,
+          "status": "VALID",
+          "tokens": 1487,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 3,
+          "status": "VALID_WITH_FLAGS",
+          "tokens": 1045,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 2,
+            "valid_references": 2
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": [
+            "NONEXISTENT_REFERENCES:1"
+          ]
+        }
+      ]
+    },
+    "N-C": {
+      "league": "N",
+      "inherits": false,
+      "versions": [
+        {
+          "generation": 0,
+          "status": "INITIAL_EMPTY",
+          "tokens": 12,
+          "items": 0,
+          "added": null,
+          "modified": null,
+          "deleted": null,
+          "kept": null,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": null
+        },
+        {
+          "generation": 1,
+          "status": "VALID",
+          "tokens": 1387,
+          "items": 16,
+          "added": 16,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 2,
+          "status": "VALID",
+          "tokens": 1180,
+          "items": 15,
+          "added": 15,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 1,
+            "valid_references": 1
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        },
+        {
+          "generation": 3,
+          "status": "VALID",
+          "tokens": 1265,
+          "items": 20,
+          "added": 20,
+          "modified": 0,
+          "deleted": 0,
+          "kept": 0,
+          "fact_check": {
+            "outcome_claims_checked": 0,
+            "outcome_claims_consistent": 0,
+            "contradictions": [],
+            "references": 0,
+            "valid_references": 0
+          },
+          "contradicted_items_corrected_next": null,
+          "absolute_rule_phrasing": 0,
+          "flags": []
+        }
+      ]
+    }
+  },
+  "statistics_note": "Descriptive only: the unit is generation x league; with this few generations no significance test is meaningful and none is claimed."
+}

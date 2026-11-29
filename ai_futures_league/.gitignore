@@ -1,0 +1,11 @@
+# AI Futures League local-only files
+.venv/
+runtime/
+market_data/raw/
+configs/local.json
+database/*.sqlite*
+web/snapshot/
+reports/_private/
+# model inputs that embed NH OHLCV rows (raw-market-data policy); regenerate via replay, see DATA_MANIFEST.json
+**/market.jsonl
+**/llm_io.jsonl

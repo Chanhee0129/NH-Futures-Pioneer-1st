@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-11-30T01:14:18+09:00",
+  "parent_generation": 2,
+  "parent_memory_sha256": "944565c26dc935838d7fefd35d1a87d8e97209589092a4f76c97c87388e24698",
+  "model": "qwen3:8b-q4_K_M",
+  "prompt_version": "memory-v1.1",
+  "source_log_range": {
+    "run_id": "replay-g003-20261127",
+    "decision_ids": [
+      "DEC-003-M-C-R1",
+      "DEC-003-M-C-R2",
+      "DEC-003-M-C-R3",
+      "DEC-003-M-C-R4",
+      "DEC-003-M-C-R5",
+      "DEC-003-M-C-R6"
+    ],
+    "trade_ids": [
+      "TRD-003-M-C-1",
+      "TRD-003-M-C-2"
+    ],
+    "message_ids": [
+      "MSG-003-M-R1-M-A",
+      "MSG-003-M-R1-M-B",
+      "MSG-003-M-R1-M-C",
+      "MSG-003-M-R2-M-A",
+      "MSG-003-M-R2-M-B",
+      "MSG-003-M-R2-M-C",
+      "MSG-003-M-R3-M-A",
+      "MSG-003-M-R3-M-B",
+      "MSG-003-M-R3-M-C",
+      "MSG-003-M-R4-M-A",
+      "MSG-003-M-R4-M-B",
+      "MSG-003-M-R4-M-C",
+      "MSG-003-M-R5-M-A",
+      "MSG-003-M-R5-M-B",
+      "MSG-003-M-R5-M-C",
+      "MSG-003-M-R6-M-A",
+      "MSG-003-M-R6-M-B",
+      "MSG-003-M-R6-M-C"
+    ]
+  },
+  "token_count": 3308,
+  "token_counter": "ollama raw prompt_eval_count",
+  "validation_status": "VALID",
+  "validation": {
+    "flags": [],
+    "metrics": {
+      "tokens": 3308,
+      "chars": 5451,
+      "memory_items": 10,
+      "references": 24,
+      "valid_references": 24,
+      "invalid_references": [],
+      "future_references": []
+    }
+  },
+  "attempts": 2,
+  "errors": [
+    "OUTPUT_TRUNCATED_AT_TOKEN_LIMIT"
+  ],
+  "mode": "REPLAY",
+  "market_date": "2026-11-27",
+  "agent_id": "M-C",
+  "league": "M",
+  "generation": 3,
+  "memory_sha256": "1131a26c21af843ad93689de6ac71a7c97576a1c36277ccc404a0cb9be796a70",
+  "inherited_by_next_generation": true
+}

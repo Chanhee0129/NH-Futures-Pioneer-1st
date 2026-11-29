@@ -1,0 +1,472 @@
+{
+  "checked_at": "2026-11-30T00:12:27+09:00",
+  "environment": "DEMO",
+  "orders_sent": 0,
+  "roots": {
+    "MGC": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "MGCZ26",
+          "exch": "FCME",
+          "yymm": "202612",
+          "expiry": "20261130",
+          "first_notice": "20261130",
+          "days_to_first_deadline": 0
+        },
+        {
+          "code": "MGCG27",
+          "exch": "FCME",
+          "yymm": "202702",
+          "expiry": "20270129",
+          "first_notice": "20270129",
+          "days_to_first_deadline": 60,
+          "selected": true
+        },
+        {
+          "code": "MGCJ27",
+          "exch": "FCME",
+          "yymm": "202704",
+          "expiry": "20270331",
+          "first_notice": "20270331",
+          "days_to_first_deadline": 121
+        },
+        {
+          "code": "MGCM27",
+          "exch": "FCME",
+          "yymm": "202706",
+          "expiry": "20270528",
+          "first_notice": "20270528",
+          "days_to_first_deadline": 179
+        }
+      ],
+      "spec": {
+        "tick_size": 0.1,
+        "tick_value": 1.0,
+        "contract_unit": 10.0,
+        "currency": "USD",
+        "margin_per_contract": 2334.0,
+        "delivery_div": "2",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "03:29:00 ~ 03:30:00"
+      },
+      "contract": "MGCG27",
+      "exch": "FCME",
+      "book": {
+        "symbol": "MGCG27",
+        "bid": 3680.4,
+        "ask": 3681.4,
+        "bid_qty": 1.0,
+        "ask_qty": 1.0,
+        "quote_time_kst": "095241",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:31+09:00"
+      },
+      "orderable_market": {
+        "buy": 42.0,
+        "sell": 42.0,
+        "cur_cd": "USD"
+      }
+    },
+    "MCL": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "MCLF27",
+          "exch": "FCME",
+          "yymm": "202701",
+          "expiry": "20261218",
+          "first_notice": "20261218",
+          "days_to_first_deadline": 18,
+          "selected": true
+        },
+        {
+          "code": "MCLG27",
+          "exch": "FCME",
+          "yymm": "202702",
+          "expiry": "20270119",
+          "first_notice": "20270119",
+          "days_to_first_deadline": 50
+        },
+        {
+          "code": "MCLH27",
+          "exch": "FCME",
+          "yymm": "202703",
+          "expiry": "20270219",
+          "first_notice": "20270219",
+          "days_to_first_deadline": 81
+        },
+        {
+          "code": "MCLJ27",
+          "exch": "FCME",
+          "yymm": "202704",
+          "expiry": "20270319",
+          "first_notice": "20270319",
+          "days_to_first_deadline": 109
+        }
+      ],
+      "spec": {
+        "tick_size": 0.01,
+        "tick_value": 1.0,
+        "contract_unit": 100.0,
+        "currency": "USD",
+        "margin_per_contract": 860.0,
+        "delivery_div": "1",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "04:28:00 ~ 04:30:00"
+      },
+      "contract": "MCLF27",
+      "exch": "FCME",
+      "book": {
+        "symbol": "MCLF27",
+        "bid": 83.27,
+        "ask": 83.36,
+        "bid_qty": 1.0,
+        "ask_qty": 20.0,
+        "quote_time_kst": "074028",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:33+09:00"
+      },
+      "orderable_market": {
+        "buy": 115.0,
+        "sell": 115.0,
+        "cur_cd": "USD"
+      }
+    },
+    "MES": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "MESZ26",
+          "exch": "FCME",
+          "yymm": "202612",
+          "expiry": "20261218",
+          "first_notice": "20261218",
+          "days_to_first_deadline": 18,
+          "selected": true
+        },
+        {
+          "code": "MESH27",
+          "exch": "FCME",
+          "yymm": "202703",
+          "expiry": "20270319",
+          "first_notice": "20270319",
+          "days_to_first_deadline": 109
+        },
+        {
+          "code": "MESM27",
+          "exch": "FCME",
+          "yymm": "202706",
+          "expiry": "20270617",
+          "first_notice": "20270617",
+          "days_to_first_deadline": 199
+        },
+        {
+          "code": "MESU27",
+          "exch": "FCME",
+          "yymm": "202709",
+          "expiry": "20270917",
+          "first_notice": "20270917",
+          "days_to_first_deadline": 291
+        }
+      ],
+      "spec": {
+        "tick_size": 0.25,
+        "tick_value": 1.25,
+        "contract_unit": 5.0,
+        "currency": "USD",
+        "margin_per_contract": 2860.0,
+        "delivery_div": "1",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "05:59:30 ~ 06:00:00"
+      },
+      "contract": "MESZ26",
+      "exch": "FCME",
+      "book": {
+        "symbol": "MESZ26",
+        "bid": 7308.75,
+        "ask": 7310.25,
+        "bid_qty": 2.0,
+        "ask_qty": 1.0,
+        "quote_time_kst": "074001",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:35+09:00"
+      },
+      "orderable_market": {
+        "buy": 34.0,
+        "sell": 34.0,
+        "cur_cd": "USD"
+      }
+    },
+    "MNQ": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "MNQZ26",
+          "exch": "FCME",
+          "yymm": "202612",
+          "expiry": "20261218",
+          "first_notice": "20261218",
+          "days_to_first_deadline": 18,
+          "selected": true
+        },
+        {
+          "code": "MNQH27",
+          "exch": "FCME",
+          "yymm": "202703",
+          "expiry": "20270319",
+          "first_notice": "20270319",
+          "days_to_first_deadline": 109
+        },
+        {
+          "code": "MNQM27",
+          "exch": "FCME",
+          "yymm": "202706",
+          "expiry": "20270617",
+          "first_notice": "20270617",
+          "days_to_first_deadline": 199
+        },
+        {
+          "code": "MNQU27",
+          "exch": "FCME",
+          "yymm": "202709",
+          "expiry": "20270917",
+          "first_notice": "20270917",
+          "days_to_first_deadline": 291
+        }
+      ],
+      "spec": {
+        "tick_size": 0.25,
+        "tick_value": 0.5,
+        "contract_unit": 2.0,
+        "currency": "USD",
+        "margin_per_contract": 4602.0,
+        "delivery_div": "1",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "05:59:30 ~ 06:00:00"
+      },
+      "contract": "MNQZ26",
+      "exch": "FCME",
+      "book": {
+        "symbol": "MNQZ26",
+        "bid": 26751.5,
+        "ask": 26769.5,
+        "bid_qty": 2.0,
+        "ask_qty": 1.0,
+        "quote_time_kst": "074002",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:36+09:00"
+      },
+      "orderable_market": {
+        "buy": 21.0,
+        "sell": 21.0,
+        "cur_cd": "USD"
+      }
+    },
+    "MYM": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "MYMZ26",
+          "exch": "FCME",
+          "yymm": "202612",
+          "expiry": "20261218",
+          "first_notice": "20261218",
+          "days_to_first_deadline": 18,
+          "selected": true
+        },
+        {
+          "code": "MYMH27",
+          "exch": "FCME",
+          "yymm": "202703",
+          "expiry": "20270319",
+          "first_notice": "20270319",
+          "days_to_first_deadline": 109
+        },
+        {
+          "code": "MYMM27",
+          "exch": "FCME",
+          "yymm": "202706",
+          "expiry": "20270617",
+          "first_notice": "20270617",
+          "days_to_first_deadline": 199
+        },
+        {
+          "code": "MYMU27",
+          "exch": "FCME",
+          "yymm": "202709",
+          "expiry": "20270917",
+          "first_notice": "20270917",
+          "days_to_first_deadline": 291
+        }
+      ],
+      "spec": {
+        "tick_size": 1.0,
+        "tick_value": 0.5,
+        "contract_unit": 0.5,
+        "currency": "USD",
+        "margin_per_contract": 1665.0,
+        "delivery_div": "1",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "05:59:30 ~ 06:00:00"
+      },
+      "contract": "MYMZ26",
+      "exch": "FCME",
+      "book": {
+        "symbol": "MYMZ26",
+        "bid": 50824.0,
+        "ask": 50833.0,
+        "bid_qty": 1.0,
+        "ask_qty": 1.0,
+        "quote_time_kst": "074007",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:38+09:00"
+      },
+      "orderable_market": {
+        "buy": 59.0,
+        "sell": 59.0,
+        "cur_cd": "USD"
+      }
+    },
+    "M2K": {
+      "status": "LISTED",
+      "months": [
+        {
+          "code": "M2KZ26",
+          "exch": "FCME",
+          "yymm": "202612",
+          "expiry": "20261218",
+          "first_notice": "20261218",
+          "days_to_first_deadline": 18,
+          "selected": true
+        },
+        {
+          "code": "M2KH27",
+          "exch": "FCME",
+          "yymm": "202703",
+          "expiry": "20270319",
+          "first_notice": "20270319",
+          "days_to_first_deadline": 109
+        },
+        {
+          "code": "M2KM27",
+          "exch": "FCME",
+          "yymm": "202706",
+          "expiry": "20270617",
+          "first_notice": "20270617",
+          "days_to_first_deadline": 199
+        },
+        {
+          "code": "M2KU27",
+          "exch": "FCME",
+          "yymm": "202709",
+          "expiry": "20270917",
+          "first_notice": "20270917",
+          "days_to_first_deadline": 291
+        }
+      ],
+      "spec": {
+        "tick_size": 0.1,
+        "tick_value": 0.5,
+        "contract_unit": 5.0,
+        "currency": "USD",
+        "margin_per_contract": 1218.0,
+        "delivery_div": "1",
+        "applied": "20261127"
+      },
+      "hours_kst": {
+        "trade": "08:00 ~ 07:00",
+        "trade2": "00:00 ~ 00:00",
+        "settle": "05:59:30 ~ 06:00:00"
+      },
+      "contract": "M2KZ26",
+      "exch": "FCME",
+      "book": {
+        "symbol": "M2KZ26",
+        "bid": 2745.5,
+        "ask": 2747.5,
+        "bid_qty": 2.0,
+        "ask_qty": 1.0,
+        "quote_time_kst": "074001",
+        "biz_dt": "20261127",
+        "received_at": "2026-11-30T00:12:40+09:00"
+      },
+      "orderable_market": {
+        "buy": 81.0,
+        "sell": 81.0,
+        "cur_cd": "USD"
+      }
+    }
+  },
+  "account": {
+    "deposit": {
+      "cur_cd": "USD",
+      "biz_dt": "20261130",
+      "dps_aset_amt": 99895.0,
+      "ord_psb_amt": 99895.0,
+      "cls_pl_amt": -49.0,
+      "fee": 56.0,
+      "etc_fee": 0.0,
+      "ref_exrt": 1342.7,
+      "tot_acc_aset_wth_amt": 99895.0
+    },
+    "open_positions": 0,
+    "position_symbols": [],
+    "pending_orders": 0,
+    "orders_today": 0,
+    "flat": true
+  },
+  "notes": [],
+  "master": {
+    "day": "20261130",
+    "files": {
+      "cme_fut.mst": {
+        "path": "market_data\\raw\\master\\20261130\\cme_fut.mst",
+        "sha256": "9495bc8c78a925c9077d04b923333f9b798562e0a66a7ce5b20ad7785062da1b",
+        "bytes": 121080
+      },
+      "etc_fut.mst": {
+        "path": "market_data\\raw\\master\\20261130\\etc_fut.mst",
+        "sha256": "81cabb1618173a133cbb35506520d5c0e5e520285298a68f8866d512026f620f",
+        "bytes": 45597
+      }
+    }
+  },
+  "account_tag": "301eeb01814f",
+  "auth": "OK",
+  "calls": {
+    "calls": 45,
+    "errors": [],
+    "endpoints": [
+      "bid-price",
+      "deposit",
+      "market-operations",
+      "open-interest",
+      "order-history",
+      "orderable-quantity",
+      "product-detail",
+      "product-expiry",
+      "token"
+    ]
+  }
+}
