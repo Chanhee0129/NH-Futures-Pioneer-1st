@@ -698,6 +698,29 @@ def track1_kr_llm():
               "factor_rows": [{k: r.get(k) for k in cols} for r in ev], "plan": art("track1_dataset/kr_llm/plan_40.json", {})})
 
 
+@app.get("/api/track1/paper40")
+def track1_paper40():
+    """Track 1 Paper-40 fidelity audit: 40 Table B1 factors, frozen definitions, E1-E4 single and multi-factor results."""
+    import csv as _csv
+    rep = PKG / "reports" / "track1_dataset_audit"
+
+    def rows(name, limit=600):
+        f = rep / name
+        return list(_csv.DictReader(f.open(encoding="utf-8")))[:limit] if f.exists() else []
+    keep = ("row", "abbr", "class", "class_label", "assumptions", "vs_existing", "validation", "missing_rate_eligible",
+            "lookahead_prefix_test", "max_abs_rank_corr_existing")
+    single = [r for r in rows("PAPER40_SINGLE_FACTOR_E1_E4.csv")]
+    sh = {}
+    for r in single:
+        sh.setdefault(r["row"], {})[r["condition"]] = r.get("LS_evaluation_sharpe")
+    summ = art("track1_dataset/paper40/summary.json", {}) or {}
+    return J({"config": {k: v for k, v in (read_json(CONFIGS / "track1_paper40.json", {}) or {}).items() if k != "factors"},
+              "factors": [{k: r.get(k) for k in keep} | {"sharpe_eval": sh.get(r["row"], {})} for r in rows("PAPER40_RECLASSIFICATION.csv")],
+              "by_condition": summ.get("by_condition"), "consistency_check": summ.get("consistency_check"),
+              "multi": rows("PAPER40_MULTI_FACTOR_E1_E4.csv"), "diagnostics": rows("PAPER40_DIAGNOSTICS.csv"),
+              "curves": art("track1_dataset/paper40/multi_curves.json", {})})
+
+
 @app.get("/api/llm/budget")
 def llm_budget():
     from futures_alpha_graph.research import llm

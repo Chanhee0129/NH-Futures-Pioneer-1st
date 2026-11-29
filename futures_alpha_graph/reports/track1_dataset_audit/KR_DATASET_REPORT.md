@@ -131,3 +131,5 @@ Gate C: 해당 항목 없음. → **ADAPTED GO (KRX)**. 해외(NH)는 기간구�
 | 평가 한계 | 모델 cutoff(2026-06) 이후 실제 독립 구간은 약 5개월 → forward 수집과 병행 필요 |
 
 **승인 요청**: 위 설계로 신규 LLM 팩터 생성 — 파일럿 5개(약 $0.53) 후 검토, 이어서 40개(상한 $5.34) — 를 진행할지 사용자의 명시적 승인이 필요하다.
+
+> **정정 (2026-11-30)**: §7의 "23개는 수식이 공개되지 않아 복원 불가"는 Phase 1의 데이터 부재(NOT_REPRODUCIBLE)와 수식 미공개를 섞은 분류였다. 예를 들어 FCSR(행 38)은 close / spot − 1로 명시돼 있다. 원 논문 40개 재분류(A 명시 3 · B 근사 23 · C 근사(대) 13 · D 재현 불가 1)는 [PAPER40_FIDELITY_AUDIT.md](PAPER40_FIDELITY_AUDIT.md)와 [PAPER40_RECLASSIFICATION.csv](PAPER40_RECLASSIFICATION.csv)를 따른다. KR_PAPER40_RECOVERY.csv는 기록으로 남긴다.

@@ -118,6 +118,7 @@ def build():
     get("/api/track1/kr")
     get("/api/track1/phase2")
     get("/api/track1/kr_llm")
+    get("/api/track1/paper40")
     ts = get("/api/tracks/summary")
     for book in ((ts or {}).get("track_a") or {}):
         for arm, variants in ts["track_a"][book].get("multi", {}).items():

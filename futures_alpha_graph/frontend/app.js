@@ -813,10 +813,10 @@ async function pageLive() {
 /* ============================================================================ 08 library */
 async function pageLibrary(fid) {
   setTitle("Research Library", "Paper → Relation → Hypothesis → Factor → Validation → Strategy → Signal → Order → Fill → PnL");
-  const [lib, fl, T1, KR1, P2, KL] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
-    api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null), api("/api/track1/kr_llm").catch(() => null)]);
+  const [lib, fl, T1, KR1, P2, KL, PF] = await Promise.all([api("/api/library"), api("/api/factors"), api("/api/track1/summary").catch(() => null),
+    api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null), api("/api/track1/kr_llm").catch(() => null), api("/api/track1/paper40").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
-  PAGE().innerHTML = `${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  PAGE().innerHTML = `${PF && PF.factors ? paper40Card(PF) : ""}${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>
@@ -1135,4 +1135,32 @@ function krLlmLibraryCard(K) {
    <div style="overflow-x:auto"><table><tr><th>ID</th><th>이름</th><th>DSL</th><th>기술 검증</th><th class="num">결측</th><th class="num">일별 커버리지</th><th>미래정보</th><th class="num">기존과 최대 |ρ|</th><th class="num">비용 전 Sharpe</th><th class="num">비용 후 Sharpe</th></tr>${pf}</table></div>
    <div class="kv" style="margin-top:8px"><span class="k">40개 본 실험 (미실행)</span><span class="small">기본 스키마 약 $${n((plan.G1_default_40 || {}).cost_usd_est, 2)} · 확장 스키마(미결제약정·차주력 가격) 약 $${n((plan.G1X_extended_40 || {}).cost_usd_est, 2)} · 둘 다 재시도 포함 상한 $${n(plan.both_with_retries_x1_5_usd, 2)} — 사용자 승인 필요</span>
    <span class="k">누적 LLM 비용</span><span class="small">$${n(((pl.budget_after || {}).project_total_usd), 4)} / $50 (Claude ${n((pl.budget_after || {}).claude_usd, 4)} · Track 2 GPT ${n((pl.budget_after || {}).track2_gpt_usd, 4)} · 이번 GPT ${n((pl.budget_after || {}).track1_gpt_usd, 4)})</span></div></div>`;
+}
+
+
+/* ============================================================================ Track 1 Paper-40 fidelity audit */
+function paper40Card(P) {
+  const n = (v, d = 2) => (v === null || v === undefined || v === "" ? "—" : fmt(Number(v), d));
+  const conds = ["E1", "E2", "E3", "E4", "E4_NH", "E4_PAPER"];
+  const label = { E1: "E1 같은 종가 (진단)", E2: "E2 NH 다음날 시가", E3: "E3 공공 다음날 종가", E4: "E4 E3+KRX 비용", E4_NH: "E4_NH E2+KRX 비용", E4_PAPER: "E4_PAPER E3+2.5bp" };
+  const bc = P.by_condition || {};
+  const condRows = conds.filter((c) => bc[c]).map((c) => `<tr><td class="small">${esc(label[c])}</td><td class="num">${n(bc[c].median_sharpe_LS_eval)}</td><td class="num">${fint(bc[c].n_t_gt_2)}</td><td class="num">${fint(bc[c].n_t_lt_minus2)}</td><td class="num">${n(bc[c].median_sharpe_trainsign_eval)}</td><td class="num">${n(bc[c].median_rank_ic_eval, 3)}</td></tr>`).join("");
+  const mrow = (g, p) => { const r = {}; (P.multi || []).filter((x) => x.group === g && x.portfolio === p).forEach((x) => { r[x.condition] = x.evaluation_sharpe; });
+    return `<tr><td class="mono small">${esc(g)} ${esc(p)}</td>${conds.map((c) => `<td class="num">${n(r[c])}</td>`).join("")}</tr>`; };
+  const multi = ["static_LS", "dynamic_LS_refLS", "static_LO", "dynamic_LO_refLO"].map((p) => mrow("MULTI_AB", p)).join("") + mrow("MULTI_ALL", "static_LS");
+  const dg = (P.diagnostics || []).filter((r) => r.portfolio === "static_LS").map((r) => `<tr><td class="small">${esc(r.condition)} · ${esc(r.universe)}</td><td class="num">${n(r.gross_sharpe_eval)}</td><td class="num">${n(r.breakeven_cost_per_side_bp, 1)}</td><td class="num">${n(r.median_CKR_per_side_bp_of_traded, 1)}</td><td class="num">${n(r.net_sharpe_eval_CKR)}</td><td class="num">${n(r.net_sharpe_eval_paper_cost)}</td></tr>`).join("");
+  const clsName = { A: "A 명시", B: "B 근사(소)", C: "C 근사(대)", D: "D 재현 불가" };
+  const fac = (P.factors || []).map((f) => `<tr><td class="num">${esc(f.row)}</td><td class="mono">${esc(f.abbr)}</td><td>${pill(clsName[f.class] || f.class, f.class === "A" ? "ok" : f.class === "D" ? "bad" : f.class === "C" ? "warn" : "info")}</td><td class="small">${esc(f.assumptions)}</td><td class="small">${esc(f.vs_existing)}</td><td class="small">${esc(f.validation)}</td>${["E1", "E3", "E4"].map((c) => `<td class="num">${n((f.sharpe_eval || {})[c])}</td>`).join("")}</tr>`).join("");
+  return `<div class="card" style="margin-bottom:12px;border-color:#2f4a3a"><h3>Track 1 — 원 논문 40개 팩터 충실도 감사 (paper40-1.0, 성과 계산 전 동결) ${pill("39/40 구현 · 실행 가능 순수익 없음", "warn")}</h3>
+   <div class="small">Table B1 40개를 원문 근거로 재분류: A 명시 3 · B 근사(소) 23 · C 근사(대) 13 · D 재현 불가 1(DMP). FCSR(close/spot−1)은 이전에 "수식 미공개"로 잘못 분류돼 있었다. 저자 코드는 공개되지 않아 어떤 구현도 저자 구현과 같다고 주장하지 않는다.</div>
+   <h3 style="margin-top:10px">조건별 단일 팩터 (평가 구간 2023-01~2026-11, Long-Short)</h3>
+   <div style="overflow-x:auto"><table><tr><th>조건</th><th class="num">Sharpe 중앙</th><th class="num">t&gt;2</th><th class="num">t&lt;−2</th><th class="num">학습 부호 적용 중앙</th><th class="num">Rank IC 중앙</th></tr>${condRows}</table></div>
+   <h3 style="margin-top:10px">원 논문 방식 Multi-Factor (평가 구간 Sharpe)</h3>
+   <div style="overflow-x:auto"><table><tr><th>포트폴리오</th>${conds.map((c) => `<th class="num">${esc(c)}</th>`).join("")}</tr>${multi}</table></div>
+   <h3 style="margin-top:10px">손익분기 비용 진단 (Static LS, A+B)</h3>
+   <div style="overflow-x:auto"><table><tr><th>조건 · 범위</th><th class="num">비용 전 Sharpe</th><th class="num">손익분기 편도 (bp)</th><th class="num">KRX 1틱 편도 (bp)</th><th class="num">KRX 비용 후</th><th class="num">논문 2.5bp 후</th></tr>${dg}</table></div>
+   <div class="small muted" style="margin-top:4px">E1은 같은 종가 체결을 가정한 진단값(실행 불가). E2(NH 자료로 다음날 시가 진입)는 비용 전 Sharpe 3.4지만 손익분기 편도 8.7bp가 KRX 1틱 비용(약 11bp)보다 낮아 비용 후 음수. E3(공공데이터 공개 시점)는 비용 전에도 ≈ 0.</div>
+   <h3 style="margin-top:10px">40개 팩터</h3>
+   <div style="overflow-x:auto;max-height:520px"><table><tr><th class="num">행</th><th>약어</th><th>분류</th><th>가정</th><th>기존 구현과 차이</th><th>검증</th><th class="num">E1</th><th class="num">E3</th><th class="num">E4</th></tr>${fac}</table></div>
+   <div class="small muted" style="margin-top:6px">보고서: reports/track1_dataset_audit/PAPER40_FIDELITY_AUDIT.md · 신규 LLM 호출 0 · NH 주문 0</div></div>`;
 }

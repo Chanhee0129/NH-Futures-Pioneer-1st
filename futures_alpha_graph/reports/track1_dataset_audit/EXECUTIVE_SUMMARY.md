@@ -1,5 +1,7 @@
 # Track 1 — Paper-Fidelity Futures Dataset Feasibility Audit · Executive Summary
 
+> **2026-11-30 업데이트 (원 논문 40개 팩터 충실도 감사)** — 40개 중 39개 구현(명시 A 3, 근사 B 23, 근사(대) C 13, 재현 불가 1: DMP), FCSR 분류 오류 수정, 정의는 성과 계산 전 동결(`paper40-1.0`). 정적 Multi-Factor LS: E1(같은 종가, 진단용) Sharpe 12.0 · **E2(NH 다음날 시가) 비용 전 3.4, 손익분기 편도 8.7bp, KRX 1틱 비용 후 −1.1** · E3(공공데이터 종가) ≈ 0 · E4 음수. → [PAPER40_FIDELITY_AUDIT.md](PAPER40_FIDELITY_AUDIT.md)
+
 > **2026-11-29 업데이트 (국내 LLM 팩터 발굴 파일럿)** — 프로토콜 `kr-protocol-1.0`과 데이터 해시를 결과 계산 전에 동결. 같은 국내 데이터·같은 기준으로 기존 43개 + 복원 7개를 재검증한 결과 **비용 후 유의한 양(+) 팩터 0개**(비용 전 Sharpe 중앙 ≈ 0, KRX 비용 편도 중앙 0.13%). GPT(gpt-4o-2024-11-20) 파일럿 5개: 기술적으로 정상(미래정보 5/5 통과), 검증 통과 3개, **비용 $0.0224**. 40개 본 실험 예상 $0.56(기본)+$0.56(확장), 승인 대기. → [KR_LLM_PILOT_REPORT.md](KR_LLM_PILOT_REPORT.md)
 
 > **2026-11-29 업데이트 (Phase 2 · 국내 재설계)** — 아래 Phase 1 내용은 그대로 둔다.
