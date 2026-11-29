@@ -86,9 +86,15 @@ def run() -> dict:
         mk = b.merge(k, on=["trade_date", "contract"], how="inner")
         mk["diff_close"] = mk["px_basket"] - mk["px_krx_close"]
         mk["diff_settle"] = mk["px_basket"] - mk["px_krx_settle"]
-        res["krx_openapi"] = {"pairs": int(len(mk)), "exact_close": float((mk["diff_close"].abs() < 0.5).mean()),
+        both = m.merge(mk[["trade_date", "contract", "diff_close"]], on=["trade_date", "contract"], how="inner")
+        src = sorted(set(pd.read_parquet(ARTIFACTS / "data" / "krx_futures_daily.parquet")["source"].dropna()))
+        res["krx_openapi"] = {"pairs": int(len(mk)), "contracts": int(mk["contract"].nunique()),
+                              "exact_close": float((mk["diff_close"].abs() < 0.5).mean()),
                               "exact_settle": float((mk["diff_settle"].abs() < 0.5).mean()),
-                              "note": "which official price the baskets use: closing price vs settlement price"}
+                              "nh_checked_pairs_also_official": int(len(both)),
+                              "nh_checked_pairs_official_exact": int((both["diff_close"].abs() < 0.5).sum()),
+                              "official_source": src,
+                              "note": "official daily close / settlement (KRX via data.go.kr when the KRX key is pending)"}
         mk.to_csv(OUT / "price_crosscheck_krx.csv", index=False, encoding="utf-8-sig")
     else:
         res["krx_openapi"] = "NOT RUN — no KRX Open API data (AUTH_KEY not provided)"

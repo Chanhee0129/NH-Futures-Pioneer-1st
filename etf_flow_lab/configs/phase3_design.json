@@ -1,0 +1,55 @@
+{
+  "version": "efl-phase3-explore-v1",
+  "registered_at": "2026-11-29",
+  "registered_before": "any H1-v2 / H2-v2 / R0-ext / H3-v2 statistic was computed on data.go.kr data (only coverage counts were looked at: rows, dates, CU gcd)",
+  "status": "EXPLORATORY (RETROSPECTIVE) — every window below was already examined by efl-design-v1 or Phase 2, except the forward window",
+  "preserved": ["efl-design-v1 (R0/H1/H2) and its forward protocol", "efl-h3-explore-v1 verdict NOT SUPPORTED", "efl-h1v2-design-v1 and efl-h2v2-design-v1 are run exactly as registered; this file only adds arms and records data deviations"],
+  "data": {
+    "source": "data.go.kr 금융위원회_증권상품시세정보 getETFPriceInfo_V2 + 금융위원회_파생상품시세정보 getStockFuturesPriceInfo_V2 (KRX Open API approval still pending)",
+    "etf_fields": "basDt, srtnCd, clpr, nav, nPptTotAmt (AUM), stLstgCnt (listed shares), trqu (volume), trPrc (value)",
+    "futures_fields": "basDt, itmsNm (contract month in the name), clpr (close; 0 = no trade), stmPrc (settlement), sptPrc, trqu, opnint; spread rows (' SP ') dropped",
+    "history_start_observed": "2020-01-02 for both APIs (every earlier date/year returns totalCount 0)",
+    "deviation_h2v2": "efl-h2v2-design-v1 lists pre = 2010-01-04..2026-05-26 (KRX Open API). data.go.kr starts 2020-01-02, so pre = 2020-01-02..2026-05-26. Nothing else in H2-v2 changes.",
+    "close_zero": "clpr = 0 means no trade that day; treated as missing for close-based outcomes, settlement-based outcomes reported alongside",
+    "publication": "data for day t appears after 13:00 on the next business day -> never available intraday on t"
+  },
+  "no_lookahead": {
+    "aum": "AUM, NAV, listed shares of day t are end-of-day values published on t+1. Signals on day t use t-1 values only.",
+    "creations": "net creation of t = (shares_{t+1} - shares_t) x NAV_t (creations settle and list one day later). Used ONLY in ex-post regressions, never in a signal.",
+    "cu": "creation unit = gcd of observed non-zero share changes (data property, used only for the integer check)"
+  },
+  "h1v2_ext": {
+    "window": ["20260527", "20261127"],
+    "key_fact": "every fund has L(L-1) > 0 (2 for +2x, 6 for -2x), so aggregate reset demand always has the sign of r_T: size information can change WHICH days are traded, never the direction. The test is therefore whether magnitude adds to r_T.",
+    "execution_share": "the share of a reset that is executed in futures is NOT assumed equal to the futures share of holdings. Arms use different execution-share assumptions; because thresholds are relative (rolling past median), a constant scale factor on all funds cannot change trades.",
+    "arms": {
+      "E0_momentum": "sign(r_T) if |r_T| > 0.02 (= B0)",
+      "E1_size": "execution share 1 for every fund: D = sum L(L-1) AUM_{t-1} r_T / (F 10); trade sign(D) if |D|/ADV20 > rolling 60-day past median (= B4)",
+      "E2_disclosed": "execution share = disclosed basket futures share (ACE/PLUS/SOL), others = mean of same-direction disclosed funds (= B3, scenario S1)",
+      "E3_liquidity": "E2 demand divided by same-day futures volume from the open to 14:59 (known at T) instead of ADV20",
+      "E4_gpt_rules": "execution share from the reused GPT-6 Luna D2 extraction where available: FUTURES_MAIN or FUTURES benchmark -> 1.0; STOCK_AND_FUTURES -> disclosed share if a basket exists else same-direction mean; funds without an extraction: seed benchmark_type FUTURES -> 1.0 else same-direction mean"
+    },
+    "tests": {
+      "incremental": "fwd ~ r_T + pressure_X and press ~ r_T + pressure_X, HAC(5), per underlying; H1-v2 predicts beta(pressure) > 0",
+      "ex_post_flow": "same + creation_contracts_t (ex post)",
+      "arm_vs_momentum": "per-trade net C3 difference vs E0 on common days, block bootstrap CI",
+      "costs": "C0-C4, 1 contract, entry 15:01 open, exit 15:33 close"
+    },
+    "forward": "confirmatory only on 2026-11-30..2027-01-29 (efl-h1v2-design-v1)"
+  },
+  "h2v2_note": "Run as registered. Separates generic expiry effect (controls, pre) from ETF-specific (treat x post). More history adds control/pre events only; the number of actual ETF roll events is the post-treated count.",
+  "r0_ext": {
+    "add_funds": "ACE 0194M0 (Samsung +2x), ACE 0194T0 (SK hynix +2x), SOL 0197W0 (SK hynix +2x), SOL 0197X0 (SK hynix -2x), with official NAV and close from data.go.kr",
+    "complete_observation": "gap, fe (disclosed basket futures exposure for that fund-date) and r_post of its own underlying all present; anything else is not used",
+    "r_post": "own underlying front-month 15:45 auction / 15:29 close - 1 (NH continuous 1-min; 000660 for SK hynix funds)",
+    "tests": "per-fund HAC(5) slope of gap on fe*r_post (paper predicts slope near -1); pooled with fund fixed effects, SE clustered by date; PLUS rows re-run with data.go.kr NAV as a NAV-source check",
+    "status": "exploratory extension; efl-design-v1 R0 result stays as reported"
+  },
+  "h3v2": {
+    "version_note": "efl-h3-explore-v1 stays NOT SUPPORTED. H3-v2 asks only: within treated stocks after listing, does the reversal scale with reset intensity?",
+    "intensity": "I_t = sum_f L(L-1) AUM_{f,t-1} / (F_{t-1 auction} 10 ADV20)  (sign-free, known before the open of t)",
+    "tests": "press ~ r_sig + r_sig:I and rev_on ~ press + press:I, rev_am likewise; treated stocks, post window, SE clustered by date; one-sided in H3's direction, Holm across the 3 interaction tests"
+  },
+  "orders": "none. NH REAL forbidden; NH DEMO only after Gate 4 on forward data AND separate written user approval",
+  "llm": "no new LLM calls; GPT-6 Luna extraction reused as is"
+}

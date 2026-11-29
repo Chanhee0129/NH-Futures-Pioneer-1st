@@ -19,7 +19,7 @@ Pairs 207; exact match share 1.000; within one tick 1.000; max |diff| 0.0001 tic
 | A506A000 | 14 | 14 | 2026-09-14 | 2026-10-06 |
 | A506B000 | 22 | 22 | 2026-10-13 | 2026-11-11 |
 
-KRX Open API comparison: NOT RUN — no KRX Open API data (AUTH_KEY not provided)
+Official daily prices (DATA_GO_KR): 256 basket-date pairs over 12 contracts; exact vs official close 1.000, vs settlement 1.000; of the 207 NH-checked pairs, 207 are in the official data and 207 match exactly.
 
 ## H3 (efl-h3-explore-v1) — sample
 
@@ -99,7 +99,47 @@ Rows used 1850 (stock-days); dropped: missing bars 461, contract-switch days 351
 
 Verdict object: `{'pressure_did_positive_ci_excludes_0': False, 'reversal_tests_holm_lt_0.05': [], 's_h3_cells_net_C3_positive_with_ci_gt_0': [], 'label': 'EXPLORATORY — NOT SUPPORTED', 'trading_candidate': False}`
 
-## H1-v2 / H2-v2
+## H1-v2 as registered (efl-h1v2-design-v1) — EXPLORATORY (historical window already used by efl-design-v1)
 
-- H1-v2: DATA PENDING — no KRX/data.go.kr ETF daily data (AUTH_KEY not provided)
-- H2-v2: DATA PENDING — no KRX stock-futures history (AUTH_KEY not provided)
+ETF coverage: {'funds': 16, 'days': 125, 'first': '20260527', 'last': '20261126', 'cu_integer_share': 1.0}
+
+| underlying:y:scenario | n | β r_T | t | β pressure/ADV | t | R² |
+|---|---|---|---|---|---|---|
+| 000660:fwd:S0 | 102 | 0.109 | 1.84 | -1.353 | -2.45 | 0.084 |
+| 000660:fwd:S1 | 102 | -0.029 | -0.35 | 0.059 | 0.26 | 0.002 |
+| 000660:fwd:S2 | 102 | -0.036 | -0.43 | 0.040 | 0.33 | 0.003 |
+| 000660:press:S0 | 102 | -0.032 | -0.90 | 0.138 | 0.39 | 0.026 |
+| 000660:press:S1 | 102 | -0.075 | -1.48 | 0.126 | 1.09 | 0.038 |
+| 000660:press:S2 | 102 | -0.060 | -1.29 | 0.049 | 0.85 | 0.032 |
+| 005930:fwd:S0 | 103 | -0.044 | -0.80 | 0.238 | 0.14 | 0.064 |
+| 005930:fwd:S1 | 103 | -0.130 | -2.65 | 0.342 | 1.69 | 0.105 |
+| 005930:fwd:S2 | 103 | -0.119 | -2.19 | 0.141 | 1.39 | 0.094 |
+| 005930:press:S0 | 103 | -0.132 | -1.02 | 3.091 | 0.94 | 0.097 |
+| 005930:press:S1 | 103 | -0.273 | -2.45 | 0.838 | 2.56 | 0.278 |
+| 005930:press:S2 | 103 | -0.276 | -2.39 | 0.396 | 2.48 | 0.274 |
+
+| arm:underlying | trades | gross KRW | net C1 KRW | net C3 KRW | net C4 KRW | mean net C3 KRW 95% CI |
+|---|---|---|---|---|---|---|
+| B0:000660 | 75 | 1,530,000 | 1,342,143 | -907,857 | -3,345,714 | [-68,356, 52,533] |
+| B0:005930 | 74 | 1,000 | -26,828 | -1,028,828 | -2,058,656 | [-20,266, -7,164] |
+| B3:000660 | 37 | -610,000 | -689,981 | -1,799,981 | -2,989,961 | [-92,892, -3,375] |
+| B3:005930 | 34 | -123,000 | -134,446 | -572,446 | -1,021,893 | [-23,288, -11,327] |
+| B4:000660 | 37 | -610,000 | -689,981 | -1,799,981 | -2,989,961 | [-92,892, -3,375] |
+| B4:005930 | 36 | -183,000 | -195,120 | -663,120 | -1,143,241 | [-25,923, -12,428] |
+
+## H2-v2 as registered (efl-h2v2-design-v1) — EVALUATED (exploratory post window)
+
+| cell | events | mean Δspread D-4→D-1 (bp) | near-month OI share at D-2 |
+|---|---|---|---|
+| control_pre | 583 | 1.80 | 0.675 |
+| control_post | 48 | -4.21 | 0.680 |
+| treated_pre | 154 | -0.07 | 0.608 |
+| treated_post | 12 | -26.35 | 0.436 |
+
+| test | n | β treat×post | t | 95% CI (clustered by expiry month) |
+|---|---|---|---|---|
+| T1 | 797 | -20.274 | -1.30 | [-50.791, 10.243] |
+| T1_settle | 797 | -20.274 | -1.30 | [-50.791, 10.243] |
+| T2 | 797 | -0.177 | -9.44 | [-0.214, -0.140] |
+
+Calendar-spread trade (long next / short near, D-4 close → D-1 close, post-treated, 1 lot): 12 events, gross -550,000 KRW, net C1 -585,103, net C3 -1,113,103, net C4 -1,676,206 KRW.

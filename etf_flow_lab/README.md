@@ -25,6 +25,26 @@ ETF 공시 및 운용 규칙에 기반한 구조적 선물 수급 예측과 투�
 & $py -m etf_flow_lab.research.phase2_flow                          # H1-v2 / H2-v2
 ```
 
+## Phase 3 (2026-11-29) — 공공데이터포털 데이터로 H1-v2 · H2-v2 · R0 확장
+KRX Open API는 서비스 승인 대기 상태라서 data.go.kr 데이터로 진행했습니다.
+- 사용한 API: 금융위원회_증권상품시세정보, 금융위원회_파생상품시세정보
+- 버전: `configs/phase3_design.json` (`efl-phase3-explore-v1`, SHA-256 고정)
+- 모든 결과는 탐색적(Retrospective)입니다.
+- 추가 LLM 호출과 NH 주문은 없습니다.
+- 보고서: [reports/PHASE3_REPORT.md](reports/PHASE3_REPORT.md) · 표: [reports/phase3_tables.md](reports/phase3_tables.md)
+- 웹: 11번 Phase 3 페이지
+
+`secrets/krx.env`에 `DATA_GO_KR_SERVICE_KEY=`(Decoding 키)를 넣은 뒤 아래 명령을 실행합니다.
+```powershell
+& $py -m etf_flow_lab.data.collectors.krx --what etf --source datagokr --start 20260501 --end 20261201
+& $py -m etf_flow_lab.data.collectors.krx --what futures --source datagokr --start 20200101 --end 20261127
+& $py -m etf_flow_lab.data.normalizers.krx_panels
+& $py -m etf_flow_lab.research.price_crosscheck
+& $py -m etf_flow_lab.research.phase2_flow      # 등록 설계 그대로 (H1-v2 / H2-v2)
+& $py -m etf_flow_lab.research.phase3           # 확장 군 · R0 확장 · H3-v2
+& $py -m etf_flow_lab.research.phase2_tables    # 보고서 표 생성
+```
+
 ## 구조
 | 경로 | 내용 |
 |---|---|
@@ -37,7 +57,7 @@ ETF 공시 및 운용 규칙에 기반한 구조적 선물 수급 예측과 투�
 | `graph/` | ETF Flow Graph (문서·공시 근거만, 일별 스냅샷) |
 | `research/` | R0 재현, H1, H2, 통계, 산출물 생성 |
 | `trading/` | 서버측 주문 차단(order_guard), 읽기 전용 모니터 |
-| `web/` | FastAPI + 10개 페이지 (기존 디자인 시스템 계승, 10 = Phase 2) |
+| `web/` | FastAPI + 11개 페이지 (기존 디자인 시스템 계승, 10 = Phase 2, 11 = Phase 3) |
 | `configs/` | 유니버스 seed, 사전등록 설계(`research_design.json` + SHA-256), LLM 라우팅 정책 |
 | `reports/` | 모든 보고서·CSV·스크린샷 |
 

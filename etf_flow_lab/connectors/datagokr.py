@@ -70,6 +70,12 @@ class DataGoKr:
     def etf(self, srtn_cd: str, begin: str, end_exclusive: str) -> list[dict]:
         return self._get(ETF_URL, {"likeSrtnCd": srtn_cd, "beginBasDt": begin, "endBasDt": end_exclusive})
 
+    def stock_futures_range(self, like_name: str, begin: str, end_exclusive: str) -> list[dict]:
+        """Every futures row whose itmsNm contains `like_name`, for begin <= basDt < end_exclusive (all listed
+        months, spread rows included; filter locally). Verified 2026-11-29: likeItmsNm + beginBasDt/endBasDt work;
+        exact itmsNm does not (names carry padding such as '삼성전자   F 202612 (  10)')."""
+        return self._get(FUT_URL, {"likeItmsNm": like_name, "beginBasDt": begin, "endBasDt": end_exclusive})
+
     def stock_futures(self, bas_dt: str) -> list[dict]:
         """All futures rows for one date (filter locally; only documented parameters are sent)."""
         return self._get(FUT_URL, {"basDt": bas_dt})

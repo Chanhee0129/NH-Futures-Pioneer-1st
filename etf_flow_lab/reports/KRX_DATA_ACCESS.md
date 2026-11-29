@@ -61,6 +61,16 @@ Rules common to all three:
 - The data.go.kr pages do not state when the data starts.
 - The project implements the ETF endpoint as a fallback (`--source datagokr`).
 
+**Verified with the user's key (2026-11-29), details in PHASE3_REPORT.md §2:**
+- Both APIs answer HTTP 200 with resultCode `00`.
+- Both start **2020-01-02**; earlier dates return totalCount 0.
+- The futures API returns **every listed month**, including months that later expired. Filter with `likeItmsNm` and a
+  `beginBasDt`/`endBasDt` range; `endBasDt` is exclusive.
+- `itmsNm` truncates long names (`POSCO 홀딩`, `LG에너지솔`); `prdCtg` keeps the full name.
+- The ETF fields NAV, 순자산총액 and 상장좌수 are filled for all 16 funds from 2026-05-27.
+- 순자산총액_t ≈ 상장좌수_{t+1} × NAV_t.
+- Both routes are implemented: `--what etf|futures --source datagokr`.
+
 ## 5. What to apply for (the user's action)
 **A. KRX Open API (recommended; covers items 1, 2, 4 and 6)**
 1. Sign up and log in at https://openapi.krx.co.kr.
@@ -89,6 +99,8 @@ Rules common to all three:
   `Unauthorized API Call`. A deliberately invalid key returns `Unauthorized Key` instead, so the key itself is
   valid; the three service approvals are still pending (KRX batches them on business days from 09:00). No data
   collected. The client now reports these two cases separately.
+- 2026-11-29 21:31: still 401 on all three services, and on four other services tried. Phase 3 therefore uses
+  data.go.kr (§4); the KRX route stays ready for when approval arrives (2010–2019 history, 유가증권 stocks).
 
 **B. data.go.kr (optional, faster; ETF AUM, NAV and shares only)**
 1. Log in at https://www.data.go.kr.

@@ -91,7 +91,8 @@ const TITLES = {overview: ["Overview", "연구 전체 현황 · 검증 상태"],
   rebalance: ["Rebalancing Lab", "H1 · Daily Reset 수요 추정과 장 후반 선물 수익률"], roll: ["Roll Analysis", "H2 · 월물 교체 규칙과 Calendar Spread"],
   backtest: ["Backtest", "논문 재현 · Daily Reset · Contract Roll · LLM 기여도"], live: ["Live Monitor", "읽기 전용 관찰 모드 · 주문 서버측 차단"],
   library: ["Research Library", "논문 · 선행연구 · 가설 · 보고서"],
-  phase2: ["Phase 2", "데이터 복구 · 가격 교차검증 · H3 반전 가설 (탐색적) · H1-v2/H2-v2 설계"]};
+  phase2: ["Phase 2", "데이터 복구 · 가격 교차검증 · H3 반전 가설 (탐색적) · H1-v2/H2-v2 설계"],
+  phase3: ["Phase 3", "공공데이터포털 ETF 순자산·상장좌수 · 2020년 이후 주식선물 월물 · H1-v2/H2-v2/R0 확장 (탐색적)"]};
 
 async function route() {
   const p = (location.hash.replace("#/", "") || "overview").split("?")[0];
@@ -116,7 +117,7 @@ PAGES.overview = async el => {
     ${kpi("확인된 선물 계약", nf(k.futures_contracts_mapped), "NH 실계약 코드 매핑 (2 기초자산 × 6 월물)")}
     ${kpi("검증된 운용 규칙", nf(k.rules_verified_fields), "Source-verified 필드 (8 ETF × 12) · Human 검수 아님")}
     ${kpi("문서 커버리지", esc(k.doc_coverage || "NO DATA"), "투자설명서 파싱 완료 ETF")}
-    ${kpi("예상 순선물 주문 압력", "NO DATA", "펀드 순자산(AUM) 이력 미확보 → CU 단위 추정만 제공")}
+    ${kpi("예상 순선물 주문 압력", '<a href="#/phase3">Phase 3</a>', "AUM 이력 확보 (data.go.kr 16개 ETF) → H1-v2 · 비용 후 수익 전략 없음")}
     ${kpi("유효한 전략", `<span class="neg">${nf(k.valid_strategies)}</span>`, "Gate 4 통과 전략 수")}
     ${kpi("LLM 사용", `${nf(k.external_llm_calls)} GPT 호출`, esc(k.local_llm || ""))}
     ${kpi("외부 API 누적 비용", "$" + nf(k.external_llm_usd, 4), "정가 기준 · 무료 토큰 적용 미확인 · 한도 $0.50")}
@@ -570,14 +571,14 @@ PAGES.phase2 = async el => {
   const keyTxt = d.keys.krx_auth_key_present ? pill("KRX KEY PRESENT", "ok") : pill("KRX KEY MISSING", "warn");
   const v = H3.verdict || {};
   const h1s = (F.h1v2 || {}).status || "NOT RUN", h2s = (F.h2v2 || {}).status || "NOT RUN";
-  const short = s => String(s).split(" — ")[0];
+  const short = s => String(s).split(" — ")[0].split(" (")[0];
   const items = [
     ["1", "KRX Open API 필드·과거 범위 확인", "VERIFIED (공개 명세)", "ETF·주식선물(유가)·유가증권 일별매매정보 필드 확인, 2010-01-04부터, 키당 10,000회/일"],
-    ["2", "ETF 순자산·NAV·상장좌수 확보", d.keys.krx_auth_key_present || d.keys.datagokr_key_present ? "KEY PRESENT" : "WAITING FOR KEY", "KRX ETF 일별매매정보 · data.go.kr 증권상품시세정보 (사용자 인증키 필요)"],
+    ["2", "ETF 순자산·NAV·상장좌수 확보", (F.h1v2 || {}).etf_coverage ? "DONE (data.go.kr)" : (d.keys.krx_auth_key_present || d.keys.datagokr_key_present ? "KEY PRESENT" : "WAITING FOR KEY"), "data.go.kr 증권상품시세정보 16개 ETF 상장일~ · KRX Open API는 서비스 승인 대기 → Phase 3 페이지"],
     ["3", "16개 ETF 과거 PDF (KRX 공식 경로)", "NOT AVAILABLE", "Open API 미제공 · [13108] 화면 로그인 필요 · 약관상 자동수집 금지"],
-    ["4", "만기 선물 실제 일봉 vs 바스켓 역산", X.pairs ? `VERIFIED ${X.pairs} pairs` : "NO DATA", "NH 연속 1분봉(만기 월물 포함)으로 교차검증 · KRX 정산가 비교는 키 필요"],
-    ["5", "실제 자산규모 반영 H1-v2", short(h1s), "설계 사전등록 (efl-h1v2-design-v1)"],
-    ["6", "H2 월물 교체 이벤트 확대", short(h2s), "KRX 2010년 이후 전 월물 → 상장 전/후 · 대조 종목 DiD (efl-h2v2-design-v1)"],
+    ["4", "만기 선물 실제 일봉 vs 바스켓 역산", X.pairs ? `VERIFIED ${X.pairs} pairs` : "NO DATA", typeof d.crosscheck.krx_openapi === "object" ? `NH 1분봉 + 공식 종가·정산가 ${d.crosscheck.krx_openapi.pairs}쌍 전부 일치 (data.go.kr)` : "NH 연속 1분봉(만기 월물 포함)으로 교차검증 · 공식 정산가 비교는 키 필요"],
+    ["5", "실제 자산규모 반영 H1-v2", short(h1s), "efl-h1v2-design-v1 그대로 실행 (탐색적) · 확장 군은 Phase 3 페이지"],
+    ["6", "H2 월물 교체 이벤트 확대", short(h2s), "data.go.kr 2020-01-02 이후 전 월물 → 상장 전/후 · 대조 8종목 DiD (efl-h2v2-design-v1)"],
     ["7", "H3 반전 가설 · 선행연구", v.label || "NOT RUN", "DOI 검증 문헌 + 처치/대조 × 상장 전/후 DiD"],
     ["8", "모멘텀·일반 반전 통제군", H3.strategies ? "INCLUDED" : "NOT RUN", "S_MOM · S_REV vs S_H3"],
     ["9", "원 논문 전문 합법 경로", "IDENTIFIED", "SSRN 무료 제출본 · 도서관 · 상호대차 · 저자 요청 (PAPER_ACCESS.md)"],
@@ -618,19 +619,116 @@ PAGES.phase2 = async el => {
       ${table([{label: "월물", key: "c"}, {label: "기간", f: r => `${esc(r.first)} → ${esc(r.last)}`}, {label: "쌍", num: 1, f: r => nf(r.pairs)},
         {label: "일치", num: 1, f: r => nf(r.exact)}, {label: "최대 차이(틱)", num: 1, f: r => nf(r.max_abs_ticks, 3)}], bycon, {scroll: true})}
       <div class="faint" style="margin-top:6px">KRX 종가/정산가 비교: ${esc(typeof d.crosscheck.krx_openapi === "string" ? d.crosscheck.krx_openapi : JSON.stringify(d.crosscheck.krx_openapi || "NOT RUN"))}</div></div>
-    <div class="card"><h3>H1-v2 · H2-v2 (사전등록, KRX 데이터 대기)</h3>
+    <div class="card"><h3>H1-v2 · H2-v2 (사전등록 · 결과는 Phase 3 페이지)</h3>
       <div class="kv"><div class="k">H1-v2</div><div>${pill(short(h1s))}</div>
       <div class="k">수요 추정</div><div class="mono">${esc((d.designs.h1v2_design.signal || {}).demand_contracts || "")}</div>
       <div class="k">확증 구간</div><div>${esc(((d.designs.h1v2_design.periods || {}).confirmatory_forward || []).join(" → "))}</div>
       <div class="k">H2-v2</div><div>${pill(short(h2s))}</div>
       <div class="k">결과변수</div><div class="mono">${esc((d.designs.h2v2_design.outcomes || {}).d_spread_bp || "")}</div>
-      <div class="k">비교군</div><div>상장 전 2010~2026-05 월물 교체 · 대조 8종목</div></div>
+      <div class="k">비교군</div><div>상장 전 월물 교체 (설계 2010~ · 실제 data.go.kr 2020-01-02~) · 대조 8종목</div></div>
       <h3 style="margin-top:12px">KRX 인증키 신청 (사용자 조치)</h3><ol class="muted"><li>openapi.krx.co.kr 회원가입 → 인증키 신청</li>
       <li>서비스별 API 이용신청: ETF 일별매매정보 · 주식선물(유가) 일별매매정보 · 유가증권 일별매매정보 (12M · 개인 연구)</li>
       <li>승인 후 secrets/krx.env 에 KRX_AUTH_KEY= 입력 → 수집 명령 실행 (KRX_DATA_ACCESS.md)</li></ol></div></div>`;
   const pts = (d.h3_panel || []).map(r => ({x: 100 * r.press, y: 100 * r.rev_on,
     c: r.treat ? (r.post ? "#e3a03a" : "#8b96a8") : "#6ea8fe", t: `${r.stock} ${r.date}`}));
   scatter($("#h3sc"), pts, {xl: "press % (15:20→동시호가)", yl: "rev_on % (동시호가→익일 시가)"});
+};
+
+PAGES.phase3 = async el => {
+  const d = await api("/api/phase3");
+  const R = d.results || {}, H = R.h1v2_ext || {}, R0 = R.r0_ext || {}, H3 = R.h3v2 || {};
+  const F = d.flow || {}, H1 = F.h1v2 || {}, H2 = F.h2v2 || {}, K = (d.crosscheck || {}).krx_openapi || {};
+  const cov = R.etf_coverage || {}, fc = d.futures_cov || {};
+  const ci = (a, k = 3) => a && a[0] !== null && a[0] !== undefined ? `[${nf(a[0], k)}, ${nf(a[1], k)}]` : "";
+  const short = s => String(s || "NOT RUN").split(" — ")[0].split(" (")[0];
+  if (!R.h1v2_ext) { el.innerHTML = '<div class="empty">Phase 3 결과 없음 — python -m etf_flow_lab.research.phase3</div>'; return; }
+  const keyTxt = [d.keys.datagokr_key_present ? pill("DATA.GO.KR KEY", "ok") : pill("DATA.GO.KR MISSING", "warn"),
+    d.keys.krx_auth_key_present ? pill("KRX KEY (승인 대기)", "warn") : pill("KRX MISSING", "warn")].join(" ");
+  const cuRows = Object.entries(cov.cu_seed_vs_observed || {}).map(([c, v]) => ({c, ...v,
+    aum: (cov.aum_last_krw || {})[c], cr: (cov.net_creation_krw_total || {})[c]}));
+  const align = Object.entries(cov.aum_alignment || {}).map(([k, v]) => ({k, ...v}));
+  const inc = Object.entries(H.incremental || {}).filter(([k, v]) => v.beta_r_T !== undefined).map(([k, v]) => {
+    const a = k.split(":").pop(), u = k.split(":")[0];
+    return {k, n: v.n, br: v.beta_r_T, tr: v.t_r_T, bp: v["beta_p_" + a], tp: v["t_p_" + a],
+            p1: (H.one_sided_p || {})[k], holm: (H.holm || {})[k], corr: (H.corr_with_r_T || {})[u + ":" + a]};});
+  const arms = Object.entries(H.arms || {}).map(([k, v]) => ({k, ...v}));
+  const cells = Object.entries(H2.cells || {}).map(([k, v]) => ({k, ...v}));
+  const h2t = ["T1", "T1_settle", "T2"].filter(t => H2[t]).map(t => ({...H2[t], name: t}));
+  const r0f = Object.entries(R0.per_fund || {}).map(([c, v]) => ({c, ...v}));
+  const r0p = Object.entries(R0).filter(([k]) => k.startsWith("pooled")).map(([k, v]) => ({k, ...v}));
+  const h3t = Object.entries(H3.tests || {}).map(([k, v]) => ({k, ...v, p1: (H3.one_sided_p || {})[k], holm: (H3.holm || {})[k]}));
+  const st = H2.spread_trade_post_treated || {};
+  el.innerHTML = `
+  <div class="status-banner">Phase 3 (efl-phase3-explore-v1, 설계 SHA-256 ${esc(String(R.design_sha256 || "").slice(0, 12))}…)는 공공데이터포털 데이터로 수행한 <b>탐색적(Retrospective)</b> 연구입니다. 확증은 2026-11-30 이후 신규 데이터(Forward)로만 합니다. 신규 LLM 호출 0건 · NH 주문 0건.</div>
+  <div class="grid g4">${kpi("인증키", keyTxt, "값은 표시하지 않음 · secrets/krx.env")}
+    ${kpi("ETF 데이터", `${nf(cov.funds)}개 · ${nf(cov.rows)}행`, `${esc(cov.first)} → ${esc(cov.last)} · NAV·순자산·상장좌수·거래량`)}
+    ${kpi("주식선물 월물", `${nf(fc.rows)}행`, `${esc(fc.first)} → ${esc(fc.last)} · ${nf(fc.contract_months)} 월물 · 10종목`)}
+    ${kpi("공식 가격 교차검증", K.pairs ? pct(K.exact_close, 1) : "NO DATA", K.pairs ? `${nf(K.pairs)}쌍 · ${nf(K.contracts)} 월물 · 종가=정산가 일치` : "")}</div>
+  <div class="grid g4" style="margin-top:12px">${kpi("H1-v2 (등록 설계)", pill(short(H1.status)), "efl-h1v2-design-v1 · B0/B3/B4")}
+    ${kpi("H1-v2 확장 군", pill(short(H.verdict)), "삼성전자 E3만 Holm 유의 · 비용 후 수익 군 없음")}
+    ${kpi("H2-v2", pill(short(H2.status)), `처치·상장후 ${nf(H2.post_treated_events)} 이벤트 · 가격효과 없음 · OI 이동 빠름`)}
+    ${kpi("R0 확장 / H3-v2", pill(short(R0.verdict)), esc(short(H3.verdict)))}</div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>기초자산별 ETF 순자산 합계 (KRW bn)</h3><div id="aumc" style="height:260px"></div>
+      <div class="faint">data.go.kr 순자산총액(nPptTotAmt). 삼성전자/SK하이닉스 × 레버리지/인버스. 출처: 금융위원회, 공공데이터포털(증권상품시세정보·파생상품시세정보), 공공누리 제4유형 — 집계 통계만 표시.</div></div>
+    <div class="card"><h3>추정 순설정·환매 (KRW bn, 사후)</h3><div id="crc" style="height:260px"></div>
+      <div class="faint">추정값 = (상장좌수<sub>t+1</sub> − 상장좌수<sub>t</sub>) × NAV<sub>t</sub>. 실제 설정·환매 내역이 아닌 추정이며 신호로 사용하지 않습니다.</div></div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>설정단위(CU) · 순자산</h3>
+      ${table([{label: "ETF", key: "c"}, {label: "CU 시드", num: 1, f: r => r.seed === null ? "—" : nf(r.seed)},
+        {label: "CU 관측(gcd)", num: 1, f: r => nf(r.observed), cls: r => r.seed && r.observed && r.seed !== r.observed ? "neg" : ""},
+        {label: "정수 CU 비율", num: 1, f: r => pct(r.integer_share, 1)}, {label: "순자산 bn", num: 1, f: r => nf((r.aum || 0) / 1e9, 1)},
+        {label: "Σ순설정 bn", num: 1, f: r => nf((r.cr || 0) / 1e9, 1), cls: r => signCls(r.cr)}], cuRows, {scroll: true})}
+      <div class="faint">PLUS 인버스(0193L0)는 상장좌수 변화가 20,000좌 단위 — 시드(25,000)와 다르고 기존 GPT 추출값(20,000)과 같습니다.</div></div>
+    <div class="card"><h3>순자산총액은 어느 시점의 상장좌수와 맞는가</h3>
+      ${table([{label: "정렬", key: "k"}, {label: "n", num: 1, f: r => nf(r.n)}, {label: "±0.5% 이내", num: 1, f: r => pct(r["within_0.5pct"], 1)},
+        {label: "±2% 이내", num: 1, f: r => pct(r.within_2pct, 1)}], align)}
+      <div class="faint">순자산<sub>t</sub> ≈ 상장좌수<sub>t+1</sub> × NAV<sub>t</sub>: t일 설정·환매가 t일 순자산에 이미 반영되고 상장좌수는 t+1에 반영됩니다(T+1 상장). 그래서 H1-v2 신호는 t−1 순자산만 사용합니다(t일 13시 이후 공개, 15:00 신호 이전).</div></div></div>
+  <div class="card" style="margin-top:12px"><h3>H1-v2 확장 · 증분 예측력 (r_T 대비)</h3>
+    <div class="faint">${esc((d.design.h1v2_ext || {}).key_fact || "")} 표준화 계수(bp / 1 표준편차), HAC(5). E0 모멘텀 · E1 규모 · E2 공시 선물비중 · E3 당일 유동성 · E4 GPT 운용규칙.</div>
+    ${table([{label: "기초:y:군", key: "k"}, {label: "n", num: 1, f: r => nf(r.n)}, {label: "β r_T", num: 1, f: r => nf(r.br, 1), cls: r => signCls(r.br)},
+      {label: "t", num: 1, f: r => nf(r.tr, 2)}, {label: "β 압력", num: 1, f: r => nf(r.bp, 1), cls: r => signCls(r.bp)}, {label: "t", num: 1, f: r => nf(r.tp, 2)},
+      {label: "p (단측)", num: 1, f: r => nf(r.p1, 3)}, {label: "Holm", num: 1, f: r => nf(r.holm, 3), cls: r => r.holm < 0.05 ? "pos" : ""},
+      {label: "corr(압력, r_T)", num: 1, f: r => nf(r.corr, 3)}], inc, {scroll: true})}</div>
+  <div class="card" style="margin-top:12px"><h3>H1-v2 확장 · 거래 군 (15:01 시가 → 15:33 종가, 1계약)</h3>
+    ${table([{label: "기초:군", key: "k"}, {label: "거래", num: 1, f: r => nf(r.trades)}, {label: "적중률", num: 1, f: r => pct(r.hit_rate, 0)},
+      {label: "평균 총 bp", num: 1, f: r => nf(r.mean_gross_bp, 1), cls: r => signCls(r.mean_gross_bp)},
+      {label: "평균 순 C3 bp", num: 1, f: r => nf(r.mean_net_C3_bp, 1), cls: r => signCls(r.mean_net_C3_bp)},
+      {label: "순 C1 KRW", num: 1, f: r => nf(r.net_C1_krw), cls: r => signCls(r.net_C1_krw)},
+      {label: "순 C3 KRW", num: 1, f: r => nf(r.net_C3_krw), cls: r => signCls(r.net_C3_krw)},
+      {label: "평균 순 C3 KRW 95% CI", num: 1, f: r => ci(r.mean_net_C3_krw_ci95, 0)}], arms, {scroll: true})}
+    <div class="faint">모멘텀보다 손실이 작은 군은 거래일이 적기 때문일 수 있습니다(phase3_tables.md의 E0 대비 차이 참고).</div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>H2-v2 · 월물 교체 (D-4 → D-1)</h3>
+      ${table([{label: "셀", key: "k"}, {label: "이벤트", num: 1, f: r => nf(r.n)}, {label: "평균 Δ스프레드 bp", num: 1, f: r => nf(r.mean, 2), cls: r => signCls(r.mean)},
+        {label: "근월 OI 비중 D-2", num: 1, f: r => nf(r.oi_D2, 3)}], cells)}
+      ${table([{label: "검정", key: "name"}, {label: "n", num: 1, f: r => nf(r.n)}, {label: "β 처치×상장후", num: 1, f: r => nf(r.beta_treat_post, 3), cls: r => signCls(r.beta_treat_post)},
+        {label: "t", num: 1, f: r => nf(r.t, 2)}, {label: "95% CI", num: 1, f: r => ci(r.ci95)}], h2t)}
+      <div class="faint">T1 = 스프레드 변화(가격) · T2 = 근월 미결제약정 비중(포지션 이동). 캘린더 스프레드 거래(상장 후 처치 ${nf(st.events)}건): 총 ${nf(st.gross_krw)} KRW · 순 C3 ${nf(st.net_C3_krw)} KRW.</div></div>
+    <div class="card"><h3>H2-v2 이벤트: 스프레드 변화 vs 근월 OI 비중</h3><div id="h2sc"></div>
+      <div class="faint">파랑: 대조 · 회색: 처치 상장 전 · 주황: 처치 상장 후. x = 근월 OI 비중(D-2), y = Δ스프레드 bp.</div></div></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>R0 확장 · 종가 괴리 ~ FE × 장후 수익률</h3>
+      ${table([{label: "ETF", key: "c"}, {label: "n", num: 1, f: r => nf(r.n)}, {label: "기울기", num: 1, f: r => r.main ? nf(r.main.slope, 3) : esc(r.note || ""), cls: r => r.main ? signCls(r.main.slope) : ""},
+        {label: "95% CI", num: 1, f: r => r.main ? ci(r.main.ci95) : ""}, {label: "R²", num: 1, f: r => r.main ? nf(r.main.r2, 3) : ""},
+        {label: "위약 기울기", num: 1, f: r => r.placebo_pre_close ? nf(r.placebo_pre_close.slope, 3) : ""}], r0f)}
+      ${table([{label: "통합 (펀드 FE)", key: "k"}, {label: "n", num: 1, f: r => nf(r.n)}, {label: "기울기", num: 1, f: r => nf(r.slope, 3), cls: r => signCls(r.slope)},
+        {label: "95% CI", num: 1, f: r => ci(r.ci95)}], r0p)}
+      <div class="faint">완전 관측 = 공식 NAV·종가 + 해당 펀드의 공시 선물노출(FE) + 해당 기초자산 장후 수익률. 논문 예측 기울기 ≈ −1.</div></div>
+    <div class="card"><h3>H3-v2 · 리셋 강도(AUM) 상호작용</h3>
+      ${table([{label: "검정", key: "k"}, {label: "β 상호작용", num: 1, f: r => nf(r.beta_interaction, 4), cls: r => signCls(r.beta_interaction)},
+        {label: "95% CI", num: 1, f: r => ci(r.ci95, 4)}, {label: "p (단측)", num: 1, f: r => nf(r.p1, 3)}, {label: "Holm", num: 1, f: r => nf(r.holm, 3)}], h3t)}
+      <div class="faint">기존 H3 판정(NOT SUPPORTED)은 유지. 강도 I = Σ L(L−1)·순자산<sub>t−1</sub> / (F·10·ADV20).</div></div></div>`;
+  const byKey = {};
+  (d.aum || []).forEach(r => { const k = `${r.underlying === "005930" ? "삼성" : "하이닉스"} ${r.side === "long" ? "레버" : "인버스"}`;
+    (byKey[k] = byKey[k] || {aum: [], cr: []}); byKey[k].aum.push({time: ymdToTime(r.date), value: r.aum / 1e9});
+    byKey[k].cr.push({time: ymdToTime(r.date), value: r.creation === null ? null : r.creation / 1e9}); });
+  const colors = ["#6ea8fe", "#e3a03a", "#59c98b", "#e36a6a"];
+  lineChart($("#aumc"), Object.entries(byKey).map(([k, v], i) => ({title: k, color: colors[i % 4], data: v.aum})));
+  lineChart($("#crc"), Object.entries(byKey).map(([k, v], i) => ({title: k, color: colors[i % 4], data: v.cr})));
+  const pts = (d.h2v2_events || []).filter(r => r.oi_share_near_D2 !== null && r.d_spread_bp !== null).map(r => ({x: r.oi_share_near_D2, y: r.d_spread_bp,
+    c: r.treat ? (r.post ? "#e3a03a" : "#8b96a8") : "#6ea8fe", t: `${r.stock} ${r.near_ym}`}));
+  scatter($("#h2sc"), pts, {xl: "근월 OI 비중 (D-2)", yl: "Δ스프레드 bp (D-4→D-1)"});
 };
 
 route();

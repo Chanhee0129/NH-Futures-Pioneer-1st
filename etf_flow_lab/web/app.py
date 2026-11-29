@@ -204,7 +204,7 @@ LIBRARY = ["FINAL_REPORT.md", "PAPER_REVIEW.md", "LITERATURE_REVIEW.md", "PAPER_
            "PAPER_REPLICATION_REPORT.md", "DATA_SOURCE_AUDIT.md", "DATA_COVERAGE_REPORT.md", "LOCAL_MODEL_BENCHMARK.md",
            "REBALANCING_RESEARCH_REPORT.md", "ROLL_RESEARCH_REPORT.md", "LLM_CONTRIBUTION_REPORT.md",
            "FORWARD_TEST_PROTOCOL.md", "PHASE2_REPORT.md", "KRX_DATA_ACCESS.md", "H3_LITERATURE_REVIEW.md",
-           "H3_RESEARCH_REPORT.md", "PAPER_ACCESS.md"]
+           "H3_RESEARCH_REPORT.md", "PAPER_ACCESS.md", "PHASE3_REPORT.md", "phase2_tables.md", "phase3_tables.md"]
 
 
 @app.get("/api/phase2")
@@ -230,6 +230,35 @@ def phase2():
               "flow": read_json(res / "phase2_flow_results.json", {}),
               "controls_meta": read_json(meta, {}),
               "designs": {n: read_json(CONFIGS / f"{n}.json", {}) for n in ("h3_design", "h1v2_design", "h2v2_design")}})
+
+
+@app.get("/api/phase3")
+def phase3():
+    """Phase 3 (data.go.kr) results. Derived statistics only: raw data.go.kr rows are not served (공공누리 4유형)."""
+    from etf_flow_lab.connectors import datagokr, krx_openapi
+    res, data = ARTIFACTS / "research", ARTIFACTS / "data"
+    out = {"keys": {"krx_auth_key_present": krx_openapi.load_key() is not None,          # booleans only
+                    "datagokr_key_present": datagokr.load_key() is not None},
+           "results": read_json(res / "phase3_results.json", {}),
+           "flow": read_json(res / "phase2_flow_results.json", {}),
+           "crosscheck": read_json(res / "price_crosscheck.json", {}),
+           "design": read_json(CONFIGS / "phase3_design.json", {}), "aum": [], "h2v2_events": [], "futures_cov": {}}
+    ep = data / "etf_daily.parquet"
+    if ep.exists():
+        e = pd.read_parquet(ep)
+        e["side"] = e["leverage"].map(lambda L: "long" if L > 0 else "inverse")
+        a = e.groupby(["date", "underlying", "side"]).agg(aum=("aum", "sum"), creation=("net_creation_krw", "sum"))
+        out["aum"] = _df(a.reset_index())
+    fp = data / "krx_futures_daily.parquet"
+    if fp.exists():
+        f = pd.read_parquet(fp, columns=["date", "contract", "ym"])
+        out["futures_cov"] = {"rows": int(len(f)), "first": f["date"].min(), "last": f["date"].max(),
+                              "contract_months": int(f[["contract"]].drop_duplicates().shape[0])}
+    hp = res / "h2v2_events.csv"
+    if hp.exists():
+        h = pd.read_csv(hp, dtype={"stock": str, "near_ym": str, "D": str})
+        out["h2v2_events"] = _df(h[["stock", "near_ym", "D", "treat", "post", "d_spread_bp", "oi_share_near_D2"]])
+    return J(out)
 
 
 @app.get("/api/library")

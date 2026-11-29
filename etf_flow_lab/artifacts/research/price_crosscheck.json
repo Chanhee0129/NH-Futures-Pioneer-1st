@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:03:44+09:00",
+  "generated_at": "2026-11-29T22:00:07+09:00",
   "nh_cont_1min": {
     "pairs": 207,
     "exact_share": 1.0,
@@ -108,5 +108,16 @@
     },
     "mismatches": []
   },
-  "krx_openapi": "NOT RUN — no KRX Open API data (AUTH_KEY not provided)"
+  "krx_openapi": {
+    "pairs": 256,
+    "contracts": 12,
+    "exact_close": 1.0,
+    "exact_settle": 1.0,
+    "nh_checked_pairs_also_official": 207,
+    "nh_checked_pairs_official_exact": 207,
+    "official_source": [
+      "DATA_GO_KR"
+    ],
+    "note": "official daily close / settlement (KRX via data.go.kr when the KRX key is pending)"
+  }
 }

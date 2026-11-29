@@ -14,7 +14,7 @@ import pytest
 from etf_flow_lab.settings import ARTIFACTS, PKG, REPORTS
 
 PORT = 8799
-PAGES = ["overview", "universe", "disclosure", "graph", "rebalance", "roll", "backtest", "live", "library", "phase2"]
+PAGES = ["overview", "universe", "disclosure", "graph", "rebalance", "roll", "backtest", "live", "library", "phase2", "phase3"]
 SHOTS = REPORTS / "screenshots"
 
 pytestmark = pytest.mark.skipif(not (ARTIFACTS / "site_summary.json").exists() or
@@ -89,6 +89,10 @@ def test_all_pages(server):
         page.goto(f"{server}/#/phase2"); page.wait_for_timeout(1800)
         results["phase2_h3_points"] = page.locator("#h3sc circle").count()
         page.screenshot(path=str(SHOTS / "phase2_full.png"), full_page=True)
+        page.goto(f"{server}/#/phase3"); page.wait_for_timeout(2000)
+        results["phase3_h2_points"] = page.locator("#h2sc circle").count()
+        results["phase3_charts"] = page.locator("#aumc canvas").count()
+        page.screenshot(path=str(SHOTS / "phase3_full.png"), full_page=True)
         browser.close()
     (SHOTS / "browser_check.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     for name in PAGES:
@@ -101,3 +105,4 @@ def test_all_pages(server):
     assert results["graph_nodes"] >= 1
     assert results["disclosure_rules_rows"] == 12
     assert "403" in results["order_block_text"] and "BLOCKED" in results["order_block_text"]
+    assert results["phase3_h2_points"] > 100 and results["phase3_charts"] >= 1

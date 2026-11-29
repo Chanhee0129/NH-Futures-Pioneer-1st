@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:01:27+09:00",
+  "generated_at": "2026-11-29T22:12:29+09:00",
   "policy": "KRX Open API / data.go.kr responses (no-redistribution terms), raw NH responses, manager PDF/NAV data, disclosure PDFs/text and graph snapshots are NOT committed (licence/redistribution terms unknown or copyrighted). Re-create with the commands below.",
   "recreate": [
     "python -m etf_flow_lab.data.collectors.managers --start 2026-05-27 --end 2026-11-27",
@@ -19,7 +19,15 @@
     "python -m etf_flow_lab.data.collectors.krx --what etf --start 20260527 --end 20261127",
     "python -m etf_flow_lab.data.collectors.krx --what futures --start 20100104 --end 20261127",
     "python -m etf_flow_lab.data.normalizers.krx_panels",
-    "python -m etf_flow_lab.research.phase2_flow"
+    "python -m etf_flow_lab.research.phase2_flow",
+    "# Phase 3 (2026-11-29) — data.go.kr key (DATA_GO_KR_SERVICE_KEY) while KRX approval is pending:",
+    "python -m etf_flow_lab.data.collectors.krx --what etf --source datagokr --start 20260501 --end 20261201",
+    "python -m etf_flow_lab.data.collectors.krx --what futures --source datagokr --start 20200101 --end 20261127",
+    "python -m etf_flow_lab.data.normalizers.krx_panels",
+    "python -m etf_flow_lab.research.price_crosscheck",
+    "python -m etf_flow_lab.research.phase2_flow",
+    "python -m etf_flow_lab.research.phase3",
+    "python -m etf_flow_lab.research.phase2_tables"
   ],
   "documents": [
     {
@@ -145,6 +153,12 @@
   ],
   "files": [
     {
+      "path": "artifacts/data/etf_daily.parquet",
+      "bytes": 110241,
+      "sha256": "1c9e5fe18b412cbfe025067e82fb36bd7df5058fe79a51741c4d6ad0ef2407f3",
+      "tracked_in_git": false
+    },
+    {
       "path": "artifacts/data/etf_nav_plus.parquet",
       "bytes": 13104,
       "sha256": "899f2d8ab08ca23d7db728a41ba44b29132695d03e21d1846323b8af0d2efe79",
@@ -154,6 +168,12 @@
       "path": "artifacts/data/exposure_panel.parquet",
       "bytes": 53121,
       "sha256": "a75d2b3add7c7030a269d6ddac94d85ea08769b569f885a264a50acc77d47439",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/data/krx_futures_daily.parquet",
+      "bytes": 988429,
+      "sha256": "2f3d76c6eec6a81f5ee5d780a480f2d83c7fa8e7a925baeb2ceb505a47d3ab1f",
       "tracked_in_git": false
     },
     {
@@ -427,6 +447,30 @@
       "tracked_in_git": false
     },
     {
+      "path": "artifacts/research/h1v2_ext_features.parquet",
+      "bytes": 45312,
+      "sha256": "6b50c8aefec6c90273ab17c5dfc07b915f511eaa3ed7a8182954ccdda9f159e3",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/research/h1v2_ext_trades_000660.csv",
+      "bytes": 105785,
+      "sha256": "ff0b0ffc11d7a3e2270e8d9237dc3c3790c684ab6fe5b912ba2a8d812599fa3d",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/research/h1v2_ext_trades_005930.csv",
+      "bytes": 98551,
+      "sha256": "7929532fad2c8659bacd357e90e3f1a58f5ff67b2af28df2e4abc56f6d6b7544",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/research/h1v2_features.parquet",
+      "bytes": 32774,
+      "sha256": "401bbdcb56ca6e5a71a55886f58002d24289ecb893fac9a1a1e2b7ae1c42af1a",
+      "tracked_in_git": false
+    },
+    {
       "path": "artifacts/research/h2_events.csv",
       "bytes": 2402,
       "sha256": "f8fca84cf0d74bf03c48a12804d0f2e3973ae52cdc76529e83155c88ee712c0a",
@@ -442,6 +486,12 @@
       "path": "artifacts/research/h2_roll_schedule.csv",
       "bytes": 9403,
       "sha256": "1f4f5770b72de50cb5b3e3628fcba714b0cbd2a9a5ef0ecd90e83f6c85c90ef9",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/research/h2v2_events.csv",
+      "bytes": 310722,
+      "sha256": "d46ff5fda0d51aed3e7ebc6d7f3987923e900b0ce39c4662c34e00bcbe66a819",
       "tracked_in_git": false
     },
     {
@@ -464,8 +514,14 @@
     },
     {
       "path": "artifacts/research/phase2_flow_results.json",
-      "bytes": 523,
-      "sha256": "6dcfcce68e2c1830837de75332d8674c71273124c38a2a98650d14543a3094c4",
+      "bytes": 7444,
+      "sha256": "5ccacf7dfd95a0660ebbbc4ef80fc40e08fd20277aed3389604566ea710a443f",
+      "tracked_in_git": true
+    },
+    {
+      "path": "artifacts/research/phase3_results.json",
+      "bytes": 37191,
+      "sha256": "c4e186e7254371df187829f780c5d827bba2b20067d051acd68a8ddefa5df19f",
       "tracked_in_git": true
     },
     {
@@ -476,9 +532,21 @@
     },
     {
       "path": "artifacts/research/price_crosscheck.json",
-      "bytes": 2798,
-      "sha256": "4fb670616725ba28bbcae210a4ddc6f6ecf542c50f9ba03c9a03f8ab157f57df",
+      "bytes": 3079,
+      "sha256": "2b74ff6b06c6a55ef6c17c105ae7adb11bf78f5e6c6bfba48293e882f5c0b61b",
       "tracked_in_git": true
+    },
+    {
+      "path": "artifacts/research/price_crosscheck_krx.csv",
+      "bytes": 18654,
+      "sha256": "4a023c9c4c4a0010d9369d4a9155cc97380f071c9425b9d957ce57481526ac6d",
+      "tracked_in_git": false
+    },
+    {
+      "path": "artifacts/research/r0_ext_panel.parquet",
+      "bytes": 58100,
+      "sha256": "58140e9b47a896a3c8b4f288700a85920cfb9bb363dbb80b39e100344c56f5e4",
+      "tracked_in_git": false
     },
     {
       "path": "artifacts/research/r0_panel.parquet",

@@ -123,3 +123,29 @@ Sections 0–18 above are unchanged.
 - The paper's SSRN version is free green open access (submitted version).
 
 **Activity this phase.** 0 LLM API calls, 0 NH orders.
+
+## Phase 3 addendum (2026-11-29) — see PHASE3_REPORT.md
+**Data.** data.go.kr (KRX key valid, but service approval pending):
+- 16 ETFs with NAV, AUM, listed shares and volume from 2026-05-27.
+- Every stock-futures month for 10 stocks from 2020-01-02. The API's history starts there.
+
+**Prices.** 256 basket-implied contract prices match the official close and settlement exactly, including all 207
+pairs checked against NH.
+
+**H1-v2.**
+- Reset demand always has the sign of the day's return.
+- AUM/liquidity-scaled demand adds statistical information for Samsung only (E3, Holm p 0.018 / 0.033).
+- No arm is profitable after C3. Verdict: PARTIAL, exploratory.
+
+**H2-v2.**
+- 797 roll events, 12 of them actual post-listing ETF rolls.
+- No ETF-specific calendar-spread effect (−20 bp, CI [−51, +10]).
+- Open interest moves to the next month much earlier (near-month share at D−2 −0.18, t −9.4).
+- The spread trade loses after costs.
+
+**R0 extension.** The closing-gap slope holds for the Samsung funds, now including ACE: pooled −0.87,
+CI [−0.99, −0.76]. The SK hynix funds fail the placebo check.
+
+**H3.** NOT SUPPORTED stands; H3-v2 finds no scaling with AUM.
+
+**Activity this phase.** 0 LLM calls, 0 NH orders.

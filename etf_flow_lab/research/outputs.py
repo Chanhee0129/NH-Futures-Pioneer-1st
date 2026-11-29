@@ -150,7 +150,15 @@ def manifest() -> dict:
                       "python -m etf_flow_lab.data.collectors.krx --what etf --start 20260527 --end 20261127",
                       "python -m etf_flow_lab.data.collectors.krx --what futures --start 20100104 --end 20261127",
                       "python -m etf_flow_lab.data.normalizers.krx_panels",
-                      "python -m etf_flow_lab.research.phase2_flow"],
+                      "python -m etf_flow_lab.research.phase2_flow",
+                      "# Phase 3 (2026-11-29) — data.go.kr key (DATA_GO_KR_SERVICE_KEY) while KRX approval is pending:",
+                      "python -m etf_flow_lab.data.collectors.krx --what etf --source datagokr --start 20260501 --end 20261201",
+                      "python -m etf_flow_lab.data.collectors.krx --what futures --source datagokr --start 20200101 --end 20261127",
+                      "python -m etf_flow_lab.data.normalizers.krx_panels",
+                      "python -m etf_flow_lab.research.price_crosscheck",
+                      "python -m etf_flow_lab.research.phase2_flow",
+                      "python -m etf_flow_lab.research.phase3",
+                      "python -m etf_flow_lab.research.phase2_tables"],
          "documents": [{"doc_id": d["doc_id"], "url": d["url"], "sha256": d["sha256"], "pages": d["pages"]}
                        for d in reg["documents"]],
          "files": files}

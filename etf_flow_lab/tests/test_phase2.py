@@ -139,7 +139,7 @@ def test_phase2_runner_never_invents_numbers_without_data(monkeypatch, tmp_path)
 
 def test_designs_are_frozen():
     from etf_flow_lab.settings import CONFIGS, sha256_file
-    for n in ("h3_design", "h1v2_design", "h2v2_design", "research_design"):
+    for n in ("h3_design", "h1v2_design", "h2v2_design", "research_design", "phase3_design"):
         h = (CONFIGS / f"{n}.sha256").read_text().split()[0]
         assert sha256_file(CONFIGS / f"{n}.json") == h, n
 

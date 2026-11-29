@@ -80,6 +80,53 @@ def collect_datagokr_etf(start: str, end: str) -> dict:
     return stats
 
 
+# data.go.kr futures names: base name before " F " / " SP ". Old names before renames are queried too.
+FUT_QUERY = {"005930": ["삼성전자"], "000660": ["SK하이닉스"], "005490": ["POSCO"], "005380": ["현대차"],
+             "055550": ["신한지주"], "000270": ["기아"], "006400": ["삼성SDI"], "105560": ["KB금융"],
+             "035420": ["NAVER"], "373220": ["LG에너지"]}
+# itmsNm truncates long names (verified 2026-11-29: 'POSCO 홀딩 F 202612', 'LG에너지솔 F 202612'); prdCtg keeps the
+# full name ('파생 선물 POSCO 홀딩스'), so both truncated and full forms are listed.
+FUT_ALIASES = {"005930": {"삼성전자"}, "000660": {"SK하이닉스"}, "005490": {"POSCO홀딩스", "POSCO홀딩", "POSCO"},
+               "005380": {"현대차"}, "055550": {"신한지주"}, "000270": {"기아", "기아차"}, "006400": {"삼성SDI"},
+               "105560": {"KB금융"}, "035420": {"NAVER"}, "373220": {"LG에너지솔루션", "LG에너지솔"}}
+
+
+def futures_base_name(itms_nm: str) -> str:
+    """'삼성전자   F 202612 (  10)' -> '삼성전자'; 'SK하이닉스 SP 2611-2612 (  10)' -> 'SK하이닉스'."""
+    import re
+    m = re.match(r"\s*(.*?)\s+(F|SP)\s+\d", str(itms_nm))
+    return m.group(1).replace(" ", "") if m else ""
+
+
+def collect_datagokr_futures(start: str, end: str) -> dict:
+    """One query per stock name and calendar year (paginated, 1,000 rows/page). Files per stock-year in
+    artifacts/data/krx/datagokr_futures/; completed past years are cached, the current year is refreshed."""
+    from etf_flow_lab.connectors.datagokr import DataGoKr
+    c = DataGoKr()
+    folder = OUT / "datagokr_futures"
+    folder.mkdir(parents=True, exist_ok=True)
+    stats = {"service": "datagokr getStockFuturesPriceInfo_V2", "rows_kept": 0, "rows_seen": 0, "files": 0,
+             "cached": 0}
+    this_year = int(end[:4])
+    for stock, queries in FUT_QUERY.items():
+        for y in range(int(start[:4]), this_year + 1):
+            f = folder / f"{stock}_{y}.json"
+            if f.exists() and y < this_year:
+                stats["cached"] += 1
+                continue
+            end_excl = (date(int(end[:4]), int(end[4:6]), int(end[6:])) + timedelta(days=1)).strftime("%Y%m%d")
+            b, e = max(start, f"{y}0101"), min(end_excl, f"{y + 1}0101")
+            seen = [r for q in queries for r in c.stock_futures_range(q, b, e)]
+            rows = [r for r in seen if futures_base_name(r.get("itmsNm", "")) in FUT_ALIASES[stock]]
+            f.write_text(json.dumps({"source": "data.go.kr", "stock": stock, "year": y, "begin": b,
+                                     "end_exclusive": e, "items": rows}, ensure_ascii=False), encoding="utf-8")
+            stats["rows_seen"] += len(seen)
+            stats["rows_kept"] += len(rows)
+            stats["files"] += 1
+    stats["calls"] = c.calls
+    return stats
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--what", choices=["etf", "futures", "stocks"], required=True)
@@ -88,9 +135,10 @@ def main():
     ap.add_argument("--source", choices=["krx", "datagokr"], default="krx")
     a = ap.parse_args()
     if a.source == "datagokr":
-        if a.what != "etf":
-            raise SystemExit("data.go.kr fallback implemented for ETF only (stock-futures coverage unverified)")
-        stats = collect_datagokr_etf(a.start, a.end)
+        if a.what == "stocks":
+            raise SystemExit("data.go.kr route covers ETF and stock futures only")
+        stats = (collect_datagokr_etf(a.start, a.end) if a.what == "etf"
+                 else collect_datagokr_futures(a.start, a.end))
     else:
         stats = collect_krx(a.what, a.start, a.end)
     meta_p = OUT / "collection_meta.json"

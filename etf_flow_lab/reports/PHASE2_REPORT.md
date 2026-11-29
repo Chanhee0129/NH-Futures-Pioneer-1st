@@ -11,6 +11,9 @@
 - No paid data. No login and no access workaround. The KRX key is the user's action.
 - Exact numbers: `reports/phase2_tables.md`, generated from the result JSON files.
 
+> **Update (Phase 3, same day):** items 2, 4 (official prices), 5 and 6 were run on data.go.kr data. See
+> PHASE3_REPORT.md. The table below is the Phase 2 state as committed in b4f98dd.
+
 ## Status of the 10 requested items
 | # | Item | Status | Result |
 |---|---|---|---|
