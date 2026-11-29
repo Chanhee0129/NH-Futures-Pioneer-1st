@@ -1,0 +1,448 @@
+{
+ "_comment": "Paper-40 fidelity definitions and evaluation design, frozen 2026-11-30 BEFORE any KRX performance of these definitions was computed. Retrospective study on data already seen; kr-protocol-1.0 results are unchanged.",
+ "version": "paper40-1.0",
+ "frozen_at": "2026-11-29T23:51:16+09:00",
+ "source": "arXiv:2509.23609v1 Table B1 (paraphrased in research/literature/paper01_factors_b1.json)",
+ "global_assumptions": [
+  "G1 \"normalize\" = time-series z-score over 60 sessions of the same series: Z(x) = zscore(x, 60)",
+  "G2 components are combined by an equal-weight sum unless the row says multiply / subtract / average",
+  "G3 a final \"normalize\" in the row is applied as an outer Z(.)",
+  "G4 price for momentum / averages / volatility = same-contract return index cl(); ratios to spot use the raw close via",
+  "prem() (= close / spot - 1) and basis() (= spot - close)",
+  "G5 \"price change\" = daily log return ret(); \"n-day percentage change\" = diff(x, n) / lag(x, n)",
+  "G6 basis = spot - futures (matches the paper's wording); futures premium/discount = (futures - spot) / spot. Where the",
+  "row divides the premium by spot, prem() is used; where it adds/subtracts it to price-unit quantities, the level",
+  "prem() x spot() is used",
+  "G7 unstated windows: short 5, medium 10, long 20; maximum-volume window 20; EMA spans 5 / 20 (or 10 when a single",
+  "EMA); RSI 14 (Wilder); moving average of basis 20; rolling std of basis 20"
+ ],
+ "factors": [
+  {
+   "row": 1,
+   "abbr": "IMVSI",
+   "class": "B",
+   "expr": "zscore(ts_mean(cl(\"X\"), 5) - ts_mean(cl(\"X\"), 20), 60) + zscore(ts_std(ret(\"X\"), 10), 60) + zscore(prem(\"X\"), 60)",
+   "assumptions": "combination weights not stated -> equal sum (G2); sentiment = premium/spot = prem (G6)",
+   "vs_existing": "B1-01 removed sentiment; B1R-01 identical",
+   "factor_id": "P40-01-IMVSI"
+  },
+  {
+   "row": 2,
+   "abbr": "ALOWS",
+   "class": "B",
+   "expr": "zscore(zscore(vol(\"X\") / op(\"X\"), 60) + zscore(ts_mean(max2(max2(hi(\"X\") - lo(\"X\"), abs(hi(\"X\") - lag(cl(\"X\"), 1))), abs(lo(\"X\") - lag(cl(\"X\"), 1))), 14) / spot(\"X\"), 60) + zscore(ewm(prem(\"X\"), 10), 60), 60)",
+   "assumptions": "ATR inputs not stated -> true range on high/low/close; 'combine and normalize' -> equal sum then outer Z",
+   "vs_existing": "B1-02 removed premium and used ATR/close; B1R-02 had no outer Z",
+   "factor_id": "P40-02-ALOWS"
+  },
+  {
+   "row": 3,
+   "abbr": "CMDI",
+   "class": "A",
+   "expr": "abs(cl(\"X\") - ts_mean(cl(\"X\"), 60)) * ts_std(vol(\"X\"), 30) * ts_std(ret(\"X\"), 30)",
+   "assumptions": "percentage price change = daily return (G5)",
+   "vs_existing": "B1-03 identical",
+   "factor_id": "P40-03-CMDI"
+  },
+  {
+   "row": 4,
+   "abbr": "FSI",
+   "class": "C",
+   "expr": "zscore(zscore(basis(\"X\") / spot(\"X\"), 60) + zscore(prem(\"X\"), 60) + zscore(cumret(\"X\", 5), 60) + zscore(vol(\"X\") / ts_mean(vol(\"X\"), 20) + amt(\"X\") / ts_mean(amt(\"X\"), 20), 60), 60)",
+   "assumptions": "component formulas not stated: BI = basis/spot, FPDI = premium, PM = 5-day return, VAI = volume and amount relative to 20-day means; equal sum, outer Z",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-04-FSI"
+  },
+  {
+   "row": 5,
+   "abbr": "AATI",
+   "class": "B",
+   "expr": "(ts_std(ret(\"X\"), 10) / ts_std(ret(\"X\"), 30)) * (cumret(\"X\", 5) / cumret(\"X\", 20))",
+   "assumptions": "volatility series = daily return; short/long horizons 5/20 (G7)",
+   "vs_existing": "B1-05 identical",
+   "factor_id": "P40-05-AATI"
+  },
+  {
+   "row": 6,
+   "abbr": "MRSI",
+   "class": "B",
+   "expr": "((cl(\"X\") - ts_max(hi(\"X\"), 10)) + (cl(\"X\") - ts_min(lo(\"X\"), 10))) * (vol(\"X\") - ts_mean(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 10)",
+   "assumptions": "max/min on high/low; correlation window 10 (G7)",
+   "vs_existing": "B1-06 identical",
+   "factor_id": "P40-06-MRSI"
+  },
+  {
+   "row": 7,
+   "abbr": "ABMI",
+   "class": "B",
+   "expr": "zscore(zscore(diff(basis(\"X\"), 1), 60) + zscore(diff(basis(\"X\"), 1) / vol(\"X\"), 60) + zscore(cumret(\"X\", 5), 60), 60)",
+   "assumptions": "price momentum not defined -> 5-day return; equal sum then outer Z",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-07-ABMI"
+  },
+  {
+   "row": 8,
+   "abbr": "FPS",
+   "class": "B",
+   "expr": "zscore(zscore(ts_mean(basis(\"X\") / spot(\"X\"), 7), 60) + zscore(vol(\"X\") / ts_mean(vol(\"X\"), 7), 60) + zscore((hi(\"X\") - lo(\"X\")) / ((op(\"X\") + cl(\"X\")) / 2), 60), 60)",
+   "assumptions": "equal sum; 'normalize again' -> outer Z",
+   "vs_existing": "B1-08 removed basis; B1R-08 had no outer Z",
+   "factor_id": "P40-08-FPS"
+  },
+  {
+   "row": 9,
+   "abbr": "FTVA",
+   "class": "B",
+   "expr": "zscore(zscore(ts_mean((cl(\"X\") - lo(\"X\")) / (hi(\"X\") - lo(\"X\")), 7), 60) + zscore(max2(vol(\"X\") / ts_mean(vol(\"X\"), 7), 1), 60), 60)",
+   "assumptions": "'counting only increases' -> max(volume/MA7, 1); equal sum, outer Z",
+   "vs_existing": "B1-09 had no outer Z",
+   "factor_id": "P40-09-FTVA"
+  },
+  {
+   "row": 10,
+   "abbr": "MMLI",
+   "class": "B",
+   "expr": "zscore(zscore(ts_mean(ret(\"X\"), 7), 60) + zscore(vol(\"X\") / amt(\"X\"), 60), 60)",
+   "assumptions": "equal sum, outer Z; amount = exchange-reported traded value (KRX)",
+   "vs_existing": "B1-10 had no outer Z and a derived amount",
+   "factor_id": "P40-10-MMLI"
+  },
+  {
+   "row": 11,
+   "abbr": "FPDI",
+   "class": "B",
+   "expr": "zscore(zscore(diff(basis(\"X\") / spot(\"X\"), 1), 60) + zscore((hi(\"X\") - lo(\"X\")) / cl(\"X\") * vol(\"X\"), 60), 60)",
+   "assumptions": "normalized basis = basis/spot; equal sum, outer Z",
+   "vs_existing": "B1-11 removed basis; B1R-11 had no outer Z",
+   "factor_id": "P40-11-FPDI"
+  },
+  {
+   "row": 12,
+   "abbr": "FMSI",
+   "class": "B",
+   "expr": "zscore(zscore(prem(\"X\"), 60) + zscore(ts_sum(vol(\"X\") * ret(\"X\"), 7) / ts_sum(vol(\"X\"), 7), 60), 60)",
+   "assumptions": "premium as % of spot = prem; equal sum, outer Z",
+   "vs_existing": "B1-12 removed premium; B1R-12 had no outer Z",
+   "factor_id": "P40-12-FMSI"
+  },
+  {
+   "row": 13,
+   "abbr": "LPAI",
+   "class": "A",
+   "expr": "((hi(\"X\") - lo(\"X\")) / op(\"X\")) * (cl(\"X\") - (hi(\"X\") + lo(\"X\")) / 2) * ((cl(\"X\") - ts_mean(cl(\"X\"), 10)) * vol(\"X\")) * (diff(amt(\"X\"), 1) / lag(amt(\"X\"), 1))",
+   "assumptions": "'weighted by volume' -> multiplied by volume",
+   "vs_existing": "B1-13 identical (amount now measured)",
+   "factor_id": "P40-13-LPAI"
+  },
+  {
+   "row": 14,
+   "abbr": "FPMI",
+   "class": "B",
+   "expr": "zscore(diff(cl(\"X\"), 5) / lag(cl(\"X\"), 5), 60) + zscore(diff(vol(\"X\"), 5) / lag(vol(\"X\"), 5), 60)",
+   "assumptions": "combination not stated -> equal sum of normalised parts; optional final z-score not applied",
+   "vs_existing": "B1-14 identical",
+   "factor_id": "P40-14-FPMI"
+  },
+  {
+   "row": 15,
+   "abbr": "FBVI",
+   "class": "B",
+   "expr": "zscore(zscore(ts_std(basis(\"X\"), 10), 60) + zscore(vol(\"X\"), 60), 60)",
+   "assumptions": "'normalized volume' = Z(volume); equal sum, outer Z",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-15-FBVI"
+  },
+  {
+   "row": 16,
+   "abbr": "FVMDI",
+   "class": "B",
+   "expr": "(basis(\"X\") / spot(\"X\")) * abs(prem(\"X\")) * (1 / (hi(\"X\") - lo(\"X\"))) * ts_corr(diff(vol(\"X\"), 5) / lag(vol(\"X\"), 5), diff(amt(\"X\"), 1) / lag(amt(\"X\"), 1), 20)",
+   "assumptions": "basis deviation from spot = basis/spot; volume momentum = 5-day % change; correlation window 20; multiply all four",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-16-FVMDI"
+  },
+  {
+   "row": 17,
+   "abbr": "SVI",
+   "class": "B",
+   "expr": "(1 / ts_std(ret(\"X\"), 20)) * (diff(vol(\"X\"), 10) / lag(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 20)",
+   "assumptions": "combination not stated -> product; volume change in the correlation = log difference",
+   "vs_existing": "B1-17 identical",
+   "factor_id": "P40-17-SVI"
+  },
+  {
+   "row": 18,
+   "abbr": "VASI",
+   "class": "B",
+   "expr": "(ts_std(ret(\"X\"), 5) / ts_std(ret(\"X\"), 30)) * (ts_sum(max2(ret(\"X\"), 0), 5) / (abs(ts_sum(min2(ret(\"X\"), 0), 5)) + 0.000001)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 5)",
+   "assumptions": "combination not stated -> product",
+   "vs_existing": "B1-18 identical",
+   "factor_id": "P40-18-VASI"
+  },
+  {
+   "row": 19,
+   "abbr": "FMSO",
+   "class": "B",
+   "expr": "zscore(zscore(1 / (1 + prem(\"X\")), 60) + zscore(vol(\"X\") / ts_max(vol(\"X\"), 20), 60), 60)",
+   "assumptions": "SPR = spot/(spot + premium level) = 1/(1 + prem) (G6); max window 20; equal sum, outer Z",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-19-FMSO"
+  },
+  {
+   "row": 20,
+   "abbr": "FIG",
+   "class": "B",
+   "expr": "zscore(zscore(((hi(\"X\") - lo(\"X\")) / op(\"X\")), 60) + zscore(prem(\"X\"), 60) + zscore(vol(\"X\") / ts_max(vol(\"X\"), 20) * ((hi(\"X\") - lo(\"X\")) / op(\"X\")), 60), 60)",
+   "assumptions": "VSS = (volume / 20-day max volume) x DPR; equal sum, outer Z",
+   "vs_existing": "B1-20 removed premium; B1R-20 had no outer Z and a simpler VSS",
+   "factor_id": "P40-20-FIG"
+  },
+  {
+   "row": 21,
+   "abbr": "LSI",
+   "class": "B",
+   "expr": "zscore(zscore(ts_std(hi(\"X\") - lo(\"X\"), 10), 60) * zscore(ts_std(diff(vol(\"X\"), 1) / lag(vol(\"X\"), 1), 10), 60), 60)",
+   "assumptions": "rolling-std window 10; final normalize -> outer Z",
+   "vs_existing": "B1-21 had no outer Z",
+   "factor_id": "P40-21-LSI"
+  },
+  {
+   "row": 22,
+   "abbr": "MMM",
+   "class": "B",
+   "expr": "zscore(diff(prem(\"X\"), 1), 60) + zscore(hi(\"X\") - lo(\"X\"), 60) + zscore(diff(vol(\"X\"), 1), 60)",
+   "assumptions": "rate of change of premium -> 1-day change of the ratio (a % change of a near-zero ratio is unstable)",
+   "vs_existing": "B1-22 removed premium; B1R-22 identical",
+   "factor_id": "P40-22-MMM"
+  },
+  {
+   "row": 23,
+   "abbr": "PSVCI",
+   "class": "C",
+   "expr": "(1 / ((hi(\"X\") - lo(\"X\")) / op(\"X\"))) * (diff(vol(\"X\"), 1) / lag(vol(\"X\"), 1)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 10)",
+   "assumptions": "intraday stability = 1/((high-low)/open); volume change rate = 1-day %; coordination = 10-day return-volume correlation; product",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-23-PSVCI"
+  },
+  {
+   "row": 24,
+   "abbr": "BVI",
+   "class": "C",
+   "expr": "zscore(ts_std(basis(\"X\"), 20), 60) * ts_corr(ret(\"X\"), diff(basis(\"X\"), 1), 20) * (vol(\"X\") / ts_mean(vol(\"X\"), 20))",
+   "assumptions": "basis volatility = 20-day std of basis (standardised); price-basis correlation = 20-day corr(return, basis change); volume adjustment = volume / 20-day mean",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-24-BVI"
+  },
+  {
+   "row": 25,
+   "abbr": "FMAT",
+   "class": "C",
+   "expr": "(zscore(ret(\"X\"), 60) + zscore(basis(\"X\") / spot(\"X\"), 60) + zscore(amt(\"X\") / ts_mean(amt(\"X\"), 20), 60)) / 3",
+   "assumptions": "DPMI = daily return; BI = basis/spot; LI = traded value / 20-day mean; 'normalize each and average'",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-25-FMAT"
+  },
+  {
+   "row": 26,
+   "abbr": "BVS",
+   "class": "B",
+   "expr": "ts_std(basis(\"X\"), 20) - ts_mean(prem(\"X\") * spot(\"X\"), 20)",
+   "assumptions": "windows 20; premium converted to a price level so BV - MFPD has one unit (G6)",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-26-BVS"
+  },
+  {
+   "row": 27,
+   "abbr": "MMDI",
+   "class": "C",
+   "expr": "cumret(\"X\", 10) * (vol(\"X\") / ts_mean(vol(\"X\"), 20)) * (ts_std(ret(\"X\"), 20) / ts_mean(ts_std(ret(\"X\"), 20), 60))",
+   "assumptions": "momentum = 10-day return; volume dynamics = volume / 20-day mean; adjusted volatility = 20-day vol / its 60-day mean",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-27-MMDI"
+  },
+  {
+   "row": 28,
+   "abbr": "MVO",
+   "class": "C",
+   "expr": "cumret(\"X\", 10) * (vol(\"X\") / ts_mean(vol(\"X\"), 20)) * ts_std(ret(\"X\"), 20)",
+   "assumptions": "momentum = 10-day return; volume dynamics = volume / 20-day mean; volatility = 20-day std",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-28-MVO"
+  },
+  {
+   "row": 29,
+   "abbr": "BAVO",
+   "class": "B",
+   "expr": "(ewm(vol(\"X\"), 5) - ewm(vol(\"X\"), 20)) * (basis(\"X\") / spot(\"X\"))",
+   "assumptions": "EMA spans 5 / 20 (G7)",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-29-BAVO"
+  },
+  {
+   "row": 30,
+   "abbr": "SRMI",
+   "class": "C",
+   "expr": "ewm(((cl(\"X\") / lag(cl(\"X\"), 1)) / (spot(\"X\") / lag(spot(\"X\"), 1))) * (vol(\"X\") / ts_mean(vol(\"X\"), 20)), 10)",
+   "assumptions": "futures/spot daily change ratio = (1 + futures change)/(1 + spot change); volume weight = volume / 20-day mean; EMA span 10",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-30-SRMI"
+  },
+  {
+   "row": 31,
+   "abbr": "BMI",
+   "class": "C",
+   "expr": "(abs(cumret(\"X\", 20)) / ts_sum(abs(ret(\"X\")), 20)) * (diff(diff(log(vol(\"X\")), 1), 1) + diff(ret(\"X\"), 1))",
+   "assumptions": "trend intensity = 20-day efficiency ratio; volume acceleration = 2nd difference of log volume; price acceleration = 1-day change of the return",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-31-BMI"
+  },
+  {
+   "row": 32,
+   "abbr": "BMVI",
+   "class": "B",
+   "expr": "ts_std(basis(\"X\"), 20) * cumret(\"X\", 20) * (vol(\"X\") / ts_mean(vol(\"X\"), 20))",
+   "assumptions": "20 days for all three; momentum score = 20-day return",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-32-BMVI"
+  },
+  {
+   "row": 33,
+   "abbr": "SFCD",
+   "class": "B",
+   "expr": "(basis(\"X\") / ts_mean(basis(\"X\"), 20)) * (diff(vol(\"X\"), 10) / lag(vol(\"X\"), 10))",
+   "assumptions": "basis moving-average window 20",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-33-SFCD"
+  },
+  {
+   "row": 34,
+   "abbr": "FPRTI",
+   "class": "C",
+   "expr": "((hi(\"X\") - lo(\"X\")) / op(\"X\")) * diff(((hi(\"X\") - lo(\"X\")) / op(\"X\")), 1) * (vol(\"X\") / ts_mean(vol(\"X\"), 20))",
+   "assumptions": "DPR = (high-low)/open (row 20 definition); PRM = 1-day change of DPR; volume weighting = volume / 20-day mean",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-34-FPRTI"
+  },
+  {
+   "row": 35,
+   "abbr": "AMEI",
+   "class": "C",
+   "expr": "(abs(diff(cl(\"X\"), 10)) / ts_sum(abs(diff(cl(\"X\"), 1)), 10)) * ((cl(\"X\") - ts_mean(cl(\"X\"), 20)) / ts_mean(cl(\"X\"), 20)) / ts_std(ret(\"X\"), 20)",
+   "assumptions": "efficiency ratio 10 (Kaufman); deviation from the 20-day MA as a fraction; volatility adjustment = 20-day std",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-35-AMEI"
+  },
+  {
+   "row": 36,
+   "abbr": "FMS",
+   "class": "C",
+   "expr": "(zscore(cumret(\"X\", 10), 60) + zscore(vol(\"X\") / ts_mean(vol(\"X\"), 20), 60) + zscore((hi(\"X\") - lo(\"X\")) / cl(\"X\"), 60)) / 3",
+   "assumptions": "momentum = 10-day return; volume intensity = volume / 20-day mean; volatility range = (high-low)/close; normalize each and average",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-36-FMS"
+  },
+  {
+   "row": 37,
+   "abbr": "DMP",
+   "class": "D",
+   "expr": null,
+   "assumptions": "STVT and the row's LSI are never defined (and LSI is not stated to be row 21) -> not reproducible",
+   "vs_existing": "not implemented",
+   "factor_id": "P40-37-DMP"
+  },
+  {
+   "row": 38,
+   "abbr": "FCSR",
+   "class": "A",
+   "expr": "prem(\"X\")",
+   "assumptions": "close / spot - 1 exactly: prem() is computed in the panel as (close - spot) / spot with the raw close",
+   "vs_existing": "Phase 1 NOT_REPRODUCIBLE (no spot then); KR_PAPER40_RECOVERY mislabelled it FORMULA_UNPUBLISHED",
+   "factor_id": "P40-38-FCSR"
+  },
+  {
+   "row": 39,
+   "abbr": "CMSI",
+   "class": "C",
+   "expr": "(zscore(cumret(\"X\", 10), 60) + zscore(100 - 100 / (1 + ts_mean(max2(ret(\"X\"), 0), 14) / (ts_mean(abs(min2(ret(\"X\"), 0)), 14) + 0.0000001)), 60) + zscore(prem(\"X\"), 60)) / 3",
+   "assumptions": "weights not stated -> equal; RSI 14; sentiment = futures premium (the paper uses the premium as sentiment in rows 1-2)",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-39-CMSI"
+  },
+  {
+   "row": 40,
+   "abbr": "FLABT",
+   "class": "C",
+   "expr": "zscore(zscore(ewm(basis(\"X\"), 10), 60) * zscore(vol(\"X\") / ts_mean(vol(\"X\"), 20) + amt(\"X\") / ts_mean(amt(\"X\"), 20), 60), 60)",
+   "assumptions": "EMA span 10; liquidity ratio = volume and amount relative to 20-day means; 'adjusted basis trend' = EMA basis x liquidity; outer Z",
+   "vs_existing": "not implemented before",
+   "factor_id": "P40-40-FLABT"
+  }
+ ],
+ "numbering": {
+  "default": "Table B1 row = paper Factor number (positional)",
+  "conflict": "Section 6.3 names Factor 7 FSI (row 4) and Factor 34 FMAT (row 25); unresolved, both mappings reported"
+ },
+ "groups": {
+  "P40_A_EXPLICIT": "class A",
+  "P40_B_APPROX_MINOR": "class B",
+  "P40_C_APPROX_MAJOR": "class C",
+  "MULTI_AB": "A + B",
+  "MULTI_ALL": "A + B + C"
+ },
+ "conditions": {
+  "E1": "signal at the D close, filled at the D close, held to the D+1 close, no cost (paper-like DIAGNOSTIC; same-close fills are not guaranteed)",
+  "E2": "NH data after the D close, enter at the D+1 open, hold to the D+2 open (same contract), no cost",
+  "E3": "data.go.kr data (D+1 13:00), enter at the D+1 close, hold to the D+2 close, no cost",
+  "E4": "E3 timing with the KRX cost C_KR (0.0025% + 1 tick per side); sensitivities: E4_NH (E2 timing + C_KR), E4_PAPER (E3 timing + 0.025% per side)"
+ },
+ "single_factor": {
+  "portfolio": "daily top 10% long / bottom 10% short (long-only = top 10%), equal weight, KR_PAPER universe (MAIN + SECOND, PIT), >= 10 series",
+  "direction": "primary = as published (higher value = long); secondary = sign of the polarity-segment long-short mean return of the same condition (never the evaluation period's sign)"
+ },
+ "multi_factor": {
+  "standardisation": "daily cross-sectional z-score inside the eligible universe, clipped at +-3",
+  "static": "polarity = sign of the factor's mean daily long-short gross return over the polarity segment (paper: sign from historical long-short returns of the first segment); composite = equal-weight mean of polarity x z",
+  "dynamic": "polarity each day = sign of the cumulative gross return of the factor's single-factor strategy (long-short or long-only reference) known at decision time (realised lag 1 for E1, 2 for E2-E4); expanding window from the first date (paper: 'cumulative historical returns', window not stated)",
+  "portfolios": [
+   "static_LS",
+   "static_LO",
+   "dynamic_LS_refLS",
+   "dynamic_LS_refLO",
+   "dynamic_LO_refLO",
+   "dynamic_LO_refLS"
+  ]
+ },
+ "periods": {
+  "polarity_segment": [
+   "2020-01-03",
+   "2022-12-29"
+  ],
+  "evaluation": [
+   "2023-01-02",
+   "2026-11-26"
+  ],
+  "eval_pre_gpt4_cutoff": [
+   "2023-01-02",
+   "2023-04-28"
+  ],
+  "eval_post_gpt4_cutoff": [
+   "2023-05-02",
+   "2026-11-26"
+  ],
+  "full": [
+   "2020-01-03",
+   "2026-11-26"
+  ],
+  "note": "the 40 factors were generated by GPT-4 with training data to 2023-04 (paper Sec. 1/5.2), so 2023-05.. is post-cutoff for them"
+ },
+ "metrics": [
+  "IC (Pearson)",
+  "rank IC",
+  "Sharpe (252)",
+  "annualised arithmetic return",
+  "cumulative compounded return",
+  "max drawdown"
+ ],
+ "llm_calls": 0,
+ "nh_orders": 0
+}

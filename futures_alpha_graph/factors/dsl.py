@@ -65,9 +65,11 @@ class Parsed:
         return float(self.n_nodes + 2 * self.n_params + 3 * np.log1p(len(set(self.accessors)) * len(set(self.products))))
 
 
-def parse(expr: str, *, allowed_products: set[str] | None = None) -> Parsed:
-    if not isinstance(expr, str) or not expr.strip() or len(expr) > 600:
-        raise DSLError("expression must be a non-empty string under 600 characters")
+def parse(expr: str, *, allowed_products: set[str] | None = None, max_nodes: int = MAX_NODES, max_depth: int = MAX_DEPTH,
+          max_chars: int = 600) -> Parsed:
+    """Limits default to the LLM-safe values; human-written paper reconstructions pass larger limits explicitly."""
+    if not isinstance(expr, str) or not expr.strip() or len(expr) > max_chars:
+        raise DSLError(f"expression must be a non-empty string under {max_chars} characters")
     try:
         tree = ast.parse(expr.strip(), mode="eval")
     except SyntaxError as e:
@@ -78,7 +80,7 @@ def parse(expr: str, *, allowed_products: set[str] | None = None) -> Parsed:
     def visit(node, depth):
         nonlocal n_nodes
         n_nodes += 1
-        if n_nodes > MAX_NODES or depth > MAX_DEPTH:
+        if n_nodes > max_nodes or depth > max_depth:
             raise DSLError("expression too large or too deep")
         if isinstance(node, ast.Expression):
             return visit(node.body, depth)
