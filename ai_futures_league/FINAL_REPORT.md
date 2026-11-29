@@ -23,8 +23,8 @@
 | 웹사이트 실행 주소 | http://127.0.0.1:8793 (`.\ai_futures_league\scripts\web.ps1`) |
 | 내일(오늘 15:00) 실행 명령 | `.\ai_futures_league\scripts\start_day.ps1` (가상) / 승인 후 `.\ai_futures_league\scripts\start_day.ps1 -Demo` |
 | Git 브랜치 | `research/ai-futures-league` |
-| Commit Hash | 아래 §7 (커밋 후 기록) |
-| Push 성공 여부 | 아래 §7 |
+| Commit Hash | `1bfaf59` (구현·결과), `6aeb718` (LF 고정), 이 보고 갱신 커밋은 §7 |
+| Push 성공 여부 | 성공 — `origin/research/ai-futures-league` = 로컬 `6aeb718` (해시 일치 확인) |
 
 ## 1. 무엇을 만들었나
 
@@ -102,4 +102,14 @@ Gate D 통과는 주문 실행 준비를 뜻하며 수익성이나 실제 체결
 
 ## 7. Git
 
-브랜치 `research/ai-futures-league`(main 기반, 새 worktree). 커밋·푸시 결과는 아래에 기록한다.
+브랜치 `research/ai-futures-league`(main `39f2665` 기반, 새 worktree `.claude/worktrees/ai-futures-league-b11a3e`).
+
+| 커밋 | 내용 |
+|---|---|
+| `1bfaf59` | feat: build multi-agent futures league with generational memory and demo execution guards (358 files) |
+| `6aeb718` | chore: keep ai_futures_league files LF so freeze hashes verify on clones |
+| (다음 커밋) | docs: 이 표와 §0의 커밋·푸시 결과 기록 |
+
+* 커밋 전 비밀값 검사(`python -m ai_futures_league.ops.secret_scan`): 358개 파일, 실제 자격증명 값 4종 대조, 발견 0.
+* Git 제외: `configs/local.json`, `runtime/`(승인·잠금·DEMO 원장·리허설·파일럿), `market_data/raw/`, `**/market.jsonl`,
+  `**/llm_io.jsonl`, `.venv/`. force push 없음, 기존 브랜치 변경 없음, main에 병합하지 않음.
