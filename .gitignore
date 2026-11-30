@@ -106,3 +106,9 @@ futures_alpha_graph/artifacts/cost_aware_factors/*.parquet
 futures_alpha_graph/artifacts/cost_aware_factors/scores/
 futures_alpha_graph/artifacts/cost_aware_factors/*.log
 futures_alpha_graph/artifacts/cost_aware_factors/*.gz
+
+# Event-to-Alpha: local raw/third-party data (KOGL type 4, publisher headlines, FRED/S&P copies) and machine config
+/event_to_alpha/data_local/
+/event_to_alpha/configs/local.json
+/event_to_alpha/.venv/
+/event_to_alpha/web/static_snapshot/

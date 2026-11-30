@@ -1,0 +1,84 @@
+{
+  "protocol_version": "e2a-protocol-1.0",
+  "frozen_before": "any walk-forward model, backtest, event-study coefficient or LLM-feature evaluation was computed",
+  "disclosure": [
+    "During the data sanity check (MARKET_PANEL build) full-sample correlations of gap_ret/oc_ret with US variables were printed once (e.g. corr(KTB10 gap, US dy10) = -0.72; corr(oc_ret, US vars) |r| <= 0.12). No model choice below depends on those numbers beyond confirming the alignment is correct.",
+    "Korean futures data 2020-2026 were already used in Track 1 / cost-aware studies; no period here is claimed to be an untouched hold-out for KRX data. The new information (headlines, LLM records, official-release mapping) has not been evaluated before.",
+    "Literature (Han, Hwang & Ryu 2015) reports that KOSPI200 futures overreaction to US returns vanished after overnight futures started in 2009; the prior for a profitable open-to-close edge is therefore low."
+  ],
+  "universe": {
+    "assets": ["MINI_KOSPI200", "KTB3", "KTB10", "USDKRW"],
+    "contract": "MAIN = largest open interest on t-1 (Track 1 kr_panel); all returns within one contract",
+    "excluded": "KOSPI200 (alternative candidate only), KOSDAQ150, single-stock futures, other products"
+  },
+  "timing": {
+    "information_cutoff_kst": "08:30",
+    "entry": "KRX opening auction price (08:45 KST open) = daily 'open'",
+    "exit": "same-day close (15:45 KST)",
+    "label": "EXCHANGE_OPEN_CLOSE_DIAGNOSTIC: historical 09:05 prices are not available (daily data only), so the planned NH 09:05 entry is NOT_RUN in backtests; NH acceptance/fill of opening-auction orders is not verified (no orders allowed)",
+    "gap_policy": "gap_ret (prev close -> open) is information already priced before entry; it may be a feature, never strategy P&L",
+    "night_market": "KRX own night session from 2025-06-09 (18:00-06:00 KST, all four products): sub-period split pre/post 2025-06-09 reported"
+  },
+  "targets": {
+    "primary": "oc_ret = close_t / open_t - 1",
+    "sensitivity_only": "fwd5_ret = close_{t+4} / open_t - 1 (same contract), never used to select anything"
+  },
+  "samples": {
+    "FULL_QUANT": "all KR trading days 2020-01-03..2026-11-26 with valid features (B0, B1 and the no-trade benchmark)",
+    "NEWS_COMMON": "KR trading days in the pre-registered GDELT samples (configs/news_day_samples.json: pilot30 subset of sample240 subset of all) whose snapshot was available before 08:30 KST and had >= 5 economic headlines; ALL of B0-B4 are compared on exactly these days",
+    "day_selection_rule": "np.linspace over all trading days (calendar position only), fixed before any news was read"
+  },
+  "features": {
+    "B0": ["us_spx_ret", "us_ndx_ret", "us_dy2_bp", "us_dy10_bp", "us_dvix", "us_dx_ret", "gap_ret", "prev_oc_ret", "mom5_prev"],
+    "B1_add": ["ev_inflation", "ev_growth", "ev_fomc", "ev_inflation_x_dy2", "ev_growth_x_spx", "ev_fomc_x_dy2", "infl_change_sign", "growth_change_sign"],
+    "B2_add_to_B1": ["lex_n_econ", "lex_inflation", "lex_growth_tone", "lex_policy_hawk", "lex_risk_off"],
+    "B3_add_to_B1": ["llm_infl_dir", "llm_growth_dir", "llm_policy_dir", "llm_risk_off", "llm_conflict", "llm_uncertainty"],
+    "B4": "B3 forecasts; a trade is allowed only if the asset is a Cross-Market Graph candidate for that day's active LLM shocks (path Event -> Mechanism -> US variable -> asset with an ECONOMIC_HYPOTHESIS edge); otherwise NO_TRADE",
+    "standardisation": "z-score with training-window mean/std only; missing -> 0 after standardisation; event dummies are 0/1"
+  },
+  "model": {
+    "type": "Ridge regression per asset (sklearn Ridge, fit_intercept=True)",
+    "alpha": 10.0,
+    "alpha_note": "fixed a priori (no tuning); identical for every arm",
+    "walk_forward": "expanding window; refit every 21 trading days; FULL_QUANT min train 250 days; NEWS_COMMON min train 60 news days",
+    "uncertainty": "forecast sd = training residual sd; reported, not used for gating"
+  },
+  "trading_rule": {
+    "order": ["event detection", "economic hypothesis", "graph candidates (B4 only)", "already-priced check (gap_ret is a feature)", "expected return", "round-trip cost", "risk limits", "LONG/SHORT/NO_TRADE"],
+    "signal": "trade asset a on day t if |forecast| > round-trip cost of a under the scenario (2 x per-side cost); direction = sign(forecast); else NO_TRADE",
+    "no_forced_short": "a negative forecast below the cost hurdle is NO_TRADE, not SHORT",
+    "sizing": "contracts = floor(RISK_BUDGET 0.25% x capital / (oc_vol20_prev x notional per contract)), >= 0; scaled down to respect gross leverage <= 3x and margin <= 50% of capital (margin rates from configs/margin_rates.json; if unverified, gross-notional cap only and margin flagged UNVERIFIED)",
+    "daily_loss_limit": "1% of capital (virtual; positions are intraday so this caps new entries only within a day — documented, no intraday data to simulate stops)",
+    "holding": "intraday open -> close; no overnight positions in the primary design"
+  },
+  "costs": {
+    "scenarios": {"C0": "none", "C1": "commission 0.0098% of notional per side", "C2": "C1 + 0.5 tick/side", "C3": "C1 + 1 tick/side (BASE)", "C4": "C1 + 2 ticks/side"},
+    "ticks": {"MINI_KOSPI200": "0.02 pt = 1,000 KRW", "KTB3": "0.01 = 10,000 KRW", "KTB10": "0.01 = 10,000 KRW", "USDKRW": "0.10 KRW = 1,000 KRW"},
+    "commission_source": "Track 1 lowcost model: NH online official for index futures; KTB/USD marked ASSUMED (same rate)",
+    "event_spread_note": "event-day spread widening is not observable in daily data; C4 is the stress scenario"
+  },
+  "capital": {"base": 1000000000, "levels": [100000000, 1000000000, 10000000000]},
+  "hypothesis_tests": {
+    "H1_inflation": "On KR days mapped from CPI/PPI/PCE releases: gap_ret and oc_ret on us_dy2_bp. Economic sign for the price reaction (gap): KTB3 -, KTB10 -, USDKRW +, MINI_KOSPI200 -. oc_ret two-sided (continuation vs reversal).",
+    "H2_growth": "On KR days mapped from NFP/GDP/claims releases: gap_ret and oc_ret on us_spx_ret and us_dy2_bp. Sign (strong growth, SPX up): MINI +, KTB -, USDKRW -. Growth scare (SPX down & yields down): KTB +.",
+    "H3_monetary": "On KR days mapped from FOMC statements/minutes: gap_ret and oc_ret on us_dy2_bp and us_dx_ret. Sign (hawkish, dy2 up): KTB -, USDKRW +, MINI -.",
+    "estimator": "OLS with event-day interaction on all FULL_QUANT days, Newey-West HAC (5 lags); event-day slope = base + interaction",
+    "multiple_testing": "Holm across the 3 hypotheses x 4 assets x 2 horizons (gap, oc) = 24 tests at 5%"
+  },
+  "evaluation": {
+    "forecast": ["OOS R2 vs zero forecast", "hit rate", "Clark-West vs nested baseline (B1 vs B0; B3 vs B1; B2 vs B1)"],
+    "trading": ["net Sharpe (annualised, all evaluation days, capital base)", "net return", "max drawdown", "turnover", "break-even cost (bp/side)", "trades", "no-trade ratio", "cost sensitivity C0-C4", "pre/post 2025-06-09"],
+    "inference": "stationary block bootstrap (block 10 days, 2000 draws, seed 7) for Sharpe and Sharpe differences",
+    "primary_comparisons": ["B3 - B1 (LLM information)", "B4 - B3 (graph)", "B2 - B1 (conventional text)", "B1 - B0 (official events)"],
+    "gate_tradeable": "an arm is called TRADEABLE_CANDIDATE only if net C3 Sharpe > 0 with bootstrap 90% CI lower bound > 0 on its evaluation sample AND positive in both halves of the evaluation period; otherwise RESEARCH_ONLY"
+  },
+  "llm": {
+    "model": "qwen3:8b-q4_K_M via local Ollama (own server, port 11437), temperature 0, think off, JSON schema, few-shot",
+    "allowed_shock_types": ["INFLATION", "GROWTH", "MONETARY_POLICY", "OTHER", "UNKNOWN"],
+    "forbidden_outputs": "returns, probabilities, regression coefficients, contract quantities",
+    "validation": "schema check, enum check, evidence IDs must exist in the day's input, numbers in observed_facts must occur in cited evidence, max 1 repair attempt",
+    "pilot_gate": "structured-output validity >= 90% and evidence-ID validity >= 95% on pilot30 before the sample240 run",
+    "paid_models": "none"
+  },
+  "stop_rules": "no new strategies or feature sets after results; if hypotheses fail, report and keep building the product"
+}

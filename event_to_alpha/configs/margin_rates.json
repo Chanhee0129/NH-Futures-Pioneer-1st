@@ -1,0 +1,15 @@
+{
+  "status": "PUBLISHED_SNAPSHOT (not NH-account verified)",
+  "source": "KRX 청산결제본부 '26년 5월 장내 파생상품시장 증거금률 변경결과' as reposted by Kiwoom notice https://download.kiwoom.com/notice/20260429.pdf (attachment table: 거래/위탁/유지 증거금률)",
+  "retrieved_at": "2026-12-01",
+  "effective": "2026-05 regular adjustment (KRX re-checks rates monthly, first Monday); later monthly changes not captured",
+  "note": "Historical rates for 2020-2026 are not available here, so backtests apply this one snapshot to every day (approximation). NH may add a house surcharge; NH 주문가능수량 is the binding live check.",
+  "rates": {
+    "MINI_KOSPI200": {"trade": 0.128, "consignment": 0.192, "maintenance": 0.128},
+    "KTB3": {"trade": 0.008, "consignment": 0.012, "maintenance": 0.008},
+    "KTB10": {"trade": 0.0214, "consignment": 0.0321, "maintenance": 0.0214},
+    "USDKRW": {"trade": 0.0352, "consignment": 0.0528, "maintenance": 0.0352},
+    "KOSPI200": {"trade": 0.128, "consignment": 0.192, "maintenance": 0.128}
+  },
+  "used_for_sizing": "consignment"
+}
