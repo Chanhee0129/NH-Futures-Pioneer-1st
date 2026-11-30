@@ -1,0 +1,149 @@
+{
+ "version": "caf-1.0",
+ "unit_of_observation": "KRX session x main-contract series",
+ "period": [
+  "2020-01-03",
+  "2026-11-26"
+ ],
+ "groups": {
+  "A": 22,
+  "B": 5,
+  "C": 4,
+  "D": 338
+ },
+ "features": {
+  "cl/op/hi/lo": {
+   "definition": "continuous same-contract return index (close/open/high/low)",
+   "unit": "index points",
+   "source": "data.go.kr clpr/mkp/hipr/lopr; NH chart-daily",
+   "first_usable": "D 15:45 close",
+   "scope": "ALL"
+  },
+  "ret": {
+   "definition": "daily log return, same contract",
+   "unit": "log return",
+   "source": "derived",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "vol": {
+   "definition": "contracts traded (day session)",
+   "unit": "contracts",
+   "source": "data.go.kr trqu; NH chart-daily",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "amt": {
+   "definition": "traded value",
+   "unit": "KRW",
+   "source": "data.go.kr trPrc only",
+   "first_usable": "D+1 13:00 KST (data.go.kr)",
+   "scope": "ALL"
+  },
+  "oi": {
+   "definition": "open interest",
+   "unit": "contracts",
+   "source": "data.go.kr opnint; NH chart-daily",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "spot": {
+   "definition": "underlying close / basket price / FX spot / stock close",
+   "unit": "price",
+   "source": "data.go.kr sptPrc; NH snapshot after close (current only)",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "basis, prem": {
+   "definition": "spot - futures; (futures - spot)/spot",
+   "unit": "price; ratio",
+   "source": "derived",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "cl2, term": {
+   "definition": "second-contract close; cl2/close - 1",
+   "unit": "price; ratio",
+   "source": "data.go.kr; NH chart-daily of the second contract",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "dte": {
+   "definition": "calendar days to last trading day",
+   "unit": "days",
+   "source": "contract calendar (actual for expired, exchange rule otherwise)",
+   "first_usable": "known in advance",
+   "scope": "ALL"
+  },
+  "carry": {
+   "definition": "prem * 365 / dte",
+   "unit": "annualised ratio",
+   "source": "derived",
+   "first_usable": "D close",
+   "scope": "ALL"
+  },
+  "yld": {
+   "definition": "KTB futures implied yield (5% coupon, semi-annual notional bond)",
+   "unit": "%",
+   "source": "derived from close",
+   "first_usable": "D close",
+   "scope": "RATES"
+  },
+  "kospi, vkospi, usdkrw": {
+   "definition": "KOSPI200 close, VKOSPI close, USD/KRW spot",
+   "unit": "index / KRW",
+   "source": "data.go.kr sptPrc of KOSPI200, VKOSPI, USD futures",
+   "first_usable": "D close",
+   "scope": "global"
+  },
+  "ktb3y, ktb10y": {
+   "definition": "3Y / 10Y KTB futures implied yields",
+   "unit": "%",
+   "source": "derived",
+   "first_usable": "D close",
+   "scope": "global"
+  },
+  "us3m, us2y, us10y, vix": {
+   "definition": "US Treasury CMT yields; CBOE VIX",
+   "unit": "%; index",
+   "source": "FRED DGS3MO/DGS2/DGS10/VIXCLS",
+   "first_usable": "US date t used from KRX date >= t+2 calendar days",
+   "scope": "global"
+  },
+  "dxy": {
+   "definition": "broad US dollar index (H.10)",
+   "unit": "index",
+   "source": "FRED DTWEXBGS",
+   "first_usable": "weekly release: t+10 calendar days",
+   "scope": "global"
+  },
+  "bok": {
+   "definition": "Bank of Korea base rate",
+   "unit": "%",
+   "source": "bok.or.kr base-rate table",
+   "first_usable": "decision date (announced ~10:00 KST)",
+   "scope": "global"
+  },
+  "krwrate": {
+   "definition": "market-implied KRW short rate = us3m + 100 x annualised USD futures premium",
+   "unit": "%",
+   "source": "derived (covered interest parity)",
+   "first_usable": "D close (US part lagged)",
+   "scope": "global"
+  }
+ },
+ "point_in_time_rules": [
+  "values of day D are used only at/after the D close",
+  "US data: observation t usable from KRX date >= t+2 calendar days",
+  "H.10 weekly series: t+10",
+  "amt() and any data.go.kr-only field: execution at D+1 close (E3)",
+  "no revised macro vintages used (BOK policy rate only; it is not revised)",
+  "current NH quotes/spreads never treated as historical measurements"
+ ],
+ "liquidity_rule": {
+  "window": 60,
+  "min_obs": 60,
+  "min_median_volume": 100,
+  "min_median_amount_krw": 1000000000.0
+ }
+}

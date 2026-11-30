@@ -1,0 +1,174 @@
+{
+ "generated_at": "2026-11-30T13:22:22+09:00",
+ "status": "NOT A CANDIDATE (criteria not met) - research configuration only",
+ "factors": [
+  {
+   "factor_id": "B0-A-VKOSPI",
+   "class": "A",
+   "group": "B0",
+   "policy": "P2",
+   "formula_dsl": "zscore(vkospi(\"X\"), 60)",
+   "economic_hypothesis": "high implied volatility carries a risk premium",
+   "horizon": 20,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B1-P40-02-ALOWS@A",
+   "class": "A",
+   "group": "B1",
+   "policy": "P1_20",
+   "formula_dsl": "zscore(zscore(vol(\"X\") / op(\"X\"), 60) + zscore(ts_mean(max2(max2(hi(\"X\") - lo(\"X\"), abs(hi(\"X\") - lag(cl(\"X\"), 1))), abs(lo(\"X\") - lag(cl(\"X\"), 1))), 14) / spot(\"X\"), 60) + zscore(ewm(prem(\"X\"), 10), 60), 60)",
+   "economic_hypothesis": "ATR inputs not stated -> true range on high/low/close; 'combine and normalize' -> equal sum then outer Z",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B1-P40-17-SVI@A",
+   "class": "A",
+   "group": "B1",
+   "policy": "P0",
+   "formula_dsl": "(1 / ts_std(ret(\"X\"), 20)) * (diff(vol(\"X\"), 10) / lag(vol(\"X\"), 10)) * ts_corr(ret(\"X\"), diff(log(vol(\"X\")), 1), 20)",
+   "economic_hypothesis": "combination not stated -> product; volume change in the correlation = log difference",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_ONLY"
+  },
+  {
+   "factor_id": "B1-P40-22-MMM@B",
+   "class": "B",
+   "group": "B1",
+   "policy": "P1_10",
+   "formula_dsl": "zscore(diff(prem(\"X\"), 1), 60) + zscore(hi(\"X\") - lo(\"X\"), 60) + zscore(diff(vol(\"X\"), 1), 60)",
+   "economic_hypothesis": "rate of change of premium -> 1-day change of the ratio (a % change of a near-zero ratio is unstable)",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B0-BASIS@B",
+   "class": "B",
+   "group": "B0",
+   "policy": "P1_10",
+   "formula_dsl": "zscore(basis(\"X\") / spot(\"X\"), 60)",
+   "economic_hypothesis": "basis (spot - futures) relative to its history",
+   "horizon": 5,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B1-P40-15-FBVI@B",
+   "class": "B",
+   "group": "B1",
+   "policy": "P1_10",
+   "formula_dsl": "zscore(zscore(ts_std(basis(\"X\"), 10), 60) + zscore(vol(\"X\"), 60), 60)",
+   "economic_hypothesis": "'normalized volume' = Z(volume); equal sum, outer Z",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B1-P40-27-MMDI@C",
+   "class": "C",
+   "group": "B1",
+   "policy": "P1_20",
+   "formula_dsl": "cumret(\"X\", 10) * (vol(\"X\") / ts_mean(vol(\"X\"), 20)) * (ts_std(ret(\"X\"), 20) / ts_mean(ts_std(ret(\"X\"), 20), 60))",
+   "economic_hypothesis": "momentum = 10-day return; volume dynamics = volume / 20-day mean; adjusted volatility = 20-day vol / its 60-day mean",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_ONLY"
+  },
+  {
+   "factor_id": "B0-MOM120@C",
+   "class": "C",
+   "group": "B0",
+   "policy": "P0",
+   "formula_dsl": "cumret(\"X\", 120) - cumret(\"X\", 20)",
+   "economic_hypothesis": "momentum 6-1 months",
+   "horizon": 20,
+   "timing": "E2",
+   "nh_computability": "NH_ONLY"
+  },
+  {
+   "factor_id": "B0-CARRY@C",
+   "class": "C",
+   "group": "B0",
+   "policy": "P2",
+   "formula_dsl": "carry(\"X\")",
+   "economic_hypothesis": "carry: futures premium over spot predicts lower futures return",
+   "horizon": 20,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  },
+  {
+   "factor_id": "B1-P40-34-FPRTI@D",
+   "class": "D",
+   "group": "B1",
+   "policy": "P3",
+   "formula_dsl": "((hi(\"X\") - lo(\"X\")) / op(\"X\")) * diff(((hi(\"X\") - lo(\"X\")) / op(\"X\")), 1) * (vol(\"X\") / ts_mean(vol(\"X\"), 20))",
+   "economic_hypothesis": "DPR = (high-low)/open (row 20 definition); PRM = 1-day change of DPR; volume weighting = volume / 20-day mean",
+   "horizon": 1,
+   "timing": "E2",
+   "nh_computability": "NH_ONLY"
+  },
+  {
+   "factor_id": "B0-MOM60@D",
+   "class": "D",
+   "group": "B0",
+   "policy": "P4",
+   "formula_dsl": "cumret(\"X\", 60)",
+   "economic_hypothesis": "momentum, 3 months",
+   "horizon": 20,
+   "timing": "E2",
+   "nh_computability": "NH_ONLY"
+  },
+  {
+   "factor_id": "B0-CARRY@D",
+   "class": "D",
+   "group": "B0",
+   "policy": "P1_20",
+   "formula_dsl": "carry(\"X\")",
+   "economic_hypothesis": "carry: futures premium over spot predicts lower futures return",
+   "horizon": 20,
+   "timing": "E2",
+   "nh_computability": "NH_PLUS_SNAPSHOT (spot/index level after close)"
+  }
+ ],
+ "class_weights": {
+  "A": 0.30858997300954005,
+  "B": 0.22979543457428706,
+  "C": 0.3336316792699055,
+  "D": 0.12798291314626753
+ },
+ "within_class": "equal weight of factor-policy strategies",
+ "timing": "E4 (next open; next close for amt factors)",
+ "sizing": "TS: w = pos x min(0.10 / vol60, 4) / N_eligible(class); CS: equal weight, gross 1 (0.5 per side), >= 20 names",
+ "cost_model": "C3",
+ "historical_evaluation": {
+  "days": 952,
+  "folds_with_selection": [
+   "F1",
+   "F2",
+   "F3",
+   "F4"
+  ],
+  "gross_sharpe": 0.35215788759209943,
+  "net_sharpe_C3": -0.38228108835479635,
+  "net_ann_C3": -0.009437600224397482,
+  "mdd_C3": -0.05481858524588856,
+  "net_sharpe_C4": -0.8946419589469489,
+  "folds_positive_F1_F3": 1,
+  "max_instrument_pnl_share": 0.022895833028965258,
+  "deflated_sharpe": 1.5610803770025703e-13,
+  "n_trials_for_dsr": 1540,
+  "criteria": {
+   "net_sharpe_ge_0.5": false,
+   "positive_in_2_of_3_folds": false,
+   "no_instrument_gt_50pct": true,
+   "C4_positive": false
+  },
+  "candidate": false,
+  "nw_t_C3": -0.7384943201016152
+ }
+}

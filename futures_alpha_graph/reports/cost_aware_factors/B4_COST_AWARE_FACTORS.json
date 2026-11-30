@@ -1,0 +1,1824 @@
+{
+ "experiment_group": "B4",
+ "model": {
+  "base_url": "http://127.0.0.1:11435",
+  "model": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen3",
+   "families": [
+    "qwen3"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 40960,
+   "embedding_length": 4096,
+   "runner": "ggml"
+  }
+ },
+ "generated_at": "2026-11-30T13:01:40+09:00",
+ "note": "LLM statements (horizon, persistence, mechanisms) are hypotheses, not measured results",
+ "factors": [
+  {
+   "factor_name": "Carry Premium Discrepancy",
+   "economic_hypothesis": "The basis (futures minus spot) embeds the short-term won interest rate and dividend expectations. Deviations from fair value may signal hedging pressure or sentiment.",
+   "economic_mechanism": "The carry premium reflects the financing cost and dividend expectations. A rich basis may indicate over-hedging or risk-off sentiment, while a cheap basis may suggest under-hedging or risk-on sentiment.",
+   "required_features": [
+    "prem(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "formula_dsl": "prem(X) - krwrate(X) * 365 / dte(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Signals persist for more than a day, allowing for trade execution and cost recovery.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "prem(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Dividend seasonality",
+    "Short-selling restrictions"
+   ],
+   "related_research": [
+    "KRX futures and investor behavior",
+    "Dividend seasonality in Korean equities"
+   ],
+   "factor_id": "B4-A-01",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 2,
+    "batch": 0,
+    "position_in_response": 0,
+    "seed": 20261130,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "prem(\"X\") - krwrate(\"X\") * 365 / dte(\"X\")"
+  },
+  {
+   "factor_name": "Index Volatility Spread",
+   "economic_hypothesis": "Volatility clusters in Korean equity index futures, and the spread between the main and next contract reflects market sentiment and liquidity.",
+   "economic_mechanism": "The term(X) (cl2(X)/cl(X) - 1) measures the calendar spread between the main and next contract. A widening spread may indicate liquidity pressures or risk-off sentiment.",
+   "required_features": [
+    "term(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "term(X) * vol(X) / dte(X)",
+   "factor_direction": "positive",
+   "lookback_days": 15,
+   "prediction_horizon_days": 7,
+   "suggested_holding_days": 7,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "7-15 days",
+   "turnover_rationale": "Signals are persistent and can be traded with a medium holding period.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "term(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Low liquidity",
+    "High volatility",
+    "Expiration near expiry"
+   ],
+   "related_research": [
+    "Volatility clustering in KRX futures",
+    "Liquidity and contract roll"
+   ],
+   "factor_id": "B4-A-02",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 2,
+    "batch": 0,
+    "position_in_response": 1,
+    "seed": 20261130,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "term(\"X\") * vol(\"X\") / dte(\"X\")"
+  },
+  {
+   "factor_name": "Foreign Investor Flow",
+   "economic_hypothesis": "Foreign investors are the most influential in KOSPI200 futures, and their net buying reflects global risk appetite and USD/WON dynamics.",
+   "economic_mechanism": "The net buying by foreign investors may signal global risk appetite or risk-off sentiment. A positive flow suggests optimism, while a negative flow suggests pessimism.",
+   "required_features": [
+    "kospi(X)",
+    "usdkrw(X)",
+    "bok(X)"
+   ],
+   "formula_dsl": "usdkrw(X) - bok(X) - 0.5 * (kospi(X) - ts_mean(kospi(X), 20))",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "10-20 days",
+   "turnover_rationale": "Signals are persistent and can be traded with a medium holding period.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "usdkrw(X)",
+    "bok(X)",
+    "kospi(X)"
+   ],
+   "failure_conditions": [
+    "Global risk-off episodes",
+    "Low liquidity",
+    "High volatility"
+   ],
+   "related_research": [
+    "Foreign investor behavior in KRX futures",
+    "USD/KRW and risk appetite"
+   ],
+   "factor_id": "B4-A-03",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 2,
+    "batch": 0,
+    "position_in_response": 2,
+    "seed": 20261130,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "usdkrw(\"X\") - bok(\"X\") - 0.5 * (kospi(\"X\") - ts_mean(kospi(\"X\"), 20))"
+  },
+  {
+   "factor_name": "Sector Volatility Ratio",
+   "economic_hypothesis": "Sector index futures are more volatile and retail-driven, and their volatility relative to the main index may reflect market sentiment and liquidity.",
+   "economic_mechanism": "The ratio of sector volatility to main index volatility may indicate retail-driven movements or liquidity pressures in specific sectors.",
+   "required_features": [
+    "vol(X)",
+    "vol(kospi(X))",
+    "dte(X)"
+   ],
+   "formula_dsl": "vol(X) / vol(kospi(X)) - 1",
+   "factor_direction": "positive",
+   "lookback_days": 10,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Signals are persistent and can be traded with a short holding period.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vol(X)",
+    "vol(kospi(X))",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Low liquidity",
+    "High volatility",
+    "Sector-specific events"
+   ],
+   "related_research": [
+    "Sector volatility in KRX futures",
+    "Retail investor behavior in Korean markets"
+   ],
+   "factor_id": "B4-A-04",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 2,
+    "batch": 0,
+    "position_in_response": 3,
+    "seed": 20261130,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vol(\"X\") / vol(kospi(\"X\")) - 1"
+  },
+  {
+   "factor_name": "Index Level Trend",
+   "economic_hypothesis": "The trend in the index level reflects the overall market sentiment and the direction of the underlying equity index.",
+   "economic_mechanism": "A rising index level may indicate positive sentiment, while a falling index level may indicate negative sentiment. The trend can be measured using moving averages or trend indicators.",
+   "required_features": [
+    "cl(X)",
+    "ts_mean(cl(X), 50)",
+    "ts_std(cl(X), 50)"
+   ],
+   "formula_dsl": "cl(X) - ts_mean(cl(X), 50) / ts_std(cl(X), 50)",
+   "factor_direction": "positive",
+   "lookback_days": 50,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "15-30 days",
+   "turnover_rationale": "Signals are persistent and can be traded with a medium to long holding period.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "cl(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Market reversal",
+    "Index-specific events"
+   ],
+   "related_research": [
+    "Index trends in KRX futures",
+    "Market sentiment and equity indices"
+   ],
+   "factor_id": "B4-A-05",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 2,
+    "batch": 0,
+    "position_in_response": 4,
+    "seed": 20261130,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "cl(\"X\") - ts_mean(cl(\"X\"), 50) / ts_std(cl(\"X\"), 50)"
+  },
+  {
+   "factor_name": "Foreign Flow Premium",
+   "economic_hypothesis": "Foreign institutional investors drive price discovery in Korean futures, reflecting global risk appetite and macroeconomic sentiment.",
+   "economic_mechanism": "Foreign flows correlate with global risk appetite, the US dollar, and the won. A strong foreign flow signals optimism, pushing futures prices higher relative to the spot.",
+   "required_features": [
+    "usdkrw(X)",
+    "bok(X)",
+    "kospi(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "usdkrw(X) - bok(X) - 0.5 * (kospi(X) - ts_mean(kospi(X), 20)) * vol(X) / dte(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals persist across 5 trading days, allowing for cost-effective position holding.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "usdkrw(X)",
+    "bok(X)",
+    "kospi(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Global risk-off episodes",
+    "Weak foreign participation",
+    "High volatility"
+   ],
+   "related_research": [
+    "KRX futures and foreign investor behavior",
+    "Global risk appetite and equity futures"
+   ],
+   "factor_id": "B4-A-06",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 5,
+    "batch": 1,
+    "position_in_response": 0,
+    "seed": 20261131,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "usdkrw(\"X\") - bok(\"X\") - 0.5 * (kospi(\"X\") - ts_mean(kospi(\"X\"), 20)) * vol(\"X\") / dte(\"X\")"
+  },
+  {
+   "factor_name": "Dividend Implied Carry",
+   "economic_hypothesis": "The basis (futures - spot) reflects the financing cost and dividend expectations for the index.",
+   "economic_mechanism": "A rich basis implies higher financing costs or lower dividend expectations, while a cheap basis suggests the opposite. This factor measures the carry embedded in the basis.",
+   "required_features": [
+    "prem(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "formula_dsl": "prem(X) - krwrate(X) * 365 / dte(X)",
+   "factor_direction": "negative",
+   "lookback_days": 10,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals persist across 10 trading days, allowing for cost-effective position holding.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "prem(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "failure_conditions": [
+    "Low volatility",
+    "High dividend yield",
+    "Near expiry"
+   ],
+   "related_research": [
+    "Futures basis and dividend expectations",
+    "Korean equity index carry"
+   ],
+   "factor_id": "B4-A-07",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 5,
+    "batch": 1,
+    "position_in_response": 1,
+    "seed": 20261131,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "prem(\"X\") - krwrate(\"X\") * 365 / dte(\"X\")"
+  },
+  {
+   "factor_name": "Volatility-Adjusted Basis",
+   "economic_hypothesis": "The basis (futures - spot) reflects the short-term won interest rate and dividend expectations, but volatility clusters can distort its interpretation.",
+   "economic_mechanism": "A high volatility environment may widen the basis due to hedging pressures and sentiment, making it less reliable as a pure carry signal.",
+   "required_features": [
+    "prem(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "prem(X) / (vol(X) / dte(X))",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals persist across 15 trading days, allowing for cost-effective position holding.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "prem(X)",
+    "vol(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Low liquidity",
+    "Near expiry"
+   ],
+   "related_research": [
+    "Volatility and basis dynamics",
+    "Korean equity futures volatility"
+   ],
+   "factor_id": "B4-A-08",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 5,
+    "batch": 1,
+    "position_in_response": 2,
+    "seed": 20261131,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "prem(\"X\") / (vol(\"X\") / dte(\"X\"))"
+  },
+  {
+   "factor_name": "Near-Month Volatility Spread",
+   "economic_hypothesis": "The volatility of the main contract relative to the next contract reflects market sentiment and the cost of rolling positions.",
+   "economic_mechanism": "A higher volatility in the next contract may indicate higher risk or sentiment shifts, suggesting potential profit from rolling positions.",
+   "required_features": [
+    "vol(X)",
+    "vol(cl2(X))",
+    "dte(X)"
+   ],
+   "formula_dsl": "vol(X) - vol(cl2(X)) * dte(X) / 365",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals persist across 10 trading days, allowing for cost-effective position holding.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vol(X)",
+    "vol(cl2(X))",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Low volatility",
+    "High liquidity",
+    "Near expiry"
+   ],
+   "related_research": [
+    "Volatility spreads in futures",
+    "Rolling cost dynamics"
+   ],
+   "factor_id": "B4-A-09",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 5,
+    "batch": 1,
+    "position_in_response": 3,
+    "seed": 20261131,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vol(\"X\") - vol(cl2(\"X\")) * dte(\"X\") / 365"
+  },
+  {
+   "factor_name": "Index Level Relative Momentum",
+   "economic_hypothesis": "The momentum of the index level relative to its historical mean reflects broader market sentiment and trend continuation.",
+   "economic_mechanism": "A rising index level relative to its historical mean suggests positive sentiment, while a falling level suggests risk-off behavior.",
+   "required_features": [
+    "cl(X)",
+    "ts_mean(cl(X), 50)",
+    "ts_std(cl(X), 50)"
+   ],
+   "formula_dsl": "(cl(X) - ts_mean(cl(X), 50)) / ts_std(cl(X), 50)",
+   "factor_direction": "positive",
+   "lookback_days": 50,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals persist across 10 trading days, allowing for cost-effective position holding.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "cl(X)",
+    "ts_mean(cl(X), 50)",
+    "ts_std(cl(X), 50)"
+   ],
+   "failure_conditions": [
+    "Low volatility",
+    "High liquidity",
+    "Near expiry"
+   ],
+   "related_research": [
+    "Index momentum in futures",
+    "Trend continuation in equity indices"
+   ],
+   "factor_id": "B4-A-10",
+   "experiment_group": "B4",
+   "asset_class": "EQUITY_INDEX",
+   "generation": {
+    "call_index": 5,
+    "batch": 1,
+    "position_in_response": 4,
+    "seed": 20261131,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "(cl(\"X\") - ts_mean(cl(\"X\"), 50)) / ts_std(cl(\"X\"), 50)"
+  },
+  {
+   "factor_name": "Curve Slope Expectation",
+   "economic_hypothesis": "A steepening yield curve indicates stronger growth expectations and potential rate hikes, which may drive higher returns for long positions in longer-dated bonds.",
+   "economic_mechanism": "The slope of the yield curve reflects the market's expectations of future growth and inflation, with a steep slope suggesting higher long-term rates and lower short-term rates.",
+   "required_features": [
+    "us10y(X)",
+    "ktb3y(X)",
+    "ktb10y(X)"
+   ],
+   "formula_dsl": "us10y(X) - ktb3y(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is based on yield curve dynamics that are slow to change, offering a stable trading opportunity.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "us10y(X)",
+    "ktb3y(X)",
+    "ktb10y(X)"
+   ],
+   "failure_conditions": [
+    "Flat yield curve",
+    "Monetary policy uncertainty"
+   ],
+   "related_research": [],
+   "factor_id": "B4-B-01",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 8,
+    "batch": 0,
+    "position_in_response": 0,
+    "seed": 20261140,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "us10y(\"X\") - ktb3y(\"X\")"
+  },
+  {
+   "factor_name": "Carry and Roll-Down",
+   "economic_hypothesis": "A bond's carry and roll-down benefit from a steep yield curve, where the price appreciation from yield compression and the yield earned over financing costs can be substantial.",
+   "economic_mechanism": "Carry is the yield earned over the financing cost, while roll-down is the price gain as the bond ages and its yield decreases.",
+   "required_features": [
+    "yld(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "yld(X) - krwrate(X) * (365 / dte(X))",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal reflects the ongoing benefit of holding a bond as the yield curve steepens.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "yld(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Flat yield curve",
+    "Negative roll-down"
+   ],
+   "related_research": [],
+   "factor_id": "B4-B-02",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 8,
+    "batch": 0,
+    "position_in_response": 1,
+    "seed": 20261140,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "yld(\"X\") - krwrate(\"X\") * (365 / dte(\"X\"))"
+  },
+  {
+   "factor_name": "US Yield Spillover",
+   "economic_hypothesis": "US Treasury yields influence Korean bond yields due to global market linkages, with higher US yields often leading to higher Korean bond yields.",
+   "economic_mechanism": "The US yield curve and Korean yield curve are closely correlated due to shared macroeconomic factors and investor behavior.",
+   "required_features": [
+    "us10y(X)",
+    "ktb10y(X)"
+   ],
+   "formula_dsl": "us10y(X) - ktb10y(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is based on strong historical correlations between US and Korean yields.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "us10y(X)",
+    "ktb10y(X)"
+   ],
+   "failure_conditions": [
+    "Decoupling of US and Korean yields",
+    "Local monetary policy dominance"
+   ],
+   "related_research": [],
+   "factor_id": "B4-B-03",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 8,
+    "batch": 0,
+    "position_in_response": 2,
+    "seed": 20261140,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "us10y(\"X\") - ktb10y(\"X\")"
+  },
+  {
+   "factor_name": "Term Premium Signal",
+   "economic_hypothesis": "The term premium reflects the market's expectation of future inflation and growth, with higher premiums indicating a more favorable environment for long-dated bonds.",
+   "economic_mechanism": "The term premium is the excess return investors demand for holding long-term bonds, reflecting expectations of future inflation and growth.",
+   "required_features": [
+    "ktb10y(X)",
+    "us10y(X)",
+    "us3m(X)"
+   ],
+   "formula_dsl": "ktb10y(X) - us10y(X) - us3m(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is based on the term premium, which is a long-term factor in bond markets.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ktb10y(X)",
+    "us10y(X)",
+    "us3m(X)"
+   ],
+   "failure_conditions": [
+    "Low term premium environment",
+    "Monetary policy dominance"
+   ],
+   "related_research": [],
+   "factor_id": "B4-B-04",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 8,
+    "batch": 0,
+    "position_in_response": 3,
+    "seed": 20261140,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ktb10y(\"X\") - us10y(\"X\") - us3m(\"X\")"
+  },
+  {
+   "factor_name": "Flight to Quality",
+   "economic_hypothesis": "In times of equity market stress or inflation uncertainty, investors may flock to bonds, driving up bond prices and lowering yields.",
+   "economic_mechanism": "Flight to quality occurs when investors shift capital to safer assets like government bonds during periods of market stress or inflation risk.",
+   "required_features": [
+    "spot(X)",
+    "ktb10y(X)",
+    "kospi(X)"
+   ],
+   "formula_dsl": "spot(X) / ktb10y(X) - kospi(X)",
+   "factor_direction": "negative",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal reflects the inverse relationship between equity and bond prices during market stress.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "spot(X)",
+    "ktb10y(X)",
+    "kospi(X)"
+   ],
+   "failure_conditions": [
+    "Equity market resilience",
+    "Inflation dominance"
+   ],
+   "related_research": [],
+   "factor_id": "B4-B-05",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 8,
+    "batch": 0,
+    "position_in_response": 4,
+    "seed": 20261140,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "spot(\"X\") / ktb10y(\"X\") - kospi(\"X\")"
+  },
+  {
+   "factor_name": "Curve Slope and Carry",
+   "economic_hypothesis": "The difference in yield between long and short-term bonds reflects expectations of future rate changes and growth, combined with the carry benefit from the difference in financing rates.",
+   "economic_mechanism": "A positive slope suggests expectations of rate hikes or growth, while carry from the yield differential can enhance returns. This factor combines the slope and the carry from the yield minus the financing rate.",
+   "required_features": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "yld(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "ktb10y(X) - ktb3y(X) + (yld(X) - krwrate(X) * (365 / dte(X)))",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "A persistent slope and carry signal indicates a strong underlying macroeconomic narrative that can support a longer holding period.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "yld(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "During periods of market stress, the slope and carry may reverse due to flight to quality or liquidity crunches."
+   ],
+   "related_research": [
+    "KTB curve dynamics and macroeconomic linkages",
+    "Carry and roll-down in yield curve strategies"
+   ],
+   "factor_id": "B4-B-06",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 11,
+    "batch": 1,
+    "position_in_response": 0,
+    "seed": 20261141,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ktb10y(\"X\") - ktb3y(\"X\") + (yld(\"X\") - krwrate(\"X\") * (365 / dte(\"X\")))"
+  },
+  {
+   "factor_name": "Foreign Yield Spillover",
+   "economic_hypothesis": "Korean long-term yields are strongly influenced by U.S. yields due to global capital flows and the link between the U.S. dollar and the Korean won.",
+   "economic_mechanism": "A positive spread in U.S. yields over Korean yields suggests a potential for Korean yields to rise or fall in line with U.S. trends, reflecting the global market's influence on local rates.",
+   "required_features": [
+    "us10y(X)",
+    "ktb10y(X)",
+    "usdkrw(X)",
+    "us3m(X)"
+   ],
+   "formula_dsl": "us10y(X) - ktb10y(X) + usdkrw(X) - us3m(X)",
+   "factor_direction": "positive",
+   "lookback_days": 30,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 15,
+   "normalization_method": "ts_std",
+   "expected_signal_persistence": "10-20 days",
+   "turnover_rationale": "The spillover effect is likely to persist over a few weeks as foreign capital flows adjust to U.S. yield changes.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "us10y(X)",
+    "ktb10y(X)",
+    "usdkrw(X)",
+    "us3m(X)"
+   ],
+   "failure_conditions": [
+    "During periods of domestic monetary policy divergence, the spillover effect may weaken or reverse."
+   ],
+   "related_research": [
+    "Global yield curve spillovers",
+    "Foreign capital flows and local yield dynamics"
+   ],
+   "factor_id": "B4-B-07",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 11,
+    "batch": 1,
+    "position_in_response": 1,
+    "seed": 20261141,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "us10y(\"X\") - ktb10y(\"X\") + usdkrw(\"X\") - us3m(\"X\")"
+  },
+  {
+   "factor_name": "Term Premium and Slope",
+   "economic_hypothesis": "The term premium reflects the market's expectation of future interest rate changes and risk premiums, which influences the slope of the yield curve.",
+   "economic_mechanism": "A steep slope indicates a higher term premium, suggesting investors demand more for holding long-term bonds, which can be linked to inflation expectations and economic growth.",
+   "required_features": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "us3m(X)",
+    "us10y(X)"
+   ],
+   "formula_dsl": "ktb10y(X) - ktb3y(X) - (us10y(X) - us3m(X))",
+   "factor_direction": "positive",
+   "lookback_days": 45,
+   "prediction_horizon_days": 20,
+   "suggested_holding_days": 20,
+   "normalization_method": "ts_rank",
+   "expected_signal_persistence": "15-30 days",
+   "turnover_rationale": "A persistent term premium and slope signal indicates a stable macroeconomic environment, supporting longer holding periods.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "us3m(X)",
+    "us10y(X)"
+   ],
+   "failure_conditions": [
+    "During periods of high inflation or deflation, the term premium may reverse due to shifts in investor sentiment."
+   ],
+   "related_research": [
+    "Term premium and yield curve dynamics",
+    "Inflation expectations and yield spreads"
+   ],
+   "factor_id": "B4-B-08",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 11,
+    "batch": 1,
+    "position_in_response": 2,
+    "seed": 20261141,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ktb10y(\"X\") - ktb3y(\"X\") - (us10y(\"X\") - us3m(\"X\"))"
+  },
+  {
+   "factor_name": "Curve Curvature and Supply",
+   "economic_hypothesis": "The curvature of the yield curve reflects supply and demand imbalances at specific maturities, particularly for long-term bonds.",
+   "economic_mechanism": "A positive curvature indicates demand for long-term bonds, often from institutional investors, which can push up prices and lower yields.",
+   "required_features": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "ktb30y(X)",
+    "vol(X)",
+    "oi(X)"
+   ],
+   "formula_dsl": "ktb30y(X) - ktb10y(X) - (ktb10y(X) - ktb3y(X))",
+   "factor_direction": "positive",
+   "lookback_days": 60,
+   "prediction_horizon_days": 25,
+   "suggested_holding_days": 25,
+   "normalization_method": "ts_mean",
+   "expected_signal_persistence": "20-40 days",
+   "turnover_rationale": "Curvature signals are likely to persist over a longer horizon as institutional demand and supply imbalances continue.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ktb10y(X)",
+    "ktb3y(X)",
+    "ktb30y(X)",
+    "vol(X)",
+    "oi(X)"
+   ],
+   "failure_conditions": [
+    "During periods of low liquidity or market panic, curvature signals may become unreliable or reverse."
+   ],
+   "related_research": [
+    "Yield curve curvature and institutional demand",
+    "Supply and demand in bond markets"
+   ],
+   "factor_id": "B4-B-09",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 11,
+    "batch": 1,
+    "position_in_response": 3,
+    "seed": 20261141,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ktb30y(\"X\") - ktb10y(\"X\") - (ktb10y(\"X\") - ktb3y(\"X\"))"
+  },
+  {
+   "factor_name": "Policy Rate Expectation and Carry",
+   "economic_hypothesis": "The Bank of Korea's base rate and the implied rate for KTB futures reflect expectations of future monetary policy, which directly affects the carry of long positions.",
+   "economic_mechanism": "A rising base rate suggests higher financing costs, which can reduce carry and lead to lower bond prices, while a falling rate may increase carry and support bond prices.",
+   "required_features": [
+    "bok(X)",
+    "ktb3y(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "bok(X) - krwrate(X) + (ktb3y(X) - krwrate(X) * (365 / dte(X)))",
+   "factor_direction": "positive",
+   "lookback_days": 30,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "10-20 days",
+   "turnover_rationale": "Policy rate expectations and carry are likely to persist over a few weeks as market participants adjust to rate changes.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "bok(X)",
+    "ktb3y(X)",
+    "krwrate(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "During periods of policy uncertainty or unexpected rate changes, the signal may reverse or become noisy."
+   ],
+   "related_research": [
+    "Monetary policy and bond yields",
+    "Carry and policy rate expectations"
+   ],
+   "factor_id": "B4-B-10",
+   "experiment_group": "B4",
+   "asset_class": "TREASURY_BOND",
+   "generation": {
+    "call_index": 11,
+    "batch": 1,
+    "position_in_response": 4,
+    "seed": 20261141,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "bok(\"X\") - krwrate(\"X\") + (ktb3y(\"X\") - krwrate(\"X\") * (365 / dte(\"X\")))"
+  },
+  {
+   "factor_name": "Futures Basis Carry",
+   "economic_hypothesis": "The futures basis reflects the market's implied interest rate differential between the Korean won and the foreign currency. A positive basis suggests the won is undervalued relative to the foreign currency, offering a carry trade opportunity.",
+   "economic_mechanism": "The basis (futures - spot) captures the market's expectation of the interest rate differential over the contract's life. When the basis is positive, it indicates that the foreign currency is expected to appreciate against the won, creating a carry trade opportunity.",
+   "required_features": [
+    "basis(X)",
+    "dte(X)",
+    "yld(X)"
+   ],
+   "formula_dsl": "carry(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is designed to capture carry opportunities over a medium-term horizon, allowing positions to be held through market fluctuations.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "dte(X)",
+    "yld(X)"
+   ],
+   "failure_conditions": [
+    "Interest rate differentials are not reflective of market expectations",
+    "Market volatility disrupts carry trade dynamics"
+   ],
+   "related_research": [],
+   "factor_id": "B4-C-01",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 14,
+    "batch": 0,
+    "position_in_response": 0,
+    "seed": 20261150,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "carry(\"X\")"
+  },
+  {
+   "factor_name": "Dollar-Won Funding Stress",
+   "economic_hypothesis": "The implied interest rate differential between the dollar and the won, derived from the futures basis, can signal funding stress when it deviates significantly from the money market rate differential.",
+   "economic_mechanism": "The futures basis reflects the market's expectation of the interest rate differential. A significant deviation from the money market rate differential indicates potential dollar funding stress, which can lead to won weakness.",
+   "required_features": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "formula_dsl": "basis(X) - (krwrate(X) - bok(X))",
+   "factor_direction": "negative",
+   "lookback_days": 30,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 20,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "long",
+   "turnover_rationale": "The signal is designed to capture prolonged funding stress scenarios, allowing for long-term exposure to won weakness.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "failure_conditions": [
+    "Funding stress is not persistent",
+    "Interest rate differentials are not reflective of market expectations"
+   ],
+   "related_research": [],
+   "factor_id": "B4-C-02",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 14,
+    "batch": 0,
+    "position_in_response": 1,
+    "seed": 20261150,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "basis(\"X\") - (krwrate(\"X\") - bok(\"X\"))"
+  },
+  {
+   "factor_name": "Global Risk Appetite",
+   "economic_hypothesis": "Global risk appetite, as reflected by the VIX and the dollar index, influences the won's strength. A rise in risk appetite typically weakens the won, while a decline strengthens it.",
+   "economic_mechanism": "The VIX measures market volatility and risk appetite, while the dollar index reflects the strength of the dollar. When risk appetite is high, the dollar strengthens, leading to won weakness.",
+   "required_features": [
+    "vix(X)",
+    "dxy(X)"
+   ],
+   "formula_dsl": "vix(X) - dxy(X)",
+   "factor_direction": "negative",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is designed to capture short to medium-term movements in global risk appetite, which influence the won's value.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vix(X)",
+    "dxy(X)"
+   ],
+   "failure_conditions": [
+    "Global risk appetite is not correlated with the won's movement",
+    "Market volatility is not reflective of risk appetite"
+   ],
+   "related_research": [],
+   "factor_id": "B4-C-03",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 14,
+    "batch": 0,
+    "position_in_response": 2,
+    "seed": 20261150,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vix(\"X\") - dxy(\"X\")"
+  },
+  {
+   "factor_name": "Export-Cycle Momentum",
+   "economic_hypothesis": "The won's strength is influenced by the export cycle. A stronger export cycle weakens the won, while a weaker cycle strengthens it.",
+   "economic_mechanism": "Exporters selling dollars and importers buying dollars create persistent flows that influence the won's value. A stronger export cycle leads to more dollar selling, weakening the won.",
+   "required_features": [
+    "spot(X)",
+    "cumret(X, 20)"
+   ],
+   "formula_dsl": "cumret(X, 20) - spot(X)",
+   "factor_direction": "negative",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is designed to capture medium-term export-cycle dynamics, which influence the won's value.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "spot(X)",
+    "cumret(X, 20)"
+   ],
+   "failure_conditions": [
+    "Export cycle is not correlated with the won's movement",
+    "Market volatility disrupts export-cycle dynamics"
+   ],
+   "related_research": [],
+   "factor_id": "B4-C-04",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 14,
+    "batch": 0,
+    "position_in_response": 3,
+    "seed": 20261150,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "cumret(\"X\", 20) - spot(\"X\")"
+  },
+  {
+   "factor_name": "Volatility-Driven Won Weakness",
+   "economic_hypothesis": "Exchange-rate volatility, especially during periods of global stress, leads to won weakness due to risk-off behavior and the won's sensitivity to global risk appetite.",
+   "economic_mechanism": "During global stress, investors tend to sell Korean equities and hedge against risk, leading to a stronger demand for dollars and a weaker won. Volatility spikes can exacerbate this behavior.",
+   "required_features": [
+    "vix(X)",
+    "vol(X)"
+   ],
+   "formula_dsl": "vix(X) * vol(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The signal is designed to capture volatility-driven movements in the won, which are common during global stress periods.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vix(X)",
+    "vol(X)"
+   ],
+   "failure_conditions": [
+    "Volatility is not correlated with the won's movement",
+    "Market volatility is not reflective of global stress"
+   ],
+   "related_research": [],
+   "factor_id": "B4-C-05",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 14,
+    "batch": 0,
+    "position_in_response": 4,
+    "seed": 20261150,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vix(\"X\") * vol(\"X\")"
+  },
+  {
+   "factor_name": "Interest-Differential Carry",
+   "economic_hypothesis": "The futures basis reflects the market's implied interest rate differential between the foreign currency and the Korean won. A positive basis indicates the won is undervalued relative to the foreign currency.",
+   "economic_mechanism": "The futures basis captures the difference between the futures price and the spot price, which is influenced by the interest rate differential. A higher basis suggests the won is expected to weaken relative to the foreign currency.",
+   "required_features": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "formula_dsl": "basis(X) - (krwrate(X) - bok(X))",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "The signal is based on the interest rate differential, which is a fundamental factor in currency valuation and tends to persist over short to medium horizons.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "failure_conditions": [
+    "Funding stress disrupts the basis relationship",
+    "Central bank interventions"
+   ],
+   "related_research": [
+    "Covered interest parity",
+    "Futures basis and carry"
+   ],
+   "factor_id": "B4-C-06",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 17,
+    "batch": 1,
+    "position_in_response": 0,
+    "seed": 20261151,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "basis(\"X\") - (krwrate(\"X\") - bok(\"X\"))"
+  },
+  {
+   "factor_name": "Dollar-Won Funding Stress",
+   "economic_hypothesis": "The deviation of the futures basis from the interest rate differential signals dollar funding stress in the Korean market.",
+   "economic_mechanism": "When the futures basis deviates from the interest rate differential, it indicates that the market is pricing in potential dollar funding constraints, which can lead to an overvaluation of the dollar or undervaluation of the won.",
+   "required_features": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "formula_dsl": "basis(X) - (krwrate(X) - bok(X))",
+   "factor_direction": "negative",
+   "lookback_days": 30,
+   "prediction_horizon_days": 7,
+   "suggested_holding_days": 15,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "7-15 days",
+   "turnover_rationale": "The signal reflects the market's assessment of dollar funding constraints, which can persist over several weeks in volatile conditions.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "krwrate(X)",
+    "bok(X)"
+   ],
+   "failure_conditions": [
+    "Market interventions",
+    "Central bank liquidity injections"
+   ],
+   "related_research": [
+    "Funding stress in FX markets",
+    "Interest rate differentials and basis spreads"
+   ],
+   "factor_id": "B4-C-07",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 17,
+    "batch": 1,
+    "position_in_response": 1,
+    "seed": 20261151,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "basis(\"X\") - (krwrate(\"X\") - bok(\"X\"))"
+  },
+  {
+   "factor_name": "Global Risk Appetite",
+   "economic_hypothesis": "The difference between the VIX and the dollar index reflects global risk appetite and its impact on the won.",
+   "economic_mechanism": "A higher VIX and lower dollar index suggest increased risk aversion and a weaker won. Conversely, a lower VIX and higher dollar index signal stronger risk appetite and a stronger won.",
+   "required_features": [
+    "vix(X)",
+    "dxy(X)"
+   ],
+   "formula_dsl": "vix(X) - dxy(X)",
+   "factor_direction": "negative",
+   "lookback_days": 20,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 20,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "10-20 days",
+   "turnover_rationale": "Risk appetite is a broad market sentiment factor that can influence the won over a medium-term horizon.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vix(X)",
+    "dxy(X)"
+   ],
+   "failure_conditions": [
+    "Market closures",
+    "Geopolitical shocks"
+   ],
+   "related_research": [
+    "Risk appetite and FX markets",
+    "VIX and dollar index interactions"
+   ],
+   "factor_id": "B4-C-08",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 17,
+    "batch": 1,
+    "position_in_response": 2,
+    "seed": 20261151,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vix(\"X\") - dxy(\"X\")"
+  },
+  {
+   "factor_name": "Export-Cycle Momentum",
+   "economic_hypothesis": "The momentum of the currency futures reflects the strength of the Korean export cycle.",
+   "economic_mechanism": "A positive momentum in the won suggests a strong export cycle, while a negative momentum indicates a weakening export cycle and potential won weakness.",
+   "required_features": [
+    "cumret(X, 20)",
+    "spot(X)"
+   ],
+   "formula_dsl": "cumret(X, 20) - spot(X)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 15,
+   "suggested_holding_days": 30,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "15-30 days",
+   "turnover_rationale": "Export-cycle momentum is a slow-moving but economically significant factor that can persist over a longer horizon.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "cumret(X, 20)",
+    "spot(X)"
+   ],
+   "failure_conditions": [
+    "Global economic slowdown",
+    "Supply chain disruptions"
+   ],
+   "related_research": [
+    "Export cycle and currency trends",
+    "Momentum in FX markets"
+   ],
+   "factor_id": "B4-C-09",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 17,
+    "batch": 1,
+    "position_in_response": 3,
+    "seed": 20261151,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "cumret(\"X\", 20) - spot(\"X\")"
+  },
+  {
+   "factor_name": "Volatility-Driven Won Weakness",
+   "economic_hypothesis": "High volatility in the market is associated with a weaker won due to risk-off sentiment and increased hedging demand.",
+   "economic_mechanism": "Volatility signals heightened uncertainty and risk aversion, leading to a depreciation of the won as investors hedge against losses in the Korean market.",
+   "required_features": [
+    "vix(X)",
+    "vol(X)"
+   ],
+   "formula_dsl": "vix(X) * vol(X)",
+   "factor_direction": "positive",
+   "lookback_days": 10,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Volatility is a key driver of won weakness in risk-off environments, and the signal captures this relationship over a short to medium horizon.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vix(X)",
+    "vol(X)"
+   ],
+   "failure_conditions": [
+    "Low volatility periods",
+    "Central bank rate cuts"
+   ],
+   "related_research": [
+    "Volatility and FX trends",
+    "Risk-off episodes in FX markets"
+   ],
+   "factor_id": "B4-C-10",
+   "experiment_group": "B4",
+   "asset_class": "CURRENCY",
+   "generation": {
+    "call_index": 17,
+    "batch": 1,
+    "position_in_response": 4,
+    "seed": 20261151,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vix(\"X\") * vol(\"X\")"
+  },
+  {
+   "factor_name": "Sector Momentum Adjusted",
+   "economic_hypothesis": "Stocks with strong momentum relative to their sector tend to outperform, while sector-wide trends may distort raw momentum signals.",
+   "economic_mechanism": "Sector momentum captures the collective behavior of industry peers, isolating firm-specific performance. Adjusting for sector momentum helps identify stocks that outperform their industry.",
+   "required_features": [
+    "ret(X)",
+    "kospi(X)",
+    "ts_rank(ret(X), 20)"
+   ],
+   "formula_dsl": "ret(X) - ts_mean(kospi(X), 20) + ts_rank(ret(X), 20) - ts_rank(kospi(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Signals are based on relative momentum and sector trends, which can persist for several days.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ret(X)",
+    "kospi(X)"
+   ],
+   "failure_conditions": [
+    "Sector-wide shocks dominate stock-specific movements",
+    "Low sector liquidity"
+   ],
+   "related_research": [],
+   "factor_id": "B4-D-01",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 20,
+    "batch": 0,
+    "position_in_response": 0,
+    "seed": 20261160,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ret(\"X\") - ts_mean(kospi(\"X\"), 20) + ts_rank(ret(\"X\"), 20) - ts_rank(kospi(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Basis-Implied Dividend Yield",
+   "economic_hypothesis": "The basis between futures and spot prices reflects dividend expectations, with higher basis implying higher future dividends.",
+   "economic_mechanism": "The basis (futures - spot) reflects the cost of holding the asset, including dividend expectations. A higher basis may indicate higher future dividends.",
+   "required_features": [
+    "basis(X)",
+    "dte(X)",
+    "yld(X)"
+   ],
+   "formula_dsl": "basis(X) / dte(X) - yld(X)",
+   "factor_direction": "positive",
+   "lookback_days": 10,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Dividend expectations are forward-looking and can persist over a few weeks.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "dte(X)",
+    "yld(X)"
+   ],
+   "failure_conditions": [
+    "Dividend announcements or changes",
+    "High volatility in basis"
+   ],
+   "related_research": [],
+   "factor_id": "B4-D-02",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 20,
+    "batch": 0,
+    "position_in_response": 1,
+    "seed": 20261160,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "basis(\"X\") / dte(\"X\") - yld(\"X\")"
+  },
+  {
+   "factor_name": "Open Interest Volume Ratio",
+   "economic_hypothesis": "Higher open interest relative to volume suggests stronger institutional positioning and may indicate future price movement.",
+   "economic_mechanism": "Open interest measures the number of outstanding contracts, while volume reflects trading activity. A high ratio may indicate strong institutional demand or supply.",
+   "required_features": [
+    "oi(X)",
+    "amt(X)"
+   ],
+   "formula_dsl": "oi(X) / amt(X) - ts_mean(oi(X) / amt(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Open interest and volume are indicators of market sentiment and can signal trend continuation.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "oi(X)",
+    "amt(X)"
+   ],
+   "failure_conditions": [
+    "Low liquidity",
+    "High volatility in open interest"
+   ],
+   "related_research": [],
+   "factor_id": "B4-D-03",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 20,
+    "batch": 0,
+    "position_in_response": 2,
+    "seed": 20261160,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "oi(\"X\") / amt(\"X\") - ts_mean(oi(\"X\") / amt(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Spread Between Contracts",
+   "economic_hypothesis": "The spread between the main and second contract reflects the cost of carry and market expectations for the near-term future.",
+   "economic_mechanism": "The spread between contracts can reflect the cost of carry, including financing rates and dividend expectations. A higher spread may indicate higher future returns.",
+   "required_features": [
+    "term(X)",
+    "dte(X)"
+   ],
+   "formula_dsl": "term(X) / dte(X)",
+   "factor_direction": "positive",
+   "lookback_days": 10,
+   "prediction_horizon_days": 10,
+   "suggested_holding_days": 10,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "The spread reflects market expectations and can persist over several days.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "term(X)",
+    "dte(X)"
+   ],
+   "failure_conditions": [
+    "Low liquidity in second contract",
+    "High volatility in spread"
+   ],
+   "related_research": [],
+   "factor_id": "B4-D-04",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 20,
+    "batch": 0,
+    "position_in_response": 3,
+    "seed": 20261160,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "term(\"X\") / dte(\"X\")"
+  },
+  {
+   "factor_name": "Relative Spot Price Volatility",
+   "economic_hypothesis": "Stocks with higher volatility relative to the market may offer higher returns due to mean reversion or increased exposure to news.",
+   "economic_mechanism": "Volatility reflects the uncertainty in price movements. Higher volatility can signal either increased risk or potential for large price swings.",
+   "required_features": [
+    "vol(X)",
+    "vkospi(X)"
+   ],
+   "formula_dsl": "vol(X) / vkospi(X) - ts_mean(vol(X) / vkospi(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "medium",
+   "turnover_rationale": "Volatility-based signals can persist over a few trading days.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vol(X)",
+    "vkospi(X)"
+   ],
+   "failure_conditions": [
+    "Low volatility in market",
+    "High volatility in individual stock"
+   ],
+   "related_research": [],
+   "factor_id": "B4-D-05",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 20,
+    "batch": 0,
+    "position_in_response": 4,
+    "seed": 20261160,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vol(\"X\") / vkospi(\"X\") - ts_mean(vol(\"X\") / vkospi(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Sector Relative Momentum",
+   "economic_hypothesis": "Stocks that outperform their sector peers over the past 20 days may continue to outperform due to sustained momentum, while underperformers may reverse.",
+   "economic_mechanism": "Momentum is driven by investor sentiment and slow reaction to new information. Stocks that outperform their sectors may reflect stronger fundamentals or better execution of sector-specific news.",
+   "required_features": [
+    "ret(X)",
+    "kospi(X)",
+    "ts_rank(ret(X), 20)",
+    "ts_rank(kospi(X), 20)"
+   ],
+   "formula_dsl": "ret(X) - ts_mean(kospi(X), 20) + ts_rank(ret(X), 20) - ts_rank(kospi(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Momentum signals are short-term and require frequent rebalancing to capture the trend.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "ret(X)",
+    "kospi(X)"
+   ],
+   "failure_conditions": [
+    "Sector-wide shocks",
+    "Market reversal",
+    "High volatility"
+   ],
+   "related_research": [
+    "Momentum strategies in equity markets",
+    "Sector-relative momentum in cross-sectional returns"
+   ],
+   "factor_id": "B4-D-06",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 23,
+    "batch": 1,
+    "position_in_response": 0,
+    "seed": 20261161,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "ret(\"X\") - ts_mean(kospi(\"X\"), 20) + ts_rank(ret(\"X\"), 20) - ts_rank(kospi(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Basis-Implied Borrowing Cost",
+   "economic_hypothesis": "The basis between futures and spot prices reflects the cost of borrowing the underlying stock, with higher basis implying greater demand for shorting.",
+   "economic_mechanism": "A positive basis indicates that futures are trading above spot prices, which can be due to high demand for shorting or difficulty in borrowing the stock.",
+   "required_features": [
+    "basis(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "formula_dsl": "basis(X) / dte(X) - krwrate(X)",
+   "factor_direction": "positive",
+   "lookback_days": 10,
+   "prediction_horizon_days": 3,
+   "suggested_holding_days": 3,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "3-5 days",
+   "turnover_rationale": "Short-term signals based on borrowing costs can be sensitive to market conditions and liquidity.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "basis(X)",
+    "dte(X)",
+    "krwrate(X)"
+   ],
+   "failure_conditions": [
+    "Low liquidity",
+    "Large dividend announcements",
+    "High volatility"
+   ],
+   "related_research": [
+    "Borrowing costs and shorting behavior",
+    "Futures basis and stock borrowing"
+   ],
+   "factor_id": "B4-D-07",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 23,
+    "batch": 1,
+    "position_in_response": 1,
+    "seed": 20261161,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "basis(\"X\") / dte(\"X\") - krwrate(\"X\")"
+  },
+  {
+   "factor_name": "Open Interest Implied Flow",
+   "economic_hypothesis": "Rising open interest with a rising price indicates new long positions, while falling open interest with a rising price suggests positions being rolled.",
+   "economic_mechanism": "Open interest reflects the net number of open positions. A rising open interest during a price increase suggests new buying pressure, while a falling open interest suggests existing positions being closed.",
+   "required_features": [
+    "oi(X)",
+    "cl(X)",
+    "ts_mean(oi(X), 20)",
+    "ts_mean(cl(X), 20)"
+   ],
+   "formula_dsl": "oi(X) - ts_mean(oi(X), 20) + cl(X) - ts_mean(cl(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Signals based on open interest and price changes can be used to identify new buying or selling pressure.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "oi(X)",
+    "cl(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Market reversal",
+    "Low liquidity"
+   ],
+   "related_research": [
+    "Open interest and price trends",
+    "Futures volume and open interest"
+   ],
+   "factor_id": "B4-D-08",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 23,
+    "batch": 1,
+    "position_in_response": 2,
+    "seed": 20261161,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "oi(\"X\") - ts_mean(oi(\"X\"), 20) + cl(\"X\") - ts_mean(cl(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Volatility-Adjusted Carry",
+   "economic_hypothesis": "The carry of futures over spot prices, adjusted for volatility, reflects the risk-adjusted return potential.",
+   "economic_mechanism": "Carry is the annualized premium of futures over spot, but volatility can erode returns. A higher volatility-adjusted carry may indicate better risk-adjusted returns.",
+   "required_features": [
+    "carry(X)",
+    "vkospi(X)",
+    "ts_std(vkospi(X), 20)"
+   ],
+   "formula_dsl": "carry(X) / ts_std(vkospi(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Volatility-adjusted carry is a risk-adjusted measure that can be used to identify mispricings in the futures market.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "carry(X)",
+    "vkospi(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Market reversal",
+    "Low liquidity"
+   ],
+   "related_research": [
+    "Volatility and carry in futures markets",
+    "Risk-adjusted returns in futures trading"
+   ],
+   "factor_id": "B4-D-09",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 23,
+    "batch": 1,
+    "position_in_response": 3,
+    "seed": 20261161,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "carry(\"X\") / ts_std(vkospi(\"X\"), 20)"
+  },
+  {
+   "factor_name": "Futures-Relative Spot Volatility",
+   "economic_hypothesis": "Futures with higher volatility relative to their spot counterparts may offer greater upside potential but also higher risk.",
+   "economic_mechanism": "Higher volatility in futures can reflect greater uncertainty or informed trading activity, potentially leading to larger price swings.",
+   "required_features": [
+    "vol(X)",
+    "spot(X)",
+    "ts_std(vol(X), 20)",
+    "ts_std(spot(X), 20)"
+   ],
+   "formula_dsl": "vol(X) / ts_std(vol(X), 20) - spot(X) / ts_std(spot(X), 20)",
+   "factor_direction": "positive",
+   "lookback_days": 20,
+   "prediction_horizon_days": 5,
+   "suggested_holding_days": 5,
+   "normalization_method": "zscore",
+   "expected_signal_persistence": "5-10 days",
+   "turnover_rationale": "Futures with higher volatility may offer greater returns but require careful risk management.",
+   "transaction_cost_considerations": "NOT_PROVIDED",
+   "data_availability_requirements": [
+    "vol(X)",
+    "spot(X)"
+   ],
+   "failure_conditions": [
+    "High volatility",
+    "Market reversal",
+    "Low liquidity"
+   ],
+   "related_research": [
+    "Volatility and futures trading",
+    "Futures-Relative volatility in equity markets"
+   ],
+   "factor_id": "B4-D-10",
+   "experiment_group": "B4",
+   "asset_class": "SINGLE_STOCK",
+   "generation": {
+    "call_index": 23,
+    "batch": 1,
+    "position_in_response": 4,
+    "seed": 20261161,
+    "attempts": 1,
+    "model": "qwen3:8b-q4_K_M",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   },
+   "llm_claims_are_hypotheses": true,
+   "formula_dsl_executed": "vol(\"X\") / ts_std(vol(\"X\"), 20) - spot(\"X\") / ts_std(spot(\"X\"), 20)"
+  }
+ ]
+}

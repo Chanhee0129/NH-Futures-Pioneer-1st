@@ -1,0 +1,54 @@
+{
+ "generated_at": "2026-11-30T13:34:09+09:00",
+ "verdict": "RESEARCH ONLY",
+ "candidate": false,
+ "multiple_testing_pass": false,
+ "reality_check_p": 0.9955022488755623,
+ "deflated_sharpe_selected": 1.5610803770025703e-13,
+ "nh_integer_feasible_selected": false,
+ "hypothesis_p_values": {
+  "H1": 1.0,
+  "H2": 1.0,
+  "H3": 0.007999200079992,
+  "H4_spearman": 1.5491937903851406e-15,
+  "H4_P2_vs_P0": 1.2730841367775563e-12,
+  "H4_P1_20_vs_P0": 5.425477328007426e-13,
+  "H5": 0.5028010624939001
+ },
+ "hypothesis_supported_at_5pct": {
+  "H1": false,
+  "H2": false,
+  "H3": true,
+  "H4_spearman": true,
+  "H4_P2_vs_P0": true,
+  "H4_P1_20_vs_P0": true,
+  "H5": false
+ },
+ "selected_portfolio": {
+  "days": 952,
+  "folds_with_selection": [
+   "F1",
+   "F2",
+   "F3",
+   "F4"
+  ],
+  "gross_sharpe": 0.35215788759209943,
+  "net_sharpe_C3": -0.38228108835479635,
+  "net_ann_C3": -0.009437600224397482,
+  "mdd_C3": -0.05481858524588856,
+  "net_sharpe_C4": -0.8946419589469489,
+  "folds_positive_F1_F3": 1,
+  "max_instrument_pnl_share": 0.022895833028965258,
+  "deflated_sharpe": 1.5610803770025703e-13,
+  "n_trials_for_dsr": 1540,
+  "criteria": {
+   "net_sharpe_ge_0.5": false,
+   "positive_in_2_of_3_folds": false,
+   "no_instrument_gt_50pct": true,
+   "C4_positive": false
+  },
+  "candidate": false,
+  "nw_t_C3": -0.7384943201016152
+ },
+ "summary": "Verdict RESEARCH ONLY: walk-forward selected portfolio net Sharpe -0.38228108835479635 (candidate criteria not met); hypotheses supported at 5%: ['H3', 'H4_spearman', 'H4_P2_vs_P0', 'H4_P1_20_vs_P0']."
+}

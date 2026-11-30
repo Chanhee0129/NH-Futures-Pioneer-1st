@@ -115,6 +115,7 @@ def fwd_h(D: Data, timing: str, h: int) -> pd.DataFrame:
 
 # ------------------------------------------------------------------------------------------------ IC
 def ic_stats(z: pd.DataFrame, fw: pd.DataFrame, E: pd.DataFrame, rows, g: str) -> dict:
+    fw, E = fw.reindex(columns=z.columns), E.reindex(columns=z.columns).fillna(False)
     zz, ff = z.where(E).loc[rows], fw.where(E).loc[rows]
     ok = zz.notna() & ff.notna()
     if ok.sum().sum() < 60:
@@ -132,7 +133,10 @@ def ic_stats(z: pd.DataFrame, fw: pd.DataFrame, E: pd.DataFrame, rows, g: str) -
     zr, fr = zz[keep].rank(axis=1), ff[keep].where(ok[keep]).rank(axis=1)
     ric = zr.corrwith(fr, axis=1).dropna()
     pic = zz[keep].corrwith(ff[keep].where(ok[keep]), axis=1).dropna()
-    hit = float((np.sign(zz[ok]) == np.sign(ff[ok].sub(ff[ok].mean(axis=1), axis=0))).stack().mean())
+    dm = ff.where(ok).sub(ff.where(ok).mean(axis=1), axis=0)
+    za, fb = zz.where(ok).stack(), dm.stack()
+    j = pd.concat([za, fb], axis=1, join="inner").dropna()
+    hit = float((np.sign(j.iloc[:, 0]) == np.sign(j.iloc[:, 1])).mean()) if len(j) else None
     return {"ic": float(pic.mean()) if len(pic) else None, "rank_ic": float(ric.mean()) if len(ric) else None,
             "icir": float(ric.mean() / ric.std()) if len(ric) > 2 and ric.std() > 0 else None, "hit": hit,
             "n": int(len(ric)), "pos_share": float((ric > 0).mean()) if len(ric) else None}
@@ -216,7 +220,8 @@ def size_ts(P: np.ndarray, vol: np.ndarray, valid: np.ndarray) -> np.ndarray:
     return np.where(n > 0, P * lev / np.maximum(n, 1), 0.0)
 
 
-def positions(D: Data, g: str, s: pd.DataFrame, policy: str, beta: float | None = None, h: int = 5) -> pd.DataFrame:
+def positions(D: Data, g: str, s: pd.DataFrame, policy: str, beta: float | None = None, h: int = 5,
+              ts_signal: pd.DataFrame | None = None) -> pd.DataFrame:
     cols = s.columns
     E = D.elig[g].reindex(columns=cols).fillna(False).to_numpy(bool)
     c3 = D.cost["C3"].reindex(columns=cols).to_numpy(float)
@@ -225,6 +230,11 @@ def positions(D: Data, g: str, s: pd.DataFrame, policy: str, beta: float | None 
     if g in TS_GROUPS:
         P = ts_positions(s.to_numpy(float), policy, er, cc)
         W = size_ts(P, D.vol60.reindex(columns=cols).to_numpy(float), E & np.isfinite(s.to_numpy(float)))
+    elif policy == "P4":
+        # single stocks, P4: own-history (time-series) z of the raw factor, three-state, vol-scaled like the TS classes
+        x = (ts_signal if ts_signal is not None else s).reindex(columns=cols)
+        P = ts_positions(x.to_numpy(float), "P4")
+        W = size_ts(P, D.vol60.reindex(columns=cols).to_numpy(float), E & np.isfinite(x.to_numpy(float)))
     else:
         W = cs_weights(s.to_numpy(float), E, policy, er, cc)
     return pd.DataFrame(W, index=s.index, columns=cols)

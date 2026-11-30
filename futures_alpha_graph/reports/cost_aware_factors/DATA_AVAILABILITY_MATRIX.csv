@@ -1,0 +1,120 @@
+asset_class,item,status,source_or_reason
+common,"OHLC, settlement, volume, open interest",AVAILABLE,data.go.kr 2020-01-02.. (all contracts incl. expired)
+common,measured traded value,AVAILABLE (history) / NOT IN NH,data.go.kr trPrc; NH has no amount -> D+1 13:00
+common,"spot, basis",AVAILABLE (history) / NH snapshot only,data.go.kr sptPrc
+common,"time to expiry, main/second contract",AVAILABLE,panel roles + contract calendar
+common,"multiplier, tick size, tick value, commission",AVAILABLE,"low-cost study cost matrix (official specs, NH online rates)"
+common,margin,NOT AVAILABLE,KRX/NH margin table not retrieved; no NH call made in this study
+common,historical bid/ask spread,NOT AVAILABLE,only one NH snapshot session (2026-11-27) -> C5 unverified
+EQUITY_INDEX,theoretical price inputs: short rate,PROXY,krwrate (CIP-implied) and BOK base rate
+EQUITY_INDEX,dividend yield / expected dividends,NOT AVAILABLE,no free official daily source; premium embeds it
+EQUITY_INDEX,"foreign / institutional futures flows, program trading",NOT AVAILABLE,KRX data portal requires login; KRX Open API key absent
+EQUITY_INDEX,VKOSPI,AVAILABLE,spot of VKOSPI futures
+RATES,BOK base rate,AVAILABLE,bok.or.kr
+RATES,KTB 3Y/10Y yields,PROXY,"implied from KTB futures prices (5% notional coupon, verified on KRX pages)"
+RATES,"KTB 2Y/5Y/30Y cash yields, curve",NOT AVAILABLE,ECOS needs an API key (not provided); KOFIA not scripted
+RATES,"deliverable basket, duration, DV01",PROXY,notional-bond duration from implied yield; basket not used
+RATES,US Treasury yields,AVAILABLE,"FRED H.15, lag 2 days"
+RATES,"policy calendar, investor flows",NOT AVAILABLE,not collected
+FX,"USD/KRW, JPY/KRW, EUR/KRW spot",AVAILABLE,data.go.kr sptPrc of the currency futures
+FX,"KRW and foreign short rates, differential",PROXY,"krwrate (CIP-implied), US 3M from FRED; JPY/EUR rates not collected"
+FX,US dollar index,AVAILABLE (weekly release),"FRED DTWEXBGS, lag 10 days"
+SINGLE_STOCK,underlying stock close,AVAILABLE,data.go.kr sptPrc
+SINGLE_STOCK,"underlying stock volume, value, market cap",NOT AVAILABLE,"data.go.kr stock API: key not registered (HTTP 403, 2026-11-30)"
+SINGLE_STOCK,"industry, investor flows, corporate actions, dividends",NOT AVAILABLE,no free official source collected
+A,accessor cl(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor vol(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor amt(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor oi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor spot(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor basis(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor prem(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor cl2(),MEASURED_COVERAGE,0.232 of eligible series-days 2023-2026
+A,accessor term(),MEASURED_COVERAGE,0.232 of eligible series-days 2023-2026
+A,accessor dte(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor carry(),MEASURED_COVERAGE,0.950 of eligible series-days 2023-2026
+A,accessor yld(),MEASURED_COVERAGE,0.000 of eligible series-days 2023-2026
+A,accessor kospi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor vkospi(),MEASURED_COVERAGE,0.987 of eligible series-days 2023-2026
+A,accessor usdkrw(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor ktb3y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor ktb10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor us3m(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor us2y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor us10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor vix(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor dxy(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor bok(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+A,accessor krwrate(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor cl(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor vol(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor amt(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor oi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor spot(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor basis(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor prem(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor cl2(),MEASURED_COVERAGE,0.301 of eligible series-days 2023-2026
+B,accessor term(),MEASURED_COVERAGE,0.301 of eligible series-days 2023-2026
+B,accessor dte(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor carry(),MEASURED_COVERAGE,0.982 of eligible series-days 2023-2026
+B,accessor yld(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor kospi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor vkospi(),MEASURED_COVERAGE,0.986 of eligible series-days 2023-2026
+B,accessor usdkrw(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor ktb3y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor ktb10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor us3m(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor us2y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor us10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor vix(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor dxy(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor bok(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+B,accessor krwrate(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor cl(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor vol(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor amt(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor oi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor spot(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor basis(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor prem(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor cl2(),MEASURED_COVERAGE,0.502 of eligible series-days 2023-2026
+C,accessor term(),MEASURED_COVERAGE,0.502 of eligible series-days 2023-2026
+C,accessor dte(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor carry(),MEASURED_COVERAGE,0.946 of eligible series-days 2023-2026
+C,accessor yld(),MEASURED_COVERAGE,0.000 of eligible series-days 2023-2026
+C,accessor kospi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor vkospi(),MEASURED_COVERAGE,0.987 of eligible series-days 2023-2026
+C,accessor usdkrw(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor ktb3y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor ktb10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor us3m(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor us2y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor us10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor vix(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor dxy(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor bok(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+C,accessor krwrate(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor cl(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor vol(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor amt(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor oi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor spot(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor basis(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor prem(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor cl2(),MEASURED_COVERAGE,0.566 of eligible series-days 2023-2026
+D,accessor term(),MEASURED_COVERAGE,0.566 of eligible series-days 2023-2026
+D,accessor dte(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor carry(),MEASURED_COVERAGE,0.842 of eligible series-days 2023-2026
+D,accessor yld(),MEASURED_COVERAGE,0.000 of eligible series-days 2023-2026
+D,accessor kospi(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor vkospi(),MEASURED_COVERAGE,0.986 of eligible series-days 2023-2026
+D,accessor usdkrw(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor ktb3y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor ktb10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor us3m(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor us2y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor us10y(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor vix(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor dxy(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor bok(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026
+D,accessor krwrate(),MEASURED_COVERAGE,1.000 of eligible series-days 2023-2026

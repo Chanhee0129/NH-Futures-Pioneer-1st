@@ -798,6 +798,58 @@ def llm_budget():
 app.mount("/static", StaticFiles(directory=str(FRONT)), name="static")
 
 
+@app.get("/api/cost_aware")
+def cost_aware_factors():
+    """Cost-aware LLM factor discovery for Korean futures (caf-1.0): factors, validation, evaluation, tests, selection."""
+    import csv as _csv
+    rep = PKG / "reports" / "cost_aware_factors"
+    TEXT = {"factor_id", "experiment_group", "group", "class", "policy", "timing", "E4_timing", "formula_dsl", "formula_raw", "factor_name",
+            "economic_hypothesis", "economic_mechanism", "declared_direction", "fail_stage", "V1", "V2", "V3", "V4", "V5", "V6", "V1_reason",
+            "V2_reason", "V2_warnings", "V4_duplicate_of", "V4_most_correlated", "nh_computability", "accessors", "output_dimension",
+            "execution_timing_E4", "related_research", "failure_conditions", "expected_signal_persistence", "turnover_rationale",
+            "transaction_cost_considerations", "product", "asset_class", "study_group", "item", "status", "source_or_reason", "fold", "basis",
+            "instrument", "execution_contract", "test_fold", "is_E4", "paper_id", "title", "authors", "venue", "doi_or_arxiv", "topic", "verified",
+            "korea_applicability", "first_date", "last_date", "nh_status_reason", "C5_bp", "roll_cost", "code", "margin", "listed_now",
+            "nh_connected_series", "eligible_last_session", "bh_sig_pos", "suggested_holding_days", "declared_horizon", "lookback_days"}
+
+    def rows(name, keep=None, where=None, limit=50000):
+        f = rep / name
+        if not f.exists():
+            return []
+        out = []
+        for r in _csv.DictReader(f.open(encoding="utf-8")):
+            if where and not where(r):
+                continue
+            r = {k: r.get(k) for k in keep} if keep else dict(r)
+            for k, v in r.items():
+                if k not in TEXT and v not in (None, ""):
+                    try:
+                        r[k] = float(v)
+                    except ValueError:
+                        pass
+                elif v == "":
+                    r[k] = None
+            out.append(r)
+            if len(out) >= limit:
+                break
+        return out
+    bkeep = ("factor_id", "group", "class", "policy", "timing", "is_E4", "horizon", "sharpe_gross", "sharpe_C0", "sharpe_C1", "sharpe_C2",
+             "sharpe_C3", "sharpe_C4", "ann_C3", "turnover", "holding_days", "breakeven_bp", "mdd_C3", "folds_positive_C3", "trades", "gross_exposure",
+             "nw_t_C3", "max_instrument_pnl_share")
+    sel = art("cost_aware_factors/selection.json", {})
+    return J({"config": read_json(CONFIGS / "cost_aware_factors.json", {}), "features": art("cost_aware_factors/features_summary.json", {}),
+              "factors": rows("ALL_FACTORS.csv"), "validation": rows("FACTOR_VALIDATION_RESULTS.csv"),
+              "backtest": rows("FACTOR_BACKTEST_RESULTS.csv", bkeep, lambda r: r["is_E4"] == "True"),
+              "timing": rows("FACTOR_BACKTEST_RESULTS.csv", ("factor_id", "group", "class", "policy", "timing", "sharpe_gross", "sharpe_C3"), lambda r: r["policy"] in ("P0", "P2")),
+              "ic": rows("FACTOR_IC_RESULTS.csv"), "decay": rows("FACTOR_SIGNAL_DECAY.csv"),
+              "groups": rows("EXPERIMENT_GROUP_COMPARISON.csv"), "classes": rows("ASSET_CLASS_COMPARISON.csv"),
+              "tests": read_json(rep / "HYPOTHESIS_TESTS.json", {}), "selection": {k: v for k, v in sel.items()},
+              "selected": read_json(rep / "SELECTED_FACTORS.json", {}), "nh": art("cost_aware_factors/nh_feasibility.json", {}),
+              "robust": rows("ROBUSTNESS_BY_REGIME.csv"), "universe": rows("ASSET_CLASS_UNIVERSE.csv"), "availability": rows("DATA_AVAILABILITY_MATRIX.csv"),
+              "costs": rows("TRANSACTION_COST_MATRIX.csv"), "papers": rows("PAPER_EVIDENCE.csv", ("paper_id", "title", "authors", "venue", "year", "doi_or_arxiv", "topic", "verified", "korea_applicability")),
+              "verdict": read_json(rep / "VERDICT.json", {}), "generation": rows("FACTOR_GENERATION_COSTS.csv")})
+
+
 @app.get("/")
 def index():
     return FileResponse(FRONT / "index.html")

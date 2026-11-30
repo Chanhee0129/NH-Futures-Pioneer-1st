@@ -166,7 +166,10 @@ def validate(D: engine.Data, facs: list[dict], llm_limits: bool = True, train=("
         r["execution_timing_E4"] = engine.timing_of(expr)
         # V4 redundancy
         key = (f["experiment_group"], g)
-        canon = cdsl.canonical(cdsl.parse(expr, max_nodes=200, max_depth=14, max_chars=2000))
+        # exact duplicate = identical AST including every constant (mathematically the same formula); constant multiples
+        # and sign flips are caught by |corr| >= 0.999 below. (dsl.canonical ignores constants, i.e. treats different
+        # windows as the same structure, which is not a duplicate in the brief's sense.)
+        canon = ast.dump(ast.parse(expr.replace(" ", ""), mode="eval"), annotate_fields=False)
         E = D.elig[g].reindex(columns=sc.columns).fillna(False)
         z = engine.ts_z(sc) if g in engine.TS_GROUPS else engine.cs_z(sc, E)
         zt = z.where(E).loc[tr].stack()
@@ -188,6 +191,8 @@ def validate(D: engine.Data, facs: list[dict], llm_limits: bool = True, train=("
                 if len(j) > 100:
                     cs.append(abs(j.iloc[:, 0].rank().corr(j.iloc[:, 1].rank())))
             b1c = max(cs) if cs else None
+        if dup is None and maxc >= 0.999:
+            dup = f"{red} (|corr| {maxc:.4f}: constant multiple / sign flip)"
         r |= {"V4": "FAIL" if dup else "PASS", "V4_duplicate_of": dup, "V4_max_abs_corr_same_arm": round(maxc, 3) if maxc else None,
               "V4_most_correlated": red, "V4_redundant_warning": bool(maxc >= 0.95), "V4_max_abs_corr_B1": None if b1c is None else round(b1c, 3)}
         seen.setdefault(key, {})[f["factor_id"]] = (canon, zt)

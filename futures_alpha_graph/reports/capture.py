@@ -42,6 +42,11 @@ PAGES = [
     ("20_china_portfolio_card", "#/portfolio", None, False),
     ("21_china_backtest_card", "#/backtest/BASE-TSMOM-CL", None, False),
     ("22_china_library_card", "#/library", None, False, "China Paper Replication"),
+    ("23_costaware_overview", "#/overview", None, False, "Cost-aware LLM Factor Discovery"),
+    ("24_costaware_discovery_lab", "#/discovery", None, False, "Factor Discovery Lab"),
+    ("25_costaware_knowledge_graph", "#/kgraph", None, False, "Knowledge Graph"),
+    ("26_costaware_backtest", "#/backtest/BASE-TSMOM-CL", None, False, "B0–B4"),
+    ("27_costaware_portfolio_live", "#/portfolio", None, False, "Cost-aware"),
     ("17_lowcost_universe_card", "#/universe/MGC", None, False, "국내 선물 거래비용"),
     ("18_lowcost_backtest_card", "#/backtest/BASE-TSMOM-CL", None, False, "저비용 Universe별"),
 ]

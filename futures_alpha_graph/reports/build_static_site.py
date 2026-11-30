@@ -121,6 +121,7 @@ def build():
     get("/api/track1/paper40")
     get("/api/track1/lowcost")
     get("/api/china")
+    get("/api/cost_aware")
     ts = get("/api/tracks/summary")
     for book in ((ts or {}).get("track_a") or {}):
         for arm, variants in ts["track_a"][book].get("multi", {}).items():
@@ -143,6 +144,7 @@ def build():
     shutil.copytree(FRONT / "vendor", SITE / "vendor")
     shutil.copy2(FRONT / "app.js", SITE / "app.js")
     shutil.copy2(FRONT / "china.js", SITE / "china.js")
+    shutil.copy2(FRONT / "costaware.js", SITE / "costaware.js")
     shutil.copy2(FRONT / "styles.css", SITE / "styles.css")
     html = (FRONT / "index.html").read_text(encoding="utf-8")
     html = html.replace('href="/static/', 'href="./').replace('src="/static/', 'src="./')

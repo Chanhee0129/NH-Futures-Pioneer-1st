@@ -1,0 +1,168 @@
+{
+ "generated_at": "2026-11-30T13:34:19+09:00",
+ "study": "caf-1.0",
+ "sources": [
+  {
+   "name": "KRX futures via data.go.kr FSC derivative API",
+   "use": "panel reused from Track 1 (not re-downloaded)",
+   "licence": "KOGL type 4: raw rows not committed"
+  },
+  {
+   "name": "FRED",
+   "series": [
+    "DGS3MO",
+    "DGS2",
+    "DGS10",
+    "DFF",
+    "SOFR",
+    "VIXCLS",
+    "DTWEXBGS",
+    "DEXKOUS",
+    "DEXJPUS",
+    "DEXUSEU"
+   ],
+   "licence": "public; raw CSV not committed",
+   "lags": {
+    "DGS3MO": 2,
+    "DGS2": 2,
+    "DGS10": 2,
+    "DFF": 2,
+    "SOFR": 2,
+    "VIXCLS": 2,
+    "DTWEXBGS": 10,
+    "DEXKOUS": 10,
+    "DEXJPUS": 10,
+    "DEXUSEU": 10
+   }
+  },
+  {
+   "name": "Bank of Korea base rate page",
+   "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643"
+  },
+  {
+   "name": "data.go.kr stock price API",
+   "status": "NOT REGISTERED for the project key (403)"
+  },
+  {
+   "name": "costs",
+   "use": "Track 1 low-cost cost_daily (corrected ticks, NH online commission)"
+  }
+ ],
+ "raw_files": {
+  "fred": 10,
+  "bok": 1
+ },
+ "features_summary": {
+  "generated_at": "2026-11-30T12:45:56+09:00",
+  "dates": [
+   "2020-01-03",
+   "2026-11-26"
+  ],
+  "sessions": 1693,
+  "series_main": 381,
+  "group_products": {
+   "A": 22,
+   "B": 5,
+   "C": 4,
+   "D": 338
+  },
+  "eligible_median_per_day": {
+   "A": 5.0,
+   "B": 2.0,
+   "C": 3.0,
+   "D": 102.0
+  },
+  "eligible_products_ever": {
+   "A": 22,
+   "B": 3,
+   "C": 3,
+   "D": 257
+  },
+  "global_coverage": {
+   "kospi": 1.0,
+   "vkospi": 0.9899586532782044,
+   "usdkrw": 1.0,
+   "ktb3y": 1.0,
+   "ktb10y": 1.0,
+   "us3m": 1.0,
+   "us2y": 1.0,
+   "us10y": 1.0,
+   "vix": 1.0,
+   "dxy": 1.0,
+   "bok": 1.0,
+   "krwrate": 1.0
+  },
+  "global_last": {
+   "kospi": 727.08,
+   "vkospi": 58.45,
+   "usdkrw": 1342.7,
+   "ktb3y": 3.6130302028767103,
+   "ktb10y": 3.7721270246323213,
+   "us3m": 4.36,
+   "us2y": 4.63,
+   "us10y": 4.91,
+   "vix": 26.36,
+   "dxy": 122.8617,
+   "bok": 3.25,
+   "krwrate": 3.2726387130408883
+  },
+  "seconds": 12.5
+ },
+ "not_committed": [
+  "artifacts/cost_aware_factors/raw/",
+  "artifacts/cost_aware_factors/*.pkl",
+  "artifacts/track1_dataset/ (panel)"
+ ],
+ "committed_outputs": {
+  "reports/cost_aware_factors/ALL_FACTORS.csv": "0ad72b6fd62ea07072d62b42603484483c66c58f9b393f0cf2b08c4ddfb8104e",
+  "reports/cost_aware_factors/ASSET_CLASS_COMPARISON.csv": "6e28ca833f697c7451ab3abac3b03d16d5452c9d2894bc6d530db4f58bb973b7",
+  "reports/cost_aware_factors/ASSET_CLASS_UNIVERSE.csv": "e2ff8bda1944358868ceb7366e6022fea057c602897c9f474523a865bf58b255",
+  "reports/cost_aware_factors/B2_VANILLA_FACTORS.json": "0fd9541e8e06cfbc52f09205bfd88fb653120e71be3a5aed87a6bf936f5293bc",
+  "reports/cost_aware_factors/B3_FINANCE_AWARE_FACTORS.json": "69b2df01dbc655dd3624db0e9be03f99b6984c645b544f012d11ec797c3588bd",
+  "reports/cost_aware_factors/B4_COST_AWARE_FACTORS.json": "b2cdff14e8a3e6c830fd01cf90fdf111ee9bf7dea8238f3dab0e85c87ec1588f",
+  "reports/cost_aware_factors/DATA_AVAILABILITY_MATRIX.csv": "89fd45ee7855149d294f28ca989e39c9496a27cf8c2e56c2f029b5c9f1a6f685",
+  "reports/cost_aware_factors/DATA_SOURCE_AUDIT.md": "1eccf353320dfbc8a9b26e389e498685970a09e960156124e297096bf0861c77",
+  "reports/cost_aware_factors/DEMO_READINESS.md": "b84296630aaa4defa8ea5f39241cd29472eb1357b94e34557f928c97e1d4a3c3",
+  "reports/cost_aware_factors/EXPERIMENT_GROUP_COMPARISON.csv": "68db85e0907a394341ef6d9a7d9adc8cb948296602f9d3505d29766244186833",
+  "reports/cost_aware_factors/FACTOR_BACKTEST_RESULTS.csv": "42b63a586b6f02d0e50a410c5343fcf6bccb4b3c8733f39a835a7189bdba52d0",
+  "reports/cost_aware_factors/FACTOR_GENERATION_COSTS.csv": "510c1e44f7b20df1f6f9da0ca7ac56c42ccff5129d2597e8ef61a64edfa32400",
+  "reports/cost_aware_factors/FACTOR_IC_RESULTS.csv": "00ceda4540639a08615e23f3c52e00bdce859a3a6cf48bbeecec9e560c0a3839",
+  "reports/cost_aware_factors/FACTOR_MULTIPLE_TESTING.csv": "17dd72b5d8b888631e25165f043316037e5382e7bb8e99e9922f53683eab7552",
+  "reports/cost_aware_factors/FACTOR_REJECTION_REPORT.md": "99f06a97c82a7881d783b9f9a2ec2ae169d2e26b4db35c9be64b446f1308a775",
+  "reports/cost_aware_factors/FACTOR_SIGNAL_DECAY.csv": "6c80dac01401f3afe0b72035e953f97c7de87fc08c05b512c42eb0587efe0bf6",
+  "reports/cost_aware_factors/FACTOR_VALIDATION_RESULTS.csv": "0c2fe39cbe44332f97536aa6e7ea27446e5a1ea00b5887f765929dbc9f0559fa",
+  "reports/cost_aware_factors/FINAL_PORTFOLIO_CONFIG.json": "01d212bec7d17c77dceee76de8ff74d68b9b3ad11973ef86367d0ad0be41e953",
+  "reports/cost_aware_factors/FINAL_RECOMMENDATION.md": "e5a98c97384da25c2306d5b60b06cf63a336c6f9c1d800d06f3739cfb751063e",
+  "reports/cost_aware_factors/FINAL_REPORT.md": "48338d97beaed6f6e360397f893bc52f878553382239dc9aea02a5cd32512961",
+  "reports/cost_aware_factors/FINAL_RUNBOOK.md": "3586f08f1660756a49b93f8d3c8c82ebf77ca29c6094563e806e7ea5485d4ad6",
+  "reports/cost_aware_factors/FINANCIAL_KNOWLEDGE_BASE.md": "cba70d0009e45845cbca03506c3b7c19d3d72f9901b5db07542f77904789dfc4",
+  "reports/cost_aware_factors/FORWARD_TEST_PROTOCOL.md": "ad85f8bdc0c80797430d0afd31ee4467e8bcd3bcf6da71e352d76e83d3c43a17",
+  "reports/cost_aware_factors/HYPOTHESIS_TESTS.json": "1507c4314d7b78ec6dcada9a37b28f7f5cbcdd67fb3fccd1cea0ce40f29aff92",
+  "reports/cost_aware_factors/KNOWLEDGE_PROMPT_PACKS.json": "fdec7b1441c00778837ae6cf34884aa2d2094c1eeffbec3536d85f619e34797f",
+  "reports/cost_aware_factors/KR_FINANCIAL_FEATURE_SCHEMA.json": "0abc6cc0d1dbfbaaf40254acda2eb5406db5911f8ad360fbdb4f94145175e9ad",
+  "reports/cost_aware_factors/LITERATURE_REVIEW.md": "fea283aa16178a1fdae26fc7774d4579571b60faad2b5e1591c944a769169d07",
+  "reports/cost_aware_factors/NH_EXECUTION_FEASIBILITY.md": "5e8029ac680ea37369472099cf9bf545643404e4d89005e073fa174306b52095",
+  "reports/cost_aware_factors/NH_INTEGER_CONTRACT_CHECK.csv": "2434fa13136c739cbda2e705221114388ed237e3eaa53afe8cfe558599d87e09",
+  "reports/cost_aware_factors/NH_LAST_SESSION_SIGNALS.csv": "3e611c8703f869f44beda23efd081b9a2888e8113f670f8f9fcfb74189f3e885",
+  "reports/cost_aware_factors/PAPER_EVIDENCE.csv": "02bb352b615db8ea5edc251d30df35a79a037e2c32bb15c3515ab483e22bbfe7",
+  "reports/cost_aware_factors/PROMPTS_USED.md": "1888f4c90209a5e6154777fc83760b036d73c139c2fa009428b8e3070400098d",
+  "reports/cost_aware_factors/REPRODUCTION_COMMANDS.md": "37542059d71345e0940ed5ac86c3b2c41315e3afdf6e25f48115a216d6933bb6",
+  "reports/cost_aware_factors/RESEARCH_HYPOTHESES.md": "3df517f02ff9fa604058b2fd8d743e78fbf990beb4a3b585703c8da926b473c3",
+  "reports/cost_aware_factors/RESEARCH_METHOD.md": "9d0bbbc77d356cb12483e09a8d06335beed48be5a241a0aaf34f9dc57edde372",
+  "reports/cost_aware_factors/RESEARCH_PROTOCOL.json": "5fe93a0e483f10bf08843d4c5285c061a77813d48058d2c3fd7564b9bf650c1e",
+  "reports/cost_aware_factors/ROBUSTNESS_BY_REGIME.csv": "c36892847014d377c42c492cf03e19cde3a65971ad5ec21385c9d7f8b5724d22",
+  "reports/cost_aware_factors/ROBUSTNESS_REPORT.md": "4943c4b5bebc54d768501d8534f63c0ffe32bfd9ca08c9b6489cbef7ed819481",
+  "reports/cost_aware_factors/SELECTED_FACTORS.json": "68ad09e15bac800b445ca0a9b8c5c9a264ac49a1a343945f62e35d05a3be7d4f",
+  "reports/cost_aware_factors/SELECTION_RESULTS.csv": "daabcd5dbaa16c3a1436fb4345171ec825bd5da20d14a322d0cc8407fc824c4a",
+  "reports/cost_aware_factors/STATISTICAL_TEST_REPORT.md": "1edaa3142d7ad56456c40d6fcb9805f342b8a845b7b6441f28fab1ad5ba0c37a",
+  "reports/cost_aware_factors/TRANSACTION_COST_MATRIX.csv": "12f06a2dce7a527fef4c617c963132322964edca00b0056912da9516bfc0ca21",
+  "reports/cost_aware_factors/TRANSACTION_COST_SENSITIVITY.csv": "00cdbd800d32665e80284edf41c4de46ed7806429f962f4e4e5b9b0f1d48ecdc",
+  "reports/cost_aware_factors/TURNOVER_ANALYSIS.csv": "3575c0334e94dc63ab057caa17f6a0ee11b65f83035592c118ba50e960427f9a",
+  "reports/cost_aware_factors/VERDICT.json": "41b1ff0a19cefbe4bf589b4a80d9468a42021c8d5be7ebed5735f4505da5ef4a",
+  "reports/cost_aware_factors/WALK_FORWARD_RESULTS.csv": "f98f8afb990ae4dfcf9774fbfe93d66936cd614dbe507d3d39ba55e6df752bac"
+ },
+ "llm_api_cost_usd": 0,
+ "nh_orders": 0,
+ "nh_calls_this_study": 0,
+ "paid_data_usd": 0
+}

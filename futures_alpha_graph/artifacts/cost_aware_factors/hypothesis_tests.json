@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-11-30T13:33:46+09:00",
+  "conventions": "intention-to-treat (ITT) for Sharpe metrics = every generated factor counts, an invalid one as 0\n(no trade); turnover and break-even cost are only defined for evaluated factors (an invalid factor does not trade,\nso counting it as zero turnover would reward invalid output) and use valid factors.",
+  "H1": {
+    "primary_gross_sharpe_ITT": {
+      "n_a": 40,
+      "n_b": 40,
+      "median_a": 0.0,
+      "median_b": 0.0,
+      "diff": 0.0,
+      "p_one_sided": 1.0
+    },
+    "validity_rate": {
+      "B2": 0.6,
+      "B3": 0.275,
+      "B4": 0.325
+    },
+    "validity_fisher_B3_vs_B2": 0.9992835630879388,
+    "abs_rank_ic_valid": {
+      "n_a": 11,
+      "n_b": 24,
+      "median_a": 0.0142054469999042,
+      "median_b": 0.012546602400603249,
+      "diff": 0.0016588445993009505,
+      "p_one_sided": 0.26907309269073093
+    },
+    "direction_agreement_valid": {
+      "n_a": 11,
+      "n_b": 24,
+      "median_a": 0.75,
+      "median_b": 0.375,
+      "diff": 0.375,
+      "p_one_sided": 0.32926707329267074
+    }
+  },
+  "H2": {
+    "primary_net_sharpe_C3_P0_ITT": {
+      "n_a": 40,
+      "n_b": 40,
+      "median_a": 0.0,
+      "median_b": 0.0,
+      "diff": 0.0,
+      "p_one_sided": 1.0
+    },
+    "turnover_P0_valid_lower": {
+      "n_a": 13,
+      "n_b": 11,
+      "median_a": 0.3026698159417772,
+      "median_b": 1.0754804559807714,
+      "diff": -0.7728106400389941,
+      "p_one_sided": 0.009799020097990201
+    },
+    "breakeven_P0_valid_higher": {
+      "n_a": 13,
+      "n_b": 11,
+      "median_a": 2.4216517649212346,
+      "median_b": 2.83858037132786,
+      "diff": -0.4169286064066253,
+      "p_one_sided": 0.3982601739826017
+    },
+    "net_sharpe_C3_P2_ITT": {
+      "n_a": 40,
+      "n_b": 40,
+      "median_a": 0.0,
+      "median_b": 0.0,
+      "diff": 0.0,
+      "p_one_sided": 1.0
+    },
+    "net_sharpe_C3_P0_valid_only": {
+      "n_a": 13,
+      "n_b": 11,
+      "median_a": -0.5238682707333472,
+      "median_b": -1.3186592952510738,
+      "diff": 0.7947910245177267,
+      "p_one_sided": 0.10208979102089791
+    },
+    "declared_holding_days_median": {
+      "B2": 5.0,
+      "B3": 5.0,
+      "B4": 10.0
+    },
+    "B4_vs_B2_net_sharpe_C3_P0_ITT": {
+      "n_a": 40,
+      "n_b": 40,
+      "median_a": 0.0,
+      "median_b": -0.01122200000306875,
+      "diff": 0.01122200000306875,
+      "p_one_sided": 0.0031996800319968005
+    }
+  },
+  "H3": {
+    "net_sharpe_C3_P2_valid": {
+      "n_a": 32,
+      "n_b": 152,
+      "median_a": -0.3169272765016558,
+      "median_b": -0.5657518884849222,
+      "diff": 0.24882461198326639,
+      "p_one_sided": 0.007999200079992
+    },
+    "by_class": {
+      "A": {
+        "n_a": 8,
+        "n_b": 38,
+        "median_a": 0.15258874970990835,
+        "median_b": -0.30150039648735394,
+        "diff": 0.45408914619726226,
+        "p_one_sided": 0.03499125218695326
+      },
+      "B": {
+        "n_a": 10,
+        "n_b": 38,
+        "median_a": -0.2567410978400032,
+        "median_b": -0.7125837187734474,
+        "diff": 0.4558426209334442,
+        "p_one_sided": 0.02599350162459385
+      },
+      "C": {
+        "n_a": 4,
+        "n_b": 38,
+        "median_a": 0.08330203574778561,
+        "median_b": -0.23374411792879618,
+        "diff": 0.3170461536765818,
+        "p_one_sided": 0.08197950512371907
+      },
+      "D": {
+        "n_a": 10,
+        "n_b": 38,
+        "median_a": -1.002782025052327,
+        "median_b": -2.0962556967808976,
+        "diff": 1.0934736717285707,
+        "p_one_sided": 0.13421644588852788
+      }
+    }
+  },
+  "H4": {
+    "spearman_autocorr_vs_net_sharpe": {
+      "rho": 0.7673089169616277,
+      "p": 1.5491937903851406e-15,
+      "n": 74
+    },
+    "P1_20_vs_P0": {
+      "n": 74,
+      "median_diff": 1.5772845048693565,
+      "p_one_sided": 5.425477328007426e-13
+    },
+    "P2_vs_P0": {
+      "n": 74,
+      "median_diff": 0.32521027287077686,
+      "p_one_sided": 1.2730841367775563e-12
+    },
+    "P3_vs_P0": {
+      "n": 74,
+      "median_diff": 1.9632845444861817,
+      "p_one_sided": 1.203906928589273e-13
+    },
+    "median_net_sharpe_by_policy_D_valid": {
+      "P0": -1.753,
+      "P1_10": -0.416,
+      "P1_20": -0.453,
+      "P1_5": -0.861,
+      "P2": -1.215,
+      "P3": 0.0,
+      "P4": -1.623
+    }
+  },
+  "H5": {
+    "share_stable_economic": 0.7647058823529411,
+    "share_stable_random": 0.75,
+    "n_economic": 153,
+    "n_random": 36,
+    "fisher_p_one_sided": 0.5028010624939001,
+    "share_stable_by_group": {
+      "B0": 0.83,
+      "B1": 0.833,
+      "B2": 0.73,
+      "B3": 0.765,
+      "B4": 0.714,
+      "R0": 0.75
+    }
+  },
+  "multiple_testing": {
+    "tests": 282,
+    "nominal_p05_positive": 4,
+    "bh_q10_positive": 0,
+    "bh_significant": []
+  },
+  "reality_check_P0_C3": {
+    "K": 282,
+    "T": 952,
+    "best_mean_daily": 0.0003379754223828371,
+    "best_ann_sharpe": 0.9844037024154058,
+    "p_value": 0.9955022488755623
+  },
+  "reality_check_all_policies_C3": {
+    "K": 1974,
+    "T": 952,
+    "best_mean_daily": 0.002012466040266473,
+    "best_ann_sharpe": 1.4140695882034333,
+    "p_value": 0.008991008991008992
+  }
+}
