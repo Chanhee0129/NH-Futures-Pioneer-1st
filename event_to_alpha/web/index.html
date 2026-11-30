@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event-to-Alpha</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="t">EVENT-TO-ALPHA</div><div class="s">US events → KR financial futures</div></div>
+    <nav class="nav" id="nav">
+      <a href="#/overview" data-p="overview"><span class="n">01</span>Overview</a>
+      <a href="#/events" data-p="events"><span class="n">02</span>Event Explorer</a>
+      <a href="#/graph" data-p="graph"><span class="n">03</span>Cross-Market Graph</a>
+      <a href="#/query" data-p="query"><span class="n">04</span>Query Lab</a>
+      <a href="#/basket" data-p="basket"><span class="n">05</span>Basket Lab</a>
+      <a href="#/backtest" data-p="backtest"><span class="n">06</span>Backtest</a>
+      <a href="#/attribution" data-p="attribution"><span class="n">07</span>Attribution</a>
+      <a href="#/api" data-p="api"><span class="n">08</span>Data API</a>
+      <a href="#/live" data-p="live"><span class="n">09</span>Live Signal</a>
+      <a href="#/library" data-p="library"><span class="n">10</span>Research Library</a>
+    </nav>
+    <div class="envtag">RESEARCH · NO ORDERS<br>REAL/DEMO 주문 차단</div>
+  </aside>
+  <main class="main">
+    <div class="top"><h1 id="title">Overview</h1><span class="sub" id="subtitle"></span></div>
+    <div class="page" id="page"></div>
+  </main>
+</div>
+<script src="/static/vendor/cytoscape.min.js"></script>
+<script src="/static/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

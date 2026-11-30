@@ -30,7 +30,7 @@ BASE = "https://data.gdeltproject.org/gdeltv3/gfg/alpha/{ts}.LINKS.TXT.gz"
 NEWS = C.DATA / "news" / "gfg"
 LOG = C.DATA / "news" / "gfg_log.jsonl"
 PLAN = C.CONFIGS / "news_day_samples.json"
-MAX_BYTES_PER_SEC = 5_000_000   # throttle: leave bandwidth for other sessions' live NH streams
+MAX_BYTES_PER_SEC = 20_000_000   # throttle: leave bandwidth for other sessions' live NH streams
 FRONT = set(C.GFG_FRONTPAGES)
 
 
@@ -105,7 +105,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["link_text"] = df.link_text.str.replace(r"\s+", " ", regex=True).str.strip()
     df = df[(df.link_text.str.len() >= 25) & (df.link_text.str.count(" ") >= 3)]
-    df = df[~df.link_text.str.contains(r"^(Sign in|Subscribe|Log in|Skip to|Advertisement|Cookie)", case=False, regex=True)]
+    df = df[~df.link_text.str.contains(r"^(?:Sign in|Subscribe|Log in|Skip to|Advertisement|Cookie)", case=False, regex=True)]
     df = df.sort_values("link_perc").drop_duplicates(["frontpage", "link_text"])
     return df
 
@@ -150,8 +150,10 @@ def collect_day(kr_date: str) -> dict:
     return rec
 
 
-def collect(sample: str) -> None:
+def collect(sample: str, reverse: bool = False) -> None:
     days = json.loads(PLAN.read_text(encoding="utf-8"))[sample]
+    if reverse:  # second worker walks the same pre-registered list from the end (no change to the sample)
+        days = days[::-1]
     LOG.parent.mkdir(parents=True, exist_ok=True)
     for i, d in enumerate(days):
         rec = collect_day(d)
@@ -167,4 +169,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "plan":
         print(plan())
     elif sys.argv[1] == "collect":
-        collect(sys.argv[2])
+        collect(sys.argv[2], reverse=len(sys.argv) > 3 and sys.argv[3] == "reverse")

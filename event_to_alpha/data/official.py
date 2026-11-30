@@ -136,13 +136,14 @@ def fomc() -> list[dict]:
             h = int(m.group(1)) % 12 + (12 if m.group(3) == "p" else 0)
             hhmm = f"{h:02d}:{m.group(2)}"
         title = re.search(r"<title>(.*?)</title>", html, re.S)
-        title = re.sub(r"\s+", " ", title.group(1)).strip() if title else ""
+        title = re.sub(r"\s+", " ", title.group(1)).strip().replace("&quot;", '"').replace("&#39;", "'") if title else ""
         body = re.sub(r"<[^>]+>", " ", html)
         is_policy = bool(re.search(r"Federal Open Market Committee|FOMC statement|federal funds rate", body[:20000], re.I))
         if not is_policy:
             continue
         rate = re.search(r"target range for the federal funds rate (?:at|to) ([\d\s/\-–to]+?) percent", body)
-        out.append({"event_type": "FOMC_STATEMENT", "shock_type": "MONETARY_POLICY", "series_id": page,
+        et = "FOMC_STATEMENT" if "issues FOMC statement" in title else "FED_OTHER_POLICY_RELEASE"
+        out.append({"event_type": et, "shock_type": "MONETARY_POLICY", "series_id": page,
                     "release_date": f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:]}", "release_time_et": hhmm or "14:00",
                     "time_source": "statement page" if hhmm else "ASSUMED 14:00", "title": title,
                     "fed_funds_target_text": rate.group(1).strip() if rate else None, "source_url": url,
@@ -162,7 +163,7 @@ def map_to_kr(ev: pd.DataFrame, kr_days: pd.DatetimeIndex) -> pd.DataFrame:
     ts = [pd.Timestamp(f"{d} {t}", tz="America/New_York").tz_convert("UTC") for d, t in zip(ev.release_date, ev.release_time_et)]
     ev = ev.copy()
     ev["released_at_utc"] = ts
-    cut = pd.Series([pd.Timestamp(f"{d.date()} {C.INFO_CUTOFF_KST}", tz="Asia/Seoul").tz_convert("UTC") for d in kr_days], index=kr_days)
+    cut = pd.Series([pd.Timestamp(f"{d.date()} {C.INFO_CUTOFF_KST}", tz="Asia/Seoul").tz_convert("UTC") for d in kr_days], index=kr_days).sort_index()
     kd = []
     for t in ev.released_at_utc:
         nxt = cut[cut > t]
