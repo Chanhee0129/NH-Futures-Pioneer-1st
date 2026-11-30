@@ -1,0 +1,20 @@
+{
+  "protocol_version": "e2a-protocol-1.0",
+  "amendments": [
+    {
+      "id": "A1",
+      "recorded_at_kst": "2026-12-01 01:20",
+      "before_results": true,
+      "change": "gap_ret removed from every arm's predictive features (B0..B4).",
+      "reason": "Look-ahead: gap_ret = open_t / prev_close - 1 requires the opening-auction price, but the backtest enters AT that price (08:45). It cannot be known when the order must be submitted. The already-priced check is kept as a descriptive event study (gap vs open->close), not as a model input.",
+      "consequence": "The planned NH live variant (09:05 entry after the open) could use the gap; that variant has no historical intraday data and stays NOT_RUN."
+    },
+    {
+      "id": "A2",
+      "recorded_at_kst": "2026-12-01 01:20",
+      "before_results": true,
+      "change": "NEWS_COMMON = union of the collected pre-registered samples (pilot30 and sample240 are both np.linspace grids and are not nested).",
+      "reason": "The frozen text said 'pilot30 subset of sample240'; that is false for two independent linspace grids. Both remain return-blind calendar rules."
+    }
+  ]
+}
