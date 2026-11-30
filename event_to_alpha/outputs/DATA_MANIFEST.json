@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-11-30T17:02:46.899893+00:00",
+  "protocol": "e2a-protocol-1.0",
+  "market": {
+    "krx_source": "data.go.kr FSC GetDerivativeProductInfoService_V2 (reused Track 1 panel, KOGL type 4)",
+    "krx_rows": 6772,
+    "kr_days": 1693,
+    "first": "2020-01-03",
+    "last": "2026-11-26",
+    "assets": {
+      "MINI_KOSPI200": {
+        "rows": 1693,
+        "valid_oc": 1693,
+        "valid_gap": 1692,
+        "roll_days": 82
+      },
+      "KTB3": {
+        "rows": 1693,
+        "valid_oc": 1693,
+        "valid_gap": 1692,
+        "roll_days": 27
+      },
+      "KTB10": {
+        "rows": 1693,
+        "valid_oc": 1693,
+        "valid_gap": 1692,
+        "roll_days": 27
+      },
+      "USDKRW": {
+        "rows": 1693,
+        "valid_oc": 1693,
+        "valid_gap": 1692,
+        "roll_days": 83
+      }
+    },
+    "us_source": "FRED SP500/NASDAQ100/DGS2/DGS10/VIXCLS (downloaded 2026-11-30) + NH overseas DX continuous (reused)",
+    "us_first": "2019-06-03",
+    "us_last": "2026-11-27"
+  },
+  "official": {
+    "n_events": 834,
+    "by_type": {
+      "JOBLESS_CLAIMS": 358,
+      "CPI": 83,
+      "PPI": 83,
+      "PCE": 83,
+      "NFP": 83,
+      "FOMC_STATEMENT": 57,
+      "FOMC_MINUTES": 47,
+      "GDP": 29,
+      "FED_OTHER_POLICY_RELEASE": 11
+    },
+    "first": "2019-12-05",
+    "last": "2026-11-25",
+    "source": "ALFRED vintage first prints (no key) + federalreserve.gov statement/minutes pages"
+  },
+  "news": {
+    "days_planned": 264,
+    "gfg_days_with_rows": 205,
+    "gkg_days": 70,
+    "days_ok": 259,
+    "events_by_source": {
+      "GDELT_GFG_FRONTPAGE": 204,
+      "GDELT_GKG_FALLBACK": 57
+    },
+    "headline_rows_selected": 9361,
+    "gfg_raw_links_scanned": 1817511957,
+    "coverage_by_year": {
+      "2020": {
+        "planned": 39,
+        "llm_ok": 38
+      },
+      "2021": {
+        "planned": 38,
+        "llm_ok": 38
+      },
+      "2022": {
+        "planned": 39,
+        "llm_ok": 39
+      },
+      "2023": {
+        "planned": 37,
+        "llm_ok": 37
+      },
+      "2024": {
+        "planned": 38,
+        "llm_ok": 37
+      },
+      "2025": {
+        "planned": 38,
+        "llm_ok": 35
+      },
+      "2026": {
+        "planned": 35,
+        "llm_ok": 35
+      }
+    }
+  },
+  "llm": {
+    "model": "qwen3:8b-q4_K_M",
+    "prompt_version": "event-intel-1.0",
+    "records": 261,
+    "ok": 259
+  },
+  "files_local_only": {
+    "MARKET_PANEL.parquet": {
+      "sha256": "edb9d95e062cb39c8ed7994d41d8e89527f9f6c3b8c1c0fa2a980b8c9dd84365",
+      "bytes": 1835177,
+      "committed": false
+    },
+    "official_events.parquet": {
+      "sha256": "02d183f43f57f4c9cd23aa8ddbdb31999811af2d812cdb85bb396afbd0b404b1",
+      "bytes": 73549,
+      "committed": false
+    },
+    "EVENT_DATASET.parquet": {
+      "sha256": "fc23e156898ce1a0c163f3026b051da01b04448c510f237b9d8a3c5bf38c1feb",
+      "bytes": 628619,
+      "committed": false
+    },
+    "NEWS_ITEMS.parquet": {
+      "sha256": "69ce76fe29d9c0ac9f9f6c0b8420d24146030444067b3017b9a9049011303b66",
+      "bytes": 1515853,
+      "committed": false
+    },
+    "design.parquet": {
+      "sha256": "43b3b82b80bbc8ef7f9eb1cd8f62973c9281bc697553ea4d8405a810539db81a",
+      "bytes": 1565362,
+      "committed": false
+    },
+    "events.jsonl": {
+      "sha256": "fcbadee390c74a26e9d50d2ab50973099a883a5faaaf15f4f96573284bb99371",
+      "bytes": 2307249,
+      "committed": false
+    }
+  },
+  "recollect": {
+    "fred": "python -m event_to_alpha.data.market fred",
+    "market": "python -m event_to_alpha.data.market build",
+    "official": "python -m event_to_alpha.data.official",
+    "gfg": "python -m event_to_alpha.data.gdelt_gfg collect sample240",
+    "gkg": "python -m event_to_alpha.data.gdelt_gkg collect since 2025-01-01",
+    "events": "python -m event_to_alpha.events.build"
+  }
+}

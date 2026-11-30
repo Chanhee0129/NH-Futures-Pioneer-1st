@@ -1,0 +1,503 @@
+[
+  {
+    "source_node": "US_2Y",
+    "target_node": "KTB3",
+    "economic_mechanism": "global rates spill over to Korean front end (price falls when yields rise)",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_2Y->KTB3",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "-",
+    "estimated_coefficient": -2.734,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -3.646,
+      -1.823
+    ],
+    "standardized_coefficient": -0.4288,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_10Y",
+    "target_node": "KTB10",
+    "economic_mechanism": "global term rates spill over (price falls when yields rise)",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_10Y->KTB10",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "-",
+    "estimated_coefficient": -9.52,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -13.774,
+      -5.267
+    ],
+    "standardized_coefficient": -0.5082,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_10Y",
+    "target_node": "KTB3",
+    "economic_mechanism": "term-rate spillover",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_10Y->KTB3",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "-",
+    "estimated_coefficient": -2.262,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -3.558,
+      -0.965
+    ],
+    "standardized_coefficient": -0.3547,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_SPX",
+    "target_node": "MINI_KOSPI200",
+    "economic_mechanism": "global equity cycle; overnight futures price it before the open",
+    "paper_references": [
+      "R01",
+      "R05",
+      "R06",
+      "R10a"
+    ],
+    "edge_id": "OBS:US_SPX->MINI_KOSPI200",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "+",
+    "estimated_coefficient": 76.153,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      61.087,
+      91.219
+    ],
+    "standardized_coefficient": 0.6265,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_NDX",
+    "target_node": "MINI_KOSPI200",
+    "economic_mechanism": "tech-heavy KOSPI200 co-moves with Nasdaq",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_NDX->MINI_KOSPI200",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "+",
+    "estimated_coefficient": 77.057,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      62.232,
+      91.882
+    ],
+    "standardized_coefficient": 0.6339,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_VIX",
+    "target_node": "MINI_KOSPI200",
+    "economic_mechanism": "risk-off lowers EM equities",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_VIX->MINI_KOSPI200",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "-",
+    "estimated_coefficient": -67.256,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -82.178,
+      -52.334
+    ],
+    "standardized_coefficient": -0.5533,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_DOLLAR",
+    "target_node": "USDKRW",
+    "economic_mechanism": "broad dollar strength lifts USD/KRW",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_DOLLAR->USDKRW",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "+",
+    "estimated_coefficient": 7.571,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -2.833,
+      17.975
+    ],
+    "standardized_coefficient": 0.1752,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_NOT_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_VIX",
+    "target_node": "USDKRW",
+    "economic_mechanism": "risk-off weakens KRW",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_VIX->USDKRW",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "+",
+    "estimated_coefficient": 13.04,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      7.055,
+      19.026
+    ],
+    "standardized_coefficient": 0.3017,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": true,
+    "validation_status": "OBSERVED_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "source_node": "US_2Y",
+    "target_node": "USDKRW",
+    "economic_mechanism": "US rate rise widens differential, KRW weakens",
+    "paper_references": [
+      "R01"
+    ],
+    "edge_id": "OBS:US_2Y->USDKRW",
+    "relation_type": "OBSERVED_ASSOCIATION",
+    "hypothesized_direction": "+",
+    "estimated_coefficient": -2.056,
+    "coefficient_unit": "bp of KR gap_ret per 1 sd of US variable (HAC-OLS, training window)",
+    "confidence_interval": [
+      -10.332,
+      6.221
+    ],
+    "standardized_coefficient": -0.0476,
+    "standardized_note": "slope per 1 sd of the US variable divided by sd of the KR gap (correlation scale)",
+    "holding_horizon": "prev close -> open (already priced)",
+    "n_obs": 249,
+    "train_window": [
+      "2020-01-06",
+      "2021-01-06"
+    ],
+    "sign_consistent_with_hypothesis": false,
+    "validation_status": "OBSERVED_NOT_SIGNIFICANT",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "estimated with data < 2021-01-07"
+  },
+  {
+    "edge_id": "PRED:US_2Y->KTB3",
+    "source_node": "US_2Y",
+    "target_node": "KTB3",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "global rates spill over to Korean front end (price falls when yields rise)",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": 0.00961,
+    "oos_corr": 0.1108,
+    "hit_rate": 0.5114,
+    "clark_west_t": 2.42,
+    "p_one_sided": 0.007838020890026498,
+    "p_holm": 0.06270416712021198,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_10Y->KTB10",
+    "source_node": "US_10Y",
+    "target_node": "KTB10",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "global term rates spill over (price falls when yields rise)",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": 0.0055,
+    "oos_corr": 0.0848,
+    "hit_rate": 0.5191,
+    "clark_west_t": 2.36,
+    "p_one_sided": 0.009092844279317114,
+    "p_holm": 0.0636499099552198,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_10Y->KTB3",
+    "source_node": "US_10Y",
+    "target_node": "KTB3",
+    "relation_type": "VALIDATED_PREDICTIVE_RELATION",
+    "economic_mechanism": "term-rate spillover",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": 0.00766,
+    "oos_corr": 0.0935,
+    "hit_rate": 0.5114,
+    "clark_west_t": 2.58,
+    "p_one_sided": 0.004950155908387099,
+    "p_holm": 0.044551403175483895,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_SPX->MINI_KOSPI200",
+    "source_node": "US_SPX",
+    "target_node": "MINI_KOSPI200",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "global equity cycle; overnight futures price it before the open",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.00423,
+    "oos_corr": 0.0136,
+    "hit_rate": 0.5031,
+    "clark_west_t": 0.54,
+    "p_one_sided": 0.29473748092181906,
+    "p_holm": 1.0,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01",
+      "R05",
+      "R06",
+      "R10a"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_NDX->MINI_KOSPI200",
+    "source_node": "US_NDX",
+    "target_node": "MINI_KOSPI200",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "tech-heavy KOSPI200 co-moves with Nasdaq",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.00425,
+    "oos_corr": 0.0255,
+    "hit_rate": 0.5267,
+    "clark_west_t": 0.97,
+    "p_one_sided": 0.1659297940710962,
+    "p_holm": 0.9955787644265772,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_VIX->MINI_KOSPI200",
+    "source_node": "US_VIX",
+    "target_node": "MINI_KOSPI200",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "risk-off lowers EM equities",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.00931,
+    "oos_corr": -0.0112,
+    "hit_rate": 0.4955,
+    "clark_west_t": -0.34,
+    "p_one_sided": 0.6313975106982628,
+    "p_holm": 1.0,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_DOLLAR->USDKRW",
+    "source_node": "US_DOLLAR",
+    "target_node": "USDKRW",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "broad dollar strength lifts USD/KRW",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.00389,
+    "oos_corr": -0.0106,
+    "hit_rate": 0.4913,
+    "clark_west_t": -0.32,
+    "p_one_sided": 0.6238409897279751,
+    "p_holm": 1.0,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_VIX->USDKRW",
+    "source_node": "US_VIX",
+    "target_node": "USDKRW",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "risk-off weakens KRW",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.00164,
+    "oos_corr": -0.0466,
+    "hit_rate": 0.508,
+    "clark_west_t": -1.33,
+    "p_one_sided": 0.9087196423948078,
+    "p_holm": 1.0,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  },
+  {
+    "edge_id": "PRED:US_2Y->USDKRW",
+    "source_node": "US_2Y",
+    "target_node": "USDKRW",
+    "relation_type": "PREDICTIVE_TEST_FAILED",
+    "economic_mechanism": "US rate rise widens differential, KRW weakens",
+    "hypothesized_direction": "two-sided (continuation/reversal)",
+    "estimated_coefficient": null,
+    "confidence_interval": null,
+    "holding_horizon": "open -> close (tradeable)",
+    "oos_r2": -0.012,
+    "oos_corr": -0.0048,
+    "hit_rate": 0.5038,
+    "clark_west_t": -0.14,
+    "p_one_sided": 0.5558259881821117,
+    "p_holm": 1.0,
+    "n_oos": 1443,
+    "paper_references": [
+      "R01"
+    ],
+    "validation_status": "NOT_VALIDATED",
+    "source_evidence_ids": [],
+    "counter_evidence_ids": [],
+    "available_at": "walk-forward, expanding window"
+  }
+]

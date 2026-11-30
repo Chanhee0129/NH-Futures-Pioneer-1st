@@ -260,3 +260,11 @@ def test_spec_validation_rejects_unknown_fields_assets_and_code():
     errs = Q.validate_spec(bad)
     assert any("outside fixed universe" in e for e in errs) and any("unknown fields" in e for e in errs)
     assert Q.run(bad)["status"] == "INVALID_SPEC"
+
+
+def test_explicit_constraints_override_llm_spec():
+    llm_spec = {**Q.rule_parse("FOMC 이후 10년 국채선물"), "shock_type": "INFLATION", "date_range": {"start": "2020-01-01", "end": "2026-12-31"},
+                "holding_policy": "INTRADAY_OPEN_CLOSE"}
+    s, notes = Q.enforce_explicit("2019년 FOMC 이후 10년 국채선물 5일 수익률", llm_spec)
+    assert s["date_range"] == {"start": "2019-01-01", "end": "2019-12-31"}
+    assert s["holding_policy"] == "FIVE_DAY_SENSITIVITY" and s["shock_type"] == "MONETARY_POLICY" and len(notes) == 3

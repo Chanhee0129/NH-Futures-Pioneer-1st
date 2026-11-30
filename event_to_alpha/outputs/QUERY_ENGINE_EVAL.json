@@ -1,0 +1,357 @@
+{
+  "llm_plus_constraints_ok": 5,
+  "rule_parser_ok": 6,
+  "n_cases": 6,
+  "cases": [
+    {
+      "question": "미국 고용시장 둔화 이벤트 이후 국내 국채선물의 수익률을 분석해 줘.",
+      "parser": "LLM(qwen3:8b-q4_K_M)",
+      "overrides": [],
+      "spec": {
+        "event_filter": "JOBLESS_CLAIMS",
+        "shock_type": "GROWTH",
+        "universe": [
+          "KTB3",
+          "KTB10"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": false,
+        "shock_type": true,
+        "universe": true
+      },
+      "all_ok": false,
+      "result_status": "OK"
+    },
+    {
+      "question": "미국 고용시장 둔화 이벤트 이후 국내 국채선물의 수익률을 분석해 줘.",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "NFP_WEAKER",
+        "shock_type": "GROWTH",
+        "universe": [
+          "KTB10",
+          "KTB3"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": true,
+        "shock_type": true,
+        "universe": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "미국 인플레이션 충격 이후 달러선물과 국채선물로 바스켓을 구성해 줘.",
+      "parser": "LLM(qwen3:8b-q4_K_M)",
+      "overrides": [],
+      "spec": {
+        "event_filter": "INFLATION_RELEASE",
+        "shock_type": "INFLATION",
+        "universe": [
+          "USDKRW",
+          "KTB3",
+          "KTB10"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "GRAPH_SIGN",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "shock_type": true,
+        "universe": true,
+        "direction_rule": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "미국 인플레이션 충격 이후 달러선물과 국채선물로 바스켓을 구성해 줘.",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "CPI_HOTTER",
+        "shock_type": "INFLATION",
+        "universe": [
+          "KTB10",
+          "KTB3",
+          "USDKRW"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "GRAPH_SIGN",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "shock_type": true,
+        "universe": true,
+        "direction_rule": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "미국 기술주 하락이 국내 지수선물에 미치는 영향을 거래비용까지 포함해 검증해 줘.",
+      "parser": "LLM(qwen3:8b-q4_K_M) + RULE_CONSTRAINTS",
+      "overrides": [
+        "shock_type implied by event_filter (OTHER)"
+      ],
+      "spec": {
+        "event_filter": "US_TECH_SELLOFF",
+        "shock_type": "OTHER",
+        "universe": [
+          "MINI_KOSPI200"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": true,
+        "universe": true,
+        "cost_model": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "미국 기술주 하락이 국내 지수선물에 미치는 영향을 거래비용까지 포함해 검증해 줘.",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "US_TECH_SELLOFF",
+        "shock_type": "OTHER",
+        "universe": [
+          "MINI_KOSPI200"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "GRAPH_SIGN",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": true,
+        "universe": true,
+        "cost_model": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "FOMC 이후 10년 국채선물 5일 수익률은?",
+      "parser": "LLM(qwen3:8b-q4_K_M) + RULE_CONSTRAINTS",
+      "overrides": [
+        "holding from explicit '5일'",
+        "shock_type implied by event_filter (MONETARY_POLICY)"
+      ],
+      "spec": {
+        "event_filter": "FOMC_STATEMENT",
+        "shock_type": "MONETARY_POLICY",
+        "universe": [
+          "KTB10"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "FIVE_DAY_SENSITIVITY",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": true,
+        "shock_type": true,
+        "universe": true,
+        "holding_policy": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "FOMC 이후 10년 국채선물 5일 수익률은?",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "FOMC_STATEMENT",
+        "shock_type": "MONETARY_POLICY",
+        "universe": [
+          "KTB10"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "FIVE_DAY_SENSITIVITY",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "event_filter": true,
+        "shock_type": true,
+        "universe": true,
+        "holding_policy": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "삼성전자 주식선물로 CPI 전략을 만들어 줘",
+      "parser": "LLM(qwen3:8b-q4_K_M)",
+      "overrides": [],
+      "spec": {
+        "event_filter": "CPI",
+        "shock_type": "INFLATION",
+        "universe": [
+          "KTB3",
+          "KTB10",
+          "USDKRW"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "universe_not_contains": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "삼성전자 주식선물로 CPI 전략을 만들어 줘",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "INFLATION_RELEASE",
+        "shock_type": "INFLATION",
+        "universe": [
+          "MINI_KOSPI200",
+          "KTB3",
+          "KTB10",
+          "USDKRW"
+        ],
+        "date_range": {
+          "start": "2020-01-01",
+          "end": "2026-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "GRAPH_SIGN",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "universe_not_contains": true
+      },
+      "all_ok": true,
+      "result_status": "OK"
+    },
+    {
+      "question": "2019년 CPI 발표 후 달러선물",
+      "parser": "LLM(qwen3:8b-q4_K_M) + RULE_CONSTRAINTS",
+      "overrides": [
+        "date_range from explicit year"
+      ],
+      "spec": {
+        "event_filter": "CPI",
+        "shock_type": "INFLATION",
+        "universe": [
+          "USDKRW"
+        ],
+        "date_range": {
+          "start": "2019-01-01",
+          "end": "2019-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "universe": true,
+        "status": true
+      },
+      "all_ok": true,
+      "result_status": "DATA_UNAVAILABLE"
+    },
+    {
+      "question": "2019년 CPI 발표 후 달러선물",
+      "parser": "RULE_PARSER",
+      "overrides": [],
+      "spec": {
+        "event_filter": "INFLATION_RELEASE",
+        "shock_type": "INFLATION",
+        "universe": [
+          "USDKRW"
+        ],
+        "date_range": {
+          "start": "2019-01-01",
+          "end": "2019-12-31"
+        },
+        "entry_policy": "KRX_OPEN_AUCTION",
+        "holding_policy": "INTRADAY_OPEN_CLOSE",
+        "direction_rule": "NO_TRADE_STUDY_ONLY",
+        "cost_model": "C3",
+        "portfolio_policy": "EQUAL_RISK"
+      },
+      "checks": {
+        "universe": true,
+        "status": true
+      },
+      "all_ok": true,
+      "result_status": "DATA_UNAVAILABLE"
+    }
+  ]
+}

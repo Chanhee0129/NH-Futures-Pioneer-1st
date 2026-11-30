@@ -86,7 +86,7 @@ async function pOverview() {
     1차 고객 가설: 중소형 자산운용사·매크로 퀀트 리서치팀 (수요 미검증 — 고객 인터뷰 없음).</div></div>
   <div class="grid g4">
     ${kpi("최종 상태", R.any_tradeable_candidate ? "DEMO APPROVAL REQUIRED" : "RESEARCH ONLY", "사전등록 거래 게이트 통과 arm 수: " + nTrade)}
-    ${kpi("뉴스 확보 거래일", fint(man.news?.days_ok), `GDELT 프런트페이지 · 표본 ${fint(man.news?.days_planned)}일 중`)}
+    ${kpi("뉴스 확보 거래일", fint(man.news?.days_ok), `GDELT GFG ${fint(man.news?.events_by_source?.GDELT_GFG_FRONTPAGE)} + GKG ${fint(man.news?.events_by_source?.GDELT_GKG_FALLBACK)} · 사전등록 표본 ${fint(man.news?.days_planned)}일 중`)}
     ${kpi("공식 발표 이벤트", fint(man.official?.n_events), "CPI·PPI·PCE·NFP·청구·GDP·FOMC")}
     ${kpi("LLM 이벤트 레코드", fint((o.news_days || []).length), "Qwen3-8B 로컬 · 근거 ID 검증")}
     ${kpi("검증된 전략", nTrade, "TRADEABLE_CANDIDATE (net C3, CI>0, 양 반기)")}
@@ -267,11 +267,14 @@ async function pGraph(date) {
   }
   // bottom: basket candidates
   const b = (await api("/baskets?date=" + GSTATE.date)).data;
-  $("#gbasket").innerHTML = `<h3>투자 후보 (${esc(b.model)}) ${stPill(b.validation)} <a href="#/basket/${esc(GSTATE.date)}">Basket Lab →</a></h3>` + basketTable(b);
+  const tr = (await api("/api/ui/event-trades?date=" + GSTATE.date)).data;
+  $("#gbasket").innerHTML = `<h3>투자 후보 (${esc(b.model)}) ${stPill(b.validation)} <a href="#/basket/${esc(GSTATE.date)}">Basket Lab →</a></h3>` + basketTable(b)
+    + `<h3 style="margin-top:12px">이 이벤트로 발생한 가상 거래·손익 (백테스트)</h3>` + table(tr, [["model", "모델"], ["asset", "자산", (v) => esc(ASSET_LABEL[v])], ["side", "방향"],
+      ["contracts", "계약", fint, "num"], ["gross_pnl", "총손익", krw, "num"], ["cost", "비용", krw, "num"], ["net_pnl", "순손익", krw, "num"]], { emptyMsg: "이 날 거래 없음 (관망)" });
 }
 function basketTable(b) {
   return table(b.assets, [["label", "상품"], ["graph_candidate", "그래프 후보", (v) => v === null ? "—" : v ? pill("YES", "ok") : pill("NO", "")],
-    ["graph_sign_for_up_shock", "그래프 부호", (v) => esc(v || "—")], ["forecast_bp", "예상 bp", (v) => sgn(v, 2), "num"], ["roundtrip_cost_bp", "왕복비용 bp", (v) => fmt(v), "num"],
+    ["graph_sign_for_up_shock", "그래프 부호", (v) => esc(v || "—")], ["graph_paths", "경로", (v) => v && v.length ? `<span title="${esc(v.join(" | "))}">${v.length}개 경로</span>` : "—"], ["forecast_bp", "예상 bp", (v) => sgn(v, 2), "num"], ["roundtrip_cost_bp", "왕복비용 bp", (v) => fmt(v), "num"],
     ["decision", "판단", (v) => stPill(v)], ["contracts", "계약", fint, "num"], ["margin_per_contract", "증거금/계약", (v) => krw(v), "num"], ["reason", "사유"],
     ["realised_oc_bp_after_close", "실현 bp(장후)", (v) => sgn(v, 1), "num"]]);
 }

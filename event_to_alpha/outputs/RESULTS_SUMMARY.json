@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-11-30T17:01:56.143520+00:00",
+  "protocol": "e2a-protocol-1.0",
+  "amendments": [
+    "A1",
+    "A2"
+  ],
+  "news_common_days": 261,
+  "arms": [
+    {
+      "sample": "FULL_QUANT",
+      "arm": "B0",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -0.5453666441328888,
+      "sharpe_ci90_lo": -1.2808336410706316,
+      "sharpe_ci90_hi": 0.1802108354144046,
+      "trades": 2771,
+      "net_return": -0.19709885920400314,
+      "break_even_bp_per_side": 1.1272134552265145,
+      "oos_r2": -0.010463296449810144
+    },
+    {
+      "sample": "FULL_QUANT",
+      "arm": "B1",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -0.9049810962338313,
+      "sharpe_ci90_lo": -1.6012259625184113,
+      "sharpe_ci90_hi": -0.1811825369824078,
+      "trades": 2930,
+      "net_return": -0.33009540382400276,
+      "break_even_bp_per_side": 0.7930667465345163,
+      "oos_r2": -0.03913432050731047
+    },
+    {
+      "sample": "FULL_QUANT",
+      "arm": "NO_TRADE",
+      "gate": "BENCHMARK",
+      "net_sharpe": NaN,
+      "sharpe_ci90_lo": NaN,
+      "sharpe_ci90_hi": NaN,
+      "trades": 0,
+      "net_return": 0.0,
+      "break_even_bp_per_side": NaN,
+      "oos_r2": NaN
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "B0",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -2.5462910645930013,
+      "sharpe_ci90_lo": -4.27327167199104,
+      "sharpe_ci90_hi": -0.9899747758233035,
+      "trades": 486,
+      "net_return": -0.14425818481999972,
+      "break_even_bp_per_side": -0.5552898968213733,
+      "oos_r2": -0.04911671576551169
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "B1",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -3.0925172760193593,
+      "sharpe_ci90_lo": -4.816508326858022,
+      "sharpe_ci90_hi": -1.6476817653664693,
+      "trades": 546,
+      "net_return": -0.17246555820799936,
+      "break_even_bp_per_side": -0.6276991896132532,
+      "oos_r2": -0.11967298921036917
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "B2",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -4.066773148700713,
+      "sharpe_ci90_lo": -5.583440539844016,
+      "sharpe_ci90_hi": -2.6477858018884484,
+      "trades": 542,
+      "net_return": -0.21323901660399952,
+      "break_even_bp_per_side": -1.118436107286126,
+      "oos_r2": -0.13136413442713235
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "B3",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -4.023447128921575,
+      "sharpe_ci90_lo": -5.419515735293359,
+      "sharpe_ci90_hi": -2.691757302224034,
+      "trades": 548,
+      "net_return": -0.2082900940759994,
+      "break_even_bp_per_side": -1.1368628426931764,
+      "oos_r2": -0.18141197404836795
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "B4",
+      "gate": "RESEARCH_ONLY",
+      "net_sharpe": -3.9964465051422127,
+      "sharpe_ci90_lo": -5.393227889863936,
+      "sharpe_ci90_hi": -2.6601157042728225,
+      "trades": 546,
+      "net_return": -0.20717620367599937,
+      "break_even_bp_per_side": -1.1328616368449074,
+      "oos_r2": -0.18141197404836795
+    },
+    {
+      "sample": "NEWS_COMMON",
+      "arm": "NO_TRADE",
+      "gate": "BENCHMARK",
+      "net_sharpe": NaN,
+      "sharpe_ci90_lo": NaN,
+      "sharpe_ci90_hi": NaN,
+      "trades": 0,
+      "net_return": 0.0,
+      "break_even_bp_per_side": NaN,
+      "oos_r2": NaN
+    }
+  ],
+  "any_tradeable_candidate": false,
+  "event_study_significant_holm": [
+    {
+      "hypothesis": "H1_INFLATION",
+      "asset": "KTB3",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -1.4639,
+      "p_holm": 0.0
+    },
+    {
+      "hypothesis": "H1_INFLATION",
+      "asset": "KTB10",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -3.7559,
+      "p_holm": 0.0
+    },
+    {
+      "hypothesis": "H1_INFLATION",
+      "asset": "USDKRW",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": 3.2748,
+      "p_holm": 1.3482903313821737e-05
+    },
+    {
+      "hypothesis": "H1_INFLATION",
+      "asset": "MINI_KOSPI200",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -4.7316,
+      "p_holm": 0.009139153864491378
+    },
+    {
+      "hypothesis": "H2_GROWTH",
+      "asset": "MINI_KOSPI200",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": 7527.287,
+      "p_holm": 0.0
+    },
+    {
+      "hypothesis": "H2_GROWTH",
+      "asset": "USDKRW",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -1520.575,
+      "p_holm": 1.9273471707492718e-12
+    },
+    {
+      "hypothesis": "H3_MONETARY",
+      "asset": "KTB3",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -1.489,
+      "p_holm": 1.4408474413585282e-12
+    },
+    {
+      "hypothesis": "H3_MONETARY",
+      "asset": "KTB10",
+      "target": "gap_ret",
+      "slope_event_bp_per_unit": -3.3674,
+      "p_holm": 3.4163341045001516e-09
+    }
+  ]
+}

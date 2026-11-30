@@ -204,6 +204,31 @@ def main() -> dict:
     pd.DataFrame(att_rows).to_csv(OUT / "ATTRIBUTION_RESULTS.csv", index=False)
     C.write_json(OUT / "ATTRIBUTION_DETAIL.json", att_json)
 
+    # ---------------------------------------------------------------- EXPLORATORY (not pre-registered): cause-conditional reaction
+    # On US equity down days in the news sample: is the KTB/USD/mini reaction different when the LLM attributes the day to
+    # inflation/hawkish news vs a growth scare? (H2 conditionality.) Gap = already priced; oc = tradeable part.
+    from scipy import stats as _st
+    ex_rows = []
+    nd = d[d.date.isin(news_days) & (d.us_spx_ret < 0)].copy()
+    cause = {}
+    for t, r in events.items():
+        sh = {s["shock_type"]: s.get("direction") for s in r.get("shocks", []) if s.get("evidence_ids")}
+        infl = sh.get("INFLATION") == "UP" or sh.get("MONETARY_POLICY") == "UP"
+        grow = sh.get("GROWTH") == "DOWN"
+        cause[t] = "INFLATION_OR_HAWKISH_ONLY" if infl and not grow else ("GROWTH_SCARE_ONLY" if grow and not infl else ("BOTH" if infl and grow else "NEITHER"))
+    nd["llm_cause"] = nd.date.map(cause)
+    for a in C.ASSETS:
+        for tgt in ["gap_ret", "oc_ret"]:
+            g = nd[nd.asset == a]
+            x = g[g.llm_cause == "INFLATION_OR_HAWKISH_ONLY"][tgt].dropna() * 1e4
+            y = g[g.llm_cause == "GROWTH_SCARE_ONLY"][tgt].dropna() * 1e4
+            if len(x) >= 3 and len(y) >= 3:
+                tt = _st.ttest_ind(x, y, equal_var=False)
+                ex_rows.append({"asset": a, "target": tgt, "n_inflation_hawkish": len(x), "mean_bp_inflation_hawkish": x.mean(),
+                                "n_growth_scare": len(y), "mean_bp_growth_scare": y.mean(), "diff_bp": x.mean() - y.mean(),
+                                "welch_t": tt.statistic, "p": tt.pvalue, "label": "EXPLORATORY_NOT_PREREGISTERED"})
+    pd.DataFrame(ex_rows).to_csv(OUT / "EXPLORATORY_LLM_CAUSE_CONDITIONAL.csv", index=False)
+
     summary["arms"] = base[["sample", "arm", "gate", "net_sharpe", "sharpe_ci90_lo", "sharpe_ci90_hi", "trades", "net_return",
                             "break_even_bp_per_side", "oos_r2"]].to_dict("records")
     summary["any_tradeable_candidate"] = bool((base.gate == "TRADEABLE_CANDIDATE").any())

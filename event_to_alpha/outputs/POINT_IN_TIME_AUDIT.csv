@@ -1,0 +1,17 @@
+check,variable,n,violations,status,detail
+us_spx_close_before_cutoff,spx,1693,0,PASS,"min gap 2.5h, median 3.5h before 08:30 KST"
+us_ndx_close_before_cutoff,ndx,1693,0,PASS,"min gap 2.5h, median 3.5h before 08:30 KST"
+us_y2_close_before_cutoff,y2,1693,0,PASS,"min gap 0.5h, median 1.5h before 08:30 KST"
+us_y10_close_before_cutoff,y10,1693,0,PASS,"min gap 0.5h, median 1.5h before 08:30 KST"
+us_vix_close_before_cutoff,vix,1693,0,PASS,"min gap 2.25h, median 3.25h before 08:30 KST"
+us_dx_close_before_cutoff,dx,1693,0,PASS,"min gap 1.5h, median 2.5h before 08:30 KST"
+krx_returns_within_same_contract,gap_ret/oc_ret,6768,0,PASS,prev_close_same is the previous traded close of the same srtnCd
+krx_features_use_t_minus_1,vol20_prev/mom5_prev/prev_oc_ret,6772,0,PASS,shift(1) before rolling windows
+dx_masked_outliers,dx,1,0,INFO,NH DX continuous |z|>6 masked (e.g. 2023-01-12 -7.5% data error)
+official_release_before_kr_cutoff,release time (ET) -> next 08:30 KST,834,0,PASS,ALFRED vintage date = release day; BLS/DOL/BEA 08:30 ET (PCE 10:00 ET from 2025); Fed page time
+headline_available_before_cutoff,GFG/GKG file Last-Modified,9361,0,PASS,min lead 0 days 00:39:28
+llm_evidence_ids_exist,events.jsonl,261,0,PASS,invalid IDs are removed and counted in validation
+gap_ret_not_a_feature,B0-B4 features,5,0,PASS,amendment A1: opening price unknown at the opening-auction decision
+walk_forward_train_before_test,fit_date <= test date,0,0,PASS,tests/test_core.py::test_walk_forward_uses_only_past_rows
+fred_value_revisions,SP500/NASDAQ100/DGS/VIX,0,0,ASSUMED,latest FRED vintage used; market closes are not revised in practice (not verified per day)
+macro_values_first_print,CPI/PPI/PCE/NFP/claims/GDP,719,0,PASS,ALFRED vintage on release day (not revised values)

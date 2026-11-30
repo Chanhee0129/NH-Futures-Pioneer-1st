@@ -1,0 +1,111 @@
+[
+  {
+    "id": "EV_INFLATION",
+    "layer": 1,
+    "label": "US inflation news / CPI·PPI·PCE",
+    "shock": "INFLATION"
+  },
+  {
+    "id": "EV_GROWTH",
+    "layer": 1,
+    "label": "US growth & labour news / NFP·claims·GDP",
+    "shock": "GROWTH"
+  },
+  {
+    "id": "EV_MONETARY",
+    "layer": 1,
+    "label": "Fed decisions, minutes & speakers",
+    "shock": "MONETARY_POLICY"
+  },
+  {
+    "id": "EV_OTHER",
+    "layer": 1,
+    "label": "Other market events (geopolitics, fiscal, oil, banks)",
+    "shock": "OTHER"
+  },
+  {
+    "id": "M_RATE_EXPECT",
+    "layer": 2,
+    "label": "Policy-rate expectations (hike/cut)"
+  },
+  {
+    "id": "M_INFL_PRESSURE",
+    "layer": 2,
+    "label": "Inflation pressure"
+  },
+  {
+    "id": "M_GROWTH_OUTLOOK",
+    "layer": 2,
+    "label": "Growth outlook"
+  },
+  {
+    "id": "M_RISK_AVERSION",
+    "layer": 2,
+    "label": "Risk aversion"
+  },
+  {
+    "id": "M_USD_LIQUIDITY",
+    "layer": 2,
+    "label": "Global dollar demand"
+  },
+  {
+    "id": "US_2Y",
+    "layer": 3,
+    "label": "US 2Y yield",
+    "variable": "us_dy2_bp"
+  },
+  {
+    "id": "US_10Y",
+    "layer": 3,
+    "label": "US 10Y yield",
+    "variable": "us_dy10_bp"
+  },
+  {
+    "id": "US_SPX",
+    "layer": 3,
+    "label": "S&P 500",
+    "variable": "us_spx_ret"
+  },
+  {
+    "id": "US_NDX",
+    "layer": 3,
+    "label": "NASDAQ-100",
+    "variable": "us_ndx_ret"
+  },
+  {
+    "id": "US_VIX",
+    "layer": 3,
+    "label": "VIX",
+    "variable": "us_dvix"
+  },
+  {
+    "id": "US_DOLLAR",
+    "layer": 3,
+    "label": "Dollar index futures (DX)",
+    "variable": "us_dx_ret"
+  },
+  {
+    "id": "MINI_KOSPI200",
+    "layer": 4,
+    "label": "미니코스피200 선물",
+    "family": "EQUITY_INDEX"
+  },
+  {
+    "id": "KTB3",
+    "layer": 4,
+    "label": "3년 국채선물",
+    "family": "RATES"
+  },
+  {
+    "id": "KTB10",
+    "layer": 4,
+    "label": "10년 국채선물",
+    "family": "RATES"
+  },
+  {
+    "id": "USDKRW",
+    "layer": 4,
+    "label": "미국달러 선물",
+    "family": "FX"
+  }
+]

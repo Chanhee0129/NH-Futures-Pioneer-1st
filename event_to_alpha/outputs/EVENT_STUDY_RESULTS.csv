@@ -1,0 +1,25 @@
+hypothesis,asset,target,driver,event_days,n_days,slope_event_bp_per_unit,se,t,p,slope_nonevent_bp_per_unit,interaction,interaction_p,effect_per_1sd_driver_bp,expected_sign,sign_matches,r2,p_holm,significant_holm_5pct,interpretation
+H1_INFLATION,KTB3,gap_ret,us_dy2_bp,245,1691,-1.4639,0.1194,-12.26,0.0,-1.0751,-0.3888,0.001920653084254653,-10.75,-,True,0.533,0.0,True,price reaction before entry (not tradeable at the open)
+H1_INFLATION,KTB3,oc_ret,us_dy2_bp,245,1691,0.1313,0.1186,1.11,0.2682598540524985,0.2522,-0.1209,0.4148101605077441,0.96,two-sided,,0.0163,1.0,False,continuation after the open
+H1_INFLATION,KTB10,gap_ret,us_dy2_bp,245,1691,-3.7559,0.3065,-12.25,0.0,-2.6972,-1.0587,0.0014641004256070176,-27.58,-,True,0.4298,0.0,True,price reaction before entry (not tradeable at the open)
+H1_INFLATION,KTB10,oc_ret,us_dy2_bp,245,1691,0.4942,0.3325,1.49,0.13717617622237777,0.5011,-0.0069,0.9852133445032654,3.63,two-sided,,0.011,1.0,False,continuation after the open
+H1_INFLATION,USDKRW,gap_ret,us_dy2_bp,245,1691,3.2748,0.6618,4.95,7.490501841012076e-07,1.4424,1.8324,0.0031876635519219525,24.04,+,True,0.0887,1.3482903313821737e-05,True,price reaction before entry (not tradeable at the open)
+H1_INFLATION,USDKRW,oc_ret,us_dy2_bp,245,1691,0.6345,0.5744,1.1,0.2692974768587453,0.018,0.6165,0.3164363677574322,4.66,two-sided,,0.0019,1.0,False,continuation after the open
+H1_INFLATION,MINI_KOSPI200,gap_ret,us_dy2_bp,245,1691,-4.7316,1.367,-3.46,0.0005375972861465517,0.3206,-5.0522,0.00034243932074112555,-34.74,-,True,0.0099,0.009139153864491378,True,price reaction before entry (not tradeable at the open)
+H1_INFLATION,MINI_KOSPI200,oc_ret,us_dy2_bp,245,1691,0.0901,0.9988,0.09,0.9281155718140608,-0.8665,0.9567,0.49036748822368315,0.66,two-sided,,0.0023,1.0,False,continuation after the open
+H2_GROWTH,MINI_KOSPI200,gap_ret,us_spx_ret,432,1691,7527.287,559.7601,13.45,0.0,4796.8702,2730.4168,0.000387035305468004,100.46,+,True,0.3007,0.0,True,price reaction before entry (not tradeable at the open)
+H2_GROWTH,MINI_KOSPI200,oc_ret,us_spx_ret,432,1691,-627.4258,902.5298,-0.7,0.48693897153847354,-848.3094,220.8837,0.7968003150929996,-8.37,two-sided,,0.0057,1.0,False,reversal after the open
+H2_GROWTH,KTB3,gap_ret,us_spx_ret,432,1691,61.9221,68.3878,0.91,0.3652238337474505,105.1959,-43.2738,0.5655216503291965,0.83,-,False,0.0161,1.0,False,price reaction before entry (not tradeable at the open)
+H2_GROWTH,KTB3,oc_ret,us_spx_ret,432,1691,42.3217,50.4192,0.84,0.40124720343131504,34.0152,8.3065,0.9026547905033976,0.56,two-sided,,0.0016,1.0,False,continuation after the open
+H2_GROWTH,KTB10,gap_ret,us_spx_ret,432,1691,277.9275,187.1915,1.48,0.13761724252063057,235.705,42.2225,0.8387835561866878,3.71,-,False,0.0149,1.0,False,price reaction before entry (not tradeable at the open)
+H2_GROWTH,KTB10,oc_ret,us_spx_ret,432,1691,86.5001,213.1891,0.41,0.6849309597644122,149.8171,-63.3169,0.8020540378683844,1.15,two-sided,,0.0032,1.0,False,continuation after the open
+H2_GROWTH,USDKRW,gap_ret,us_spx_ret,432,1691,-1520.575,204.2172,-7.45,9.636735853746359e-14,-1359.3933,-161.1816,0.44066567056752237,-20.29,-,True,0.1997,1.9273471707492718e-12,True,price reaction before entry (not tradeable at the open)
+H2_GROWTH,USDKRW,oc_ret,us_spx_ret,432,1691,-258.4968,229.7448,-1.13,0.26052645902315796,65.0136,-323.5104,0.1837669372413696,-3.45,two-sided,,0.0029,1.0,False,reversal after the open
+H3_MONETARY,KTB3,gap_ret,us_dy2_bp,103,1691,-1.489,0.1988,-7.49,6.861178292183467e-14,-1.1194,-0.3696,0.0626873261996262,-11.04,-,True,0.5279,1.4408474413585282e-12,True,price reaction before entry (not tradeable at the open)
+H3_MONETARY,KTB3,oc_ret,us_dy2_bp,103,1691,0.3012,0.2414,1.25,0.2121108748554863,0.2212,0.08,0.7346885397500416,2.23,two-sided,,0.0162,1.0,False,continuation after the open
+H3_MONETARY,KTB10,gap_ret,us_dy2_bp,103,1691,-3.3674,0.528,-6.38,1.7980705813158693e-10,-2.8596,-0.5078,0.33587557554067515,-24.96,-,True,0.4221,3.4163341045001516e-09,True,price reaction before entry (not tradeable at the open)
+H3_MONETARY,KTB10,oc_ret,us_dy2_bp,103,1691,0.5235,0.4092,1.28,0.2007229464511442,0.4986,0.0249,0.9524257823153034,3.88,two-sided,,0.0119,1.0,False,continuation after the open
+H3_MONETARY,USDKRW,gap_ret,us_dy2_bp,103,1691,2.8237,1.2577,2.25,0.024754444843202883,1.7156,1.1082,0.37879803974927917,20.93,+,True,0.0784,0.3960711174912461,False,price reaction before entry (not tradeable at the open)
+H3_MONETARY,USDKRW,oc_ret,us_dy2_bp,103,1691,0.8626,0.799,1.08,0.2803446604590141,0.0755,0.7871,0.3418343793695241,6.39,two-sided,,0.0016,1.0,False,continuation after the open
+H3_MONETARY,MINI_KOSPI200,gap_ret,us_dy2_bp,103,1691,-0.9795,2.7267,-0.36,0.7194178767716108,-0.6514,-0.3281,0.9035151256225693,-7.26,-,True,0.002,1.0,False,price reaction before entry (not tradeable at the open)
+H3_MONETARY,MINI_KOSPI200,oc_ret,us_dy2_bp,103,1691,-1.7054,2.1007,-0.81,0.4169134916420565,-0.6115,-1.0938,0.6218135116928258,-12.64,two-sided,,0.0012,1.0,False,reversal after the open

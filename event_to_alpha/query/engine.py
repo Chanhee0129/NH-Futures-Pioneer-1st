@@ -136,13 +136,40 @@ def validate_spec(spec: dict) -> list[str]:
     return errs
 
 
+FILTER_SHOCK = {"CPI": "INFLATION", "PPI": "INFLATION", "PCE": "INFLATION", "INFLATION_RELEASE": "INFLATION", "CPI_HOTTER": "INFLATION",
+                "CPI_COOLER": "INFLATION", "NFP": "GROWTH", "JOBLESS_CLAIMS": "GROWTH", "GDP": "GROWTH", "GROWTH_RELEASE": "GROWTH",
+                "NFP_WEAKER": "GROWTH", "NFP_STRONGER": "GROWTH", "FOMC_STATEMENT": "MONETARY_POLICY", "FOMC_MINUTES": "MONETARY_POLICY",
+                "US_YIELD_SPIKE": "MONETARY_POLICY", "US_YIELD_DROP": "MONETARY_POLICY", "US_EQUITY_SELLOFF": "OTHER", "US_TECH_SELLOFF": "OTHER",
+                "US_EQUITY_RALLY": "OTHER", "US_VIX_JUMP": "OTHER", "LLM_INFLATION_UP": "INFLATION", "LLM_INFLATION_DOWN": "INFLATION",
+                "LLM_GROWTH_UP": "GROWTH", "LLM_GROWTH_DOWN": "GROWTH", "LLM_POLICY_HAWKISH": "MONETARY_POLICY", "LLM_POLICY_DOVISH": "MONETARY_POLICY"}
+
+
+def enforce_explicit(q: str, spec: dict) -> tuple[dict, list[str]]:
+    """Deterministic constraints the user stated explicitly override the LLM (years, 5-day holding, filter->shock type)."""
+    s = dict(spec)
+    notes = []
+    rs = rule_parse(q)
+    if re.search(r"20[12]\d", q) and s.get("date_range") != rs["date_range"]:
+        s["date_range"] = rs["date_range"]
+        notes.append("date_range from explicit year")
+    if rs["holding_policy"] == "FIVE_DAY_SENSITIVITY" and s.get("holding_policy") != "FIVE_DAY_SENSITIVITY":
+        s["holding_policy"] = "FIVE_DAY_SENSITIVITY"
+        notes.append("holding from explicit '5일'")
+    fs = FILTER_SHOCK.get(s.get("event_filter"))
+    if fs and s.get("shock_type") != fs:
+        s["shock_type"] = fs
+        notes.append(f"shock_type implied by event_filter ({fs})")
+    return s, notes
+
+
 def parse(q: str, use_llm: bool = True) -> dict:
     spec, how = (llm_parse(q) if use_llm else (None, "RULE_PARSER"))
     errs = validate_spec(spec) if spec else ["no spec"]
     if errs:
         rs = rule_parse(q)
         return {"spec": rs, "parser": how if spec is None else f"RULE_PARSER (LLM spec rejected: {errs[:3]})", "llm_errors": errs if spec else []}
-    return {"spec": spec, "parser": how, "llm_errors": []}
+    spec, notes = enforce_explicit(q, spec)
+    return {"spec": spec, "parser": how + (" + RULE_CONSTRAINTS" if notes else ""), "llm_errors": [], "overrides": notes}
 
 
 # ----------------------------------------------------------------------------- execution

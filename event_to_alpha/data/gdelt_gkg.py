@@ -43,40 +43,41 @@ def collect_day(kr_date: str) -> dict:
     prev = t - pd.Timedelta(days=1)
     rows, files, missing, nbytes = [], 0, [], 0
     t0 = time.time()
-    for h in range(12, 23 + 1):
-        for m in (0, 15, 30, 45):
-            if h == 23 and m > 0:
+    stamps = [f"{prev:%Y%m%d}{h:02d}{m:02d}00" for h in range(12, 24) for m in (0, 15, 30, 45) if not (h == 23 and m > 0)]
+
+    def fetch(ts):
+        try:
+            r = requests.get(BASE.format(ts=ts), timeout=60)
+        except requests.RequestException:
+            return ts, None, None
+        if r.status_code != 200 or len(r.content) < 1000:
+            return ts, None, None
+        lm = r.headers.get("Last-Modified")
+        return ts, r.content, (pd.Timestamp(parsedate_to_datetime(lm)) if lm else None)
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(fetch, stamps))
+    for ts, content, lm in results:
+        if content is None:
+            missing.append(ts)
+            continue
+        if lm is None or lm >= cutoff:
+            missing.append(ts + ":too_late")
+            continue
+        nbytes += len(content)
+        files += 1
+        z = zipfile.ZipFile(io.BytesIO(content))
+        for ln in z.read(z.namelist()[0]).split(b"\n"):
+            q = ln.decode("utf-8", "replace").split("\t")
+            if len(q) < 27 or q[3] not in DOMAINS:
                 continue
-            ts = f"{prev:%Y%m%d}{h:02d}{m:02d}00"
-            try:
-                r = requests.get(BASE.format(ts=ts), timeout=60)
-            except requests.RequestException:
-                missing.append(ts)
+            m_ = TITLE.search(q[26])
+            if not m_:
                 continue
-            if r.status_code != 200 or len(r.content) < 1000:
-                missing.append(ts)
-                continue
-            lm = r.headers.get("Last-Modified")
-            lm = pd.Timestamp(parsedate_to_datetime(lm)) if lm else None
-            if lm is None or lm >= cutoff:
-                missing.append(ts + ":too_late")
-                continue
-            nbytes += len(r.content)
-            files += 1
-            z = zipfile.ZipFile(io.BytesIO(r.content))
-            for ln in z.read(z.namelist()[0]).split(b"\n"):
-                q = ln.decode("utf-8", "replace").split("\t")
-                if len(q) < 27 or q[3] not in DOMAINS:
-                    continue
-                m_ = TITLE.search(q[26])
-                if not m_:
-                    continue
-                title = re.sub(r"\s+", " ", m_.group(1)).strip()
-                title = re.sub(r"\s*[|\-–]\s*(Reuters|CNBC|AP News|Fox Business|MarketWatch|Bloomberg|WSJ|Yahoo Finance|Fortune|CNN Business|Barron's)$", "", title)
-                rows.append((ts, q[3], 0, 50.0, q[4], title, pd.Timestamp(datetime.strptime(ts, "%Y%m%d%H%M%S"), tz="UTC"), lm))
-            el = time.time() - t0
-            if nbytes / MAX_BYTES_PER_SEC > el:
-                time.sleep(nbytes / MAX_BYTES_PER_SEC - el)
+            title = re.sub(r"\s+", " ", m_.group(1)).strip()
+            title = re.sub(r"\s*[|\-–]\s*(Reuters|CNBC|AP News|Fox Business|MarketWatch|Bloomberg|WSJ|Yahoo Finance|Fortune|CNN Business|Barron's)$", "", title)
+            rows.append((ts, q[3], 0, 50.0, q[4], title, pd.Timestamp(datetime.strptime(ts, "%Y%m%d%H%M%S"), tz="UTC"), lm))
     df = pd.DataFrame(rows, columns=["snapshot", "frontpage", "link_id", "link_perc", "to_url", "link_text", "first_seen_at", "available_at"])
     df = df[(df.link_text.str.len() >= 25)].drop_duplicates(["frontpage", "link_text"])
     df["kr_date"] = kr_date

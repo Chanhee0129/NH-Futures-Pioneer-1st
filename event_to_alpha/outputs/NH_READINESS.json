@@ -1,0 +1,150 @@
+{
+  "checked_at": "2026-12-01T01:17:50+09:00",
+  "mode": "READ_ONLY_DEMO_HOST",
+  "orders_sent": 0,
+  "checks": [
+    {
+      "item": "order endpoints absent from client allowlist",
+      "status": "PASS",
+      "detail": "15 read APIs; order-like: []"
+    },
+    {
+      "item": "DEMO token (read-only client)",
+      "status": "PASS",
+      "detail": "domestic DEMO app key; token kept in memory"
+    },
+    {
+      "item": "MINI_KOSPI200 quote (05)",
+      "status": "PASS",
+      "detail": "A056C000 last 808.14 spread 2.0 ticks"
+    },
+    {
+      "item": "KTB3 quote (65)",
+      "status": "PASS",
+      "detail": "A656C000 last 103.72 spread 1.0 ticks"
+    },
+    {
+      "item": "KTB10 quote (67)",
+      "status": "PASS",
+      "detail": "A676C000 last 109.49 spread 2.0 ticks"
+    },
+    {
+      "item": "USDKRW quote (75)",
+      "status": "PASS",
+      "detail": "A756C000 last 1327.4 spread 1.0 ticks"
+    },
+    {
+      "item": "MINI_KOSPI200 orderable quantity (read)",
+      "status": "PASS",
+      "detail": "buy 11 / sell 11 (limit at last price)"
+    },
+    {
+      "item": "KTB3 orderable quantity (read)",
+      "status": "PASS",
+      "detail": "buy 100 / sell 100 (limit at last price)"
+    },
+    {
+      "item": "KTB10 orderable quantity (read)",
+      "status": "PASS",
+      "detail": "buy 30 / sell 30 (limit at last price)"
+    },
+    {
+      "item": "USDKRW orderable quantity (read)",
+      "status": "PASS",
+      "detail": "buy 166 / sell 166 (limit at last price)"
+    },
+    {
+      "item": "DEMO deposit (read, rounded 10M)",
+      "status": "PASS",
+      "detail": "{\"pl_tot_pric\": 0.0, \"ord_psb_tot_amt\": 100000000.0, \"nght_tot_amt\": 0.0, \"strt_dps_tot_amt\": 100000000.0, \"urv_tot_amt\": 0.0, \"dps_aset_tot_amt\": 100000000.0}"
+    },
+    {
+      "item": "open positions (read)",
+      "status": "PASS",
+      "detail": "0 position rows (details not stored)"
+    },
+    {
+      "item": "data freshness",
+      "status": "INFO",
+      "detail": "checked 01:17 KST (NIGHT); quotes are last-session values unless the day/night session is open"
+    }
+  ],
+  "contracts": {
+    "MINI_KOSPI200": {
+      "nh_symbol": "A056C000",
+      "name": "미니코스피 F 202612",
+      "expiry_month": "26/12",
+      "last_trade_date": "20261210",
+      "last": 808.14,
+      "bid": 808.14,
+      "ask": 808.18,
+      "spread_ticks": 2.0,
+      "open_interest": 62918,
+      "volume": 150807,
+      "n_listed_months": 6,
+      "orderable_buy": 11,
+      "orderable_sell": 11
+    },
+    "KTB3": {
+      "nh_symbol": "A656C000",
+      "name": "3년국채    F 202612",
+      "expiry_month": "26/12",
+      "last_trade_date": "20261215",
+      "last": 103.72,
+      "bid": 103.71,
+      "ask": 103.72,
+      "spread_ticks": 1.0,
+      "open_interest": 519412,
+      "volume": 158219,
+      "n_listed_months": 2,
+      "orderable_buy": 100,
+      "orderable_sell": 100
+    },
+    "KTB10": {
+      "nh_symbol": "A676C000",
+      "name": "10년국채   F 202612",
+      "expiry_month": "26/12",
+      "last_trade_date": "20261215",
+      "last": 109.49,
+      "bid": 109.49,
+      "ask": 109.51,
+      "spread_ticks": 2.0,
+      "open_interest": 237332,
+      "volume": 86692,
+      "n_listed_months": 2,
+      "orderable_buy": 30,
+      "orderable_sell": 30
+    },
+    "USDKRW": {
+      "nh_symbol": "A756C000",
+      "name": "미국달러 F 202612",
+      "expiry_month": "26/12",
+      "last_trade_date": "20261221",
+      "last": 1327.4,
+      "bid": 1327.4,
+      "ask": 1327.5,
+      "spread_ticks": 1.0,
+      "open_interest": 1268793,
+      "volume": 1131969,
+      "n_listed_months": 210,
+      "orderable_buy": 166,
+      "orderable_sell": 166
+    }
+  },
+  "deposit_rounded_10m_krw": {
+    "pl_tot_pric": 0.0,
+    "ord_psb_tot_amt": 100000000.0,
+    "nght_tot_amt": 0.0,
+    "strt_dps_tot_amt": 100000000.0,
+    "urv_tot_amt": 0.0,
+    "dps_aset_tot_amt": 100000000.0
+  },
+  "market_session_now": "NIGHT",
+  "calls": {
+    "market": "domestic",
+    "live_calls": 14,
+    "cached_calls": 0,
+    "errors": []
+  },
+  "status": "READ_ONLY_OK"
+}
