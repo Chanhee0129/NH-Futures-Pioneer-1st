@@ -1,0 +1,141 @@
+{
+ "generated_at": "2026-11-30T12:54:48+09:00",
+ "server": {
+  "base_url": "http://127.0.0.1:11435",
+  "model": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen3",
+   "families": [
+    "qwen3"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 40960,
+   "embedding_length": 4096,
+   "runner": "ggml"
+  }
+ },
+ "factors": {
+  "B2": [
+   {
+    "factor_name": "volatility_skew",
+    "economic_hypothesis": "Higher volatility in the near-term futures contract relative to the next contract may signal increased uncertainty or bearish sentiment, leading to lower expected returns.",
+    "economic_mechanism": "The volatility skew between the main and second contract reflects market participants' expectations of future price movements. A higher skew may indicate a greater likelihood of downside risk, reducing the expected return for the main contract.",
+    "required_features": [
+     "vol(",
+     "X"
+    ],
+    "formula_dsl": "ts_rank(vol(",
+    "X": ", 20), 20)",
+    "factor_direction": "negative",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 5,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "short-term",
+    "turnover_rationale": "High volatility skew may reverse quickly if market sentiment shifts, requiring frequent rebalancing.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "vol(",
+     "X"
+    ],
+    "failure_conditions": [
+     "Market calmness",
+     "Volatility convergence",
+     "Liquidity dry-up"
+    ],
+    "related_research": [
+     "Volatility skew in futures markets",
+     "Risk premium and volatility dynamics"
+    ],
+    "factor_id": "B2-D-01",
+    "experiment_group": "B2",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 0,
+     "batch": 0,
+     "position_in_response": 0,
+     "seed": 20261160,
+     "attempts": 2,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   },
+   {
+    "factor_name": "basis_spread",
+    "economic_hypothesis": "A widening basis (futures - spot) relative to the spot level may signal overvaluation of the futures contract, leading to lower expected returns.",
+    "economic_mechanism": "The basis reflects the cost of carry and market expectations. A widening basis can indicate overvaluation of the futures contract, leading to a correction in price.",
+    "required_features": [
+     "basis(",
+     "X"
+    ],
+    "formula_dsl": "ts_rank(basis(",
+    "X": ", 20), 20)",
+    "factor_direction": "negative",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 5,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "short-term",
+    "turnover_rationale": "Basis spreads can reverse quickly with changes in market sentiment or liquidity conditions.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "basis(",
+     "X"
+    ],
+    "failure_conditions": [
+     "Spot price volatility",
+     "Liquidity dry-up",
+     "Market expectations shift"
+    ],
+    "related_research": [
+     "Basis spreads and futures pricing",
+     "Carry costs and market overvaluation"
+    ],
+    "factor_id": "B2-D-02",
+    "experiment_group": "B2",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 0,
+     "batch": 0,
+     "position_in_response": 1,
+     "seed": 20261160,
+     "attempts": 2,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   }
+  ],
+  "B3": [],
+  "B4": [
+   {
+    "factor_name": "Sector-Relative Momentum",
+    "economic_hypothesis": "Stocks that outperform their sector peers over a short horizon are likely to continue outperforming due to persistent momentum effects.",
+    "economic_mechanism": "Momentum in sector-relative returns captures the tendency of stocks to follow industry trends, which can persist due to investor inertia and delayed reactions to news.",
+    "required_features": [
+     "cl("
+    ],
+    "X": ")",
+    "kospi(": "X",
+    "factor_id": "B4-D-01",
+    "experiment_group": "B4",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 2,
+     "batch": 0,
+     "position_in_response": 0,
+     "seed": 20261160,
+     "attempts": 2,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   }
+  ]
+ }
+}

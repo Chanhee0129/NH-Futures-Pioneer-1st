@@ -1,0 +1,303 @@
+{
+ "generated_at": "2026-11-30T12:55:57+09:00",
+ "server": {
+  "base_url": "http://127.0.0.1:11435",
+  "model": "qwen3:8b-q4_K_M",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen3",
+   "families": [
+    "qwen3"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 40960,
+   "embedding_length": 4096,
+   "runner": "ggml"
+  }
+ },
+ "factors": {
+  "B2": [
+   {
+    "factor_name": "Futures Basis Premium and Carry",
+    "economic_hypothesis": "The basis premium and carry of futures relative to the spot price signal the relative cost of holding the underlying asset. A higher basis premium implies a more expensive future, which may indicate higher demand or lower supply, leading to potential outperformance.",
+    "economic_mechanism": "The basis premium reflects the difference between futures and spot prices, adjusted for the time to maturity. Carry, as an annualized measure, captures the cost of holding the futures position. Together, they indicate the relative cost of holding the underlying asset in futures, which may influence future returns.",
+    "required_features": [
+     "prem(X)",
+     "dte(X)",
+     "carry(X)"
+    ],
+    "formula_dsl": "prem(X) * (1 + carry(X))",
+    "factor_direction": "positive",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 5,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "short-term",
+    "turnover_rationale": "Higher basis and carry may indicate overvaluation or undervaluation, prompting quick adjustments in positions.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "prem(X)",
+     "dte(X)",
+     "carry(X)"
+    ],
+    "failure_conditions": [
+     "High volatility in spot prices",
+     "Market sentiment shifts",
+     "Large basis anomalies"
+    ],
+    "related_research": [
+     "Futures basis anomalies",
+     "Carry trade dynamics in equity futures"
+    ],
+    "factor_id": "B2-D-01",
+    "experiment_group": "B2",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 0,
+     "batch": 0,
+     "position_in_response": 0,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   },
+   {
+    "factor_name": "Futures Open Interest and Price Momentum",
+    "economic_hypothesis": "Open interest and price momentum together reflect the strength of market sentiment and the durability of price trends. High open interest with positive momentum suggests strong buying pressure, potentially leading to continued price increases.",
+    "economic_mechanism": "Open interest indicates the number of outstanding contracts, reflecting market participation. Price momentum measures the continuation of past price trends. Together, they signal the likelihood of sustained price movements.",
+    "required_features": [
+     "oi(X)",
+     "ret(X)"
+    ],
+    "formula_dsl": "oi(X) * ts_rank(ret(X), 20)",
+    "factor_direction": "positive",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 5,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "medium-term",
+    "turnover_rationale": "Strong open interest with positive momentum may indicate a strong trend that is expected to continue.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "oi(X)",
+     "ret(X)"
+    ],
+    "failure_conditions": [
+     "Large open interest with weak momentum",
+     "Market overreaction",
+     "News-driven price spikes"
+    ],
+    "related_research": [
+     "Open interest and price momentum in futures markets",
+     "Sentiment-based trading strategies"
+    ],
+    "factor_id": "B2-D-02",
+    "experiment_group": "B2",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 0,
+     "batch": 0,
+     "position_in_response": 1,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   }
+  ],
+  "B3": [
+   {
+    "factor_name": "SectorRelativeMomentum",
+    "economic_hypothesis": "Stocks outperforming their sector peers in the recent past may continue to outperform due to persistent momentum, while those underperforming may reverse.",
+    "economic_mechanism": "Momentum is driven by investor inertia and slow reaction to news, while sector-relative performance isolates firm-specific dynamics from broad market trends.",
+    "required_features": [
+     "ret(X)",
+     "kospi(X)",
+     "ts_rank(ret(X), 20)"
+    ],
+    "formula_dsl": "ret(X) - ts_rank(ret(X), 20) * ts_mean(kospi(X), 20)",
+    "factor_direction": "positive",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 5,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "medium",
+    "turnover_rationale": "Momentum signals are often short-lived, requiring frequent rebalancing to capture the trend.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "ret(X)",
+     "kospi(X)"
+    ],
+    "failure_conditions": [
+     "Sector-wide shocks override firm-specific momentum",
+     "Large market reversals invalidate momentum"
+    ],
+    "related_research": [
+     "Momentum Strategies in Emerging Markets",
+     "Sectoral Momentum and Cross-Sectional Returns"
+    ],
+    "factor_id": "B3-D-01",
+    "experiment_group": "B3",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 1,
+     "batch": 0,
+     "position_in_response": 0,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   },
+   {
+    "factor_name": "BasisImpliedDividend",
+    "economic_hypothesis": "The basis (futures - spot) reflects dividend expectations and borrowing costs, with a higher basis indicating higher future dividends or lower borrowing costs.",
+    "economic_mechanism": "The basis is influenced by the cost of financing, dividend expectations, and the supply of the underlying asset. A higher basis suggests higher expected dividends or lower borrowing costs.",
+    "required_features": [
+     "basis(X)",
+     "dte(X)",
+     "vol(X)"
+    ],
+    "formula_dsl": "basis(X) / dte(X) * vol(X)",
+    "factor_direction": "positive",
+    "lookback_days": 10,
+    "prediction_horizon_days": 10,
+    "suggested_holding_days": 10,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "medium",
+    "turnover_rationale": "Dividend expectations are typically short-term, requiring frequent rebalancing.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "basis(X)",
+     "dte(X)",
+     "vol(X)"
+    ],
+    "failure_conditions": [
+     "Dividend announcements or ex-dividend dates disrupt the basis signal",
+     "Borrowing constraints dominate the basis"
+    ],
+    "related_research": [
+     "Dividend Forecasting in Futures Markets",
+     "Basis and Dividend Expectations in Single-Stock Futures"
+    ],
+    "factor_id": "B3-D-02",
+    "experiment_group": "B3",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 1,
+     "batch": 0,
+     "position_in_response": 1,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   }
+  ],
+  "B4": [
+   {
+    "factor_name": "Sector-Momentum-Adjusted-Value",
+    "economic_hypothesis": "Stocks that outperform their sector peers over a short period may continue to outperform due to momentum, but value factors relative to the sector can diversify risk and identify undervalued names.",
+    "economic_mechanism": "Sector momentum captures the tendency of entire industries to move together in response to macroeconomic shocks, while value relative to the sector isolates firm-specific mispricing. Combining these captures both broad market trends and firm-specific opportunities.",
+    "required_features": [
+     "cl(X)",
+     "spot(X)",
+     "kospi(X)",
+     "ts_rank(cl(X), 20)",
+     "ts_rank(spot(X), 20)",
+     "ts_rank(kospi(X), 20)"
+    ],
+    "formula_dsl": "ts_rank(cl(X), 20) - ts_rank(spot(X), 20) + ts_rank(kospi(X), 20)",
+    "factor_direction": "positive",
+    "lookback_days": 20,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 10,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "5-10 days",
+    "turnover_rationale": "Signals are stable over 5-10 days, aligning with momentum and value persistence.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "cl(X)",
+     "spot(X)",
+     "kospi(X)"
+    ],
+    "failure_conditions": [
+     "Sector-wide shocks",
+     "Large institutional shifts",
+     "Market volatility spikes"
+    ],
+    "related_research": [
+     "Sector momentum strategies",
+     "Value vs. growth in cross-sectional analysis"
+    ],
+    "factor_id": "B4-D-01",
+    "experiment_group": "B4",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 2,
+     "batch": 0,
+     "position_in_response": 0,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   },
+   {
+    "factor_name": "Basis-Implied-Dividend-Spread",
+    "economic_hypothesis": "The basis (futures - spot) implies the expected return from dividends and financing costs. A positive basis may indicate undervaluation or high financing costs, while a negative basis may reflect overvaluation or low financing costs.",
+    "economic_mechanism": "The basis reflects the difference between the futures price and the spot price, which can be attributed to expected dividends and the cost of financing. A positive basis suggests that the futures price is higher than the spot, implying a premium for holding the futures contract.",
+    "required_features": [
+     "basis(X)",
+     "dte(X)",
+     "yld(X)"
+    ],
+    "formula_dsl": "basis(X) / dte(X) - yld(X)",
+    "factor_direction": "positive",
+    "lookback_days": 10,
+    "prediction_horizon_days": 5,
+    "suggested_holding_days": 10,
+    "normalization_method": "zscore",
+    "expected_signal_persistence": "5-10 days",
+    "turnover_rationale": "Signals are stable over 5-10 days, aligning with basis and dividend persistence.",
+    "transaction_cost_considerations": "NOT_PROVIDED",
+    "data_availability_requirements": [
+     "basis(X)",
+     "dte(X)",
+     "yld(X)"
+    ],
+    "failure_conditions": [
+     "Dividend uncertainty",
+     "Short-term volatility",
+     "Market liquidity shocks"
+    ],
+    "related_research": [
+     "Futures basis and dividend expectations",
+     "Implied yield and financing costs"
+    ],
+    "factor_id": "B4-D-02",
+    "experiment_group": "B4",
+    "asset_class": "SINGLE_STOCK",
+    "generation": {
+     "call_index": 2,
+     "batch": 0,
+     "position_in_response": 1,
+     "seed": 20261160,
+     "attempts": 1,
+     "model": "qwen3:8b-q4_K_M",
+     "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llm_claims_are_hypotheses": true
+   }
+  ]
+ }
+}
