@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-11-30T11:26:57+09:00",
+  "config_version": "cn-replication-1.0",
+  "R": {
+    "R1_data": {
+      "pass": true,
+      "share_products_80pct_is_days": 1.0,
+      "share_products_90pct_oos_days": 1.0
+    },
+    "R2_implementation": {
+      "pass": true,
+      "computable_factors": 39,
+      "leak_test": true,
+      "known_answer": true
+    },
+    "R3_direction": {
+      "pass": false,
+      "spearman_vs_table2": -0.10789473684210527,
+      "p_one_sided": 0.7433773150429455,
+      "n_factors": 39,
+      "primary": {
+        "static_LS": {
+          "is_sharpe": 0.2732306168093083,
+          "is_t": 0.5986045376669911,
+          "strict_oos_sharpe": 0.3366087582088056,
+          "ok": false
+        },
+        "dynamic_LS_refLS": {
+          "is_sharpe": 0.2434838915256943,
+          "is_t": 0.5281932250546727,
+          "strict_oos_sharpe": 0.3846034962484932,
+          "ok": false
+        }
+      }
+    },
+    "pass": false,
+    "data_limited": false
+  },
+  "E": {
+    "by_portfolio": {
+      "static_LS": {
+        "E1": false,
+        "E2": false,
+        "E3": false,
+        "E4": false,
+        "T2_C0_sharpe": {
+          "IS": 0.5616113231235219,
+          "STRICT_OOS": -0.0898088886415987,
+          "POST": -0.3967103899520615,
+          "IS_t": 1.2370763347396208
+        },
+        "T2_C1a_sharpe": {
+          "IS": -0.451578460370907,
+          "STRICT_OOS": -1.1035274834352276,
+          "POST": -1.2858172068239284
+        },
+        "T2_C3_sharpe": {
+          "STRICT_OOS": -0.8718919853894694,
+          "POST": -1.1260764064530313,
+          "combined": -1.0259588665195478
+        },
+        "CN_LIQ_T2_C1a_IS": -0.1723960562993339,
+        "drop_top1pct_T2_C1a_IS": -0.8275919119962128,
+        "leave_one_class_out_T2_C1a_IS_min": -0.6634920620104681,
+        "max_asset_class_share": 0.260190400533879
+      },
+      "dynamic_LS_refLS": {
+        "E1": false,
+        "E2": false,
+        "E3": false,
+        "E4": false,
+        "T2_C0_sharpe": {
+          "IS": 1.029584545472991,
+          "STRICT_OOS": -0.0898088886415987,
+          "POST": -0.530861046630335,
+          "IS_t": 2.3672087455133792
+        },
+        "T2_C1a_sharpe": {
+          "IS": -0.1414954550291338,
+          "STRICT_OOS": -1.1035274834352276,
+          "POST": -1.4698965816053244
+        },
+        "T2_C3_sharpe": {
+          "STRICT_OOS": -0.8718919853894694,
+          "POST": -1.3020368986943178,
+          "combined": -1.1286393269157462
+        },
+        "CN_LIQ_T2_C1a_IS": 0.0116295942986495,
+        "drop_top1pct_T2_C1a_IS": -0.1766232220545022,
+        "leave_one_class_out_T2_C1a_IS_min": -0.6245897193716611,
+        "max_asset_class_share": 0.3342871826001224
+      }
+    },
+    "pass": false,
+    "passing_portfolios": []
+  },
+  "china_verdict": "REPLICATION NOT SUPPORTED",
+  "stage2_us_transfer": "NOT RUN (gate failed) — only US data feasibility and product mapping prepared"
+}

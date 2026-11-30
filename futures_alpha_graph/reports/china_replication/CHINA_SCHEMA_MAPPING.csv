@@ -1,0 +1,15 @@
+paper_variable,panel_field,definition,source,status
+futuresname,futuresname,"variety code + role (e.g. RB, RB_M2)",derived,OK
+date,date,"exchange trading day (night session belongs to the next trading day, as published by the exchanges)",exchange,OK
+open/high/low/close,open/high/low/close,contract OHLC of the selected MAIN/SECOND contract,SHFE/CZCE/CFFEX/INE official; DCE Sina,OK (DCE from 2018-09 only)
+volume,volume,"contracts, one-sided (pre-2020 two-sided counts halved where detected)",same,OK
+amount,amount,exchange-reported traded value in CNY (10k CNY x 1e4),CFFEX all; CZCE 2010-08+; SHFE/INE 2022+; DCE none,PARTIAL
+amount (estimate),amount_est,"volume x settle x multiplier (ESTIMATE, sensitivity only)",derived,ESTIMATE
+return,return,same-contract log close-to-close (paper/Wind definition UNKNOWN; Wind pct_chg uses previous settle),derived,ASSUMED
+spot,spot_price,"100ppi spot (commodities, 2013+) / CSI index close (index futures)",akshare.futures_spot_price / Sina index,PARTIAL
+basis,basis,spot - close of the SAME contract (paper wording 'basis'; sign as in configs/track1_paper40.json G6),derived,PARTIAL
+futures premium/discount,futures_premium_discount,(close - spot) / spot of the same contract,derived,PARTIAL
+settlement price,settlement_price,official settle (Sina for DCE),exchange / Sina,OK
+open interest,open_interest,"contracts, one-sided",exchange / Sina,OK
+contract multiplier / tick,contract_multiplier / tick_size,futures_rule snapshot 2021-01-04 (earliest available) applied to all history,akshare.futures_rule,ASSUMED pre-2021
+expiry,contract_month,delivery month from the contract code (exact last trading day not used),derived,OK

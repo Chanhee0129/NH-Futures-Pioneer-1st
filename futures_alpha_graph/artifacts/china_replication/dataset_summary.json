@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-11-30T11:19:40+09:00",
+  "products_in_table_a1": 52,
+  "products_with_data": 52,
+  "series_with_data": 104,
+  "observations_ok": 268921,
+  "products_ge80pct_paper_is_days": 52,
+  "products_ge90pct_strict_oos_days": 52,
+  "missing_rates": {
+    "open": 0.0,
+    "high": 0.0,
+    "low": 0.0,
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.49150865867671173,
+    "spot_price": 0.1619471889514021,
+    "basis": 0.1619471889514021,
+    "open_interest": 0.0
+  },
+  "spot_and_amount_jointly": 0.4255078629039755,
+  "daily_series_median_by_window": {
+    "init": 32.0,
+    "paper_is": 96.0,
+    "strict_oos": 104.0,
+    "post": 104.0
+  },
+  "crosscheck": [
+    {
+      "contract": "AG2312",
+      "days": 243,
+      "close_match_share": 0.9958847736625515,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "AU2112",
+      "days": 262,
+      "close_match_share": 0.9732824427480916,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "CU2105",
+      "days": 243,
+      "close_match_share": 1.0,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "IF2106",
+      "days": 164,
+      "close_match_share": 0.9878048780487805,
+      "open_match_share": 1.0,
+      "settle_match_share": 0.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "MA2305",
+      "days": 243,
+      "close_match_share": 1.0,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "RB2105",
+      "days": 242,
+      "close_match_share": 1.0,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "RU2401",
+      "days": 242,
+      "close_match_share": 0.9958677685950413,
+      "open_match_share": 1.0,
+      "settle_match_share": 0.9958677685950413,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "SC2106",
+      "days": 326,
+      "close_match_share": 0.9539877300613497,
+      "open_match_share": 0.9355828220858896,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "SR2105",
+      "days": 243,
+      "close_match_share": 1.0,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    },
+    {
+      "contract": "TA2105",
+      "days": 243,
+      "close_match_share": 1.0,
+      "open_match_share": 1.0,
+      "settle_match_share": 1.0,
+      "volume_ratio_median": 1.0,
+      "oi_ratio_median": 1.0
+    }
+  ]
+}

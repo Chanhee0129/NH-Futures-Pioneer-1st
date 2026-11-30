@@ -159,6 +159,7 @@ function groupTable(g) {
 async function pageUniverse(code) {
   setTitle("Universe", "NH REST API · master 파일 기반 전체 선물상품");
   const [first, T, T1, KR1, LC] = await Promise.all([api("/api/universe?limit=1"), tracks().catch(() => null), api("/api/track1/summary").catch(() => null), api("/api/track1/kr").catch(() => null), api("/api/track1/lowcost").catch(() => null)]);
+  const CNU = await chinaData();
   const f = first.facets, s = first.summary || {}, b = first.build || {};
   PAGE().innerHTML = `
   <div class="grid g4" style="margin-bottom:12px">${kpi("Discoverable products", s.n_discoverable, `해외 ${b.n_products_overseas} · 국내 ${b.n_products_domestic}`)}
@@ -166,7 +167,7 @@ async function pageUniverse(code) {
   <div class="card" style="margin-bottom:12px"><h3>REST 접근성 단계 (읽기 전용 Probe ${esc((first.ladder?.probe_started || "").slice(0, 16))} · 주문 요청 0건)</h3>
     <div class="funnel">${(first.ladder?.levels || []).map((lv) => { const n = (first.ladder.cumulative_counts || {})[lv] || 0; return `<div class="row"><span>${esc(lv)}</span><div class="bar" style="width:${100 * n / Math.max(1, (first.ladder.cumulative_counts || {}).MASTER_ONLY || 1)}%"></div><span class="num">${fint(n)}</span></div>`; }).join("")}</div>
     <div class="note">${esc(first.ladder?.probe_note || "")} 주말 호가 공백은 OFF_HOURS_UNVERIFIED로 기록하며 거래 불가로 분류하지 않습니다. EXECUTION_VERIFIED는 실제 DEMO 체결이 있어야 하며 현재 0건입니다.</div></div>
-  ${LC && LC.products ? lowcostUniverseCard(LC) : ""}${T ? universesCard(T) : ""}${KR1 && KR1.summary ? krUniverseCard(KR1) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
+  ${CNU ? chinaUniverseCard(CNU) : ""}${LC && LC.products ? lowcostUniverseCard(LC) : ""}${T ? universesCard(T) : ""}${KR1 && KR1.summary ? krUniverseCard(KR1) : ""}${T1 && T1.summary ? track1UniverseCard(T1) : ""}
   <div class="toolbar">
     <input id="uq" placeholder="상품 코드/이름 검색" style="width:200px">
     <select id="ucls"><option value="">전체 상품군</option>${f.asset_class.map((x) => `<option>${x}</option>`).join("")}</select>
@@ -589,7 +590,8 @@ async function pagePortfolio(arg) {
   if (!S.summary || !S.summary.generated_at) { PAGE().innerHTML = empty("Paper track 결과가 아직 없습니다 (python -m futures_alpha_graph.research.paper_track)."); return; }
   const sm = S.summary, sp = sm.splits || {};
   let book = "daily_oo", mode = "single";
-  PAGE().innerHTML = `<div class="toolbar"><span class="seg" id="pltrack"><button data-t="A" class="on">Track A · universe-v2 (OV / KR)</button><button data-t="C">Track C · 일봉 순위 → 장중</button><button data-t="v1">v1 Paper track (구 37개, 이전 결과)</button></span></div>
+  const CNP = await chinaData();
+  PAGE().innerHTML = `${CNP ? chinaPortfolioCard(CNP) : ""}<div class="toolbar"><span class="seg" id="pltrack"><button data-t="A" class="on">Track A · universe-v2 (OV / KR)</button><button data-t="C">Track C · 일봉 순위 → 장중</button><button data-t="v1">v1 Paper track (구 37개, 이전 결과)</button></span></div>
   <div id="pltracks"></div><div id="plv1" style="display:none"><div class="card" style="margin-bottom:12px"><div class="note" style="margin:0">이 화면은 <b>v1 Paper-based Research Track</b>(holdout 포함 선정된 구 37개 universe, 동결 기록)입니다: 전체 Research Universe(${(sm.universe || []).length}개 대표 상품)를 매 결정 시점 팩터 점수로 순위화해 상위 10% 매수 / 하위 10% 매도. 장중 Economic Graph(페어·Lead-lag) 연구 결과와 섞지 않습니다. 연구용 동일가중 포트폴리오는 그대로 실행 가능하다고 가정하지 않으며, 정수 계약·증거금 반영 결과를 별도 표시합니다.
     Split: train ${esc(sp.train?.first)}~${esc(sp.train?.last)} · validation ${esc(sp.validation?.first)}~${esc(sp.validation?.last)} · OOS(holdout) ${esc(sp.oos?.first)}~${esc(sp.oos?.last)}<br><b>주의</b>: v1 표의 "ann."은 산술 연환산(일 평균×252)이라 −100% 미만이 나올 수 있으며 CAGR이 아닙니다. v1 산출물은 동결되어 재계산하지 않았습니다 (universe-v2 Track A는 CAGR·복리 MDD로 표시).</div></div>
   <div class="toolbar"><span class="seg" id="plbook"><button data-b="daily_oo" class="on">Daily · 다음 세션 시가 체결</button><button data-b="daily_cc">Daily · 종가 체결 (논문식, 낙관적)</button><button data-b="intraday">Intraday · 30분 리밸런스</button></span>
@@ -743,7 +745,8 @@ async function pageBacktest(fid) {
   const comp = s.comparisons || [];
   const T = await tracks().catch(() => null);
   const LC = await api("/api/track1/lowcost").catch(() => null);
-  PAGE().innerHTML = `${LC && LC.backtest ? lowcostBacktestCard(LC) : ""}${T ? crossTrackCard(T) : ""}<div class="card"><h3>Track B · 장중 graph-guided (Phase 2 v2 · OOS = RETROSPECTIVE) — 비교 실험군</h3>${groupTable(s.groups)}${T ? lowTurnTable(T) : ""}
+  const CNB = await chinaData();
+  PAGE().innerHTML = `${CNB ? chinaBacktestCard(CNB) : ""}${LC && LC.backtest ? lowcostBacktestCard(LC) : ""}${T ? crossTrackCard(T) : ""}<div class="card"><h3>Track B · 장중 graph-guided (Phase 2 v2 · OOS = RETROSPECTIVE) — 비교 실험군</h3>${groupTable(s.groups)}${T ? lowTurnTable(T) : ""}
     <div class="note">Portfolio = 검증 통과 후 동결된 전략의 동일가중 합 (전략당 자본 $${fint(s.config?.capital_usd_per_strategy)}). Sharpe = 일별 손익/자본, √252 연환산. WF dev = 개발구간(학습+검증) 내부 월별 walk-forward. DSR은 실험군 내 모든 시도(팩터×설정)의 검증 Sharpe 분산으로 계산.</div>
     <h3 style="margin-top:10px">질문별 비교</h3><table><tr><th>Question</th><th>A</th><th>B</th><th class="num">A OOS (portfolio)</th><th class="num">B OOS (portfolio)</th><th class="num">A WF dev</th><th class="num">B WF dev</th></tr>
     ${comp.map((c) => `<tr><td>${esc(c.question)}</td><td class="mono">${c.a}</td><td class="mono">${c.b}</td><td class="num">${usd(c.a_portfolio_oos_net)}</td><td class="num">${usd(c.b_portfolio_oos_net)}</td><td class="num">${usd(c.a_wf_dev_net)}</td><td class="num">${usd(c.b_wf_dev_net)}</td></tr>`).join("")}</table></div>
@@ -795,7 +798,8 @@ async function pageLive() {
   const d = await api("/api/live");
   const ls = d.last_step || {};
   const cc = d.connection_check;
-  PAGE().innerHTML = `<div class="card" style="margin-bottom:12px;border-color:#5a2a32"><b>NO-GO</b> · Overnight Track A/B/C 중 검증을 통과한 전략이 없어 승인된 전략이 없습니다. 백테스트(연구) 손익과 DEMO 실현손익은 분리되며, 가상 체결이나 가상 수익률을 생성하지 않습니다. 이번 단계 NH 주문 0건.</div>
+  const CNV = await chinaData();
+  PAGE().innerHTML = `${CNV ? chinaLiveCard(CNV) : ""}<div class="card" style="margin-bottom:12px;border-color:#5a2a32"><b>NO-GO</b> · Overnight Track A/B/C 중 검증을 통과한 전략이 없어 승인된 전략이 없습니다. 백테스트(연구) 손익과 DEMO 실현손익은 분리되며, 가상 체결이나 가상 수익률을 생성하지 않습니다. 이번 단계 NH 주문 0건.</div>
   <div class="card" style="border-color:#5a4a22;background:#1f1b10"><b style="color:var(--warn)">${esc(d.environment)}</b> · 모드 ${pill(d.mode, d.mode === "DEMO_ORDERS" ? "warn" : "")} · Kill switch ${d.kill_switch ? pill("ON", "bad") : pill("off")} · 승인 ${d.approval.valid ? pill("APPROVED", "ok") : pill("NOT APPROVED", "")} <span class="small muted">${esc(d.approval.reason || "")}</span></div>
   <div class="grid g4" style="margin-top:12px">${kpi("현재 전략", null, ls.strategy || "실행 중인 전략 없음")}${kpi("실시간 팩터 z", null, ls.z !== undefined ? fmt(ls.z, 3) : "—")}${kpi("데이터 지연", null, ls.bar_delay_s !== undefined ? fmt(ls.bar_delay_s, 0) + " s" : "—")}${kpi("주문 전송", null, String((d.events || []).filter((e) => e.action && e.action.status === "SENT").length))}</div>
   <div class="grid g2" style="margin-top:12px">
@@ -818,7 +822,8 @@ async function pageLibrary(fid) {
     api("/api/track1/kr").catch(() => null), api("/api/track1/phase2").catch(() => null), api("/api/track1/kr_llm").catch(() => null), api("/api/track1/paper40").catch(() => null)]);
   const cands = fl.rows.filter((r) => (r.relation_ids || []).length || r.origin === "LLM");
   const LCL = await api("/api/track1/lowcost").catch(() => null);
-  PAGE().innerHTML = `${LCL && LCL.counts ? lowcostLibraryCard(LCL) : ""}${PF && PF.factors ? paper40Card(PF) : ""}${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
+  const CNL = await chinaData();
+  PAGE().innerHTML = `${CNL ? chinaLibraryCard(CNL) : ""}${LCL && LCL.counts ? lowcostLibraryCard(LCL) : ""}${PF && PF.factors ? paper40Card(PF) : ""}${KL && KL.protocol ? krLlmLibraryCard(KL) : ""}${KR1 && KR1.summary ? krLibraryCard(KR1) : ""}${P2 && P2.databento ? phase2LibraryCard(P2) : ""}${T1 && T1.summary ? track1LibraryCard(T1) : ""}<div class="card"><h3>실제 확인한 선행연구 · 공식 문서</h3><table><tr><th>ID</th><th>Title</th><th>Access</th><th>사용한 방법론</th></tr>
     ${lib.evidence.map((e) => `<tr><td class="mono">${esc(e.id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.doi ? `<div class="small faint">doi:${esc(e.doi)}</div>` : ""}</td><td class="small">${esc(e.access)}</td><td class="small">${(e.used_for || []).map(esc).join("<br>")}</td></tr>`).join("")}</table>
     <div class="note">P02, P05는 초록만 확인했습니다. 세부 방법·수치는 인용하지 않으며 해당 아이디어를 쓴 부분은 우리 자체 설계로 표시합니다.</div></div>
   <div class="toolbar" style="margin-top:12px">근거 추적 <select id="lsel" style="max-width:480px"><option value="">팩터/전략 선택</option>${cands.map((r) => `<option value="${esc(r.factor_id)}" ${r.factor_id === fid ? "selected" : ""}>${esc(r.factor_id)} · ${esc(r.state)}</option>`).join("")}</select></div>

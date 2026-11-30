@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-30T11:28:28+09:00",
+  "fits": {
+    "T1:PAPER_IS": {
+      "train_r2": 0.6326349832894743,
+      "train_dates": 1943,
+      "test_r2_refit": 0.4288692614012227,
+      "test_dates": 1278
+    },
+    "T1:PAPER_OOS_DIAG": {
+      "train_r2": 0.39686000851855463,
+      "train_dates": 164,
+      "test_r2_refit": 0.41272880803420353,
+      "test_dates": 363
+    },
+    "T1:STRICT_OOS": {
+      "train_r2": 0.490660745570603,
+      "train_dates": 3221,
+      "test_r2_refit": 0.41272880803420353,
+      "test_dates": 363
+    },
+    "T1:POST": {
+      "train_r2": 0.4784727952868194,
+      "train_dates": 3599,
+      "test_r2_refit": 0.4931364750752917,
+      "test_dates": 503
+    },
+    "T2:PAPER_IS": {
+      "train_r2": 0.6248230293889556,
+      "train_dates": 1943,
+      "test_r2_refit": 0.4051899555386075,
+      "test_dates": 1278
+    },
+    "T2:PAPER_OOS_DIAG": {
+      "train_r2": 0.3866184528452834,
+      "train_dates": 164,
+      "test_r2_refit": 0.44114345125597987,
+      "test_dates": 363
+    },
+    "T2:STRICT_OOS": {
+      "train_r2": 0.4732589580322609,
+      "train_dates": 3221,
+      "test_r2_refit": 0.44114345125597987,
+      "test_dates": 363
+    },
+    "T2:POST": {
+      "train_r2": 0.46669096432776236,
+      "train_dates": 3599,
+      "test_r2_refit": 0.4638387247496162,
+      "test_dates": 502
+    }
+  },
+  "characteristics": [
+    "prem",
+    "basis_spot",
+    "ret1",
+    "ret5",
+    "ret20",
+    "range",
+    "oc",
+    "logvol",
+    "logamt",
+    "dlogvol",
+    "doi",
+    "const"
+  ]
+}

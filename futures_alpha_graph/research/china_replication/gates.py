@@ -86,12 +86,14 @@ def gate_e(cfg, r_pass: bool) -> dict:
 
 
 def verdict(r: dict, e: dict, multi: pd.DataFrame) -> str:
+    """Brief's categories: DIAGNOSTIC REPLICATION ONLY = the paper-like (T1) replication holds (Gate R) but the executable test fails.
+    Correction made after the first gate run (2026-11-30, documented in CHINA_REPLICATION_VERDICT.md): the first draft also called it
+    DIAGNOSTIC when both T1 primary Sharpes were merely positive, which does not meet the brief's definition; the rule is now stricter."""
     if r["data_limited"]:
         return "DATA LIMITED"
     if r["pass"] and e["pass"]:
         return "REPLICATION SUPPORTED / TRANSFER PENDING"   # transfer verdict set only after Stage 2 runs
-    t1 = multi[(multi.universe == "CN-FULL") & (multi.group == "F-AB") & (multi.timing == "T1") & multi.portfolio.isin(PRIMARY)]
-    if r["pass"] or (t1[t1.period == "PAPER_IS"].C0_sharpe > 0).all():
+    if r["pass"]:
         return "DIAGNOSTIC REPLICATION ONLY"
     return "REPLICATION NOT SUPPORTED"
 

@@ -38,6 +38,10 @@ PAGES = [
     ("14_track1_phase2_library_card", "#/library", None, False, "Track 1 Phase 2"),
     ("15_track1_kr_llm_card", "#/library", None, False, "Track 1 국내 LLM 팩터 발굴"),
     ("16_track1_paper40_card", "#/library", None, False, "원 논문 40개 팩터 충실도"),
+    ("19_china_universe_card", "#/universe/MGC", None, False, "시장별 Universe"),
+    ("20_china_portfolio_card", "#/portfolio", None, False),
+    ("21_china_backtest_card", "#/backtest/BASE-TSMOM-CL", None, False),
+    ("22_china_library_card", "#/library", None, False, "China Paper Replication"),
     ("17_lowcost_universe_card", "#/universe/MGC", None, False, "국내 선물 거래비용"),
     ("18_lowcost_backtest_card", "#/backtest/BASE-TSMOM-CL", None, False, "저비용 Universe별"),
 ]

@@ -740,6 +740,54 @@ def track1_lowcost():
               "sensitivity": rows("TRANSACTION_COST_SENSITIVITY.csv"), "feasibility": art("track1_dataset/lowcost/nh_feasibility.json", {})})
 
 
+@app.get("/api/china")
+def china_replication():
+    """China paper replication (cn-replication-1.0) and US transfer gate: universe, paper reference, single / multi results, gates."""
+    import csv as _csv
+    rep = PKG / "reports" / "china_replication"
+
+    def rows(name, keep=None, where=None, limit=20000):
+        f = rep / name
+        if not f.exists():
+            return []
+        out = []
+        for r in _csv.DictReader(f.open(encoding="utf-8")):
+            if where and not where(r):
+                continue
+            out.append({k: r.get(k) for k in keep} if keep else r)
+            if len(out) >= limit:
+                break
+        return out
+
+    def num(rs):
+        for r in rs:
+            for k, v in r.items():
+                try:
+                    r[k] = float(v) if v not in (None, "") and k not in ("factor_id", "abbr", "class", "timing", "period", "universe", "group", "portfolio",
+                                                                         "variety", "product", "exchange", "asset_class", "relation", "us_codes", "note") else (v if v != "" else None)
+                except ValueError:
+                    pass
+        return rs
+    mkeep = ("universe", "group", "n_factors", "portfolio", "timing", "period", "turnover", "gross_exposure", "breakeven_bp_per_side",
+             "C0_sharpe", "C0_ann_geo", "C0_mdd", "C0_t_nw", "C1P_sharpe", "C1a_sharpe", "C1b_sharpe", "C2_sharpe", "C3_sharpe", "C4_sharpe", "C5_sharpe",
+             "C1P_ann_geo", "C3_ann_geo")
+    skeep = ("factor_id", "row", "abbr", "class", "timing", "period", "polarity_sign", "turnover_ls", "LS_C0_sharpe", "LS_C0_ann_geo", "LS_C0_t_nw",
+             "LO_C0_sharpe", "LS_C1P_sharpe", "LS_C4_sharpe", "LS_pol_C0_sharpe", "IC", "IR", "RankIC")
+    curves = art("china_replication/curves.json", {})
+    kr = art("track1_dataset/paper40/summary.json", {})
+    return J({"config": read_json(CONFIGS / "china_replication.json", {}), "gates": art("china_replication/gates.json", {}),
+              "dataset": art("china_replication/dataset_summary.json", {}), "build": art("china_replication/cn_build.json", {}),
+              "paper": art("china_replication/paper_reference.json", {}), "us": art("china_replication/us_feasibility.json", {}),
+              "ipca_fit": art("china_replication/ipca.json", {}), "robust": art("china_replication/robustness.json", {}),
+              "universe": num(rows("CHINA_UNIVERSE.csv")), "mapping": rows("CHINA_US_PRODUCT_MAPPING.csv"), "counts": num(rows("CHINA_CROSS_SECTION_COUNTS.csv")),
+              "paper_tables": num(rows("PAPER_REFERENCE_TABLES.csv", ("table", "period", "portfolio", "factor", "metric", "value"))),
+              "single": num(rows("CHINA_SINGLE_FACTOR_RESULTS.csv", skeep, lambda r: r["universe"] == "CN-FULL")),
+              "multi": num(rows("CHINA_MULTI_FACTOR_RESULTS.csv", mkeep)), "ipca": num(rows("CHINA_IPCA_RESULTS.csv")),
+              "yearly": num(rows("CHINA_YEARLY.csv")), "robustness": num(rows("CHINA_ROBUSTNESS.csv", ("timing", "period", "portfolio", "cost", "variant", "sharpe", "t_nw"))),
+              "curves": {k: v for k, v in curves.items() if "|F-AB|" in k},
+              "korea_reference": [m for m in kr.get("multi", []) if m.get("group") == "MULTI_AB"]})
+
+
 @app.get("/api/llm/budget")
 def llm_budget():
     from futures_alpha_graph.research import llm

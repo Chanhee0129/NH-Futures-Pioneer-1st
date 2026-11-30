@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-11-30T11:25:06+09:00",
+  "leak_test": {
+    "cut": "2018-06-14",
+    "series": [
+      "AL",
+      "AL_M2",
+      "AU",
+      "AU_M2"
+    ],
+    "factors_tested": 39,
+    "violations": [],
+    "pass": true
+  },
+  "known_answer": {
+    "planted": 28.251013960618227,
+    "inverse": -28.247006640791763,
+    "random": -0.048431088834327736,
+    "pass": true
+  },
+  "placebo": {
+    "random_scores_T2_C0_full": {
+      "p05": -0.42510297159052096,
+      "p50": -0.05239698581542223,
+      "p95": 0.44277598068439095,
+      "n": 100
+    },
+    "date_shuffled_returns_static_T2_C0_full": {
+      "p05": -0.36560770004621346,
+      "p50": 0.0626054815884881,
+      "p95": 0.4212119930140058,
+      "n": 100
+    }
+  },
+  "deflated_sharpe": {
+    "static_LS:T1:PAPER_IS": 0.00020148968284216634,
+    "static_LS:T1:STRICT_OOS": 0.038735703167943954,
+    "static_LS:T1:POST": 0.003516755054017886,
+    "static_LS:T2:PAPER_IS": 0.0019443416315719046,
+    "static_LS:T2:STRICT_OOS": 0.009757502981968157,
+    "static_LS:T2:POST": 0.000634987355233589,
+    "dynamic_LS_refLS:T1:PAPER_IS": 0.0001592910081100669,
+    "dynamic_LS_refLS:T1:STRICT_OOS": 0.043623496626123845,
+    "dynamic_LS_refLS:T1:POST": 0.010044709777387709,
+    "dynamic_LS_refLS:T2:PAPER_IS": 0.034139869479734845,
+    "dynamic_LS_refLS:T2:STRICT_OOS": 0.009757502981968157,
+    "dynamic_LS_refLS:T2:POST": 0.0003369643758153413
+  },
+  "n_trials_multi": 2160,
+  "bh_single": {
+    "T0:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 30,
+      "nominal_t_gt_2": 30
+    },
+    "T0:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 30,
+      "nominal_t_gt_2": 30
+    },
+    "T0:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 30,
+      "nominal_t_gt_2": 30
+    },
+    "T0:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 30,
+      "nominal_t_gt_2": 30
+    },
+    "T1:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 1,
+      "nominal_t_gt_2": 5
+    },
+    "T1:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T1:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T1:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T2:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 1,
+      "nominal_t_gt_2": 5
+    },
+    "T2:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T2:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 2
+    },
+    "T2:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T3:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 3
+    },
+    "T3:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    },
+    "T3:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 1,
+      "nominal_t_gt_2": 2
+    },
+    "T3:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    },
+    "T4_20:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 1
+    },
+    "T4_20:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    },
+    "T4_20:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 3
+    },
+    "T4_20:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    },
+    "T4_5:PAPER_IS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 2
+    },
+    "T4_5:PAPER_OOS_DIAG": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    },
+    "T4_5:POST": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 4
+    },
+    "T4_5:STRICT_OOS": {
+      "tests": 39,
+      "bh_rejections_5pct": 0,
+      "nominal_t_gt_2": 0
+    }
+  }
+}

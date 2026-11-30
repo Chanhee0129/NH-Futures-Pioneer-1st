@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-30T10:48:38+09:00",
+  "cn_products": 52,
+  "close_counterparts": 10,
+  "proxy_counterparts": 6,
+  "no_counterpart": 36,
+  "us_only_nh_commodities": 11,
+  "nh_commodity_exposures_one_per_family": 20,
+  "data_facts": {
+    "nh_connected_daily": "cidx_yn=1 continuous per root: OHLC valid only from ~2021-10 (degenerate before), close raw from 2011 for audited roots (back-adjusted before), no open interest, no traded value, no contract id; roll rule verified for 41 roots",
+    "nh_expired_contracts": "not queryable (only currently listed contracts)",
+    "massive": "per-contract settle / volume for 15 roots 2024-12-02..2026-11-27 (existing $0 personal key)",
+    "databento": "public quote 2026-11-29: GLBX.MDP3 v.0+v.1 continuous 2011-2026 for 67 NH roots $13.56; all contracts $282; NOT purchased (needs the user's account / key and approval)",
+    "spot": "free: FRED / EIA (WTI, Henry Hub), USDA cash grains are partial; no free history for metals spot",
+    "traded_value": "none from free sources -> the 6 amount factors cannot be computed"
+  },
+  "gate_us_data": "DATA NO-GO under the existing Track 1 criteria (no second contract, no OI, no amount, OHLC only 2021-10+); not lifted"
+}

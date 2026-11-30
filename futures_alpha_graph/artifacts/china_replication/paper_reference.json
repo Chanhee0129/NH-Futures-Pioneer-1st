@@ -1,0 +1,45 @@
+{
+  "rows_per_table": {
+    "1": 80,
+    "2": 240,
+    "3": 240,
+    "4": 80,
+    "5": 36,
+    "6": 6,
+    "7": 240,
+    "8": 240,
+    "9": 80,
+    "10": 36,
+    "11": 6
+  },
+  "factors_per_single_table": {
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "7": 40,
+    "8": 40,
+    "9": 40
+  },
+  "implied_daily_drag_bp": {
+    "single_geom_median": 4.998508290612156,
+    "single_geom_p10": 4.9767768796793215,
+    "single_geom_p90": 5.007778068282663,
+    "single_arith_median": 5.263888888888889,
+    "multi_geom": {
+      "IS:multi_dynamic_refLO_long_only": 5.328,
+      "IS:multi_dynamic_refLO_long_short": 4.452,
+      "IS:multi_dynamic_refLS_long_only": 4.994,
+      "IS:multi_dynamic_refLS_long_short": 4.985,
+      "IS:multi_static_long_only": 4.993,
+      "IS:multi_static_long_short": 4.99,
+      "OOS:multi_dynamic_refLO_long_only": 5.01,
+      "OOS:multi_dynamic_refLO_long_short": 5.603,
+      "OOS:multi_dynamic_refLS_long_only": 10.349,
+      "OOS:multi_dynamic_refLS_long_short": 9.472,
+      "OOS:multi_static_long_only": 4.99,
+      "OOS:multi_static_long_short": 4.983
+    }
+  },
+  "reading": "a near-constant ~5bp/day geometric drag across factors with very different signals means the fee was charged as 0.025% x 2 (in + out) on full capital every day, independent of actual turnover"
+}

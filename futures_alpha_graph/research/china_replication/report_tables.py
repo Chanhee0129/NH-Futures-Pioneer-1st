@@ -122,6 +122,11 @@ def main():
                    "spearman_sharpe_oos_table7": float(single[(single.period == "STRICT_OOS") & (single.timing == tm)].set_index("row").LS_C0_sharpe.corr(t7, method="spearman")),
                    "median_abs_sharpe": float(x.LS_C0_sharpe.abs().median()), "n_abs_sharpe_gt_4": int((x.LS_C0_sharpe.abs() > 4).sum())}
     sim["paper_table2"] = {"median_abs_sharpe": float(t2.abs().median()), "n_abs_sharpe_gt_4": int((t2.abs() > 4).sum())}
+    big = t2[t2.abs() > 4].index                                         # the paper's extreme single-factor results
+    for tm in ("T0", "T1", "T2"):
+        x = single[(single.period == "PAPER_IS") & (single.timing == tm)].set_index("row").LS_C0_sharpe.reindex(big)
+        sim[tm]["sign_agree_on_paper_abs_sr_gt_4"] = f"{int((np.sign(x) == np.sign(t2.reindex(big))).sum())}/{len(big)}"
+        sim[tm]["median_abs_sr_on_those"] = float(x.abs().median())
     j0 = single[(single.period == "PAPER_IS") & (single.timing == "T0")].set_index("row").LS_C0_sharpe
     j["T0_sharpe"] = j0.reindex(j.index).to_numpy()
     j.reset_index().to_csv(REP / "PAPER_FACTOR_ONE_TO_ONE.csv", index=False, encoding="utf-8")

@@ -1,0 +1,230 @@
+{
+ "generated_at": "2026-11-30T11:30:41+09:00",
+ "config_file": "configs/china_replication.json",
+ "config_sha256": "0b77420c11b47ff31015d81eb94a23b9b07f30642e9a57ff64715b3de235231b",
+ "frozen_commit": "72d09fc",
+ "factor_config": {
+  "source": "configs/track1_paper40.json",
+  "version": "paper40-1.0",
+  "sha256": "f36e78b9aabb025167de077e686ede392a1cf01666c401689c6af6b6bb0452ea",
+  "groups": {
+   "F-A": "class A (3)",
+   "F-AB": "class A + B (26)",
+   "F-ABC": "class A + B + C (39)"
+  },
+  "not_evaluated": "row 37 DMP (class D, not reproducible)",
+  "numbering_conflict": "Table B1 row order = paper factor number (default). Sec. 6.3 calls Factor 7 'FSI' (row 4) and Factor 34 'FMAT' (row 25); one-to-one comparisons are reported for the default mapping only and flagged for rows 4/7/25/34",
+  "china_changes": "none (amount uses exchange-reported traded value; where an exchange did not publish it the factor is missing for that series)"
+ },
+ "gates": {
+  "R": {
+   "name": "Replication Supported (approximate replication: no author data or code)",
+   "R1_data": ">= 80% of the 52 Table A1 products have a valid MAIN row on >= 80% of the PAPER_IS eval days on/after their Table A1 listing date, and >= 80% of products on >= 90% of the STRICT_OOS eval days (same listing rule); else DATA LIMITED",
+   "R2_implementation": ">= 30 of 39 factors computable on CN-FULL; synthetic positive-signal recovery and placebo tests pass; no future-data dependence (perturbation test)",
+   "R3_direction": "T1 / C0, PAPER_IS: Spearman rank correlation between our 39 single-factor long-short Sharpes and the paper's Table 2 Sharpes > 0 with one-sided p < 0.05, AND both primary portfolios have Sharpe > 0 with Newey-West t > 2 in PAPER_IS AND Sharpe > 0 in STRICT_OOS (T1 / C0)",
+   "pass": "R1 and R2 and R3"
+  },
+  "E": {
+   "name": "Executable Signal Supported",
+   "E1_timing": "T2 / C0: at least one primary portfolio has Sharpe > 0 with Newey-West t > 2.24 (Bonferroni, 2 tests) in PAPER_IS, and the same portfolio has Sharpe > 0 in STRICT_OOS and in POST",
+   "E2_paper_cost": "that portfolio under T2 / C1a (2.5bp per side) has net Sharpe > 0 in PAPER_IS, STRICT_OOS and POST",
+   "E3_robustness": "T2 / C1a net Sharpe > 0 in PAPER_IS after (a) restricting to CN-LIQ (bottom third by liquidity removed), (b) removing the days in the top 1% of the portfolio's own |net return|, (c) leaving out each asset class in turn (polarity re-derived); and no asset class contributes > 60% of absolute gross PnL (T2 / C0, PAPER_IS)",
+   "E4_realistic": "T2 / C3 (fee + 0.5 tick) net Sharpe > 0 in STRICT_OOS + POST combined",
+   "pass": "R and E1 and E2 and E3 and E4"
+  },
+  "rule": "Stage 2 (US transfer backtests) runs only if R and E pass. Otherwise only US data feasibility and the China-US product mapping are prepared. Gates are not changed after results are seen."
+ },
+ "primary": {
+  "group": "F-AB",
+  "portfolios": [
+   "static_LS",
+   "dynamic_LS_refLS"
+  ],
+  "universe": "CN-FULL",
+  "reason": "two pre-specified primary tests keep the multiple-testing burden small; everything else is secondary"
+ },
+ "periods": {
+  "PAPER_IS": {
+   "polarity": [
+    "2010-01-04",
+    "2017-12-29"
+   ],
+   "eval": [
+    "2018-01-02",
+    "2023-04-07"
+   ]
+  },
+  "PAPER_OOS_DIAG": {
+   "polarity": [
+    "2023-05-04",
+    "2023-12-31"
+   ],
+   "eval": [
+    "2023-05-04",
+    "2024-10-31"
+   ],
+   "note": "as described in Table 10 notes: the polarity window lies INSIDE the evaluation window -> diagnostic only"
+  },
+  "STRICT_OOS": {
+   "polarity": [
+    "2010-01-04",
+    "2023-04-07"
+   ],
+   "eval": [
+    "2023-05-04",
+    "2024-10-31"
+   ]
+  },
+  "POST": {
+   "polarity": [
+    "2010-01-04",
+    "2024-10-31"
+   ],
+   "eval": [
+    "2024-11-01",
+    "2026-11-27"
+   ],
+   "note": "after the paper's sample; not a forward test (the paper and our Korean results were already known)"
+  }
+ },
+ "timing": {
+  "T0": "factor at D vs the SAME day's return (D-1 close -> D close): leakage detector only",
+  "T1": "signal at the D close, filled at the D close, held to the D+1 close (paper-like DIAGNOSTIC, not executable)",
+  "T2": "D data known after the 15:00 close; enter at the next session open (night session for night-traded products), exit at the following open",
+  "T3": "enter at the D+1 close, exit at the D+2 close (one-day signal delay)",
+  "T4_5": "T2 entry, 5-day holding as 5 staggered tranches (each tranche held 5 sessions open-to-open)",
+  "T4_20": "T2 entry, 20-day holding as 20 staggered tranches",
+  "contract": "the position from D uses the contract chosen at the D close (D+1 role); a role change while a weight is held costs a full roll (close + open)"
+ },
+ "costs_per_side": {
+  "C0": "0",
+  "C1a": "2.5bp per side on traded notional (paper's 0.025% read as one-way)",
+  "C1b": "1.25bp per side (paper's 0.025% read as round trip)",
+  "C1P": "5bp of capital per day whenever invested, independent of turnover: the rule implied by the paper's own gross/net tables (see PAPER_IMPLIED_COST.csv; constant 5.00bp/day drag across 80 single-factor portfolios)",
+  "C2": "current exchange fee schedule (akshare.futures_fees_info snapshot, rate + fee per lot / notional) applied to all history: SCENARIO, not historical",
+  "C3": "C2 + 0.5 tick",
+  "C4": "C2 + 1 tick",
+  "C5": "C2 + 2 ticks",
+  "close_today": "not applicable: every design closes on a later trading day (night session belongs to the next trading day)"
+ },
+ "post_freeze_changes": [
+  "gates.py verdict mapping tightened after the first gate run: DIAGNOSTIC REPLICATION ONLY now requires Gate R to pass (the first draft accepted merely positive T1 Sharpes). Gate criteria unchanged."
+ ],
+ "results": {
+  "generated_at": "2026-11-30T11:26:57+09:00",
+  "config_version": "cn-replication-1.0",
+  "R": {
+   "R1_data": {
+    "pass": true,
+    "share_products_80pct_is_days": 1.0,
+    "share_products_90pct_oos_days": 1.0
+   },
+   "R2_implementation": {
+    "pass": true,
+    "computable_factors": 39,
+    "leak_test": true,
+    "known_answer": true
+   },
+   "R3_direction": {
+    "pass": false,
+    "spearman_vs_table2": -0.10789473684210527,
+    "p_one_sided": 0.7433773150429455,
+    "n_factors": 39,
+    "primary": {
+     "static_LS": {
+      "is_sharpe": 0.2732306168093083,
+      "is_t": 0.5986045376669911,
+      "strict_oos_sharpe": 0.3366087582088056,
+      "ok": false
+     },
+     "dynamic_LS_refLS": {
+      "is_sharpe": 0.2434838915256943,
+      "is_t": 0.5281932250546727,
+      "strict_oos_sharpe": 0.3846034962484932,
+      "ok": false
+     }
+    }
+   },
+   "pass": false,
+   "data_limited": false
+  },
+  "E": {
+   "by_portfolio": {
+    "static_LS": {
+     "E1": false,
+     "E2": false,
+     "E3": false,
+     "E4": false,
+     "T2_C0_sharpe": {
+      "IS": 0.5616113231235219,
+      "STRICT_OOS": -0.0898088886415987,
+      "POST": -0.3967103899520615,
+      "IS_t": 1.2370763347396208
+     },
+     "T2_C1a_sharpe": {
+      "IS": -0.451578460370907,
+      "STRICT_OOS": -1.1035274834352276,
+      "POST": -1.2858172068239284
+     },
+     "T2_C3_sharpe": {
+      "STRICT_OOS": -0.8718919853894694,
+      "POST": -1.1260764064530313,
+      "combined": -1.0259588665195478
+     },
+     "CN_LIQ_T2_C1a_IS": -0.1723960562993339,
+     "drop_top1pct_T2_C1a_IS": -0.8275919119962128,
+     "leave_one_class_out_T2_C1a_IS_min": -0.6634920620104681,
+     "max_asset_class_share": 0.260190400533879
+    },
+    "dynamic_LS_refLS": {
+     "E1": false,
+     "E2": false,
+     "E3": false,
+     "E4": false,
+     "T2_C0_sharpe": {
+      "IS": 1.029584545472991,
+      "STRICT_OOS": -0.0898088886415987,
+      "POST": -0.530861046630335,
+      "IS_t": 2.3672087455133792
+     },
+     "T2_C1a_sharpe": {
+      "IS": -0.1414954550291338,
+      "STRICT_OOS": -1.1035274834352276,
+      "POST": -1.4698965816053244
+     },
+     "T2_C3_sharpe": {
+      "STRICT_OOS": -0.8718919853894694,
+      "POST": -1.3020368986943178,
+      "combined": -1.1286393269157462
+     },
+     "CN_LIQ_T2_C1a_IS": 0.0116295942986495,
+     "drop_top1pct_T2_C1a_IS": -0.1766232220545022,
+     "leave_one_class_out_T2_C1a_IS_min": -0.6245897193716611,
+     "max_asset_class_share": 0.3342871826001224
+    }
+   },
+   "pass": false,
+   "passing_portfolios": []
+  },
+  "china_verdict": "REPLICATION NOT SUPPORTED",
+  "stage2_us_transfer": "NOT RUN (gate failed) — only US data feasibility and product mapping prepared"
+ },
+ "reproduce": [
+  "futures_alpha_graph/.venv_ak/Scripts/python futures_alpha_graph/research/china_replication/collect.py misc",
+  "futures_alpha_graph/.venv_ak/Scripts/python futures_alpha_graph/research/china_replication/collect.py exchange SHFE   (also CZCE, CFFEX, INE; optional 3rd arg 'reverse')",
+  "futures_alpha_graph/.venv_ak/Scripts/python futures_alpha_graph/research/china_replication/collect.py dce_sina",
+  "futures_alpha_graph/.venv_ak/Scripts/python futures_alpha_graph/research/china_replication/collect.py spot",
+  "python -m futures_alpha_graph.research.china_replication.paper_tables",
+  "python -m futures_alpha_graph.research.china_replication.panel",
+  "python -m futures_alpha_graph.research.china_replication.dataset_report",
+  "python -m futures_alpha_graph.research.china_replication.protocol freeze   (done once, 2026-11-30, commit 72d09fc; do not re-freeze)",
+  "python -m futures_alpha_graph.research.china_replication.evaluate",
+  "python -m futures_alpha_graph.research.china_replication.cn_ipca",
+  "python -m futures_alpha_graph.research.china_replication.robustness",
+  "python -m futures_alpha_graph.research.china_replication.report_tables",
+  "python -m futures_alpha_graph.research.china_replication.gates",
+  "python -m futures_alpha_graph.research.china_replication.us_mapping",
+  "python -m futures_alpha_graph.research.china_replication.manifest",
+  "python -m pytest futures_alpha_graph/tests/test_china_replication.py"
+ ]
+}

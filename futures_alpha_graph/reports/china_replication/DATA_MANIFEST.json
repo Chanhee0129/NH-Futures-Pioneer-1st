@@ -1,0 +1,130 @@
+{
+ "generated_at": "2026-11-30T11:30:41+09:00",
+ "study": "cn-replication-1.0",
+ "sources": [
+  {
+   "name": "SHFE / CZCE / CFFEX / INE daily statistics",
+   "access": "akshare 1.18.88 get_futures_daily (public exchange pages)",
+   "license": "exchange data; not redistributed (raw git-ignored)",
+   "range": "SHFE 2010-01-04, CZCE 2010-08-25, CFFEX 2010-04-16, INE 2018-03-26 -> 2026-11-27"
+  },
+  {
+   "name": "DCE per-contract daily (Sina)",
+   "access": "akshare futures_zh_daily_sina",
+   "license": "third-party quotes; not redistributed",
+   "range": "contracts listed from ~2018 (first rows 2017-11 / 2018-05)",
+   "note": "DCE official site blocks scripted access (HTTP 412 JS challenge); not circumvented"
+  },
+  {
+   "name": "100ppi spot",
+   "access": "akshare futures_spot_price",
+   "license": "third-party; not redistributed",
+   "range": "2013-01-04 -> 2026-11-25"
+  },
+  {
+   "name": "CSI index closes (Sina)",
+   "access": "akshare stock_zh_index_daily",
+   "license": "not redistributed",
+   "range": "2002 ->"
+  },
+  {
+   "name": "contract rules / fees",
+   "access": "akshare futures_rule (2021+ snapshots), futures_fees_info (2026-11-30 snapshot)",
+   "license": "not redistributed"
+  },
+  {
+   "name": "paper",
+   "access": "arXiv 2509.23609v1 HTML (cached, git-ignored)",
+   "license": "arXiv non-exclusive; only extracted numbers committed"
+  }
+ ],
+ "raw_file_counts": {
+  "exchange_SHFE_days": 4104,
+  "exchange_CZCE_days": 3947,
+  "exchange_CFFEX_days": 4036,
+  "exchange_INE_days": 2106,
+  "dce_sina_contract_files": 2160,
+  "spot_days": 3375,
+  "misc_files": 14
+ },
+ "panel": {
+  "contract_rows": 1296670,
+  "panel_rows": 270050,
+  "date_range": [
+   "2010-01-05",
+   "2026-11-27"
+  ],
+  "products_with_data": 52,
+  "series_with_data": 104,
+  "halved_pre2020_bilateral": [
+   "SHFE",
+   "CZCE",
+   "INE",
+   "DCE"
+  ]
+ },
+ "dataset": {
+  "products_with_data": 52,
+  "series_with_data": 104,
+  "observations_ok": 268921,
+  "missing_rates": {
+   "open": 0.0,
+   "high": 0.0,
+   "low": 0.0,
+   "close": 0.0,
+   "volume": 0.0,
+   "amount": 0.49150865867671173,
+   "spot_price": 0.1619471889514021,
+   "basis": 0.1619471889514021,
+   "open_interest": 0.0
+  },
+  "daily_series_median_by_window": {
+   "init": 32.0,
+   "paper_is": 96.0,
+   "strict_oos": 104.0,
+   "post": 104.0
+  }
+ },
+ "committed_outputs": {
+  "reports/china_replication/CHINA_COST_SENSITIVITY.csv": "feb801aa837f43f93e4e7639323a172dbf4e7df9aa67db11d0f175ea27fd3b31",
+  "reports/china_replication/CHINA_CROSS_SECTION_COUNTS.csv": "7311c82bf4f17acc4c446f534ae0c09fe488988b3245fed410a9493148ec8a9c",
+  "reports/china_replication/CHINA_DATASET_REPORT.md": "21dd1b63c5dad0d4126e36acd0b1f541b394c9c35101432edd64fa147bd71e0b",
+  "reports/china_replication/CHINA_DATA_QUALITY.csv": "8beb6b934dca2bbbf9e7fa1b929c7add3d4f103f56d42cbfc6889359dfb1ed03",
+  "reports/china_replication/CHINA_DATA_SOURCE_AUDIT.md": "930cb95f053325b6b0c15352829756323a581abf869619be118cedc6f534bb6d",
+  "reports/china_replication/CHINA_FACTOR_VALIDATION.csv": "994e16edfa91228778504b41ecc9ab3e7126bddea4e9779e1d33881f36bb2c02",
+  "reports/china_replication/CHINA_IPCA_REPORT.md": "d7f2f9ef213d2c3bba6af29e09b964b4e6b6b5fea2310b80201583a2cdf9cc5b",
+  "reports/china_replication/CHINA_IPCA_RESULTS.csv": "9a27fe559e8d199d6575da231e877b08b165da40fc47af3481d54224f882f6dd",
+  "reports/china_replication/CHINA_MULTI_FACTOR_RESULTS.csv": "7812f0712a24d8ef67b0076d1a0ee450a9fa0e32c97ccb9831cc3498766f73e0",
+  "reports/china_replication/CHINA_PAPER_SPEC.md": "7be8a5007172b8c19ccb390009e7ec7aad48798802708ede4c4dab6678a0faec",
+  "reports/china_replication/CHINA_REPLICATION_VERDICT.md": "a73fe7461a0b555f88baf39cf9f7f4a91b4de3b641f81900a6ec146c6689e58f",
+  "reports/china_replication/CHINA_ROBUSTNESS.csv": "ac2962520419dba97a27a86d34bd1e6e7fd4ff2b25bb1d5ebb5ffe32efdf9994",
+  "reports/china_replication/CHINA_SCHEMA_MAPPING.csv": "8ab45dd2bf89588c25ca15213ebb4a566a50c7449e66145809f5ac497071474e",
+  "reports/china_replication/CHINA_SINGLE_FACTOR_RESULTS.csv": "bcfa8183bd29cadd0ca0188006e3946ea23a6adef70aa912ffeab30425127be2",
+  "reports/china_replication/CHINA_SOURCE_CROSSCHECK.csv": "14b85528b21e1249058a080491c5eef55ee937abb6f76d901aec78b7dfd6b1f1",
+  "reports/china_replication/CHINA_TIMING_SENSITIVITY.csv": "5bade732ae512878e3ba45a122445d9a2ad57c6a4f9fb24fe983855270672b87",
+  "reports/china_replication/CHINA_UNIVERSE.csv": "2e4be62e8383e6d0d3398fd5d1c63caa0c80f2a82c4dd6eb82b9ca428b84e717",
+  "reports/china_replication/CHINA_US_PRODUCT_MAPPING.csv": "79cc654e30e6256c9a63e9a82594b6377dbe65f341117f73ece5c3b1b27daffc",
+  "reports/china_replication/CHINA_YEARLY.csv": "79927b816ce867bef08218bb9fb0fe7f85791469a93b0c58ee95446b710edab5",
+  "reports/china_replication/CROSS_MARKET_COMPARISON.md": "8fa4658cea57ad2c38a62129565f42ba9775748150e8e30f1f73ac92b02e733a",
+  "reports/china_replication/FAILURE_CAUSE_ANALYSIS.md": "de2544cd4f651dc7bc19b23f4df9cf08ab17a8bcaf91322cfcd80383153ef1f7",
+  "reports/china_replication/FINAL_RECOMMENDATION.md": "3ff83f85ffce4428d505ddaa05a21ceae8de27e1d27e2a0e39983a3980787ad8",
+  "reports/china_replication/NH_EXECUTION_READINESS.md": "d68b07d0a6d52a62bb5ffa5e04bf8414bc063441efe9d700565f3f89d6645817",
+  "reports/china_replication/PAPER_FACTOR_ONE_TO_ONE.csv": "10e5ccfb67a996ec296bc5c3376e385b893609af1d2b3643949650609bcb3151",
+  "reports/china_replication/PAPER_IMPLIED_COST.csv": "47d077d508add354eb317455845189bab473c2b06038d995cc903ecd39c8985e",
+  "reports/china_replication/PAPER_REFERENCE_TABLES.csv": "3aa81dd6776f9f302c9a65dbe32b00dd9b46614d31057311c0c0535b9fdda689",
+  "reports/china_replication/PAPER_REPLICATION_COMPARISON.csv": "47d4940afa4b54e595cbe19bf6ec4bda0efaba2bf3d0f4d52a41e352b1ffa033",
+  "reports/china_replication/PAPER_REPLICATION_COMPARISON.md": "f1008da0f9638aac78ca8ab53a93f6779214a5b9398f0e11fe090aeb11887e1e",
+  "reports/china_replication/US_DATA_FEASIBILITY.md": "3bae1ef68cbdb84f4cb549282709ec1b5d6858f55d6695dd9271b0a0f2f10691",
+  "reports/china_replication/US_TRANSFER_REPORT.md": "3d0be327ddec0dba9238646d0ea254ad2d151e20f2770fc9274ef6db78769627"
+ },
+ "not_committed": [
+  "artifacts/china_replication/raw/",
+  "artifacts/china_replication/*.parquet",
+  "artifacts/china_replication/scores/",
+  "artifacts/china_replication/*.pkl",
+  ".venv_ak/"
+ ],
+ "llm_calls": 0,
+ "nh_orders": 0,
+ "paid_data_usd": 0
+}
