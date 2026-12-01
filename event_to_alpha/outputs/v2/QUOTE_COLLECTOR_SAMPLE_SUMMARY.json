@@ -1,0 +1,55 @@
+{
+ "collected": "2026-12-01 NH DEMO REST price-all-futures (read-only), every 15 s",
+ "exchange_time": "not provided by NH domestic REST quote APIs (recorded null)",
+ "errors": 0,
+ "by_asset": [
+  {
+   "asset": "KTB10",
+   "polls": 48,
+   "first": "2026-12-01 12:21:05.103000+09:00",
+   "last": "2026-12-01 12:33:36.959000+09:00",
+   "spread_ticks_median": 1.0,
+   "spread_ticks_max": 2,
+   "fresh_share": 0.958,
+   "max_age_s": 16.3,
+   "bid_qty_median": 64.5,
+   "ask_qty_median": 60.0
+  },
+  {
+   "asset": "KTB3",
+   "polls": 48,
+   "first": "2026-12-01 12:21:04.804000+09:00",
+   "last": "2026-12-01 12:33:36.649000+09:00",
+   "spread_ticks_median": 1.0,
+   "spread_ticks_max": 1,
+   "fresh_share": 0.875,
+   "max_age_s": 16.0,
+   "bid_qty_median": 677.0,
+   "ask_qty_median": 626.0
+  },
+  {
+   "asset": "MINI_KOSPI200",
+   "polls": 48,
+   "first": "2026-12-01 12:21:04.492000+09:00",
+   "last": "2026-12-01 12:33:36.353000+09:00",
+   "spread_ticks_median": 3.0,
+   "spread_ticks_max": 6,
+   "fresh_share": 0.979,
+   "max_age_s": 0.0,
+   "bid_qty_median": 1.0,
+   "ask_qty_median": 1.0
+  },
+  {
+   "asset": "USDKRW",
+   "polls": 48,
+   "first": "2026-12-01 12:21:05.464000+09:00",
+   "last": "2026-12-01 12:33:37.301000+09:00",
+   "spread_ticks_median": 1.0,
+   "spread_ticks_max": 2,
+   "fresh_share": 0.979,
+   "max_age_s": 0.0,
+   "bid_qty_median": 318.0,
+   "ask_qty_median": 259.0
+  }
+ ]
+}

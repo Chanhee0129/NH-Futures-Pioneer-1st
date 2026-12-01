@@ -1,0 +1,707 @@
+date,rule,asset,direction,supported,implied,verdict,shock,path,evidence_ids,counter
+2021-07-28,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path support.
+2021-07-28,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H9', 'H18', 'H25']","Market selloff may reflect broader risk aversion, not just inflation."
+2021-08-06,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H2', 'H3', 'H12', 'M1']",Bond yields rising could counteract growth impact on KTB10.
+2021-08-06,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H2', 'H3', 'H12', 'H22']",Market volatility could offset growth impact on Korean indices.
+2021-08-06,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],US labor market weakness and falling yields suggest no inflation or growth shock.
+2021-08-06,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H1', 'H2', 'H3', 'H12', 'M1']",KTB3 could rise if inflation fears outweigh growth optimism.
+2021-08-19,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H4', 'H14', 'H34', 'M1', 'M2']",KRW could strengthen if domestic growth offsets US dollar strength.
+2021-08-19,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H14', 'H34', 'M1', 'M2', 'M5']",Local factors could override global monetary policy signals.
+2021-08-25,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H9', 'H15', 'H26', 'H27']",KOSPI200 could be unaffected by US growth if risk-off sentiment dominates.
+2021-08-25,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H2', 'H9', 'H15', 'H26', 'H27']","KRW may weaken if inflation pressures rise, but evidence leans toward growth-driven dollar strength."
+2021-08-25,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H17', 'H3', 'M4']",Shorting KTB10 may fail if inflation expectations are offset by Fed easing.
+2021-08-30,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H6', 'H13', 'H33', 'M1', 'M2']",Market volatility could offset growth impact on Korean indices.
+2021-08-30,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H16', 'O1']","Market may discount inflation as temporary, reducing impact on bond prices."
+2021-08-30,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H16', 'O1']","Yield declines could reflect risk-off sentiment, not inflation."
+2021-09-08,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M5', 'M6', 'H21', 'H28']",KRW could weaken if inflation expectations rise faster than USD.
+2021-09-08,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path.
+2021-09-17,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market reactions and no clear shock signal contradict trade logic.
+2021-09-17,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'H18', 'H15', 'M3', 'M4']",Fed tightening expectations could offset inflationary pressures.
+2021-10-01,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market signals and no clear shock type prevent direct economic transmission path confirmation.
+2021-10-01,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H1', 'H18', 'M1', 'M2', 'O1']",Market volatility could reflect other factors like geopolitical risks.
+2021-10-14,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H28', 'O1', 'H30', 'H31']",Market optimism could offset inflationary pressures.
+2021-10-14,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H28', 'H30', 'H31', 'O1']",Market optimism may offset inflationary pressures.
+2021-10-14,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'H28', 'H30', 'H31', 'H23']",Dollar weakness could offset inflationary pressure.
+2021-10-25,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H9', 'H25', 'M3']","Market volatility could reflect risk aversion, not inflation."
+2021-10-25,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H9', 'H20', 'H21', 'H23', 'H34']",Market volatility could offset inflation impact on bond prices.
+2021-11-03,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H9', 'H16', 'M1', 'M2']",Market volatility could offset growth impact on Korean indices.
+2021-11-03,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H15', 'H20', 'H22', 'H24', 'H32']",Market rally could offset inflationary pressure on bond prices.
+2021-11-03,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H15', 'H20', 'H22', 'H24', 'H32']",Market rally could offset inflation pressure on bond prices.
+2021-11-12,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H7', 'H26', 'H17', 'H23', 'H22']","Some headlines suggest inflation may subside, but overall evidence supports inflation up."
+2021-11-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H7', 'H26', 'H17', 'H23', 'H12']","Market facts show US 2Y yield flat, contradicting inflation-driven rate expectations."
+2021-11-23,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H15', 'H26', 'H28', 'H29', 'H32']",Market volatility could offset policy impacts.
+2021-11-23,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H15', 'H25', 'H26', 'H28', 'H29']","Market may prefer continuity over rate hikes, limiting USD strength."
+2021-12-02,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed signals from Omicron and Fed policy prevent clear shock direction.
+2021-12-02,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Market volatility and tapering concerns overshadow inflation signals, making shock direction unclear."
+2021-12-02,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"Omicron fears and Fed tapering may affect rates, but no direct inflation or growth shock evident."
+2021-12-13,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H14', 'H17', 'H16', 'H10', 'H35']",Market gains may offset inflation impact on Korean indices.
+2021-12-13,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H14', 'H17', 'H10', 'H16', 'H30']","Market reactions may reflect risk-off sentiment, not inflation."
+2021-12-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H14', 'H17', 'H30', 'H35', 'H12']","Market reactions may reflect risk-off sentiment, not direct inflation impact."
+2021-12-13,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H14', 'H17', 'H30', 'H35']",Market reactions may offset inflationary pressures.
+2021-12-22,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H2', 'H3', 'H5', 'H13']","Omicron concerns could dampen growth, but evidence shows market rebound."
+2021-12-22,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H20', 'H24', 'H25', 'M3', 'M4']","Korean bond futures may react to local factors, not just US inflation."
+2021-12-22,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H5', 'H13', 'H21', 'M1', 'M2']","Dollar index futures fell, suggesting dollar weakness, aligning with P2's path."
+2022-01-04,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H2', 'H4', 'H5', 'H8']","Market optimism could be due to seasonal factors, not sustained growth."
+2022-01-13,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H2', 'H3', 'H10', 'H13']","Market reactions may reflect risk-off sentiment, not directly inflation impact."
+2022-01-13,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H2', 'H3', 'H10']","Market reactions may reflect risk-off sentiment, but inflation data dominates headlines."
+2022-01-13,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'H3', 'H10', 'H15', 'H27']","Market rally may reflect risk-on sentiment, not necessarily inflation transmission."
+2022-01-24,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market performance and no clear shock type undermines transmission path.
+2022-01-24,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Mixed US market data weakens shock transmission to Korean dollar futures.
+2022-02-07,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H30', 'M3', 'O1']",Market rebound could offset inflationary pressures.
+2022-02-16,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H21', 'H28']",KOSPI200 could be insulated from US growth if domestic factors dominate.
+2022-02-16,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H15', 'H16', 'H17', 'H26', 'M4']",Market rally may offset inflation impact on bond prices.
+2022-02-16,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market rally and easing tensions suggest risk-on, conflicting with USDKRW long trade."
+2022-02-16,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H15', 'H16', 'H17', 'H26', 'H27']",Market rally may offset inflation impact on bond prices.
+2022-02-17,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H7', 'H13', 'H14', 'H18', 'H27']","Market volatility could reflect uncertainty, not direct inflation impact."
+2022-02-17,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H17', 'H28', 'M3', 'O1']",Market volatility could offset policy impact on USD/KRW.
+2022-02-17,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H17', 'H28', 'M3', 'M4', 'M5']",Korean market may react independently to local factors.
+2022-02-25,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H11', 'H27', 'H29', 'H33', 'H34']",KOSPI200 could rise if global risk aversion shifts capital to safe assets.
+2022-02-25,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H11', 'H27', 'H29', 'H33', 'M3']","US 2Y yield drop could reflect risk-off sentiment, not inflation."
+2022-02-25,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H11', 'H29', 'H33', 'M3', 'M4']",Korean bond prices may rise despite inflation if domestic rates stay low.
+2022-02-25,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H11', 'H29', 'H33', 'H34', 'M3']","Korean bond yields may be influenced by domestic factors, not just US inflation."
+2022-03-10,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H5', 'H22', 'H23', 'H24', 'H25']",Oil price volatility could confuse growth signals.
+2022-03-10,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Market moves suggest risk-on sentiment, not US shocks affecting Korean dollar futures."
+2022-03-10,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['M3', 'M4', 'M1', 'M2', 'H25']",Oil price drops may offset inflationary pressures.
+2022-03-21,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock signal contradict trade logic.
+2022-03-21,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Korean dollar futures show weak USD demand, contradicting potential US shock transmission."
+2022-03-30,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H5', 'H17', 'H25', 'M1', 'M2']",Korean market may react independently to local factors.
+2022-03-30,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"US dollar futures fell, contradicting potential inflation or monetary policy shocks affecting USDKRW."
+2022-03-30,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H17', 'H19', 'H25', 'H29', 'M1']","KTB10 could rise if US growth weakens, but evidence supports stronger growth."
+2022-03-30,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H2', 'H14', 'H16', 'H26', 'M4']","Oil prices dropped, suggesting lower inflation pressure, but yield curve inversion indicates inflation concerns."
+2022-04-08,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H10', 'H24', 'M4', 'O1']","Sanctions and oil prices could offset inflationary effects, but evidence leans toward inflationary pressure."
+2022-04-08,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H5', 'M3', 'M4', 'M6', 'O1']","Sanctions could weaken dollar, but evidence points to monetary tightening."
+2022-04-08,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H10', 'H24', 'M4', 'O1']",Short KTB3 could fail if inflation expectations ease or U.S. yields fall.
+2022-04-19,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H6', 'H18', 'H26', 'M4']",Market volatility could confuse inflation signals.
+2022-04-19,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H3', 'M3', 'M4', 'M6']",Market may react to other factors like inflation or growth.
+2022-04-19,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H6', 'H18', 'M4']","Market volatility could confuse inflation signals, but yield rise directly supports inflation shock."
+2022-04-28,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market reactions and mixed economic signals contradict clear shock direction.
+2022-04-28,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H22', 'M3', 'M4', 'M6']",Market volatility could offset policy impacts.
+2022-04-28,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H6', 'H14', 'H32', 'M3', 'M4']",Mixed equity performance may dilute inflation signal.
+2022-05-11,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H9', 'H17', 'H21', 'H29', 'H31']","Market volatility could reflect broader concerns, not just inflation."
+2022-05-11,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H9', 'H17', 'H21', 'H29']",Market may not fully price in inflation yet.
+2022-05-11,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'H9', 'H17', 'H21', 'H29']",Market volatility could reflect broader economic uncertainty rather than direct inflation impact.
+2022-05-11,strict,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H9', 'H17', 'H21', 'H29', 'H31']","Market volatility could reflect broader concerns, not just inflation."
+2022-05-13,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H9', 'H19']","Market volatility could reflect risk aversion, not just inflation."
+2022-05-13,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Powell's dovish comments and falling yields suggest no strong inflation or hawkish shock.
+2022-05-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'H3', 'H5', 'H9', 'H19']","Powell's comments may temper inflation expectations, but evidence shows persistent inflation fears."
+2022-05-13,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H1', 'H3', 'H5', 'H9', 'H19']",Market volatility could reflect other factors like geopolitical risks or crypto crashes.
+2022-05-13,strict,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H9', 'H19']","Market volatility could reflect risk aversion, not just inflation."
+2022-05-20,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H7', 'H9']",Market may react to other factors like inflation or policy changes.
+2022-05-20,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H9', 'H25', 'H26', 'H24', 'H31']",Market may react to other factors like recession fears or Fed policy.
+2022-05-20,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H3', 'H5', 'H13', 'H17', 'H18']",Market volatility could reflect other factors like geopolitical risks.
+2022-05-20,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H2', 'H3', 'H4']",Market may react to other factors like inflation or policy changes.
+2022-05-31,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Korean futures show no clear reaction to US news; market data is mixed.
+2022-05-31,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"KTB10 may react to local factors, not US shocks."
+2022-05-31,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, mixed headlines, flat yields."
+2022-06-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H25', 'H27', 'H29', 'H30', 'H31']","Market selloffs may reflect broader risk aversion, not just inflation."
+2022-06-13,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H8', 'H25', 'H27', 'H29', 'H30']","Some headlines suggest economic weakness, but inflationary data dominates."
+2022-06-13,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H25', 'H27', 'H29', 'H30', 'H31']","Market selloffs may reflect broader concerns, not just inflation."
+2022-06-13,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H8', 'H25', 'H27', 'H29', 'H30']","Market selloffs may reflect broader risk aversion, not just inflation."
+2022-06-22,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H7', 'H8', 'H9', 'H10', 'H15']","Market rebound could offset growth concerns, but evidence leans toward recession risks."
+2022-06-22,relaxed,KTB3,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H7', 'H8', 'H9', 'H10', 'H15']","Market rallies could offset growth concerns, but evidence leans toward recession risks."
+2022-06-22,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Mixed US market signals and dollar futures suggest no clear shock transmission.
+2022-07-01,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H5', 'H17', 'H20', 'H24']",KOSPI200 could be influenced by local factors not captured in US data.
+2022-07-01,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H5', 'H6', 'H8', 'H9']","Korean bond prices may be influenced by local factors, not just US growth."
+2022-07-01,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['O1', 'H21', 'H23', 'H24', 'H17']","KTB3 could be influenced by local factors, not just US inflation."
+2022-07-01,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H1', 'H5', 'H6', 'H8', 'H9']",Market liquidity could offset growth concerns.
+2022-07-12,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H16', 'H20', 'M5', 'M1', 'M2']",Global growth concerns could offset inflation impact on Korean equities.
+2022-07-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H20', 'M1', 'M2', 'M3', 'M4']","Emerging market outflows may pressure KRW, but growth fears dominate."
+2022-07-12,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H16', 'H20', 'M4']",Market volatility could confuse inflation signals.
+2022-07-21,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H13', 'H23']","UK inflation could offset US growth, but evidence focuses on US market strength."
+2022-07-21,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H1', 'H3', 'H5', 'H13', 'H23']","Market volatility could suggest mixed signals, but growth headlines dominate."
+2022-07-21,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H3', 'H5', 'H13', 'H23']","Tech rally may reflect sector-specific optimism, not broad economic growth."
+2022-08-01,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['O1', 'H14', 'H21', 'H24', 'H30']","Market reactions may reflect broader uncertainty, not just inflation."
+2022-08-01,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],No relevant US news before 08:30 KST impacts Korean dollar futures.
+2022-08-01,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],No relevant US data released before 08:30 KST to trigger shock.
+2022-08-01,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US yields, no clear inflation or growth shock."
+2022-08-08,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H7', 'H9', 'H23', 'H27', 'H28']",Market volatility could offset inflationary effects on Korean equities.
+2022-08-08,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H7', 'H23', 'H28', 'H30', 'H31']",Market volatility could offset growth impact on USDKRW.
+2022-08-08,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H7', 'H9', 'H23', 'M3', 'M4']",Market volatility could confuse inflation signals.
+2022-08-10,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; most headlines reflect tech weakness, not clear shock type."
+2022-08-22,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H14', 'H17', 'H21', 'H22', 'M1']",Market volatility could confuse growth signals.
+2022-08-22,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H14', 'H17', 'H21', 'H22', 'M1']","Market volatility could suggest risk aversion, but growth signals dominate."
+2022-08-31,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H7', 'H9', 'H11', 'H22']",Korean market may react independently to local factors.
+2022-08-31,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H1', 'H7', 'H9', 'H10', 'H11']","Market sell-off could reflect broader risk-off sentiment, not just inflation."
+2022-08-31,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H7', 'H9', 'H10', 'H11', 'H22']",Korean bond prices may rise if domestic rates fall relative to US rates.
+2022-09-13,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H4', 'H14', 'M1', 'M2']",Weak breadth could limit growth impact on KOSPI200.
+2022-09-13,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H4', 'H14', 'M1', 'M2']","Dollar dip could offset growth impact, but evidence leans toward growth-driven dollar weakness."
+2022-09-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H14', 'H21', 'M3', 'M4']",Market may discount inflation impact if Fed intervention is expected.
+2022-09-23,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H15', 'H16', 'H26', 'M1']",Market may rebound if Fed intervention stabilizes growth.
+2022-09-23,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H3', 'H10', 'H17', 'H18', 'H28']",Market may react to other factors like recession risks or geopolitical events.
+2022-09-23,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H3', 'H10', 'H17', 'H18', 'H28']",Market may react to other factors like recession risks or geopolitical events.
+2022-09-23,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H1', 'H2', 'H15', 'H16', 'H26']",Market volatility could reflect risk-off sentiment rather than direct growth impact.
+2022-10-05,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H3', 'H14', 'H26', 'H28']","Market rally could reflect domestic factors, not just US growth."
+2022-10-05,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['M3', 'M4', 'H14', 'H28', 'H26']","Korean bond yields may be influenced by domestic factors, not just US."
+2022-10-05,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Market rally and falling yields suggest easing expectations, not inflation or growth shocks."
+2022-10-05,relaxed,KTB10,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H11', 'H25', 'H15', 'H26', 'M1']","Market rallies may offset growth concerns, but evidence leans toward growth slowdown."
+2022-10-17,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H22', 'M1', 'M2']","Market volatility could reflect risk aversion, not growth strength."
+2022-10-17,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H12', 'M1', 'M2', 'M3']",Market volatility could confuse growth signals.
+2022-10-17,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H12', 'M3', 'M4']","Market volatility could reflect broader uncertainty, not just inflation."
+2022-10-17,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H22', 'M1', 'M2']","Market volatility could reflect risk aversion, not growth strength."
+2022-10-26,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US 10Y yields fell, suggesting no inflation or growth shock affecting KTB10."
+2022-10-26,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed market reactions suggest no clear shock.
+2022-10-26,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"US dollar futures flat, yields fell, and risk-off sentiment mixed."
+2022-11-03,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H5', 'H7', 'H9', 'H27']",Market reactions may reflect anticipation rather than new shock.
+2022-11-03,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H2', 'H5', 'H7', 'H9', 'H27']","KTB10 could rise if Korean rates follow US hikes, but evidence supports rate expectation link."
+2022-11-03,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H2', 'H5', 'H7', 'H9', 'H27']","KTB3 could rise if US rates pause, but evidence shows rate hikes continue."
+2022-11-03,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H2', 'H5', 'H7', 'H9', 'H27']","KRW could weaken if USD liquidity rises, but evidence supports monetary policy shock."
+2022-11-04,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H8', 'H36', 'M3', 'M4']",Korean bond demand may offset yield pressure from US rates.
+2022-11-04,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H8', 'H36', 'M3', 'M4']",Korean market may react independently to local factors.
+2022-11-04,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H8', 'H36', 'M3']",Korean market may react differently to global uncertainty.
+2022-11-04,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H8', 'H36', 'M3', 'M4']",Korean bond yields may rise despite US rate hikes.
+2022-11-15,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H20', 'M3', 'M4']","Tech layoffs and oil down could suggest weaker growth, but yields and inflation surveys dominate."
+2022-11-15,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H20', 'H27', 'M3', 'M4', 'M5']",Short position may fail if inflation data surprises on the downside.
+2022-11-15,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H20', 'M3', 'M4']",Tech layoffs and energy weakness could suggest deflationary pressure.
+2022-11-24,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H20', 'H21', 'H22', 'M3', 'M4']",Market could react differently if inflation data surprises.
+2022-11-24,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H4', 'H20', 'H21', 'H22', 'H25']","Korean bond futures may react to local factors, not just US monetary policy."
+2022-11-24,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H4', 'H20', 'H21', 'H22', 'M3']",Market sentiment may override policy signals.
+2022-11-24,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H4', 'H20', 'H21', 'H22', 'M3']",Market may react to other factors like inflation data or geopolitical events.
+2022-12-05,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"NFP released after cutoff, no other US shock evidence."
+2022-12-05,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H7', 'H8', 'H21', 'H27', 'M3']","Strong jobs report could offset inflation easing, but evidence leans toward inflation down."
+2022-12-05,relaxed,KTB3,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H7', 'H8', 'H21', 'M3', 'M4']",US growth and Fed policy could offset inflation trends.
+2022-12-05,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"NFP released after cutoff, no other US shock evidence."
+2022-12-14,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H3', 'H8', 'H14', 'H20', 'H31']","Fed concerns may offset inflation easing, but evidence clearly shows inflation cooled."
+2022-12-14,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H3', 'H8', 'H14', 'H20', 'H31']",Fed's hawkish stance could offset inflation easing.
+2022-12-14,relaxed,KTB3,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H3', 'H8', 'H14', 'H20', 'H31']","KTB3 could rise if inflation cools, but the trade is SHORT, so this is supported."
+2022-12-14,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H3', 'H8', 'H14', 'H20', 'H31']",Fed's hawkish stance could offset inflation cooling.
+2022-12-23,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals prevent clear shock identification.
+2022-12-23,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H12', 'H18', 'H19', 'H33']","Some headlines suggest economic resilience, but overall sentiment is bearish."
+2022-12-23,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals prevent clear shock identification.
+2022-12-23,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals prevent clear shock identification.
+2023-01-04,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],USDKRW futures flat suggests no strong transmission from US shocks to Korean dollar.
+2023-01-04,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],US market weakness and risk aversion suggest no growth or inflation shock supporting the trade.
+2023-01-04,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H9', 'H14', 'H21', 'H27', 'M1']","Market volatility could reflect other factors like geopolitical risks, not just US growth."
+2023-01-04,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"US yield declines and stock selloff suggest risk-off sentiment, not inflation or growth shock."
+2023-01-13,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H3', 'H8', 'H17', 'H27', 'H29']","Inflation data may be revised, affecting the shock's impact on Korean markets."
+2023-01-13,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H3', 'H8', 'H27', 'H29', 'H31']","Market risk aversion could offset inflation trends, but evidence leans toward inflation easing."
+2023-01-27,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H9', 'H24', 'M1', 'M2', 'M4']",Weakness in underlying data could offset growth momentum.
+2023-01-27,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H9', 'H24', 'M1', 'M2', 'M3']",Weakness in underlying data could offset growth momentum.
+2023-01-27,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H9', 'H23', 'H24', 'M1', 'M2']",Weakness in underlying data could offset growth momentum.
+2023-02-07,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H4', 'H5', 'H29', 'M1']","Market volatility could reflect other factors like geopolitical risks, not just US growth."
+2023-02-07,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H4', 'H5', 'M1', 'M2']","Market volatility could signal uncertainty, not growth."
+2023-02-07,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H4', 'M3', 'M4']",Market volatility could offset inflation impact on bond prices.
+2023-02-07,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4', 'H4', 'H14', 'H29']","Korean bond futures may be influenced by local factors, not just US yields."
+2023-02-16,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals prevent clear shock identification.
+2023-02-16,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H20', 'H25', 'H33', 'M1']","Market risk aversion could offset growth, but evidence leans toward growth support."
+2023-02-16,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields rose, but no clear inflation or growth shock evidence supports KTB10 short."
+2023-02-16,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H33', 'M3', 'M4']",Korean bond prices may rise if domestic rates fall despite US growth.
+2023-02-27,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H20', 'H30', 'H29', 'O1', 'M3']",Korean bond demand could offset US rate impacts.
+2023-02-27,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H20', 'H30', 'H29', 'O1']",Korean market may react independently to local factors.
+2023-02-27,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H20', 'H30', 'H29', 'O1', 'M3']",Korean bond prices may rise if inflation fears subside.
+2023-02-27,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'M3', 'M5', 'M6', 'H20']",Market volatility could offset inflation impact on USD/KRW.
+2023-03-09,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market signals and no clear shock type prevent supporting a transmission path.
+2023-03-09,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H8', 'H22', 'H28', 'M3', 'M4']",Korean bond prices may rise if domestic rates fall relative to US rates.
+2023-03-20,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H10', 'H26', 'M1', 'M2']","Market turmoil could reduce growth expectations, conflicting with the shock direction."
+2023-03-20,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H10', 'H26', 'M3']",KRW could strengthen if global risk aversion rises despite monetary policy.
+2023-03-20,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['M3', 'M4', 'H10', 'H26', 'H30']","KTB3 could rise if US rates fall, but evidence shows rates rose."
+2023-03-20,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H10', 'H26', 'M3', 'M4']",Market volatility could confuse transmission paths.
+2023-03-20,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H10', 'H26', 'M1', 'M2']","Market turmoil could reduce growth expectations, conflicting with the shock direction."
+2023-03-29,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield data is mixed, no clear inflation or growth shock evident."
+2023-03-29,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],US market data shows mixed signals with no clear shock type affecting Korean index.
+2023-03-29,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],US yield curve flattening and mixed market sentiment suggest no clear shock transmission.
+2023-04-07,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed US activity, no clear shock direction for Korean futures."
+2023-04-07,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Market data shows mixed signals with no clear US shock affecting Korean bonds.
+2023-04-07,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H9', 'H21', 'M3']",Weak jobs data could offset growth expectations.
+2023-04-07,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H9', 'H21', 'M3', 'O1']",Weakness in US 10Y yield may counteract growth impact on KTB3.
+2023-04-18,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H14', 'H1', 'M1']",Market volatility could offset growth impact on Korean indices.
+2023-04-18,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H14', 'H20', 'H30', 'M3', 'M4']",Market optimism may offset inflationary signals.
+2023-04-18,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M6', 'H1', 'H4', 'H18']",Market volatility could offset growth impact on USD.
+2023-04-18,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4', 'H14', 'H20', 'H30']",Market optimism could offset inflationary pressures.
+2023-04-21,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals suggest no clear shock transmission to KOSPI200.
+2023-04-21,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H15', 'H29', 'M1', 'M2']",Market may discount growth slowdown if inflation remains stable.
+2023-04-21,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path.
+2023-04-21,relaxed,KTB3,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H15', 'H29', 'M1', 'M2']",Market may discount growth slowdown if Fed intervenes.
+2023-04-27,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H15', 'H5', 'M3', 'M5', 'M6']","Market volatility and banking concerns could weaken dollar, but evidence leans toward growth-driven dollar strength."
+2023-04-27,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H9', 'H11', 'M1']",Market volatility and banking fears could offset growth concerns.
+2023-04-27,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H9', 'H11', 'M3', 'M4']",Market volatility and banking worries may overshadow growth signals.
+2023-05-10,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H7', 'H8', 'H26', 'M5']","Market focus shifted to debt ceiling, not inflation data."
+2023-05-10,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H7', 'H8', 'H26', 'M3', 'M4']",Debt ceiling focus could divert inflation attention.
+2023-05-19,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H3', 'H4', 'H13', 'H23']",Market volatility could offset growth-driven gains.
+2023-05-19,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M4', 'M3', 'H24', 'H27']",Debt ceiling optimism could offset inflation pressure.
+2023-05-19,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H4', 'M3', 'M1', 'M2']","Market risk aversion could offset growth effects, but evidence leans toward dollar strength."
+2023-05-19,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4', 'M1', 'M2', 'H4']","Korean bond futures may be influenced by local factors, not just US growth."
+2023-05-19,strict,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H3', 'H4', 'H13', 'H23']",Market volatility could offset growth-driven gains.
+2023-05-31,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market sentiment and no clear shock direction undermines trade logic.
+2023-05-31,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H16', 'M3', 'M4']","Market volatility could reflect risk aversion, not inflation."
+2023-05-31,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4', 'H16', 'H3', 'H19']",Market volatility could confuse inflation signals.
+2023-06-13,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H3', 'H5', 'H13', 'H15']","Some headlines suggest market weakness, but overall growth sentiment dominates."
+2023-06-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H3', 'H5', 'H13', 'H15']","Market volatility could offset growth signals, but evidence leans toward growth support."
+2023-06-13,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H3', 'H5', 'H7', 'H13']","Market rally could be short-lived, affecting growth signal strength."
+2023-06-13,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H1', 'H3', 'H5', 'H13', 'H15']",Market volatility could disrupt transmission if Fed policy shifts unexpectedly.
+2023-06-22,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H2', 'H3', 'H7', 'H8']","Market sell-off could reflect broader risk-off sentiment, not just monetary policy."
+2023-06-22,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H1', 'H2', 'H3', 'H20', 'M3']","Market reactions may reflect broader risk-off sentiment, not just policy."
+2023-07-03,relaxed,MINI_KOSPI200,LONG,False,,UNCLEAR,NONE,,[],No public US data before 08:30 KST to trigger a shock.
+2023-07-03,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],USDKRW trade is based on non-public info or weak public signals.
+2023-07-03,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"Market data shows mixed US yields, no clear shock to trigger KTB10 movement."
+2023-07-03,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],No relevant US data released before 08:30 KST to trigger a shock.
+2023-07-12,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US market mixed, no clear shock or transmission to Korean index."
+2023-07-12,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation expectations, opposing the SHORT trade."
+2023-07-12,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M1', 'M2', 'M3']",Weak private job growth could offset growth signals.
+2023-07-12,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H17', 'M3', 'M4']",Market may discount inflation impact if data surprises.
+2023-07-18,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Market sentiment and prices reflect domestic factors, not clear US shock impact."
+2023-07-18,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],No US shock detected in public data before 08:30 KST.
+2023-07-18,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation pressure, opposing KTB10 long trade."
+2023-07-18,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US yields, no clear inflation/growth signal."
+2023-07-18,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Market sentiment and prices reflect domestic factors, not clear US shock impact."
+2023-07-21,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market performance and yield increases suggest no clear shock direction.
+2023-07-21,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M4', 'M1', 'M2', 'M3', 'M5']","Market volatility may reflect risk-off sentiment, not direct growth impact."
+2023-08-01,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed US data weakens shock transmission.
+2023-08-01,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence found; market data shows mixed trends, no clear shock direction."
+2023-08-01,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4']","Korean bond futures may react to local factors, not just US policy."
+2023-08-01,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed US data weakens shock transmission.
+2023-08-10,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield decline suggests no inflation shock, contradicting potential inflation path."
+2023-08-10,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed US data lacks clear shock type.
+2023-08-10,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H3', 'H4', 'H13', 'M1', 'M2']",Market volatility could offset growth impact on USDKRW.
+2023-08-10,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H3', 'H13', 'H21', 'M3', 'M4']",Market may react to other factors like growth or monetary policy.
+2023-08-22,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No relevant US news or market data indicates a shock before 08:30 KST.
+2023-08-22,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H17', 'M3', 'M4']","Korean bond prices may be influenced by domestic factors, not just US yields."
+2023-08-22,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4', 'H17']","Market volatility could disrupt rate expectations, but evidence strongly supports inflation shock."
+2023-08-22,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H17', 'M3', 'M4']","KRW could weaken if Korea's policy diverges, but evidence supports US monetary tightening."
+2023-08-22,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No relevant US news or market data indicates a shock before 08:30 KST.
+2023-08-31,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US trends, no clear shock direction."
+2023-08-31,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US trends, no clear inflation, growth, or policy shock."
+2023-08-31,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US activity, no clear shock direction."
+2023-08-31,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US trends, no clear shock direction."
+2023-09-11,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST; market data shows mixed US trends.
+2023-09-11,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H5', 'M3', 'M4']","KTB10 could rise if US 10Y falls, but evidence shows US 10Y fell, contradicting the SHORT trade."
+2023-09-20,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M4', 'M5', 'M6']","Market volatility could reflect uncertainty, not clear growth momentum."
+2023-09-20,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No clear US shock identified before market open; mixed US data may not trigger a specific transmission path.
+2023-10-05,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M4', 'M5', 'M6']","KOSPI200 could be influenced by local factors, not just US growth."
+2023-10-05,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H14', 'M3', 'M4']","Yield drops could reflect risk-off sentiment, not inflation pressure."
+2023-10-05,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US yields and dollar fell, suggesting no hawkish or inflationary shock."
+2023-10-17,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M5', 'M6']",KOSPI200 could be influenced by local factors not captured in US data.
+2023-10-17,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M4', 'M6']",KRW could strengthen if Korea's central bank offsets US rate hikes.
+2023-10-17,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M5', 'M6']",KOSPI200 could be influenced by local factors not captured in US data.
+2023-10-27,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H8', 'H22', 'O2']","Korean bond futures may react to local factors, not just US data."
+2023-10-27,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H8', 'H22', 'O2']",KOSPI200 could fall if global risk-off sentiment offsets US growth.
+2023-10-27,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"GDP data released after cutoff, so no shock transmission path can be confirmed."
+2023-10-27,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H8', 'H22', 'O2']",KTB3 could rise if inflation fears dominate growth optimism.
+2023-11-07,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M3', 'M4']",Market volatility and risk aversion could offset growth benefits.
+2023-11-07,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],US yields rose but no clear inflation or growth shock linked to KTB10.
+2023-11-07,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4']",Market sentiment may offset inflationary pressures.
+2023-11-07,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M3', 'M4']",Market volatility and risk aversion could offset growth benefits.
+2023-11-16,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"KRW futures are influenced by domestic factors, not US shocks."
+2023-11-16,relaxed,KTB3,LONG,False,,SUPPORTED,INFLATION,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H10', 'H24', 'M4', 'O1']",Market sentiment may override inflation data if other factors dominate.
+2023-11-16,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H10', 'H22', 'H23', 'M1', 'M2']",Non-US news could overshadow US data impact on Korean markets.
+2023-11-27,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed data suggests no clear transmission path.
+2023-11-27,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']","USD futures down could reflect risk-off sentiment, not policy tightening."
+2023-11-27,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before market open; mixed data suggests no clear transmission path.
+2023-12-06,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market data shows mixed performance and falling yields, suggesting no clear shock affecting Korean futures."
+2023-12-06,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation pressure, opposing long KTB10 trade."
+2023-12-06,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],US yield declines and mixed equities suggest no clear shock impacting Korean bonds.
+2023-12-06,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Market data shows mixed trends with no clear US shock direction.
+2023-12-06,strict,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market data shows mixed performance and falling yields, suggesting no clear shock affecting Korean futures."
+2023-12-15,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Fed pivot and lower yields suggest dovish policy, not inflation or growth shocks."
+2023-12-15,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H5', 'H11', 'H14', 'H21', 'M3']","Market rally could reflect domestic factors, not just US monetary policy."
+2023-12-15,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'H5', 'H11', 'H14', 'M3']",Local news and corporate events could overshadow macro trends.
+2023-12-15,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H5', 'H11', 'H14', 'H21', 'M3']","Market rally could reflect domestic factors, not direct US shock transmission."
+2023-12-27,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H16', 'H27', 'H28', 'H30']","Market sentiment may be driven by domestic factors, not US growth."
+2023-12-27,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Mixed US data and falling yields suggest no clear shock transmission to USDKRW.
+2023-12-27,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no inflation or growth shock affecting KTB10."
+2024-01-09,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting lower inflation expectations, not supporting SHORT KTB10."
+2024-01-09,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H11', 'H12', 'M1']",KOSPI200 could fall if global risk-off sentiment rises.
+2024-01-09,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, inflation expectations dropped, contradicting inflation-up shock needed for SHORT KTB3."
+2024-01-10,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market performance and weak growth signals negate a clear shock transmission.
+2024-01-10,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'H31', 'M1']","Weak equity performance could signal economic weakness, not strength."
+2024-01-10,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H2', 'H7', 'H31', 'M1']","Market volatility could reflect risk aversion, not direct growth impact."
+2024-01-18,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],US market weakness and rising yields suggest no clear shock type for the trade.
+2024-01-18,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield rise may reflect risk-off sentiment, not inflation or policy shock."
+2024-01-18,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['M3', 'M4', 'M1', 'M2']","Market declines may reflect risk-off sentiment, not growth."
+2024-01-29,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock data available to trigger any transmission path.
+2024-01-29,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],PCE release after cutoff invalidates shock timing for transmission.
+2024-01-29,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],PCE release after cutoff invalidates shock timing for transmission paths.
+2024-02-07,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock direction."
+2024-02-07,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no inflation or growth shock affecting KTB10."
+2024-02-07,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market data suggests no US shock affecting Korean dollar futures.
+2024-02-07,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock direction."
+2024-03-04,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No clear US shock before market open affects Korean futures.
+2024-03-04,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US data showed softer inflation and jobless claims, suggesting no upward shock to support the trade."
+2024-03-04,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-03-04,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no inflation or growth shock."
+2024-03-13,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H21', 'H23', 'H31', 'O1']",Market may ignore inflation if Fed policy offsets it.
+2024-03-13,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H2', 'H21', 'O1']",Market rally may offset inflation impact on bond prices.
+2024-03-13,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'H21', 'O1']","Market reactions may reflect broader risk sentiment, not just inflation."
+2024-03-22,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before market open; trade based on non-US data.
+2024-03-22,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market data lacks clear US shock signals relevant to Korean dollar futures.
+2024-03-22,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],No relevant US shock evidence before market open; trade based on unclear market sentiment.
+2024-04-02,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']","Market volatility could weaken USD, but evidence points to monetary tightening."
+2024-04-02,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed trends, no clear shock transmission path to KOSPI200."
+2024-04-02,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H9', 'M3', 'M4']",Short KTB10 could fail if Korean inflation data offsets US inflation signals.
+2024-04-04,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H4', 'H14', 'H22', 'H23', 'M1']",KOSPI200 could fall if global risk aversion rises despite US growth.
+2024-04-04,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H4', 'H5', 'H34', 'H35', 'M3']",Short KTB10 could fail if Korean inflation or bond yields move independently.
+2024-04-04,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'H34', 'H35', 'H36']","Dollar futures fell, suggesting market may not fully support tighter policy."
+2024-04-04,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H4', 'H14', 'H22', 'H23', 'M1']",KOSPI200 could fall if global risk aversion rises despite US growth.
+2024-04-12,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H10', 'H14', 'O1']",Some headlines may be outdated or not directly related to US inflation.
+2024-04-12,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H4', 'H14', 'O1', 'M4']","Korean bond futures may be influenced by local factors, not just US rates."
+2024-04-12,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H4', 'H10', 'H14', 'M3', 'O1']","KTB3 could be influenced by domestic factors, but US inflation data dominates the evidence."
+2024-04-12,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'H10', 'H14', 'O1']",Some headlines may be outdated or not directly relevant to current inflation trends.
+2024-04-23,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST; market data shows mixed US indices, no clear shock direction."
+2024-04-23,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed trends, no clear shock transmission path to USDKRW."
+2024-04-23,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-05-03,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H30', 'H25', 'M1', 'M2']",Weak job market data could offset growth momentum.
+2024-05-16,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['O1', 'O2', 'H3', 'H27', 'H30']",Cooling inflation may offset inflationary pressures.
+2024-05-16,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['O1', 'O2', 'H30', 'H31', 'H27']",Mixed inflation data may confuse market expectations.
+2024-05-16,relaxed,KTB3,SHORT,False,,SUPPORTED,INFLATION,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['O1', 'O2', 'M3', 'M4', 'M5']",Market optimism could offset inflationary pressures.
+2024-05-27,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-05-27,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yield curve inversion may signal recession, but no direct link to Korean bond futures."
+2024-06-05,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'H20', 'H21', 'H25']","Market 'sloppiness' could imply weaker growth, but evidence leans toward growth up."
+2024-06-05,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US 2Y yield fell, USDKRW fell, contradicting potential inflation or growth shocks."
+2024-06-17,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-06-17,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H15', 'M3', 'M5']",US rate cut expectations could offset growth impact.
+2024-06-17,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-06-26,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H2', 'H5', 'M3']","Market reactions may reflect risk-off sentiment, not direct policy impact."
+2024-06-26,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path.
+2024-07-03,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H3', 'M1', 'M2']","KOSPI200 could be influenced by local factors, not just US growth."
+2024-07-03,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4']",KTB10 could rise if Korean inflation pressures offset US rate expectations.
+2024-07-05,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST; market data shows no clear shock direction.
+2024-07-05,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST; market data shows no clear shock direction.
+2024-07-05,strict,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST; market data shows no clear shock direction.
+2024-07-17,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'H2', 'H4', 'H18', 'H24']","KOSPI200 could be influenced by local factors, not just US growth."
+2024-07-17,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'KTB3']","['M3', 'M4']","Yield drop could reflect risk-off sentiment, not inflation pressure."
+2024-07-17,strict,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'H2', 'H4', 'H18', 'H24']","KOSPI200 could be influenced by local factors, not just US growth."
+2024-07-26,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H7', 'H8', 'O2']",Market volatility could offset growth impact on Korean indices.
+2024-07-26,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'H7', 'H8', 'O2']",Market volatility could offset growth impact on USDKRW.
+2024-07-26,strict,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H7', 'H8', 'O2']",Market volatility could offset growth impact on Korean indices.
+2024-08-06,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H2', 'H6', 'H13', 'H15']",Fed interventions could offset growth weakness.
+2024-08-06,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H13', 'H15', 'H18', 'H30', 'M1']",KRW futures could rise if USD weakens despite growth concerns.
+2024-08-06,strict,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H2', 'H6', 'H13', 'H15']",Fed interventions could offset growth weakness.
+2024-08-16,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'M1', 'M2', 'M5', 'O1']",Market volatility could offset growth signals.
+2024-08-16,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'M1', 'M2', 'M3']",KRW could weaken if inflation pressures persist despite growth.
+2024-08-27,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['M3', 'M4', 'M5', 'M6']",Market may react to other factors like earnings or geopolitical news.
+2024-08-27,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M6', 'H13', 'H23']",Market may react to other factors like oil prices or earnings.
+2024-09-05,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock type or path to Korean equities."
+2024-09-05,relaxed,KTB10,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H3', 'H15', 'H18', 'M3', 'M4']",Market may react to other factors like Fed policy or geopolitical risks.
+2024-09-05,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H3', 'M3', 'M5']",Market may react to other factors like inflation or monetary policy.
+2024-09-19,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H2', 'H4', 'H18', 'H16', 'H15']","Market may discount rate cuts as already priced in, reducing impact on USD."
+2024-09-19,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H4', 'H18', 'H16', 'H35']","Market reactions may reflect broader economic uncertainty, not just monetary policy."
+2024-09-19,relaxed,KTB10,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H2', 'H4', 'H15', 'H18', 'H35']","Rate cuts may not immediately impact mortgage rates, reducing direct transmission."
+2024-09-27,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No clear US shock or transmission path to Korean index.
+2024-09-27,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M1', 'M2', 'H11', 'H28']",Market optimism could offset dollar strength.
+2024-09-30,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['O1', 'H16', 'H17']",Market may discount inflation if Fed acts soon.
+2024-09-30,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'H16', 'H17']","Market data shows lower yields, suggesting rate expectations may not rise."
+2024-09-30,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['O1', 'M4']",Korean bond yields may react differently to US rate changes.
+2024-10-14,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting lower inflation or rate cuts, contradicting inflation-driven paths."
+2024-10-14,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"US yield declines suggest easing inflation pressure, contradicting inflation-up shock needed for trade."
+2024-10-14,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"PPI release is after cutoff, no US shock evidence before 08:30 KST."
+2024-10-23,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock impacting Korean equities."
+2024-11-01,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Mixed market reactions suggest no clear US shock affecting Korean dollar futures.
+2024-11-01,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US data suggests inflation easing, contradicting inflation-up shock needed for any path."
+2024-11-01,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US inflation data shows decline, contradicting inflation-up shock needed for any path."
+2024-11-12,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H5', 'H17', 'H34', 'M1']",Election uncertainty could dampen growth expectations.
+2024-11-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H5', 'H17', 'H34', 'M1']",Market euphoria may overstate growth impact on USD/KRW.
+2024-11-12,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H5', 'H17', 'H14', 'H16', 'H34']","Market euphoria may not translate to sustained growth, limiting bond pressure."
+2024-11-22,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Korean dollar futures may be influenced by local factors, not US news."
+2024-11-22,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2024-12-03,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, mixed market reactions suggest no clear transmission path."
+2024-12-03,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2024-12-12,relaxed,MINI_KOSPI200,SHORT,False,,SUPPORTED,INFLATION,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H4', 'H6', 'H12', 'O1']",Fed rate cut expectations may offset inflationary pressure.
+2024-12-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H4', 'H6', 'H12', 'O1']",Fed rate cut expectations could offset inflationary pressure.
+2024-12-23,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Market data shows mixed trends with no clear shock transmission path to KOSPI200.
+2024-12-23,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market reactions to US data may not directly impact Korean dollar futures without clear transmission paths.
+2025-01-06,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'H14', 'H18', 'H31']",Market volatility could offset growth momentum.
+2025-01-06,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],Market data lacks clear US shock signals relevant to Korean bond futures.
+2025-01-15,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No public US news before 08:30 KST to trigger shock.
+2025-01-15,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H18', 'H31', 'M3', 'M4']",Yield declines could suggest inflation expectations easing.
+2025-01-15,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'M3', 'M4', 'M5', 'M6']","PPI decline may signal weaker growth, but bond yields and VIX suggest market expects stronger growth."
+2025-01-15,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4', 'H18', 'H31', 'H35']","Yield declines may reflect risk-off sentiment, not inflation."
+2025-01-24,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H10', 'M1', 'M2']",Market may react to political uncertainty despite growth signals.
+2025-01-24,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H10', 'M1', 'M2', 'M3', 'M4']","Market rally could reflect domestic factors, not global growth."
+2025-01-24,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H10', 'M1', 'M4']",Korean bond prices may rise if domestic rates fall despite US growth.
+2025-02-10,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H5', 'H23', 'M1', 'M2']","Tariff uncertainty may dampen growth, but evidence leans pro-growth."
+2025-02-10,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H23', 'M3', 'M4']","Slower growth could offset rate expectations, but yield rise supports transmission."
+2025-02-10,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H23', 'M3', 'M4']",Tariff uncertainty could offset growth impact on yields.
+2025-02-19,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2025-02-19,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M4', 'H22', 'H24']",Market volatility could offset growth impact on USDKRW.
+2025-02-19,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['M3', 'M4', 'H24']","Korean bond yields may be influenced by domestic factors, not just US inflation."
+2025-02-28,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Domestic factors and speculative news dominate, no confirmed US shock before market open."
+2025-02-28,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H21', 'M3', 'M4']","Tariff news could offset inflation impact, but evidence leans toward inflation-driven yield rise."
+2025-02-28,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H6', 'H9', 'H17', 'M1', 'M2']","Market sell-off could reflect risk-off sentiment, not growth."
+2025-02-28,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H21', 'M3', 'M4']",Tariff news could offset inflation impact on bond prices.
+2025-03-12,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H20', 'H24', 'M1']",Korean market may react independently to local factors.
+2025-03-21,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock type affecting Korean index."
+2025-03-21,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H9', 'H3', 'H23', 'H24', 'H25']","Market volatility could reflect broader uncertainty, not just inflation."
+2025-03-21,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M6', 'O1']","Tariff fears could weaken USD, but evidence shows rate hikes dominated."
+2025-03-21,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H9', 'H23', 'H24', 'H25', 'H26']","Market may react to trade war, not inflation."
+2025-03-26,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],US market data and headlines lack direct link to Korean index trade.
+2025-03-26,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US dollar futures fell, contradicting potential inflation or growth-driven dollar strength."
+2025-03-26,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Market data shows mixed trends with no clear US shock impacting KTB10.
+2025-04-01,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"Korean market may react to domestic factors, not US shocks."
+2025-04-01,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Trade tensions may affect Korean exports, but no direct link to KTB10 via listed paths."
+2025-04-01,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making shock direction unclear."
+2025-04-11,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H3', 'H13', 'M1', 'M2', 'M5']","Tariffs may boost domestic industries, offsetting growth impact."
+2025-04-11,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H13', 'O1']","Tariffs could reduce inflation, but CPI data shows inflation eased, contradicting the shock."
+2025-04-11,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['O1', 'H13', 'H30', 'H34']","Tariffs may reduce inflation, but evidence points to continued inflationary pressures."
+2025-04-22,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H16', 'H17', 'H35', 'M1', 'M2']",Korean equities might be insulated by local policy or sectoral strength.
+2025-04-22,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_VIX', 'USDKRW']","['H15', 'H17', 'H19', 'H20', 'H27']","Market volatility could confuse the path, but growth concerns dominate."
+2025-04-22,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H28', 'H31', 'H35', 'M4']",Market volatility could confuse policy signals.
+2025-05-02,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4', 'O3']",KTB10 could rise if Korean inflation pressures offset US rate hikes.
+2025-05-02,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No relevant US shock data available before market open.
+2025-05-02,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M1', 'M2', 'M3', 'O3']","Weak GDP data could offset growth signals, but no conflicting evidence present."
+2025-05-15,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Domestic Korean market factors dominate, no clear US shock transmission."
+2025-05-15,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Domestic stock gains and no US macro shock suggest no transmission path.
+2025-05-15,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Equity focus and no US macro data suggest no shock transmission to KTB10.
+2025-05-26,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield drop suggests lower inflation pressure, opposing KTB10 long trade."
+2025-05-26,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],US data lacks clear shock; dollar weakness contradicts potential inflation/growth shocks.
+2025-05-26,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock detected in public data before 08:30 KST.
+2025-06-05,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H24', 'H34', 'M1', 'M2']","ADP data could signal weaker growth, but market reaction suggests stronger growth expectations."
+2025-06-05,relaxed,KTB3,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H23', 'H24', 'H34', 'M3', 'M4']",Market volatility could offset growth impact on yields.
+2025-07-07,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2025-07-16,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H6', 'O1']",Earnings reports may offset inflation impact on market sentiment.
+2025-07-16,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H6', 'O1']",Earnings reports may offset inflation impact on bond yields.
+2025-07-25,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"US jobless claims fell, but no direct impact on Korean dollar futures."
+2025-08-05,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, mixed market reactions suggest no clear transmission path."
+2025-08-05,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Mixed market reactions and no clear US shock indicate no direct transmission to Korean dollar futures.
+2025-08-05,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield curve inversion and equity gains suggest rate cut expectations, conflicting with inflationary paths."
+2025-08-18,relaxed,MINI_KOSPI200,LONG,False,,UNCLEAR,NONE,,[],"Market sentiment and earnings reports may influence, but no clear shock transmission path is evident."
+2025-08-18,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so transmission path cannot be supported."
+2025-08-18,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US data released after cutoff, no shock type identified."
+2025-08-18,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"Market data shows mixed reactions, no clear shock identified before 08:30 KST."
+2025-08-27,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Market reactions are mixed and not directly tied to a clear US shock affecting Korean equities.
+2025-08-27,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Trump's Fed attack caused dollar weakness, not economic data."
+2025-09-05,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Mixed market reactions and no clear US shock or transmission path to USDKRW.
+2025-09-05,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path.
+2025-09-05,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H8', 'M3', 'M4']",Market may react to other factors like tariffs or growth data.
+2025-09-12,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H4', 'H5', 'H11', 'H21', 'O1']",Market may have already priced in inflation expectations.
+2025-09-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H4', 'H5', 'H30', 'O1', 'H21']",Market liquidity changes could offset inflation impact on USDKRW.
+2025-09-12,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H4', 'H11', 'H21', 'O1']",Market may react to other factors like Fed policy.
+2025-09-16,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H25', 'M3', 'M4', 'M5']",Market may misinterpret rate cut signals as inflationary.
+2025-09-25,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2025-09-25,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H7', 'M3', 'M4']",KRW could strengthen if Korean growth offsets US growth.
+2025-10-13,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Market data shows mixed trends, no clear shock transmission path to KOSPI200."
+2025-10-22,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock signal contradict trade logic.
+2025-10-22,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']",Market may have priced in policy expectations already.
+2025-10-31,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H4', 'M3', 'M6']","Market risk aversion could offset dollar strength, but evidence supports dollar rise."
+2025-10-31,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H7', 'H24', 'M3', 'M4']",Korean equities may react differently to US rate signals.
+2025-10-31,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4', 'H4', 'H7', 'H13']",Korean bond demand could offset US rate impacts.
+2025-11-11,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'H12', 'H15', 'H27']","Market rally could reflect domestic factors, not just US growth."
+2025-11-11,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H5', 'H15', 'M1', 'M2', 'M4']","Korean bond prices may rise due to domestic factors, not just US growth."
+2025-11-20,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H3', 'M1', 'M2']",Earnings reports could introduce volatility unrelated to growth.
+2025-11-20,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Earnings reports and risk sentiment dominate, not US macro shocks affecting KRW futures."
+2025-11-20,relaxed,KTB3,LONG,False,,UNCLEAR,NONE,,[],Market noise and lack of clear US shock make transmission path unclear.
+2025-12-01,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2025-12-01,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path is supported."
+2025-12-01,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before 08:30 KST, so no transmission path can be supported."
+2025-12-10,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],Market sentiment and yields suggest no clear shock transmission to Korean bonds.
+2025-12-11,relaxed,MINI_KOSPI200,SHORT,False,LONG,OPPOSED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H3', 'H11', 'H22', 'H35', 'M3']","Rate cuts may boost growth, conflicting with inflation-driven paths."
+2025-12-11,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H3', 'H22', 'H30', 'M3', 'M4']",Market may react to other factors like inflation or growth.
+2025-12-11,relaxed,KTB3,SHORT,False,,OPPOSED,MONETARY_POLICY,,"['H3', 'H22', 'H30', 'H35', 'M3']","Fed rate cuts lower yields, weakening KTB3, contradicting SHORT trade."
+2025-12-19,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,INFLATION,,"['O1', 'H21', 'H22', 'H2', 'M3']","Cooler-than-expected inflation weakens inflationary pressure, opposing the shock needed for most paths."
+2025-12-19,relaxed,KTB10,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H21', 'H22', 'O1']",Unexpectedly strong growth could offset inflation easing.
+2025-12-19,relaxed,KTB3,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H21', 'H22', 'O1']","KTB3 could rise if inflation surprises upward, but evidence shows inflation cooled."
+2026-01-05,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"USDKRW is influenced by domestic factors, not US shocks."
+2026-01-05,relaxed,MINI_KOSPI200,LONG,False,,UNCLEAR,NONE,,[],No US shock or market data links to Korean index futures.
+2026-01-14,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H2', 'H19', 'H26', 'O1']",CPI data may not fully reflect global inflation pressures.
+2026-01-14,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H2', 'H19', 'H26', 'O1']","Fed may not act, but evidence shows inflation up."
+2026-01-23,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Evidence suggests mixed US and global factors, no clear shock direction."
+2026-01-23,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market trends suggest dollar weakness, opposing a shock-driven trade."
+2026-01-23,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Market trends suggest no inflation or growth shock affecting KTB10.
+2026-02-03,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-02-03,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"No relevant US shock evidence before market open, making transmission path unclear."
+2026-02-03,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M1', 'M2']",Delayed jobs report may dampen growth signals.
+2026-02-12,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"NFP released after cutoff, no US shock evidence before 08:30 KST."
+2026-02-12,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'M3', 'H27']",KRW could strengthen if domestic growth offsets USD strength.
+2026-02-26,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-02-26,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],US yield moves are minor; no clear inflation or policy shock affecting Korean bonds.
+2026-03-10,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,OTHER,"['EV_OTHER', 'M_RISK_AVERSION', 'US_VIX', 'MINI_KOSPI200']","['H1', 'H18', 'H20', 'H21', 'H28']",Oil price volatility may not directly translate to Korean equity futures without policy response.
+2026-03-10,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'H2', 'H5', 'H15', 'H18']",Oil price volatility may not translate to sustained inflation.
+2026-03-10,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H1', 'H5', 'H15', 'H18', 'H20']",Oil price volatility may not translate to sustained inflation.
+2026-03-10,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H1', 'H2', 'H20', 'H21', 'H22']","Oil prices may stabilize, reducing market stress."
+2026-03-12,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"CPI release after cutoff, no clear shock direction."
+2026-03-12,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H8', 'H14', 'H21', 'O1']",Oil price volatility could offset inflation impact on bond yields.
+2026-03-19,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_VIX', 'USDKRW']","['H10', 'H15', 'H25', 'M1', 'M2']","Oil prices could offset growth concerns, but evidence leans toward growth slowdown."
+2026-03-19,relaxed,MINI_KOSPI200,LONG,False,,SUPPORTED,GROWTH,"['EV_OTHER', 'M_RISK_AVERSION', 'US_VIX', 'MINI_KOSPI200']","['H10', 'H15', 'H25', 'H29', 'M1']",Oil price spikes could independently pressure KOSPI200 without growth slowdown.
+2026-03-19,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['O1', 'M3', 'M4']","KTB3 could rise if US yields fall, but evidence shows yields rose, contradicting this."
+2026-03-30,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-03-30,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],No US shock evidence in headlines or market facts.
+2026-03-30,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence found; market data shows mixed US yields, no clear inflation/growth signal."
+2026-03-30,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-04-08,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H33', 'H34', 'M5']",Oil price drops could offset inflationary pressures.
+2026-04-08,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H33', 'H34', 'M4']","KTB10 could rise if US yields fall, but evidence shows US 10Y yields fell slightly."
+2026-04-17,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],US data lacks clear shock signals affecting Korean dollar futures.
+2026-04-28,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed signals suggest no clear shock affecting Korean futures.
+2026-04-28,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H17', 'H27', 'M1', 'M3']",Market risk aversion could offset growth impact on USDKRW.
+2026-04-28,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H17', 'M4']",Korean bond prices may rise if domestic rates fall despite US growth.
+2026-04-28,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['M4', 'H17', 'H27']","Korean bond futures may be influenced by domestic factors, not just US growth."
+2026-05-11,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST affects Korean futures via listed paths.
+2026-05-11,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US data released after 08:30 KST, no clear shock before market open."
+2026-05-21,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US news or market data before 08:30 KST indicates a shock affecting Korean futures.
+2026-05-21,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB3']","['H10', 'M1', 'M2']","KTB3 could rise from lower yields, but growth concerns may pressure inflation expectations."
+2026-05-21,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H10', 'H31', 'M1', 'M2']","Oil price volatility could confuse growth signals, but evidence leans toward growth expectations."
+2026-06-02,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M3', 'M4', 'M5']",KOSPI200 could be insulated by local factors or divergent monetary policy.
+2026-06-02,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']",Korean dollar could strengthen if domestic growth offsets US influence.
+2026-06-02,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Market data shows US yields rising, but no clear inflation, growth, or policy shock linked to KTB10."
+2026-06-08,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],US yield rise may not directly impact Korean bond futures without clear transmission path.
+2026-06-08,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"Market data reflects risk-off sentiment, but no clear US shock before 08:30 KST."
+2026-06-08,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST; market data shows mixed reactions.
+2026-06-12,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['O1', 'H30', 'H17']","Kospi selloff may reflect local factors, not US inflation."
+2026-06-12,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],US dollar weakness suggests no inflation or growth shock affecting Korean dollar futures.
+2026-06-12,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"Kospi selloff and oil prices reflect domestic concerns, not US shocks."
+2026-06-12,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no hawkish policy or inflation shock."
+2026-06-23,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market sentiment and speculative trading overshadow any direct US shock impact.
+2026-06-23,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H2', 'H23', 'M3', 'M4']",Market volatility could offset inflationary pressures on bond prices.
+2026-06-23,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H23', 'M3', 'M5', 'M6']",Market volatility could weaken dollar impact on KRW.
+2026-07-02,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No public US shock data before market open.
+2026-07-02,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H4', 'M3', 'M2']","Weak payrolls could offset growth signals, but yield rise dominates."
+2026-07-02,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"No public US shock data before market open, trade based on non-shock factors."
+2026-07-13,relaxed,MINI_KOSPI200,LONG,False,,UNCLEAR,NONE,,[],No relevant US economic data or shocks reported before 08:30 KST.
+2026-07-13,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Market data shows mixed signals with no clear US shock affecting Korean dollar futures.
+2026-07-23,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-07-23,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['M3', 'M4']",KTB3 could be unaffected if Korean inflation expectations stay stable.
+2026-08-03,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-08-03,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M6']","Market may react to other news, but USD strength dominates."
+2026-08-03,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],No US shock evidence in public data before 08:30 KST.
+2026-08-12,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Mixed US market data and no clear shock type undermines transmission path support.
+2026-08-24,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-08-24,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M4', 'M6']","KRW could strengthen if Korea responds with rate cuts, offsetting USD gains."
+2026-08-24,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],US bond yields rose but no clear inflation or growth shock linked to KTB10.
+2026-09-01,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US market data shows mixed signals, no clear shock type aligning with Korean futures path."
+2026-09-01,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H24', 'H25', 'M3', 'M4']",KTB3 could rise if inflation expectations rise despite US yields.
+2026-09-01,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H25', 'H24', 'H35', 'M4']",KTB10 could rise if Korean inflation rises independently.
+2026-09-02,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H25', 'H33', 'M3', 'M4']","Market volatility could reflect risk-off sentiment, not inflation."
+2026-09-02,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H25', 'H33', 'M3', 'M4']",Market volatility could offset inflation impact on USD/KRW cross.
+2026-09-02,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H25', 'M3', 'M4', 'M5']","Market volatility could reflect risk aversion, not inflation."
+2026-09-02,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H25', 'H33', 'M3', 'M4']",Market volatility could distract from inflation-driven trends.
+2026-09-11,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"Korean equities may be influenced by local factors, not US shocks."
+2026-09-11,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']","Market reactions could reflect risk-off sentiment, not direct policy impact."
+2026-09-11,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['O1', 'M3', 'M4']","PPI data was released after 08:30 KST, so it's not pre-market news."
+2026-09-11,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['O1', 'M3', 'M4']",KTB3 could be influenced by other factors like Korean monetary policy or local economic data.
+2026-09-14,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],No relevant US shock data available before market open.
+2026-09-14,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"CPI released after cutoff, no US shock evidence before 08:30 KST."
+2026-09-14,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"CPI release after cutoff, no US shock evidence."
+2026-09-14,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"CPI released after cutoff, no US shock evidence before 08:30 KST."
+2026-09-15,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No clear US shock or transmission path to Korean equities in the evidence.
+2026-09-15,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US bond yields rose slightly, but equity markets fell, suggesting mixed signals with no clear inflation or growth shock."
+2026-09-15,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M5', 'M6']",KRW could strengthen if domestic growth offsets USD strength.
+2026-09-15,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"US rate hikes and equity declines may signal tighter policy, but no direct link to Korean bond futures."
+2026-09-16,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H22', 'M4', 'H24']","Oil prices could stabilize, reducing inflationary impact."
+2026-09-16,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H22', 'M4', 'M3', 'H23', 'H24']",Oil prices may not directly affect Korean bonds if inflation expectations are already priced in.
+2026-09-16,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M4', 'M5', 'M6', 'H22']","Oil price spikes could weaken USD, but growth expectations dominate."
+2026-09-16,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H22', 'M3', 'M4']",Oil prices may not directly impact Korean indices if demand remains stable.
+2026-09-17,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H4', 'H28', 'M3', 'M4', 'M5']",Kospi200 could weaken if global risk aversion rises.
+2026-09-17,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H28', 'M3', 'M4', 'O1']","KTB10 could rise if Korean rates follow US hikes, contradicting SHORT trade."
+2026-09-17,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H28', 'H34', 'M3', 'M6']",KRW could strengthen if domestic policy offsets US rate hikes.
+2026-09-18,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market reactions suggest no direct US shock impacting Korean USD futures.
+2026-09-18,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['M3', 'M4', 'M5', 'M6', 'O1']","Market may have priced in policy already, reducing transmission effect."
+2026-09-18,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"KOSPI200 may be influenced by local factors, not US shocks."
+2026-09-21,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H4', 'H15', 'H17', 'H30', 'H34']",Market calmness could mask underlying inflation risks.
+2026-09-21,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H15', 'H15', 'H15', 'H15', 'H15']",Market calm could mask underlying inflation risks.
+2026-09-22,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be supported."
+2026-09-22,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market data shows mixed trends with no dominant shock direction.
+2026-09-22,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US 10Y yield decline contradicts inflation/growth/hawkish shocks, weakening transmission paths."
+2026-09-23,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M6']",Dollar futures could rise from other factors like risk aversion.
+2026-09-23,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"KTB10 may react to local factors, not US shocks."
+2026-09-23,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"KOSPI200 may react to local factors, not US shocks."
+2026-09-28,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Market sentiment and yields suggest no direct shock impact on KOSPI200.
+2026-09-28,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H8', 'M3', 'M4']",KRW could strengthen if domestic growth offsets USD strength.
+2026-09-28,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_10Y', 'KTB10']","['H12', 'M4', 'O1']",KTB10 could rise if US growth weakens or yields fall.
+2026-09-28,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'KTB3']","['H12', 'M3', 'M4']",Market sentiment may offset yield impacts on bond prices.
+2026-09-29,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Mixed US market performance and rising yields suggest no clear shock direction.
+2026-09-29,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']",Market volatility could offset policy impacts if risk-off sentiment dominates.
+2026-09-29,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['M3', 'M4']",Market volatility could offset inflation impact on bond prices.
+2026-09-30,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market volatility and mixed headlines suggest no clear US shock affecting Korean futures.
+2026-09-30,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H15', 'H30', 'M4']",Short KTB10 could fail if inflation fears subside or yields stabilize.
+2026-09-30,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed trends, no clear US shock in evidence."
+2026-09-30,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open. Yields mixed, no clear inflation/growth signals."
+2026-10-01,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H3', 'H36', 'O1']",Market volatility could offset inflation impact on USD/KRW.
+2026-10-01,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H7', 'H11', 'O1']",Market may discount inflation if growth remains weak.
+2026-10-01,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H7', 'H11', 'O1']",Inflation expectations may not fully translate to bond yields.
+2026-10-06,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M1', 'M2', 'M3', 'M4']","Market optimism could be driven by tech sector gains, not broad economic growth."
+2026-10-06,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'M5']",Market sentiment could reverse if inflation data surprises.
+2026-10-06,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"Market trends may reflect broader sentiment, not a specific US shock."
+2026-10-07,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path can be confirmed."
+2026-10-07,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Market data suggests lower yields, contradicting inflation or growth shocks."
+2026-10-08,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No US shock evidence or clear path to Korean index futures.
+2026-10-08,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M5', 'M6']",KRW could strengthen if Korea's central bank offsets US tightening.
+2026-10-08,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H17', 'M3', 'M4']",Market may favor equities over bonds despite inflation.
+2026-10-12,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Earnings reports and yield movements lack direct link to Korean equity futures.
+2026-10-12,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Earnings and yield data show mixed US market sentiment, not a clear shock."
+2026-10-12,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation pressure, opposing the trade's implied path."
+2026-10-12,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed yield movements, no clear shock to trigger KTB3 reaction."
+2026-10-13,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Market data shows mixed trends with no clear US shock impacting Korean futures.
+2026-10-13,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Market data suggests no clear US shock affecting Korean dollar futures.
+2026-10-13,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Market data suggests no clear inflation or rate shock affecting KTB10.
+2026-10-14,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US data released after market open, no public shock before 08:30 KST."
+2026-10-14,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Market data lacks clear US shock signals before trading session start.
+2026-10-15,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H26', 'H2', 'O1']",KOSPI200 could be influenced by other factors like local economic data or policy changes.
+2026-10-15,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H26', 'O1', 'M3']",Market may discount inflation if Fed acts aggressively.
+2026-10-16,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],Market volatility and mixed signals suggest no clear US shock impact on Korean futures.
+2026-10-16,relaxed,KTB3,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']",['O1'],Market may react to other factors like growth or monetary policy.
+2026-10-19,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market declines and rising volatility may indirectly affect KOSPI200, but no direct evidence supports the trade."
+2026-10-19,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed US indicators, contradicting potential shock paths."
+2026-10-19,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield declines suggest easing inflation pressure, opposing long KTB10 trade."
+2026-10-19,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2026-10-20,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H1', 'M3', 'M4']",Korean market may react independently to local factors.
+2026-10-20,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'M3', 'M4']","Oil prices may reflect geopolitical tensions, not domestic inflation."
+2026-10-20,relaxed,KTB10,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H1', 'M3', 'M4']",Oil prices may not reflect broader inflation trends.
+2026-10-21,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"Korean tech news dominates, no US macro shock evidence before market open."
+2026-10-21,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Korean bond futures may react to local sentiment, not US shocks."
+2026-10-21,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Korean market weakness and risk aversion dominate, not US shocks."
+2026-10-21,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"Local IPOs and tech sentiment drive Korean bond futures, not US shocks."
+2026-10-22,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H2', 'H10', 'H16', 'H24', 'H26']",Weakness in other sectors could offset growth impact on Korean indices.
+2026-10-22,relaxed,USDKRW,LONG,False,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H2', 'H10', 'H16', 'H18', 'H19']",KRW could strengthen if Korean growth outpaces US.
+2026-10-23,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"US market weakness suggests risk aversion, not US shocks, contradicting potential inflation/growth paths."
+2026-10-23,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US market weakness suggests risk aversion, which could pressure Korean equities."
+2026-10-23,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no inflation or growth shock affecting Korean bonds."
+2026-10-26,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US yield rise may reflect risk-off sentiment, not inflation or policy shock."
+2026-10-26,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M3', 'M4', 'M5', 'M6']",Korean market volatility could offset US dollar strength.
+2026-10-26,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-10-27,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"US tech volatility and AI hype may indirectly affect Korean markets, but no clear shock."
+2026-10-27,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H31', 'M1', 'M2']","Market volatility could offset growth optimism, reducing USD strength."
+2026-10-27,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"AI hype and stock volatility may indirectly affect bonds, but no direct shock or path is evident."
+2026-10-28,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'H22', 'H24']","Market rally could reflect domestic factors, not US growth."
+2026-10-28,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['M3', 'M1', 'M2']","Market risk aversion could offset growth impact, but evidence leans growth."
+2026-10-29,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],No US shock evidence before 08:30 KST.
+2026-10-29,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],No relevant US news or market data indicates a shock affecting KTB10.
+2026-10-29,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Korean market activity unrelated to US shocks; no clear transmission path.
+2026-10-30,relaxed,USDKRW,SHORT,False,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'M3', 'M4']","Yield declines may reflect policy response, not inflation persistence."
+2026-10-30,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['O1', 'M5']","Market volatility could reflect risk aversion, not inflation."
+2026-11-02,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making shock transmission unclear."
+2026-11-02,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US rate decline suggests monetary easing, not inflation or growth shocks."
+2026-11-02,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],Mixed US market reactions and falling yields suggest no clear shock to support the trade.
+2026-11-02,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"US rate cuts suggest monetary easing, not inflation or growth shocks."
+2026-11-03,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-11-03,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation expectations, opposing KTB10 long trade."
+2026-11-04,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['H1', 'H2', 'H3', 'H7', 'H27']",Earnings misses could offset growth optimism.
+2026-11-04,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],US yield rise may not directly impact Korean bonds without clear inflation or growth shock.
+2026-11-05,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H22', 'H24', 'H21', 'H29', 'H34']",Market volatility could offset growth impact if risk aversion rises.
+2026-11-05,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],Mixed market reactions suggest no clear US shock affecting Korean dollar futures.
+2026-11-06,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Korean USD futures show no directional move, suggesting no clear US shock impact."
+2026-11-06,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"Market sell-off reflects domestic concerns, not US shock."
+2026-11-09,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-11-09,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Market data shows mixed trends, no clear shock transmission path to KTB10."
+2026-11-10,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-11-10,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"Korean bond futures react to local factors, not US shocks."
+2026-11-10,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['M1', 'M2', 'M3', 'M5']",KRW could strengthen if Korean markets react positively to US growth.
+2026-11-11,relaxed,MINI_KOSPI200,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_NDX', 'MINI_KOSPI200']","['H33', 'O1']",Korean market may react independently to local factors.
+2026-11-11,relaxed,KTB10,SHORT,True,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB10']","['H33', 'O1']",Market may discount inflation already.
+2026-11-11,relaxed,KTB3,LONG,False,SHORT,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_INFL_PRESSURE', 'US_10Y', 'KTB3']","['H33', 'O1']",Market may discount inflation already.
+2026-11-12,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['M1', 'M2', 'H25', 'H34', 'H35']",Market volatility could offset growth impact on Korean indices.
+2026-11-12,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,MONETARY_POLICY,"['EV_MONETARY', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H31', 'M3']","AI trade volatility could offset dollar gains, but evidence clearly supports monetary policy shock."
+2026-11-12,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"Market data shows rising stocks and stable yields, contradicting inflation/growth shocks."
+2026-11-12,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],"Tech sector optimism drives market, not US macro shocks."
+2026-11-13,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"All US-related news is after 08:30 KST, no shock evidence available."
+2026-11-13,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Nvidia turmoil and oil prices don't directly affect Korean bond futures via listed paths.
+2026-11-13,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Nvidia turmoil drives risk aversion, not US macro shocks."
+2026-11-13,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],Tech turmoil and stock declines don't directly link to inflation or monetary policy shocks affecting KTB3.
+2026-11-16,relaxed,USDKRW,LONG,True,LONG,SUPPORTED,INFLATION,"['EV_INFLATION', 'M_RATE_EXPECT', 'US_2Y', 'USDKRW']","['O1', 'M3', 'M4', 'M5']","PPI decline may signal inflation easing, conflicting with yield and VIX signals."
+2026-11-16,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],"US yield rise may reflect market uncertainty, not a clear shock type."
+2026-11-17,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],Market data lacks clear US shock signals before trading session start.
+2026-11-17,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market focus on tech and earnings, not macro shocks, so no clear transmission path."
+2026-11-18,relaxed,MINI_KOSPI200,SHORT,False,,OPPOSED,NONE,,[],"US tech weakness and risk aversion may pressure KOSPI200, but no clear shock or path is supported."
+2026-11-18,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"Market volatility and risk aversion may reflect global concerns, not a direct US shock."
+2026-11-19,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],No relevant US shock or market data before 08:30 KST impacts KTB10.
+2026-11-19,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],No relevant US shock evidence before market open.
+2026-11-19,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],No relevant US shock evidence before market open.
+2026-11-20,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"Domestic tech rally drives Korean dollar futures, not US macro shocks."
+2026-11-20,relaxed,KTB10,SHORT,False,,OPPOSED,NONE,,[],Market volatility and tech sector activity suggest no clear US shock affecting KTB10.
+2026-11-20,relaxed,MINI_KOSPI200,SHORT,False,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H1', 'H3', 'H13', 'H30', 'H31']",Market volatility could offset growth signals.
+2026-11-20,relaxed,KTB3,SHORT,False,,OPPOSED,NONE,,[],Tech-driven market moves unrelated to macroeconomic shocks affecting KTB3.
+2026-11-23,relaxed,MINI_KOSPI200,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H13', 'H15', 'M1', 'M2', 'M5']",Korean market may decouple from US due to local factors.
+2026-11-23,relaxed,USDKRW,LONG,False,,OPPOSED,NONE,,[],"US equity declines and rising VIX suggest risk aversion, not supporting a bullish USDKRW trade."
+2026-11-23,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US rate cuts and equity declines suggest dovish policy, not inflation or growth shocks."
+2026-11-23,relaxed,KTB3,LONG,False,,OPPOSED,NONE,,[],"US yields fell, suggesting no inflation or growth shock, contradicting potential paths."
+2026-11-24,relaxed,MINI_KOSPI200,LONG,True,LONG,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_GROWTH_OUTLOOK', 'US_SPX', 'MINI_KOSPI200']","['H16', 'H21', 'H31', 'M1', 'M2']",Market volatility could dilute growth impact on Korean indices.
+2026-11-24,relaxed,USDKRW,SHORT,True,SHORT,SUPPORTED,GROWTH,"['EV_GROWTH', 'M_RISK_AVERSION', 'US_DOLLAR', 'USDKRW']","['H16', 'H21', 'H31', 'H34', 'M1']",KRW could strengthen if domestic growth offsets USD gains.
+2026-11-25,relaxed,MINI_KOSPI200,LONG,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, making transmission path unclear."
+2026-11-25,relaxed,KTB10,LONG,False,,OPPOSED,NONE,,[],"US 10Y yield decline suggests lower inflation expectations, opposing KTB10 long trade."
+2026-11-25,relaxed,USDKRW,SHORT,False,,OPPOSED,NONE,,[],"No US shock evidence before market open, so no transmission path is supported."

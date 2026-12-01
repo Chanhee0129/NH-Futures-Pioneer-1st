@@ -1,0 +1,353 @@
+{
+ "run_id": "RT-20261201-01",
+ "scope": "NH domestic DEMO connection check: 1 entry x 1 contract + full exit (user instruction 2026-12-01); excluded from strategy statistics",
+ "phase": "SUCCESS",
+ "product": "USDKRW",
+ "symbol": "A756C000",
+ "choice_reason": "no natural signal (v1 RESEARCH_ONLY) -> test BUY 1 on narrowest spread 1.0 ticks, depth 301",
+ "entry": {
+  "side": "BUY",
+  "qty": 1,
+  "type": "MARKET",
+  "order_no": "643",
+  "intent_at": "2026-12-01T12:09:41.824+09:00",
+  "sent_at": "2026-12-01T12:09:42.138+09:00",
+  "filled": 1,
+  "fill_price": 1322.9,
+  "exchange_fill_time": "120942181"
+ },
+ "exit": {
+  "side": "SELL",
+  "qty": 1,
+  "type": "MARKET",
+  "order_no": "644",
+  "intent_at": "2026-12-01T12:09:43.370+09:00",
+  "sent_at": "2026-12-01T12:09:43.680+09:00",
+  "filled": 1,
+  "fill_price": 1322.7,
+  "exchange_fill_time": "120943720"
+ },
+ "verify": {
+  "at": "2026-12-01T12:09:49+09:00",
+  "positions_on_symbol": [],
+  "open_orders_on_symbol": [],
+  "account_positions_total": 0,
+  "account_open_orders_total": 0
+ },
+ "independent_recheck": {
+  "at": "2026-12-01T12:09:59+09:00",
+  "positions": 0,
+  "open_orders": 0,
+  "orders_today": [
+   "643 BUY 1 filled 1 rem 0",
+   "644 SELL 1 filled 1 rem 0"
+  ],
+  "deposit_fee_krw": 1380,
+  "realised_pl_krw": -2000
+ },
+ "pnl": {
+  "price_diff": -0.20000000000004547,
+  "ticks": -2.0,
+  "gross_krw": -2000.0000000004547,
+  "fee_krw": 1380
+ },
+ "events": [
+  {
+   "at": "2026-12-01T12:09:41.824+09:00",
+   "event": "entry_intent_saved",
+   "symbol": "A756C000",
+   "side": "BUY",
+   "qty": 1
+  },
+  {
+   "at": "2026-12-01T12:09:42.139+09:00",
+   "event": "entry_sent",
+   "status": "SENT",
+   "order_id": "643"
+  },
+  {
+   "at": "2026-12-01T12:09:42.464+09:00",
+   "event": "entry_filled",
+   "price": "00000000001322.900000000"
+  },
+  {
+   "at": "2026-12-01T12:09:43.370+09:00",
+   "event": "exit_intent_saved",
+   "symbol": "A756C000",
+   "side": "SELL",
+   "qty": 1
+  },
+  {
+   "at": "2026-12-01T12:09:43.680+09:00",
+   "event": "exit_sent",
+   "status": "SENT",
+   "order_id": "644"
+  },
+  {
+   "at": "2026-12-01T12:09:43.990+09:00",
+   "event": "exit_filled",
+   "price": "00000000001322.700000000"
+  },
+  {
+   "at": "2026-12-01T12:09:49.968+09:00",
+   "event": "verified",
+   "phase": "SUCCESS"
+  }
+ ],
+ "transport_calls": [
+  {
+   "api": "open-interest",
+   "at": "2026-12-01T12:09:30.743+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:31.054+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "deposit",
+   "at": "2026-12-01T12:09:31.366+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price-all-futures",
+   "at": "2026-12-01T12:09:31.678+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price-all-futures",
+   "at": "2026-12-01T12:09:32.004+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price-all-futures",
+   "at": "2026-12-01T12:09:32.329+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price-all-futures",
+   "at": "2026-12-01T12:09:32.624+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price",
+   "at": "2026-12-01T12:09:38.689+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "orderable-quantity",
+   "at": "2026-12-01T12:09:39.003+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price",
+   "at": "2026-12-01T12:09:39.314+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "orderable-quantity",
+   "at": "2026-12-01T12:09:39.624+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price",
+   "at": "2026-12-01T12:09:39.919+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "orderable-quantity",
+   "at": "2026-12-01T12:09:40.216+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "price",
+   "at": "2026-12-01T12:09:40.511+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "orderable-quantity",
+   "at": "2026-12-01T12:09:40.820+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "open-interest",
+   "at": "2026-12-01T12:09:41.130+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:41.441+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:41.754+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order",
+   "at": "2026-12-01T12:09:42.065+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:42.393+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "open-interest",
+   "at": "2026-12-01T12:09:42.690+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:43.000+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:43.298+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order",
+   "at": "2026-12-01T12:09:43.608+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:43.919+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "open-interest",
+   "at": "2026-12-01T12:09:49.001+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:49.311+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "open-interest",
+   "at": "2026-12-01T12:09:49.606+09:00",
+   "status": 200,
+   "code": "OK"
+  },
+  {
+   "api": "order-history",
+   "at": "2026-12-01T12:09:49.900+09:00",
+   "status": 200,
+   "code": "OK"
+  }
+ ],
+ "preflight_candidates": [
+  {
+   "product": "MINI_KOSPI200",
+   "sym": "A056C000",
+   "spread_ticks": 2.0,
+   "depth_min": 1.0,
+   "fresh": true,
+   "trd_qty_1": 103046.0,
+   "trd_qty_2": 103090.0,
+   "continuous_minutes_left": 205.4,
+   "orderable_buy": 11,
+   "eligible": true,
+   "reasons": []
+  },
+  {
+   "product": "KTB3",
+   "sym": "A656C000",
+   "spread_ticks": 1.0,
+   "depth_min": 778.0,
+   "fresh": false,
+   "trd_qty_1": 94681.0,
+   "trd_qty_2": 94681.0,
+   "continuous_minutes_left": 205.3,
+   "orderable_buy": 100,
+   "eligible": false,
+   "reasons": [
+    "quote not observed updating within the gap"
+   ]
+  },
+  {
+   "product": "KTB10",
+   "sym": "A676C000",
+   "spread_ticks": 1.0,
+   "depth_min": 72.0,
+   "fresh": false,
+   "trd_qty_1": 50425.0,
+   "trd_qty_2": 50425.0,
+   "continuous_minutes_left": 205.3,
+   "orderable_buy": 30,
+   "eligible": false,
+   "reasons": [
+    "quote not observed updating within the gap"
+   ]
+  },
+  {
+   "product": "USDKRW",
+   "sym": "A756C000",
+   "spread_ticks": 1.0,
+   "depth_min": 301.0,
+   "fresh": true,
+   "trd_qty_1": 508781.0,
+   "trd_qty_2": 508791.0,
+   "continuous_minutes_left": 205.3,
+   "orderable_buy": 166,
+   "eligible": true,
+   "reasons": []
+  }
+ ],
+ "preflight_checks": [
+  {
+   "item": "account positions = 0 (whole account)",
+   "status": "PASS",
+   "detail": "0 positions"
+  },
+  {
+   "item": "account open orders = 0 (whole account)",
+   "status": "PASS",
+   "detail": "0 open orders"
+  },
+  {
+   "item": "weekday",
+   "status": "PASS",
+   "detail": "Tue"
+  },
+  {
+   "item": "deposit read",
+   "status": "PASS",
+   "detail": "orderable cash ~100,000,000 KRW"
+  }
+ ]
+}

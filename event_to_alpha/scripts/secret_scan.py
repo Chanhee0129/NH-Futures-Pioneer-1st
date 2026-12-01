@@ -17,7 +17,7 @@ PATTERNS = {
     "openai_key": re.compile(r"sk-[A-Za-z0-9]{20,}"),
     "anthropic_key": re.compile(r"sk-ant-[A-Za-z0-9\-_]{20,}"),
     "datagokr_service_key": re.compile(r"serviceKey=[A-Za-z0-9%+/=]{30,}", re.I),
-    "account_number_like": re.compile(r"\b\d{8}-\d{2}\b|\bac_no\"?\s*[:=]\s*\"?\d{6,}"),
+    "account_number_like": re.compile(r"(?<!RT-)\b\d{8}-\d{2}\b|\bac_no\"?\s*[:=]\s*\"?\d{6,}"),
     "private_key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     "credential_path": re.compile(r"secrets[\\/][A-Za-z0-9_]+\.env"),
 }

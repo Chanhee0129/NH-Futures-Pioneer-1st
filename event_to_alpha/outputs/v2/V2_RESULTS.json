@@ -1,0 +1,255 @@
+{
+  "protocol": "e2a-protocol-2.0",
+  "model_version": "ridge-v2.0",
+  "daily_delayed": {
+    "label": "IN_SAMPLE_REUSED (daily KRX history already used in v1/Track 1); news-sample days only",
+    "experiment": "daily_delayed_entry_D+1_open_to_close",
+    "days": 241,
+    "A_relaxed": {
+      "trades": 236,
+      "no_trade_days": 5,
+      "total_pnl_krw": -12765193.203999942,
+      "mean_pnl_per_trade_krw": -54089.80171186416,
+      "hit_rate": 0.4576271186440678,
+      "by_asset": {
+        "MINI_KOSPI200": 181,
+        "KTB10": 32,
+        "USDKRW": 22,
+        "KTB3": 1
+      }
+    },
+    "B_relaxed": {
+      "trades": 240,
+      "no_trade_days": 1,
+      "total_pnl_krw": -9328189.079999914,
+      "mean_pnl_per_trade_krw": -38867.454499999636,
+      "hit_rate": 0.49166666666666664,
+      "by_asset": {
+        "MINI_KOSPI200": 186,
+        "USDKRW": 30,
+        "KTB10": 24
+      }
+    },
+    "C_relaxed": {
+      "trades": 136,
+      "no_trade_days": 105,
+      "total_pnl_krw": -4887765.139999943,
+      "mean_pnl_per_trade_krw": -35939.44955882311,
+      "hit_rate": 0.45588235294117646,
+      "by_asset": {
+        "USDKRW": 47,
+        "MINI_KOSPI200": 44,
+        "KTB10": 38,
+        "KTB3": 7
+      }
+    },
+    "C_minus_B_relaxed": {
+      "n_days": 241,
+      "mean_diff_krw": 18424.995601659622,
+      "nonzero_days": 181,
+      "ci90": [
+        -37855.65999004172,
+        80523.94557842282
+      ],
+      "verdict": "NOT_SIGNIFICANT"
+    },
+    "B_minus_A_relaxed": {
+      "n_days": 241,
+      "mean_diff_krw": 14261.427900415058,
+      "nonzero_days": 104,
+      "ci90": [
+        -27807.16030041488,
+        54064.899532779644
+      ],
+      "verdict": "NOT_SIGNIFICANT"
+    },
+    "C_vs_B_top_on_C_days_relaxed": {
+      "n_days": 241,
+      "mean_diff_krw": -11916.648730290692,
+      "nonzero_days": 77,
+      "ci90": [
+        -53089.36323568479,
+        26171.2546597509
+      ],
+      "verdict": "NOT_SIGNIFICANT",
+      "c_days": 136,
+      "same_product_days": 59,
+      "different_selection_days": 182
+    },
+    "A_strict": {
+      "trades": 0,
+      "no_trade_days": 241,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "B_strict": {
+      "trades": 22,
+      "no_trade_days": 219,
+      "total_pnl_krw": -481692.6679999849,
+      "mean_pnl_per_trade_krw": -21895.12127272659,
+      "hit_rate": 0.5,
+      "by_asset": {
+        "MINI_KOSPI200": 22
+      }
+    },
+    "C_strict": {
+      "trades": 3,
+      "no_trade_days": 238,
+      "total_pnl_krw": -626260.796,
+      "mean_pnl_per_trade_krw": -208753.59866666666,
+      "hit_rate": 0.6666666666666666,
+      "by_asset": {
+        "MINI_KOSPI200": 3
+      }
+    },
+    "C_minus_B_strict": {
+      "n_days": 241,
+      "mean_diff_krw": -599.8677510374068,
+      "nonzero_days": 19,
+      "ci90": [
+        -3898.182522821637,
+        2770.991120331864
+      ],
+      "verdict": "NOT_SIGNIFICANT"
+    },
+    "B_minus_A_strict": {
+      "n_days": 241,
+      "mean_diff_krw": -1998.7247634854143,
+      "nonzero_days": 22,
+      "ci90": [
+        -8464.742846472984,
+        3459.7291419088083
+      ],
+      "verdict": "NOT_SIGNIFICANT"
+    },
+    "C_vs_B_top_on_C_days_strict": {
+      "n_days": 241,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "c_days": 3,
+      "same_product_days": 3,
+      "different_selection_days": 238
+    }
+  },
+  "minute": {
+    "label": "MINUTE_BAR_PROXY_PRICES (NH chart-minute trade prices, not quotes); DATA_LIMITED",
+    "model_status": {
+      "A/KTB10": "train 23 days",
+      "B/KTB10": "UNAVAILABLE (train 23 days < max(20, 21 features + 5))",
+      "A/KTB3": "train 24 days",
+      "B/KTB3": "UNAVAILABLE (train 24 days < max(20, 21 features + 5))",
+      "A/MINI_KOSPI200": "UNAVAILABLE (train 0 days < max(20, 9 features + 5))",
+      "B/MINI_KOSPI200": "UNAVAILABLE (train 0 days < max(20, 21 features + 5))",
+      "A/USDKRW": "UNAVAILABLE (train 0 days < max(20, 9 features + 5))",
+      "B/USDKRW": "UNAVAILABLE (train 0 days < max(20, 21 features + 5))"
+    },
+    "split": {
+      "train_end": "2026-10-21",
+      "valid_end": "2026-11-06",
+      "test_days": 13,
+      "days_by_asset": {
+        "KTB10": 48,
+        "KTB3": 49,
+        "MINI_KOSPI200": 9,
+        "USDKRW": 9
+      }
+    },
+    "experiment": "minute_0906_to_1530",
+    "days": 13,
+    "A_relaxed": {
+      "trades": 11,
+      "no_trade_days": 2,
+      "total_pnl_krw": -205219.59999999037,
+      "mean_pnl_per_trade_krw": -18656.327272726397,
+      "hit_rate": 0.5454545454545454,
+      "by_asset": {
+        "KTB10": 11
+      }
+    },
+    "B_relaxed": {
+      "trades": 0,
+      "no_trade_days": 13,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "C_relaxed": {
+      "trades": 0,
+      "no_trade_days": 13,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "C_minus_B_relaxed": {
+      "n_days": 13,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    "B_minus_A_relaxed": {
+      "n_days": 13,
+      "mean_diff_krw": 15786.123076922337,
+      "nonzero_days": 11,
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    "C_vs_B_top_on_C_days_relaxed": {
+      "n_days": 13,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "c_days": 0,
+      "same_product_days": 0,
+      "different_selection_days": 13
+    },
+    "A_strict": {
+      "trades": 0,
+      "no_trade_days": 13,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "B_strict": {
+      "trades": 0,
+      "no_trade_days": 13,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "C_strict": {
+      "trades": 0,
+      "no_trade_days": 13,
+      "total_pnl_krw": 0.0,
+      "mean_pnl_per_trade_krw": null,
+      "hit_rate": null,
+      "by_asset": {}
+    },
+    "C_minus_B_strict": {
+      "n_days": 13,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    "B_minus_A_strict": {
+      "n_days": 13,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE"
+    },
+    "C_vs_B_top_on_C_days_strict": {
+      "n_days": 13,
+      "mean_diff_krw": 0.0,
+      "nonzero_days": 0,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "c_days": 0,
+      "same_product_days": 0,
+      "different_selection_days": 13
+    }
+  }
+}
