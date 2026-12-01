@@ -1,0 +1,49 @@
+{
+  "protocol_version": "e2a-protocol-2.0",
+  "frozen_before": "any v2 model output, A/B/C selection or evaluation was computed (2026-12-01 ~12:20 KST). Known before freezing: v1 results (RESEARCH_ONLY), NH minute-data retention probe, and the DEMO connection round trip (excluded from strategy statistics).",
+  "universe": ["MINI_KOSPI200", "KTB3", "KTB10", "USDKRW"],
+  "per_arm_limits": {"max_products_per_day": 1, "contracts": 1, "no_eligible_candidate": "NO_TRADE"},
+  "timing": {
+    "news_and_us_market_cutoff_kst": "08:30",
+    "llm_path_screen_done_before": "09:05 price observation",
+    "decision_kst": "09:05 using minute bars that completed by 09:05 (bar start <= 09:04)",
+    "entry": "open of the first bar starting >= 09:06 (next quote after the decision minute; never the bar the signal used, never an unfinished bar)",
+    "exit": "open of the first bar starting >= 15:30 (minute bars stop at 15:34; closing auction 15:35-15:45 has no minute bars, so the 15:40 target is moved to 15:30); contract last-trading day: KTB/USD 11:20, MINI 15:10",
+    "connection_round_trip": "exit immediately after the entry fill is confirmed (no strategy holding period)"
+  },
+  "predictor_interface": {
+    "fields": ["asset", "expected_gross_return_bp", "horizon_start", "horizon_end", "uncertainty_bp (standard error of the predicted mean) or null", "unavailable_reason", "model_version", "train_end"],
+    "direction": "sign(expected_gross_return_bp)",
+    "expected_net_bp": "abs(expected_gross_return_bp) - expected_roundtrip_cost_bp",
+    "forbidden": ["0.6 shrink factor", "model blend weight w", "LLM self-confidence", "daily coefficients re-scaled to the 09:05 horizon"]
+  },
+  "models": {
+    "v2_daily_delayed": "Ridge alpha=10 (v1 reuse) per asset; features known after observing day D's open; target = open->close of D+1 (next trading day). Standardisation from the training window only.",
+    "v2_minute": "Ridge alpha=10 per asset; target = return from the 09:06 entry bar open to the exit bar open; features known at 09:05 (US moves to 08:30, prev close -> 09:04 bar close move, 08:45 open -> 09:04 close move). Chronological split train/validation/test = first 50% / next 25% / last 25% of available days.",
+    "uncertainty": "sandwich standard error of the ridge predicted mean from the training design (sigma from training residuals); NOT the v1 full-period residual sd"
+  },
+  "arms": {
+    "A": "price features only; choose the eligible asset with the largest expected net",
+    "B": "A + news events: official-release dummies (+ LLM shock directions on news days). Actual-minus-consensus only if consensus is verified (none available -> not used)",
+    "C": "B's candidates, forecasts, directions and costs unchanged; LLM screens news -> mechanism -> US variable -> asset path for each candidate (support/oppose/unclear with evidence IDs and counter-explanation); among SUPPORTED candidates choose by B's score"
+  },
+  "rules": {
+    "relaxed_pilot": "trade if expected_net_bp > 0",
+    "strict": {"all_required": ["|Z| >= 1.5 with Z = expected_gross / uncertainty", "validation-period forward predictive power: corr(forecast, realised) > 0 in a separate earlier window", "validation one-sided 90% lower bound of direction-conditional mean return > base roundtrip cost", "point estimate > stress roundtrip cost (C4)"], "uncertainty_unavailable": "HOLD (verdict deferred)"},
+    "common": "same decision time, capital, risk limits and fill rule for every arm"
+  },
+  "costs": {
+    "base": "C3: commission + 1 tick per side",
+    "stress": "C4: commission + 2 ticks per side",
+    "commission_assumed": "0.0098% of notional per side (v1)",
+    "commission_measured_demo": "2026-12-01 DEMO USD futures round trip: fee 1,380 KRW on 2 x 13,229,000 KRW notional = 0.52 bp/side (DEMO account; real-account rate unverified)",
+    "no_double_count": "minute-bar prices are trade prices; spread/slippage is charged once via the tick assumption; NH DEMO fills already include it and are reported separately"
+  },
+  "evaluation": {
+    "primary": "C - B daily after-cost portfolio return (paired by date)",
+    "secondary": ["B - A (news contribution)", "C vs B's independent top pick on days C picks one; days C picks none -> matched control 0", "same-product rate, differing-selection days, no-trade / unfilled / missing-data counts"],
+    "inference": "paired mean with stationary block bootstrap (block 5, 2000) when n >= 30 paired days, else INSUFFICIENT_EVIDENCE",
+    "samples": "daily history is already-seen data (v1, Track 1): labelled IN_SAMPLE_REUSED. Minute data 2026-09-14.. is new but short: DATA_LIMITED. New-period validation and profitability verdict stay separate.",
+    "threshold_changes": "any threshold change after seeing results = new protocol version + new evaluation period"
+  }
+}
