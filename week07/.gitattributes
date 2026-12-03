@@ -1,0 +1,8 @@
+# Frozen hashes and supplied CSV bytes must survive Windows/Linux checkout.
+*.jpg -text
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+backtest/frozen/* -text whitespace=cr-at-eol
+results/*.csv -text whitespace=cr-at-eol

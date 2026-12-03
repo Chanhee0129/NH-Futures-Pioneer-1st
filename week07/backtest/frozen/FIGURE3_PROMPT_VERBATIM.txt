@@ -1,0 +1,19 @@
+Analyze this prediction market event pair for causal relationship:
+
+Leader: {Leader Event Title}
+Follower: {Follower Event Title}
+
+Assess:
+1. Is there a real economic/causal mechanism (not just correlation)?
+2. Strength: high/medium/low/none
+3. Sign: positive (same direction) or negative (opposite)
+
+Respond in JSON:
+{
+    "has_mechanism": true/false,
+    "strength": "high/medium/low/none",
+    "sign": "positive/negative",
+    "reason": "brief explanation"
+}
+
+Be skeptical - many statistical correlations are spurious.

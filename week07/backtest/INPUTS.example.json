@@ -1,0 +1,34 @@
+{
+  "base_daily": {
+    "path": "local_inputs/daily_prices.parquet",
+    "sha256": "097c1530580bd60e65799d53f9acecd679abce64e61c85338fd291b5b2e73812"
+  },
+  "evaluation_daily": {
+    "path": "local_inputs/kalshi_daily.parquet",
+    "sha256": "e3704a83119ebfe80c046432371ec5286a1aeba7f626367c9bbf78996e3066fc"
+  },
+  "metadata": {
+    "path": "local_inputs/metadata.json",
+    "sha256": "0f57b1c456d56cc01dc4e0d7caf7a5bb25af148d1b045f6473357a4a624cbb54"
+  },
+  "quality": {
+    "path": "local_inputs/MARKET_QUALITY_V26.csv",
+    "sha256": "371e0d9519a71952898404409d7cda75bfd23d365630c176fcbb9ba5829c6f46"
+  },
+  "liquidity": {
+    "path": "local_inputs/prior_liquidity.csv",
+    "sha256": "761eb7bfdb83da3bd605fb43e8004f597f2daf774854064a08fe775ad55b6d62"
+  },
+  "mapping": {
+    "path": "local_inputs/FOLLOWER_FUTURES_MAPPING.csv",
+    "sha256": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d"
+  },
+  "bars": {
+    "path": "local_inputs/bars.parquet",
+    "sha256": "b51ba1c31bf20a1bd7ba948c83868aabe0ac3c82fe5ed128f8a6b729aaa4edd3"
+  },
+  "supplement_manifest": {
+    "path": "local_inputs/KALSHI_DOWNLOAD.json",
+    "sha256": "3987086ca63e5c86e274022a1c790330eb3bf87fe1bec555b10b6a726771dfff"
+  }
+}

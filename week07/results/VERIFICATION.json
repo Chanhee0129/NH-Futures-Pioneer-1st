@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "signal_days": 90,
+  "rows": 900,
+  "open_days": 64,
+  "common_days": 15,
+  "candidates": 22,
+  "evaluated_llm_inputs": 15,
+  "llm_calls": 0,
+  "nh_calls": 0,
+  "frozen_model_and_candidates_match": true,
+  "public_rows_match": 900,
+  "source_prices_distributed": false,
+  "frozen_checkpoint_sha256": {
+    "base_daily": "097c1530580bd60e65799d53f9acecd679abce64e61c85338fd291b5b2e73812",
+    "evaluation_daily": "e3704a83119ebfe80c046432371ec5286a1aeba7f626367c9bbf78996e3066fc",
+    "metadata": "0f57b1c456d56cc01dc4e0d7caf7a5bb25af148d1b045f6473357a4a624cbb54",
+    "quality": "371e0d9519a71952898404409d7cda75bfd23d365630c176fcbb9ba5829c6f46",
+    "liquidity": "761eb7bfdb83da3bd605fb43e8004f597f2daf774854064a08fe775ad55b6d62",
+    "mapping": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d",
+    "bars": "b51ba1c31bf20a1bd7ba948c83868aabe0ac3c82fe5ed128f8a6b729aaa4edd3",
+    "supplement_manifest": "3987086ca63e5c86e274022a1c790330eb3bf87fe1bec555b10b6a726771dfff"
+  },
+  "posthoc_llm": true,
+  "per_strategy_initial_USD": 100000,
+  "integer_quantity": 1,
+  "margin_assumption_USD": 25000,
+  "historical_NH_margin_verified": false,
+  "costs": "per-side commissions + one adverse tick each leg",
+  "common_net_USD": {
+    "H-Full": 674.0625,
+    "H-Rank": 1250.0,
+    "H-Sign": -268.4375,
+    "P-Price": -724.375,
+    "S": 965.9375
+  },
+  "clean_public_copy_standard_library_pass": true,
+  "network_connect_disabled": true,
+  "unit_tests": {
+    "run": 13,
+    "failures": 0,
+    "errors": 0
+  },
+  "original_results_and_screenshots_sha256_preserved": true,
+  "screenshots_visually_checked": 4,
+  "relative_links_pass": true,
+  "private_input_files_committed": 0,
+  "capital_audit_matches_previous": true,
+  "submission_period": "2026-09-01/2026-11-29 KST",
+  "input_adapter_changes": "Explicit local manifest; original imports/storage paths removed; public KST formatting and blank non-trade execution fields preserved.",
+  "limits": [
+    "Historical NH margin and full intraday price coverage are unverified",
+    "No new LLM, NH, acquisition, order or deployment calls",
+    "Research replay begins with prepared Phase 2.6 inputs, not raw acquisition",
+    "LLM responses are posthoc and historical title wording unverified"
+  ]
+}
