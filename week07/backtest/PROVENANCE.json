@@ -19,7 +19,20 @@
     "phase2_6/protocol_v26.json": "0495521aa1df6b517df08028e54afbd2f1e98b80ccdfa199294020d90a15c5fe",
     "event_to_alpha\\v3_phase3b_4a\\references\\FIGURE3_PROMPT_VERBATIM.txt": "056e63bd9abd94ca0eae4f57c1dfc28487bb77330f9b3f209a60dcb1d66a8f74",
     "event_to_alpha\\v3_phase3b_4a\\followups\\futures_20260901_1129\\LLM_PARSED_RESPONSES.jsonl": "f4be2ae63d3709698bcdde0cbd75c975457c96f5fc9b6b3f07936169870405a2",
-    "event_to_alpha\\v3_phase3b_4a\\followups\\futures_20260901_1129\\LLM_CACHE_MANIFEST.json": "c7f6c24732e3f0eee0a04d09a88d5a8205bb6ea596363790c326f8f8a2ba808c"
+    "event_to_alpha\\v3_phase3b_4a\\followups\\futures_20260901_1129\\LLM_CACHE_MANIFEST.json": "c7f6c24732e3f0eee0a04d09a88d5a8205bb6ea596363790c326f8f8a2ba808c",
+    "phase2_6/FOLLOWER_FUTURES_MAPPING.csv": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d"
   },
-  "port_scope": "Storage adapters/imports only; original statistical, vote, timing, cost functions reused. No acquisition or external API clients."
+  "port_scope": "Storage adapters/imports only; original statistical, vote, timing, cost functions reused. No acquisition or external API clients.",
+  "bundled_mapping": {
+    "path": "week07/FOLLOWER_FUTURES_MAPPING.csv",
+    "source_commit": "33b40af",
+    "source_path": "event_to_alpha/v3_phase2_6/FOLLOWER_FUTURES_MAPPING.csv",
+    "sha256": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d",
+    "bytes": 8864700,
+    "copy_policy": "byte-identical to actual local backtest input; no semantic corrections",
+    "source_git_blob_sha256": "bd944e48e7b0dc821185d2e38107335bea9d348de8de628b8f579a4876518046",
+    "source_git_EOL_note": "Original Git blob uses LF, actual frozen local input CRLF; text is identical after EOL normalization. New CSV uses -text to preserve the exact backtest-input hash.",
+    "construction": "Phase2.6 predetermined economic rules, not LLM grades",
+    "historical_text_verified": false
+  }
 }

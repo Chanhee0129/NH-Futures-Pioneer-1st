@@ -97,7 +97,7 @@ python -X utf8 week07/run.py --verify
 
 검산기는 제출 원장 **900행(90일 × 2상품 × 5전략)**에서 공통일을 다시 구한다. 평가 가능한 거래의 실제 월물 가격 변화(틱), 방향, 계약당 비용으로 세 단계 손익을 다시 계산하고 거래 수·손실 수·평균 손실을 요약표와 대조한다. 검산 대상은 저장된 판단과 파생 원장이다. 통계 후보 발굴부터 다시 실행하거나 원본 시가를 독립 확인하려면 별도 원시자료와 모델 캐시가 필요하다.
 
-**연구 코드 재계산.** [backtest/](backtest/)에는 기존 후보 탐색·LLM 캐시 재정렬·관계 투표·가격 기준선·동일 월물 진입/청산·비용·계좌 검산 코드를 이관했다. 개인 PC의 절대경로와 상위 worktree import를 제거했다. 후보와 모델 응답, 거래 규칙은 바꾸지 않았다. 연구 단계의 정제 입력 파일과 NH 월물별 5분봉은 공개본에 포함하지 않는다. 재정렬에 필요한 실제 응답 15쌍은 공개본의 고정 캐시에서 읽으며, 새 LLM·NH 호출이나 주문 기능은 없다.
+**연구 코드 재계산.** [backtest/](backtest/)에는 기존 후보 탐색·LLM 캐시 재정렬·관계 투표·가격 기준선·동일 월물 진입/청산·비용·계좌 검산 코드를 이관했다. 개인 PC의 절대경로와 상위 worktree import를 제거했다. 후보와 모델 응답, 거래 규칙은 바꾸지 않았다. [Follower→선물 매핑 CSV](FOLLOWER_FUTURES_MAPPING.csv)는 이 폴더에 포함하며, 나머지 연구 단계 정제 입력과 NH 월물별 5분봉은 공개본에 포함하지 않는다. 매핑은 경제적 연결 가설이며, [내용 분석과 문구 불일치](MAPPING_ANALYSIS.md)를 별도로 기록했다. 재정렬에 필요한 실제 응답 15쌍은 공개본의 고정 캐시에서 읽으며, 새 LLM·NH 호출이나 주문 기능은 없다.
 
 로컬 입력을 보유한 연구자는 [입력 명세와 재현 범위](backtest/REPRODUCE.md)에 따라 별도 환경에서 다음 명령을 실행할 수 있다.
 
@@ -116,6 +116,7 @@ python -X utf8 -m unittest discover -s week07/tests -v
 | [run.py](run.py) | 오프라인 원장 검산 |
 | [backtest/REPRODUCE.md](backtest/REPRODUCE.md) | 연구 코드 실행 방법, 입력 형식, 비공개 자료와 검증 범위 |
 | [backtest/PROVENANCE.json](backtest/PROVENANCE.json) | 원본 연구 커밋·파일 해시와 이관 범위 |
+| [FOLLOWER_FUTURES_MAPPING.csv](FOLLOWER_FUTURES_MAPPING.csv) · [분석](MAPPING_ANALYSIS.md) | Kalshi 계약→선물 매핑 원본, 등급·부호·검증 상태 및 문구 불일치 |
 | [backtest/frozen/](backtest/frozen/) | 평가창, 후보, 실제 LLM 입력·응답, 9월 16일 신호 증빙 |
 | [tests/](tests/) · [results/VERIFICATION.json](results/VERIFICATION.json) | 시각·결측·부호·비용·후보 재현 검증 |
 | [results/signal_ledger.csv](results/signal_ledger.csv) | 90일간 신호, 엄격한 당시 판단 상태, 월물, 가상 진입·청산 시각, 가격 변화 틱, 비용 단계별 손익 |

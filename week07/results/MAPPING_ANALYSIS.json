@@ -1,0 +1,188 @@
+{
+  "source": "week07/FOLLOWER_FUTURES_MAPPING.csv",
+  "sha256": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d",
+  "rows": 8965,
+  "columns": 24,
+  "unique_contracts": 5546,
+  "economic_events": 317,
+  "event_families": 20,
+  "tiers": {
+    "A": 862,
+    "B": 7938,
+    "C": 165
+  },
+  "tier_unique_contracts": {
+    "A": 862,
+    "B": 5301,
+    "C": 165
+  },
+  "assets": {
+    "KTB3": {
+      "total": 782,
+      "B": 782
+    },
+    "MCL": {
+      "total": 241,
+      "B": 241
+    },
+    "MES": {
+      "total": 397,
+      "B": 226,
+      "C": 165,
+      "A": 6
+    },
+    "MGC": {
+      "total": 2637,
+      "B": 2637
+    },
+    "ZN": {
+      "total": 2637,
+      "B": 2637
+    },
+    "ZT": {
+      "total": 2271,
+      "A": 856,
+      "B": 1415
+    }
+  },
+  "families": {
+    "CORE_CPI_MOM": {
+      "B": 1000
+    },
+    "CORE_CPI_YOY": {
+      "B": 1374
+    },
+    "CPI_MOM": {
+      "B": 1108
+    },
+    "CPI_YOY": {
+      "B": 1426
+    },
+    "FED_ANNUAL_CUT_COUNT": {
+      "B": 14,
+      "A": 1
+    },
+    "FED_ANNUAL_HIKE_COUNT": {
+      "A": 3,
+      "B": 11
+    },
+    "FED_ANNUAL_LEVEL": {
+      "A": 210,
+      "B": 210
+    },
+    "FED_DECISION": {
+      "A": 70,
+      "B": 130
+    },
+    "FED_LEVEL": {
+      "A": 572,
+      "B": 660
+    },
+    "GDP_QUARTER": {
+      "B": 202,
+      "C": 23
+    },
+    "GDP_YEAR": {
+      "B": 24,
+      "C": 142
+    },
+    "OIL_INVENTORY": {
+      "B": 179
+    },
+    "OIL_MONTH": {
+      "B": 28
+    },
+    "OIL_PRODUCTION": {
+      "B": 4
+    },
+    "OIL_WEEK": {
+      "B": 30
+    },
+    "PAYROLLS": {
+      "B": 545
+    },
+    "PCE_CORE": {
+      "B": 302
+    },
+    "PCE_HEAD": {
+      "B": 64
+    },
+    "RECESSION": {
+      "A": 6
+    },
+    "UNEMPLOYMENT": {
+      "B": 627
+    }
+  },
+  "expected_direction": {
+    "-1": 4730,
+    "UNCLEAR": 3410,
+    "1": 825
+  },
+  "full_duplicate_rows": 0,
+  "duplicate_contract_asset": 0,
+  "missing_fields": {
+    "description": 770,
+    "rules_primary": 2,
+    "rules_secondary": 224,
+    "verified_price_first": 8183,
+    "verified_price_last": 8183
+  },
+  "verification_flags": {
+    "historical_text_verified": {
+      "False": 8965
+    },
+    "historical_daily_verified": {
+      "False": 8183,
+      "True": 782
+    },
+    "session_contract_verified": {
+      "False": 8183,
+      "True": 782
+    },
+    "nh_readonly_orderability": {
+      "True": 8965
+    },
+    "nh_demo_fill_verified": {
+      "False": 8965
+    }
+  },
+  "week07_eligible_mapping_rows": 862,
+  "week07_eligible_contracts": 862,
+  "tier_A_title_2030_or_later_count": 147,
+  "week07_candidate_relation_windows": 22,
+  "week07_candidate_follower_count": 3,
+  "week07_candidate_assets": {
+    "MES": 17,
+    "ZT": 5
+  },
+  "week07_used_mapping": [
+    {
+      "ticker": "KXFEDDECISION-26SEP-H26",
+      "tier": "A",
+      "futures_asset": "ZT",
+      "expected_direction": "-1"
+    },
+    {
+      "ticker": "KXRECSSNBER-27",
+      "tier": "A",
+      "futures_asset": "MES",
+      "expected_direction": "-1"
+    },
+    {
+      "ticker": "KXRECSSNBER-26",
+      "tier": "A",
+      "futures_asset": "MES",
+      "expected_direction": "-1"
+    }
+  ],
+  "review_flags": {
+    "TITLE_GT25_RULE_OF25_REQUIRES_SOURCE_REVIEW": 31,
+    "MISSING_RULES_PRIMARY": 2
+  },
+  "used_follower_threshold_flags": [
+    "KXFEDDECISION-26SEP-H26"
+  ],
+  "provenance_note": "Phase2.6 frozen economic hypotheses and verification snapshot; not LLM scores, significance or present execution certification",
+  "data_modified": false
+}

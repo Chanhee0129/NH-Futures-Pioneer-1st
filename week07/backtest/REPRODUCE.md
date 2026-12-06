@@ -10,7 +10,7 @@
 python -X utf8 week07/run.py --verify
 ```
 
-검증 대상은 `results/signal_ledger.csv`의 900행과 성과표다. 90일·개장 64일·공통 15일, 방향과 틱 수, 비용, 공통일별 합계 및 9월 16일 차이를 재계산한다. 이 검산만으로 NH 원시 봉의 진위를 확인하는 것은 아니다.
+검증 대상은 `results/signal_ledger.csv`의 900행과 성과표다. 90일·개장 64일·공통 15일, 방향과 틱 수, 비용, 공통일별 합계 및 9월 16일 차이를 재계산한다. 포함된 `week07/FOLLOWER_FUTURES_MAPPING.csv`의 SHA-256도 검사한다. 이 검산만으로 NH 원시 봉의 진위를 확인하는 것은 아니다.
 
 ## 로컬 연구 입력이 있을 때
 
@@ -23,7 +23,7 @@ week07/.venv/Scripts/python -X utf8 week07/run.py --research --inputs week07/.lo
 week07/.venv/Scripts/python -X utf8 -m unittest discover -s week07/tests -v
 ```
 
-`INPUTS.example.json`을 비공개 위치에 복사하고 파일 경로를 입력한다. 상대경로는 입력 JSON이 있는 디렉터리를 기준으로 해석한다. 명세의 SHA-256은 실제 검증에 사용한 체크포인트 해시다. 파일이 없거나 해시가 다르면 중단하며 새 데이터를 다운로드하지 않는다. 출력은 새로운 빈 디렉터리여야 한다. `week07/.local/`은 Git에서 제외한다. 출력 원장에는 입력 봉의 가격이 들어가므로 공개 저장소에 추가하지 않는다.
+`INPUTS.example.json`을 `week07/.local/inputs.json` 등 비공개 위치에 복사하고 파일 경로를 입력한다. 명시한 상대경로는 입력 JSON이 있는 디렉터리를 기준으로 해석한다. 매핑은 저장소의 `week07/FOLLOWER_FUTURES_MAPPING.csv`를 사용하며, 예시와 `.local/inputs.json`에서는 `../FOLLOWER_FUTURES_MAPPING.csv`로 찾는다. `mapping` 항목을 생략하면 입력 JSON 위치와 무관하게 이 포함 파일을 기본으로 읽는다. 명시적인 다른 매핑 경로도 기존처럼 해시를 검증한다. 명세의 SHA-256은 실제 검증에 사용한 체크포인트 해시다. 파일이 없거나 해시가 다르면 중단하며 새 데이터를 다운로드하지 않는다. 출력은 새로운 빈 디렉터리여야 한다. `week07/.local/`은 Git에서 제외한다. 출력 원장에는 입력 봉의 가격이 들어가므로 공개 저장소에 추가하지 않는다.
 
 | 입력 키 | 기존 연구 파일 | 필수 내용 |
 | --- | --- | --- |
@@ -32,11 +32,11 @@ week07/.venv/Scripts/python -X utf8 -m unittest discover -s week07/tests -v
 | `metadata` | Phase 2.6 `inputs/metadata.json` | ticker, title, event_ticker, open_time, close_time, _family, _series_requested를 포함한 계약 배열 |
 | `quality` | Phase 2.6 `MARKET_QUALITY_V26.csv` | window, ticker, L0 등 기존 시장 필터 결과. 이전 창의 원래 적격 집합 재사용 |
 | `liquidity` | Phase 2.6 `inputs/prior_liquidity.csv` | ticker, history_complete로 수집 완전성 확인 |
-| `mapping` | Phase 2.6 `FOLLOWER_FUTURES_MAPPING.csv` | ticker, tier, futures_asset, expected_direction. Tier A의 ZT/MES만 사용 |
+| `mapping` (생략 가능) | 포함된 `week07/FOLLOWER_FUTURES_MAPPING.csv` | ticker, tier, futures_asset, expected_direction. 원본 바이트 보존, Tier A의 ZT/MES만 사용 |
 | `bars` | 3개월 연구 `private/bars.parquet` | symbol, asset, start_utc, business_date, open/high/low/close, volume. 정확한 개별 월물의 5분봉, 시각은 봉 시작 |
 | `supplement_manifest` | 3개월 연구 `outputs/KALSHI_DOWNLOAD.json` | ticker와 complete. 기존 보충 수집의 완전성 기록 |
 
-위 8개 파일은 재배포하지 않는다. 공개 예시 manifest에는 파일명과 SHA-256만 있으며 개인 경로는 없다. 수집기, 인증정보, 계좌 식별자, NH 주문 경로도 포함하지 않는다. `supplement_prices()`의 체결→P1 구성 함수는 보존했지만 기본 연구 재생은 기존 정제 체크포인트를 읽는다. 원체결부터 수집·정제를 모두 다시 수행하는 기능은 이 제출본의 범위 밖이다.
+위 입력 중 **매핑 CSV는 공개본에 포함**하며 나머지 7개 파일은 재배포하지 않는다. 매핑 원본 SHA-256은 `2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d`다. 계약 판정 문구의 한계와 집계는 [매핑 분석](../MAPPING_ANALYSIS.md)에 기록했다. 공개 예시 manifest에는 상대경로와 SHA-256만 있으며 개인 경로는 없다. 수집기, 인증정보, 계좌 식별자, NH 주문 경로도 포함하지 않는다. `supplement_prices()`의 체결→P1 구성 함수는 보존했지만 기본 연구 재생은 기존 정제 체크포인트를 읽는다. 원체결부터 수집·정제를 모두 다시 수행하는 기능은 이 제출본의 범위 밖이다.
 
 ## 코드와 동결 기준
 
@@ -49,6 +49,7 @@ week07/.venv/Scripts/python -X utf8 -m unittest discover -s week07/tests -v
 | `price_baseline.py` | Kalshi와 무관한 동일 월물 완료 봉 종가 추세 |
 | `accounting.py` | 원본 Decimal 손익 함수, 편도 수수료와 진입·청산 각 1틱. 1계약, 별도 일일 왕복 |
 | `capital.py` | 기존 $100,000 계좌의 사후 동시 보유·증거금 검산. 주문 거절 전략을 새로 도입하지 않음 |
+| `mapping_input.py` | 포함 매핑의 위치·해시 검증. 기본 경로는 실행 위치나 외부 worktree에 의존하지 않음 |
 
 캘린더는 이 3개월 연구에 필요한 휴장 정의이며 범용 미래 거래 캘린더가 아니다. ZT는 계약월 첫날 14일 전, MES는 세 번째 금요일 8일 전 교체하는 기존 규칙을 유지한다. 진입 후 청산까지 월물을 바꾸지 않는다. 08:35 봉이 없으면 실제 발견된 봉 시각을 기록하고 다음 세션도 그 진입 시각을 기준으로 찾는다.
 

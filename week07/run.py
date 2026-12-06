@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
+from backtest.mapping_input import bundled_mapping
 
 RESULTS = Path(__file__).resolve().parent / "results"
 START, END = date(2026, 9, 1), date(2026, 11, 29)
@@ -18,6 +19,7 @@ PNL = ("gross_usd", "after_fee_usd", "net_usd")
 
 def check_case(ledger, common):
     """Actual frozen relation evidence; no fresh LLM or statistics calls."""
+    bundled_mapping()
     frozen = RESULTS.parent / 'backtest' / 'frozen'
     for name, digest in json.loads((frozen / 'HASHES.json').read_text(encoding='utf-8')).items():
         require(hashlib.sha256((frozen / name).read_bytes()).hexdigest() == digest,

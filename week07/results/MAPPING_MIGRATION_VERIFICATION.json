@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "source_and_copy_byte_identical": true,
+  "source_sha256": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d",
+  "source_git_text_identical_after_EOL_normalization": true,
+  "bundled_path": "week07/FOLLOWER_FUTURES_MAPPING.csv",
+  "input_manifest_mapping": "../FOLLOWER_FUTURES_MAPPING.csv",
+  "analysis_crosscheck": "Python csv.DictReader/Counter vs pandas groupby: exact counts match",
+  "original_published_results_unchanged": {
+    "week07\\results\\performance.csv": true,
+    "week07\\results\\signal_ledger.csv": true,
+    "week07\\results\\UNIT_TESTS.txt": true,
+    "week07\\results\\VERIFICATION.json": true
+  },
+  "replay_network_disabled": true,
+  "replay": {
+    "status": "PASS",
+    "signal_days": 90,
+    "rows": 900,
+    "open_days": 64,
+    "common_days": 15,
+    "candidates": 22,
+    "evaluated_llm_inputs": 15,
+    "llm_calls": 0,
+    "nh_calls": 0,
+    "frozen_model_and_candidates_match": true,
+    "public_rows_match": 900,
+    "source_prices_distributed": false,
+    "frozen_checkpoint_sha256": {
+      "base_daily": "097c1530580bd60e65799d53f9acecd679abce64e61c85338fd291b5b2e73812",
+      "evaluation_daily": "e3704a83119ebfe80c046432371ec5286a1aeba7f626367c9bbf78996e3066fc",
+      "metadata": "0f57b1c456d56cc01dc4e0d7caf7a5bb25af148d1b045f6473357a4a624cbb54",
+      "quality": "371e0d9519a71952898404409d7cda75bfd23d365630c176fcbb9ba5829c6f46",
+      "liquidity": "761eb7bfdb83da3bd605fb43e8004f597f2daf774854064a08fe775ad55b6d62",
+      "mapping": "2ea7ace98428e583443ebfcd1147d23f628c76fc1f50fa7786e027aa80ace69d",
+      "bars": "b51ba1c31bf20a1bd7ba948c83868aabe0ac3c82fe5ed128f8a6b729aaa4edd3",
+      "supplement_manifest": "3987086ca63e5c86e274022a1c790330eb3bf87fe1bec555b10b6a726771dfff"
+    },
+    "mapping_bundled": true,
+    "mapping_path": "week07/FOLLOWER_FUTURES_MAPPING.csv",
+    "posthoc_llm": true,
+    "per_strategy_initial_USD": 100000,
+    "integer_quantity": 1,
+    "margin_assumption_USD": 25000,
+    "historical_NH_margin_verified": false,
+    "costs": "per-side commissions + one adverse tick each leg",
+    "common_net_USD": {
+      "H-Full": 674.0625,
+      "H-Rank": 1250.0,
+      "H-Sign": -268.4375,
+      "P-Price": -724.375,
+      "S": 965.9375
+    }
+  },
+  "unit_tests": {
+    "run": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "note": "Mapping text, tiers, signs and research criteria are unchanged. 31 title/rule threshold discrepancies are documented, not repaired.",
+  "staged_blob_sha256_matches_original": true,
+  "public_only_checkout_verify_pass": true,
+  "public_verify_site_packages_disabled": true
+}

@@ -11,14 +11,18 @@ from . import discover, ranking, price_baseline
 from .backtest import relation
 from .accounting import value
 from .capital import account
+from .mapping_input import bundled_mapping
 
 
 def inputs_from_manifest(path):
     path = Path(path).resolve()
     manifest = read(path)
-    required = {'base_daily', 'evaluation_daily', 'metadata', 'quality', 'liquidity', 'mapping', 'bars', 'supplement_manifest'}
-    if set(manifest) != required:
+    required = {'base_daily', 'evaluation_daily', 'metadata', 'quality', 'liquidity', 'bars', 'supplement_manifest'}
+    if not required <= set(manifest) or set(manifest) - required - {'mapping'}:
         raise ValueError('Expected input keys: ' + ', '.join(sorted(required)))
+    if 'mapping' not in manifest:
+        mapping_path, digest = bundled_mapping()
+        manifest['mapping'] = {'path': str(mapping_path), 'sha256': digest}
     files = {}
     for key, item in manifest.items():
         p = Path(item['path'])
@@ -33,6 +37,7 @@ def inputs_from_manifest(path):
 
 
 def verify_frozen():
+    bundled_mapping()
     for name, expected in read(FROZEN / 'HASHES.json').items():
         if sha(FROZEN / name) != expected:
             raise ValueError('Frozen submission input changed: ' + name)
@@ -223,6 +228,8 @@ def run(manifest, output):
                   common_days=len(common), candidates=len(candidates), evaluated_llm_inputs=15, llm_calls=0, nh_calls=0,
                   frozen_model_and_candidates_match=True, public_rows_match=900,
                   source_prices_distributed=False, frozen_checkpoint_sha256=hashes,
+                  mapping_bundled=files['mapping'].resolve() == bundled_mapping()[0],
+                  mapping_path='week07/FOLLOWER_FUTURES_MAPPING.csv' if files['mapping'].resolve() == bundled_mapping()[0] else 'explicit manifest override',
                   posthoc_llm=True, per_strategy_initial_USD=100000, integer_quantity=1, margin_assumption_USD=25000,
                   historical_NH_margin_verified=False, costs='per-side commissions + one adverse tick each leg',
                   common_net_USD=ledger[ledger.date.isin(common)].groupby('strategy').C_USD.sum().to_dict())

@@ -1,0 +1,21 @@
+test_bundled_mapping_tamper_is_rejected (test_research.MappingInputTests) ... ok
+test_example_relative_mapping_and_explicit_manifest (test_research.MappingInputTests) ... ok
+test_omitted_mapping_uses_bundled_file (test_research.MappingInputTests) ... ok
+test_direction_and_one_tick_per_leg (test_research.SignalAndCostTests) ... ok
+test_missing_exit_is_not_zero_pnl (test_research.SignalAndCostTests) ... ok
+test_small_last_print_valid_and_no_carry (test_research.SignalAndCostTests) ... ok
+test_votes_missing_expired_future (test_research.SignalAndCostTests) ... ok
+test_actual_frozen_ranks_and_response_validation (test_research.StatisticsAndCacheTests) ... ok
+test_independent_statsmodels_f_test (test_research.StatisticsAndCacheTests) ... ok
+test_planned_family_holm (test_research.StatisticsAndCacheTests) ... ok
+test_shared_regression_dates (test_research.StatisticsAndCacheTests) ... ok
+test_completed_signal_bar_only (test_research.TimingTests) ... ok
+test_delayed_entry_is_not_backdated (test_research.TimingTests) ... ok
+test_holiday_halt_and_next_session (test_research.TimingTests) ... ok
+test_open_days_and_dst (test_research.TimingTests) ... ok
+test_roll_and_same_contract (test_research.TimingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.234s
+
+OK

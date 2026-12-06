@@ -2,6 +2,9 @@
 import json
 import sys
 import unittest
+import tempfile
+import hashlib
+from unittest.mock import patch
 from pathlib import Path
 from decimal import Decimal
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -15,13 +18,53 @@ from backtest.accounting import value
 from backtest.discover import supplement_prices
 from backtest.backtest import relation
 from backtest.ranking import run as rank, load_responses, validate_response
-from backtest.research import verify_frozen, price_orders
+from backtest.research import verify_frozen, price_orders, inputs_from_manifest
+from backtest.mapping_input import bundled_mapping, MAPPING_FILE
 
 
 def bars(symbol, values):
     return pd.DataFrame([dict(symbol=symbol, start_utc=pd.Timestamp(t).tz_convert('UTC'), open=p,
                               high=p+1, low=p-1, close=p, volume=1, valid=True,
                               business_date=pd.Timestamp(t).tz_localize(None).normalize()) for t, p in values])
+
+
+class MappingInputTests(unittest.TestCase):
+    def fixture(self, folder):
+        private = folder / 'private_input.txt'
+        private.write_text('fixture', encoding='utf-8')
+        item = {'path': private.name, 'sha256': hashlib.sha256(private.read_bytes()).hexdigest()}
+        return {key: dict(item) for key in ['base_daily', 'evaluation_daily', 'metadata', 'quality', 'liquidity', 'bars', 'supplement_manifest']}
+
+    def test_omitted_mapping_uses_bundled_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            manifest = folder / 'inputs.json'
+            manifest.write_text(json.dumps(self.fixture(folder)), encoding='utf-8')
+            files, hashes = inputs_from_manifest(manifest)
+            self.assertEqual(files['mapping'], MAPPING_FILE.resolve())
+            self.assertEqual(hashes['mapping'], bundled_mapping()[1])
+
+    def test_example_relative_mapping_and_explicit_manifest(self):
+        example = MAPPING_FILE.parent / 'backtest' / 'INPUTS.example.json'
+        item = json.loads(example.read_text(encoding='utf-8'))['mapping']
+        self.assertEqual((example.parent / item['path']).resolve(), MAPPING_FILE.resolve())
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            (folder / 'mapping.csv').write_bytes(MAPPING_FILE.read_bytes())
+            data = self.fixture(folder)
+            data['mapping'] = {'path': 'mapping.csv', 'sha256': item['sha256']}
+            manifest = folder / 'inputs.json'
+            manifest.write_text(json.dumps(data), encoding='utf-8')
+            files, _ = inputs_from_manifest(manifest)
+            self.assertEqual(files['mapping'].resolve(), (folder / 'mapping.csv').resolve())
+            (folder / 'mapping.csv').write_text('corrupt', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Input SHA-256 mismatch: mapping'):
+                inputs_from_manifest(manifest)
+
+    def test_bundled_mapping_tamper_is_rejected(self):
+        with patch.object(Path, 'read_bytes', return_value=b'corrupt'):
+            with self.assertRaisesRegex(ValueError, 'Bundled mapping SHA-256 mismatch'):
+                bundled_mapping()
 
 
 class TimingTests(unittest.TestCase):
