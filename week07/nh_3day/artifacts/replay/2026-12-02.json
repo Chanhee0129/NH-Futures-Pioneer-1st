@@ -1,0 +1,512 @@
+{
+  "date": "2026-12-02",
+  "cutoff": "2026-12-02T08:30:00+09:00",
+  "frozen_at": "2026-12-06T13:43:03.643553+00:00",
+  "decisions": [
+    {
+      "date": "2026-12-02",
+      "contract": "ZTH27",
+      "asset": "ZT",
+      "strategy": "per_product",
+      "action": "WAIT",
+      "net": 0,
+      "selected": [
+        "5a414efa2823d9caa92b",
+        "7321bae0b6c0130e84dc"
+      ],
+      "reason": "ZERO_OR_TIE"
+    },
+    {
+      "date": "2026-12-02",
+      "contract": "ZTH27",
+      "asset": "ZT",
+      "strategy": "global",
+      "action": "WAIT",
+      "net": 0,
+      "selected": [
+        "5a414efa2823d9caa92b",
+        "7321bae0b6c0130e84dc"
+      ],
+      "reason": "ZERO_OR_TIE"
+    },
+    {
+      "date": "2026-12-02",
+      "contract": "MESZ26",
+      "asset": "MES",
+      "strategy": "per_product",
+      "action": "WAIT",
+      "net": 0,
+      "selected": [
+        "a2d7648b36ea929eee43",
+        "3203c417ebb399a0dd90"
+      ],
+      "reason": "ZERO_OR_TIE"
+    },
+    {
+      "date": "2026-12-02",
+      "contract": "MESZ26",
+      "asset": "MES",
+      "strategy": "global",
+      "action": "WAIT",
+      "net": 0,
+      "selected": [],
+      "reason": "NO_SELECTED_RELATION"
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "5a414efa2823d9caa92b",
+      "leader": "KXRECSSNBER-26",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": 0,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "0.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072a9760-81e9-b24f-2d9c-c796fb3e15b6",
+        "trade_time": "2026-11-30T22:54:36.276903+00:00",
+        "age_hours": 0.5899230825,
+        "status": "VALID",
+        "last_quantity": "5.09"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "WAIT_NO_CHANGE"
+    },
+    {
+      "relation_id": "7321bae0b6c0130e84dc",
+      "leader": "KXCPI-26NOV-T-0.1",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": 0,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "0.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.2900",
+        "trade_id": "072a9798-38d9-a97f-2247-fecde0f2b368",
+        "trade_time": "2026-11-30T21:56:52.269421+00:00",
+        "age_hours": 1.5521473830555557,
+        "status": "VALID",
+        "last_quantity": "3.00"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.2900",
+        "trade_id": "072afdf6-f1e1-99c4-42dd-bdcb4dd9553a",
+        "trade_time": "2026-12-01T22:24:24.395233+00:00",
+        "age_hours": 1.0932235463888889,
+        "status": "VALID",
+        "last_quantity": "3.28"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "WAIT_NO_CHANGE"
+    },
+    {
+      "relation_id": "5d1b8f921583727fe26a",
+      "leader": "KXCPIYOY-26NOV-T4.1",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": null,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": null,
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": null,
+        "trade_id": null,
+        "trade_time": null,
+        "age_hours": null,
+        "status": "MISSING"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": null,
+        "trade_id": null,
+        "trade_time": null,
+        "age_hours": null,
+        "status": "MISSING"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "INPUT_UNAVAILABLE"
+    },
+    {
+      "relation_id": "eaf4ff32b92a723fc73d",
+      "leader": "KXFEDDECISION-26DEC-C25",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": 0,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "0.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.0100",
+        "trade_id": "07294f49-e409-84af-ad3e-42688011bef2",
+        "trade_time": "2026-11-30T22:22:07.870219+00:00",
+        "age_hours": 1.1311471613888888,
+        "status": "VALID",
+        "last_quantity": "467.59"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0100",
+        "trade_id": "07293a15-6f89-a8a7-c574-97c9b99fc0ba",
+        "trade_time": "2026-12-01T23:04:27.350939+00:00",
+        "age_hours": 0.42573585027777777,
+        "status": "VALID",
+        "last_quantity": "93.51"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "WAIT_NO_CHANGE"
+    },
+    {
+      "relation_id": "a2d7648b36ea929eee43",
+      "leader": "KXCPI-26NOV-T-0.1",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": 0,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "0.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.2900",
+        "trade_id": "072a9798-38d9-a97f-2247-fecde0f2b368",
+        "trade_time": "2026-11-30T21:56:52.269421+00:00",
+        "age_hours": 1.5521473830555557,
+        "status": "VALID",
+        "last_quantity": "3.00"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.2900",
+        "trade_id": "072afdf6-f1e1-99c4-42dd-bdcb4dd9553a",
+        "trade_time": "2026-12-01T22:24:24.395233+00:00",
+        "age_hours": 1.0932235463888889,
+        "status": "VALID",
+        "last_quantity": "3.28"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "WAIT_NO_CHANGE"
+    },
+    {
+      "relation_id": "3203c417ebb399a0dd90",
+      "leader": "KXFEDDECISION-26DEC-C25",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": 0,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "0.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.0100",
+        "trade_id": "07294f49-e409-84af-ad3e-42688011bef2",
+        "trade_time": "2026-11-30T22:22:07.870219+00:00",
+        "age_hours": 1.1311471613888888,
+        "status": "VALID",
+        "last_quantity": "467.59"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0100",
+        "trade_id": "07293a15-6f89-a8a7-c574-97c9b99fc0ba",
+        "trade_time": "2026-12-01T23:04:27.350939+00:00",
+        "age_hours": 0.42573585027777777,
+        "status": "VALID",
+        "last_quantity": "93.51"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "WAIT_NO_CHANGE"
+    },
+    {
+      "relation_id": "3c25b5537fd541dff7c0",
+      "leader": "KXFEDDECISION-26DEC-H25",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": 1,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "-1.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.9500",
+        "trade_id": "07294f95-abf1-8e92-bc55-66050b68abc5",
+        "trade_time": "2026-11-30T23:17:29.001917+00:00",
+        "age_hours": 0.2086105786111111,
+        "status": "VALID",
+        "last_quantity": "104.89"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.9400",
+        "trade_id": "072afcd5-04a9-bab0-96c9-fe50a710ba79",
+        "trade_time": "2026-12-01T23:24:37.272467+00:00",
+        "age_hours": 0.08964653694444444,
+        "status": "VALID",
+        "last_quantity": "5.19"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "SIGNAL"
+    },
+    {
+      "relation_id": "fa14ca8b7a008ed865c0",
+      "leader": "KXFEDDECISION-26DEC-H26",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": -1,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "2.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.0400",
+        "trade_id": "072aa4fe-5e29-8d31-39a4-c85bf35c586c",
+        "trade_time": "2026-11-30T23:06:08.925151+00:00",
+        "age_hours": 0.3975207913888889,
+        "status": "VALID",
+        "last_quantity": "117.12"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "SIGNAL"
+    },
+    {
+      "relation_id": "3d0476a9dd27540ecbbe",
+      "leader": "KXFEDDECISION-26DEC-H25",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": -1,
+      "stat_sign": -1,
+      "mapping_sign": -1,
+      "leader_delta_pp": "-1.0000",
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": "0.9500",
+        "trade_id": "07294f95-abf1-8e92-bc55-66050b68abc5",
+        "trade_time": "2026-11-30T23:17:29.001917+00:00",
+        "age_hours": 0.2086105786111111,
+        "status": "VALID",
+        "last_quantity": "104.89"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.9400",
+        "trade_id": "072afcd5-04a9-bab0-96c9-fe50a710ba79",
+        "trade_time": "2026-12-01T23:24:37.272467+00:00",
+        "age_hours": 0.08964653694444444,
+        "status": "VALID",
+        "last_quantity": "5.19"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "SIGNAL"
+    },
+    {
+      "relation_id": "234defb7c3596f0ac88c",
+      "leader": "KXCPIYOY-26NOV-T3.9",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": null,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": null,
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": null,
+        "trade_id": "072a87e4-afb9-8b8a-4f41-d227f3b2e5f0",
+        "trade_time": "2026-11-29T13:20:20.280531+00:00",
+        "age_hours": 34.16103318583333,
+        "status": "STALE_OVER24H",
+        "last_quantity": "394.47"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": null,
+        "trade_id": "072a87e4-afb9-8b8a-4f41-d227f3b2e5f0",
+        "trade_time": "2026-11-29T13:20:20.280531+00:00",
+        "age_hours": 58.16103318583333,
+        "status": "STALE_OVER24H",
+        "last_quantity": "394.47"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "INPUT_UNAVAILABLE"
+    },
+    {
+      "relation_id": "ea4ca7708572ed73a552",
+      "leader": "KXCPIYOY-26NOV-T3.9",
+      "follower": "KXFEDDECISION-26DEC-H26",
+      "asset": "ZT",
+      "vote": null,
+      "stat_sign": 1,
+      "mapping_sign": -1,
+      "leader_delta_pp": null,
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": null,
+        "trade_id": "072a87e4-afb9-8b8a-4f41-d227f3b2e5f0",
+        "trade_time": "2026-11-29T13:20:20.280531+00:00",
+        "age_hours": 34.16103318583333,
+        "status": "STALE_OVER24H",
+        "last_quantity": "394.47"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": null,
+        "trade_id": "072a87e4-afb9-8b8a-4f41-d227f3b2e5f0",
+        "trade_time": "2026-11-29T13:20:20.280531+00:00",
+        "age_hours": 58.16103318583333,
+        "status": "STALE_OVER24H",
+        "last_quantity": "394.47"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0600",
+        "trade_id": "072afcae-7519-87a1-1dc3-a78794d40ed7",
+        "trade_time": "2026-12-01T23:29:38.432414+00:00",
+        "age_hours": 0.005990996111111111,
+        "status": "VALID",
+        "last_quantity": "31.27"
+      },
+      "status": "INPUT_UNAVAILABLE"
+    },
+    {
+      "relation_id": "53ebb5883fc2d36b21a2",
+      "leader": "KXCPIYOY-26NOV-T4.1",
+      "follower": "KXRECSSNBER-26",
+      "asset": "MES",
+      "vote": null,
+      "stat_sign": -1,
+      "mapping_sign": -1,
+      "leader_delta_pp": null,
+      "previous": {
+        "cutoff": "2026-12-01T08:30:00+09:00",
+        "price": null,
+        "trade_id": null,
+        "trade_time": null,
+        "age_hours": null,
+        "status": "MISSING"
+      },
+      "current": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": null,
+        "trade_id": null,
+        "trade_time": null,
+        "age_hours": null,
+        "status": "MISSING"
+      },
+      "follower_observation": {
+        "cutoff": "2026-12-02T08:30:00+09:00",
+        "price": "0.0200",
+        "trade_id": "072afea5-9dd1-b772-ad51-bf03c977cdec",
+        "trade_time": "2026-12-01T23:29:17.678537+00:00",
+        "age_hours": 0.011755961944444445,
+        "status": "VALID",
+        "last_quantity": "14.00"
+      },
+      "status": "INPUT_UNAVAILABLE"
+    }
+  ],
+  "decision_hash": "42aa4f6c77bdd835b0665e297df5d70cd7eefc2b222ca6865e0bd9ca39b78d3b",
+  "mode": "HISTORICAL_RESEARCH_ONLY"
+}

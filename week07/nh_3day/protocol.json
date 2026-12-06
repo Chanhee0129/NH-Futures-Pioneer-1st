@@ -1,0 +1,105 @@
+{
+  "experiment": "E2A-GLOBAL2-20261207",
+  "version": 3,
+  "timezone": "Asia/Seoul",
+  "port": 8808,
+  "entry_dates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "final_exit_date": "2026-12-10",
+  "capital_reference_usd": "100000",
+  "allowed_host": "https://apidemo.futures.co.kr",
+  "configuration_scope": "paper.overseas only",
+  "startup_mode": "READONLY_UNTIL_LOCAL_EVIDENCE_PROVISIONED; do not start beside existing worker",
+  "candidate_source_sha256": "2c8561743517b6d7397f8d48dbfe240d4142228baba121b763a0156e1900e3cb",
+  "K_min": 10,
+  "per_product_M": 2,
+  "global_M": 2,
+  "rank_keys": [
+    "-economic_score",
+    "statistical_rank",
+    "leader",
+    "follower",
+    "lag"
+  ],
+  "statistical_sign_only": true,
+  "signal": "Decimal nonzero absolute probability change",
+  "cutoff": "08:30:00",
+  "data_deadline": "08:34:30",
+  "entry_start": "08:35:00",
+  "entry_end_exclusive": "08:36:00",
+  "previous_price": "previous calendar day 08:30",
+  "freshness_hours": 24,
+  "repeat_trade_reference": "INVALID",
+  "missing_active_relation": "entire strategy-product UNDETERMINED",
+  "closed_relation": "exclude without replacement",
+  "entry_policy": "one opposite best quote limit order, 1 contract, no chase; quote exchange+receipt age<=5 seconds, depth>=1, spread<=4 ticks; same-direction previous contract must exit first",
+  "unresolved_response": "no retransmission; reconcile broker IDs only",
+  "position_cap_per_asset": 1,
+  "total_contract_cap": 2,
+  "foreign_position_policy": "block and never touch",
+  "margin": "current NH USD orderable funds and current product margin; no 25000 assumption",
+  "exit": "next verified open session same observed entry clock; owned same month; last day exit-only",
+  "capital_ledger_count": 3,
+  "virtual_ledgers": "independent 100000 each; completed positive-volume first 5min OPEN after08:35; common rules; missing exits NULL",
+  "specifications": {
+    "ZT": {
+      "tick": "0.00390625",
+      "multiplier": "2000",
+      "fee_round": "5"
+    },
+    "MES": {
+      "tick": "0.25",
+      "multiplier": "5",
+      "fee_round": "2.50"
+    }
+  },
+  "secondary_llm": {
+    "model": "gpt-5-nano-2025-08-07",
+    "reasoning": "minimal",
+    "max_output_tokens": 2048,
+    "max_calls": 6,
+    "retries": 0,
+    "reserved_usd_per_call": ".02",
+    "incremental_budget_usd": ".12",
+    "role": "asynchronous explanation only; hidden final direction, no order authority",
+    "enabled": false
+  },
+  "screenshots": {
+    "events": [
+      "decision_complete",
+      "fill",
+      "wait",
+      "rejection",
+      "blocked",
+      "exit",
+      "unresolved_exit"
+    ],
+    "headless": true,
+    "date_folders": true,
+    "width": 1440,
+    "local_auth_only": true
+  },
+  "session_source": "https://www.cmegroup.com/trading-hours",
+  "fomc_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "posthoc_reference_replay": "2026-11-30..12-04; current official metadata; never an independent test",
+  "historical_wording_verified": false,
+  "current_mapping_conflict": "Resolved by official custom_strike + yes_sub_title + mutually-exclusive event + 50bp example; original malformed rules_primary retained as warning",
+  "activation_correction": {
+    "approved_by_user": "2026-12-06 follow-up",
+    "account_identity": "existing paper.overseas key + official deposit.ac_no, pinned hash, checked before every send",
+    "product_isolation": true,
+    "recheck_interval_seconds": 60,
+    "recheck_start_kst": "08:15:00",
+    "recheck_end_exclusive_kst": "08:35:00",
+    "preflight_max_age_seconds": 120,
+    "quote_clock": "two advancing in-session HHMMSS samples; matching KST trade date and HTTP UTC date; contract-specific, valid180s; quote age<=5s at execution",
+    "transport_evidence": "official API265/267/270/271/277/263 + historical overseas DEMO new/cancel responses + offline lifecycle; no discretionary test orders",
+    "new_unrestricted_orders": false
+  },
+  "execution_strategy": "global",
+  "published_from_commit": "89570f45d6f196512318a8dd71fdb31765ef32a6",
+  "publication_note": "Original global Top-2 + verified DEMO safeguards. Per-product Top-2 remains a reference calculation only. Existing live service unchanged."
+}

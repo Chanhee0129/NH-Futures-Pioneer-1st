@@ -1,0 +1,83 @@
+{
+  "markets": {
+    "KXFEDDECISION-26DEC-H25": {
+      "ticker": "KXFEDDECISION-26DEC-H25",
+      "event_ticker": "KXFEDDECISION-26DEC",
+      "title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?",
+      "yes_sub_title": "Hike 25bps",
+      "custom_strike": {
+        "Hike": "25"
+      },
+      "rules_primary": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.",
+      "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+      "open_time": "2025-09-29T14:00:00Z",
+      "close_time": "2026-12-09T18:59:00Z",
+      "status": "active"
+    },
+    "KXFEDDECISION-26DEC-H26": {
+      "ticker": "KXFEDDECISION-26DEC-H26",
+      "event_ticker": "KXFEDDECISION-26DEC",
+      "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting?",
+      "yes_sub_title": "Hike >25bps",
+      "custom_strike": {
+        "Hike": ">25"
+      },
+      "rules_primary": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.",
+      "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+      "open_time": "2025-09-29T14:00:00Z",
+      "close_time": "2026-12-09T18:59:00Z",
+      "status": "active"
+    }
+  },
+  "event": {
+    "event_ticker": "KXFEDDECISION-26DEC",
+    "series_ticker": "KXFEDDECISION",
+    "mutually_exclusive": true,
+    "settlement_sources": [
+      {
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov"
+      }
+    ],
+    "markets": [
+      {
+        "ticker": "KXFEDDECISION-26DEC-H25",
+        "event_ticker": "KXFEDDECISION-26DEC",
+        "title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?",
+        "yes_sub_title": "Hike 25bps",
+        "custom_strike": {
+          "Hike": "25"
+        },
+        "rules_primary": "If the Federal Reserve does a Hike of 25bps on December 09, 2026, then the market resolves to Yes.",
+        "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "open_time": "2025-09-29T14:00:00Z",
+        "close_time": "2026-12-09T18:59:00Z",
+        "status": "active"
+      },
+      {
+        "ticker": "KXFEDDECISION-26DEC-H26",
+        "event_ticker": "KXFEDDECISION-26DEC",
+        "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting?",
+        "yes_sub_title": "Hike >25bps",
+        "custom_strike": {
+          "Hike": ">25"
+        },
+        "rules_primary": "If the Federal Reserve does a Hike of   25bps on December 09, 2026, then the market resolves to Yes.",
+        "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve to Yes. For example, a 50-basis-point hike resolves “Hike   25 bps” to Yes and “Hike 25 bps” to No.\n\nIf the scheduled FOMC meeting is canceled and does not occur on its scheduled date, “Fed maintains rate” resolves to Yes and all other outcomes resolve to No.",
+        "open_time": "2025-09-29T14:00:00Z",
+        "close_time": "2026-12-09T18:59:00Z",
+        "status": "active"
+      }
+    ]
+  },
+  "series": {
+    "ticker": "KXFEDDECISION",
+    "contract_terms_url": "https://assets.kalshi.com/contract_terms/FEDDECISION.pdf",
+    "settlement_sources": [
+      {
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "frozen_at": "2026-12-06T13:42:21.211195+00:00",
+  "candidate_count": 12,
+  "source_result_commit": "b3f77d7 + 8c5e187; files SHA256 verified",
+  "files": [
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/FROZEN_TOP_K.csv",
+      "destination": "FROZEN_TOP_K.csv",
+      "sha256": "2c8561743517b6d7397f8d48dbfe240d4142228baba121b763a0156e1900e3cb"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/POSTHOC_REPLAY_RANKS.csv",
+      "destination": "POSTHOC_REPLAY_RANKS.csv",
+      "sha256": "feae43011664d947959dedd383064a3acbcc2a2b60fd1c19f42eb9bd7f31e71d"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/LLM_REQUEST_MANIFEST.jsonl",
+      "destination": "LLM_REQUEST_MANIFEST.jsonl",
+      "sha256": "823457ad5266da2e62229a7f505de4c898ecd686623a9e708b04a68549c1197e"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/LLM_RAW_RESPONSES.jsonl",
+      "destination": "LLM_RAW_RESPONSES.jsonl",
+      "sha256": "687bef652265889e44a182cdb1efacec57d0d23f8870f4af0d7e9b281f9cf4eb"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/LLM_PARSED_RESPONSES.jsonl",
+      "destination": "LLM_PARSED_RESPONSES.jsonl",
+      "sha256": "2c8b2423a7a4c5493c03d2a7efb6bc0b1409845d51302b302ea21de9bfa6e96e"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/protocol.json",
+      "destination": "protocol.json",
+      "sha256": "c9c49a185f390c70dd6654961e679c5a12f4a9c91ff2ab2c0579856c8b9091ae"
+    },
+    {
+      "source": "research/event-to-alpha-v3-phase3b-4a:followups/replay_20261130_1202/PROTOCOL_KO.md",
+      "destination": "PROTOCOL_KO.md",
+      "sha256": "e2571887a5c18eb0f35971b05a76988917adc45ca0787468195ef580ba6ecd9a"
+    }
+  ],
+  "ranks_sha256": "3526e6d1a293b1fd921e845db9c7d28a2efff299c7211936b788017b9ca6f338",
+  "llm_new_calls": 0,
+  "llm_reused": 12,
+  "selection": "per_product first2 / global first2",
+  "input_metadata_historical_wording_verified": false
+}
