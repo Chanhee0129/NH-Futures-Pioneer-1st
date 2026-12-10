@@ -20,6 +20,14 @@ class PublicBoundaryTests(unittest.TestCase):
             p.write_bytes(raw[:-12]+extra+raw[-12:])
             with self.assertRaises(ValueError):validate_bundle(target)
 
+    def test_nh_browser_cannot_add_order_endpoint(self):
+        import shutil,tempfile
+        base=Path(__file__).resolve().parents[1]/'dist'
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/'site';shutil.copytree(base,target)
+            p=target/'nh.js';p.write_text(p.read_text(encoding='utf8').replace('/api/nh/query','/api/nh/order'),encoding='utf8')
+            with self.assertRaises(ValueError):validate_bundle(target)
+
     def setUp(self):
         self.payload=json.loads((Path(__file__).resolve().parents[1]/'dist/data/public.json').read_text(encoding='utf-8'))
 

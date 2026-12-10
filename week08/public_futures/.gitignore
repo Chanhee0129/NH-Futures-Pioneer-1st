@@ -4,3 +4,10 @@ private/
 __pycache__/
 .env
 artifacts/*
+
+# Local deployment bindings and integration-test state
+wrangler.jsonc
+personal/.wrangler/
+personal/preview/
+.env.*
+!.env.example

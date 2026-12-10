@@ -1,0 +1,91 @@
+{
+  "base_commit": "09d2a779700a42d12f3ff6ad0df69af05e48ea15",
+  "protected_code_results_readmes_unchanged": true,
+  "credentials_and_identifiers_scan": "PASS",
+  "public_assets_match_live": [
+    {
+      "file": "app.js",
+      "sha256": "78e2b2f07e64cef462ae5fcbd340c383706d33dc80ee02acd6b37eb4e4dd32d1"
+    },
+    {
+      "file": "date-picker.js",
+      "sha256": "9cb8fc3b35628d367199aa4808aac74d1f9d87afaa3d7caadb653bf9b0394829"
+    },
+    {
+      "file": "history.js",
+      "sha256": "6e0e3514c7607c2132c769328ba2ed31c554316265e1d6b9661b20d3a1509866"
+    },
+    {
+      "file": "index.html",
+      "sha256": "2ce022accce4195e88baf2303d59f0917513557d5eafcec3b459f4a2e38ca243"
+    },
+    {
+      "file": "nh.js",
+      "sha256": "682166dd6958714b82c09cdbd1335505c06509d77fbede9a25cd70f3a30374da"
+    },
+    {
+      "file": "personal.js",
+      "sha256": "d76abad7f30e39a7e0e35260f5de505f816358ae2cf7c3f7ac09953adefea471"
+    },
+    {
+      "file": "social-preview.png",
+      "sha256": "cc671889931fc564fb5c23b678739c60f0da7baf666b82be49243332a0e5847c"
+    },
+    {
+      "file": "style.css",
+      "sha256": "d05aa51b9c76bbbe47d7824d50042219589d194c56077df99e2a4fc63c55f14f"
+    },
+    {
+      "file": "theme.css",
+      "sha256": "cceb5b0cc4ff39d02393bff2c98d4ba82b6f6efa8aa5cbd74204f686c0ab4987"
+    },
+    {
+      "file": "theme.js",
+      "sha256": "309bf6abb3be723931c599c714912079c4c3d7b14a749aed1adce052a13ae570"
+    }
+  ],
+  "server_source_matches_local_deployment": [
+    {
+      "file": "functions/api/nh/query.js",
+      "sha256": "11c7cd68451f91ebbe3e68d23891cb2c715487315c03fecca3d7ee94d42734c2"
+    },
+    {
+      "file": "functions/api/personal/[[route]].js",
+      "sha256": "4215d333353f213e75b22d885551d3b9da01999216e182ad64c3a6894c1ba47f"
+    },
+    {
+      "file": "lib/api.js",
+      "sha256": "f8a68f6d3ad42ff46d75cc007dfec94d3165a529dfc6a4e29af47df12570e22a"
+    },
+    {
+      "file": "lib/nh-http.mjs",
+      "sha256": "95fe4286645748f148c9f82c520ce94b92e1ded998bd70ac152f26758d8d1165"
+    },
+    {
+      "file": "lib/nh-query.mjs",
+      "sha256": "4cd2ea25073045bc34ea116e9f709152b1646eec342b34880c22aaf00688cfc4"
+    },
+    {
+      "file": "lib/nh-transport.mjs",
+      "sha256": "db2e3fc24414848dc2043db7a892ee563622e8d5982bb7f10a3534867cf89872"
+    },
+    {
+      "file": "lib/shapes.json",
+      "sha256": "7b6c1ac7a7174f53cb5ff013886b3a7c1ff96951d1b93f420f5fb43c669fc63c"
+    }
+  ],
+  "server_cloud_bundle_bytes": "not independently downloaded",
+  "security_tests": {
+    "NH_unit": 28,
+    "NH_boundaries": 22,
+    "D1_HTTP_isolation": 29,
+    "read_key_browser": 84,
+    "direct_NH_browser": 144,
+    "public_export_regression": 10
+  },
+  "real_NH_authentication_this_run": "not performed",
+  "real_two_account_NH_test": "not performed",
+  "local_browser_fixtures": "synthetic or existing public records only",
+  "docs_links": 10,
+  "verified_date_kst": "2026-12-11"
+}
