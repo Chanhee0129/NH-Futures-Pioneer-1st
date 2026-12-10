@@ -1,0 +1,87 @@
+{
+  "url": "https://futures-alpha-graph-team10.pages.dev",
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "public_https_no_login",
+      "passed": true
+    },
+    {
+      "test": "cloudflare_edge",
+      "passed": true
+    },
+    {
+      "test": "header_Content-Security-Policy",
+      "passed": true
+    },
+    {
+      "test": "header_X-Content-Type-Options",
+      "passed": true
+    },
+    {
+      "test": "header_X-Frame-Options",
+      "passed": true
+    },
+    {
+      "test": "header_Referrer-Policy",
+      "passed": true
+    },
+    {
+      "test": "header_Permissions-Policy",
+      "passed": true
+    },
+    {
+      "test": "header_Strict-Transport-Security",
+      "passed": true
+    },
+    {
+      "test": "public_json_matches_validated_build",
+      "passed": true
+    },
+    {
+      "test": "unavailable_/.env",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/.git/config",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/private/deployment.json",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/private/export_evidence.json",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/runtime/ledger.sqlite3",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/api/state",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/api/order",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "unavailable_/export_public.py",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "test": "no_order_post_route",
+      "passed": true,
+      "status": 405
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "experiment": "E2A-NH-3DAY-20261207",
+  "version": 3,
+  "timezone": "Asia/Seoul",
+  "port": 8807,
+  "entry_dates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "final_exit_date": "2026-12-10",
+  "capital_reference_usd": "100000",
+  "allowed_host": "https://apidemo.futures.co.kr",
+  "configuration_scope": "paper.overseas only",
+  "startup_mode": "AUTO_RECHECK_PENDING; exact DEMO account pinned; per-product eligibility required",
+  "candidate_source_sha256": "2c8561743517b6d7397f8d48dbfe240d4142228baba121b763a0156e1900e3cb",
+  "K_min": 10,
+  "per_product_M": 2,
+  "global_M": 2,
+  "rank_keys": [
+    "-economic_score",
+    "statistical_rank",
+    "leader",
+    "follower",
+    "lag"
+  ],
+  "statistical_sign_only": true,
+  "signal": "Decimal nonzero absolute probability change",
+  "cutoff": "08:30:00",
+  "data_deadline": null,
+  "entry_start": "08:35:00",
+  "entry_end_exclusive": null,
+  "previous_price": "previous calendar day 08:30",
+  "freshness_hours": 24,
+  "repeat_trade_reference": "INVALID",
+  "missing_active_relation": "entire strategy-product UNDETERMINED",
+  "closed_relation": "exclude without replacement",
+  "entry_policy": "one opposite best quote limit order, 1 contract, no chase; quote exchange+receipt age<=5 seconds, depth>=1, spread<=4 ticks; same-direction previous contract must exit first",
+  "unresolved_response": "no retransmission; recover only durable correlated receipt for pinned account; absence in history never proves not sent",
+  "position_cap_per_asset": 1,
+  "total_contract_cap": 2,
+  "foreign_position_policy": "block and never touch",
+  "margin": "current NH USD orderable funds and current product margin; no 25000 assumption",
+  "exit": "next verified open session same observed entry clock; owned same month; last day exit-only",
+  "capital_ledger_count": 3,
+  "virtual_ledgers": "independent 100000 each; completed positive-volume first 5min OPEN after08:35; common rules; missing exits NULL",
+  "specifications": {
+    "ZT": {
+      "tick": "0.00390625",
+      "multiplier": "2000",
+      "fee_round": "5"
+    },
+    "MES": {
+      "tick": "0.25",
+      "multiplier": "5",
+      "fee_round": "2.50"
+    }
+  },
+  "secondary_llm": {
+    "model": "gpt-5-nano-2025-08-07",
+    "reasoning": "minimal",
+    "max_output_tokens": 2048,
+    "max_calls": 6,
+    "retries": 0,
+    "reserved_usd_per_call": ".02",
+    "incremental_budget_usd": ".12",
+    "role": "asynchronous explanation only; hidden final direction, no order authority"
+  },
+  "screenshots": {
+    "events": [
+      "decision_complete",
+      "fill",
+      "wait",
+      "rejection",
+      "blocked",
+      "exit",
+      "unresolved_exit"
+    ],
+    "headless": true,
+    "date_folders": true,
+    "width": 1440,
+    "local_auth_only": true
+  },
+  "session_source": "https://www.cmegroup.com/trading-hours",
+  "fomc_source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "posthoc_reference_replay": "2026-11-30..12-04; current official metadata; never an independent test",
+  "historical_wording_verified": false,
+  "current_mapping_conflict": "Resolved by official custom_strike + yes_sub_title + mutually-exclusive event + 50bp example; original malformed rules_primary retained as warning",
+  "activation_correction": {
+    "approved_by_user": "2026-12-06 follow-up",
+    "account_identity": "existing paper.overseas key + official deposit.ac_no, pinned hash, checked before every send",
+    "product_isolation": true,
+    "recheck_interval_seconds": 60,
+    "recheck_start_kst": "08:15:00",
+    "recheck_end_exclusive_kst": "09:10:00",
+    "preflight_max_age_seconds": 120,
+    "quote_clock": "rolling advancing quote pair within180s, matching KST trade date and HTTP UTC; bounded6s warmup; existing5s freshness,2s skew,depth/spread unchanged",
+    "transport_evidence": "official API265/267/270/271/277/263 + historical overseas DEMO new/cancel responses + offline lifecycle; no discretionary test orders",
+    "new_unrestricted_orders": false
+  },
+  "flexible_entry": {
+    "deadline_kst": "09:10:00",
+    "retry_seconds": 60,
+    "max_signal_age_seconds": 60,
+    "wait_is_terminal": true,
+    "conflict": "closed official 1min trade close, otherwise exhaustive price scenarios",
+    "previous_reference": "previous calendar day 08:30",
+    "entry_order_attempts_per_asset_day": 1,
+    "initial_valid_signal": "freeze initial valid 08:30 decision through first08:35 minute; fresh revalidation after delayed exit",
+    "not_sent": "terminal per-asset order intent; never chase or retransmit"
+  },
+  "revision": "3.5",
+  "order_recovery": {
+    "audit": "private SQLite WAL FULL, sanitized request/response hash chain",
+    "confirmed_not_sent": "durable precheck failure with http_started false",
+    "confirmed_accepted": "exact correlated request, pinned account and NH receipt ID",
+    "unknown": "block; never guess ID or retransmit",
+    "date_halt": "runtime/entry_halts/YYYY-MM-DD.json; independent transport gate"
+  },
+  "admin_once_20261208": {
+    "scope": "MESZ26 SELL integer1, one new HTTP transmission, explicit user administrator approval",
+    "legacy": "ADMIN_WAIVED_UNCONFIRMED with complete original row retained; no claim of nonacceptance",
+    "date": "2026-12-08",
+    "exit": "2026-12-09 08:35 KST",
+    "default_entry_deadline_unchanged": "09:10:00",
+    "precheck_refresh": "only proven zero-HTTP quote-change failures, maximum6 preparations; never retry after HTTP dispatch"
+  },
+  "operational_readiness_20261209": {
+    "signal_acquisition": "background read-only job; minimum60s between starts",
+    "account_owner": "single process lock; exits independent and before new entry",
+    "post_exit_signal": "new cutoff at or after confirmed exit for all assets",
+    "retry": "only confirmed NOT_SENT/REJECTED/CANCELLED;60s entry and5s exit; unknown never resent",
+    "pending_exit_cancel": "after59s; exact remaining integer1 and zero executed; confirmation required before replacement",
+    "unknown_asset_isolation": "same asset blocked; foreign/mismatched account blocks all; other product requires reserved margin >=25000 per unresolved intention",
+    "precheck": "08:20 KST dedicated scheduled read-only task",
+    "deadline": "09:10:00 unchanged",
+    "read_http": "bounded2 attempts transient only; order POST never automatically retried",
+    "capture": "outside account path;3 bounded attempts",
+    "tests_no_real_orders": true
+  },
+  "admin_zt_20261208": {
+    "scope": "ZT ZTH27 SELL integer1 only after latest both-SELL and current MES short1, no pending or unresolved order, sufficient capital",
+    "new_http_limit": 1,
+    "legacy_waiver": "preserved without modification",
+    "expires": "2026-12-08 only",
+    "both_mes_zt_outside_regular_window": true
+  },
+  "existing_exit_schedule_20261209": {
+    "date": "2026-12-09",
+    "applies_to": "existing Dec8 MESZ26 SELL1 and ZTH27 SELL1 only",
+    "exit_at_kst": "08:30:00",
+    "decision_start_kst": "08:30:00",
+    "entry_start_kst": "08:35:00",
+    "entry_deadline_kst": "09:10:00",
+    "parallel_read_only_signal_dispatch": true,
+    "post_exit_fresh_decision_required": true,
+    "future_new_position_exit_rule": "unchanged: next session08:35",
+    "scheduled_task": "Day-09 retains08:15 and adds08:30 recovery trigger; single account-owner lock"
+  }
+}

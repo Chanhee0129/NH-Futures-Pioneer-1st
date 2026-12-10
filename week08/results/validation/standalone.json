@@ -1,0 +1,63 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "week08_only_verification",
+      "passed": true
+    },
+    {
+      "test": "analysis_four_real_trades",
+      "passed": true
+    },
+    {
+      "test": "analysis_recorded_strategy_rows",
+      "passed": true
+    },
+    {
+      "test": "december_8_actual_pre_entry_sell",
+      "passed": true
+    },
+    {
+      "test": "strategy_1_archived_replay",
+      "passed": true
+    },
+    {
+      "test": "strategy_2_archived_replay",
+      "passed": true
+    },
+    {
+      "test": "public_export_archive_tests",
+      "passed": true
+    },
+    {
+      "test": "standalone_static_web",
+      "passed": true
+    },
+    {
+      "test": "standalone_four_dates",
+      "passed": true
+    },
+    {
+      "test": "private_file_not_served",
+      "passed": true
+    }
+  ],
+  "unit_tests": 17,
+  "verification": {
+    "all_pass": true,
+    "trade_count": 4,
+    "snapshots": 17,
+    "dates": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10"
+    ],
+    "broker_calls": 0,
+    "llm_calls": 0
+  },
+  "isolated_temp_copy": true,
+  "external_python_packages_required": false,
+  "broker_calls": 0,
+  "llm_calls": 0
+}
