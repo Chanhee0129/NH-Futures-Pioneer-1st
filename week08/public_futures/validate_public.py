@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 SHAPES = {
-    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history',
+    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history networks',
     'days': 'date cutoff decisions votes review_available',
     'decisions': 'asset strategy action votes',
     'votes': 'id vote',
@@ -15,13 +15,19 @@ SHAPES = {
     'positions': 'asset direction quantity',
     'theory': 'date asset strategy action closed net_usd',
     'performance': 'date gross_usd net_usd return_pct closed fees_unconfirmed',
-    'history':'id source_hash date kind cutoff recorded_at policy_version selection_frozen_at relations decisions comparison',
+    'history':'id source_hash date kind cutoff recorded_at policy_version selection_frozen_at relations decisions comparison network_id',
     'historical_decisions':'asset strategy action votes reason selected basis_cutoff preserved',
     'historical_relations':'id asset leader follower summary caveat strength statistical_rank global_rank product_rank statistical_sign mapping_sign llm_sign selected global_selected vote status inputs statistical_evidence formation breakdown condition_met economic_condition_met summary_verified',
     'inputs':'label status at',
     'reviews':'id date asset requested_at completed_at status comparisons summary',
     'comparisons':'id leader_sign mapping_sign',
     'policy_history':'date at version summary source',
+    'networks':'id ranks_hash frozen_at scope training_start training_end counts nodes relations evidence identity_basis scope_note',
+    'network_counts':'metadata_screened precheck_pass stationarity_tested stationarity_pass planned_pairs tested_pairs lag_tests lag_success',
+    'network_nodes':'id kind family label roles screening',
+    'network_relations':'id asset leader_id follower_id future_id statistical_sign mapping_sign lag valid selection global_selected statistical_rank product_rank global_rank llm_score selection_reason tests',
+    'network_tests':'lag status retained',
+    'network_evidence':'name sha256',
 }
 FILES = {'index.html','app.js','history.js','style.css','_headers','404.html','data/public.json','data/trades.csv'}
 FORBIDDEN = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0-9_-]{12,}|\beyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]+\.|Bearer\s+[A-Za-z0-9_-]{12,}|[A-Za-z]:[\\/](?:Users|PycharmProjects)|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', re.I)
@@ -34,18 +40,62 @@ def exact(obj, shape):
 
 def validate_payload(data):
     exact(data, 'root')
-    assert data['mode']=='NH_DEMO' and data['schema_version']==2
+    assert data['mode']=='NH_DEMO' and data['schema_version']==3
     assert data['reference_usd']==100000
-    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history']:
+    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks']:
         if not isinstance(data[name],list):
             raise ValueError('Expected array')
         for row in data[name]:
             exact(row,name)
     assert len({h['id'] for h in data['history']})==len(data['history'])
+    networks={n['id']:n for n in data['networks']}
+    assert len(networks)==len(data['networks'])
+    for n in networks.values():
+        assert n['scope'] in {'FROZEN_ONLY','LINKED_RESEARCH'}
+        assert re.fullmatch(r'N-[a-f0-9]{16}',n['id']) and re.fullmatch(r'[a-f0-9]{64}',n['ranks_hash'])
+        exact(n['counts'],'network_counts')
+        assert all(v is None or type(v) is int and v>=0 for v in n['counts'].values())
+        if n['training_end']:assert n['training_start']<=n['training_end']<n['frozen_at'][:10]
+        nodes={x['id']:x for x in n['nodes']};assert len(nodes)==len(n['nodes'])
+        for x in n['nodes']:
+            exact(x,'network_nodes');assert x['kind'] in {'EVENT','FUTURE'}
+            assert re.fullmatch(r'E-[a-f0-9]{16}|F-[A-Z][A-Z0-9]{0,9}',x['id'])
+            assert set(x['roles'])<={'LEADER','FOLLOWER','FUTURES'}
+            assert x['screening'] in {'PASS','INSUFFICIENT_HISTORY','CONSTANT','FAILED','NOT_RECORDED','NOT_APPLICABLE'}
+        assert len({r['id'] for r in n['relations']})==len(n['relations'])
+        for r in n['relations']:
+            exact(r,'network_relations')
+            assert r['leader_id'] in nodes and r['follower_id'] in nodes and r['future_id'] in nodes
+            assert nodes[r['leader_id']]['kind']==nodes[r['follower_id']]['kind']=='EVENT' and nodes[r['future_id']]['kind']=='FUTURE'
+            assert 'LEADER' in nodes[r['leader_id']]['roles'] and 'FOLLOWER' in nodes[r['follower_id']]['roles']
+            assert r['future_id']=='F-'+r['asset'] and re.fullmatch(r'[A-Z][A-Z0-9]{0,9}',r['asset'])
+            assert r['statistical_sign'] in {-1,1} and r['mapping_sign'] in {-1,1} and type(r['valid']) is bool
+            assert r['selection'] in {'SELECTED','RANK_EXCLUDED','VALID_CANDIDATE','TEST_EXCLUDED'}
+            assert r['llm_score'] is None or type(r['llm_score']) is int and r['llm_score'] in {0,1,2,3}
+            assert all(r[k] is None or type(r[k]) is int and r[k]>0 for k in ['statistical_rank','product_rank','global_rank'])
+            assert type(r['lag']) is int and r['lag']>0
+            for t in r['tests']:
+                exact(t,'network_tests');assert type(t['lag']) is int and t['lag']>0 and type(t['retained']) is bool
+                assert t['status'] in {'OK','INSUFFICIENT_OBSERVATIONS','FAILED'}
+                if t['retained']:assert t['lag']==r['lag'] and t['status']=='OK'
+            if r['tests']:assert sum(t['retained'] for t in r['tests'])==1
+        for e in n['evidence']:
+            exact(e,'network_evidence');assert re.fullmatch(r'[a-f0-9]{64}',e['sha256'])
+        if n['scope']=='LINKED_RESEARCH':
+            c=n['counts'];assert c['tested_pairs']==len(n['relations'])
+            assert c['lag_tests']==sum(len(r['tests']) for r in n['relations'])
+            assert c['lag_success']==sum(t['status']=='OK' for r in n['relations'] for t in r['tests'])
+            assert c['stationarity_tested']==sum(x['kind']=='EVENT' for x in n['nodes'])
+            assert c['stationarity_pass']==sum(x['screening']=='PASS' for x in n['nodes'])
     for h in data['history']:
         assert h['date']==h['cutoff'][:10] and h['cutoff']<=h['recorded_at']
         assert h['kind'] in {'INITIAL','RETRY','ADMIN'}
         if h['selection_frozen_at']:assert h['selection_frozen_at']<=h['cutoff']
+        if h['network_id']:
+            assert h['network_id'] in networks
+            network=networks[h['network_id']]
+            assert network['frozen_at']==h['selection_frozen_at'] and network['frozen_at']<=h['cutoff']
+            assert {r['id'] for r in network['relations']}=={r['id'] for r in h['relations']}
         for r in h['relations']:
             exact(r,'historical_relations')
             assert r['asset'] in {'MES','ZT'} and r['vote'] in {-1,0,1,None}

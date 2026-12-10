@@ -86,3 +86,14 @@ powershell.exe -NoProfile -File public_futures/RegisterSync.ps1
 `history_public.py`는 최초·재판단·관리자 실행 전 판단 17개를 원본 해시에 연결한다. 공개 `archive/history.json`은 기존 판단을 보존하고 새 날짜를 추가한다. 기본 화면은 해당 상품의 실제 진입 직전 마지막 저장 판단을 표시한다. 체결이 없으면 마지막 저장 판단을 표시하고, 최초 판단은 시각 선택으로 구분한다. 12/8은 기본 매도, 08:30 최초 기록만 판단 불가이다. 최초 관망 유지 정책은 원래 근거 시각과 이후 재수집 시각을 구분한다.
 
 새 PC에서는 환경변수 `FAG_SOURCE_DIR`와 선택적 `FAG_REPORT_FILE`, 또는 Git 제외 `private/source_config.json`의 `source`, `report`에 자신의 로컬 원장 경로를 지정한다. 다른 주차나 기존 PC 경로로 자동 대체하지 않는다. 공개 파일만 조회할 때는 이 설정이 필요 없다. 표준 라이브러리 외에 브라우저 검사에는 Playwright, 배포·QR 생성에는 `npm ci`로 설치한 도구가 필요하다.
+
+## 전체 후보 네트워크와 화면 구성
+
+schema 3의 `networks`는 실제 후보 탐색 범위, 익명 계약 노드, 시차 검정 상태와 저장된 순위·LLM 점수만 제공한다. `network_public.py`에서 운영 동결 후보와 일치하는 기존 연구 파일을 읽으며, 선택적 `FAG_RESEARCH_GRAPH_DIR` 또는 비공개 설정의 `research_graph`로 경로를 지정한다. 후보 해시가 맞지 않으면 해당 상위 연구를 사용하지 않고 운영 동결 범위만 표시한다.
+
+거래 데스크와 전략 비교는 서로 다른 핵심 지표와 콘텐츠 순서를 사용한다. 관리자 실행·재판단 등 검증 정보는 접힌 상세에 보존한다. 전체 후보와 중요도 표현의 실제 수치·한계는 [NETWORK_DESIGN.md](NETWORK_DESIGN.md)에 명시했다.
+
+```powershell
+python -X utf8 -B public_futures/audit_network.py
+python -X utf8 -B public_futures/browser_network.py
+```

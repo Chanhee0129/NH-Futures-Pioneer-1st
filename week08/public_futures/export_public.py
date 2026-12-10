@@ -250,7 +250,7 @@ def export(source=DEFAULT_SOURCE, output=None):
                            closed=r.get('status')=='CLOSED', net_usd=number(r.get('net'))))
     public_positions = [dict(asset=enum(p['asset'], ASSETS), direction='BUY' if p['direction']==1 else 'SELL',
                              quantity=integer(p['quantity'])) for p in positions]
-    payload = dict(schema_version=2, mode='NH_DEMO', source_updated_at=max(timestamp(e['at']) for e in events),
+    payload = dict(schema_version=3, mode='NH_DEMO', source_updated_at=max(timestamp(e['at']) for e in events),
                    published_at=datetime.now(KST).isoformat(timespec='seconds'), dates=days,
                    days=sorted(day_data,key=lambda d:d['date']), relations=relations, trades=trades,
                    events=public_events, positions=public_positions, theory=theory,
@@ -263,6 +263,8 @@ def export(source=DEFAULT_SOURCE, output=None):
         dict(date='2026-12-08',at=None,version='주문 복구 revision 3.2',summary='09:07 주문 오류 후 전송 증빙 보존과 대조를 보완했습니다. 미확정 주문 재송신을 금지하며 정확한 배포 시각은 미확인입니다.',source='운영 변경 문서'),
     ])
     merge_archive(payload,previous)
+    from network_public import attach_networks
+    payload['networks']=attach_networks(source,notes,payload['history'],previous)
     for d in payload['dates']:
         if not any(x['date']==d for x in payload['days']):payload['days'].append(dict(date=d,cutoff=None,decisions=[],votes=[],review_available={}))
     payload['days'].sort(key=lambda x:x['date'])
