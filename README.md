@@ -100,7 +100,7 @@ flowchart TB
 **① 관계별 표**　선행 이벤트 $A$의 현재 확률에서 직전 관측 확률을 뺀 값을 $\Delta p_i$라고 하면, 관계 $i$의 표는 다음과 같습니다.
 
 $$
-v_i = \operatorname{sgn}(\Delta p_i) \cdot s_i^{A \to B} \cdot m_i^{B \to F}
+v_i = \text{sgn}(\Delta p_i) \cdot s_i^{A \to B} \cdot m_i^{B \to F}
 $$
 
 $s_i^{A \to B}$는 선행 이벤트 $A$와 후행 이벤트 $B$ 사이의 통계적 부호이고, $m_i^{B \to F}$는 후행 이벤트 $B$와 선물 $F$ 사이에 미리 정한 방향 부호입니다. 두 부호는 각각 $+1$ 또는 $-1$입니다. 확률 변화가 없으면 해당 관계의 표는 $0$입니다.
