@@ -249,8 +249,26 @@ python run.py --serve
 
 ## Future Directions
 
-- **Predictive API Monitoring:** 누적 오류 기록으로 사전 장애 징후를 탐지하고 LLM은 원인 분석을 보조한다.
-- **Collaborative Quant Research:** 사용자 동의 아래 가설·검증 결과를 공유하여 재현 가능한 공동 연구로 확장한다.
-- **Cross-Market Expansion:** 다양한 선행·후행 이벤트와 선물상품, 주식·ETF의 연결을 검증한다.
+- **Predictive API Monitoring:** 누적 오류 로그를 기반으로 장애 징후를 사전에 탐지하고, LLM 기반 원인 분석 및 대응 메커니즘을 고도화한다.
+- **Collaborative Quant Research:** 개인정보와 독자적인 전략을 보호하면서 경제적 가설 및 검증 결과를 공유하는 공동 연구 환경으로 확장한다.
+- **Cross-Market Expansion:** 다양한 선행·후행 경제 이벤트와 선물상품 간 관계를 탐색하고, 주식·ETF 시장으로 연구 범위를 확장한다.
 
-위 항목은 향후 연구 방향이다. [NH선물 REST API](https://apidev.futures.co.kr/) · [Kalshi 공식 문서](https://docs.kalshi.com/welcome) · [LLM 관계 필터링 참고 연구](https://aclanthology.org/2026.acl-industry.68/)
+## References
+
+### Research Papers
+
+- [LLM as a Risk Manager: LLM Semantic Filtering for Lead–Lag Trading in Prediction Markets](https://aclanthology.org/2026.acl-industry.68/) — ACL 2026
+- [Kalshi and the Rise of Macro Markets](https://www.nber.org/papers/w34702) — NBER Working Paper, 2026
+
+### Technical Documentation
+
+- [NH선물 REST API 개발자센터](https://apidev.futures.co.kr/)
+- [Kalshi API Documentation](https://docs.kalshi.com/welcome)
+- [Cloudflare Pages](https://developers.cloudflare.com/pages/)
+- [Cloudflare D1](https://developers.cloudflare.com/d1/)
+
+---
+
+**Semantic Alpha** · NH Futures Pioneer 1기 · Team 10 주식리딩방03
+
+Statistical discovery. Semantic selection. Verified execution.
