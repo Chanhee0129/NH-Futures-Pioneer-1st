@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040" role="img" aria-labelledby="title desc">
+<title id="title">Semantic Alpha — System Architecture</title>
+<desc id="desc">사용자는 Cloudflare Pages의 조회 전용 Semantic Alpha에서 기록을 조회한다. Pages Functions가 D1의 정제된 기록을 읽는다. 로컬에서는 Kalshi 수집, 통계 연구와 동결된 LLM 관계 평가, 전략 및 위험관리, NH 모의주문과 체결 확인, 원장 저장을 수행한다. 별도 동기화 작업이 허용된 공개 필드만 인증된 HTTPS 요청으로 Functions를 거쳐 D1에 저장한다. 웹에서 주문 엔진으로 향하는 경로는 없다.</desc>
+<defs>
+ <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#174a7e"/></marker>
+ <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b7c76"/></marker>
+ <marker id="slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;fill:#14243a}.title{font-size:24px;font-weight:700}.body{font-size:20px;fill:#475569}.small{font-size:17px;fill:#475569}.eyebrow{font-size:18px;font-weight:700;letter-spacing:1.5px;fill:#174a7e}.route{fill:none;stroke:#174a7e;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#blue)}.publish{fill:none;stroke:#0b7c76;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;marker-end:url(#teal)}.response{fill:none;stroke:#64748b;stroke-width:2;stroke-linecap:round;marker-end:url(#slate)}</style>
+<rect width="1800" height="1120" rx="20" fill="#fff"/>
+<text x="54" y="64" font-size="34" font-weight="700">Semantic Alpha</text>
+<text x="54" y="97" class="small" letter-spacing="2">SYSTEM ARCHITECTURE · EVENT-DRIVEN FUTURES RESEARCH</text>
+<rect x="335" y="135" width="1410" height="365" rx="22" fill="#f5f8fc" stroke="#c8d8e8" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="362" y="171" class="eyebrow">CLOUD · READ-ONLY WEB PLATFORM</text>
+<rect x="40" y="625" width="1705" height="395" rx="22" fill="#f5faf9" stroke="#bfded6" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="67" y="665" class="eyebrow" style="fill:#0b7c76">LOCAL · RESEARCH, TRADING &amp; PUBLISHER</text>
+
+
+<g transform="translate(102,228) scale(1.4)" fill="none" stroke="#174a7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="40" cy="23" r="19" fill="#344b63" stroke="none"/>
+<path d="M6 82V71C6 34 74 34 74 71V82Z" fill="#344b63" stroke="none"/>
+</g>
+<text x="158" y="378" text-anchor="middle" class="title">User</text>
+<text x="158" y="410" text-anchor="middle" class="body">심사위원 · 참가자</text>
+<text x="158" y="438" text-anchor="middle" class="small">QR · PC · 모바일</text>
+<rect x="375" y="203" width="415" height="248" rx="16" fill="#102231" stroke="#102231" stroke-width="1.6"/>
+<g stroke="#a9dc60" stroke-width="8" stroke-linecap="round"><path d="M404 268V254M420 268V238M436 268V249M452 268V221"/></g>
+<text x="476" y="253" text-anchor="start" class="title" style="fill:#fff">Semantic Alpha</text>
+<text x="402" y="292" text-anchor="start" class="small" style="fill:#bdcede">Cloudflare Pages · 조회 전용</text>
+<path d="M405 353L463 329L519 354L578 320L639 336L710 310L756 325" fill="none" stroke="#64b9ad" stroke-width="3"/>
+<text x="584" y="394" text-anchor="middle" class="body" style="fill:#edf4fa">Graph · Thesis · Performance</text>
+<text x="584" y="427" text-anchor="middle" class="small" style="fill:#bdcede">정적 공개 기록 보존본 · fallback</text>
+<rect x="970" y="203" width="310" height="248" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<g transform="translate(1077,207) scale(4)" fill="#f48120"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></g>
+<text x="1125" y="322" text-anchor="middle" class="title">Cloudflare</text>
+<text x="1125" y="354" text-anchor="middle" class="body">Pages Functions</text>
+<text x="1125" y="390" text-anchor="middle" class="small">조회 · 인증 · 업로드 검증</text>
+<text x="1125" y="420" text-anchor="middle" class="small">계정별 읽기·쓰기 권한 분리</text>
+<rect x="1470" y="203" width="235" height="248" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<g transform="translate(1545,218) scale(1)" fill="none" stroke="#174a7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 16V65C4 84 76 84 76 65V16" fill="#e8f0f8"/><ellipse cx="40" cy="16" rx="36" ry="12" fill="#fff"/><path d="M4 39C4 57 76 57 76 39M4 61C4 79 76 79 76 61"/>
+</g>
+<text x="1587" y="334" text-anchor="middle" class="title">D1 Database</text>
+<text x="1587" y="375" text-anchor="middle" class="small">정제된 판단·체결·손익</text>
+<text x="1587" y="407" text-anchor="middle" class="small">공개 / 개인 기록 분리</text>
+<path d="M233 278H373" class="route"/>
+<text x="299" y="261" text-anchor="middle" class="small">날짜 · 상품</text>
+<path d="M373 338H233" class="response"/>
+<text x="299" y="366" text-anchor="middle" class="small">조회 결과</text>
+<path d="M792 278H967" class="route"/>
+<text x="879" y="261" text-anchor="middle" class="small">HTTPS 조회</text>
+<path d="M967 338H792" class="response"/>
+<text x="879" y="366" text-anchor="middle" class="small">최신 기록</text>
+<path d="M1282 278H1467" class="route"/>
+<text x="1374" y="261" text-anchor="middle" class="small">읽기 / 저장</text>
+<path d="M1467 338H1282" class="response"/>
+<text x="1374" y="366" text-anchor="middle" class="small">조회 결과</text>
+<rect x="70" y="725" width="215" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<rect x="325" y="725" width="260" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<rect x="625" y="725" width="230" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<rect x="895" y="725" width="225" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<rect x="1160" y="725" width="250" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<rect x="1450" y="725" width="260" height="205" rx="16" fill="#fff" stroke="#ccd9e4" stroke-width="1.6"/>
+<g transform="translate(137,738) scale(1)" fill="none" stroke="#0b7c76" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 63L23 45L38 53L59 22L78 29M5 73H78"/>
+</g>
+<text x="177" y="845" text-anchor="middle" class="title" style="fill:#0b7c76">Kalshi</text>
+<text x="177" y="877" text-anchor="middle" class="small">경제 이벤트 확률 수집</text>
+<text x="177" y="906" text-anchor="middle" class="small">외부 API · 품질 검사</text>
+<g transform="translate(415,740) scale(1)" fill="none" stroke="#174a7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 12L40 32L74 12M6 58L40 32L74 58M6 12L40 6L74 34M6 58L40 64L74 34" stroke-width="2.2"/>
+<circle cx="6" cy="12" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="6" cy="58" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="40" cy="6" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="40" cy="32" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="40" cy="64" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="74" cy="12" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="74" cy="34" r="5" fill="#174a7e" stroke="none"/>
+<circle cx="74" cy="58" r="5" fill="#174a7e" stroke="none"/>
+</g>
+<text x="455" y="841" text-anchor="middle" class="title">Quant + LLM</text>
+<text x="455" y="873" text-anchor="middle" class="small">통계 분석 · 관계 재정렬</text>
+<text x="455" y="904" text-anchor="middle" class="small">사전 연구 · 평가 동결</text>
+<g transform="translate(699,737) scale(1)" fill="none" stroke="#174a7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="64" height="54" rx="8"/><path d="M22 48L34 34L44 42L60 22M52 22H60V30M20 72H60M40 62V72"/>
+</g>
+<text x="740" y="841" text-anchor="middle" class="title">Trading Engine</text>
+<text x="740" y="873" text-anchor="middle" class="small">관계별 표 · 순표 합산</text>
+<text x="740" y="904" text-anchor="middle" class="small">포지션 · 주문 · 위험관리</text>
+<text x="1007" y="791" text-anchor="middle" class="title" style="fill:#174a7e">NH</text>
+<text x="1007" y="841" text-anchor="middle" class="title">REST API</text>
+<text x="1007" y="873" text-anchor="middle" class="small">외부 API · 모의계좌</text>
+<text x="1007" y="904" text-anchor="middle" class="small">주문 · 체결 · 청산 확인</text>
+<g transform="translate(1245,737) scale(1)" fill="none" stroke="#174a7e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 4H53L69 20V73H15Z"/><path d="M53 4V21H69M27 33H55M27 45H55M27 57H47"/>
+</g>
+<text x="1285" y="841" text-anchor="middle" class="title">Trading Logs</text>
+<text x="1285" y="873" text-anchor="middle" class="small">실제 체결 · 판단 · 오류</text>
+<text x="1285" y="904" text-anchor="middle" class="small">최초 판단 · 재판단 보존</text>
+<g transform="translate(1540,737) scale(1)" fill="none" stroke="#0b7c76" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 28A29 29 0 0 1 68 22M68 8V24H52M67 53A29 29 0 0 1 12 59M12 73V57H28"/>
+</g>
+<text x="1580" y="841" text-anchor="middle" class="title">Public Data Sync</text>
+<text x="1580" y="873" text-anchor="middle" class="small">공개 필드 정제 · 검증</text>
+<text x="1580" y="904" text-anchor="middle" class="small">Thesis 생성 · 별도 게시</text>
+<path d="M287 827H322" class="route"/>
+<path d="M587 827H622" class="route"/>
+<path d="M857 827H892" class="route"/>
+<path d="M1122 827H1157" class="route"/>
+<path d="M1412 827H1447" class="route"/>
+<path d="M895 865H857" class="response"/>
+<path d="M177 725V699H740V722" class="route"/>
+<text x="455" y="688" text-anchor="middle" class="small">당일 관측 → 동결된 관계 적용</text>
+<path d="M740 932V977H1285V933" class="response"/>
+<text x="1010" y="1003" text-anchor="middle" class="small">전략 판단 · 주문 의도 및 오류 기록</text>
+<path d="M1580 725V553H1125V454" class="publish"/>
+<text x="1365" y="537" text-anchor="middle" class="body" style="fill:#0b7c76">HTTPS · 인증된 공개 데이터 업로드</text>
+<text x="1365" y="583" text-anchor="middle" class="small">NH 인증정보·계좌번호는 공개 데이터에서 제외</text>
+</svg>
