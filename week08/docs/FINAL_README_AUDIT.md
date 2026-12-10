@@ -21,10 +21,11 @@
 | 주문·모델 호출 | PASS | 위 검증에서 broker 0회·LLM 0회. 실제 운영 프로세스·예약 미변경 |
 | Markdown·Mermaid | PASS | PC 1440px·모바일 390px에서 본문·표·3개 다이어그램 렌더링. 의도하지 않은 취소선·깨진 코드 블록 없음 |
 | 실제 배포 화면 | PASS | Chromium 1440px·WebKit 390px, 세 메뉴·양쪽 테마 총 12조합. JS 오류·가로 넘침 없음 |
-| 발표자료 | PASS | 공개 Notion 최신 PDF와 로컬 초안 비교. 최종 15쪽·중간 9쪽을 렌더링 검수하고 상대 경로로 보존 |
+| 발표자료 | PASS | 사용자가 지정한 최종 PDF와 공개 Notion 첨부의 SHA-256 일치. 최종 15쪽·중간 9쪽을 렌더링 검수하고 상대 경로로 보존 |
 | QR | PASS | 새 3,239px PNG와 315px 축소본, SVG 렌더링, 최종 PDF 삽입 QR 모두 공식 주소로 디코딩 |
 | 링크 | PASS / 접근 제한 구분 | 공개 자료 링크와 저장소 상대 링크 확인. 비공개 GitHub 커밋 9개는 인증 API로 확인 |
 | 민감정보 | PASS · 검사 범위 내 | 기존 추적 파일 전체의 키·토큰·개인 연락처 패턴 검사, 계좌번호 후보 검토. 3개 숫자 후보는 명시적인 테스트 fixture. 새 PDF의 추출 텍스트·화면과 새 이미지 시각 검수 |
+| 원격 제출 | PASS | 인증 GitHub API에서 브랜치 커밋·전체 트리·핵심 파일 일치. GitHub가 반환한 README HTML을 PC·모바일 브라우저에서 렌더링 검수 |
 | main 보존 | PASS | main 체크아웃·커밋·push·병합 없음. 최종 제출은 새 브랜치로만 수행 |
 
 보안 검사는 알려진 인증 형식·자격값 할당·개인 연락처·계좌 필드와 신규 시각 자료를 대상으로 했다. 모든 바이너리의 정보 부재나 과거 Git 이력 전체의 완전한 비밀정보 감사를 보증하지 않는다. 계좌·인증 원본은 새 제출물에 복사하지 않았다.
@@ -38,4 +39,4 @@
 5. 개인 NH 연결은 기존 검증에서 실제 모의계좌 1개를 대조했다. 이번 문서 작업에서 추가 NH 인증·주문을 실행하지 않았다. 두 실제 계좌 동시 조회·비영 보유 자료·물리 휴대전화 검증은 미검증이다.
 6. 저장소는 **비공개** 상태를 유지했다. 심사위원은 GitHub 저장소 접근 권한이 있어야 브랜치·발표자료를 열 수 있다. 공개 웹사이트와 QR은 로그인 없이 이용할 수 있다.
 
-기존 운영 기능 검증은 [STATUS](../results/validation/STATUS.json)와 [NH 조회 범위](../public_futures/NH_PERSONAL.md), 이번 문서 검증 요약은 [VERIFICATION.json](VERIFICATION.json)에 구분해 둔다. 원격 제출 파일과 GitHub 렌더링은 push 후 별도로 확인한다.
+기존 운영 기능 검증은 [STATUS](../results/validation/STATUS.json)와 [NH 조회 범위](../public_futures/NH_PERSONAL.md), 이번 문서 검증 요약은 [VERIFICATION.json](VERIFICATION.json)에 구분해 둔다. push 후 원격 파일과 GitHub의 Markdown HTML을 확인했다. 비공개 저장소이므로 인증 API로 HTML을 받아 로컬 브라우저에서 렌더링했으며, GitHub 웹 UI 로그인 세션 검증과 구분한다.
