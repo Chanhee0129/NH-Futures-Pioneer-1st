@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1310" viewBox="0 0 1800 1310" role="img" aria-labelledby="title desc">
+<title id="title">Online Trading · 동결된 관계를 당일 관측에 적용하기</title><desc id="desc">① 당일 데이터 확인 → 당일 Kalshi 확률 관측 → 시각·신선도·중복· 가격 충돌 검사 → 동결된 경제 관계· 전략 적용 → ② 상품별 매매 판단 → 통계 부호로 관계별 표 계산 → 상품별 순표 합산 → 매매 방향 판단 → ③ 위험관리와 주문 → 계좌·포지션·주문 상태 및 위험관리 검사 → NH REST API 모의주문 → 체결·청산 확인 → 주문 생략 → 손익·오류·복구 이력 저장</desc>
+<defs><marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#14243a"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#174a7e"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6554a4"/></marker><marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b7c76"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<style>text{font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",Arial,sans-serif;fill:#14243a}.stage-label{font-size:25px;font-weight:700}.node-label{font-size:26px;font-weight:600}.edge-label{font-size:24px;font-weight:600}.icon{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.edge{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1800" height="1310" fill="#fff"/>
+<g id="stage-observe" data-stage="observe" data-label="① 당일 데이터 확인">
+<rect x="32" y="24" width="1536" height="228" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="60" class="stage-label">① 당일 데이터 확인</text></g>
+<g id="node-A" data-node="A" data-label="당일 Kalshi 확률 관측">
+<rect x="64" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(271.0,96) scale(.7)"><path d="M5 38h38M8 27l9-10 10 7 14-16M33 8h8v8"/><path d="M11 39v-5M23 39V28M36 39V23"/></g>
+<text x="288.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">당일 Kalshi</tspan>
+<tspan x="288.0" dy="34">확률 관측</tspan>
+</text></g>
+<g id="node-B" data-node="B" data-label="시각·신선도·중복· 가격 충돌 검사">
+<rect x="576" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(783.0,96) scale(.7)"><circle cx="24" cy="24" r="19"/><path d="M24 12v12l9 6M4 7l5-4M39 3l5 4"/></g>
+<text x="800.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">시각·신선도·중복·</tspan>
+<tspan x="800.0" dy="34">가격 충돌 검사</tspan>
+</text></g>
+<g id="node-C" data-node="C" data-label="동결된 경제 관계· 전략 적용">
+<rect x="1088" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(1295.0,96) scale(.7)"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21v-9a9 9 0 0 1 18 0v9M24 30v5"/><circle cx="24" cy="30" r="2"/></g>
+<text x="1312.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">동결된 경제 관계·</tspan>
+<tspan x="1312.0" dy="34">전략 적용</tspan>
+</text></g>
+<path class="edge" data-from="A" data-to="B" data-label="" d="M516 155H569" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="B" data-to="C" data-label="" d="M1028 155H1081" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<g id="stage-signal" data-stage="signal" data-label="② 상품별 매매 판단">
+<rect x="32" y="304" width="1536" height="228" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="340" class="stage-label">② 상품별 매매 판단</text></g>
+<g id="node-D" data-node="D" data-label="통계 부호로 관계별 표 계산">
+<rect x="64" y="362" width="448" height="146" rx="12" fill="#fff" stroke="#174a7e" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#174a7e" transform="translate(271.0,376) scale(.7)"><path d="M7 5v36h36M15 31l8-9 8 4 10-16M34 10h7v7"/></g>
+<text x="288.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">통계 부호로</tspan>
+<tspan x="288.0" dy="34">관계별 표 계산</tspan>
+</text></g>
+<g id="node-E" data-node="E" data-label="상품별 순표 합산">
+<rect x="576" y="362" width="448" height="146" rx="12" fill="#fff" stroke="#174a7e" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#174a7e" transform="translate(783.0,376) scale(.7)"><path d="M38 8H12l15 16-15 16h26M38 8v6M38 34v6"/></g>
+<text x="800.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">상품별</tspan>
+<tspan x="800.0" dy="34">순표 합산</tspan>
+</text></g>
+<g id="node-F" data-node="F" data-label="매매 방향 판단">
+<path d="M1312.0 362L1536 435.0L1312.0 508L1088 435.0Z" fill="#fff" stroke="#14243a" stroke-width="1.8"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(1295.0,376) scale(.7)"><path d="M24 40V23M24 23 9 8M24 23 39 8M9 17V8h9M30 8h9v9"/></g>
+<text x="1312.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">매매 방향</tspan>
+<tspan x="1312.0" dy="34">판단</tspan>
+</text></g>
+<path class="edge" data-from="D" data-to="E" data-label="" d="M516 435H569" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="E" data-to="F" data-label="" d="M1028 435H1081" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<g id="stage-orders" data-stage="orders" data-label="③ 위험관리와 주문">
+<rect x="32" y="634" width="1536" height="426" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="670" class="stage-label">③ 위험관리와 주문</text></g>
+<g id="node-G" data-node="G" data-label="계좌·포지션·주문 상태 및 위험관리 검사">
+<rect x="64" y="692" width="448" height="146" rx="12" fill="#fff" stroke="#0b7c76" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#0b7c76" transform="translate(271.0,706) scale(.7)"><path d="M24 4L40 10v12c0 12-16 22-16 22S8 34 8 22V10Z"/><path d="m16 23 6 6 12-13"/></g>
+<text x="288.0" y="780" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">계좌·포지션·주문 상태</tspan>
+<tspan x="288.0" dy="34">및 위험관리 검사</tspan>
+</text></g>
+<g id="node-H" data-node="H" data-label="NH REST API 모의주문">
+<rect x="576" y="692" width="448" height="146" rx="12" fill="#fff" stroke="#0b7c76" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#0b7c76" transform="translate(783.0,706) scale(.7)"><rect x="5" y="5" width="28" height="38" rx="4"/><path d="M12 14h13M12 22h9M23 32h20m-7-7 7 7-7 7"/></g>
+<text x="800.0" y="780" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">NH REST API</tspan>
+<tspan x="800.0" dy="34">모의주문</tspan>
+</text></g>
+<g id="node-I" data-node="I" data-label="체결·청산 확인">
+<rect x="1088" y="692" width="448" height="146" rx="12" fill="#fff" stroke="#0b7c76" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#0b7c76" transform="translate(1295.0,706) scale(.7)"><path d="M7 6h26v11M7 6v36h26v-9M14 15h10M14 24h6"/><circle cx="32" cy="25" r="12"/><path d="m26 25 4 4 8-8"/></g>
+<text x="1312.0" y="780" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">체결·청산</tspan>
+<tspan x="1312.0" dy="34">확인</tspan>
+</text></g>
+<g id="node-K" data-node="K" data-label="주문 생략">
+<rect x="64" y="890" width="448" height="146" rx="12" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#475569" transform="translate(271.0,904) scale(.7)"><circle cx="24" cy="24" r="18"/><path d="m12 12 24 24"/></g>
+<text x="288.0" y="984" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">주문 생략</tspan>
+</text></g>
+<g id="node-J" data-node="J" data-label="손익·오류·복구 이력 저장">
+<rect x="576" y="1140" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(783.0,1154) scale(.7)"><path d="M10 4h20l9 9v31H10ZM30 4v10h9M17 23h15M17 31h15M17 38h9"/></g>
+<text x="800.0" y="1234" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">손익·오류·복구 이력 저장</tspan>
+</text></g>
+<path class="edge" data-from="G" data-to="H" data-label="통과" d="M516 765H569" stroke="#0b7c76" marker-end="url(#arrow-teal)"/>
+<text x="544" y="741" text-anchor="middle" class="edge-label" style="fill:#0b7c76">통과</text>
+<path class="edge" data-from="H" data-to="I" data-label="" d="M1028 765H1081" stroke="#0b7c76" marker-end="url(#arrow-teal)"/>
+<path class="edge" data-from="G" data-to="K" data-label="미충족" d="M288 841V884" stroke="#475569" marker-end="url(#arrow-slate)"/>
+<text x="351" y="873" text-anchor="middle" class="edge-label" style="fill:#475569">미충족</text>
+<path class="edge" data-from="observe" data-to="signal" data-label="" d="M800 253V299" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="signal" data-to="orders" data-label="매수·매도" d="M800 533V629" stroke="#0b7c76" marker-end="url(#arrow-teal)"/>
+<text x="882" y="589" text-anchor="middle" class="edge-label" style="fill:#0b7c76">매수·매도</text>
+<path class="edge" data-from="signal" data-to="J" data-label="관망·판단 불가" d="M1570 435H1748V1213H1031" stroke="#475569" marker-end="url(#arrow-slate)"/>
+<text x="1663" y="410" text-anchor="middle" class="edge-label" style="fill:#475569">관망·판단 불가</text>
+<path class="edge" data-from="orders" data-to="J" data-label="" d="M800 1061V1134" stroke="#0b7c76" marker-end="url(#arrow-teal)"/>
+</svg>

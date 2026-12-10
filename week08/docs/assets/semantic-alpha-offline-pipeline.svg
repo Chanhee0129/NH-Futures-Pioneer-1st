@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="836" viewBox="0 0 1600 836" role="img" aria-labelledby="title desc">
+<title id="title">Offline Research · 관계를 찾고 동결하기</title><desc id="desc">① 데이터 수집과 후보 생성 → Kalshi 경제 이벤트의 과거 확률 수집 → 데이터 품질· 유동성 검사 → 선행 A → 후행 B 관계 후보 생성 → ② 관계 평가와 선물 연결 → Granger 검정 통계 순위·A→B 부호 산출 → LLM으로 경제적 개연성 평가 후보 순위 재정렬 → 후행 B → 선물 F 사전 매핑 → ③ 전략 검증과 동결 → 관계 선정· 전략 구성 → 백테스트· 기준선과 비교 → 운영 전략·매핑· LLM 평가 동결</desc>
+<defs><marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#14243a"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#174a7e"/></marker><marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6554a4"/></marker><marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b7c76"/></marker><marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<style>text{font-family:"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",Arial,sans-serif;fill:#14243a}.stage-label{font-size:25px;font-weight:700}.node-label{font-size:26px;font-weight:600}.edge-label{font-size:24px;font-weight:600}.icon{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.edge{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1600" height="836" fill="#fff"/>
+<g id="stage-candidates" data-stage="candidates" data-label="① 데이터 수집과 후보 생성">
+<rect x="32" y="24" width="1536" height="228" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="60" class="stage-label">① 데이터 수집과 후보 생성</text></g>
+<g id="node-A" data-node="A" data-label="Kalshi 경제 이벤트의 과거 확률 수집">
+<rect x="64" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(271.0,96) scale(.7)"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v26c0 8 34 8 34 0V10M7 23c0 8 34 8 34 0"/></g>
+<text x="288.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">Kalshi 경제 이벤트의</tspan>
+<tspan x="288.0" dy="34">과거 확률 수집</tspan>
+</text></g>
+<g id="node-B" data-node="B" data-label="데이터 품질· 유동성 검사">
+<rect x="576" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(783.0,96) scale(.7)"><path d="M24 4L40 10v12c0 12-16 22-16 22S8 34 8 22V10Z"/><path d="m16 23 6 6 12-13"/></g>
+<text x="800.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">데이터 품질·</tspan>
+<tspan x="800.0" dy="34">유동성 검사</tspan>
+</text></g>
+<g id="node-C" data-node="C" data-label="선행 A → 후행 B 관계 후보 생성">
+<rect x="1088" y="82" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(1295.0,96) scale(.7)"><path d="m9 10 15 14L9 38m15-14L39 10M24 24l15 14"/><circle cx="9" cy="10" r="4"/><circle cx="9" cy="38" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="39" cy="10" r="4"/><circle cx="39" cy="38" r="4"/></g>
+<text x="1312.0" y="170" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">선행 A → 후행 B</tspan>
+<tspan x="1312.0" dy="34">관계 후보 생성</tspan>
+</text></g>
+<path class="edge" data-from="A" data-to="B" data-label="" d="M516 155H569" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="B" data-to="C" data-label="" d="M1028 155H1081" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<g id="stage-ranking" data-stage="ranking" data-label="② 관계 평가와 선물 연결">
+<rect x="32" y="304" width="1536" height="228" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="340" class="stage-label">② 관계 평가와 선물 연결</text></g>
+<g id="node-D" data-node="D" data-label="Granger 검정 통계 순위·A→B 부호 산출">
+<rect x="64" y="362" width="448" height="146" rx="12" fill="#fff" stroke="#174a7e" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#174a7e" transform="translate(271.0,376) scale(.7)"><path d="M7 5v36h36M15 31l8-9 8 4 10-16M34 10h7v7"/></g>
+<text x="288.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">Granger 검정</tspan>
+<tspan x="288.0" dy="34">통계 순위·A→B 부호 산출</tspan>
+</text></g>
+<g id="node-E" data-node="E" data-label="LLM으로 경제적 개연성 평가 후보 순위 재정렬">
+<rect x="576" y="362" width="448" height="146" rx="12" fill="#fff" stroke="#6554a4" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#6554a4" transform="translate(783.0,376) scale(.7)"><path d="M23 10c-7-9-19 0-13 9-9 5-7 18 3 18 1 9 10 8 11 2V11m1-1c7-9 19 0 13 9 9 5 7 18-3 18-1 9-10 8-11 2M15 12l9 9 10-9M12 30l12-9 12 9"/><circle cx="24" cy="21" r="3"/></g>
+<text x="800.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">LLM으로 경제적 개연성 평가</tspan>
+<tspan x="800.0" dy="34">후보 순위 재정렬</tspan>
+</text></g>
+<g id="node-F" data-node="F" data-label="후행 B → 선물 F 사전 매핑">
+<rect x="1088" y="362" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(1295.0,376) scale(.7)"><rect x="3" y="13" width="12" height="22" rx="3"/><rect x="33" y="13" width="12" height="22" rx="3"/><path d="M16 24h16m-7-6 7 6-7 6"/></g>
+<text x="1312.0" y="450" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">후행 B → 선물 F</tspan>
+<tspan x="1312.0" dy="34">사전 매핑</tspan>
+</text></g>
+<path class="edge" data-from="D" data-to="E" data-label="" d="M516 435H569" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="E" data-to="F" data-label="" d="M1028 435H1081" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<g id="stage-freeze" data-stage="freeze" data-label="③ 전략 검증과 동결">
+<rect x="32" y="584" width="1536" height="228" rx="16" fill="#fff" stroke="#d2dce6" stroke-width="1.5"/>
+<text x="64" y="620" class="stage-label">③ 전략 검증과 동결</text></g>
+<g id="node-G" data-node="G" data-label="관계 선정· 전략 구성">
+<rect x="64" y="642" width="448" height="146" rx="12" fill="#fff" stroke="#14243a" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#14243a" transform="translate(271.0,656) scale(.7)"><rect x="5" y="6" width="12" height="12" rx="2"/><path d="m8 12 3 3 5-6M25 11h18M25 16h12"/><rect x="5" y="28" width="12" height="12" rx="2"/><path d="M25 33h18M25 38h12"/></g>
+<text x="288.0" y="730" text-anchor="middle" class="node-label">
+<tspan x="288.0" dy="0">관계 선정·</tspan>
+<tspan x="288.0" dy="34">전략 구성</tspan>
+</text></g>
+<g id="node-H" data-node="H" data-label="백테스트· 기준선과 비교">
+<rect x="576" y="642" width="448" height="146" rx="12" fill="#fff" stroke="#174a7e" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#174a7e" transform="translate(783.0,656) scale(.7)"><path d="M7 40V8M7 40h36M16 36V24h7v12M31 36V13h7v23M11 14l8-7 9 5 13-9"/></g>
+<text x="800.0" y="730" text-anchor="middle" class="node-label">
+<tspan x="800.0" dy="0">백테스트·</tspan>
+<tspan x="800.0" dy="34">기준선과 비교</tspan>
+</text></g>
+<g id="node-I" data-node="I" data-label="운영 전략·매핑· LLM 평가 동결">
+<rect x="1088" y="642" width="448" height="146" rx="12" fill="#fff" stroke="#0b7c76" stroke-width="1.6"/>
+<g class="icon" aria-hidden="true" stroke="#0b7c76" transform="translate(1295.0,656) scale(.7)"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21v-9a9 9 0 0 1 18 0v9M24 30v5"/><circle cx="24" cy="30" r="2"/></g>
+<text x="1312.0" y="730" text-anchor="middle" class="node-label">
+<tspan x="1312.0" dy="0">운영 전략·매핑·</tspan>
+<tspan x="1312.0" dy="34">LLM 평가 동결</tspan>
+</text></g>
+<path class="edge" data-from="G" data-to="H" data-label="" d="M516 715H569" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="H" data-to="I" data-label="" d="M1028 715H1081" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="candidates" data-to="ranking" data-label="" d="M800 253V299" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+<path class="edge" data-from="ranking" data-to="freeze" data-label="" d="M800 533V579" stroke="#174a7e" marker-end="url(#arrow-blue)"/>
+</svg>

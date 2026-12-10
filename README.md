@@ -36,64 +36,13 @@
 
 ### Offline Research · 관계를 찾고 동결하기
 
-```mermaid
-flowchart TB
-    subgraph candidates["① 데이터 수집과 후보 생성"]
-        direction LR
-        A["Kalshi 경제 이벤트의<br/>과거 확률 수집"] --> B["데이터 품질·<br/>유동성 검사"]
-        B --> C["선행 A → 후행 B<br/>관계 후보 생성"]
-    end
-    subgraph ranking["② 관계 평가와 선물 연결"]
-        direction LR
-        D["Granger 검정<br/>통계 순위·A→B 부호 산출"] --> E["LLM으로 경제적 개연성 평가<br/>후보 순위 재정렬"]
-        E --> F["후행 B → 선물 F<br/>사전 매핑"]
-    end
-    subgraph freeze["③ 전략 검증과 동결"]
-        direction LR
-        G["관계 선정·<br/>전략 구성"] --> H["백테스트·<br/>기준선과 비교"]
-        H --> I["운영 전략·매핑·<br/>LLM 평가 동결"]
-    end
-    candidates --> ranking --> freeze
-
-    classDef quant fill:#eaf2fa,stroke:#174a7e,color:#14243a;
-    classDef semantic fill:#f1edf8,stroke:#6554a4,color:#342b51;
-    class D,H quant;
-    class E semantic;
-```
+![Offline Research · 관계를 찾고 동결하기](week08/docs/assets/semantic-alpha-offline-pipeline.svg)
 
 **파랑은 통계 검증, 보라는 LLM의 관계 평가**입니다. LLM은 사건 설명을 읽고 경제적 전달 경로의 유무·강도·근거를 저장합니다. 운영 코드에서는 `none/low/medium/high`를 **0/1/2/3**으로 정렬하고 동점에 기존 통계 순위를 사용합니다. 이는 학습된 attention weight나 수익률 예측 점수가 아닙니다. [선정 함수](week08/strategies/strategy1/nh_3day/strategy.py) · [연구 입력과 재현 범위](week08/research/README.md)
 
 ### Online Trading · 동결된 관계를 당일 관측에 적용하기
 
-```mermaid
-flowchart TB
-    subgraph observe["① 당일 데이터 확인"]
-        direction LR
-        A["당일 Kalshi<br/>확률 관측"] --> B["시각·신선도·중복·<br/>가격 충돌 검사"]
-        B --> C["동결된 경제 관계·<br/>전략 적용"]
-    end
-    subgraph signal["② 상품별 매매 판단"]
-        direction LR
-        D["통계 부호로<br/>관계별 표 계산"] --> E["상품별<br/>순표 합산"]
-        E --> F{"매매 방향<br/>판단"}
-    end
-    subgraph orders["③ 위험관리와 주문"]
-        direction LR
-        G["계좌·포지션·주문 상태<br/>및 위험관리 검사"] -->|통과| H["NH REST API<br/>모의주문"]
-        H --> I["체결·청산<br/>확인"]
-        G -->|미충족| K["주문 생략"]
-    end
-    J["손익·오류·복구 이력 저장"]
-    observe --> signal
-    signal -->|매수·매도| orders
-    signal -->|관망·판단 불가| J
-    orders --> J
-
-    classDef quant fill:#eaf2fa,stroke:#174a7e,color:#14243a;
-    classDef execution fill:#e8f4ef,stroke:#167d67,color:#163c32;
-    class D,E quant;
-    class G,H,I execution;
-```
+![Online Trading · 동결된 관계를 당일 관측에 적용하기](week08/docs/assets/semantic-alpha-online-pipeline.svg)
 
 #### 관계별 표와 상품별 매매 신호
 
