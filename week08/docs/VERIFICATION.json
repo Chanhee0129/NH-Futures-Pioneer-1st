@@ -1,0 +1,150 @@
+{
+  "base_commit": "fa7bf92fe46be746506a364f1c4714d221cbac00",
+  "branch": "feat/semantic-alpha-final",
+  "scope": "documentation, presentation archive and actual public screenshots",
+  "browser_cases": [
+    {
+      "name": "desk_chromium_1440_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-09",
+      "errors": 0
+    },
+    {
+      "name": "compare_chromium_1440_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-08",
+      "errors": 0
+    },
+    {
+      "name": "performance_chromium_1440_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-10",
+      "errors": 0
+    },
+    {
+      "name": "desk_chromium_1440_light",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-09",
+      "errors": 0
+    },
+    {
+      "name": "compare_chromium_1440_light",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-08",
+      "errors": 0
+    },
+    {
+      "name": "performance_chromium_1440_light",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-10",
+      "errors": 0
+    },
+    {
+      "name": "desk_webkit_390_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-09",
+      "errors": 0
+    },
+    {
+      "name": "compare_webkit_390_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-08",
+      "errors": 0
+    },
+    {
+      "name": "performance_webkit_390_dark",
+      "http": 200,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-10",
+      "errors": 0
+    },
+    {
+      "name": "desk_webkit_390_light",
+      "http": 304,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-09",
+      "errors": 0
+    },
+    {
+      "name": "compare_webkit_390_light",
+      "http": 304,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-08",
+      "errors": 0
+    },
+    {
+      "name": "performance_webkit_390_light",
+      "http": 304,
+      "overflow": false,
+      "team_default": true,
+      "date": "2026-12-10",
+      "errors": 0
+    }
+  ],
+  "independent_commands": [
+    {
+      "command": "python run.py --verify",
+      "exit_code": 0
+    },
+    {
+      "command": "python run.py --analyze",
+      "exit_code": 0
+    },
+    {
+      "command": "python run.py --strategy 1 --date 2026-12-08",
+      "exit_code": 0
+    },
+    {
+      "command": "python run.py --strategy 2 --date 2026-12-08",
+      "exit_code": 0
+    }
+  ],
+  "standalone_serve": true,
+  "broker_calls": 0,
+  "llm_calls": 0,
+  "existing_tracked_files_scanned": 1000,
+  "credential_or_personal_contact_matches": 0,
+  "account_literal_matches_reviewed_as_test_fixtures": 3,
+  "live_bundle": "runtime resources match; date-picker.js differs only in CRLF; public.json differs only in published_at; deployment control files are not public URLs",
+  "qr": {
+    "serve": true,
+    "svg_qr_decode": "https://semantic-alpha.pages.dev",
+    "presentation_qr": "https://semantic-alpha.pages.dev"
+  },
+  "github_visibility": "private",
+  "authenticated_commit_links_verified": 9,
+  "presentation_discrepancies": "See presentations/README.md",
+  "unverified": [
+    "last trade fee",
+    "independent Strategy 2 actual fills",
+    "two real NH accounts simultaneously",
+    "physical mobile device",
+    "full raw-data research recreation"
+  ],
+  "markdown_relative_links_checked": 158,
+  "mermaid_diagrams_rendered": 3,
+  "root_and_week08_layouts": [
+    "1440px",
+    "390px"
+  ],
+  "tracked_submission_scan_includes_jsonl_and_binary_strings": true
+}
