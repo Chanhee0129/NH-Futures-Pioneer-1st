@@ -1,0 +1,107 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "confirmed_entry_count_matches",
+      "passed": true
+    },
+    {
+      "test": "confirmed_exit_count_matches",
+      "passed": true
+    },
+    {
+      "test": "entry_price_quantity_ZT_2026-12-07",
+      "passed": true
+    },
+    {
+      "test": "entry_price_quantity_MES_2026-12-08",
+      "passed": true
+    },
+    {
+      "test": "entry_price_quantity_ZT_2026-12-08",
+      "passed": true
+    },
+    {
+      "test": "entry_price_quantity_MES_2026-12-09",
+      "passed": true
+    },
+    {
+      "test": "exit_price_gross_ZT_2026-12-08",
+      "passed": true
+    },
+    {
+      "test": "exit_price_gross_ZT_2026-12-09",
+      "passed": true
+    },
+    {
+      "test": "exit_price_gross_MES_2026-12-09",
+      "passed": true
+    },
+    {
+      "test": "exit_price_gross_MES_2026-12-10",
+      "passed": true
+    },
+    {
+      "test": "gross_total_matches_operational_exits",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-07_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-07_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-07_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-07_MES_global",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-08_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-08_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-08_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-08_MES_global",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-09_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-09_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-09_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "signal_2026-12-09_MES_global",
+      "passed": true
+    },
+    {
+      "test": "download_csv_trade_count",
+      "passed": true
+    },
+    {
+      "test": "operational_source_and_frozen_inputs_unchanged",
+      "passed": true
+    }
+  ],
+  "protected_files": 40,
+  "ledger_sha256": "0616a8e3aeea78506dd0c948e4bbce3273ec5f95d9c33ed7142c40110567e15e"
+}

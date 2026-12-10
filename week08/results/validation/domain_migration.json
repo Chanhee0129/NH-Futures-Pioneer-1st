@@ -1,0 +1,113 @@
+{
+  "source": "https://futures-alpha-graph-team10.pages.dev",
+  "target": "https://semantic-alpha.pages.dev",
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "permanent_path_and_query_/",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/data/public.json?archive=1&asset=ZT",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?view=performance&pa=ZT&month=2026-12&pd=2026-12-08&period=month&metric=return",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-07&asset=MES",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-07&asset=ZT",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-08&asset=MES",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-08&asset=ZT",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-09&asset=MES",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-09&asset=ZT",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-10&asset=MES",
+      "passed": true
+    },
+    {
+      "test": "permanent_path_and_query_/?date=2026-12-10&asset=ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_legacy_snapshot_restored",
+      "passed": true
+    },
+    {
+      "test": "chromium_brand_title",
+      "passed": true
+    },
+    {
+      "test": "chromium_canonical",
+      "passed": true
+    },
+    {
+      "test": "chromium_og_identity",
+      "passed": true
+    },
+    {
+      "test": "chromium_preview_image",
+      "passed": true
+    },
+    {
+      "test": "chromium_twitter_large_preview",
+      "passed": true
+    },
+    {
+      "test": "chromium_legacy_performance_restored",
+      "passed": true
+    },
+    {
+      "test": "webkit_legacy_snapshot_restored",
+      "passed": true
+    },
+    {
+      "test": "webkit_brand_title",
+      "passed": true
+    },
+    {
+      "test": "webkit_canonical",
+      "passed": true
+    },
+    {
+      "test": "webkit_og_identity",
+      "passed": true
+    },
+    {
+      "test": "webkit_preview_image",
+      "passed": true
+    },
+    {
+      "test": "webkit_twitter_large_preview",
+      "passed": true
+    },
+    {
+      "test": "webkit_legacy_performance_restored",
+      "passed": true
+    }
+  ],
+  "legacy_project_deleted": false,
+  "preview_png_size": [
+    1200,
+    630
+  ],
+  "preview_sha256": "1f6f040eb24eeeba170b65bb6f6ec0f93ed4801cb74b2172a51edc2aac45d1c0"
+}
