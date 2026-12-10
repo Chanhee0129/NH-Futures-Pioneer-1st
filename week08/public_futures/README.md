@@ -1,19 +1,19 @@
 # Semantic Alpha 공개 관계 분석·투자 판단
 
-기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages용 정적 사이트다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **배포 대상은 이 폴더의 `dist/` 9개 파일뿐이다. 저장소 전체, 원래 `site.zip`, 운영 `runtime/`는 업로드하지 않는다.**
+기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages용 정적 사이트다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **배포 대상은 이 폴더의 `dist/` 14개 파일뿐이다. 저장소 전체, 원래 `site.zip`, 운영 `runtime/`는 업로드하지 않는다.**
 
 ## 구조
 
 ```text
 운영 원장 / 최초 판단 / 기존 보고서 (읽기만)
-  → export_public.py: 명시적으로 허용한 필드 + 검수된 LLM 요약
+  → export_public.py: 허용 필드 + 저장된 판단의 규칙 기반 설명
   → validate_public.py: 스키마·파일 목록·인증정보 검사
   → dist/: HTML + CSS + JavaScript + 공개 JSON/CSV
-  → Cloudflare Pages 정적 CDN
+  → Cloudflare Pages 정적 보존본 + Functions / D1 자동 동기화
   → 방문자 브라우저에서 날짜·상품·근거·차트 조회
 ```
 
-로컬 FastAPI 서버나 거래 API에 연결하는 브라우저 코드가 없다. Pages Functions, Worker, D1, KV, R2와 외부 폰트·분석 SDK도 사용하지 않는다. 로그인이나 앱 설치 없이 조회한다. 운영 PC 종료 중에는 마지막 업로드된 파일이 계속 제공된다. 새로운 기록의 동기화에는 운영 PC 전원·인터넷·Windows 로그인이 필요하다.
+브라우저는 로컬 FastAPI 서버나 NH 거래 API에 연결하지 않는다. Pages Functions와 D1은 인증된 개인 기록과 고정 Team 10 공개본을 제공한다. KV·R2·외부 폰트·분석 SDK는 사용하지 않는다. 로그인이나 앱 설치 없이 조회한다. 운영 PC 종료 중에는 마지막 업로드된 파일이 계속 제공된다. 새로운 기록의 동기화에는 운영 PC 전원·인터넷·Windows 로그인이 필요하다.
 
 ## 데이터와 성과
 
@@ -65,7 +65,7 @@ node public_futures/generate_qr.mjs
 powershell.exe -NoProfile -File public_futures/RegisterSync.ps1
 ```
 
-`FuturesAlphaGraph-PublicPages-Sync`라는 새 작업만 등록한다. 2시간마다 및 로그인 때 실행한다. 기존 E2A/NH 예약은 읽거나 수정하지 않는다. 변경이 없으면 배포를 건너뛰고, 하루 12회·최근 31일 450회 상한에서 중단한다. 무료 계정의 다른 프로젝트 사용량까지 통제하는 것은 아니다. 유료 자동 전환·결제 기능은 구현하지 않았다.
+`FuturesAlphaGraph-PublicPages-Sync`라는 새 작업만 등록한다. 2분마다 및 로그인 때 실행한다. 기존 E2A/NH 예약은 읽거나 수정하지 않는다. 변경이 없으면 배포를 건너뛰고, 정적 코드 배포는 하루 14회·최근 31일 450회 상한에서 중단한다. D1을 연결한 데이터 동기화는 Pages 재배포 없이 갱신한다. 무료 계정의 다른 프로젝트 사용량까지 통제하는 것은 아니다. 유료 자동 전환·결제 기능은 구현하지 않았다.
 
 작업 로그는 `private/sync.log`, 오류 요약은 `private/last_sync_status.json`이다. OAuth가 만료·취소되면 로컬에서 다시 로그인한다. 연결 복구 전에도 기존 공개 기록은 계속 남는다.
 
@@ -101,7 +101,7 @@ python -X utf8 -B public_futures/browser_network.py
 
 거래 성과·운영은 실제 모의체결의 KST 청산일별 순손익·월별 캘린더·기준자본 수익률·청산 시점 MDD를 제공합니다. 미확인 비용은 0으로 채우지 않습니다. 운영 장애와 별도 API 검증 제보는 분리하며 원본 로그를 공개하지 않습니다. [계산·분류·화면 검증 기준](PERFORMANCE_DESIGN.md)을 참고하세요.
 
-모바일 관계망은 좌우 3열을 유지합니다. 기본 보기에서 MES·ZT 각 6개 실제 후보를 노드로 펼치며 `candidates=1`로 공유합니다. `incidents_public.py`, `incident_reports.json`은 공개 데이터 생성에 필요합니다. 공유 미리보기 PNG를 포함해 배포 대상은 `dist/`의 정적 파일 9개입니다.
+모바일 관계망은 좌우 3열을 유지합니다. 기본 보기에서 MES·ZT 각 6개 실제 후보를 노드로 펼치며 `candidates=1`로 공유합니다. `incidents_public.py`, `incident_reports.json`은 공개 데이터 생성에 필요합니다. 공유 미리보기 PNG를 포함해 배포 대상은 `dist/`의 정적 파일 14개입니다.
 
 추가 검증: `node tests/test_performance.mjs`, `python -m unittest discover -s tests`, `python browser_performance.py`. 원본 로컬 증빙이 있는 환경에서는 `python audit_performance.py`로 대조합니다.
 
@@ -114,6 +114,15 @@ Semantic Alpha / EVENT-DRIVEN FUTURES RESEARCH. **관계 분석·투자 판단(T
 
 ## 주소 이전·공유 미리보기·QR
 
-공식 주소: https://semantic-alpha.pages.dev/ . site.json이 새 게시 대상이며 기존 동기화 작업은 같은 publish.py를 통해 새 프로젝트를 갱신한다. 이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않고 redirect/_redirects로 모든 경로를 새 주소에 301 연결한다. 날짜·상품·판단 스냅샷·성과 필터 쿼리를 유지한다.
+공식 주소: https://semantic-alpha.pages.dev/ . site.json이 새 게시 대상이며 기존 동기화 작업은 sync.py → team_sync.py를 통해 고정 Team 계정의 D1 자료를 갱신한다. 웹 코드 배포는 publish.py로 분리한다. 이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않고 redirect/_redirects로 모든 경로를 새 주소에 301 연결한다. 날짜·상품·판단 스냅샷·성과 필터 쿼리를 유지한다.
 
 공유 미리보기는 정적 Open Graph/Twitter 태그와 social-preview.png(1200×630)를 사용한다. 원본은 brand/social-preview.html이며 generate_preview.py는 선택적 이미지 제작 도구다. 일반 조회·동기화에 브라우저 설치가 필요하지 않다. 새 QR은 qr/Semantic_Alpha_QR.png 및 SVG다. 기존 발표 QR도 리디렉션을 통해 연결된다. verify_migration.py에서 경로·쿼리·공유 메타데이터를 검사한다.
+
+## 개인 계좌와 지속 동기화
+
+[인증·계정 격리·실행 범위·검증 안내](PERSONAL_SYNC.md). NH 키만 등록하면 새 거래가 시작되는 프로그램이 아니다. 기존 엔진이 저장하는 원장을 독립 프로세스가 동기화하며, 원래 거래 일정과 전략은 유지한다. 개인 연결 키·원본 LLM 요청/응답은 private/에만 저장하고 Git·정적 파일에서 제외한다.
+
+
+## 화면 접근성·날짜 조회
+
+상단 단일 해·달 스위치가 라이트·다크를 전환하고 브라우저에 선호를 보존한다. 라이트 모드의 텍스트는 #14243A / #475569, 활성 메뉴 #174A7E, 수익·매수 #C62828, 손실·매도 #2458B3이다. `personal/contrast_audit.py`가 실제 렌더링한 텍스트와 SVG 노드의 대비를 계산한다. 날짜는 YYYY-MM-DD 또는 8자리 직접 입력, 부분 검색, 기록 날짜가 강조된 캘린더로 선택한다. 기록이 없는 날짜를 임의로 만들지 않는다.

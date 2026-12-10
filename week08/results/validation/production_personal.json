@@ -1,0 +1,237 @@
+{
+  "all_pass": true,
+  "server": "https://semantic-alpha.pages.dev",
+  "checks": [
+    {
+      "name": "env_and_run_py_actual_upload",
+      "passed": true
+    },
+    {
+      "name": "production_read_key_login",
+      "passed": true
+    },
+    {
+      "name": "secure_http_only_strict",
+      "passed": true
+    },
+    {
+      "name": "first_three_actual_decisions",
+      "passed": true
+    },
+    {
+      "name": "actual_fills_and_pnl_present",
+      "passed": true
+    },
+    {
+      "name": "thesis_graph_errors_present",
+      "passed": true
+    },
+    {
+      "name": "second_real_data_upload",
+      "passed": true
+    },
+    {
+      "name": "production_read_key_login",
+      "passed": true
+    },
+    {
+      "name": "secure_http_only_strict",
+      "passed": true
+    },
+    {
+      "name": "anonymous_private_read_denied",
+      "passed": true
+    },
+    {
+      "name": "read_key_cannot_upload",
+      "passed": true
+    },
+    {
+      "name": "tenant_override_rejected",
+      "passed": true
+    },
+    {
+      "name": "cross_origin_rejected",
+      "passed": true
+    },
+    {
+      "name": "team_write_endpoint_absent",
+      "passed": true
+    },
+    {
+      "name": "past_history_deletion_rejected",
+      "passed": true
+    },
+    {
+      "name": "credential_field_rejected",
+      "passed": true
+    },
+    {
+      "name": "credential_not_in_uploaded_payload",
+      "passed": true
+    },
+    {
+      "name": "run_py_detached_auto_publisher",
+      "passed": true
+    },
+    {
+      "name": "automatic_new_records_without_redeploy",
+      "passed": true
+    },
+    {
+      "name": "past_decisions_preserved",
+      "passed": true
+    },
+    {
+      "name": "fills_unchanged",
+      "passed": true
+    },
+    {
+      "name": "explanations_automatically_added",
+      "passed": true
+    },
+    {
+      "name": "second_account_not_overwritten",
+      "passed": true
+    },
+    {
+      "name": "team_portfolio_not_modified",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_qr_default_public",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_private_real_records",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_fragment_removed",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_refresh_uncached",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_actual_gross",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_no_overflow",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_logout_clears_private",
+      "passed": true
+    },
+    {
+      "name": "chromium_390_no_script_errors",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_qr_default_public",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_private_real_records",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_fragment_removed",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_refresh_uncached",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_actual_gross",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_no_overflow",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_logout_clears_private",
+      "passed": true
+    },
+    {
+      "name": "chromium_1440_no_script_errors",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_qr_default_public",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_private_real_records",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_fragment_removed",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_refresh_uncached",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_actual_gross",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_no_overflow",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_logout_clears_private",
+      "passed": true
+    },
+    {
+      "name": "webkit_390_no_script_errors",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_qr_default_public",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_private_real_records",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_fragment_removed",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_refresh_uncached",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_actual_gross",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_no_overflow",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_logout_clears_private",
+      "passed": true
+    },
+    {
+      "name": "webkit_1440_no_script_errors",
+      "passed": true
+    }
+  ],
+  "initial_snapshots": 3,
+  "final_snapshots": 17,
+  "actual_saved_NH_records": true,
+  "new_NH_orders_executed": false,
+  "other_person_NH_credentials_tested": false,
+  "source": "isolated copies of actual saved NH simulation records",
+  "paid_plan_enabled": false
+}

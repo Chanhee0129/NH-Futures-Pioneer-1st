@@ -270,12 +270,25 @@ def export(source=DEFAULT_SOURCE, output=None):
     payload['days'].sort(key=lambda x:x['date'])
     payload['performance']=performance(payload['trades'],payload['dates'])
     from incidents_public import build_incidents
-    payload['incidents']=build_incidents(payload,previous)
+    payload['incidents']=build_incidents(payload,previous,source)
+    payload['dates']=sorted(set(payload['dates'])|{i['date'] for i in payload['incidents'] if i['scope']=='OPERATIONS'})
+    for d in payload['dates']:
+        if not any(x['date']==d for x in payload['days']):payload['days'].append(dict(date=d,cutoff=None,decisions=[],votes=[],review_available={}))
+    payload['days'].sort(key=lambda x:x['date'])
+    payload['performance']=performance(payload['trades'],payload['dates'])
+    # Explanation work runs only in this read-only publisher, never in orders.
+    from thesis_public import attach_explanations
+    try:
+        explanation_failures=attach_explanations(payload,previous,source)
+    except (OSError,ValueError,KeyError,TypeError):
+        payload['explanations']=previous.get('explanations',[])
+        explanation_failures=['provenance_unavailable']
+    payload['source_updated_at']=max([payload['source_updated_at']]+[h['recorded_at'] for h in history]+[i['last_at'] for i in payload['incidents'] if i['last_at']])
     # Final gate validates exact schema before writing any public files.
     from validate_public import validate_payload, validate_bundle
     validate_payload(payload)
     output.mkdir(parents=True, exist_ok=True)
-    for name in ['index.html','app.js','history.js','style.css','social-preview.png','_headers','404.html']:
+    for name in ['index.html','app.js','history.js','personal.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html']:
         shutil.copyfile(HERE/'web'/name,output/name)
     (output/'data').mkdir(exist_ok=True)
     (output/'data/public.json').write_text(canonical(payload)+'\n',encoding='utf-8')
@@ -295,6 +308,7 @@ def export(source=DEFAULT_SOURCE, output=None):
                     public_sha256=hashlib.sha256((output/'data/public.json').read_bytes()).hexdigest(),
                     latest=payload['performance'][-1], protected_sources_unchanged=True)
     (HERE/'private').mkdir(exist_ok=True)
+    (HERE/'private/explanation_status.json').write_text(canonical(dict(failed=explanation_failures,records=len(payload['explanations']))),encoding='utf8')
     (HERE/'private/export_evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:evidence[k] for k in ['trade_count','event_count','latest','protected_sources_unchanged']},ensure_ascii=False))
     return payload

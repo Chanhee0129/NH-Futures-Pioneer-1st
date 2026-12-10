@@ -7,4 +7,6 @@
   Strict-Transport-Security: max-age=31536000
   Cache-Control: public, max-age=0, must-revalidate
 /data/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  Cloudflare-CDN-Cache-Control: no-store

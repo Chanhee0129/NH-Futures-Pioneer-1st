@@ -1,0 +1,122 @@
+{
+  "server": "https://semantic-alpha-personal-check.pages.dev",
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "anonymous_cannot_read",
+      "passed": true
+    },
+    {
+      "name": "cross_origin_rejected",
+      "passed": true
+    },
+    {
+      "name": "test_account_created",
+      "passed": true
+    },
+    {
+      "name": "test_account_created",
+      "passed": true
+    },
+    {
+      "name": "test_account_created",
+      "passed": true
+    },
+    {
+      "name": "own_write_accepted",
+      "passed": true
+    },
+    {
+      "name": "own_write_accepted",
+      "passed": true
+    },
+    {
+      "name": "read_key_cannot_write",
+      "passed": true
+    },
+    {
+      "name": "anonymous_cannot_write",
+      "passed": true
+    },
+    {
+      "name": "write_key_not_browser_session",
+      "passed": true
+    },
+    {
+      "name": "read_login",
+      "passed": true
+    },
+    {
+      "name": "http_only_secure_strict",
+      "passed": true
+    },
+    {
+      "name": "read_login",
+      "passed": true
+    },
+    {
+      "name": "http_only_secure_strict",
+      "passed": true
+    },
+    {
+      "name": "own_read_isolated",
+      "passed": true
+    },
+    {
+      "name": "private_no_store",
+      "passed": true
+    },
+    {
+      "name": "own_read_isolated",
+      "passed": true
+    },
+    {
+      "name": "private_no_store",
+      "passed": true
+    },
+    {
+      "name": "tenant_query_cannot_override_identity",
+      "passed": true
+    },
+    {
+      "name": "forged_read_cookie_denied",
+      "passed": true
+    },
+    {
+      "name": "past_decision_cannot_be_overwritten",
+      "passed": true
+    },
+    {
+      "name": "past_decision_cannot_be_deleted",
+      "passed": true
+    },
+    {
+      "name": "stale_revision_rejected",
+      "passed": true
+    },
+    {
+      "name": "unallowlisted_credentials_rejected",
+      "passed": true
+    },
+    {
+      "name": "nested_unknown_fields_rejected",
+      "passed": true
+    },
+    {
+      "name": "script_payload_rejected",
+      "passed": true
+    },
+    {
+      "name": "concurrent_stale_write_rejected",
+      "passed": true
+    },
+    {
+      "name": "other_account_unchanged_after_attacks",
+      "passed": true
+    },
+    {
+      "name": "logout_removes_cookie",
+      "passed": true
+    }
+  ]
+}

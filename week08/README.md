@@ -77,7 +77,7 @@ python -X utf8 run.py --serve
 
 ## 공개 웹 최종 구성
 
-브랜드 **Semantic Alpha**, 서브타이틀 **EVENT-DRIVEN FUTURES RESEARCH**을 유지한다. 메뉴는 관계 분석·투자 판단(Trading Intelligence), 전략 비교·검증(Strategy Analysis), 거래 성과·운영(Performance & Operations)이다. 실제 이벤트 188개의 주제별 묶음·관계 후보 12개·MES와 ZT를 좌우 3열로 조회하며 모바일도 같은 구조다. 실제 모의거래 손익 캘린더와 8개 운영 장애 그룹, 별도의 검증된 API 제보 사례 5개를 제공한다. 비용 확인 3건의 순손익은 +$120.25이고 마지막 청산 비용이 없으므로 전체 순손익·수익률은 미확정이다. 계산 및 분류 기준은 [설계 문서](public_futures/PERFORMANCE_DESIGN.md)에 보존했다.
+브랜드 **Semantic Alpha**, 서브타이틀 **EVENT-DRIVEN FUTURES RESEARCH**을 유지한다. 메뉴는 관계 분석·투자 판단(Trading Intelligence), 전략 비교·검증(Strategy Analysis), 거래 성과·운영(Performance & Operations)이다. 실제 이벤트 188개의 주제별 묶음·관계 후보 12개·MES와 ZT를 좌우 3열로 조회하며 모바일도 같은 구조다. 실제 모의거래 손익 캘린더와 8개 운영 장애 그룹, 별도의 검증된 API 제보 사례 5개를 제공한다. 비용 확인 3건의 순손익은 +$120.25다. 전체 성과는 비용 전 +$442.50 / 기준 수익률 +0.4425%를 표시하며, 마지막 거래비용 미확인은 상세에 구분한다. 계산 및 분류 기준은 [설계 문서](public_futures/PERFORMANCE_DESIGN.md)에 보존했다.
 
 
 ## 새 공식 주소·PPT QR
@@ -85,3 +85,14 @@ python -X utf8 run.py --serve
 **[Semantic Alpha](https://semantic-alpha.pages.dev/)** · **[고해상도 QR PNG](qr/Semantic_Alpha_QR.png)** · **[QR SVG](qr/Semantic_Alpha_QR.svg)**
 
 이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않았으며 새 주소로 301 이동한다. 과거 날짜·상품·판단 시각·성과 필터 쿼리를 보존한다. 기존 QR도 계속 연결된다. 새 QR은 3,239px PNG 및 벡터 SVG다. Open Graph/Twitter 공유 이미지와 canonical URL, 배포 설정(site.json) 및 기존 자동 동기화의 목적지를 새 공식 주소로 통일했다.
+
+
+## 개인 기록 자동 동기화 · 최종 제출 범위
+
+[개인 계좌 연결·권한 분리·실행 안내](public_futures/PERSONAL_SYNC.md). QR은 로그인 없는 Team 10 공개 포트폴리오를 연다. 상단에서 개인 계좌로 전환하며 개인 데이터는 조회 키 인증 후에만 보인다. `.env.example`을 `.env`로 복사하고 본인의 `FAG_SOURCE_DIR`를 지정한 뒤 `python run.py --personal`을 실행하면 기존 운영 기록을 2분마다 자동 동기화한다. 출력되는 로컬 `view-link.txt`는 본인 전용이며 공개하지 않는다. 다른 사용자는 Cloudflare 계정이 필요 없다.
+
+사용자와 합의한 이번 범위는 **저장된 개인 판단·거래 기록의 자동 동기화와 조회**다. NH 키만 넣고 새 기간의 주문을 시작하는 기능은 아니다. 기존 엔진의 동결 날짜·전략·주문 권한을 변경하지 않았다. `run.py --verify`와 `--serve`는 계속 키 없이 독립 실행된다. NH 키·계좌번호·원본 LLM 입력/응답·연결 자격은 로컬에만 보관하며 Git과 배포 정적 파일에서 제외한다.
+
+공개/개인 데이터는 무료 Pages Functions와 별도 D1을 사용하며 과거 판단·설명·완료 체결의 삭제·변경과 타 계정 접근을 차단한다. 데이터 갱신에는 매일 재배포나 Codex 실행이 필요 없다. 원장 생성에는 운영 PC 및 기존 엔진 실행이 필요하다.
+
+상단 해·달 단일 스위치, 고대비 라이트 테마, 날짜 직접 입력·부분 검색·기록 날짜 캘린더를 제공한다. 성과 페이지는 비용 미확인 거래가 있으면 전체 표·곡선·승률·MDD를 비용 전 기준으로 표시하고 확인된 순손익은 구분한다. 현재 비용 전 +$442.50, 기준 수익률 +0.4425%, 비용 전 승률 75%, 비용 전 MDD 0%, 비용 확인 3건의 순손익 +$120.25다. 실제 계좌 자본 수익률이 아니며 미확인 비용은 추정하지 않는다.

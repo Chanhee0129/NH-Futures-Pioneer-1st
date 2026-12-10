@@ -1084,6 +1084,4326 @@
       "reason": "상세 사유 기록 없음"
     }
   ],
+  "explanations": [
+    {
+      "action": "UNDETERMINED",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-00016ac56a4bdd8f",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1는 당시 후행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. MES-2는 당시 후행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. MES 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-0088cd8d25dc2476",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 매수·매도 표가 상쇄되어 ZT 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-00a48f0e8533da23",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-038b9c3d2301ea1a",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-0628eb7b5267e1c0",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-a0161a9a03a2d584",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-088379c81f2c3622",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-0b590ace13d09c72",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계에서 방향 표가 발생하지 않아 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-5ec2c0c58c4cf75a",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-0f874278332ad9f0",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-ae265e07390bc368",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-11cf102dc06b1363",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-ae265e07390bc368",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-13505b5059d645af",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-13e393a2e6a7eab7",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "UNDETERMINED",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-16965d3070a01663",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1는 당시 선행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-1704e00ccdd3669b",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-186a73f6c4a8e356",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-1a0b6d25e7ce9593",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-1bd1ae72a8cc1397",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-1c04dc4315534b8e",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-1d3fde38ad623505",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-b893acfc16de4740",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-1e76558eef76c8d5",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-23af152e7143d35f",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-249f914b1281500c",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-2641b9b5f761acf2",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-2b510aad2c2f3d49",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계에서 방향 표가 발생하지 않아 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-2c45ba513eae0407",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-2c585259a7fb37f6",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-2d2a83aedee4b63a",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-fd1b17ffb1bba304",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-2da832853d6b01f2",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-2ff3011e886bf0da",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-327d572016c65c04",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-fd1b17ffb1bba304",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-33bb667a763d4708",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-34d6690a9e4aeda8",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-35c8cfe19f4b8923",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-35d2d6743ad8f4f8",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-b893acfc16de4740",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-3cb1b30ee8dff9f7",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-3e9976f4928fc659",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-3fbc14f3595d99dd",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-40ca0ce2200e05ce",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-49de21c81db4d150",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-4c7dbfc25e20c3a4",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-4e0c2088f1f60fe4",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-543be3473779b449",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-5776cc943dcc081c",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-586c0698d29a11d3",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5a24871beb143347",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "UNDETERMINED",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5b3827808ffd0273",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1는 당시 선행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "BUY",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5c182b483308000b",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 ZT 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5d15c276009f92a0",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-5d22edfa00bc6cf3",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5d9d433c6b068ceb",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-5ffcba665dc9b076",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-603640d90003a5ff",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-616a385f04b5bd0c",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 매수·매도 표가 상쇄되어 ZT 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-62d11214fa7cd7b3",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. ZT-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 ZT 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-63cd9bb299461e84",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-a246009acd7de062",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-6468411c6dbb604f",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-6485c06dd6ee75cd",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-6519cf3d198e097b",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-66f9e5dc50ddcd14",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-6c37acc0d0280811",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-6c40bcb7a4fe3a3a",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-6f048c26849c0ec6",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-6f34cc7c3e69acda",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-7125b0347ea448ce",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-72578a702eac8341",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-72b19c85f917d600",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-738a4d7f139660e1",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-73d5604526014087",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-78a975445c3f2fbb",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-7bfbbbc5605673c5",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-a246009acd7de062",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-7c2caaabecc582aa",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-7cbd912d6b50c1fb",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-7f758002b550a864",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "UNDETERMINED",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-82ac812e383cc005",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1는 당시 선행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-8391dac20301d3e7",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-847580fa59b1d945",
+      "mode": "RULES",
+      "snapshot_id": "H-b893acfc16de4740",
+      "source_hash": "b893acfc16de47401a7db8f595f5f965f9ef72f5aaeb03396cfa4225b781da06",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-89401fca66555a8b",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-896605038b3b8b57",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-8ec67b26cd289d56",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-95c1c06e31f28ca2",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-963aaee5ad66b6fc",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-96712d0d5831f1bb",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-96e0daf97fbd2ba2",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-96ec5d578ea884a9",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-9799bd6d72894baf",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-9955478922132ac2",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-99707880bd19e2e1",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-9c4212443e936759",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-9f772e582dc42fa3",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-9fa01d76d9fb8786",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-4944a38085fd40b9",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-9fe97c7c1606d2f1",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-a267c47718c71ae8",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-a9d460b79806cf5e",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-ab0025f2d19a71e9",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "BUY",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-acf1e345d026e894",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 ZT 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-af2c2cadee8f193a",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-b0a05e5201d123a8",
+      "mode": "RULES",
+      "snapshot_id": "H-a246009acd7de062",
+      "source_hash": "a246009acd7de0629b674e89434b6872cbbedd1106452b268a1154005a8a4156",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-4944a38085fd40b9",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-b168dd1e1e7579c6",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "BUY",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-b1fc23dd8b9047d7",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. ZT-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 ZT 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-b7a5fc5c29160d70",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-c7d92d017cf1a6fd",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-b89ded9a90a28372",
+      "mode": "RULES",
+      "snapshot_id": "H-c7d92d017cf1a6fd",
+      "source_hash": "c7d92d017cf1a6fdc11baf6c3e78fe1511efed5bbf978b15ee7017fbc48538ff",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 선정 관계가 없어 MES 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-ba6ce8b50630a4c5",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-bbb0da072af90a91",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-bd3f50742f99bc55",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-a0161a9a03a2d584",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-bda419419f46471c",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-bff67608d3da400e",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-c282fd23d0fdae58",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-c2a3bed6d43b36be",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-c317661f496605a5",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-c36f24c060ad8703",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-c486f1e28e09d24c",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-c5d3f2e1c483f47a",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-c1dcfc033131dcaa",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-c954bb6368153bd9",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-cd4dddfdc02c0dc0",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-fa14ba5cc4122497",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-cf7cf44f6fbaff82",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-b00a610a075ac482",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-d07ddf259307baba",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-d2ea26e3212d2f24",
+      "mode": "RULES",
+      "snapshot_id": "H-fa14ba5cc4122497",
+      "source_hash": "fa14ba5cc41224970d4972ec606a7121495b8485c7691b76ca840bfd626a67cd",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-d43c5eb4c35a4187",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-d46e708252f6684b",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 매수·매도 표가 상쇄되어 ZT 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-d6947385dbca44d5",
+      "mode": "RULES",
+      "snapshot_id": "H-fd1b17ffb1bba304",
+      "source_hash": "fd1b17ffb1bba30454c1d77202d7fb0bd05c803e2da1e8183b9366f6d01a6e4f",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-d7fe248b42fbfe8f",
+      "mode": "RULES",
+      "snapshot_id": "H-b00a610a075ac482",
+      "source_hash": "b00a610a075ac482f8b9d9c53ad3cd3101dbe16c83f6f3bfebff758ed74a02a5",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-de757281901a4523",
+      "mode": "RULES",
+      "snapshot_id": "H-a0161a9a03a2d584",
+      "source_hash": "a0161a9a03a2d584e6434cd636f69e7d8006bd03071d95d9523c296900912664",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "DOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-e19a1412c0663c21",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 선행 관측 하락 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-e2dcff7a4617ca1d",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-e63aaf48301a1e11",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-e450160fb6a9e986",
+      "mode": "RULES",
+      "snapshot_id": "H-e63aaf48301a1e11",
+      "source_hash": "e63aaf48301a1e11e532dcc01901aac97bdae2f9fef5adf527b80f1ed7263f59",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-e52ebd556574d7b1",
+      "mode": "RULES",
+      "snapshot_id": "H-4944a38085fd40b9",
+      "source_hash": "4944a38085fd40b9714d55f5ba24b807109d63513c02de805175c7e1e40e6dbc",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-e5a07d93382b85cd",
+      "mode": "RULES",
+      "snapshot_id": "H-ae265e07390bc368",
+      "source_hash": "ae265e07390bc36896d7b52b737a62c3a03c6c35c93ac0b5757e81f6d8709330",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-db5c7141aaee6e58",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-ea2f1cdb6080fbe0",
+      "mode": "RULES",
+      "snapshot_id": "H-db5c7141aaee6e58",
+      "source_hash": "db5c7141aaee6e5858946ea441c78f0e89db60735f82cf62512d3bb19f9ab26f",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "UNDETERMINED",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-ed08b37899e48d7b",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1는 당시 선행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "SELL",
+      "asset": "MES",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-ef18ffc47c1e8b2b",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. MES-2의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 MES 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "SELL",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-8456e14cbaf16a70",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "FLAT",
+          "vote": 0
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UP",
+          "vote": -1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-efa69c2a8397a267",
+      "mode": "RULES",
+      "snapshot_id": "H-8456e14cbaf16a70",
+      "source_hash": "8456e14cbaf16a70dcba059a3a095701c49dfb9eb8fafa8ae35c087d153b3218",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 선행 관측 변화 없음 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. ZT-2의 선행 관측 상승 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 -1에 따라 ZT 매도로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": -1
+    },
+    {
+      "action": "WAIT",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T18:07:02+09:00",
+      "generator": "rules-2",
+      "id": "X-f79f1677939e2dcc",
+      "mode": "RULES",
+      "snapshot_id": "H-c1dcfc033131dcaa",
+      "source_hash": "c1dcfc033131dcaa079d1bb07caf24a3f27ef11f0ec5d746a1c565bca6a5a300",
+      "strategy": "global",
+      "text": "해당 판단에 대응하는 공개 가능한 경제적 관계 요약은 미확인입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-fa9ef7b4738de8e6",
+      "mode": "RULES",
+      "snapshot_id": "H-1cfa3ab5eeeca4d9",
+      "source_hash": "1cfa3ab5eeeca4d963cbba0156465703911de9b7c72c04806a29552a5b45247b",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-fb3b611df6f30294",
+      "mode": "RULES",
+      "snapshot_id": "H-bc019b629f1c8043",
+      "source_hash": "bc019b629f1c8043ae28b46d8b92866f958ad23a519302b695bc90d919d979eb",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 매수·매도 표가 상쇄되어 ZT 관망으로 기록했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "UNDETERMINED",
+      "asset": "MES",
+      "basis_snapshot_id": "H-adc8b6c70170da24",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "필수 입력 미확인",
+          "trend": "UNKNOWN",
+          "vote": null
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-fb934833559ca15a",
+      "mode": "RULES",
+      "snapshot_id": "H-adc8b6c70170da24",
+      "source_hash": "adc8b6c70170da24383dbc68d16a402d3b94e4df6a6dcd071eb57c4b99a4956a",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1는 당시 후행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. MES-2는 당시 후행 관측 동일 시각 관측 충돌으로 표를 확정하지 못했습니다. MES 판단 불가: 필수 관측값 미확인으로 판단 보류. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": null
+    },
+    {
+      "action": "WAIT",
+      "asset": "ZT",
+      "basis_snapshot_id": "H-bc019b629f1c8043",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "ZT-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": -1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:29+09:00",
+          "llm_sign": "positive",
+          "mapping_sign": -1,
+          "relation": "ZT-2",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-fd8e2f9789defd67",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "global",
+      "text": "사전 경제적 관계 평가: 경기침체가 수요와 물가를 낮추면 추가 금리 인상 필요성이 줄어든다는 설명입니다. 물가가 높은 상태에서 침체가 나타나면 관계가 달라질 수 있다고 평가했습니다. 물가 압력이 지속되면 통화정책 긴축 가능성이 커진다는 경로를 제시했습니다. 노동시장과 기대인플레이션에 따라 반응의 크기와 시점이 달라질 수 있습니다. ZT-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매도 -1표입니다. ZT-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. 08:30:00 KST의 최초 관망 판단을 유지한 기록입니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 0
+    },
+    {
+      "action": "BUY",
+      "asset": "MES",
+      "basis_snapshot_id": "H-5ec2c0c58c4cf75a",
+      "evidence": [
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-1",
+          "statistical_sign": 1,
+          "status": "방향 표 확인",
+          "trend": "UNKNOWN",
+          "vote": 1
+        },
+        {
+          "evaluated_at": "2026-12-03T14:30:25+09:00",
+          "llm_sign": "negative",
+          "mapping_sign": -1,
+          "relation": "MES-2",
+          "statistical_sign": 1,
+          "status": "변화 없음",
+          "trend": "UNKNOWN",
+          "vote": 0
+        }
+      ],
+      "frozen_at": "2026-12-06T22:42:21+09:00",
+      "generated_at": "2026-12-10T17:50:54+09:00",
+      "generator": "rules-1",
+      "id": "X-ffb4b1bf904bc963",
+      "mode": "RULES",
+      "snapshot_id": "H-5ec2c0c58c4cf75a",
+      "source_hash": "5ec2c0c58c4cf75a4e9ea2bca25ea463a96b8f85da100cd56b442e205e636e11",
+      "strategy": "per_product",
+      "text": "사전 경제적 관계 평가: 물가 변화가 통화정책과 수요를 거쳐 경기침체 가능성에 영향을 줄 수 있다는 간접 경로입니다. 정책·고용·공급 충격에 따라 효과가 달라져 관계 강도를 중간으로 평가했습니다. 경기 둔화와 금리 인하가 통화정책 대응으로 연결될 수 있다는 설명입니다. 선제적 완화나 외부 충격 등 다른 경로도 있어 필연적인 관계로 보지는 않았습니다. MES-1의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 매수 +1표입니다. MES-2의 관측 방향 미확인 상황에서 저장된 통계·상품 연결 부호를 적용한 결과는 0표입니다. 선정 관계의 표를 동일한 비중으로 합산한 순표 +1에 따라 MES 매수로 확정했습니다. 이는 전략 신호이며 주문·체결 여부는 실행 기록에서 구분합니다.",
+      "votes": 1
+    }
+  ],
   "history": [
     {
       "comparison": "통계 단독 전략의 해당 운영일 비교 결과는 저장되지 않았습니다. 상품별 2쌍과 전체 2쌍은 모두 LLM 관계 선정 전략입니다.",
@@ -10942,6 +15262,22 @@
       "category": "API_RESPONSE",
       "count": 1,
       "date": "2026-12-08",
+      "id": "I-4d83a86909bae744",
+      "impact": "해당 호출 실패 · 개별 주문·체결에 미친 영향은 미확인",
+      "last_at": "2026-12-08T22:45:01+09:00",
+      "resolution": "같은 대상의 후속 정상 응답 확인 · 원인 및 조치 미확인",
+      "scope": "OPERATIONS",
+      "status": "후속 응답 정상",
+      "system": "NH",
+      "target": "NH 예탁 조회",
+      "title": "HTTP 401 응답 · 원인 미확정"
+    },
+    {
+      "asset": null,
+      "at": "2026-12-08T22:45:01+09:00",
+      "category": "API_RESPONSE",
+      "count": 1,
+      "date": "2026-12-08",
       "id": "I-6127b7876a8c45c6",
       "impact": "해당 복구 조회 실패 · 체결 영향 미확인",
       "last_at": "2026-12-08T22:45:01+09:00",
@@ -13169,7 +17505,7 @@
     }
   ],
   "positions": [],
-  "published_at": "2026-12-10T17:28:15+09:00",
+  "published_at": "2026-12-10T18:53:26+09:00",
   "reference_usd": 100000,
   "relations": [
     {
