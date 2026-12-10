@@ -38,14 +38,23 @@
 
 ```mermaid
 flowchart TB
-    A["Kalshi 경제 이벤트·과거 확률 수집"] --> B["데이터 품질·유동성 검사"]
-    B --> C["선행 A → 후행 B 후보 생성"]
-    C --> D["Granger 검정·통계 순위·A→B 부호"]
-    D --> E["LLM: 경제적 개연성 평가·후보 재정렬"]
-    E --> F["후행 B → 선물 F 사전 매핑"]
-    F --> G["관계 선정·전략 구성"]
-    G --> H["백테스트·기준선·비교 검증"]
-    H --> I["운영 전략·매핑·LLM 평가 동결"]
+    subgraph candidates["① 데이터 수집과 후보 생성"]
+        direction LR
+        A["Kalshi 경제 이벤트의<br/>과거 확률 수집"] --> B["데이터 품질·<br/>유동성 검사"]
+        B --> C["선행 A → 후행 B<br/>관계 후보 생성"]
+    end
+    subgraph ranking["② 관계 평가와 선물 연결"]
+        direction LR
+        D["Granger 검정<br/>통계 순위·A→B 부호 산출"] --> E["LLM으로 경제적 개연성 평가<br/>후보 순위 재정렬"]
+        E --> F["후행 B → 선물 F<br/>사전 매핑"]
+    end
+    subgraph freeze["③ 전략 검증과 동결"]
+        direction LR
+        G["관계 선정·<br/>전략 구성"] --> H["백테스트·<br/>기준선과 비교"]
+        H --> I["운영 전략·매핑·<br/>LLM 평가 동결"]
+    end
+    candidates --> ranking --> freeze
+
     classDef quant fill:#eaf2fa,stroke:#174a7e,color:#14243a;
     classDef semantic fill:#f1edf8,stroke:#6554a4,color:#342b51;
     class D,H quant;
@@ -58,30 +67,56 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    A["당일 Kalshi 확률 관측"] --> B["시각·신선도·중복·가격 충돌 검사"]
-    B --> C["동결된 경제 관계·전략 적용"]
-    C --> D["통계 부호 기반 관계별 표 계산"]
-    D --> E["상품별 순표 합산"]
-    E --> F{"매수 / 매도 / 관망 / 판단 불가"}
-    F -->|매수·매도| G["계좌·포지션·주문 상태·위험관리 검사"]
-    G -->|조건 통과| H["NH REST API 모의주문"]
-    H --> I["실제 체결·청산 확인"]
-    I --> J["손익·오류·복구 이력 저장"]
-    F -->|관망·판단 불가| J
-    G -->|조건 미충족| J
+    subgraph observe["① 당일 데이터 확인"]
+        direction LR
+        A["당일 Kalshi<br/>확률 관측"] --> B["시각·신선도·중복·<br/>가격 충돌 검사"]
+        B --> C["동결된 경제 관계·<br/>전략 적용"]
+    end
+    subgraph signal["② 상품별 매매 판단"]
+        direction LR
+        D["통계 부호로<br/>관계별 표 계산"] --> E["상품별<br/>순표 합산"]
+        E --> F{"매매 방향<br/>판단"}
+    end
+    subgraph orders["③ 위험관리와 주문"]
+        direction LR
+        G["계좌·포지션·주문 상태<br/>및 위험관리 검사"] -->|통과| H["NH REST API<br/>모의주문"]
+        H --> I["체결·청산<br/>확인"]
+        G -->|미충족| K["주문 생략"]
+    end
+    J["손익·오류·복구 이력 저장"]
+    observe --> signal
+    signal -->|매수·매도| orders
+    signal -->|관망·판단 불가| J
+    orders --> J
+
     classDef quant fill:#eaf2fa,stroke:#174a7e,color:#14243a;
     classDef execution fill:#e8f4ef,stroke:#167d67,color:#163c32;
     class D,E quant;
     class G,H,I execution;
 ```
 
-```text
-관계별 표 vᵢ = sign(선행 이벤트 확률 변화)
-             × A→B 통계 부호 × B→F 사전 매핑 부호
+#### 관계별 표와 상품별 매매 신호
 
-상품별 순표 V = Σ vᵢ  (해당 전략이 선정한 관계만 합산)
-V > 0: 매수   |   V < 0: 매도   |   V = 0: 관망
-```
+**① 관계별 표**　선행 이벤트 $A$의 현재 확률에서 직전 관측 확률을 뺀 값을 $\Delta p_i$라고 하면, 관계 $i$의 표는 다음과 같습니다.
+
+$$
+v_i = \operatorname{sgn}(\Delta p_i) \cdot s_i^{A \to B} \cdot m_i^{B \to F}
+$$
+
+$s_i^{A \to B}$는 선행 이벤트 $A$와 후행 이벤트 $B$ 사이의 통계적 부호이고, $m_i^{B \to F}$는 후행 이벤트 $B$와 선물 $F$ 사이에 미리 정한 방향 부호입니다. 두 부호는 각각 $+1$ 또는 $-1$입니다. 확률 변화가 없으면 해당 관계의 표는 $0$입니다.
+
+**② 상품별 매매 신호**　선물 $F$에 대해 전략이 선정한 관계 집합 $\mathcal{R}_F$의 표만 더합니다. 매수표와 매도표가 상쇄되면 관망합니다.
+
+$$
+V_F = \sum_{i \in \mathcal{R}_F} v_i,
+\qquad
+\text{신호}(F) =
+\begin{cases}
+\text{매수} & V_F > 0 \\
+\text{관망} & V_F = 0 \\
+\text{매도} & V_F < 0
+\end{cases}
+$$
 
 필수 관측·매핑 검증 실패 시 표를 임의로 0으로 바꾸지 않고 판단 불가로 처리합니다. 전체 후보가 10개 미만이거나 상품별 2쌍을 확보하지 못하면 해당 조건에 따라 판단을 중단합니다. Strategy 2에서 선정 관계가 없는 상품은 관망이며, 선정 관계가 모두 종료된 경우는 `INACTIVE`로 구분합니다. [실제 투표·판단 구현](week08/strategies/strategy1/nh_3day/strategy.py)
 
