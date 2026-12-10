@@ -5,9 +5,11 @@ __pycache__/
 .env
 artifacts/*
 
-# Local deployment bindings and integration-test state
+# Deployment bindings and integration state stay local.
 wrangler.jsonc
+personal/wrangler.jsonc
 personal/.wrangler/
 personal/preview/
+.state/
 .env.*
 !.env.example

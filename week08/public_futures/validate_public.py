@@ -5,7 +5,9 @@ import re
 from pathlib import Path
 
 SHAPES = {
-    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history networks incidents',
+    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history networks incidents explanations',
+    'explanations':'id snapshot_id asset strategy source_hash basis_snapshot_id generated_at generator mode text action votes frozen_at evidence',
+    'explanation_evidence':'relation trend vote status statistical_sign mapping_sign llm_sign evaluated_at',
     'days': 'date cutoff decisions votes review_available',
     'decisions': 'asset strategy action votes',
     'votes': 'id vote',
@@ -43,7 +45,7 @@ def validate_payload(data):
     exact(data, 'root')
     assert data['mode']=='NH_DEMO' and data['schema_version']==3
     assert data['reference_usd']==100000
-    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks','incidents']:
+    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks','incidents','explanations']:
         if not isinstance(data[name],list):
             raise ValueError('Expected array')
         for row in data[name]:
@@ -60,6 +62,27 @@ def validate_payload(data):
         for k in ['target','title','impact','resolution','status']:
             assert isinstance(i[k],str) and 0<len(i[k])<=240
     assert len({h['id'] for h in data['history']})==len(data['history'])
+    history={h['id']:h for h in data['history']}
+    assert len({x['id'] for x in data['explanations']})==len(data['explanations'])
+    for x in data['explanations']:
+        h=history[x['snapshot_id']]
+        d=next(d for d in h['decisions'] if d['asset']==x['asset'] and d['strategy']==x['strategy'])
+        assert re.fullmatch(r'X-[a-f0-9]{16}',x['id'])
+        assert x['mode']=='RULES' and x['generator'] in {'rules-1','rules-2','rules-3'}
+        assert x['source_hash']==h['source_hash'] and x['frozen_at']==h['selection_frozen_at']
+        assert x['action']==d['action'] and x['votes']==d['votes']
+        assert isinstance(x['text'],str) and 0<len(x['text'])<8000
+        assert x['generated_at'].endswith('+09:00')
+        basis=history.get(x['basis_snapshot_id'])
+        if basis:assert basis['date']==h['date'] and basis['cutoff']==d['basis_cutoff']
+        for e in x['evidence']:
+            exact(e,'explanation_evidence')
+            assert basis and e['relation'] in d['selected']
+            r=next(r for r in basis['relations'] if r['id']==e['relation'])
+            assert e['vote']==r['vote'] and e['statistical_sign']==r['statistical_sign'] and e['mapping_sign']==r['mapping_sign']
+            assert e['llm_sign']==r['llm_sign'] and e['status']==r['status']
+            assert e['trend'] in {'UP','DOWN','FLAT','UNKNOWN'}
+            if e['evaluated_at']:assert e['evaluated_at']<=h['cutoff']
     networks={n['id']:n for n in data['networks']}
     assert len(networks)==len(data['networks'])
     for n in networks.values():

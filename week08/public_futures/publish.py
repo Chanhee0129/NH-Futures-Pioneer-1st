@@ -1,6 +1,6 @@
 """Build, validate and deploy only the public allowlist to Cloudflare Pages.
 
-No Workers/Functions, domain purchases, payment, or subscription API exists here.
+Pages Functions and D1 are included. No domain purchase, payment, or subscription API is called.
 Authentication belongs to Wrangler's local OAuth store, never the public bundle.
 """
 import argparse
@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -21,6 +22,33 @@ from validate_public import validate_bundle
 PRIVATE=HERE/'private'
 PROJECT=read(HERE/'site.json')['project']
 VERIFY_AGENT='FuturesAlphaGraphDeploymentVerifier/1.0'
+
+
+@contextmanager
+def local_lock(path):
+    """OS releases the lock after a crash; never blocks a trading process."""
+    path.parent.mkdir(parents=True,exist_ok=True)
+    lock=path.open('a+b');acquired=False
+    try:
+        if os.name=='nt':
+            import msvcrt
+            lock.seek(0)
+            # Reading another owner's Windows-locked byte raises PermissionError.
+            # Inspect file size before attempting the non-blocking lock instead.
+            if path.stat().st_size==0:lock.write(b'0');lock.flush()
+            lock.seek(0)
+            try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1);acquired=True
+            except OSError:pass
+        else:
+            import fcntl
+            try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);acquired=True
+            except OSError:pass
+        yield acquired
+    finally:
+        if acquired:
+            if os.name=='nt':lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+            else:fcntl.flock(lock,fcntl.LOCK_UN)
+        lock.close()
 
 
 def run_wrangler(args, timeout=300):
@@ -47,6 +75,8 @@ def fingerprint():
     for p in sorted((HERE/'dist').rglob('*')):
         if p.is_file() and p.name!='public.json':
             dig.update(p.relative_to(HERE/'dist').as_posix().encode());dig.update(p.read_bytes())
+    for p in sorted([HERE/'wrangler.jsonc',*(HERE/'functions').rglob('*.js'),*(HERE/'lib').glob('*')]):
+        if p.is_file():dig.update(p.relative_to(HERE).as_posix().encode());dig.update(p.read_bytes())
     return dig.hexdigest()
 
 
@@ -54,10 +84,10 @@ def verify(url):
     if not re.fullmatch(r'https://[a-z0-9-]+\.pages\.dev',url):
         raise ValueError('Expected a permanent Cloudflare Pages HTTPS URL')
     evidence=[]
-    for name in ['index.html','app.js','history.js','style.css','social-preview.png','data/public.json','data/trades.csv']:
+    for name in ['index.html','app.js','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','data/public.json','data/trades.csv']:
         # Pages redirects /index.html with 308, unsupported by Python 3.10 urllib.
         path='/' if name=='index.html' else '/'+name
-        with urlopen(Request(url+path,headers={'Cache-Control':'no-cache','User-Agent':VERIFY_AGENT}),timeout=30) as response:
+        with urlopen(Request(url+path+'?verify='+hashlib.sha256((HERE/'dist'/name).read_bytes()).hexdigest()[:12],headers={'Cache-Control':'no-cache','User-Agent':VERIFY_AGENT}),timeout=30) as response:
             blob=response.read();local=(HERE/'dist'/name).read_bytes()
             evidence.append(dict(path=name,status=response.status,sha256=hashlib.sha256(blob).hexdigest(),
                                  matches_local=blob==local,csp=response.headers.get('Content-Security-Policy'),
@@ -90,21 +120,15 @@ def finalize_existing(project,stamp=None):
     return state
 
 
-def main(create=False,force=False,project=PROJECT):
+def main(create=False,force=False,project=PROJECT,source=None):
     if project!=PROJECT or project not in {'semantic-alpha','semantic-alpha-research'}:
         raise ValueError('Unexpected deployment project')
     PRIVATE.mkdir(exist_ok=True)
-    lock=(PRIVATE/'publish.lock').open('a+b')
-    import msvcrt
-    lock.seek(0)
-    if lock.read(1)==b'':lock.write(b'0');lock.flush()
-    lock.seek(0)
-    try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-    except OSError:print('Another synchronization is running');return
-    try:
+    with local_lock(PRIVATE/'publish.lock') as acquired:
+        if not acquired:return 'busy'
         state=read(PRIVATE/'deployment.json',{})
         previous=(HERE/'dist/data/public.json').read_bytes() if (HERE/'dist/data/public.json').exists() else None
-        export()
+        export(**({'source':source} if source else {}))
         validate_bundle(HERE/'dist')
         stamp=fingerprint()
         if not force and state.get('project')==project and state.get('fingerprint')==stamp:
@@ -127,11 +151,11 @@ def main(create=False,force=False,project=PROJECT):
             export_evidence.update(public_sha256=expected,publication_unchanged=True)
             (PRIVATE/'export_evidence.json').write_text(json.dumps(export_evidence,ensure_ascii=False,indent=2),encoding='utf-8')
             (PRIVATE/'last_sync_status.json').write_text(json.dumps(dict(ok=True,at=datetime.now(KST).isoformat(),result='unchanged_skipped')),encoding='utf-8')
-            print('No public changes; deployment skipped');return
+            print('No public changes; deployment skipped');return 'unchanged'
         now=datetime.now(KST)
         attempts=read(PRIVATE/'deployment_attempts.json',[])
         attempts=[x for x in attempts if datetime.fromisoformat(x)>now-timedelta(days=31)]
-        if len(attempts)>=450 or sum(x[:10]==now.date().isoformat() for x in attempts)>=12:
+        if len(attempts)>=450 or sum(x[:10]==now.date().isoformat() for x in attempts)>=14:
             raise RuntimeError('Local free-plan publication budget reached; no paid fallback')
         if create:
             # Wrangler 4.172 defaults NEW projects to Workers. Explicitly retain Pages.
@@ -139,10 +163,14 @@ def main(create=False,force=False,project=PROJECT):
         attempts.append(now.isoformat())
         (PRIVATE/'deployment_attempts.json').write_text(json.dumps(attempts),encoding='utf-8')
         run_wrangler(['pages','deploy',str(HERE/'dist'),'--project-name',project,'--branch','main',
-                      '--commit-dirty=true','--commit-message','Public read-only research snapshot','--force'])
-        finalize_existing(project,stamp)
-    finally:
-        lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1);lock.close()
+                      '--commit-dirty=true','--commit-message','Public read-only research snapshot','--force','--cwd',str(HERE)])
+        import time
+        for attempt in range(6):
+            try:finalize_existing(project,stamp);break
+            except (RuntimeError,OSError):
+                if attempt==5:raise
+                time.sleep(4)
+        return 'published'
 
 
 if __name__=='__main__':

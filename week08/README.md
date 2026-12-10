@@ -153,10 +153,11 @@ xychart-beta
 
 | 구분 | 게시 방식과 주기 |
 |---|---|
-| `main` 제출 보존본 | [예약 설정](public_futures/RegisterSync.ps1)은 로그인 시와 **2시간 간격**으로 정적 Pages 게시를 확인한다. [정적 JSON·CSV](public_futures/dist/)를 읽는 구성이다 |
-| 최신 배포 운영본 | **120초 간격**의 별도 감시 작업이 변경을 확인하고 인증된 Pages Functions를 통해 D1에 동기화한다. 웹 새로고침은 최신 공개 기록과 업데이트 시각을 조회한다 |
+| 발표일 운영 Observer | [별도 운영 래퍼](operations/README.md)가 **35초마다** 저장 원장을 확인하고 인증된 Pages Functions·D1에 변경분을 게시한다 |
+| 웹 화면 | 보이는 Team 10 탭은 **45초마다** 조회하며 새로고침 버튼은 캐시 없이 최신 기록을 읽는다. 개인 NH 직접 조회는 자동 재인증하지 않는다 |
+| 일반 개인 기록 업로더 | `python run.py --personal`은 본인 엔진이 저장한 기록을 **120초마다** 확인한다. 주문을 실행하지 않는다 |
 
-두 구성은 같지 않으며 `main`의 `run.py`에는 배포 운영본의 감시 작업이 연결돼 있지 않다. 새 기록의 게시에는 운영 PC 전원·로그인·인터넷 연결이 필요하지만 마지막 게시 기록은 PC 없이 조회할 수 있다. 키·Secret·토큰·계좌번호, 원장 DB, 원시 호가·분봉·계약 원문·LLM 원문은 공개 데이터에서 제외한다. [공개 범위](public_futures/MARKET_DATA_REVIEW.md)
+`main`에도 위 구현을 포함했다. 이전 예약 등록 스크립트는 별도 2분 방식이며 발표일 Observer와 중복 등록하지 않는다. 새 기록의 게시에는 운영 PC 전원·로그인·인터넷 연결이 필요하지만 마지막 게시 기록은 PC 없이 조회할 수 있다. 키·Secret·토큰·계좌번호, 원장 DB, 원시 호가·분봉·계약 원문·LLM 원문은 공개 데이터에서 제외한다. [공개 범위](public_futures/MARKET_DATA_REVIEW.md)
 
 ### Semantic Alpha에서 확인하는 세 화면
 
@@ -174,11 +175,11 @@ xychart-beta
 
 ![비용 전 손익과 확인된 순손익을 구분한 최신 라이트 모드 성과 화면](screenshots/readme/performance_chromium_1440_light.png)
 
-PC·모바일과 라이트·다크 모드를 지원한다. [모바일 판단 화면](screenshots/readme/desk_webkit_390_dark.png) · [모바일 성과 화면](screenshots/readme/performance_webkit_390_light.png). QR 접속은 로그인 없이 Team 10을 기본 표시한다. 배포 사이트의 개인 포트폴리오 연결은 별도 기능이며, 이번 점검에서 타인의 새 키로 인증·잔고·체결 조회를 재검증하지 않았다. `week08/run.py`의 지원 기능으로 간주하지 않는다.
+PC·모바일과 라이트·다크 모드를 지원한다. [모바일 판단 화면](screenshots/readme/desk_webkit_390_dark.png) · [모바일 성과 화면](screenshots/readme/performance_webkit_390_light.png). QR 접속은 로그인 없이 Team 10을 기본 표시한다. 개인 포트폴리오는 계좌 연동 키와 NH 모의 App Key·Secret 조회를 지원하는 서버 소스를 포함한다. 직접 조회는 성과 화면만 제공하며 주문·Thesis를 생성하지 않는다. 인증·계정 격리는 로컬 D1과 모의 NH 응답으로 검사했고, 새 개인 키의 실제 NH 인증은 재검증하지 않았다. [연동 범위](public_futures/NH_PERSONAL.md)
 
 ## 6. 운영 오류와 개선 과정
 
-[공개 운영 이벤트](public_futures/dist/data/public.json)와 [운영 변경 기록](strategies/strategy1/nh_3day/AMENDMENTS.md)에 근거해 장애와 정상적인 거래 차단을 구분했다. `main` 보존 데이터에서 중복 시도를 묶은 운영 이슈는 **8개 그룹**이다. 최신 배포 데이터는 **9개 그룹**으로, 12/8 22:45:01 KST 예탁 조회 HTTP 401 기록 1개가 추가됐다. 후속 정상 응답은 확인됐지만 원인과 체결 영향은 미확정이다. 아래 표는 현상별로 묶었으므로 행 수가 장애 건수는 아니다.
+[공개 운영 이벤트](public_futures/dist/data/public.json)와 [운영 변경 기록](strategies/strategy1/nh_3day/AMENDMENTS.md)에 근거해 장애와 정상적인 거래 차단을 구분했다. 중복 시도를 묶은 운영 이슈는 **9개 그룹**이다. 기존 8개 그룹에 12/8 22:45:01 KST 예탁 조회 HTTP 401 기록 1개가 추가됐다. 후속 정상 응답은 확인됐지만 원인과 체결 영향은 미확정이다. 아래 표는 현상별로 묶었으므로 행 수가 장애 건수는 아니다.
 
 | 날짜·현상 | 대응과 확인된 결과 | 확인할 수 없는 부분 |
 |---|---|---|
@@ -188,7 +189,7 @@ PC·모바일과 라이트·다크 모드를 지원한다. [모바일 판단 화
 | 12/08 ZT 실행 검증 예외 | 해당 시도를 중단했다. 같은 날 12:22에 후속 매도 체결을 확인했다 | 후속 체결만으로 앞선 예외의 원인이나 해결 방법은 확인 불가 |
 | 12/09 MES 호가 변경으로 송신 전 차단 | 가격을 추격하지 않은 것은 정상 동작이다. 독립 감사에서 두 번의 `ValueError`에 차단 사유가 빠진 기록 문제를 확인했다 | 사유를 남기도록 운영 코드까지 수정됐는지는 확인 불가 |
 
-12월 4일의 [별도 API 검토 5건](public_futures/incident_reports.json)은 운영 이슈와 분리했다. 따라서 제출 보존본은 8+5=13개, 배포본은 9+5=14개이며 모두 NH API 결함 건수를 뜻하지 않는다. 예를 들어 인증 누락을 거절한 서버 동작은 정상이고, 개선 제안은 SDK의 오류 설명에 관한 것이다. 제보 접수나 제공자의 수정 반영 여부는 확인 불가다.
+12월 4일의 [별도 API 검토 5건](public_futures/incident_reports.json)은 운영 이슈와 분리했다. 따라서 공개 기록은 운영 9+검토 5=14개이며 모두 NH API 결함 건수를 뜻하지 않는다. 예를 들어 인증 누락을 거절한 서버 동작은 정상이고, 개선 제안은 SDK의 오류 설명에 관한 것이다. 제보 접수나 제공자의 수정 반영 여부는 확인 불가다.
 
 ## 7. 실행 방법과 검증 환경
 
@@ -236,10 +237,10 @@ paper:
 
 | 설정 | 언제, 어떻게 쓰는가 |
 |---|---|
-| `week08/.env` (선택) | 경로 변수를 한곳에 기록하려면 [.env.example](.env.example)을 같은 폴더에 `.env`로 복사한다. 현재 Python 코드는 이 파일을 자동으로 읽지 않는다. 기본 YAML 경로를 쓰면 추가 설정이 없다. 별도 경로에 보관했다면 같은 PowerShell 세션에서 `$env:NH_CONFIG_FILE = 'D:\설정폴더\nh-config.yaml'`처럼 실제 절대경로를 지정한다. |
+| `week08/.env` (선택) | 경로 변수를 한곳에 기록하려면 [.env.example](.env.example)을 같은 폴더에 `.env`로 복사한다. `run.py`는 이 파일을 자동으로 읽는다. 기본 `SEMANTIC_ALPHA_MODE=personal`은 기록 업로드만 하며, 명시한 `--verify`·`--analyze`·`--strategy`·`--serve`는 업로더를 시작하지 않는다. 별도 경로에 보관했다면 같은 PowerShell 세션에서 `$env:NH_CONFIG_FILE = 'D:\설정폴더\nh-config.yaml'`처럼 실제 절대경로를 지정한다. |
 | `OPENAI_API_KEY` (선택) | [독립 LLM 검토](strategies/strategy1/nh_3day/reviewer.py)를 새로 호출할 때만 쓴다. 프로세스 환경변수를 먼저 읽고, 없으면 `week08/.local/openai.env`에서 `OPENAI_API_KEY=` 오른쪽의 값을 읽는다. 저장된 판단을 재생할 때는 필요 없다. |
 
-실제 키는 개인 실행 환경에만 보관하고 예시 파일·스크린샷·커밋에 포함하지 않는다. `.env`와 `.local/`은 [Git 제외 목록](.gitignore)에 있다. **개인 키를 설정해도 `run.py`로 새 거래일의 모의주문을 시작할 수는 없다.** 제출 운영 엔진의 진입일은 **2026-12-07–12-09**, 최종 청산일은 **12-10**으로 동결돼 있다. 이를 확장하는 `run.py` 옵션은 없으며, 12/11 이후 개인 계좌 신규 거래는 미지원·실행 미검증이다. [날짜 제한](strategies/strategy1/nh_3day/common.py)
+실제 키는 개인 실행 환경에만 보관하고 예시 파일·스크린샷·커밋에 포함하지 않는다. `.env`와 `.local/`은 [Git 제외 목록](.gitignore)에 있다. **키 입력만으로 신규 거래가 활성화되지는 않는다.** 전략 원본의 12/7–9 진입·12/10 청산 날짜는 보존했다. [12/11 운영 래퍼](operations/README.md)는 별도 비공개 사본에 12/11 진입·12/14 청산을 적용하며 동결 근거·본인 계좌 검증·안전성 증빙이 모두 있어야 활성화된다. `python run.py --demo prepare --demo-source "승인된 원본 nh_3day 경로"` → `--demo precheck` → `--demo arm` → `--demo status`가 지원된다. 운영 의존성은 `python -m pip install -r operations/requirements.txt`로 설치한다. 실제 시작은 승인된 사본에서 `--demo worker`이며 이번 통합 검증에서는 실행하지 않았다. 다른 날짜·다른 사용자 키만으로 거래하는 범용 기능은 미지원이다.
 
 운영 코드의 실제 진입점은 다음과 같다. 현재 위치는 `week08`이며, Windows에서 먼저 `python -m pip install -r strategies/strategy1/nh_3day/requirements.txt`로 운영 의존성을 설치한다. 아래 `worker`는 사전 조건을 충족한 기존 운영용 명령으로, 신규 사용자용 실행 안내와 구분한다.
 
@@ -253,7 +254,7 @@ paper:
 
 ### 실행 환경과 검증 범위
 
-검산 항목별 결과와 확인하지 못한 범위는 [최종 검증 기록](results/FINAL_REPORT.md)에 정리했다.
+기존 [최종 검증 기록](results/FINAL_REPORT.md)과 이후 [소스 통합 검증](docs/FINAL_INTEGRATION.md)을 구분한다. 체결 값은 보존하고 [월물·시간 예외](results/actual_demo_trade_context.csv), [일별 집계](results/actual_demo_daily.csv), [12/9–10 체결 대조](results/ACTUAL_TRADES_DEC09_10.md)를 보완했다.
 
 | 구분 | 확인한 환경과 증빙 |
 |---|---|

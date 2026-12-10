@@ -7,5 +7,5 @@ if ((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).Length -gt 2
 }
 $pythonFile = Join-Path $PSScriptRoot 'private/sync_python.txt'
 $pythonPath = if (Test-Path -LiteralPath $pythonFile) { (Get-Content -LiteralPath $pythonFile -Raw).Trim() } else { (Get-Command python.exe).Source }
-& $pythonPath -X utf8 -B (Join-Path $PSScriptRoot 'publish.py') --project $state.project *>> $log
+& $pythonPath -X utf8 -B (Join-Path $PSScriptRoot 'sync.py') *>> $log
 exit $LASTEXITCODE

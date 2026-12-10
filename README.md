@@ -146,7 +146,9 @@ QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. �
 <a id="quick-start"></a>
 ## Quick Start · main의 저장 기록 검증·조회
 
-Python **3.10 이상**에서 실행한다. `week08/run.py`는 표준 라이브러리 기반의 오프라인 검증·기록 재생·정적 조회 도구이며, 아래 명령은 신규 주문이나 LLM 호출을 하지 않는다.
+Team 10 운영 기록은 별도 Observer가 **35초 간격**으로 D1에 동기화하고, 웹은 **45초 간격**으로 최신 기록을 조회한다. 일반 개인 기록 업로더는 120초 주기다. 공개 장애는 운영 9개·별도 API 검토 5개이며 NH 결함 14건을 뜻하지 않는다. [통합 검증 범위](week08/docs/FINAL_INTEGRATION.md)
+
+Python **3.10 이상**에서 실행한다. 아래 `week08/run.py` 명령은 표준 라이브러리 기반의 검증·기록 재생·정적 조회이며 신규 주문이나 LLM 호출을 하지 않는다. 개인 기록 동기화와 승인된 날짜 한정 운영은 별도 모드다.
 
 ```bash
 git clone --branch main --single-branch https://github.com/Chanhee0129/NH-Futures-Pioneer-1st.git

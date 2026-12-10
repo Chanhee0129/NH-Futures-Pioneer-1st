@@ -32,6 +32,11 @@ STATUS = {
     'ZERO_PREVIOUS_UNDEFINED':'이전 기준값 0',
 }
 EXTRA_EVENTS = {
+    'SIGNAL_FAILED':'판단 생성 실패',
+    'DECISION_RETRY_FAILED':'판단 수집·재판단 실패',
+    'BACKGROUND_FAILED':'운영 지원 작업 실패',
+    'RECOVERY_AUTH_FAILED':'복구 인증 실패',
+    'ENTRY_CYCLE_FAILED':'진입 처리 실패',
     'DECISION_RETRY_RESULT':'재판단 결과', 'DECISION_RETRY_STARTED':'재판단 시작',
     'RECOVERY_ERROR':'복구 중 조회 오류', 'ADMIN_LATEST_SIGNAL':'관리자 실행 전 판단',
     'ADMIN_TIME_EXCEPTION':'관리자 시간 예외', 'ADMIN_ZT_RESULT':'관리자 승인 ZT 실행 결과',

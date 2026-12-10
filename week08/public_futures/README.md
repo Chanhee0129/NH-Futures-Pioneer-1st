@@ -1,6 +1,6 @@
 # Semantic Alpha 공개 관계 분석·투자 판단
 
-기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages용 정적 사이트다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **배포 대상은 이 폴더의 `dist/` 9개 파일뿐이다. 저장소 전체, 원래 `site.zip`, 운영 `runtime/`는 업로드하지 않는다.**
+기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages·Functions·D1 조회 서비스다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **정적 공개 자료는 `dist/`, 서버는 `functions/`·`lib/`다. 운영 `runtime/`, 인증정보, 계좌 원본은 배포하지 않는다.**
 
 ## 구조
 
@@ -9,11 +9,11 @@
   → export_public.py: 명시적으로 허용한 필드 + 검수된 LLM 요약
   → validate_public.py: 스키마·파일 목록·인증정보 검사
   → dist/: HTML + CSS + JavaScript + 공개 JSON/CSV
-  → Cloudflare Pages 정적 CDN
+  → Pages 정적 CDN + 인증된 Functions / D1 읽기 모델
   → 방문자 브라우저에서 날짜·상품·근거·차트 조회
 ```
 
-로컬 FastAPI 서버나 거래 API에 연결하는 브라우저 코드가 없다. Pages Functions, Worker, D1, KV, R2와 외부 폰트·분석 SDK도 사용하지 않는다. 로그인이나 앱 설치 없이 조회한다. 운영 PC 종료 중에는 마지막 업로드된 파일이 계속 제공된다. 새로운 기록의 동기화에는 운영 PC 전원·인터넷·Windows 로그인이 필요하다.
+브라우저는 거래 엔진에 주문을 요청하지 않는다. Team 10은 로그인 없이 공개하고, 개인 기록은 계정별 인증으로 분리한다. NH 직접 조회는 모의 서버의 허용된 조회 경로만 사용한다. [개인 조회 보안](NH_PERSONAL.md) · [기록 동기화](PERSONAL_SYNC.md). 운영 PC가 꺼져도 마지막 게시 기록을 조회하며 새 기록 게시에는 운영 PC와 인터넷이 필요하다.
 
 ## 데이터와 성과
 
@@ -44,30 +44,24 @@ python -X utf8 -B public_futures/browser_verify.py
 
 먼저 Cloudflare 무료 계정 생성·이메일 인증·Wrangler OAuth 연결이 필요하다. 카드·유료 도메인·유료 플랜·자동충전은 설정하지 않는다. `site.json`의 공식 프로젝트는 `semantic-alpha`, 주소는 https://semantic-alpha.pages.dev/ 이다. 기존 프로젝트는 삭제하지 않고 경로·쿼리를 보존하는 리디렉션으로 유지한다.
 
+설정은 [wrangler.example.jsonc](wrangler.example.jsonc)를 Git 제외 `wrangler.jsonc`로 복사하고 본인의 D1 binding을 지정한다. `TEAM_ACCOUNT_ID`는 공개할 계정 하나만 지정하며 빈 값이면 정적 공개 기록으로 복귀한다. [schema.sql](personal/schema.sql)은 구조만 포함한다. 실제 D1 ID·계정 키는 제출하지 않는다.
+
+로컬 서버 검증(현재 위치 `public_futures`, 운영 D1에 연결하지 않음):
+
 ```powershell
-# 사용자 브라우저에서 직접 계정 연결. 비밀번호·API 토큰을 파일/채팅에 붙이지 않는다.
-node public_futures/node_modules/wrangler/bin/wrangler.js login --scopes account:read user:read pages:write --use-keyring
-# 최초 한 번 프로젝트 생성 및 배포
-python -X utf8 -B public_futures/publish.py --create
-# 다음부터 변경이 있을 때만 배포
-python -X utf8 -B public_futures/publish.py
-# 확인된 영구 HTTPS 주소로만 QR 생성
-node public_futures/generate_qr.mjs
+npm ci
+Copy-Item wrangler.example.jsonc wrangler.jsonc
+node node_modules/wrangler/bin/wrangler.js d1 execute DB --local --file personal/schema.sql --persist-to .state
+node node_modules/wrangler/bin/wrangler.js pages dev dist --ip 127.0.0.1 --port 8814 --local-protocol https --persist-to .state
 ```
 
-`publish.py`는 공개 파일만 배포하고 HTTPS로 다시 내려받아 6개 파일의 바이트 일치와 CSP를 검사한다. 성공 상태와 주소는 `private/deployment.json`에 저장한다. 실패하면 이전 Cloudflare 배포를 건드리지 않는다. QR코드는 이 검증 기록이 있을 때만 생성한다. PNG는 약 3,200px 이상, SVG는 벡터이고 H 오류정정·4모듈 여백을 사용한다.
+배포는 별도 소유자 승인과 Cloudflare 권한이 있을 때 `python publish.py`로 수행한다. 이번 main 통합에서는 배포·예약 등록을 실행하지 않았다. 기존 URL과 QR은 보존했다.
 
 ## 자동 동기화
 
-최초 외부 배포 검증을 마친 뒤:
+12/11 운영 [Observer](../operations/README.md)는 **35초**, 공개 웹 조회는 **45초**, 일반 개인 기록 업로더는 **120초** 주기다. 기록 전송은 재배포가 아닌 인증된 Functions·D1 갱신이다. 변경이 없으면 업로드하지 않고, 확정 과거 기록 변경은 거절한다. `RegisterSync.ps1`의 별도 2분 예약은 기존 방식이며 Observer와 중복 등록하지 않는다.
 
-```powershell
-powershell.exe -NoProfile -File public_futures/RegisterSync.ps1
-```
-
-`FuturesAlphaGraph-PublicPages-Sync`라는 새 작업만 등록한다. 2시간마다 및 로그인 때 실행한다. 기존 E2A/NH 예약은 읽거나 수정하지 않는다. 변경이 없으면 배포를 건너뛰고, 하루 12회·최근 31일 450회 상한에서 중단한다. 무료 계정의 다른 프로젝트 사용량까지 통제하는 것은 아니다. 유료 자동 전환·결제 기능은 구현하지 않았다.
-
-작업 로그는 `private/sync.log`, 오류 요약은 `private/last_sync_status.json`이다. OAuth가 만료·취소되면 로컬에서 다시 로그인한다. 연결 복구 전에도 기존 공개 기록은 계속 남는다.
+Team 전용 쓰기 키는 Git 제외 `private/team_connection.json`에 [빈 예시](team_connection.example.json) 형식으로 보관한다. 일반 사용자는 `python ../run.py --personal`로 본인 엔진의 저장 기록만 동기화한다. NH 키는 업로더가 읽거나 전송하지 않는다. 실제 NH 직접 조회는 별도 HTTPS 일회 요청이며 자동 재인증하지 않는다.
 
 ## 배포 전에 확인할 증거
 

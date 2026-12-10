@@ -1,5 +1,5 @@
-"""Standalone, offline week08 submission runner. No broker or LLM imports."""
-import argparse,ast,csv,functools,http.server,json,sys
+"""Standalone week08 archive, isolated data sync, and explicitly armed date-bounded NH DEMO operations."""
+import argparse,ast,csv,functools,http.server,json,sys,os,re
 from decimal import Decimal
 from pathlib import Path
 
@@ -71,8 +71,49 @@ class PublicHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control','no-cache');self.send_header('X-Content-Type-Options','nosniff');super().end_headers()
 
+def local_environment():
+    path=ROOT/'.env'
+    if not path.exists():return
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        line=line.strip()
+        if not line or line.startswith('#') or '=' not in line:continue
+        key,value=line.split('=',1);key=key.strip();value=value.strip().strip('"').strip("'")
+        if re.fullmatch(r'[A-Z][A-Z0-9_]*',key):os.environ.setdefault(key,value)
+
+
+def local_sync(args):
+    local_environment()
+    personal=args.personal or os.environ.get('SEMANTIC_ALPHA_MODE')=='personal'
+    if args.sync_status:
+        state=PUBLIC/'private/personal/status.json' if personal else PUBLIC/'private/watch_status.json'
+        print(state.read_text(encoding='utf8') if state.exists() else '동기화 실행 기록 없음')
+        return True
+    explicit=args.personal or args.public_sync or args.sync_once
+    if not explicit and (args.verify or args.analyze or args.strategy or args.serve):return False
+    if personal:
+        from personal_sync import start,configure,once,STATE
+        source=Path(args.sync_source or os.environ.get('FAG_SOURCE_DIR') or ROOT/'.local/nh_3day').resolve()
+        if args.sync_once:configure(source);print(once())
+        else:start(source)
+        print('개인 기록 동기화 실행. 조회 링크:',STATE/'view-link.txt')
+        print('NH 키는 로컬에만 보관합니다. 거래 엔진이 기록을 저장하면 2분 주기로 반영됩니다.')
+        if not (source/'runtime/ledger.sqlite3').exists():print('운영 원장 대기 중. FAG_SOURCE_DIR를 본인 엔진의 nh_3day 폴더로 지정하세요. 이 명령은 주문을 시작하지 않습니다.')
+        return True
+    if args.public_sync:
+        from sync import start,once,configured_source
+        source=configured_source(args.sync_source)
+        print(once(source) if args.sync_once else '공개 데이터 동기화 프로세스: '+str(start(source)))
+        return True
+    return False
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verify',action='store_true');p.add_argument('--analyze',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8812);p.add_argument('--strategy',type=int,choices=[1,2]);p.add_argument('--date');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--demo',choices=['prepare','precheck','arm','worker','web','observe','sync-once','snapshot','status','watchdog']);p.add_argument('--demo-source');p.add_argument('--verify',action='store_true');p.add_argument('--analyze',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8812);p.add_argument('--strategy',type=int,choices=[1,2]);p.add_argument('--date');p.add_argument('--personal',action='store_true');p.add_argument('--public-sync',action='store_true');p.add_argument('--sync-source');p.add_argument('--sync-once',action='store_true');p.add_argument('--sync-status',action='store_true');args=p.parse_args()
+    local_environment()
+    if args.demo or (not any((args.verify,args.analyze,args.strategy,args.serve,args.personal,args.public_sync,args.sync_status,args.sync_once)) and os.environ.get('SEMANTIC_ALPHA_MODE')=='demo'):
+        from operations.demo import main as demo_main
+        return demo_main(args.demo or 'worker',args.demo_source)
+    if local_sync(args):return 0
     if args.serve:
         validate_bundle(PUBLIC/'dist');server=http.server.ThreadingHTTPServer(('127.0.0.1',args.port),functools.partial(PublicHandler,directory=str(PUBLIC/'dist')))
         print(f'http://127.0.0.1:{args.port}/ (read-only public bundle)',flush=True)

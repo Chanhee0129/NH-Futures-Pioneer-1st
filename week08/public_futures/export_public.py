@@ -262,6 +262,13 @@ def export(source=DEFAULT_SOURCE, output=None):
         dict(date='2026-12-08',at=None,version='유연 진입 v3',summary='08:30 최초 판단을 보존하고 미확인 입력·청산 지연 시 재판단을 별도 저장합니다. 후보·LLM·통계 부호는 유지했습니다. 변경 적용의 정확한 시각은 미확인입니다.',source='운영 변경 문서'),
         dict(date='2026-12-08',at=None,version='주문 복구 revision 3.2',summary='09:07 주문 오류 후 전송 증빙 보존과 대조를 보완했습니다. 미확정 주문 재송신을 금지하며 정확한 배포 시각은 미확인입니다.',source='운영 변경 문서'),
     ])
+    operation = read(source/'runtime/operation_public.json', {})
+    if operation.get('entry_dates') == ['2026-12-11'] and operation.get('exit_date') == '2026-12-14':
+        registered_at = timestamp(operation['at'])
+        payload['policy_history'].append(dict(date=registered_at[:10], at=registered_at,
+            version='12월 11일 운영 일정',
+            summary='Strategy 1 revision 3.5의 동결 후보·선정·방향·위험관리 규칙을 유지합니다. 12/11 08:30 판단, 08:35~09:10 조건부 진입, 보유분은 12/14 08:35 청산 예정입니다. 종료된 관계는 대체하지 않습니다.',
+            source='독립 운영 설정 및 코드·동결 자료 SHA256 검증'))
     merge_archive(payload,previous)
     from network_public import attach_networks
     payload['networks']=attach_networks(source,notes,payload['history'],previous)
@@ -270,7 +277,20 @@ def export(source=DEFAULT_SOURCE, output=None):
     payload['days'].sort(key=lambda x:x['date'])
     payload['performance']=performance(payload['trades'],payload['dates'])
     from incidents_public import build_incidents
-    payload['incidents']=build_incidents(payload,previous)
+    payload['incidents']=build_incidents(payload,previous,source)
+    payload['dates']=sorted(set(payload['dates'])|{i['date'] for i in payload['incidents'] if i['scope']=='OPERATIONS'})
+    for d in payload['dates']:
+        if not any(x['date']==d for x in payload['days']):payload['days'].append(dict(date=d,cutoff=None,decisions=[],votes=[],review_available={}))
+    payload['days'].sort(key=lambda x:x['date'])
+    payload['performance']=performance(payload['trades'],payload['dates'])
+    # Explanation work runs only in this read-only publisher, never in orders.
+    from thesis_public import attach_explanations
+    try:
+        explanation_failures=attach_explanations(payload,previous,source)
+    except (OSError,ValueError,KeyError,TypeError):
+        payload['explanations']=previous.get('explanations',[])
+        explanation_failures=['provenance_unavailable']
+    payload['source_updated_at']=max([payload['source_updated_at']]+[h['recorded_at'] for h in history]+[i['last_at'] for i in payload['incidents'] if i['last_at']])
     # Final gate validates exact schema before writing any public files.
     from validate_public import validate_payload, validate_bundle
     validate_payload(payload)
@@ -295,6 +315,7 @@ def export(source=DEFAULT_SOURCE, output=None):
                     public_sha256=hashlib.sha256((output/'data/public.json').read_bytes()).hexdigest(),
                     latest=payload['performance'][-1], protected_sources_unchanged=True)
     (HERE/'private').mkdir(exist_ok=True)
+    (HERE/'private/explanation_status.json').write_text(canonical(dict(failed=explanation_failures,records=len(payload['explanations']))),encoding='utf8')
     (HERE/'private/export_evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:evidence[k] for k in ['trade_count','event_count','latest','protected_sources_unchanged']},ensure_ascii=False))
     return payload

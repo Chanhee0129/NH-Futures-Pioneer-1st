@@ -8,7 +8,59 @@ HERE=Path(__file__).resolve().parent
 def incident(key, date, at, system, target, category, title, impact, resolution='해결 방법 미확인', status='후속 상태 미확인', asset=None, scope='OPERATIONS', count=1, last_at=None):
     return dict(id='I-'+hashlib.sha256(key.encode()).hexdigest()[:16],date=date,at=at,last_at=last_at or at,system=system,target=target,category=category,title=title,impact=impact,resolution=resolution,status=status,asset=asset,scope=scope,count=count)
 
-def build_incidents(payload, previous=None):
+def transport_incidents(source):
+    """Read a stable copy of saved transport evidence, never call an API."""
+    import sqlite3, tempfile
+    from contextlib import closing
+    from export_public import timestamp
+    db=source/'private/transport_audit.sqlite3'
+    if not db.exists():return []
+    paths=[db,Path(str(db)+'-wal')]
+    for _ in range(5):
+        before={p.name:p.read_bytes() for p in paths if p.exists()}
+        after={p.name:p.read_bytes() for p in paths if p.exists()}
+        if before==after:break
+    else:raise ValueError('Transport audit changed during read')
+    with tempfile.TemporaryDirectory(prefix='semantic-audit-') as temp:
+        for name,blob in before.items():(Path(temp)/name).write_bytes(blob)
+        with closing(sqlite3.connect((Path(temp)/db.name).as_uri()+'?mode=ro',uri=True)) as con:
+            if con.execute('PRAGMA quick_check').fetchone()[0]!='ok':raise ValueError('Transport audit integrity error')
+            rows=con.execute("SELECT at,phase,body FROM audit WHERE phase IN ('HTTP_RESPONSE','READ_RESPONSE','HTTP_EXCEPTION','READ_EXCEPTION') ORDER BY seq").fetchall()
+    targets={'/auth-service/v1/token':'NH 인증', '/trade/v1/overseas/order':'NH 주문'}
+    for endpoint,title in [('deposit','예탁 조회'),('open-interest','잔고 조회'),('order-history','주문·체결 조회'),('order-error','주문 오류 조회'),('price','가격 조회'),('bid-price','호가 조회'),('orderable-quantity','주문 가능 수량 조회')]:
+        targets['/trade/v1/overseas/'+endpoint]='NH '+title
+    groups={};success={}
+    for at,phase,body in rows:
+        at=timestamp(at);day=at[:10]
+        if day<'2026-12-07':continue
+        b=json.loads(body);target=targets.get(b.get('path'),'NH REST API · 대상 미확인')
+        response=b.get('response') if isinstance(b.get('response'),dict) else {}
+        status=b.get('http_status')
+        if phase.endswith('EXCEPTION'):
+            category='NETWORK' if b.get('exception_type') in {'ReadTimeout','ConnectTimeout','ConnectionError','Timeout'} else 'UNKNOWN'
+            title='연결·응답 예외 · 원인 미확정' if category=='NETWORK' else 'API 호출 예외 · 원인 미확정'
+        elif isinstance(status,int) and status!=200:
+            category='API_RESPONSE';title=f'HTTP {status} 응답 · 원인 미확정'
+        elif b.get('json_error'):
+            category='API_RESPONSE';title='응답 형식 해석 실패 · 원인 미확정'
+        elif response.get('errorCode'):
+            category='API_RESPONSE';title='API 오류 응답 · 원인 미확정'
+        else:
+            if status==200:success[(day,target)]=at
+            continue
+        key=(day,target,category,title)
+        groups.setdefault(key,[]).append(at)
+    out=[]
+    for (day,target,category,title),times in groups.items():
+        later=success.get((day,target),'')>times[-1]
+        out.append(incident(str((day,target,category,title)),day,times[0],'NH',target,category,title,
+            '해당 호출 실패 · 개별 주문·체결에 미친 영향은 미확인',
+            '같은 대상의 후속 정상 응답 확인 · 원인 및 조치 미확인' if later else '조치 기록 미확인',
+            '후속 응답 정상' if later else '후속 정상 응답 미확인',count=len(times),last_at=times[-1]))
+    return out
+
+
+def build_incidents(payload, previous=None, source=None):
     events=payload['events'];trades=payload['trades'];out=[];groups={}
     for e in events:
         kind=e['kind'];reason=e['reason'];key=None;category='UNKNOWN';system='INTERNAL'
@@ -18,6 +70,11 @@ def build_incidents(payload, previous=None):
             key='recovery:'+reason;target='복구 조회 · 대상 미확인';title='복구 조회 오류';impact='해당 복구 조회 실패 · 체결 영향 미확인'
             if reason=='조회 응답 시간 초과':category='NETWORK';title='응답 시간 초과 · 장애 구간 미확정'
             if reason=='인증 응답 오류 · 인증정보 비공개':category='API_RESPONSE';system='NH';target='NH REST API · 인증 응답';title='HTTP 401 · 원인 미확정'
+        elif kind in {'SIGNAL_FAILED','DECISION_RETRY_FAILED','BACKGROUND_FAILED','RECOVERY_AUTH_FAILED','ENTRY_CYCLE_FAILED'}:
+            key=kind+':'+reason
+            target={'SIGNAL_FAILED':'판단 생성','DECISION_RETRY_FAILED':'판단 수집·재판단','BACKGROUND_FAILED':'운영 지원 작업','RECOVERY_AUTH_FAILED':'복구 인증','ENTRY_CYCLE_FAILED':'진입 처리'}[kind]
+            title=target+' 실패 · 원인 미확정';impact='해당 처리 실패 · 후속 거래 영향 미확인'
+            if kind=='RECOVERY_AUTH_FAILED':system='NH'
         elif kind in {'ENTRY_BLOCKED','EXIT_BLOCKED'} and reason=='검증 예외 · 상세 원인은 미확인':
             key='validation:'+kind;title='실행 검증 예외';target='내부 실행 검증';impact='해당 실행 시도 중단 · 상세 원인 미확인'
             if e['at'] in {'2026-12-09T08:35:03+09:00','2026-12-09T08:37:37+09:00'} and e['asset']=='MES' and kind=='ENTRY_BLOCKED':
@@ -50,6 +107,7 @@ def build_incidents(payload, previous=None):
     notes=json.loads((HERE/'incident_reports.json').read_text(encoding='utf8'))
     for x in notes:
         out.append(incident(x['key'],**{k:v for k,v in x.items() if k!='key'},scope='API_REVIEW'))
+    if source:out.extend(transport_incidents(source))
     # Preserve archived operational incidents if an upstream ledger rotates.
     merged={i['id']:i for i in (previous or {}).get('incidents',[])}
     merged.update({i['id']:i for i in out})
