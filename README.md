@@ -104,7 +104,6 @@ V > 0: 매수   |   V < 0: 매도   |   V = 0: 관망
 
 ![Semantic Alpha 시스템 아키텍처: 조회 전용 웹·Cloudflare Functions·D1과 로컬 Kalshi 연구·NH 모의거래·공개 데이터 동기화](week08/docs/assets/semantic-alpha-system-architecture.svg)
 
-
 ## Experimental Results
 
 ### 통계 단독과 LLM의 역할 비교
@@ -119,12 +118,9 @@ V > 0: 매수   |   V < 0: 매도   |   V = 0: 관망
 
 수수료·슬리피지를 반영한 [원본 연구 CSV](week08/results/prior_research_202609_11.csv) 기준이다. 재정렬의 **+$284.06** 차이는 9월 16일 ZT 매도 한 건에서 발생했다. 소표본·사후 재구성 연구이며, 장기 우월성이나 통계적 선행성이 실제 인과관계임을 입증하지 않는다. Strategy 1·2 비교와 이 연구 비교는 별개다.
 
-<details>
-<summary>연구 방식별 손익 그래프</summary>
+### 연구 방식별 손익 그래프
 
 ![저장된 공통 15일 백테스트 결과의 비용 후 손익](week08/docs/assets/research-comparison.svg)
-
-</details>
 
 ### 실제 NH 모의거래 · 12월 7일–10일
 
@@ -155,12 +151,9 @@ V > 0: 매수   |   V < 0: 매도   |   V = 0: 관망
 <tr><td><img src="week08/screenshots/readme/compare_chromium_1440_dark.png" alt="최신 배포 사이트의 전략 비교 화면"></td><td><img src="week08/screenshots/readme/performance_chromium_1440_light.png" alt="최신 배포 사이트의 성과와 손익 캘린더"></td></tr>
 </table>
 
-<details>
-<summary>모바일 실제 화면</summary>
+### 모바일 실제 화면
 
 <p align="center"><img src="week08/screenshots/readme/desk_webkit_390_dark.png" width="280" alt="모바일 관계 분석·투자 판단"><img src="week08/screenshots/readme/performance_webkit_390_light.png" width="280" alt="모바일 거래 성과·운영"></p>
-
-</details>
 
 <p align="center"><a href="https://semantic-alpha.pages.dev/"><img src="week08/qr/Semantic_Alpha_QR.png" width="160" alt="Semantic Alpha 공개 웹사이트 QR"></a><br><a href="week08/qr/Semantic_Alpha_QR.png">PPT용 PNG</a> · <a href="week08/qr/Semantic_Alpha_QR.svg">SVG</a></p>
 
@@ -203,7 +196,6 @@ python run.py --serve
 팀 노션에서 **팀원 개인별 리포트**, 주차별 활동 기록, 최종 프로젝트의 전략 설계·모의매매 결과·웹사이트 구현 과정을 볼 수 있다.
 
 [![팀 노션 홈 화면. 주식리딩방03 팀 소개와 활동 기간, 과제 목록, Semantic Alpha 프로젝트 개요가 보인다.](week08/screenshots/team-notion.png)](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)
-
 
 ## 주차별 과제
 
