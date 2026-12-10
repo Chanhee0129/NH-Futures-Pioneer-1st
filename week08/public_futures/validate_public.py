@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 SHAPES = {
-    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history networks',
+    'root': 'schema_version mode source_updated_at published_at dates days relations trades events positions theory performance reference_usd source_disclosure market_data_disclosure history reviews policy_history networks incidents',
     'days': 'date cutoff decisions votes review_available',
     'decisions': 'asset strategy action votes',
     'votes': 'id vote',
@@ -27,9 +27,10 @@ SHAPES = {
     'network_nodes':'id kind family label roles screening',
     'network_relations':'id asset leader_id follower_id future_id statistical_sign mapping_sign lag valid selection global_selected statistical_rank product_rank global_rank llm_score selection_reason tests',
     'network_tests':'lag status retained',
+    'incidents':'id date at last_at system target category title impact resolution status asset scope count',
     'network_evidence':'name sha256',
 }
-FILES = {'index.html','app.js','history.js','style.css','_headers','404.html','data/public.json','data/trades.csv'}
+FILES = {'index.html','app.js','history.js','style.css','social-preview.png','_headers','404.html','data/public.json','data/trades.csv'}
 FORBIDDEN = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0-9_-]{12,}|\beyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]+\.|Bearer\s+[A-Za-z0-9_-]{12,}|[A-Za-z]:[\\/](?:Users|PycharmProjects)|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', re.I)
 
 
@@ -42,11 +43,22 @@ def validate_payload(data):
     exact(data, 'root')
     assert data['mode']=='NH_DEMO' and data['schema_version']==3
     assert data['reference_usd']==100000
-    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks']:
+    for name in ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks','incidents']:
         if not isinstance(data[name],list):
             raise ValueError('Expected array')
         for row in data[name]:
             exact(row,name)
+    assert len({i['id'] for i in data['incidents']})==len(data['incidents'])
+    for i in data['incidents']:
+        assert re.fullmatch(r'I-[a-f0-9]{16}',i['id'])
+        assert i['system'] in {'NH','KALSHI','INTERNAL'} and i['scope'] in {'OPERATIONS','API_REVIEW'}
+        assert i['category'] in {'UNKNOWN','NETWORK','API_RESPONSE','CODE_DEFECT','DATA_INTEGRITY','SPEC_MISMATCH','CONSISTENCY'}
+        assert i['asset'] in {None,'MES','ZT'} and type(i['count']) is int and i['count']>0
+        assert re.fullmatch(r'202[0-9]-[0-1][0-9]-[0-3][0-9]',i['date'])
+        for k in ['at','last_at']:
+            assert i[k] is None or i[k].startswith(i['date']+'T') and i[k].endswith('+09:00')
+        for k in ['target','title','impact','resolution','status']:
+            assert isinstance(i[k],str) and 0<len(i[k])<=240
     assert len({h['id'] for h in data['history']})==len(data['history'])
     networks={n['id']:n for n in data['networks']}
     assert len(networks)==len(data['networks'])
@@ -142,6 +154,18 @@ def validate_bundle(directory):
     validate_payload(json.loads((directory/'data/public.json').read_text(encoding='utf-8')))
     for p in paths:
         if p.is_file():
+            if p.name=='social-preview.png':
+                import struct
+                raw=p.read_bytes()
+                if not raw.startswith(b'\x89PNG\r\n\x1a\n') or len(raw)>500_000:raise ValueError('Invalid public preview PNG')
+                if struct.unpack('>II',raw[16:24])!=(1200,630):raise ValueError('Unexpected preview size')
+                offset=8;chunks=[]
+                while offset<len(raw):
+                    length=struct.unpack('>I',raw[offset:offset+4])[0];kind=raw[offset+4:offset+8];chunks.append(kind)
+                    if kind not in {b'IHDR',b'IDAT',b'IEND'}:raise ValueError('Preview metadata is not permitted')
+                    offset+=length+12
+                if offset!=len(raw) or chunks[0]!=b'IHDR' or chunks[-1]!=b'IEND':raise ValueError('Invalid PNG structure')
+                continue
             text=p.read_text(encoding='utf-8-sig')
             if FORBIDDEN.search(text): raise ValueError('Sensitive content in '+p.name)
             if p.suffix=='.js' and re.search(r'localhost|127\.0\.0\.1|/api/|WebSocket|sendBeacon',text):

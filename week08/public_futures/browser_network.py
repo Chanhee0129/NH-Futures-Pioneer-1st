@@ -21,7 +21,7 @@ def run(url=None,quick=False):
                 prefix=f'{engine}_{width}';ctx=browser.new_context(viewport=dict(width=width,height=920),is_mobile=width<600,has_touch=width<600,device_scale_factor=2 if width<600 else 1)
                 page=ctx.new_page();page.set_default_timeout(8000);local_errors=[]
                 page.on('pageerror',lambda e:local_errors.append(str(e)))
-                page.goto(url+'/?date=2026-12-08&asset=MES&graph=ALL',wait_until='networkidle');page.wait_for_selector('[data-ready="true"]')
+                page.goto(url+'/?date=2026-12-08&asset=MES&graph=ALL&candidates=0',wait_until='networkidle');page.wait_for_selector('[data-ready="true"]')
                 for day in ['2026-12-07','2026-12-08','2026-12-09','2026-12-10']:
                     page.select_option('#date',day)
                     for product in ['ALL','MES','ZT']:
@@ -60,14 +60,14 @@ def run(url=None,quick=False):
                 check(prefix+'_nodes_never_animate',positions==page.locator('.network-node rect').evaluate_all('(els)=>els.map(e=>[e.getAttribute("x"),e.getAttribute("y"),e.getAttribute("width"),e.getAttribute("height")])') and page.locator('.network-node').evaluate_all('(els)=>els.every(e=>getComputedStyle(e).animationName==="none")'))
                 check(prefix+'_direction_follows_path',page.locator('.edge-pulse').first.evaluate('(e)=>e.getAttribute("d")===e.parentElement.querySelector(".edge-line").getAttribute("d") && e.getAttribute("pathLength")==="100"'))
                 check(prefix+'_historical_flow_label','기록 경로' in page.locator('.flow-record-label').inner_text())
-                page.click('#flow-toggle');check(prefix+'_flow_pause',page.locator('.edge-pulse').first.evaluate('(e)=>getComputedStyle(e).animationPlayState==="paused"'))
-                page.click('#flow-toggle');page.locator('#relationship-svg').scroll_into_view_if_needed();page.wait_for_timeout(80)
+                check(prefix+'_minimal_controls',page.locator('#flow-toggle').count()==0 and page.locator('.network-view-controls button').count()==3)
+                page.locator('#relationship-svg').scroll_into_view_if_needed();page.wait_for_timeout(80)
                 check(prefix+'_flow_resume',page.locator('.edge-pulse').first.evaluate('(e)=>getComputedStyle(e).animationPlayState==="running"'))
                 page.evaluate('scrollTo(0,0)');page.wait_for_timeout(100)
                 check(prefix+'_flow_offscreen_paused',page.locator('.edge-pulse').first.evaluate('(e)=>getComputedStyle(e).animationPlayState==="paused"'))
                 page.locator('#relationship-svg').scroll_into_view_if_needed();page.wait_for_timeout(80)
                 page.emulate_media(reduced_motion='reduce');page.wait_for_timeout(50)
-                check(prefix+'_reduced_motion_static',page.locator('.edge-pulse').first.evaluate('(e)=>getComputedStyle(e).display==="none" && getComputedStyle(e).animationName==="none"') and page.locator('#flow-toggle').is_disabled())
+                check(prefix+'_reduced_motion_static',page.locator('.edge-pulse').first.evaluate('(e)=>getComputedStyle(e).display==="none" && getComputedStyle(e).animationName==="none"'))
                 check(prefix+'_all_comet_layers_reduced',page.locator('.edge-flow').evaluate_all('(els)=>els.every(e=>getComputedStyle(e).display==="none" && getComputedStyle(e).animationName==="none")'))
                 page.emulate_media(reduced_motion='no-preference');page.wait_for_timeout(50)
                 if width==390:

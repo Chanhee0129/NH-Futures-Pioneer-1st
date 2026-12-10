@@ -1,6 +1,6 @@
-# week08 · Futures Alpha Graph
+# week08 · Semantic Alpha
 
-**[공개 거래 데스크](https://futures-alpha-graph-team10.pages.dev/)** — 2026년 12월 7~10일의 실제 NH 모의운영 기록을 날짜·상품·판단 시각별로 복원한다. 공개 웹은 조회 전용이며 운영 PC 종료 후에도 마지막 동기화 기록을 제공한다. 기존 QR코드는 같은 URL을 가리킨다.
+**[공개 투자 판단·성과 웹사이트](https://semantic-alpha.pages.dev/)** — 2026년 12월 7~10일의 실제 NH 모의운영 기록을 날짜·상품·판단 시각별로 복원한다. 공개 웹은 조회 전용이며 운영 PC 종료 후에도 마지막 동기화 기록을 제공한다. 새 PPT용 QR은 새 주소를 직접 가리키며 기존 QR도 리디렉션을 통해 계속 연결된다.
 
 ## 키 없이 독립 실행
 
@@ -56,7 +56,7 @@ python -X utf8 run.py --serve
 
 운영 PC의 별도 공개 게시 작업이 2시간마다 및 로그인 시 원장을 읽어 허용된 필드만 내보낸다. 변경이 없으면 배포하지 않는다. `archive/history.json`에 과거 판단을 보존하고 새 기록을 추가하며, 확인된 과거 체결 값이 바뀌면 임의로 덮어쓰지 않고 게시를 중단한다. 새 LLM 응답의 검수된 요약이 없으면 미확인으로 표시한다. 새 모델 호출은 없다.
 
-제출본에는 인증을 담지 않았다. 재게시하려면 `public_futures/README.md`의 별도 로컬 입력 설정과 자신의 Cloudflare 인증이 필요하다. 실제 배포 대상은 `public_futures/dist/` 8개 파일뿐이다. 전략 코드·계좌 파일·원장 DB·배포 인증은 웹에 업로드하지 않는다. Pages 프로젝트의 production branch 이름 `main`은 Pages 환경 설정이며 이번 GitHub 제출 브랜치는 `codex/week08-public-history`이다.
+제출본에는 인증을 담지 않았다. 재게시하려면 `public_futures/README.md`의 별도 로컬 입력 설정과 자신의 Cloudflare 인증이 필요하다. 실제 배포 대상은 `public_futures/dist/` 9개 파일뿐이다. 전략 코드·계좌 파일·원장 DB·배포 인증은 웹에 업로드하지 않는다. Pages 프로젝트의 production branch 이름 `main`은 Pages 환경 설정이며 이번 GitHub 제출 브랜치는 `codex/week08-public-history`이다.
 
 ## 공개 범위와 검증 한계
 
@@ -70,6 +70,18 @@ python -X utf8 run.py --serve
 
 ## 전체 관계 네트워크·화면 개편
 
-거래 데스크는 실제 포지션·신호·손익을, 전략 비교는 두 전략의 선정 방식·판단 차이·LLM의 기여를 중심으로 구성했다. 반복 설명과 운영자 예외·재판단은 상세 조회로 이동했다. 새로운 백테스트 결과는 추가하지 않았다.
+관계 분석·투자 판단은 실제 포지션·신호·손익을, 전략 비교·검증은 두 전략의 선정 방식·판단 차이·LLM의 기여를 중심으로 구성했다. 반복 설명과 운영자 예외·재판단은 상세 조회로 이동했다. 새로운 백테스트 결과는 추가하지 않았다.
 
 [실제 탐색 범위·중요도 수치 매핑·pulse 기준](public_futures/NETWORK_DESIGN.md)에 데이터 근거와 표현 규칙을 기록했다. 노드는 움직이지 않으며 화면 밖·비활성 탭·모션 감소 설정에서는 흐름을 멈춘다.
+
+
+## 공개 웹 최종 구성
+
+브랜드 **Semantic Alpha**, 서브타이틀 **EVENT-DRIVEN FUTURES RESEARCH**을 유지한다. 메뉴는 관계 분석·투자 판단(Trading Intelligence), 전략 비교·검증(Strategy Analysis), 거래 성과·운영(Performance & Operations)이다. 실제 이벤트 188개의 주제별 묶음·관계 후보 12개·MES와 ZT를 좌우 3열로 조회하며 모바일도 같은 구조다. 실제 모의거래 손익 캘린더와 8개 운영 장애 그룹, 별도의 검증된 API 제보 사례 5개를 제공한다. 비용 확인 3건의 순손익은 +$120.25이고 마지막 청산 비용이 없으므로 전체 순손익·수익률은 미확정이다. 계산 및 분류 기준은 [설계 문서](public_futures/PERFORMANCE_DESIGN.md)에 보존했다.
+
+
+## 새 공식 주소·PPT QR
+
+**[Semantic Alpha](https://semantic-alpha.pages.dev/)** · **[고해상도 QR PNG](qr/Semantic_Alpha_QR.png)** · **[QR SVG](qr/Semantic_Alpha_QR.svg)**
+
+이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않았으며 새 주소로 301 이동한다. 과거 날짜·상품·판단 시각·성과 필터 쿼리를 보존한다. 기존 QR도 계속 연결된다. 새 QR은 3,239px PNG 및 벡터 SVG다. Open Graph/Twitter 공유 이미지와 canonical URL, 배포 설정(site.json) 및 기존 자동 동기화의 목적지를 새 공식 주소로 통일했다.

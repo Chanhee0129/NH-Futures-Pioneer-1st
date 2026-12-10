@@ -7,7 +7,7 @@ $python | Set-Content -LiteralPath (Join-Path $root 'private/sync_python.txt') -
 $evidence = Join-Path $root 'private/deployment.json'
 if (!(Test-Path -LiteralPath $evidence)) { throw 'Deploy and externally verify the public site before enabling synchronization.' }
 $state = Get-Content -LiteralPath $evidence -Raw | ConvertFrom-Json
-if ($state.url -notmatch '^https://futures-alpha-graph[a-z0-9-]*\.pages\.dev$') { throw 'Unexpected deployment URL.' }
+if ($state.url -notmatch '^https://semantic-alpha(-research)?\.pages\.dev$') { throw 'Unexpected deployment URL.' }
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $runner = Join-Path $root 'RunSync.ps1'
 $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue

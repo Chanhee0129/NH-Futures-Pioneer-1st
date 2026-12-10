@@ -1,6 +1,6 @@
-# Futures Alpha Graph 공개 거래 데스크
+# Semantic Alpha 공개 관계 분석·투자 판단
 
-기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages용 정적 사이트다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **배포 대상은 이 폴더의 `dist/` 8개 파일뿐이다. 저장소 전체, 원래 `site.zip`, 운영 `runtime/`는 업로드하지 않는다.**
+기존 `nh_3day` 운영 시스템과 별도로 만든 Cloudflare Pages용 정적 사이트다. 실행 엔진, 주문 함수, v5.1 전략을 가져오거나 변경하지 않는다. **배포 대상은 이 폴더의 `dist/` 9개 파일뿐이다. 저장소 전체, 원래 `site.zip`, 운영 `runtime/`는 업로드하지 않는다.**
 
 ## 구조
 
@@ -42,7 +42,7 @@ python -X utf8 -B public_futures/browser_verify.py
 
 ## 무료 배포
 
-먼저 Cloudflare 무료 계정 생성·이메일 인증·Wrangler OAuth 연결이 필요하다. 카드·유료 도메인·유료 플랜·자동충전은 설정하지 않는다. 프로젝트 이름은 `futures-alpha-graph-team10`을 기본으로 사용하되 실제 주소는 Cloudflare가 반환한 프로젝트 도메인으로만 확정한다.
+먼저 Cloudflare 무료 계정 생성·이메일 인증·Wrangler OAuth 연결이 필요하다. 카드·유료 도메인·유료 플랜·자동충전은 설정하지 않는다. `site.json`의 공식 프로젝트는 `semantic-alpha`, 주소는 https://semantic-alpha.pages.dev/ 이다. 기존 프로젝트는 삭제하지 않고 경로·쿼리를 보존하는 리디렉션으로 유지한다.
 
 ```powershell
 # 사용자 브라우저에서 직접 계정 연결. 비밀번호·API 토큰을 파일/채팅에 붙이지 않는다.
@@ -91,9 +91,29 @@ powershell.exe -NoProfile -File public_futures/RegisterSync.ps1
 
 schema 3의 `networks`는 실제 후보 탐색 범위, 익명 계약 노드, 시차 검정 상태와 저장된 순위·LLM 점수만 제공한다. `network_public.py`에서 운영 동결 후보와 일치하는 기존 연구 파일을 읽으며, 선택적 `FAG_RESEARCH_GRAPH_DIR` 또는 비공개 설정의 `research_graph`로 경로를 지정한다. 후보 해시가 맞지 않으면 해당 상위 연구를 사용하지 않고 운영 동결 범위만 표시한다.
 
-거래 데스크와 전략 비교는 서로 다른 핵심 지표와 콘텐츠 순서를 사용한다. 관리자 실행·재판단 등 검증 정보는 접힌 상세에 보존한다. 전체 후보와 중요도 표현의 실제 수치·한계는 [NETWORK_DESIGN.md](NETWORK_DESIGN.md)에 명시했다.
+관계 분석·투자 판단와 전략 비교는 서로 다른 핵심 지표와 콘텐츠 순서를 사용한다. 관리자 실행·재판단 등 검증 정보는 접힌 상세에 보존한다. 전체 후보와 중요도 표현의 실제 수치·한계는 [NETWORK_DESIGN.md](NETWORK_DESIGN.md)에 명시했다.
 
 ```powershell
 python -X utf8 -B public_futures/audit_network.py
 python -X utf8 -B public_futures/browser_network.py
 ```
+# 거래 성과·운영과 운영 장애
+
+거래 성과·운영은 실제 모의체결의 KST 청산일별 순손익·월별 캘린더·기준자본 수익률·청산 시점 MDD를 제공합니다. 미확인 비용은 0으로 채우지 않습니다. 운영 장애와 별도 API 검증 제보는 분리하며 원본 로그를 공개하지 않습니다. [계산·분류·화면 검증 기준](PERFORMANCE_DESIGN.md)을 참고하세요.
+
+모바일 관계망은 좌우 3열을 유지합니다. 기본 보기에서 MES·ZT 각 6개 실제 후보를 노드로 펼치며 `candidates=1`로 공유합니다. `incidents_public.py`, `incident_reports.json`은 공개 데이터 생성에 필요합니다. 공유 미리보기 PNG를 포함해 배포 대상은 `dist/`의 정적 파일 9개입니다.
+
+추가 검증: `node tests/test_performance.mjs`, `python -m unittest discover -s tests`, `python browser_performance.py`. 원본 로컬 증빙이 있는 환경에서는 `python audit_performance.py`로 대조합니다.
+
+
+
+## 메뉴와 전체 후보 탐색
+
+Semantic Alpha / EVENT-DRIVEN FUTURES RESEARCH. **관계 분석·투자 판단(Trading Intelligence)**, **전략 비교·검증(Strategy Analysis)**, **거래 성과·운영(Performance & Operations)**의 세 메뉴를 PC·모바일에 공통 적용한다. 기본 그래프는 실제 사전 검사 188개 이벤트를 펼칠 수 있는 묶음, 관계 후보 12개와 선물 MES·ZT를 보여준다. 저장되지 않은 관계·상품·점수는 만들지 않는다. 비용 후 성과와 운영 장애의 계산·분류 기준은 [PERFORMANCE_DESIGN.md](PERFORMANCE_DESIGN.md)를 참고한다.
+
+
+## 주소 이전·공유 미리보기·QR
+
+공식 주소: https://semantic-alpha.pages.dev/ . site.json이 새 게시 대상이며 기존 동기화 작업은 같은 publish.py를 통해 새 프로젝트를 갱신한다. 이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않고 redirect/_redirects로 모든 경로를 새 주소에 301 연결한다. 날짜·상품·판단 스냅샷·성과 필터 쿼리를 유지한다.
+
+공유 미리보기는 정적 Open Graph/Twitter 태그와 social-preview.png(1200×630)를 사용한다. 원본은 brand/social-preview.html이며 generate_preview.py는 선택적 이미지 제작 도구다. 일반 조회·동기화에 브라우저 설치가 필요하지 않다. 새 QR은 qr/Semantic_Alpha_QR.png 및 SVG다. 기존 발표 QR도 리디렉션을 통해 연결된다. verify_migration.py에서 경로·쿼리·공유 메타데이터를 검사한다.

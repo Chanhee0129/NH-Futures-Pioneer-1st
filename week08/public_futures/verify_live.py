@@ -18,7 +18,7 @@ def run():
                 return response.status,response.read(),dict(response.headers)
         except HTTPError as e:return e.code,e.read(),dict(e.headers)
     status,body,headers=request('/')
-    checks.append(dict(test='public_https_no_login',passed=status==200 and b'Futures Alpha Graph' in body))
+    checks.append(dict(test='public_https_no_login',passed=status==200 and b'Semantic Alpha' in body))
     checks.append(dict(test='cloudflare_edge',passed=any(k.lower()=='cf-ray' for k in headers)))
     for name in ['Content-Security-Policy','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy','Strict-Transport-Security']:
         checks.append(dict(test='header_'+name,passed=any(k.lower()==name.lower() for k in headers)))

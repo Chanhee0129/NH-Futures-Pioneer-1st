@@ -33,7 +33,8 @@ def verify():
     for f in ROOT.rglob('*.py'):
         if not any(x in f.parts for x in ('node_modules','.local','private','runtime')):ast.parse(f.read_text(encoding='utf-8-sig'),filename=f.name)
     check('standalone_public_bundle',True)
-    check('qr_keeps_production_url',json.loads((ROOT/'qr/QR_METADATA.json').read_text())['url']=='https://futures-alpha-graph-team10.pages.dev')
+    site=json.loads((PUBLIC/'site.json').read_text(encoding='utf8'))
+    check('qr_matches_canonical_site',json.loads((ROOT/'qr/QR_METADATA.json').read_text())['url']==site['url']=='https://'+site['project']+'.pages.dev')
     result=dict(all_pass=all(c['passed'] for c in checks),checks=checks,trade_count=len(p['trades']),snapshots=len(p['history']),dates=p['dates'],broker_calls=0,llm_calls=0)
     out=ROOT/'.local';out.mkdir(exist_ok=True);(out/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='checks'},ensure_ascii=False));return result['all_pass']

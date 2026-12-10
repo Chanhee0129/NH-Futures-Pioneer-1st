@@ -1,0 +1,115 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "reconciled_costs_T001",
+      "passed": true
+    },
+    {
+      "test": "reconciled_costs_T002",
+      "passed": true
+    },
+    {
+      "test": "reconciled_costs_T003",
+      "passed": true
+    },
+    {
+      "test": "net_confirmed_120_25",
+      "passed": true
+    },
+    {
+      "test": "last_fee_not_assumed",
+      "passed": true
+    },
+    {
+      "test": "kst_exit_day_totals",
+      "passed": true
+    },
+    {
+      "test": "intraday_realized_drawdown_4",
+      "passed": true
+    },
+    {
+      "test": "confirmed_net_win_count",
+      "passed": true
+    },
+    {
+      "test": "incident_read_model_matches",
+      "passed": true
+    },
+    {
+      "test": "normal_wait_not_incident",
+      "passed": true
+    },
+    {
+      "test": "normal_no_chase_not_incident",
+      "passed": true
+    },
+    {
+      "test": "preserved_trades",
+      "passed": true
+    },
+    {
+      "test": "preserved_history",
+      "passed": true
+    },
+    {
+      "test": "preserved_days",
+      "passed": true
+    },
+    {
+      "test": "preserved_events",
+      "passed": true
+    },
+    {
+      "test": "preserved_theory",
+      "passed": true
+    },
+    {
+      "test": "preserved_positions",
+      "passed": true
+    },
+    {
+      "test": "preserved_networks",
+      "passed": true
+    },
+    {
+      "test": "five_reviewed_cases_in_saved_report",
+      "passed": true
+    },
+    {
+      "test": "unconfirmed_f11_not_published",
+      "passed": true
+    },
+    {
+      "test": "stored_log_defect_finding",
+      "passed": true
+    }
+  ],
+  "daily_net_usd": {
+    "2026-12-07": 0.0,
+    "2026-12-08": 23.0625,
+    "2026-12-09": 97.1875,
+    "2026-12-10": null
+  },
+  "confirmed_net_usd": 120.25,
+  "confirmed_trades": 3,
+  "total_closed": 4,
+  "known_realized_drawdown_usd": 4.0,
+  "net_total": null,
+  "operations": 8,
+  "api_reviews": 5,
+  "evidence": [
+    {
+      "name": "12월 4일 API 재검증 결과",
+      "sha256": "b283729ec9b83417933ed3dc7f5ed53962bbff95641b6c08260c7a8d421fec63"
+    },
+    {
+      "name": "12월 9일 독립 운영 감사",
+      "sha256": "8e8f50acb07b9539e0d850fdb4986c7813f2db511e3cf0354179d3a9f9a59ce3"
+    }
+  ],
+  "new_api_requests": 0,
+  "new_llm_calls": 0,
+  "new_backtests": 0
+}

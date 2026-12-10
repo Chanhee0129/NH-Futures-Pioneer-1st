@@ -10,6 +10,16 @@ from validate_public import validate_payload, validate_bundle
 
 
 class PublicBoundaryTests(unittest.TestCase):
+    def test_preview_rejects_text_metadata(self):
+        import shutil,struct,tempfile,zlib
+        base=Path(__file__).resolve().parents[1]/'dist'
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/'site';shutil.copytree(base,target)
+            p=target/'social-preview.png';raw=p.read_bytes();body=b'tEXt'+b'Comment\0private'
+            extra=struct.pack('>I',len(body)-4)+body+struct.pack('>I',zlib.crc32(body))
+            p.write_bytes(raw[:-12]+extra+raw[-12:])
+            with self.assertRaises(ValueError):validate_bundle(target)
+
     def setUp(self):
         self.payload=json.loads((Path(__file__).resolve().parents[1]/'dist/data/public.json').read_text(encoding='utf-8'))
 

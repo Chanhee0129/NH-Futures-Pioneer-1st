@@ -1,0 +1,56 @@
+"""Read-only incident summaries from allowlisted public events and saved audits."""
+import hashlib
+from pathlib import Path
+import json
+
+HERE=Path(__file__).resolve().parent
+
+def incident(key, date, at, system, target, category, title, impact, resolution='해결 방법 미확인', status='후속 상태 미확인', asset=None, scope='OPERATIONS', count=1, last_at=None):
+    return dict(id='I-'+hashlib.sha256(key.encode()).hexdigest()[:16],date=date,at=at,last_at=last_at or at,system=system,target=target,category=category,title=title,impact=impact,resolution=resolution,status=status,asset=asset,scope=scope,count=count)
+
+def build_incidents(payload, previous=None):
+    events=payload['events'];trades=payload['trades'];out=[];groups={}
+    for e in events:
+        kind=e['kind'];reason=e['reason'];key=None;category='UNKNOWN';system='INTERNAL'
+        if kind in {'ORDER_UNKNOWN','ORDER_RECOVERY_UNRESOLVED'}:
+            key='order';system='NH';title='주문 접수 미확정';target='주문 실행 · 전송 여부 미확인';impact='자동 재전송 보류 · 진입 지연'
+        elif kind=='RECOVERY_ERROR':
+            key='recovery:'+reason;target='복구 조회 · 대상 미확인';title='복구 조회 오류';impact='해당 복구 조회 실패 · 체결 영향 미확인'
+            if reason=='조회 응답 시간 초과':category='NETWORK';title='응답 시간 초과 · 장애 구간 미확정'
+            if reason=='인증 응답 오류 · 인증정보 비공개':category='API_RESPONSE';system='NH';target='NH REST API · 인증 응답';title='HTTP 401 · 원인 미확정'
+        elif kind in {'ENTRY_BLOCKED','EXIT_BLOCKED'} and reason=='검증 예외 · 상세 원인은 미확인':
+            key='validation:'+kind;title='실행 검증 예외';target='내부 실행 검증';impact='해당 실행 시도 중단 · 상세 원인 미확인'
+            if e['at'] in {'2026-12-09T08:35:03+09:00','2026-12-09T08:37:37+09:00'} and e['asset']=='MES' and kind=='ENTRY_BLOCKED':
+                key='verified-log-defect';category='CODE_DEFECT';title='예외 사유 기록 누락';target='내부 실행 로그';impact='호가 변경에 따른 정상 전송 차단의 구체적 사유가 로그에서 누락됨'
+        if not key:continue  # WAIT, freshness gates and no-chase guards are not failures.
+        k=(e['date'],e['asset'],key)
+        if k not in groups:groups[k]=dict(events=[],category=category,system=system,title=title,target=target,impact=impact)
+        groups[k]['events'].append(e)
+    for (date,asset,key),g in groups.items():
+        rows=sorted(g['events'],key=lambda x:x['at']);resolution='해결 방법 미확인';status='후속 상태 미확인';last=rows[-1]['at']
+        if key=='order':
+            waived=next((e for e in events if e['date']==date and e['asset']==asset and e['kind']=='ADMIN_UNCERTAINTY_WAIVER' and e['at']>rows[0]['at']),None)
+            verified=next((e for e in events if e['date']==date and e['asset']==asset and e['kind']=='ADMIN_POSITION_VERIFIED' and e['at']>rows[0]['at']),None)
+            if waived and verified:
+                resolution='운영자 예외 승인 후 새 실행의 보유 확인. 원래 주문의 접수 여부는 확정하지 않음';status='운영 재개 · 원접수 미확정';last=verified['at']
+        elif g['category']=='CODE_DEFECT':
+            resolution='저장된 12월 9일 독립 감사에서 원인 대조. 운영 코드 수정 확인 없음';status='원인 확인 · 로그 개선 미확인'
+        elif key.startswith('validation:'):
+            filled=next((t for t in trades if t['asset']==asset and ((key.endswith('EXIT_BLOCKED') and t['exit_at'] and t['exit_at']>rows[-1]['at'] and t['exit_at'][:10]==date) or (key.endswith('ENTRY_BLOCKED') and t['entry_at']>rows[-1]['at'] and t['entry_at'][:10]==date))),None)
+            if filled:status='후속 체결 확인 · 원인 미확인';resolution='같은 날 후속 실제 체결 확인. 검증 예외의 해결 방법은 미확인'
+        out.append(incident(str((date,asset,key)),date,rows[0]['at'],g['system'],g['target'],g['category'],g['title'],g['impact'],resolution,status,asset,count=len(rows),last_at=last))
+    # Failed input checks are distinct from an outage of the data provider.
+    for date in payload['dates']:
+        history=sorted((h for h in payload['history'] if h['date']==date),key=lambda h:h['cutoff'])
+        for asset in ['MES','ZT']:
+            blocked=[h for h in history if any(d['asset']==asset and d['strategy']=='per_product' and d['action']=='UNDETERMINED' and '필수 관측값 미확인' in d['reason'] for d in h['decisions'])]
+            if not blocked:continue
+            first=blocked[0];restored=next((h for h in history if h['cutoff']>blocked[-1]['cutoff'] and any(d['asset']==asset and d['strategy']=='per_product' and d['action'] in {'BUY','SELL','WAIT'} for d in h['decisions'])),None)
+            out.append(incident(date+asset+'inputs',date,first['cutoff'],'KALSHI','Kalshi 관측 입력 검증','DATA_INTEGRITY','관측 정합성 미충족','필수 입력 검증 실패로 판단 보류. 제공자 API 결함 여부는 미확인','후속 저장 관측으로 재판단' if restored else '복구 판단 기록 미확인','재판단 확인' if restored else '판단 보류',asset,count=len(blocked),last_at=restored['cutoff'] if restored else blocked[-1]['cutoff']))
+    notes=json.loads((HERE/'incident_reports.json').read_text(encoding='utf8'))
+    for x in notes:
+        out.append(incident(x['key'],**{k:v for k,v in x.items() if k!='key'},scope='API_REVIEW'))
+    # Preserve archived operational incidents if an upstream ledger rotates.
+    merged={i['id']:i for i in (previous or {}).get('incidents',[])}
+    merged.update({i['id']:i for i in out})
+    return sorted(merged.values(),key=lambda i:(i['date'],i['at'] or '',i['id']))

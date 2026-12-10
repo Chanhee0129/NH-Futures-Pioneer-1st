@@ -1,0 +1,4699 @@
+{
+  "target": "https://semantic-alpha.pages.dev",
+  "all_pass": true,
+  "checks": [
+    {
+      "test": "chromium_small_320_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_small_320_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_se_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_13_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_iphone_14_pro_max_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_tablet_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_third_menu",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_closed_count",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_days",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_previous_month",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_year_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_month_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "chromium_desktop_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_small_320_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_se_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_13_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_internal_zoom",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_zoom_changes_viewbox",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_expanded_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_iphone_14_pro_max_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_tablet_no_javascript_errors",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_default_shows_all_candidates",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_all_screened_events_represented",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_only_real_futures",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_no_node_count_badges",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_minimal_three_controls",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_counts_above_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_toolbar_compact_and_touchable",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_node_labels_fit",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_brand_subtitle",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_consistent_menu_names",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_menu_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_large_family_has_pagination",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_pagination_changes_actual_contracts",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_expanded_leaders_still_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_unconnected_candidate_has_own_evidence",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_unconnected_candidate_has_no_pulse",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_view_name_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_view_name_compare",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_view_name_performance",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_three_single_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_leader_follower_futures_left_to_right",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_no_node_overlap",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_compact_graph",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_all_twelve_candidate_nodes",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_candidate_nodes_are_actual_relations",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_candidate_node_selection_4_8",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_candidate_middle_single_column",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_six_candidates_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_excluded_candidate_click_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_selected_candidate_path_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_six_candidates_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_excluded_candidate_click_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_selected_candidate_path_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_third_menu",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_total_net_not_fabricated",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_confirmed_net_subtotal",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_unrealized_zero_no_position",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_closed_count",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_exit_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_unknown_cost",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_unknown_weekend",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_future_not_zero",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_days",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_no_normal_guard_warning",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_day_detail_and_incidents",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_original_order_not_claimed_resolved",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_repeat_order_grouped",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_details_expand",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_details_collapse",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_filter_NH",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_filter_KALSHI",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_filter_INTERNAL",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_incident_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_reports_separate",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_reports_no_false_fix_claim",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_asset_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_contribution_filter_ZT",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_asset_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_contribution_filter_MES",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_asset_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_contribution_filter_ALL",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_year_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_year_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_year_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_month_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_month_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_month_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_all_return",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_all_monthly",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_all_net",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_chart_interactive",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_previous_month",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_year_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_month_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_text_fits",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_seven_columns",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_performance_deeplink",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_reload_restores_selection",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_calendar_to_actual_desk",
+      "passed": true
+    },
+    {
+      "test": "webkit_desktop_no_javascript_errors",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "universe_chromium_iphone_se.png",
+    "columns_chromium_iphone_se.png",
+    "candidates_chromium_iphone_se.png",
+    "performance_chromium_iphone_se.png",
+    "universe_chromium_iphone_13.png",
+    "columns_chromium_iphone_13.png",
+    "candidates_chromium_iphone_13.png",
+    "performance_chromium_iphone_13.png",
+    "universe_chromium_iphone_14_pro_max.png",
+    "columns_chromium_iphone_14_pro_max.png",
+    "candidates_chromium_iphone_14_pro_max.png",
+    "performance_chromium_iphone_14_pro_max.png",
+    "universe_chromium_desktop.png",
+    "columns_chromium_desktop.png",
+    "candidates_chromium_desktop.png",
+    "performance_chromium_desktop.png",
+    "universe_webkit_iphone_se.png",
+    "columns_webkit_iphone_se.png",
+    "candidates_webkit_iphone_se.png",
+    "performance_webkit_iphone_se.png",
+    "universe_webkit_iphone_13.png",
+    "columns_webkit_iphone_13.png",
+    "candidates_webkit_iphone_13.png",
+    "performance_webkit_iphone_13.png",
+    "universe_webkit_iphone_14_pro_max.png",
+    "columns_webkit_iphone_14_pro_max.png",
+    "candidates_webkit_iphone_14_pro_max.png",
+    "performance_webkit_iphone_14_pro_max.png",
+    "universe_webkit_desktop.png",
+    "columns_webkit_desktop.png",
+    "candidates_webkit_desktop.png",
+    "performance_webkit_desktop.png"
+  ],
+  "browser_errors": [],
+  "real_device_test": false,
+  "iphone_note": "iPhone device viewport, pixel ratio, user agent and touch emulation in Chromium/WebKit; not physical hardware"
+}

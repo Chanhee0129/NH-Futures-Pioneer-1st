@@ -19,7 +19,7 @@ from export_public import HERE, KST, export, read, canonical
 from validate_public import validate_bundle
 
 PRIVATE=HERE/'private'
-PROJECT='futures-alpha-graph-team10'
+PROJECT=read(HERE/'site.json')['project']
 VERIFY_AGENT='FuturesAlphaGraphDeploymentVerifier/1.0'
 
 
@@ -54,7 +54,7 @@ def verify(url):
     if not re.fullmatch(r'https://[a-z0-9-]+\.pages\.dev',url):
         raise ValueError('Expected a permanent Cloudflare Pages HTTPS URL')
     evidence=[]
-    for name in ['index.html','app.js','history.js','style.css','data/public.json','data/trades.csv']:
+    for name in ['index.html','app.js','history.js','style.css','social-preview.png','data/public.json','data/trades.csv']:
         # Pages redirects /index.html with 308, unsupported by Python 3.10 urllib.
         path='/' if name=='index.html' else '/'+name
         with urlopen(Request(url+path,headers={'Cache-Control':'no-cache','User-Agent':VERIFY_AGENT}),timeout=30) as response:
@@ -91,7 +91,7 @@ def finalize_existing(project,stamp=None):
 
 
 def main(create=False,force=False,project=PROJECT):
-    if not re.fullmatch(r'futures-alpha-graph[a-z0-9-]*',project):
+    if project!=PROJECT or project not in {'semantic-alpha','semantic-alpha-research'}:
         raise ValueError('Unexpected deployment project')
     PRIVATE.mkdir(exist_ok=True)
     lock=(PRIVATE/'publish.lock').open('a+b')

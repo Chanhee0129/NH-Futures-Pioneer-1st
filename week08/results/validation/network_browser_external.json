@@ -1,5 +1,5 @@
 {
-  "target": "https://futures-alpha-graph-team10.pages.dev",
+  "target": "https://semantic-alpha.pages.dev",
   "all_pass": true,
   "checks": [
     {
@@ -595,7 +595,7 @@
       "passed": true
     },
     {
-      "test": "chromium_320_flow_pause",
+      "test": "chromium_320_minimal_controls",
       "passed": true
     },
     {
@@ -1347,7 +1347,7 @@
       "passed": true
     },
     {
-      "test": "chromium_390_flow_pause",
+      "test": "chromium_390_minimal_controls",
       "passed": true
     },
     {
@@ -2099,7 +2099,7 @@
       "passed": true
     },
     {
-      "test": "chromium_430_flow_pause",
+      "test": "chromium_430_minimal_controls",
       "passed": true
     },
     {
@@ -2851,7 +2851,7 @@
       "passed": true
     },
     {
-      "test": "chromium_768_flow_pause",
+      "test": "chromium_768_minimal_controls",
       "passed": true
     },
     {
@@ -3599,7 +3599,7 @@
       "passed": true
     },
     {
-      "test": "chromium_1440_flow_pause",
+      "test": "chromium_1440_minimal_controls",
       "passed": true
     },
     {
@@ -4347,7 +4347,7 @@
       "passed": true
     },
     {
-      "test": "webkit_320_flow_pause",
+      "test": "webkit_320_minimal_controls",
       "passed": true
     },
     {
@@ -5099,7 +5099,7 @@
       "passed": true
     },
     {
-      "test": "webkit_390_flow_pause",
+      "test": "webkit_390_minimal_controls",
       "passed": true
     },
     {
@@ -5851,7 +5851,7 @@
       "passed": true
     },
     {
-      "test": "webkit_430_flow_pause",
+      "test": "webkit_430_minimal_controls",
       "passed": true
     },
     {
@@ -6603,7 +6603,7 @@
       "passed": true
     },
     {
-      "test": "webkit_768_flow_pause",
+      "test": "webkit_768_minimal_controls",
       "passed": true
     },
     {
@@ -7351,7 +7351,7 @@
       "passed": true
     },
     {
-      "test": "webkit_1440_flow_pause",
+      "test": "webkit_1440_minimal_controls",
       "passed": true
     },
     {
@@ -7527,16 +7527,16 @@
       "engine": "chromium",
       "viewport_width": 390,
       "frames": 108,
-      "elapsed_ms": 653,
-      "fps": 165.3905053598775,
+      "elapsed_ms": 651,
+      "fps": 165.89861751152074,
       "physical_device": false
     },
     {
       "engine": "webkit",
       "viewport_width": 390,
-      "frames": 38,
+      "frames": 42,
       "elapsed_ms": 654,
-      "fps": 58.103975535168196,
+      "fps": 64.22018348623853,
       "physical_device": false
     }
   ],
