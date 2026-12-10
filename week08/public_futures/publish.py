@@ -82,7 +82,7 @@ def verify(url):
     if not re.fullmatch(r'https://[a-z0-9-]+\.pages\.dev',url):
         raise ValueError('Expected a permanent Cloudflare Pages HTTPS URL')
     evidence=[]
-    for name in ['index.html','app.js','history.js','personal.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','data/public.json','data/trades.csv']:
+    for name in ['index.html','app.js','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','data/public.json','data/trades.csv']:
         # Pages redirects /index.html with 308, unsupported by Python 3.10 urllib.
         path='/' if name=='index.html' else '/'+name
         with urlopen(Request(url+path+'?verify='+hashlib.sha256((HERE/'dist'/name).read_bytes()).hexdigest()[:12],headers={'Cache-Control':'no-cache','User-Agent':VERIFY_AGENT}),timeout=30) as response:

@@ -101,7 +101,7 @@ python -X utf8 -B public_futures/browser_network.py
 
 거래 성과·운영은 실제 모의체결의 KST 청산일별 순손익·월별 캘린더·기준자본 수익률·청산 시점 MDD를 제공합니다. 미확인 비용은 0으로 채우지 않습니다. 운영 장애와 별도 API 검증 제보는 분리하며 원본 로그를 공개하지 않습니다. [계산·분류·화면 검증 기준](PERFORMANCE_DESIGN.md)을 참고하세요.
 
-모바일 관계망은 좌우 3열을 유지합니다. 기본 보기에서 MES·ZT 각 6개 실제 후보를 노드로 펼치며 `candidates=1`로 공유합니다. `incidents_public.py`, `incident_reports.json`은 공개 데이터 생성에 필요합니다. 공유 미리보기 PNG를 포함해 배포 대상은 `dist/`의 정적 파일 14개입니다.
+모바일 관계망은 좌우 3열을 유지합니다. 기본 보기에서 MES·ZT 각 6개 실제 후보를 노드로 펼치며 `candidates=1`로 공유합니다. `incidents_public.py`, `incident_reports.json`은 공개 데이터 생성에 필요합니다. 공유 미리보기 PNG를 포함해 배포 대상은 `dist/`의 정적 파일 15개입니다.
 
 추가 검증: `node tests/test_performance.mjs`, `python -m unittest discover -s tests`, `python browser_performance.py`. 원본 로컬 증빙이 있는 환경에서는 `python audit_performance.py`로 대조합니다.
 
@@ -126,3 +126,17 @@ Semantic Alpha / EVENT-DRIVEN FUTURES RESEARCH. **관계 분석·투자 판단(T
 ## 화면 접근성·날짜 조회
 
 상단 단일 해·달 스위치가 라이트·다크를 전환하고 브라우저에 선호를 보존한다. 라이트 모드의 텍스트는 #14243A / #475569, 활성 메뉴 #174A7E, 수익·매수 #C62828, 손실·매도 #2458B3이다. `personal/contrast_audit.py`가 실제 렌더링한 텍스트와 SVG 노드의 대비를 계산한다. 날짜는 YYYY-MM-DD 또는 8자리 직접 입력, 부분 검색, 기록 날짜가 강조된 캘린더로 선택한다. 기록이 없는 날짜를 임의로 만들지 않는다.
+
+
+## 개인 포트폴리오 연결
+
+웹 화면은 개인 포트폴리오에서 **NH 모의계좌**와 **계좌 연동 키**를 선택한다. NH App Key·Secret 직접 조회는 설치 없이 동작하며 [인증·조회 범위와 검증](NH_PERSONAL.md)을 참고한다. NH 키는 전용 NH 입력란에서만 받으며 계좌 연동 키 입력란과 구분한다.
+
+아래는 기존 저장 기록 동기화 방식의 기술 절차다. 개인 화면은 거래 성과만 제공한다.
+
+1. week08의 `.env.example`을 `.env`로 복사한다.
+2. `SEMANTIC_ALPHA_MODE=personal`, `FAG_SOURCE_DIR=본인 엔진의 nh_3day 경로`를 지정한다. NH 인증정보는 본인의 기존 엔진 설정에만 둔다.
+3. `python run.py`를 실행한다. 이 명령은 저장된 운영 기록을 동기화하며 새 주문을 시작하지 않는다.
+4. `public_futures/private/personal/view-link.txt`의 본인 전용 연결 주소를 열거나, 같은 개인 연결 설정의 조회 키를 웹의 ‘계좌 연동 키’에 입력한다. 키와 연결 주소를 공유하거나 Git에 커밋하지 않는다.
+
+키가 아닌 엔진·스크립트·파일 경로 안내는 연결 화면에 표시하지 않는다. 입력 형식 검증·인증 요청·쿠키·권한 분리 로직은 그대로 유지한다.

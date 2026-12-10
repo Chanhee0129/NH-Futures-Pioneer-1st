@@ -2,6 +2,12 @@
 
 **[공개 투자 판단·성과 웹사이트](https://semantic-alpha.pages.dev/)** — 2026년 12월 7~10일의 실제 NH 모의운영 기록을 날짜·상품·판단 시각별로 복원한다. 공개 웹은 조회 전용이며 운영 PC 종료 후에도 마지막 동기화 기록을 제공한다. 새 PPT용 QR은 새 주소를 직접 가리키며 기존 QR도 리디렉션을 통해 계속 연결된다.
 
+## 12월 9·10일 거래 결과 빠른 확인
+
+[실제 체결 요약](results/ACTUAL_TRADES_DEC09_10.md) · [전체 체결 CSV](results/actual_demo_trades.csv) · [날짜별 실현손익](results/actual_demo_daily.csv)
+
+12/9 청산 2건: 비용 전 **+$117.1876**, 확인 순손익 **+$97.1875**. 12/9 진입한 MES 매수 1계약은 12/10 청산됐으며 비용 전 **+$286.25**다. 12/10 청산 비용은 미확인이다. 12/10에는 신규 판단 스냅샷 없이 청산 결과가 기록돼 있다.
+
 ## 키 없이 독립 실행
 
 이 `week08` 폴더만 복사한 뒤 Python 3.10 이상으로 실행한다. 기본 실행에는 설치할 외부 Python 패키지가 없고, NH·LLM·Cloudflare 계정이나 API 키를 요구하지 않는다.
@@ -50,13 +56,13 @@ python -X utf8 run.py --serve
 | `results/` | 공개 연구 요약, 실제 모의체결, 검증 결과 |
 | `screenshots/` | 실제 배포 주소의 모바일·PC 대표 화면 |
 | `public_futures/` | 최신 웹 전체 소스, 공개 정적 파일, 검수 요약, 누적 아카이브, 동기화·검증·배포 코드 |
-| `qr/` | 고정 URL의 3,240px PNG·SVG 및 인식 검증 |
+| `qr/` | 고정 URL의 3,239px PNG·SVG 및 인식 검증 |
 
 ## 자동 동기화와 무료 배포
 
-운영 PC의 별도 공개 게시 작업이 2시간마다 및 로그인 시 원장을 읽어 허용된 필드만 내보낸다. 변경이 없으면 배포하지 않는다. `archive/history.json`에 과거 판단을 보존하고 새 기록을 추가하며, 확인된 과거 체결 값이 바뀌면 임의로 덮어쓰지 않고 게시를 중단한다. 새 LLM 응답의 검수된 요약이 없으면 미확인으로 표시한다. 새 모델 호출은 없다.
+운영 PC의 별도 공개 게시 작업이 2분 주기로 원장을 읽어 허용된 필드만 내보낸다. 변경된 공개 데이터를 D1에 동기화하며 웹 코드 배포와 분리한다. `archive/history.json`에 과거 판단을 보존하고 새 기록을 추가하며, 확인된 과거 체결 값이 바뀌면 임의로 덮어쓰지 않고 게시를 중단한다. 새 LLM 응답의 검수된 요약이 없으면 미확인으로 표시한다. 새 모델 호출은 없다.
 
-제출본에는 인증을 담지 않았다. 재게시하려면 `public_futures/README.md`의 별도 로컬 입력 설정과 자신의 Cloudflare 인증이 필요하다. 실제 배포 대상은 `public_futures/dist/` 9개 파일뿐이다. 전략 코드·계좌 파일·원장 DB·배포 인증은 웹에 업로드하지 않는다. Pages 프로젝트의 production branch 이름 `main`은 Pages 환경 설정이며 이번 GitHub 제출 브랜치는 `codex/week08-public-history`이다.
+제출본에는 인증을 담지 않았다. 재게시하려면 `public_futures/README.md`의 별도 로컬 입력 설정과 자신의 Cloudflare 인증이 필요하다. 실제 배포 대상은 `public_futures/dist/` 정적 파일 15개 및 별도 Pages Functions다. 전략 코드·계좌 파일·원장 DB·배포 인증은 웹에 업로드하지 않는다. Pages 프로젝트의 production branch 이름 `main`은 Pages 환경 설정이며 이번 GitHub 제출 브랜치는 `codex/week08-public-history`이다.
 
 ## 공개 범위와 검증 한계
 
@@ -77,7 +83,7 @@ python -X utf8 run.py --serve
 
 ## 공개 웹 최종 구성
 
-브랜드 **Semantic Alpha**, 서브타이틀 **EVENT-DRIVEN FUTURES RESEARCH**을 유지한다. 메뉴는 관계 분석·투자 판단(Trading Intelligence), 전략 비교·검증(Strategy Analysis), 거래 성과·운영(Performance & Operations)이다. 실제 이벤트 188개의 주제별 묶음·관계 후보 12개·MES와 ZT를 좌우 3열로 조회하며 모바일도 같은 구조다. 실제 모의거래 손익 캘린더와 8개 운영 장애 그룹, 별도의 검증된 API 제보 사례 5개를 제공한다. 비용 확인 3건의 순손익은 +$120.25다. 전체 성과는 비용 전 +$442.50 / 기준 수익률 +0.4425%를 표시하며, 마지막 거래비용 미확인은 상세에 구분한다. 계산 및 분류 기준은 [설계 문서](public_futures/PERFORMANCE_DESIGN.md)에 보존했다.
+브랜드 **Semantic Alpha**, 서브타이틀 **EVENT-DRIVEN FUTURES RESEARCH**을 유지한다. 메뉴는 관계 분석·투자 판단(Trading Intelligence), 전략 비교·검증(Strategy Analysis), 거래 성과·운영(Performance & Operations)이다. 실제 이벤트 188개의 주제별 묶음·관계 후보 12개·MES와 ZT를 좌우 3열로 조회하며 모바일도 같은 구조다. 실제 모의거래 손익 캘린더와 9개 운영 장애 그룹, 별도의 검증된 API 제보 사례 5개를 제공한다. 비용 확인 3건의 순손익은 +$120.25다. 전체 성과는 비용 전 +$442.50 / 기준 수익률 +0.4425%를 표시하며, 마지막 거래비용 미확인은 상세에 구분한다. 계산 및 분류 기준은 [설계 문서](public_futures/PERFORMANCE_DESIGN.md)에 보존했다.
 
 
 ## 새 공식 주소·PPT QR
@@ -96,3 +102,10 @@ python -X utf8 run.py --serve
 공개/개인 데이터는 무료 Pages Functions와 별도 D1을 사용하며 과거 판단·설명·완료 체결의 삭제·변경과 타 계정 접근을 차단한다. 데이터 갱신에는 매일 재배포나 Codex 실행이 필요 없다. 원장 생성에는 운영 PC 및 기존 엔진 실행이 필요하다.
 
 상단 해·달 단일 스위치, 고대비 라이트 테마, 날짜 직접 입력·부분 검색·기록 날짜 캘린더를 제공한다. 성과 페이지는 비용 미확인 거래가 있으면 전체 표·곡선·승률·MDD를 비용 전 기준으로 표시하고 확인된 순손익은 구분한다. 현재 비용 전 +$442.50, 기준 수익률 +0.4425%, 비용 전 승률 75%, 비용 전 MDD 0%, 비용 확인 3건의 순손익 +$120.25다. 실제 계좌 자본 수익률이 아니며 미확인 비용은 추정하지 않는다.
+
+
+## 설치 없는 개인 NH 모의계좌 조회
+
+[내 모의계좌](https://semantic-alpha.pages.dev/?account=personal)에서 NH App Key·App Secret으로 실제 모의계좌 누적 실현 손익, 미실현 손익, 보유 포지션, 체결을 조회한다. 개인 화면에는 거래 성과만 제공한다. 웹 주문은 없고 NH 인증정보를 영구 저장하지 않는다. 최신 조회에는 인증정보를 다시 입력한다. 기존 계좌 연동 키 방식과 Team 10의 자동 동기화·QR 기본 접속은 유지한다.
+
+[인증·데이터 범위·검증 한계](public_futures/NH_PERSONAL.md) · [운영 서버 API 대조](results/validation/nh_cloud_verification.json) · [PC·모바일 검증](results/validation/nh_browser_verification.json) · [연결 화면](screenshots/nh_connect_webkit_390_light.png)

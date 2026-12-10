@@ -1,0 +1,111 @@
+{
+  "all_pass": true,
+  "server": "https://semantic-alpha.pages.dev",
+  "checks": [
+    {
+      "name": "cloud_auth_and_query_http_200",
+      "passed": true
+    },
+    {
+      "name": "demo_only_mode",
+      "passed": true
+    },
+    {
+      "name": "all_sections_confirmed",
+      "passed": true
+    },
+    {
+      "name": "no_key_or_secret_in_response",
+      "passed": true
+    },
+    {
+      "name": "no_account_or_token_fields",
+      "passed": true
+    },
+    {
+      "name": "no_store_response",
+      "passed": true
+    },
+    {
+      "name": "local_demo_scope",
+      "passed": true
+    },
+    {
+      "name": "local_deposit",
+      "passed": true
+    },
+    {
+      "name": "local_open-interest",
+      "passed": true
+    },
+    {
+      "name": "local_order-history",
+      "passed": true
+    },
+    {
+      "name": "local_cumulative-pl",
+      "passed": true
+    },
+    {
+      "name": "balance_matches_actual_NH",
+      "passed": true
+    },
+    {
+      "name": "position_count_matches_actual_NH",
+      "passed": true
+    },
+    {
+      "name": "fill_prices_and_quantities_match_actual_NH",
+      "passed": true
+    },
+    {
+      "name": "cumulative_totals_match_actual_NH",
+      "passed": true
+    },
+    {
+      "name": "invalid_demo_credentials",
+      "passed": true
+    },
+    {
+      "name": "invalid_demo_credentials_no_account_data",
+      "passed": true
+    },
+    {
+      "name": "get_denied",
+      "passed": true
+    },
+    {
+      "name": "get_denied_no_account_data",
+      "passed": true
+    },
+    {
+      "name": "csrf_denied",
+      "passed": true
+    },
+    {
+      "name": "csrf_denied_no_account_data",
+      "passed": true
+    },
+    {
+      "name": "extra_fields_denied",
+      "passed": true
+    },
+    {
+      "name": "extra_fields_denied_no_account_data",
+      "passed": true
+    },
+    {
+      "name": "order_endpoint_absent",
+      "passed": true
+    },
+    {
+      "name": "order_endpoint_absent_no_account_data",
+      "passed": true
+    }
+  ],
+  "positions_received": 0,
+  "fills_received": 1,
+  "pnl_product_rows": 3,
+  "credentials_persisted": false,
+  "order_requests": 0
+}

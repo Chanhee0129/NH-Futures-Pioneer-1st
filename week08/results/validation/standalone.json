@@ -2,62 +2,326 @@
   "all_pass": true,
   "checks": [
     {
-      "test": "week08_only_verification",
+      "test": "T001_fill_pnl",
       "passed": true
     },
     {
-      "test": "analysis_four_real_trades",
+      "test": "T002_fill_pnl",
       "passed": true
     },
     {
-      "test": "analysis_recorded_strategy_rows",
+      "test": "T003_fill_pnl",
       "passed": true
     },
     {
-      "test": "december_8_actual_pre_entry_sell",
+      "test": "T004_fill_pnl",
       "passed": true
     },
     {
-      "test": "strategy_1_archived_replay",
+      "test": "2026-12-07_cumulative",
       "passed": true
     },
     {
-      "test": "strategy_2_archived_replay",
+      "test": "2026-12-08_cumulative",
       "passed": true
     },
     {
-      "test": "public_export_archive_tests",
+      "test": "2026-12-09_cumulative",
       "passed": true
     },
     {
-      "test": "standalone_static_web",
+      "test": "2026-12-10_cumulative",
       "passed": true
     },
     {
-      "test": "standalone_four_dates",
+      "test": "H-c7d92d017cf1a6fd_ZT_per_product",
       "passed": true
     },
     {
-      "test": "private_file_not_served",
+      "test": "H-c7d92d017cf1a6fd_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-c7d92d017cf1a6fd_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-c7d92d017cf1a6fd_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-adc8b6c70170da24_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-adc8b6c70170da24_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-adc8b6c70170da24_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-adc8b6c70170da24_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-c1dcfc033131dcaa_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-c1dcfc033131dcaa_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-c1dcfc033131dcaa_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-c1dcfc033131dcaa_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-fa14ba5cc4122497_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-fa14ba5cc4122497_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-fa14ba5cc4122497_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-fa14ba5cc4122497_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-b00a610a075ac482_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-b00a610a075ac482_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-b00a610a075ac482_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-b00a610a075ac482_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-e63aaf48301a1e11_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-e63aaf48301a1e11_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-e63aaf48301a1e11_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-e63aaf48301a1e11_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-db5c7141aaee6e58_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-db5c7141aaee6e58_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-db5c7141aaee6e58_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-db5c7141aaee6e58_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-8456e14cbaf16a70_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-8456e14cbaf16a70_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-8456e14cbaf16a70_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-8456e14cbaf16a70_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-bc019b629f1c8043_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-bc019b629f1c8043_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-bc019b629f1c8043_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-bc019b629f1c8043_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-1cfa3ab5eeeca4d9_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-1cfa3ab5eeeca4d9_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-1cfa3ab5eeeca4d9_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-1cfa3ab5eeeca4d9_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-ae265e07390bc368_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-ae265e07390bc368_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-ae265e07390bc368_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-ae265e07390bc368_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-a0161a9a03a2d584_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-a0161a9a03a2d584_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-a0161a9a03a2d584_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-a0161a9a03a2d584_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-4944a38085fd40b9_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-4944a38085fd40b9_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-4944a38085fd40b9_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-4944a38085fd40b9_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-5ec2c0c58c4cf75a_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-5ec2c0c58c4cf75a_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-5ec2c0c58c4cf75a_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-5ec2c0c58c4cf75a_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-b893acfc16de4740_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-b893acfc16de4740_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-b893acfc16de4740_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-b893acfc16de4740_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-a246009acd7de062_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-a246009acd7de062_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-a246009acd7de062_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-a246009acd7de062_MES_global",
+      "passed": true
+    },
+    {
+      "test": "H-fd1b17ffb1bba304_ZT_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-fd1b17ffb1bba304_ZT_global",
+      "passed": true
+    },
+    {
+      "test": "H-fd1b17ffb1bba304_MES_per_product",
+      "passed": true
+    },
+    {
+      "test": "H-fd1b17ffb1bba304_MES_global",
+      "passed": true
+    },
+    {
+      "test": "standalone_public_bundle",
+      "passed": true
+    },
+    {
+      "test": "qr_matches_canonical_site",
       "passed": true
     }
   ],
-  "unit_tests": 34,
-  "verification": {
-    "all_pass": true,
-    "trade_count": 4,
-    "snapshots": 17,
-    "dates": [
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
-      "2026-12-10"
-    ],
-    "broker_calls": 0,
-    "llm_calls": 0
-  },
-  "isolated_temp_copy": true,
-  "external_python_packages_required": false,
+  "trade_count": 4,
+  "snapshots": 17,
+  "dates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
+  ],
   "broker_calls": 0,
   "llm_calls": 0
 }

@@ -288,7 +288,7 @@ def export(source=DEFAULT_SOURCE, output=None):
     from validate_public import validate_payload, validate_bundle
     validate_payload(payload)
     output.mkdir(parents=True, exist_ok=True)
-    for name in ['index.html','app.js','history.js','personal.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html']:
+    for name in ['index.html','app.js','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html']:
         shutil.copyfile(HERE/'web'/name,output/name)
     (output/'data').mkdir(exist_ok=True)
     (output/'data/public.json').write_text(canonical(payload)+'\n',encoding='utf-8')

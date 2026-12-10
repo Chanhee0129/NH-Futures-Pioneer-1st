@@ -32,7 +32,7 @@ SHAPES = {
     'incidents':'id date at last_at system target category title impact resolution status asset scope count',
     'network_evidence':'name sha256',
 }
-FILES = {'index.html','app.js','history.js','style.css','social-preview.png','_headers','404.html','data/public.json','data/trades.csv','personal.js','date-picker.js','theme.js','theme.css','_routes.json'}
+FILES = {'index.html','app.js','history.js','style.css','social-preview.png','_headers','404.html','data/public.json','data/trades.csv','personal.js','nh.js','date-picker.js','theme.js','theme.css','_routes.json'}
 FORBIDDEN = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0-9_-]{12,}|\beyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]+\.|Bearer\s+[A-Za-z0-9_-]{12,}|[A-Za-z]:[\\/](?:Users|PycharmProjects)|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', re.I)
 
 
@@ -191,8 +191,11 @@ def validate_bundle(directory):
                 continue
             text=p.read_text(encoding='utf-8-sig')
             if FORBIDDEN.search(text): raise ValueError('Sensitive content in '+p.name)
-            if p.suffix=='.js' and (re.search(r'localhost|127\.0\.0\.1|WebSocket|sendBeacon',text) or ('/api/' in text and p.name!='personal.js')):
+            if p.suffix=='.js' and (re.search(r'localhost|127\.0\.0\.1|WebSocket|sendBeacon',text) or ('/api/' in text and p.name not in {'personal.js','nh.js'})):
                 raise ValueError('Disallowed runtime connection in '+p.name)
+            if p.name=='nh.js':
+                if set(re.findall(r'''["'](/api/[^"']*)["']''',text))!={'/api/nh/query'}:
+                    raise ValueError('NH browser connection must use the same-origin query endpoint only')
     return True
 
 

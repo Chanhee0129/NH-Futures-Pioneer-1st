@@ -1,0 +1,825 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "submission_dates",
+      "passed": true
+    },
+    {
+      "name": "submission_days",
+      "passed": true
+    },
+    {
+      "name": "submission_events",
+      "passed": true
+    },
+    {
+      "name": "submission_explanations",
+      "passed": true
+    },
+    {
+      "name": "submission_history",
+      "passed": true
+    },
+    {
+      "name": "submission_incidents",
+      "passed": true
+    },
+    {
+      "name": "submission_market_data_disclosure",
+      "passed": true
+    },
+    {
+      "name": "submission_mode",
+      "passed": true
+    },
+    {
+      "name": "submission_networks",
+      "passed": true
+    },
+    {
+      "name": "submission_performance",
+      "passed": true
+    },
+    {
+      "name": "submission_policy_history",
+      "passed": true
+    },
+    {
+      "name": "submission_positions",
+      "passed": true
+    },
+    {
+      "name": "submission_reference_usd",
+      "passed": true
+    },
+    {
+      "name": "submission_relations",
+      "passed": true
+    },
+    {
+      "name": "submission_reviews",
+      "passed": true
+    },
+    {
+      "name": "submission_schema_version",
+      "passed": true
+    },
+    {
+      "name": "submission_source_disclosure",
+      "passed": true
+    },
+    {
+      "name": "submission_source_updated_at",
+      "passed": true
+    },
+    {
+      "name": "submission_theory",
+      "passed": true
+    },
+    {
+      "name": "submission_trades",
+      "passed": true
+    },
+    {
+      "name": "live_dates",
+      "passed": true
+    },
+    {
+      "name": "live_days",
+      "passed": true
+    },
+    {
+      "name": "live_events",
+      "passed": true
+    },
+    {
+      "name": "live_explanations",
+      "passed": true
+    },
+    {
+      "name": "live_history",
+      "passed": true
+    },
+    {
+      "name": "live_incidents",
+      "passed": true
+    },
+    {
+      "name": "live_market_data_disclosure",
+      "passed": true
+    },
+    {
+      "name": "live_mode",
+      "passed": true
+    },
+    {
+      "name": "live_networks",
+      "passed": true
+    },
+    {
+      "name": "live_performance",
+      "passed": true
+    },
+    {
+      "name": "live_policy_history",
+      "passed": true
+    },
+    {
+      "name": "live_positions",
+      "passed": true
+    },
+    {
+      "name": "live_reference_usd",
+      "passed": true
+    },
+    {
+      "name": "live_relations",
+      "passed": true
+    },
+    {
+      "name": "live_reviews",
+      "passed": true
+    },
+    {
+      "name": "live_schema_version",
+      "passed": true
+    },
+    {
+      "name": "live_source_disclosure",
+      "passed": true
+    },
+    {
+      "name": "live_source_updated_at",
+      "passed": true
+    },
+    {
+      "name": "live_theory",
+      "passed": true
+    },
+    {
+      "name": "live_trades",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_count",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_asset",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_contract",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_direction",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_entry_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_entry_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_exception",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_exit_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_exit_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_fee_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_id",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_net_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_quantity",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T001_time_basis",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_asset",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_contract",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_direction",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_entry_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_entry_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_exception",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_exit_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_exit_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_fee_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_id",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_net_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_quantity",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T002_time_basis",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_asset",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_contract",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_direction",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_entry_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_entry_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_exception",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_exit_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_exit_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_fee_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_id",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_net_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_quantity",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T003_time_basis",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_asset",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_contract",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_direction",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_entry_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_entry_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_exception",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_exit_at",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_exit_price",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_fee_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_id",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_net_usd",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_quantity",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_status",
+      "passed": true
+    },
+    {
+      "name": "results/actual_demo_trades.csv_T004_time_basis",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_count",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_asset",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_direction",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_entry_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_entry_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_exit_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_exit_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_fee_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_id",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_net_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_quantity",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T001_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_asset",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_direction",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_entry_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_entry_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_exit_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_exit_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_fee_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_id",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_net_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_quantity",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T002_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_asset",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_direction",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_entry_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_entry_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_exit_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_exit_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_fee_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_id",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_net_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_quantity",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T003_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_asset",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_direction",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_entry_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_entry_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_exit_at",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_exit_price",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_fee_status",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_fees_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_id",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_net_usd",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_quantity",
+      "passed": true
+    },
+    {
+      "name": "public_futures/dist/data/trades.csv_T004_status",
+      "passed": true
+    },
+    {
+      "name": "analysis_all_actual_trades",
+      "passed": true
+    },
+    {
+      "name": "analysis_latest_performance",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_date",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_entry_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_closed_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_confirmed_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_total_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_unconfirmed_cost_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-07_decision_snapshots",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_date",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_entry_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_closed_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_confirmed_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_total_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_unconfirmed_cost_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-08_decision_snapshots",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_date",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_entry_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_closed_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_confirmed_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_total_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_unconfirmed_cost_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-09_decision_snapshots",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_date",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_entry_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_closed_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_gross_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_confirmed_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_total_net_usd",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_unconfirmed_cost_count",
+      "passed": true
+    },
+    {
+      "name": "daily_2026-12-10_decision_snapshots",
+      "passed": true
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-07",
+      "entry_count": 1,
+      "closed_count": 0,
+      "gross_usd": 0.0,
+      "confirmed_net_usd": 0.0,
+      "total_net_usd": 0.0,
+      "unconfirmed_cost_count": 0,
+      "decision_snapshots": 1
+    },
+    {
+      "date": "2026-12-08",
+      "entry_count": 2,
+      "closed_count": 1,
+      "gross_usd": 39.0624,
+      "confirmed_net_usd": 23.0625,
+      "total_net_usd": 23.0625,
+      "unconfirmed_cost_count": 0,
+      "decision_snapshots": 7
+    },
+    {
+      "date": "2026-12-09",
+      "entry_count": 1,
+      "closed_count": 2,
+      "gross_usd": 117.1876,
+      "confirmed_net_usd": 97.1875,
+      "total_net_usd": 97.1875,
+      "unconfirmed_cost_count": 0,
+      "decision_snapshots": 9
+    },
+    {
+      "date": "2026-12-10",
+      "entry_count": 0,
+      "closed_count": 1,
+      "gross_usd": 286.25,
+      "confirmed_net_usd": 0.0,
+      "total_net_usd": null,
+      "unconfirmed_cost_count": 1,
+      "decision_snapshots": 0
+    }
+  ],
+  "trade_count": 4,
+  "decision_snapshots": 17,
+  "saved_explanations": 136,
+  "incident_scope_counts": {
+    "API_REVIEW": 5,
+    "OPERATIONS": 9
+  },
+  "new_broker_requests": 0,
+  "new_orders": 0,
+  "new_llm_requests": 0
+}
