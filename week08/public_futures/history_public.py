@@ -33,6 +33,8 @@ STATUS = {
 }
 EXTRA_EVENTS = {
     'SIGNAL_FAILED':'판단 생성 실패',
+    'DECISION_RETRY_FAILED':'판단 수집·재판단 실패',
+    'BACKGROUND_FAILED':'운영 지원 작업 실패',
     'RECOVERY_AUTH_FAILED':'복구 인증 실패',
     'ENTRY_CYCLE_FAILED':'진입 처리 실패',
     'DECISION_RETRY_RESULT':'재판단 결과', 'DECISION_RETRY_STARTED':'재판단 시작',

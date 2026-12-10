@@ -27,11 +27,26 @@ class ThesisSync(unittest.TestCase):
         x=explain(h,d,[h],{}, {}, {},'2026-12-10T18:00:00+09:00')
         self.assertIn('경제적 관계 요약은 미확인',x['text'])
         self.assertTrue(all(e['trend']=='UNKNOWN' for e in x['evidence']))
+    def test_expired_relations_are_excluded_not_zero_direction_signals(self):
+        h=copy.deepcopy(self.p['history'][0]);d=h['decisions'][0]
+        d.update(action='INACTIVE',votes=None,reason='선정 관계 종료 · 대체 선정 없음',preserved=False)
+        for r in h['relations']:r.update(status='종료 관계 제외',vote=0)
+        x=explain(h,d,[h],{}, {}, {},'2026-12-11T08:30:00+09:00')
+        self.assertIn('계약 종료로 당일 방향 계산에서 제외',x['text'])
+        self.assertNotIn('부호를 적용한 결과는 0표',x['text'])
+        self.assertIn('관계 종료',x['text'])
     def test_personal_export_is_not_seeded_with_team10(self):
         with tempfile.TemporaryDirectory(dir=HERE/'private') as tmp:
             root=prepare({'source':str(Path(tmp)/'own_runtime')},Path(tmp)/'profile')
             self.assertFalse((root/'archive/history.json').exists())
             self.assertFalse((root/'dist/data/public.json').exists())
             self.assertEqual([],json.loads((root/'incident_reports.json').read_text()))
+    def test_duplicate_publisher_exits_without_reading_locked_byte(self):
+        from publish import local_lock
+        with tempfile.TemporaryDirectory(dir=HERE/'private') as tmp:
+            path=Path(tmp)/'publisher.lock'
+            with local_lock(path) as first:
+                self.assertTrue(first)
+                with local_lock(path) as second:self.assertFalse(second)
 
 if __name__=='__main__':unittest.main()

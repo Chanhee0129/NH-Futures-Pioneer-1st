@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from export_public import HERE, KST, digest, read, timestamp
 
-VERSION = 'rules-2'
+VERSION = 'rules-3'
 LABELS = {'BUY':'매수', 'SELL':'매도', 'WAIT':'관망', 'UNDETERMINED':'판단 불가',
           'INACTIVE':'관계 종료', 'PENDING':'판단 대기'}
 
@@ -98,7 +98,9 @@ def explain(h, decision, history, raw, evaluations, ranks, generated_at):
     facts = []
     trend_labels = {'UP':'선행 관측 상승','DOWN':'선행 관측 하락','FLAT':'선행 관측 변화 없음','UNKNOWN':'관측 방향 미확인'}
     for r in evidence:
-        if r['vote'] is None:
+        if r['status']=='종료 관계 제외':
+            facts.append(r['relation']+'는 계약 종료로 당일 방향 계산에서 제외했습니다')
+        elif r['vote'] is None:
             row=rows[r['relation']]
             missing=', '.join(i['label']+' '+i['status'] for i in row['inputs'] if i['status']!='유효')
             facts.append(r['relation']+'는 '+(missing or r['status'])+'으로 표를 확정하지 못했습니다')
@@ -129,12 +131,15 @@ def explain(h, decision, history, raw, evaluations, ranks, generated_at):
 def attach_explanations(payload, previous, source, storage=None):
     storage = storage or HERE/'private/explanations'
     records = {x['id']:x for x in previous.get('explanations',[])}
+    preserved = {(x['snapshot_id'], x['asset'], x['strategy']) for x in records.values()}
     raw = raw_decisions(source, storage)
     refs, evaluations = preserve_llm(source, storage)
     ranks = {r['relation_id']:r for r in read(source/'frozen/ranks.json',[])}
     failures = []
     for h in payload['history']:
         for d in h['decisions']:
+            if (h['id'], d['asset'], d['strategy']) in preserved:
+                continue  # Existing explanations remain immutable across formatter versions.
             key='X-'+digest([h['id'],d['asset'],d['strategy'],VERSION])[:16]
             path=storage/'generated'/(key+'.json')
             try:

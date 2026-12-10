@@ -70,9 +70,9 @@ def build_incidents(payload, previous=None, source=None):
             key='recovery:'+reason;target='복구 조회 · 대상 미확인';title='복구 조회 오류';impact='해당 복구 조회 실패 · 체결 영향 미확인'
             if reason=='조회 응답 시간 초과':category='NETWORK';title='응답 시간 초과 · 장애 구간 미확정'
             if reason=='인증 응답 오류 · 인증정보 비공개':category='API_RESPONSE';system='NH';target='NH REST API · 인증 응답';title='HTTP 401 · 원인 미확정'
-        elif kind in {'SIGNAL_FAILED','RECOVERY_AUTH_FAILED','ENTRY_CYCLE_FAILED'}:
+        elif kind in {'SIGNAL_FAILED','DECISION_RETRY_FAILED','BACKGROUND_FAILED','RECOVERY_AUTH_FAILED','ENTRY_CYCLE_FAILED'}:
             key=kind+':'+reason
-            target={'SIGNAL_FAILED':'판단 생성','RECOVERY_AUTH_FAILED':'복구 인증','ENTRY_CYCLE_FAILED':'진입 처리'}[kind]
+            target={'SIGNAL_FAILED':'판단 생성','DECISION_RETRY_FAILED':'판단 수집·재판단','BACKGROUND_FAILED':'운영 지원 작업','RECOVERY_AUTH_FAILED':'복구 인증','ENTRY_CYCLE_FAILED':'진입 처리'}[kind]
             title=target+' 실패 · 원인 미확정';impact='해당 처리 실패 · 후속 거래 영향 미확인'
             if kind=='RECOVERY_AUTH_FAILED':system='NH'
         elif kind in {'ENTRY_BLOCKED','EXIT_BLOCKED'} and reason=='검증 예외 · 상세 원인은 미확인':

@@ -33,7 +33,9 @@ def local_lock(path):
         if os.name=='nt':
             import msvcrt
             lock.seek(0)
-            if lock.read(1)==b'':lock.write(b'0');lock.flush()
+            # Reading another owner's Windows-locked byte raises PermissionError.
+            # Inspect file size before attempting the non-blocking lock instead.
+            if path.stat().st_size==0:lock.write(b'0');lock.flush()
             lock.seek(0)
             try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1);acquired=True
             except OSError:pass

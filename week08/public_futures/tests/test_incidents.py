@@ -16,6 +16,12 @@ class Incidents(unittest.TestCase):
     def test_future_timeout_is_automatic_and_unknown_target(self):
         q=copy.deepcopy(self.p);q['events']=[dict(at='2026-12-11T10:00:00+09:00',date='2026-12-11',asset=None,kind='RECOVERY_ERROR',reason='조회 응답 시간 초과')];q['history']=[]
         i=next(i for i in build_incidents(q) if i['scope']=='OPERATIONS');self.assertEqual(i['category'],'NETWORK');self.assertIn('미확정',i['title'])
+    def test_retry_acquisition_failure_is_grouped_without_provider_blame(self):
+        q=copy.deepcopy(self.p);q['history']=[]
+        q['events']=[dict(at='2026-12-11T08:30:00+09:00',date='2026-12-11',asset=None,kind='DECISION_RETRY_FAILED',reason='실행 예외 · 상세 원인은 미확인')]*2
+        found=[i for i in build_incidents(q) if i['scope']=='OPERATIONS']
+        self.assertEqual(len(found),1);self.assertEqual(found[0]['count'],2)
+        self.assertEqual(found[0]['category'],'UNKNOWN');self.assertEqual(found[0]['system'],'INTERNAL')
     def test_archived_incidents_survive_rotation(self):
         q=copy.deepcopy(self.p);q['events']=[];q['history']=[];self.assertEqual(len(build_incidents(q,self.p)),len(self.p['incidents']))
     def test_report_scope_and_unverified_case_excluded(self):

@@ -1,4 +1,4 @@
-"""Standalone week08 runner: offline analysis and optional isolated data sync. No broker or LLM imports."""
+"""Standalone week08 archive, isolated data sync, and explicitly armed date-bounded NH DEMO operations."""
 import argparse,ast,csv,functools,http.server,json,sys,os,re
 from decimal import Decimal
 from pathlib import Path
@@ -108,7 +108,11 @@ def local_sync(args):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--verify',action='store_true');p.add_argument('--analyze',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8812);p.add_argument('--strategy',type=int,choices=[1,2]);p.add_argument('--date');p.add_argument('--personal',action='store_true');p.add_argument('--public-sync',action='store_true');p.add_argument('--sync-source');p.add_argument('--sync-once',action='store_true');p.add_argument('--sync-status',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--demo',choices=['prepare','precheck','arm','worker','web','observe','sync-once','snapshot','status','watchdog']);p.add_argument('--demo-source');p.add_argument('--verify',action='store_true');p.add_argument('--analyze',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8812);p.add_argument('--strategy',type=int,choices=[1,2]);p.add_argument('--date');p.add_argument('--personal',action='store_true');p.add_argument('--public-sync',action='store_true');p.add_argument('--sync-source');p.add_argument('--sync-once',action='store_true');p.add_argument('--sync-status',action='store_true');args=p.parse_args()
+    local_environment()
+    if args.demo or (not any((args.verify,args.analyze,args.strategy,args.serve,args.personal,args.public_sync,args.sync_status,args.sync_once)) and os.environ.get('SEMANTIC_ALPHA_MODE')=='demo'):
+        from operations.demo import main as demo_main
+        return demo_main(args.demo or 'worker',args.demo_source)
     if local_sync(args):return 0
     if args.serve:
         validate_bundle(PUBLIC/'dist');server=http.server.ThreadingHTTPServer(('127.0.0.1',args.port),functools.partial(PublicHandler,directory=str(PUBLIC/'dist')))

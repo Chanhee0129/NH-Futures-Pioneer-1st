@@ -262,6 +262,13 @@ def export(source=DEFAULT_SOURCE, output=None):
         dict(date='2026-12-08',at=None,version='유연 진입 v3',summary='08:30 최초 판단을 보존하고 미확인 입력·청산 지연 시 재판단을 별도 저장합니다. 후보·LLM·통계 부호는 유지했습니다. 변경 적용의 정확한 시각은 미확인입니다.',source='운영 변경 문서'),
         dict(date='2026-12-08',at=None,version='주문 복구 revision 3.2',summary='09:07 주문 오류 후 전송 증빙 보존과 대조를 보완했습니다. 미확정 주문 재송신을 금지하며 정확한 배포 시각은 미확인입니다.',source='운영 변경 문서'),
     ])
+    operation = read(source/'runtime/operation_public.json', {})
+    if operation.get('entry_dates') == ['2026-12-11'] and operation.get('exit_date') == '2026-12-14':
+        registered_at = timestamp(operation['at'])
+        payload['policy_history'].append(dict(date=registered_at[:10], at=registered_at,
+            version='12월 11일 운영 일정',
+            summary='Strategy 1 revision 3.5의 동결 후보·선정·방향·위험관리 규칙을 유지합니다. 12/11 08:30 판단, 08:35~09:10 조건부 진입, 보유분은 12/14 08:35 청산 예정입니다. 종료된 관계는 대체하지 않습니다.',
+            source='독립 운영 설정 및 코드·동결 자료 SHA256 검증'))
     merge_archive(payload,previous)
     from network_public import attach_networks
     payload['networks']=attach_networks(source,notes,payload['history'],previous)

@@ -68,7 +68,7 @@ def validate_payload(data):
         h=history[x['snapshot_id']]
         d=next(d for d in h['decisions'] if d['asset']==x['asset'] and d['strategy']==x['strategy'])
         assert re.fullmatch(r'X-[a-f0-9]{16}',x['id'])
-        assert x['mode']=='RULES' and x['generator'] in {'rules-1','rules-2'}
+        assert x['mode']=='RULES' and x['generator'] in {'rules-1','rules-2','rules-3'}
         assert x['source_hash']==h['source_hash'] and x['frozen_at']==h['selection_frozen_at']
         assert x['action']==d['action'] and x['votes']==d['votes']
         assert isinstance(x['text'],str) and 0<len(x['text'])<8000
