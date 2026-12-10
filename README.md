@@ -29,7 +29,7 @@
 
 ![실제 Semantic Alpha에서 녹화한 선행 이벤트 → 후행 후보 → MES·ZT의 방향 흐름과 저장된 판단 근거](week08/docs/assets/semantic-alpha-relationship-flow.gif)
 
-12월 9일 저장 기록 · 최종 선정 4개 관계 · **10초 자동 반복**. MES-1에서 ZT-1로 선택해 관계별 근거를 확인한다. 빛은 관계 방향을 표현하며, 실시간 거래 전송이나 학습된 attention을 의미하지 않는다. [원본 MP4](week08/docs/assets/semantic-alpha-relationship-flow.mp4) · [같은 날짜의 실제 화면](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=desk)
+12월 9일 실제 운영 기록을 기반으로 최종 선정된 4개 경제적 관계와 상품별 투자 판단 근거를 시각화한 화면이다. 애니메이션은 선행 이벤트에서 후행 이벤트를 거쳐 선물상품으로 이어지는 관계의 방향을 표현한다. [원본 MP4](week08/docs/assets/semantic-alpha-relationship-flow.mp4) · [같은 날짜의 실제 화면](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=desk)
 
 <a id="pipeline"></a>
 ## Research Pipeline
