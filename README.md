@@ -18,10 +18,10 @@
 
 | 확인 범위 | 핵심 결과 |
 | --- | --- |
-| NH 모의거래 · 12/07–12/10 | **비용 전 +$442.50 · 4건 청산 · 3승 1무** |
-| 공개 기준 수익률 | **+0.4425%** · 기준자본 $100,000 대비, 실제 계좌 전체 수익률과 구분 |
+| NH 모의거래 · 12/07–12/10 | **비용 후 +$402.50** · 비용 전 +$442.50 · 청산 4건 중 3승 1패 |
+| 공개 기준 수익률 | **비용 후 +0.4025%** · 공개 기준자본 $100,000 대비 |
 | 공통 15일 백테스트 | 통계 **+$965.94** → LLM 재정렬 **+$1,250.00** · 차이 **+$284.06** |
-| 판단 기록 | **17개** 최초·재판단 스냅샷 · **12개** 관계 후보 · MES / ZT |
+| 판단 기록 · 12/07–12/09 | 최초 판단과 재판단 **17건** · 체결가 전략의 후보 관계 **12개** · MES / ZT |
 
 **[Live Dashboard](https://semantic-alpha.pages.dev/)** · **[Research Archive](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)** · **[Final Presentation](week08/presentations/Semantic_Alpha_Final_Presentation.pdf)** · **[Quick Start](#quick-start)**
 
@@ -86,7 +86,7 @@ $$
 
 ## System Architecture
 
-![Semantic Alpha 시스템 아키텍처: 조회 전용 웹·Cloudflare Functions·D1과 로컬 Kalshi 연구·NH 모의거래·공개 데이터 동기화](week08/docs/assets/semantic-alpha-system-architecture.svg)
+![Semantic Alpha 시스템 아키텍처 · 공개 포트폴리오 조회·Cloudflare Functions·D1과 로컬 Kalshi 연구·NH 모의거래·공개 데이터 동기화](week08/docs/assets/semantic-alpha-system-architecture.svg)
 
 ## Experimental Results
 
@@ -110,7 +110,7 @@ $$
 
 ![KST 실제 청산일 기준 비용 전 누적 실현손익](week08/docs/assets/actual-cumulative-pnl.svg)
 
-**4건 청산 · 비용 전 +$442.50 · 3승 1무(75%)**. 12월 9일 MES 매수는 7,233.50에 진입해 다음 날 7,290.75에 청산했고 **+$286.25**를 실현했다. 마지막 청산 비용은 미확인이며, 비용을 확인한 앞선 3건 순손익 **+$120.25**와 전체 비용 전 손익을 구분한다. 12월 8일 관리자 시간 예외와 9일 지연 진입도 포함된 결과다.
+**청산 4건 · 비용 후 +$402.50 · 승률 75%**. 12월 9일 매수한 MES는 7,233.50에 진입해 10일 7,290.75에 청산했다. 비용 전 손익은 +$286.25이며 진입과 청산 수수료 각 $2를 차감한 순손익은 **+$282.25**다. 9일까지의 누적 순손익 +$120.25에 이 금액을 더하면 10일 누계와 일치한다.
 
 [실제 체결 원장](week08/results/actual_demo_trades.csv) · [날짜별 판단·손익 기록](week08/public_futures/dist/data/public.json) · [상세 연구·운영 보고서](week08/README.md) · [중간 발표자료](week08/presentations/NH_Futures_Midterm_Presentation.pdf)
 
@@ -128,16 +128,24 @@ $$
 
 ## Semantic Alpha Web Platform
 
-**관계 분석·투자 판단 → 전략 비교·검증 → 거래 성과·운영**의 세 화면에서 날짜별 Thesis, 후보·선정 관계, 최초·재판단, 체결·손익 및 장애 복구를 연결한다. Thesis는 저장된 판단과 사전 평가를 설명한 문장이며, 당시 LLM 원문과 구분한다.
+**[관계 분석·투자 판단(Trading Intelligence)](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=desk)**에서 경제 이벤트 관계와 최초 판단·재판단을 확인한다. Investment Thesis는 저장된 사전 평가와 당일 판단을 바탕으로 작성한 설명이다.
+
+[전략 연구(Strategy)](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=compare&page=archive-2026-12-09-trade)에서 관리자는 전략별 페이지와 하위 연구 기록을 만들고, 표와 그래프로 실험 결과를 정리한다. 수정 이력은 D1에 자동 저장된다. 방문자는 공개된 페이지만 읽을 수 있으며, 문서 편집은 매매 판단이나 주문에 영향을 주지 않는다.
+
+[거래 성과·운영(Performance & Operations)](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=performance&pd=2026-12-09)에서 **12월 9일**을 선택하면 MES 매도 **−$4.00**과 ZT 매도 **+$101.19**의 청산 내역이 보인다. 이날 비용 후 실현손익은 **+$97.19**, 8일까지의 **+$23.06**을 더한 누적 순손익은 **+$120.25**다. 9일 새로 매수한 MES는 다음 날 청산돼 이 누계에서 제외했다.
+
+> **2026년 12월 9일 · KST**　청산 3건 누적 · 비용 전 +$156.25 · 거래비용 $36.00 · **순손익 +$120.25 · 순수익률 +0.12025%**
+>
+> 날짜 선택은 거래 상세와 운영 이력에 적용된다. 성과 상단 지표는 전체 기간을 집계하므로, 9일 종료 시점의 누적액은 관계 분석·투자 판단 화면에서 확인한다.
 
 <table>
-<tr><th>전략 비교 · PC 다크</th><th>거래 성과·운영 · PC 라이트</th></tr>
-<tr><td><img src="week08/screenshots/readme/compare_chromium_1440_dark.png" alt="최신 배포 사이트의 전략 비교 화면"></td><td><img src="week08/screenshots/readme/performance_chromium_1440_light.png" alt="최신 배포 사이트의 성과와 손익 캘린더"></td></tr>
+<tr><th>전략 연구 · PC 다크</th><th>거래 성과·운영 · PC 라이트</th></tr>
+<tr><td width="50%" valign="top"><a href="https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=compare&page=archive-2026-12-09-trade"><img src="week08/screenshots/readme/compare_chromium_1440_dark.png" alt="12월 9일 공개 전략 연구 페이지와 판단 시점별 선정 관계 표"></a></td><td width="50%" valign="top"><a href="https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=performance&pd=2026-12-09"><img src="week08/screenshots/readme/performance_chromium_1440_light.png" alt="12월 9일 순손익 97.19달러와 체결 3건 및 운영 이력"></a></td></tr>
 </table>
 
-### 모바일 실제 화면
+### 모바일 실제 화면 · 2026년 12월 9일
 
-<p align="center"><img src="week08/screenshots/readme/desk_webkit_390_dark.png" width="280" alt="모바일 관계 분석·투자 판단"><img src="week08/screenshots/readme/performance_webkit_390_light.png" width="280" alt="모바일 거래 성과·운영"></p>
+<p align="center"><img src="week08/screenshots/readme/desk_webkit_390_dark.png" width="280" alt="12월 9일 종료 기준 누적 순손익 120.25달러와 MES 매수·ZT 관망"><img src="week08/screenshots/readme/performance_webkit_390_light.png" width="280" alt="12월 9일 당일 청산 2건과 신규 진입 1건"></p>
 
 <p align="center"><a href="https://semantic-alpha.pages.dev/"><img src="week08/qr/Semantic_Alpha_QR.png" width="160" alt="Semantic Alpha 공개 웹사이트 QR"></a><br><a href="week08/qr/Semantic_Alpha_QR.png">PPT용 PNG</a> · <a href="week08/qr/Semantic_Alpha_QR.svg">SVG</a></p>
 
@@ -146,7 +154,7 @@ QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. �
 <a id="quick-start"></a>
 ## Quick Start · main의 저장 기록 검증·조회
 
-Team 10 운영 기록은 별도 Observer가 **35초 간격**으로 D1에 동기화하고, 웹은 **45초 간격**으로 최신 기록을 조회한다. 일반 개인 기록 업로더는 120초 주기다. 공개 장애는 운영 9개·별도 API 검토 5개이며 NH 결함 14건을 뜻하지 않는다. [통합 검증 범위](week08/docs/FINAL_INTEGRATION.md)
+Team 10 수집기는 **35초 간격**으로 운영 기록을 D1에 동기화하고, 열려 있는 공개 화면은 **45초 간격**으로 갱신한다. 개인 기록 업로더의 기본 주기는 120초다. 실제 운영 장애와 별도 API 검토 사례는 구분해 표시한다. [통합 검증 범위](week08/docs/FINAL_INTEGRATION.md)
 
 Python **3.10 이상**에서 실행한다. 아래 `week08/run.py` 명령은 표준 라이브러리 기반의 검증·기록 재생·정적 조회이며 신규 주문이나 LLM 호출을 하지 않는다. 개인 기록 동기화와 승인된 날짜 한정 운영은 별도 모드다.
 
@@ -167,7 +175,7 @@ python run.py --strategy 2 --date 2026-12-08
 python run.py --serve
 ```
 
-브라우저에서 **http://127.0.0.1:8812/**를 연다. 검증·기록 조회에는 API 키가 필요 없다. 별도 API·전략 실험의 환경변수는 [`.env.example`](week08/.env.example)과 [week08 실행 안내](week08/README.md)를 따른다. 키는 개인 `.env`에만 보관하며, 이 Quick Start만으로 새 거래일 자동매매가 시작되지는 않는다.
+브라우저에서 **http://127.0.0.1:8812/**를 연다. 로컬 정적 서버는 저장된 운영 기록을 조회하는 용도다. D1에 저장된 전략 연구 페이지는 [배포 사이트](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=compare&page=archive-2026-12-09-trade)에서 확인한다. 기록 검증에는 API 키가 필요 없다. 별도 실험의 환경변수는 [`.env.example`](week08/.env.example)과 [week08 실행 안내](week08/README.md)를 따른다. 이 절차는 자동매매를 시작하지 않는다.
 
 ## Team Collaboration
 

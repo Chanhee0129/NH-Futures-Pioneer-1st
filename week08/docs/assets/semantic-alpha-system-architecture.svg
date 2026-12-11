@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040" role="img" aria-labelledby="title desc">
 <title id="title">Semantic Alpha — System Architecture</title>
-<desc id="desc">사용자는 Cloudflare Pages의 조회 전용 Semantic Alpha에서 기록을 조회한다. Pages Functions가 D1의 정제된 기록을 읽는다. 로컬에서는 Kalshi 수집, 통계 연구와 동결된 LLM 관계 평가, 전략 및 위험관리, NH 모의주문과 체결 확인, 원장 저장을 수행한다. 별도 동기화 작업이 허용된 공개 필드만 인증된 HTTPS 요청으로 Functions를 거쳐 D1에 저장한다. 웹에서 주문 엔진으로 향하는 경로는 없다.</desc>
+<desc id="desc">방문자는 Semantic Alpha에서 공개 기록을 조회하고 관리자는 별도 연구 페이지를 편집한다. Pages Functions가 D1의 정제된 기록을 읽는다. 로컬에서는 Kalshi 수집, 통계 연구와 동결된 LLM 관계 평가, 전략 및 위험관리, NH 모의주문과 체결 확인, 원장 저장을 수행한다. 별도 동기화 작업이 허용된 공개 필드만 인증된 HTTPS 요청으로 Functions를 거쳐 D1에 저장한다. 웹에서 주문 엔진으로 향하는 경로는 없다.</desc>
 <defs>
  <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#174a7e"/></marker>
  <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b7c76"/></marker>
@@ -26,7 +26,7 @@
 <rect x="375" y="203" width="415" height="248" rx="16" fill="#102231" stroke="#102231" stroke-width="1.6"/>
 <g stroke="#a9dc60" stroke-width="8" stroke-linecap="round"><path d="M404 268V254M420 268V238M436 268V249M452 268V221"/></g>
 <text x="476" y="253" text-anchor="start" class="title" style="fill:#fff">Semantic Alpha</text>
-<text x="402" y="292" text-anchor="start" class="small" style="fill:#bdcede">Cloudflare Pages · 조회 전용</text>
+<text x="402" y="292" text-anchor="start" class="small" style="fill:#bdcede">Cloudflare Pages · 공개 조회</text>
 <path d="M405 353L463 329L519 354L578 320L639 336L710 310L756 325" fill="none" stroke="#64b9ad" stroke-width="3"/>
 <text x="584" y="394" text-anchor="middle" class="body" style="fill:#edf4fa">Graph · Thesis · Performance</text>
 <text x="584" y="427" text-anchor="middle" class="small" style="fill:#bdcede">정적 공개 기록 보존본 · fallback</text>
