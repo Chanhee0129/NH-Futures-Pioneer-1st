@@ -36,8 +36,8 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(4,sum(t['strategy_id']=='TRADE' for t in self.payload['trades']))
         self.assertEqual({'ZTH27','MESH27'},{t['contract'] for t in self.payload['trades'] if t['strategy_id']=='MIDPOINT' and t['entry_at'][:10]=='2026-12-11'})
         self.assertAlmostEqual(442.5,self.payload['performance'][-1]['gross_usd'])
-        self.assertIsNone(self.payload['performance'][-1]['net_usd'])
-        self.assertEqual(1,self.payload['performance'][-1]['fees_unconfirmed'])
+        self.assertEqual(402.5,self.payload['performance'][-1]['net_usd'])
+        self.assertEqual(0,self.payload['performance'][-1]['fees_unconfirmed'])
 
     def test_unexpected_account_or_raw_llm_field_fails_closed(self):
         for level in ['root','trade','relation']:
@@ -65,7 +65,7 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(0,p[0]['closed'])
         self.assertEqual(0,p[0]['gross_usd'])
         self.assertEqual(1,p[1]['closed'])
-        self.assertIsNone(p[1]['net_usd'])
+        self.assertEqual(p[1]['net_usd'],282.25)
 
     def test_unknown_cost_not_zero(self):
         t=next(t for t in self.payload['trades'] if t['id']=='T004')

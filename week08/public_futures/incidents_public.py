@@ -99,7 +99,7 @@ def build_incidents(payload, previous=None, source=None):
     # Failed input checks are distinct from an outage of the data provider.
     for date in payload['dates']:
         history=sorted((h for h in payload['history'] if h['date']==date),key=lambda h:h['cutoff'])
-        for asset in ['MES','ZT']:
+        for asset in sorted({d['asset'] for h in history for d in h['decisions']}):
             blocked=[h for h in history if any(d['asset']==asset and d['strategy']=='per_product' and d['action']=='UNDETERMINED' and '필수 관측값 미확인' in d['reason'] for d in h['decisions'])]
             if not blocked:continue
             first=blocked[0];restored=next((h for h in history if h['cutoff']>blocked[-1]['cutoff'] and any(d['asset']==asset and d['strategy']=='per_product' and d['action'] in {'BUY','SELL','WAIT'} for d in h['decisions'])),None)

@@ -114,6 +114,26 @@ def append_signal(x,source,folder,s,kind):
             votes=[dict(id=r['id'],vote=r['vote']) for r in h['relations'] if r['selected']],review_available={}))
 from operations_public import LABELS, audit, checkpoints, additional_incidents
 
+def append_public_signal(x,packet,s,kind):
+    # A registered source may supply a reviewed, public v3 projection of its own signal.
+    # Never accept orders, fees or positions through this interface.
+    require(set(packet)=={'history','network','explanations'})
+    h=packet['history']
+    require(h['strategy_id'] and h['strategy_version'] and h['strategy_id'] not in ('ALL','UNLINKED'))
+    require(h['source_hash']==digest(s) and h['kind']==kind and h['date']==s['date'])
+    require(h['cutoff']==timestamp(s['cutoff']) and h['recorded_at']==timestamp(s['completed_at']))
+    require(s.get('strategy_id')==h['strategy_id'] and s.get('strategy_version')==h['strategy_version'])
+    require(all(e['snapshot_id']==h['id'] for e in packet['explanations']))
+    n=packet['network']
+    if n:
+        require(n['id']==h['network_id'])
+        old=next((v for v in x['networks'] if v['id']==n['id']),None)
+        require(not old or old==n)
+        if not old:x['networks'].append(n)
+    x['history'].append(h)
+    x['explanations'].extend(packet['explanations'])
+
+
 def merge(base,source,freeze_root,state=None,*,since=None):
     x=copy.deepcopy(base)
     start=since or min(read(source/'runtime/operation_public.json')['entry_dates'])
@@ -127,6 +147,11 @@ def merge(base,source,freeze_root,state=None,*,since=None):
             if kind=='INITIAL':initial.add(key)
             elif key in initial:continue
             if any(h['source_hash']==digest(s) for h in x['history']):continue
+            projection=source/'runtime/public_v3'/(digest(s)+'.json')
+            if projection.is_file():
+                append_public_signal(x,read(projection),s,kind)
+                continue
+            if s.get('strategy_id'):raise ValueError('Missing public projection')
             if not s.get('freeze'):
                 # Normal trade-price signals use the original verified manifest.
                 if s.get('experiment'):raise ValueError('experiment freeze missing')
@@ -157,12 +182,15 @@ def merge(base,source,freeze_root,state=None,*,since=None):
     methods={}
     for h in x['history']:
         if h['source_hash'] in local_signals:
-            methods.setdefault(h['date'],set()).add('MIDPOINT' if h['policy_version']=='MIDPOINT' else 'TRADE')
+            sid=h.get('strategy_id') or ('MIDPOINT' if h['policy_version']=='MIDPOINT' else 'TRADE')
+            for dec in h['decisions']:
+                methods.setdefault((h['date'],dec['asset']),set()).add((sid,h.get('strategy_version')))
     for t in public_trades(events,intents,{}):
         if t['entry_at'][:10]<start:continue
-        choices=methods.get(t['entry_at'][:10],set())
+        choices=methods.get((t['entry_at'][:10],t['asset']),set())
         require(len(choices)==1)
-        t['strategy_id']=next(iter(choices))
+        t['strategy_id'],version=next(iter(choices))
+        if version:t['strategy_version']=version
         t['id']=('M-' if t['strategy_id']=='MIDPOINT' else 'T-')+digest([t['entry_at'],t['contract'],t['direction']])[:16]
         old=existing.get(t['id'])
         if old:require(all(old[k] is None or old[k]==t[k] for k in ('entry_price','quantity','exit_price','exit_at','gross_usd')))
@@ -171,6 +199,9 @@ def merge(base,source,freeze_root,state=None,*,since=None):
             if match:
                 require(len(match)==1 and all(match[0][k]==t[k] for k in ('direction','quantity','entry_price','exit_at','exit_price','gross_usd')))
                 continue
+        if old and t['status']=='CLOSED' and t['fees_usd'] is None:
+            for field in ('fees_usd','net_usd','fee_status','estimated_fees_usd'):
+                if field in old:t[field]=old[field]
         existing[t['id']]=t
     x['trades']=sorted(existing.values(),key=lambda t:t['entry_at'])
     for trade in x['trades']:trade.setdefault('strategy_id','TRADE')
@@ -180,8 +211,10 @@ def merge(base,source,freeze_root,state=None,*,since=None):
     for e in events:
         at=timestamp(e['at']);b=e['body']
         if at[:10]<start or e['kind'] not in labels:continue
-        item=dict(at=at,date=at[:10],asset=b.get('asset') if b.get('asset') in ('MES','ZT') else None,
+        item=dict(at=at,date=at[:10],asset=b.get('asset') if isinstance(b.get('asset'),str) and b['asset'].isalnum() and b['asset'].isascii() and len(b['asset'])<=12 else None,
                   kind=e['kind'],label=labels[e['kind']],reason=reason(b.get('reason')))
+        if b.get('strategy_id') and b.get('strategy_version'):
+            item.update(strategy_id=b['strategy_id'],strategy_version=b['strategy_version'])
         if b.get('reason')=='SAME_ASSET_POSITION_OR_UNRESOLVED':item['reason']='기존 포지션 또는 미확정 주문으로 중복 진입 방지'
         if b.get('reason')=='FileNotFoundError':
             item['reason']='필요 파일 미확인'

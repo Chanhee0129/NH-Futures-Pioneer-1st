@@ -45,6 +45,10 @@ async function readIncoming(seq){
 }
 function switchAccount(scope){
  if(accountScope===scope)return;
+ if(typeof research!=='undefined'){
+   if(research.busy()){notice('저장 완료 후 이동하세요.');return}
+   research.lock()
+ }
  clearNH();portfolio=null;nhView=null;strategyId="ALL";accountScope=scope;view=scope==='personal'?'performance':'desk';requestId++;clearAccountData();day=null;snapshotExplicit=false;snapshotId=null;relation=null;graphNode=null;graphEdgeIds=[];
  document.getElementById('content').innerHTML='<div class="loading">기록을 불러오는 중입니다.</div>';
  const url=new URL(location.href);if(scope==='personal')url.searchParams.set('account','personal');else url.searchParams.delete('account');url.searchParams.delete('snapshot');history.replaceState(null,'',url.pathname+url.search);

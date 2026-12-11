@@ -32,14 +32,19 @@ SHAPES = {
     'incidents':'id date at last_at system target category title impact resolution status asset scope count',
     'network_evidence':'name sha256',
 }
-FILES = {'index.html','app.js','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html','data/public.json','data/trades.csv'}
+FILES = {'index.html','app.js','research.js','research.css','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html','data/public.json','data/trades.csv'}
 FORBIDDEN = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0-9_-]{12,}|\beyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]+\.|Bearer\s+[A-Za-z0-9_-]{12,}|[A-Za-z]:[\\/](?:Users|PycharmProjects)|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', re.I)
 
 
 def exact(obj, shape):
-    if shape=='trades' and isinstance(obj,dict) and 'strategy_id' in obj:
-        if obj['strategy_id'] not in ('TRADE','MIDPOINT'):raise ValueError('Unknown execution strategy')
-        obj={k:v for k,v in obj.items() if k!='strategy_id'}
+    if isinstance(obj,dict) and shape in ('history','trades','incidents','events'):
+        obj=obj.copy()
+        for field in ('strategy_id','strategy_version'):
+            if field in obj and not re.fullmatch('[A-Za-z0-9_.-]{1,48}',obj.pop(field)):raise ValueError('Strategy')
+        if shape=='trades' and 'estimated_fees_usd' in obj:
+            cost=obj.pop('estimated_fees_usd')
+            assert type(cost) in (int,float) and 0<cost<1e9 and obj['status']=='CLOSED' and obj['fee_status']=='NH_TARIFF_ESTIMATE' and obj['fees_usd'] is None and obj['net_usd'] is None
+
     if not isinstance(obj, dict) or set(obj) != set(SHAPES[shape].split()):
         raise ValueError('Public schema violation: '+shape)
 
@@ -58,7 +63,7 @@ def validate_payload(data):
         assert re.fullmatch(r'I-[a-f0-9]{16}',i['id'])
         assert i['system'] in {'NH','KALSHI','INTERNAL'} and i['scope'] in {'OPERATIONS','API_REVIEW'}
         assert i['category'] in {'UNKNOWN','NETWORK','API_RESPONSE','CODE_DEFECT','DATA_INTEGRITY','SPEC_MISMATCH','CONSISTENCY'}
-        assert i['asset'] in {None,'MES','ZT'} and type(i['count']) is int and i['count']>0
+        assert (i['asset'] is None or re.fullmatch('[A-Z0-9]{1,12}',i['asset'])) and type(i['count']) is int and i['count']>0
         assert re.fullmatch(r'202[0-9]-[0-1][0-9]-[0-3][0-9]',i['date'])
         for k in ['at','last_at']:
             assert i[k] is None or i[k].startswith(i['date']+'T') and i[k].endswith('+09:00')
@@ -97,7 +102,7 @@ def validate_payload(data):
         nodes={x['id']:x for x in n['nodes']};assert len(nodes)==len(n['nodes'])
         for x in n['nodes']:
             exact(x,'network_nodes');assert x['kind'] in {'EVENT','FUTURE'}
-            assert re.fullmatch(r'E-[a-f0-9]{16}|F-[A-Z][A-Z0-9]{0,9}',x['id'])
+            assert re.fullmatch(r'E-[a-f0-9]{16}|F-[A-Z0-9]{1,12}',x['id'])
             assert set(x['roles'])<={'LEADER','FOLLOWER','FUTURES'}
             assert x['screening'] in {'PASS','INSUFFICIENT_HISTORY','CONSTANT','FAILED','NOT_RECORDED','NOT_APPLICABLE'}
         assert len({r['id'] for r in n['relations']})==len(n['relations'])
@@ -106,7 +111,7 @@ def validate_payload(data):
             assert r['leader_id'] in nodes and r['follower_id'] in nodes and r['future_id'] in nodes
             assert nodes[r['leader_id']]['kind']==nodes[r['follower_id']]['kind']=='EVENT' and nodes[r['future_id']]['kind']=='FUTURE'
             assert 'LEADER' in nodes[r['leader_id']]['roles'] and 'FOLLOWER' in nodes[r['follower_id']]['roles']
-            assert r['future_id']=='F-'+r['asset'] and re.fullmatch(r'[A-Z][A-Z0-9]{0,9}',r['asset'])
+            assert r['future_id']=='F-'+r['asset'] and re.fullmatch(r'[A-Z0-9]{1,12}',r['asset'])
             assert r['statistical_sign'] in {-1,1} and r['mapping_sign'] in {-1,1} and type(r['valid']) is bool
             assert r['selection'] in {'SELECTED','RANK_EXCLUDED','VALID_CANDIDATE','TEST_EXCLUDED'}
             assert r['llm_score'] is None or type(r['llm_score']) is int and r['llm_score'] in {0,1,2,3}
@@ -136,7 +141,7 @@ def validate_payload(data):
             assert {r['id'] for r in network['relations']}=={r['id'] for r in h['relations']}
         for r in h['relations']:
             exact(r,'historical_relations')
-            assert r['asset'] in {'MES','ZT'} and r['vote'] in {-1,0,1,None}
+            assert re.fullmatch('[A-Z0-9]{1,12}',r['asset']) and r['vote'] in {-1,0,1,None}
             assert r['statistical_sign'] in {-1,1,None} and r['mapping_sign'] in {-1,1,None}
             for i in r['inputs']:
                 exact(i,'inputs')
@@ -150,10 +155,10 @@ def validate_payload(data):
     for row in data['days']:
         for d in row['decisions']: exact(d,'decisions')
         for d in row['votes']: exact(d,'votes')
-        assert set(row['review_available']) <= {'MES','ZT'}
+        assert all(re.fullmatch('[A-Z0-9]{1,12}',k) for k in row['review_available'])
         assert all(type(v) is bool for v in row['review_available'].values())
     for row in data['trades']:
-        assert row['asset'] in {'MES','ZT'} and row['direction'] in {'BUY','SELL'}
+        assert re.fullmatch('[A-Z0-9]{1,12}',row['asset']) and row['direction'] in {'BUY','SELL'}
         assert row['status'] in {'OPEN','CLOSED'}
         assert row['quantity']>0
         if row['status']=='OPEN':
@@ -194,7 +199,7 @@ def validate_bundle(directory):
                 continue
             text=p.read_text(encoding='utf-8-sig')
             if FORBIDDEN.search(text): raise ValueError('Sensitive content in '+p.name)
-            if p.suffix=='.js' and (re.search(r'localhost|127\.0\.0\.1|WebSocket|sendBeacon',text) or ('/api/' in text and p.name not in {'personal.js','nh.js'})):
+            if p.suffix=='.js' and (re.search(r'localhost|127\.0\.0\.1|WebSocket|sendBeacon',text) or ('/api/' in text and p.name not in {'personal.js','nh.js','research.js'})):
                 raise ValueError('Disallowed runtime connection in '+p.name)
             if p.name=='nh.js':
                 if set(re.findall(r"""["'](/api/[^"']*)["']""",text))!={'/api/nh/query'}:

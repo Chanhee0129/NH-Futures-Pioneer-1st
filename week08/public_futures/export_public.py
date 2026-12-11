@@ -92,7 +92,7 @@ def enum(value, choices):
 
 
 def contract(value):
-    if not re.fullmatch(r'(MES|ZT)[HMUZ]\d{2}', str(value)):
+    if not re.fullmatch(r'[A-Z0-9]{1,12}[FGHJKMNQUVXZ]\d{2}', str(value)):
         raise ValueError('Unexpected contract')
     return value
 
@@ -138,13 +138,15 @@ def public_trades(events, intents, report):
     for e in events:
         b = e['body']
         if e['kind'] == 'FILLED' and b.get('kind_of_order') == 'ENTRY':
-            a = enum(b['asset'], ASSETS)
+            a=b['asset']
+            if not re.fullmatch('[A-Z0-9]{1,12}',a):raise ValueError('Invalid asset')
             candidates = [i['body'] for i in intents if i['state'] == 'FILLED'
                           and i['body'].get('kind') == 'ENTRY' and i['body'].get('asset') == a
                           and i['body'].get('date') == b.get('date')]
             if len(candidates) != 1 or a in held:
                 raise ValueError('Ambiguous execution pairing; fail closed')
             i = candidates[0]
+            if contract(i['contract'])[:-3]!=a:raise ValueError('Contract does not match asset')
             trade = dict(id=f'T{len(trades)+1:03d}', asset=a, contract=contract(i['contract']),
                          direction='BUY' if i['direction'] == 1 else 'SELL',
                          quantity=integer(b['quantity']), entry_at=timestamp(e['at']),
@@ -155,7 +157,8 @@ def public_trades(events, intents, report):
             held[a] = trade
             trades.append(trade)
         elif e['kind'] == 'EXIT_FILLED':
-            a = enum(b['asset'], ASSETS)
+            a=b['asset']
+            if not re.fullmatch('[A-Z0-9]{1,12}',a):raise ValueError('Invalid asset')
             if a not in held:
                 raise ValueError('Unpaired exit; refusing misleading performance')
             t = held.pop(a)
@@ -295,7 +298,7 @@ def export(source=DEFAULT_SOURCE, output=None):
     from validate_public import validate_payload, validate_bundle
     validate_payload(payload)
     output.mkdir(parents=True, exist_ok=True)
-    for name in ['index.html','app.js','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html']:
+    for name in ['index.html','app.js','research.js','research.css','history.js','personal.js','nh.js','date-picker.js','theme.js','theme.css','style.css','social-preview.png','_headers','_routes.json','404.html']:
         shutil.copyfile(HERE/'web'/name,output/name)
     (output/'data').mkdir(exist_ok=True)
     (output/'data/public.json').write_text(canonical(payload)+'\n',encoding='utf-8')

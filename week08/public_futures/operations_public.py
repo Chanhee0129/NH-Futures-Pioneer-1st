@@ -22,7 +22,7 @@ TARGETS={'token':'NH 인증','deposit':'예탁 조회','open-interest':'미결�
 
 def event(at,kind,label,reason='',asset=None):
     stamp=timestamp(at)
-    return dict(at=stamp,date=stamp[:10],asset=asset if asset in ('MES','ZT') else None,kind=kind,label=label,reason=reason)
+    return dict(at=stamp,date=stamp[:10],asset=asset if isinstance(asset,str) and asset.isascii() and asset.isalnum() and len(asset)<=12 else None,kind=kind,label=label,reason=reason)
 
 def audit(source,state,start):
     path=source/'private/transport_audit.sqlite3'

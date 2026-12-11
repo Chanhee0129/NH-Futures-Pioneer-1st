@@ -6,6 +6,8 @@ const model=source.split('// BEGIN PERFORMANCE MODEL')[1].split('// END PERFORMA
 const ctx=vm.createContext({});vm.runInContext(model,ctx);
 const p=JSON.parse(fs.readFileSync(new URL('../dist/data/public.json',import.meta.url),'utf8'));
 let count=0;const check=(name,fn)=>{fn();count++;};
+check('actual net after NH reconciliation',()=>assert.equal(ctx.perfRange(p,'ALL','2026-12','all').net,402.5));
+Object.assign(p.trades.find(t=>t.id==='T004'),{fees_usd:null,net_usd:null,fee_status:'UNCONFIRMED'});
 check('KST rollover',()=>assert.equal(ctx.kstDay('2026-12-08T16:00:00Z'),'2026-12-09'));
 check('all net remains unknown',()=>assert.equal(ctx.perfRange(p,'ALL','2026-12','all').net,null));
 check('confirmed subtotal',()=>assert.equal(ctx.perfRange(p,'ALL','2026-12','all').confirmed,120.25));

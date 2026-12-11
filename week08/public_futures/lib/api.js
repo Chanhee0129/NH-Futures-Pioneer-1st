@@ -10,9 +10,16 @@ const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-
 const key=prefix=>prefix+Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
 const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===[...keys].sort().join('|');
 function shape(o,name){
-  if(name==='trades'&&o&&Object.hasOwn(o,'strategy_id')){
-    if(!['TRADE','MIDPOINT'].includes(o.strategy_id))throw Error('trade');
-    const {strategy_id,...rest}=o;o=rest;
+  if(['history','incidents','events','trades'].includes(name)&&o){
+    o={...o};
+    for(const field of ['strategy_id','strategy_version'])if(Object.hasOwn(o,field)){
+      if(typeof o[field]!=='string'||!/^[A-Za-z0-9_.-]{1,48}$/.test(o[field]))throw Error('strategy');
+      delete o[field];
+    }
+    if(name==='trades'&&Object.hasOwn(o,'estimated_fees_usd')){
+      if(o.status!=='CLOSED'||o.fee_status!=='NH_TARIFF_ESTIMATE'||!Number.isFinite(o.estimated_fees_usd)||o.estimated_fees_usd<=0||o.estimated_fees_usd>=1e9||o.fees_usd!==null||o.net_usd!==null)throw Error('fee');
+      delete o.estimated_fees_usd;
+    }
   }
   if(!exact(o,shapes[name].split(' ')))throw Error('schema');}
 function strings(o){
@@ -21,6 +28,7 @@ function strings(o){
   }else if(Array.isArray(o)){if(o.length>10000)throw Error('size');o.forEach(strings);}
   else if(o&&typeof o==='object')for(const [k,v] of Object.entries(o)){
     if(['id','snapshot_id','basis_snapshot_id','network_id','leader_id','follower_id','future_id','relation'].includes(k)&&v!==null&&!(typeof v==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(v)))throw Error('id');
+    if(k==='asset'&&v!=null&&(typeof v!=='string'||!/^[A-Z0-9]{1,12}$/.test(v)))throw Error('asset');
     if(['asset','contract','action','strategy','status','kind','selection','scope','system','category','mode','generator','trend'].includes(k)&&typeof v==='string'&&/[<>"'`\\]/.test(v))throw Error('identifier');
     if(k==='date'&&!(typeof v==='string'&&/^20\d\d-\d{2}-\d{2}$/.test(v)))throw Error('date');
     strings(v);
@@ -32,12 +40,12 @@ export function validate(p){
   if(p.schema_version!==3||p.mode!=='NH_DEMO'||p.reference_usd!==100000)throw Error('version');
   for(const name of ['days','relations','trades','events','positions','theory','performance','history','reviews','policy_history','networks','incidents','explanations'])array(p[name],x=>shape(x,name));
   array(p.dates,d=>{if(!/^20\d\d-\d{2}-\d{2}$/.test(d))throw Error('date');});
-  for(const d of p.days){array(d.decisions,x=>shape(x,'decisions'));array(d.votes,x=>shape(x,'votes'));if(!exact(d.review_available,Object.keys(d.review_available).filter(k=>['MES','ZT'].includes(k))))throw Error('review');}
-  for(const h of p.history){array(h.decisions,x=>{shape(x,'historical_decisions');if(!['MES','ZT'].includes(x.asset)||!['per_product','global'].includes(x.strategy)||!['BUY','SELL','WAIT','UNDETERMINED','INACTIVE','PENDING'].includes(x.action))throw Error('decision');});array(h.relations,r=>{shape(r,'historical_relations');array(r.inputs,x=>shape(x,'inputs'));});}
+  for(const d of p.days){array(d.decisions,x=>shape(x,'decisions'));array(d.votes,x=>shape(x,'votes'));if(!exact(d.review_available,Object.keys(d.review_available).filter(k=>/^[A-Z0-9]{1,12}$/.test(k))))throw Error('review');}
+  for(const h of p.history){array(h.decisions,x=>{shape(x,'historical_decisions');if(!/^[A-Z0-9]{1,12}$/.test(x.asset)||!/^[A-Za-z0-9_.-]{1,48}$/.test(x.strategy)||!['BUY','SELL','WAIT','UNDETERMINED','INACTIVE','PENDING'].includes(x.action))throw Error('decision');});array(h.relations,r=>{shape(r,'historical_relations');array(r.inputs,x=>shape(x,'inputs'));});}
   for(const r of p.reviews)array(r.comparisons,x=>shape(x,'comparisons'));
   for(const n of p.networks){shape(n.counts,'network_counts');array(n.nodes,x=>{shape(x,'network_nodes');if(!['EVENT','FUTURE'].includes(x.kind))throw Error('node');});array(n.relations,r=>{shape(r,'network_relations');array(r.tests,x=>shape(x,'network_tests'));});array(n.evidence,x=>shape(x,'network_evidence'));}
   for(const x of p.explanations)array(x.evidence,e=>shape(e,'explanation_evidence'));
-  for(const t of p.trades){if(!['MES','ZT'].includes(t.asset)||!['BUY','SELL'].includes(t.direction)||!['OPEN','CLOSED'].includes(t.status))throw Error('trade');for(const k of ['quantity','entry_price','exit_price','gross_usd','fees_usd','net_usd'])if(t[k]!==null&&typeof t[k]!=='number')throw Error('number');}
+  for(const t of p.trades){if(!/^[A-Z0-9]{1,12}$/.test(t.asset)||!['BUY','SELL'].includes(t.direction)||!['OPEN','CLOSED'].includes(t.status))throw Error('trade');for(const k of ['quantity','entry_price','exit_price','gross_usd','fees_usd','net_usd'])if(t[k]!==null&&typeof t[k]!=='number')throw Error('number');}
   return p;
 }
 export function preserves(old,p){

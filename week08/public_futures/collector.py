@@ -17,7 +17,7 @@ ROOT=Path(os.environ.get('LOCALAPPDATA',Path.home()/'.local/share'))/'SemanticAl
 STATE=ROOT/'private'
 APP=ROOT/'app'
 DEMO='https://apidemo.futures.co.kr'
-FILES=('collector.py portfolio_sync.py operations_public.py export_public.py history_public.py '
+FILES=('collector.py fee_reconciliation.py portfolio_sync.py operations_public.py export_public.py history_public.py '
        'network_public.py thesis_public.py incidents_public.py validate_public.py personal_sync.py '
        'publish.py site.json incident_reports.json reviewed_notes.json').split()
 
@@ -76,7 +76,7 @@ def broker_events(rows,known,since):
     out=[]
     for r in rows:
         symbol=str(r.get('occurs1_sym','')).strip()
-        if not re.fullmatch(r'(MES|ZT)[HMUZ][0-9]{2}',symbol):continue
+        if not re.fullmatch(r'[A-Z0-9]{1,12}[FGHJKMNQUVXZ][0-9]{2}',symbol):continue
         number=str(r.get('occurs1_ord_no','')).strip()
         day=str(r.get('occurs1_ord_dt','')).strip()
         if not number or not re.fullmatch('[0-9]{8}',day) or (number,symbol,day) in known:continue
@@ -158,6 +158,12 @@ def collect(state=STATE,dry=False):
         if x!=base:
             x['published_at']=datetime.now(KST).isoformat(timespec='seconds')
             x['source_updated_at']=max(x['source_updated_at'],x['events'][-1]['at'])
+    import copy
+    from fee_reconciliation import reconcile
+    x=copy.deepcopy(x)
+    reconcile(x,candidates,state)
+    if x!=base and x['published_at']==base['published_at']:
+        x['published_at']=datetime.now(KST).isoformat(timespec='seconds')
     validate_payload(x)
     if x!=base and not dry:
         status,_=request(URL,'data','PUT',dict(payload=x,revision=remote['revision']),cfg['write_key'])
