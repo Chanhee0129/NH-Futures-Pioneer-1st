@@ -152,31 +152,6 @@ $$
 QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. 공개 데이터에는 API 키·계좌번호·원시 시장 시계열을 넣지 않는다. [시장 데이터 공개 범위](week08/public_futures/MARKET_DATA_REVIEW.md)
 
 <a id="quick-start"></a>
-## Quick Start · main의 저장 기록 검증·조회
-
-Team 10 수집기는 **35초 간격**으로 운영 기록을 D1에 동기화하고, 열려 있는 공개 화면은 **45초 간격**으로 갱신한다. 개인 기록 업로더의 기본 주기는 120초다. 실제 운영 장애와 별도 API 검토 사례는 구분해 표시한다. [통합 검증 범위](week08/docs/FINAL_INTEGRATION.md)
-
-Python **3.10 이상**에서 실행한다. 아래 `week08/run.py` 명령은 표준 라이브러리 기반의 검증·기록 재생·정적 조회이며 신규 주문이나 LLM 호출을 하지 않는다. 개인 기록 동기화와 승인된 날짜 한정 운영은 별도 모드다.
-
-```bash
-git clone --branch main --single-branch https://github.com/Chanhee0129/NH-Futures-Pioneer-1st.git
-cd NH-Futures-Pioneer-1st/week08
-python -m venv .venv
-```
-
-가상환경 활성화: Windows PowerShell은 `.\.venv\Scripts\Activate.ps1`, macOS·Linux는 `source .venv/bin/activate`.
-
-```bash
-python -m pip install -r requirements.txt
-python run.py --verify
-python run.py --analyze
-python run.py --strategy 1 --date 2026-12-08
-python run.py --strategy 2 --date 2026-12-08
-python run.py --serve
-```
-
-브라우저에서 **http://127.0.0.1:8812/**를 연다. 로컬 정적 서버는 저장된 운영 기록을 조회하는 용도다. D1에 저장된 전략 연구 페이지는 [배포 사이트](https://semantic-alpha.pages.dev/?date=2026-12-09&asset=MES&view=compare&page=archive-2026-12-09-trade)에서 확인한다. 기록 검증에는 API 키가 필요 없다. 별도 실험의 환경변수는 [`.env.example`](week08/.env.example)과 [week08 실행 안내](week08/README.md)를 따른다. 이 절차는 자동매매를 시작하지 않는다.
-
 ## Team Collaboration
 
 - **팀명**　Team10 주식리딩방03
