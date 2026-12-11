@@ -116,11 +116,30 @@ Semantic Alpha / EVENT-DRIVEN FUTURES RESEARCH. **관계 분석·투자 판단(T
 
 공개 화면은 `GET /api/personal/team`에서 기존 v3 기록과 같은 리비전의 최신 합산 평가를 읽는다. 체결의 `strategy_id`는 `TRADE` 또는 `MIDPOINT`다. 과거 판단의 ID와 각 시점의 네트워크 링크는 변경하지 않는다. 실현손익은 KST 청산일에만 반영하고 현재 평가는 분리한다. 모의운영 기록과 가상 성과를 합산하지 않는다.
 
-운영 PC에서 기존 Team 10 전용 비공개 설정과 읽기 전용 원장 경로를 사용한다. 아래 명령은 매매 프로세스를 시작하거나 주문하지 않는다.
+## Windows 공통 수집기
+
+운영 PC의 동일한 Windows 사용자 계정에서 여러 채팅과 작업 폴더가 하나의 읽기 전용 작업을 공유한다. 현재 등록 작업 이름은 `SemanticAlpha-Midpoint-ReadOnlySync`다. 이름은 이전 설치에서 유지했다. 프로그램과 비공개 설정은 `%LOCALAPPDATA%\SemanticAlpha\collector`에 있고 원장은 등록된 경로에 남는다.
 
 ```powershell
-python -B portfolio_sync.py --source <운영_캡슐> --freeze <동결_폴더> --state <비공개_동기화_폴더>
+$c = Join-Path $env:LOCALAPPDATA 'SemanticAlpha\collector\app\collector.py'
+python -B $c status
+python -B $c check
 ```
+
+`status`는 마지막 처리 시각과 오류, 원장 수, 리비전, 미귀속 이벤트 수를 보여 준다. `check`는 임시 상태에서 실제 공개 데이터를 조회해 병합을 검증한다. 두 명령은 NH에 로그인하거나 주문하거나 D1에 기록하지 않는다. 최신 run.py의 demo worker 시작 시 기본 캡슐의 Team 모의계좌 검증이 완료돼 있으면 설치된 수집기에 등록을 시도한다. 일반 분석·재생·개인 계좌 모드는 공개하지 않는다.
+
+새 실행기, 별도 작업 폴더, 이전 버전은 아래 명령으로 원장을 한 번 등록한다. PowerShell 변수에는 실제 운영 경로와 최초 공개일(KST)을 지정한다. 기존에 등록한 같은 경로로 실행할 때는 반복하지 않는다.
+
+```powershell
+python -B $c register --source "$source" --freeze "$freeze" --since "$firstDate"
+python -B $c check
+```
+
+- `--source`는 검증된 NH 모의 캡슐이다. `--since`는 YYYY-MM-DD다. 생략하면 runtime/operation_public.json의 첫 거래일을 사용한다. 기존 체결가 방식은 --freeze를 생략해도 된다. 중간값 방식은 선택 시점의 동결 폴더를 지정한다.
+- 공개 입력은 runtime/ledger.sqlite3의 events, intents, positions, broker_account와 runtime/signals, signal_attempts, admin_signals, 동결 manifest 및 ranks다. 신규 계약과 관계의 동결 해시와 관측 시각이 일치해야 하며 같은 날짜에 한 원장의 전략이 모호하면 합산을 중지한다. 별도 등록 원장은 동일한 모의계좌 식별값과 검증된 S 범위가 필요하다.
+- NH 수동 거래는 **등록된 프로세스가 실제 주문 내역을 조회해 private/transport_audit.sqlite3에 남긴 범위**만 감지한다. 종목·주문일·주문번호가 등록된 전략과 일치하지 않는 MES·ZT 접수와 누적 체결은 전체 전략 운영 이력에 NH 전략 미귀속으로 보인다. 수동 주문과 다른 프로그램의 주문은 구별할 수 없다. 자동 포지션 편입, 청산, 전략 성과, 가설 및 매매 신호를 생성하지 않는다. 미귀속 이벤트 수와 주문 수는 다르다. 계좌 불일치나 평가 갱신 지연이 있으면 자동매매를 추가 시작하지 말고 원장을 대조한다.
+- NH 조회 프로세스가 멈추면 계좌의 새 활동을 독립 조회하지 않는다. 다른 PC, 다른 사용자, 이전되지 않은 경로, 신규 스키마나 모르는 이벤트 코드는 자동 감지 대상이 아니다. 최신 main을 내려받아도 이미 동결한 실행 파일이 바뀌지 않는다.
+- 최초 설치 또는 수집기 버전 교체는 week08/public_futures에서 `python -B collector.py install --source "$source" --private "$teamState" --freeze "$freeze" --since "$firstDate"`로 한다. 기존 Team 발행 설정과 검증된 원장이 있는 지정 운영 PC에서만 사용한다. 설치는 예약 작업을 만들지 않는다. 운영자가 로그인한 동안 한 작업만 `python -B $c watch`를 실행한다. 이 PC에는 이미 등록돼 있다. 코드를 수정하지 않고 등록 경로를 추가할 수 있다.
 
 - 실행 중인 서비스는 35초마다 원장, 판단, 사전 점검과 NH 감사 이벤트를 확인한다. 공개 브라우저는 화면이 보이는 동안 45초마다 갱신한다. 정적 파일은 연결 장애 시 사용하는 마지막 배포본이다.
 - 운영 캡슐의 `runtime/operation_public.json`에 있는 첫 진입일 이전의 복사 거래는 제외한다. 새 중간값 판단은 `freeze`가 가리키는 SHA-256과 일치하는 manifest 및 ranks 파일을 읽는다. 동결본이 여러 개면 동결 폴더 아래 해시 이름의 디렉터리에 각각 보존한다. 기존 체결가 신호는 운영 캡슐의 frozen을 사용한다. 새 계약을 같은 원장에 기록하면 월물별 코드 수정은 필요 없다. 다른 운영 캡슐로 옮기면 관찰 경로도 바꾼다.

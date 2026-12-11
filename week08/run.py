@@ -27,7 +27,9 @@ def verify():
             basis=next((x for x in p['history'] if x['date']==h['date'] and x['cutoff']==d['basis_cutoff']),h) if d['preserved'] else h
             evidence={r['id']:r for r in basis['relations']}
             votes=[evidence[k]['vote'] for k in d['selected']]
-            if None in votes:check(h['id']+'_'+d['asset']+'_'+d['strategy'],d['action']=='UNDETERMINED')
+            if not votes and d['reason']=='실행 대상 제외':
+                check(h['id']+'_'+d['asset']+'_out_of_scope',d['action']=='UNDETERMINED' and d['votes'] is None)
+            elif None in votes:check(h['id']+'_'+d['asset']+'_'+d['strategy'],d['action']=='UNDETERMINED')
             elif d['action']!='INACTIVE':
                 total=sum(votes);check(h['id']+'_'+d['asset']+'_'+d['strategy'],d['votes']==total and d['action']==('BUY' if total>0 else 'SELL' if total<0 else 'WAIT'))
     for f in ROOT.rglob('*.py'):
@@ -111,7 +113,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--demo',choices=['prepare','precheck','arm','worker','web','observe','sync-once','snapshot','status','watchdog']);p.add_argument('--demo-source');p.add_argument('--verify',action='store_true');p.add_argument('--analyze',action='store_true');p.add_argument('--serve',action='store_true');p.add_argument('--port',type=int,default=8812);p.add_argument('--strategy',type=int,choices=[1,2]);p.add_argument('--date');p.add_argument('--personal',action='store_true');p.add_argument('--public-sync',action='store_true');p.add_argument('--sync-source');p.add_argument('--sync-once',action='store_true');p.add_argument('--sync-status',action='store_true');args=p.parse_args()
     local_environment()
     if args.demo or (not any((args.verify,args.analyze,args.strategy,args.serve,args.personal,args.public_sync,args.sync_status,args.sync_once)) and os.environ.get('SEMANTIC_ALPHA_MODE')=='demo'):
-        from operations.demo import main as demo_main
+        from operations.demo import main as demo_main, CAPSULE
+        if args.demo in (None,'worker') and os.environ.get('SEMANTIC_ALPHA_MODE')!='personal':
+            from collector import auto_register
+            auto_register(CAPSULE)
         return demo_main(args.demo or 'worker',args.demo_source)
     if local_sync(args):return 0
     if args.serve:

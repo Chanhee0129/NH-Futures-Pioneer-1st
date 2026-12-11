@@ -18,7 +18,7 @@ function normalizeTeam(p,mark){
  const ids=new Map(p.history.map(h=>[h.date,h.policy_version==='MIDPOINT'?'MIDPOINT':'TRADE']));
  for(const h of p.history)h.strategy_id=h.policy_version==='MIDPOINT'?'MIDPOINT':'TRADE';
  for(const t of p.trades)t.strategy_id??='TRADE';
- for(const a of [...p.events,...p.incidents])a.strategy_id=(a.kind==='SEARCH_EMPTY'||a.status==='체결가 방식 미선정'?'TRADE':ids.get(a.date))||p.trades.find(t=>t.exit_at?.slice(0,10)===a.date)?.strategy_id||'TRADE';
+ for(const a of [...p.events,...p.incidents])a.strategy_id=a.kind?.startsWith('NH_UNLINKED_')?'UNLINKED':(a.kind==='SEARCH_EMPTY'||a.status==='체결가 방식 미선정'?'TRADE':ids.get(a.date))||p.trades.find(t=>t.exit_at?.slice(0,10)===a.date)?.strategy_id||'TRADE';
  p.mark=mark;
  return p
 }

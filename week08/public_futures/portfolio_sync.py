@@ -114,9 +114,9 @@ def append_signal(x,source,folder,s,kind):
             votes=[dict(id=r['id'],vote=r['vote']) for r in h['relations'] if r['selected']],review_available={}))
 from operations_public import LABELS, audit, checkpoints, additional_incidents
 
-def merge(base,source,freeze_root,state=None):
+def merge(base,source,freeze_root,state=None,*,since=None):
     x=copy.deepcopy(base)
-    start=read(source/'runtime/operation_public.json')['entry_dates'][0]
+    start=since or min(read(source/'runtime/operation_public.json')['entry_dates'])
     events,intents,positions,_=read_ledger(source)
     initial=set()
     for directory,kind in [('signals','INITIAL'),('signal_attempts','RETRY'),('admin_signals','ADMIN')]:
@@ -151,16 +151,26 @@ def merge(base,source,freeze_root,state=None):
             append_signal(x,source,folder,s,kind)
     x['history'].sort(key=lambda h:(h['date'],h['cutoff'],h['recorded_at']))
     existing={t['id']:t for t in x['trades']}
-    methods={h['date']:h['policy_version'] for h in x['history']}
+    # Resolve ownership from this source's exact decision hashes, not the newest same-day strategy.
+    local_signals={digest(read(file)) for directory in ('signals','signal_attempts','admin_signals')
+                   for file in (source/'runtime'/directory).rglob('*.json')}
+    methods={}
+    for h in x['history']:
+        if h['source_hash'] in local_signals:
+            methods.setdefault(h['date'],set()).add('MIDPOINT' if h['policy_version']=='MIDPOINT' else 'TRADE')
     for t in public_trades(events,intents,{}):
         if t['entry_at'][:10]<start:continue
-        require(t['entry_at'][:10] in methods)
-        t['strategy_id']='MIDPOINT' if methods[t['entry_at'][:10]]=='MIDPOINT' else 'TRADE'
+        choices=methods.get(t['entry_at'][:10],set())
+        require(len(choices)==1)
+        t['strategy_id']=next(iter(choices))
         t['id']=('M-' if t['strategy_id']=='MIDPOINT' else 'T-')+digest([t['entry_at'],t['contract'],t['direction']])[:16]
         old=existing.get(t['id'])
         if old:require(all(old[k] is None or old[k]==t[k] for k in ('entry_price','quantity','exit_price','exit_at','gross_usd')))
-        if not old and any(a['contract']==t['contract'] and a['entry_at']==t['entry_at'] for a in existing.values()):
-            raise ValueError('duplicate execution')
+        if not old:
+            match=[a for a in existing.values() if a['contract']==t['contract'] and a['entry_at']==t['entry_at']]
+            if match:
+                require(len(match)==1 and all(match[0][k]==t[k] for k in ('direction','quantity','entry_price','exit_at','exit_price','gross_usd')))
+                continue
         existing[t['id']]=t
     x['trades']=sorted(existing.values(),key=lambda t:t['entry_at'])
     for trade in x['trades']:trade.setdefault('strategy_id','TRADE')
