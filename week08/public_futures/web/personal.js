@@ -33,7 +33,7 @@ function accountEmpty(message,login=false){
 async function readIncoming(seq){
  scopeUI();
  if(accountScope==='team'){
-  try{const remote=await fetch('/api/personal/team?sync='+Date.now()+'-'+seq,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});if(remote.ok){const value=await remote.json();return {payload:value.payload,syncAt:value.synced_at}}}catch{}
+  try{const remote=await fetch('/api/personal/team?sync='+Date.now()+'-'+seq,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});if(remote.ok){const value=await remote.json();return {payload:value.payload,mark:value.mark,syncAt:value.synced_at}}}catch{}
   const r=await fetch('/data/public.json?sync='+Date.now()+'-'+seq,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('PUBLIC_FETCH');return {payload:await r.json(),syncAt:null};
  }
  if(incomingReadKey){const key=incomingReadKey;incomingReadKey=null;await connectPersonal(key);}
@@ -45,7 +45,7 @@ async function readIncoming(seq){
 }
 function switchAccount(scope){
  if(accountScope===scope)return;
- clearNH();accountScope=scope;view=scope==='personal'?'performance':'desk';requestId++;clearAccountData();day=null;snapshotExplicit=false;snapshotId=null;relation=null;graphNode=null;graphEdgeIds=[];
+ clearNH();portfolio=null;nhView=null;strategyId="ALL";accountScope=scope;view=scope==='personal'?'performance':'desk';requestId++;clearAccountData();day=null;snapshotExplicit=false;snapshotId=null;relation=null;graphNode=null;graphEdgeIds=[];
  document.getElementById('content').innerHTML='<div class="loading">기록을 불러오는 중입니다.</div>';
  const url=new URL(location.href);if(scope==='personal')url.searchParams.set('account','personal');else url.searchParams.delete('account');url.searchParams.delete('snapshot');history.replaceState(null,'',url.pathname+url.search);
  refresh();

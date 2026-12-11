@@ -33,7 +33,8 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_actual_snapshot_safe_and_complete(self):
         self.assertTrue(validate_payload(self.payload))
-        self.assertEqual(4,len(self.payload['trades']))
+        self.assertEqual(4,sum(t['strategy_id']=='TRADE' for t in self.payload['trades']))
+        self.assertEqual({'ZTH27','MESH27'},{t['contract'] for t in self.payload['trades'] if t['strategy_id']=='MIDPOINT' and t['entry_at'][:10]=='2026-12-11'})
         self.assertAlmostEqual(442.5,self.payload['performance'][-1]['gross_usd'])
         self.assertIsNone(self.payload['performance'][-1]['net_usd'])
         self.assertEqual(1,self.payload['performance'][-1]['fees_unconfirmed'])
@@ -59,7 +60,7 @@ class PublicBoundaryTests(unittest.TestCase):
             public_trades([dict(kind='EXIT_FILLED',body={'asset':'MES'})],[],{})
 
     def test_future_exit_does_not_leak_into_historical_performance(self):
-        t=self.payload['trades'][-1]
+        t=next(t for t in self.payload['trades'] if t['id']=='T004')
         p=performance([t],['2026-12-09','2026-12-10'])
         self.assertEqual(0,p[0]['closed'])
         self.assertEqual(0,p[0]['gross_usd'])
@@ -67,8 +68,8 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertIsNone(p[1]['net_usd'])
 
     def test_unknown_cost_not_zero(self):
-        t=copy.deepcopy(self.payload['trades'][-1]);t['net_usd']=t['gross_usd'];t['fees_usd']=None
-        self.payload['trades'][-1]=t
+        t=next(t for t in self.payload['trades'] if t['id']=='T004')
+        t['net_usd']=t['gross_usd'];t['fees_usd']=None
         with self.assertRaises(AssertionError):validate_payload(self.payload)
 
     def test_bundle_contains_only_public_assets(self):

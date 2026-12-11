@@ -10,7 +10,10 @@ class ThesisSync(unittest.TestCase):
     def setUp(self):self.p=json.loads((HERE/'dist/data/public.json').read_text(encoding='utf8'))
     def test_explanations_follow_actual_four_outcomes(self):
         self.assertEqual({'BUY','SELL','WAIT','UNDETERMINED'},{x['action'] for x in self.p['explanations']})
-        self.assertEqual(len([x for x in self.p['explanations'] if x['generator']=='rules-2']),sum(len(h['decisions']) for h in self.p['history']))
+        for h in self.p['history']:
+            version='rules-3' if h['policy_version']=='MIDPOINT' else 'rules-2'
+            actual=[(x['asset'],x['strategy'],x['action'],x['votes']) for x in self.p['explanations'] if x['snapshot_id']==h['id'] and x['generator']==version]
+            self.assertCountEqual(actual,[(d['asset'],d['strategy'],d['action'],d['votes']) for d in h['decisions']])
     def test_preserved_wait_does_not_use_later_votes(self):
         h=next(h for h in self.p['history'] if h['date']=='2026-12-09' and h['cutoff'][11:16]=='08:35')
         x=next(x for x in self.p['explanations'] if x['snapshot_id']==h['id'] and x['asset']=='ZT' and x['strategy']=='per_product')

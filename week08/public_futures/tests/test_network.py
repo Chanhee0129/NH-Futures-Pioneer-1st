@@ -29,7 +29,13 @@ class NetworkHistoryTests(unittest.TestCase):
         self.assertEqual(181,len(excluded));self.assertFalse(used&{n['id'] for n in excluded})
 
     def test_network_link_is_historical_not_latest_fallback(self):
-        self.assertTrue(all(h['network_id']==self.n['id'] for h in self.p['history']))
+        self.assertTrue(all(h['network_id']==self.n['id'] for h in self.p['history'] if h['date']<'2026-12-11'))
+        newer=[h for h in self.p['history'] if h['date']=='2026-12-11']
+        self.assertEqual(len(newer),4)
+        self.assertTrue(all(h['network_id']!=self.n['id'] and h['policy_version']=='MIDPOINT' for h in newer))
+        graph=next(n for n in self.p['networks'] if n['id']==newer[0]['network_id'])
+        self.assertEqual(100,len(graph['relations']))
+        self.assertEqual({'ZT-2','ZT-4','MES-2','MES-3'},{r['id'] for r in graph['relations'] if r['selection']=='SELECTED'})
         self.assertFalse(any(h['date']=='2026-12-10' for h in self.p['history']))
         self.p['networks'][0]['frozen_at']='2026-12-11T08:30:00+09:00'
         with self.assertRaises(AssertionError):validate_payload(self.p)

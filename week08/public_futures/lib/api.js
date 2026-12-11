@@ -9,7 +9,12 @@ const reply=(status,value,extra={})=>new Response(JSON.stringify(value),{status,
 const sha=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,'0')).join('');
 const key=prefix=>prefix+Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
 const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===[...keys].sort().join('|');
-function shape(o,name){if(!exact(o,shapes[name].split(' ')))throw Error('schema');}
+function shape(o,name){
+  if(name==='trades'&&o&&Object.hasOwn(o,'strategy_id')){
+    if(!['TRADE','MIDPOINT'].includes(o.strategy_id))throw Error('trade');
+    const {strategy_id,...rest}=o;o=rest;
+  }
+  if(!exact(o,shapes[name].split(' ')))throw Error('schema');}
 function strings(o){
   if(typeof o==='string'){
     if(o.length>8000||/[<>]/.test(o)||/-----BEGIN .*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0-9_-]{12,}|Bearer\s+\S+|\beyJ[A-Za-z0-9_-]{16,}\.|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|[A-Za-z]:[\\/](?:Users|PycharmProjects)|\bsa_[wr]_[a-f0-9]{64}\b|<\s*(?:script|iframe)|javascript:/i.test(o))throw Error('sensitive');
@@ -41,7 +46,7 @@ export function preserves(old,p){
     for(const row of old[name])if(JSON.stringify(map.get(row.id))!==JSON.stringify(row))return false;
   }
   const trades=new Map(p.trades.map(x=>[x.id,x]));
-  for(const t of old.trades){const n=trades.get(t.id);if(!n)return false;for(const k of ['asset','contract','direction','quantity','entry_at','entry_price','exit_at','exit_price','gross_usd','fees_usd','net_usd'])if(t[k]!==null&&t[k]!==n[k])return false;}
+  for(const t of old.trades){const n=trades.get(t.id);if(!n||(t.strategy_id&&t.strategy_id!==n.strategy_id))return false;for(const k of ['asset','contract','direction','quantity','entry_at','entry_price','exit_at','exit_price','gross_usd','fees_usd','net_usd'])if(t[k]!==null&&t[k]!==n[k])return false;}
   return old.dates.every(d=>p.dates.includes(d));
 }
 async function body(request){
@@ -65,11 +70,29 @@ export async function handle(request,env){
   if(request.headers.has('Origin')&&request.headers.get('Origin')!==url.origin)return reply(403,{error:'origin'});
   if(url.searchParams.has('account')||url.searchParams.has('user')||url.searchParams.has('tenant'))return reply(400,{error:'unsupported_parameter'});
   try{
+    if(route==='team-mark'&&request.method==='PUT'){
+      const a=await account(request,env.DB,'write');
+      if(!a||a.id!==env.TEAM_ACCOUNT_ID)return reply(403,{error:'forbidden'});
+      const b=await body(request),m=b.mark,now=Date.now();
+      if(!exact(b,['mark','revision'])||!exact(m,['observed','unrealized','exits']))throw Error('schema');
+      if(b.revision!==a.revision)return reply(409,{error:'revision_conflict'});
+      const held=JSON.parse(a.payload).trades.filter(t=>t.status==='OPEN');
+      const valid=t=>typeof t==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?\+(00|09):00$/.test(t)&&Number.isFinite(Date.parse(t));
+      if(!held.length||!valid(m.observed)||Date.parse(m.observed)>now+15000||!exact(m.exits,held.map(t=>t.id))
+        ||held.some(t=>!valid(m.exits[t.id])||Date.parse(m.exits[t.id])<=Date.parse(t.entry_at)||Date.parse(m.observed)<Date.parse(t.entry_at))
+        ||(held.length===1?m.unrealized!==null:!Number.isFinite(m.unrealized)))throw Error('schema');
+      await env.DB.prepare('CREATE TABLE IF NOT EXISTS team_marks(team TEXT PRIMARY KEY,revision INTEGER,observed INTEGER,updated INTEGER,mark TEXT)').run();
+      const result=await env.DB.prepare('INSERT INTO team_marks VALUES(?,?,?,?,?) ON CONFLICT(team) DO UPDATE SET revision=excluded.revision,observed=excluded.observed,updated=excluded.updated,mark=excluded.mark WHERE excluded.revision>team_marks.revision OR (excluded.revision=team_marks.revision AND excluded.observed>team_marks.observed AND excluded.updated-team_marks.updated>=30000)').bind(a.id,b.revision,Date.parse(m.observed),now,JSON.stringify(m)).run();
+      return reply(result.meta.changes?200:409,{ok:!!result.meta.changes});
+    }
     if(route==='team'&&request.method==='GET'){
       if(!env.TEAM_ACCOUNT_ID)return reply(503,{error:'public_snapshot_unavailable'});
       const a=await env.DB.prepare('SELECT payload,revision,updated_at FROM accounts WHERE id=?').bind(env.TEAM_ACCOUNT_ID).first();
       if(!a?.payload)return reply(503,{error:'public_snapshot_unavailable'});
-      return reply(200,{payload:JSON.parse(a.payload),revision:a.revision,synced_at:new Date(a.updated_at).toISOString()});
+      let live=null;
+      try{live=await env.DB.prepare('SELECT mark,updated FROM team_marks WHERE team=? AND revision=?').bind(env.TEAM_ACCOUNT_ID,a.revision).first()}
+      catch(e){if(!String(e).includes('no such table'))throw e}
+      return reply(200,{payload:JSON.parse(a.payload),mark:live?JSON.parse(live.mark):null,revision:a.revision,synced_at:new Date(live?.updated||a.updated_at).toISOString()});
     }
     if(route==='enroll'&&request.method==='POST'){
       if(!exact(await body(request),[]))return reply(400,{error:'schema'});

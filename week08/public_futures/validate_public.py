@@ -37,6 +37,9 @@ FORBIDDEN = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|sk-proj)-[A-Za-z0
 
 
 def exact(obj, shape):
+    if shape=='trades' and isinstance(obj,dict) and 'strategy_id' in obj:
+        if obj['strategy_id'] not in ('TRADE','MIDPOINT'):raise ValueError('Unknown execution strategy')
+        obj={k:v for k,v in obj.items() if k!='strategy_id'}
     if not isinstance(obj, dict) or set(obj) != set(SHAPES[shape].split()):
         raise ValueError('Public schema violation: '+shape)
 

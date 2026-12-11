@@ -237,3 +237,11 @@ html[data-theme="light"] .network-node.grouped rect,html[data-theme="light"] .ne
 html[data-theme="light"] .network-node:hover rect{stroke:#174A7E}
 
 [data-theme="light"] .network-legend .buy-direction::before{border-color:#C62828}[data-theme="light"] .network-legend .sell-direction::before{border-color:#2458B3}[data-theme="light"] .network-legend .neutral-direction::before{border-color:#875600}
+
+.operation-log ol{list-style:none;padding:0;margin:8px 0}
+.operation-log li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px;overflow-wrap:anywhere}
+.operation-log time{font:13px/1.65 var(--mono);color:var(--muted)}
+.operation-log li span{color:var(--muted)}
+.operation-log summary{cursor:pointer;color:var(--lime);padding:10px 0}
+#candidate-page,#local-nh{font-size:12px;max-width:100%;padding:5px 8px}
+.perf-toolbar{flex-wrap:wrap;gap:8px}

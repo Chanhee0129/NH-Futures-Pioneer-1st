@@ -111,3 +111,19 @@ Semantic Alpha / EVENT-DRIVEN FUTURES RESEARCH. **관계 분석·투자 판단(T
 공식 주소: https://semantic-alpha.pages.dev/ . site.json이 새 게시 대상이며 기존 동기화 작업은 같은 publish.py를 통해 새 프로젝트를 갱신한다. 이전 futures-alpha-graph-team10.pages.dev 프로젝트는 삭제하지 않고 redirect/_redirects로 모든 경로를 새 주소에 301 연결한다. 날짜·상품·판단 스냅샷·성과 필터 쿼리를 유지한다.
 
 공유 미리보기는 정적 Open Graph/Twitter 태그와 social-preview.png(1200×630)를 사용한다. 원본은 brand/social-preview.html이며 generate_preview.py는 선택적 이미지 제작 도구다. 일반 조회·동기화에 브라우저 설치가 필요하지 않다. 새 QR은 qr/Semantic_Alpha_QR.png 및 SVG다. 기존 발표 QR도 리디렉션을 통해 연결된다. verify_migration.py에서 경로·쿼리·공유 메타데이터를 검사한다.
+
+## Team 10 통합 운영 기록
+
+공개 화면은 `GET /api/personal/team`에서 기존 v3 기록과 같은 리비전의 최신 합산 평가를 읽는다. 체결의 `strategy_id`는 `TRADE` 또는 `MIDPOINT`다. 과거 판단의 ID와 각 시점의 네트워크 링크는 변경하지 않는다. 실현손익은 KST 청산일에만 반영하고 현재 평가는 분리한다. 모의운영 기록과 가상 성과를 합산하지 않는다.
+
+운영 PC에서 기존 Team 10 전용 비공개 설정과 읽기 전용 원장 경로를 사용한다. 아래 명령은 매매 프로세스를 시작하거나 주문하지 않는다.
+
+```powershell
+python -B portfolio_sync.py --source <운영_캡슐> --freeze <동결_폴더> --state <비공개_동기화_폴더>
+```
+
+- 실행 중인 서비스는 35초마다 원장, 판단, 사전 점검과 NH 감사 이벤트를 확인한다. 공개 브라우저는 화면이 보이는 동안 45초마다 갱신한다. 정적 파일은 연결 장애 시 사용하는 마지막 배포본이다.
+- 운영 캡슐의 `runtime/operation_public.json`에 있는 첫 진입일 이전의 복사 거래는 제외한다. 새 중간값 판단은 `freeze`가 가리키는 SHA-256과 일치하는 manifest 및 ranks 파일을 읽는다. 동결본이 여러 개면 동결 폴더 아래 해시 이름의 디렉터리에 각각 보존한다. 기존 체결가 신호는 운영 캡슐의 frozen을 사용한다. 새 계약을 같은 원장에 기록하면 월물별 코드 수정은 필요 없다. 다른 운영 캡슐로 옮기면 관찰 경로도 바꾼다.
+- 주문 미확정, 오류 및 재시도와 체결을 분리한다. 정상 관망과 정기 거래 중단은 장애로 집계하지 않는다. 감사 원본은 전송하지 않으며, 공개 허용 목록의 유형·시각·대상·상태만 전송한다. 원인이나 복구 근거가 없으면 미확인으로 유지한다.
+- 시세와 종목별 평가는 운영 PC의 비공개 NH-view.json에만 쓴다. 해당 파일은 공개 저장소 및 배포 대상에서 제외한다. 한 종목만 보유한 경우 역산을 막기 위해 공개 합산 평가를 비운다.
+- 동기화 상태는 비공개 폴더의 portfolio-health.json에서 확인한다. PC 또는 네트워크가 중단되면 마지막 기록만 남는다. 새 이벤트 형식은 허용 목록 검토가 필요하며, 전체 공개 기록은 기존 API 요청 한도(1,900,000바이트) 내에서 관리한다.
