@@ -2,7 +2,7 @@
   <img src="week08/docs/assets/semantic-alpha-banner.svg" alt="Semantic Alpha — EVENT-DRIVEN FUTURES RESEARCH" width="100%">
 </p>
 
-<p align="center"><strong>NH Futures Pioneer 1기 · Team 10 주식리딩방03</strong></p>
+<p align="center"><strong>NH Futures Pioneer 1기 · Team 10</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10 이상">
@@ -154,7 +154,7 @@ QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. �
 <a id="quick-start"></a>
 ## Team Collaboration
 
-- **팀명**　Team10 주식리딩방03
+- **팀 번호**　Team 10
 - **팀원**　조찬희 · 지현준
 - **활동 기간**　2026.10.21 ~ 2026.12.11 (8주)
 - **주요 활동**　NH선물 REST API 시세 조회 · 국내외 선물 전략 설계 · 모의계좌 검증
@@ -164,7 +164,7 @@ QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. �
 
 팀 노션에서 **팀원 개인별 리포트**, 주차별 활동 기록, 최종 프로젝트의 전략 설계·모의매매 결과·웹사이트 구현 과정을 볼 수 있다.
 
-[![팀 노션 홈 화면. 주식리딩방03 팀 소개와 활동 기간, 과제 목록, Semantic Alpha 프로젝트 개요가 보인다.](week08/screenshots/team-notion.png)](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)
+[![팀 노션 홈 화면. Team 10 소개와 활동 기간, 과제 목록, Semantic Alpha 프로젝트 개요가 보인다.](week08/screenshots/team-notion.png)](https://burly-jellyfish-fbd.notion.site/NH-REST-API-Pioneer-1-3eb5c117ceba8067bab2f01f1159c057)
 
 ## 주차별 과제
 
@@ -203,6 +203,6 @@ QR 접속 시 로그인 없이 Team 10 공개 포트폴리오를 표시한다. �
 
 ---
 
-**Semantic Alpha** · NH Futures Pioneer 1기 · Team 10 주식리딩방03
+**Semantic Alpha** · NH Futures Pioneer 1기 · Team 10
 
 Statistical discovery. Semantic selection. Verified execution.
